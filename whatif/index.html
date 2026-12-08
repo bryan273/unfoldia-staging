@@ -5,36 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FAF7F1">
-<title>WHAT IF | Every Choice Has a Price.</title>
+<title>WHAT IF V2 | Every Choice Has a Price.</title>
 <meta name="description" content="Experience the possibilities. Understand the trade-offs. Discover what you're willing to lose.">
-<meta property="og:title" content="WHAT IF | Every Choice Has a Price.">
+<meta property="og:title" content="WHAT IF V2 | Every Choice Has a Price.">
 <meta property="og:description" content="Interactive scenario exploration platform. Experience the possibilities before you commit.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="static/img/whatif_icon.png">
-<script>if(/\/index\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
-<link rel="stylesheet" href="static/fonts.css?v=d2e70ff6f3">
-<link rel="stylesheet" href="static/art.css?v=d2e70ff6f3">
-<link rel="stylesheet" href="static/game.css?v=d2e70ff6f3">
-<script src="static/vendor/three.min.js?v=d2e70ff6f3"></script>
-<script src="static/engine.js?v=d2e70ff6f3"></script>
-<script src="static/art.js?v=d2e70ff6f3"></script>
-<script src="static/world3d.js?v=d2e70ff6f3"></script>
-<script src="static/viz.js?v=d2e70ff6f3"></script>
-<script src="static/story.js?v=d2e70ff6f3"></script>
-<script src="static/i18n4.js?v=d2e70ff6f3"></script>
-<script src="static/share.js?v=d2e70ff6f3"></script>
-<script>window.WHATIF_V = "d2e70ff6f3"; window.WHATIF_AI = "https://wzdkroxbfrlqijbeiwpk.supabase.co/functions/v1/whatif-ai";</script>
-<script src="static/game.js?v=d2e70ff6f3"></script>
-<script defer src="static/vendor/alpine.min.js?v=d2e70ff6f3"></script>
+<script>
+  if (/\/index\.html$/.test(location.pathname)) {
+    history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
+  } else if (/\/(?:whatif|v2)$/.test(location.pathname)) {
+    var _b = document.createElement("base");
+    _b.href = location.pathname + "/";
+    document.head.appendChild(_b);
+    history.replaceState(null, "", location.pathname + "/" + location.search + location.hash);
+  }
+</script>
+<link rel="stylesheet" href="static/fonts.css?v=392fdfd07a">
+<link rel="stylesheet" href="static/art.css?v=392fdfd07a">
+<link rel="stylesheet" href="static/game.css?v=392fdfd07a">
+<link rel="stylesheet" href="static/v2.css?v=392fdfd07a">
+<script src="static/vendor/three.min.js?v=392fdfd07a"></script>
+<script src="static/engine.js?v=392fdfd07a"></script>
+<script src="static/art.js?v=392fdfd07a"></script>
+<script src="static/world3d-v2.js?v=392fdfd07a"></script>
+<script src="static/viz.js?v=392fdfd07a"></script>
+<script src="static/story.js?v=392fdfd07a"></script>
+<script src="static/i18n4.js?v=392fdfd07a"></script>
+<script src="static/share.js?v=392fdfd07a"></script>
+<script src="static/auth-v2.js?v=392fdfd07a"></script>
+<script>window.WHATIF_V = "392fdfd07a"; window.WHATIF_AI = window.WHATIF_AI || "";</script>
+<script src="static/game-v2.js?v=392fdfd07a"></script>
+<script defer src="static/vendor/alpine.min.js?v=392fdfd07a"></script>
 </head>
 <body x-data="app()" :class="'r-'+route.name">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
+<header class="top v2-top">
   <div class="bar">
     <a class="logo" href="#/" aria-label="WHAT IF home">
       <span class="logo-mark" x-html="wiIcon()"></span>
       <span>WHAT IF</span>
+      <span class="v2-badge-pill">V2</span>
     </a>
     <template x-if="route.name==='play' && hasRun">
       <p class="top-title"><span x-text="displayTitle(kase)"></span></p>
@@ -60,28 +72,20 @@
         <span x-text="t('nav_my')"></span>
         <span class="nav-badge" x-show="myCount() > 0" x-text="myCount()"></span>
       </a>
-      <template x-if="!zhAuth.signedIn && !auth.user">
-        <button type="button" class="auth-chip zh-oauth-nav-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
-          <span class="zh-badge-dot" aria-hidden="true">知</span>
-          <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin'))"></span>
+      <template x-if="!ua.user">
+        <button type="button" class="v2-ua-btn" @click="openUaModal(); menu=false" data-wi-signin-btn>
+          <span class="v2-ua-dot" aria-hidden="true"></span>
+          <span x-text="vt('ua_signin')"></span>
         </button>
       </template>
-      <template x-if="zhAuth.signedIn">
-        <span class="row zh-auth-signed" style="margin:0;gap:6px;align-items:center">
-          <span class="auth-chip is-zhihu">
-            <img class="zh-avatar" x-show="zhAuth.profile && zhAuth.profile.avatar_url" :src="zhAuth.profile && zhAuth.profile.avatar_url" alt="" width="18" height="18">
-            <span class="zh-badge-dot" x-show="!zhAuth.profile || !zhAuth.profile.avatar_url" aria-hidden="true">知</span>
-            <span x-text="zhihuDisplayName()"></span>
-          </span>
-          <button type="button" class="btn ghost xs zh-admin-btn" x-show="zhAuth.isAdmin || adm.token" @click="go('admin'); menu=false">Admin</button>
-          <button type="button" class="btn ghost xs zh-signout-btn" @click="signOutZhihu()" x-text="t('zh_oauth_signout')"></button>
-        </span>
-      </template>
-      <template x-if="!zhAuth.signedIn && auth.user">
+      <template x-if="ua.user">
         <span class="row" style="margin:0;gap:6px;align-items:center">
-          <span class="auth-chip" @click="syncToCloud()" :title="auth.syncedAt ? t('auth_synced') : ''" x-text="'👤 ' + auth.user.display"></span>
-          <span class="sync-dot" x-show="auth.syncing || auth.syncedAt" x-text="auth.syncing ? t('auth_syncing') : t('auth_synced')"></span>
-          <button type="button" class="btn ghost xs" @click="logout()" x-text="t('auth_signout')"></button>
+          <button type="button" class="v2-ua-btn signed" @click="go('#/saves'); menu=false" data-wi-account-pill>
+            <span class="v2-ua-dot" aria-hidden="true"></span>
+            <span x-text="uaDisplayName()"></span>
+            <span class="v2-ua-credits" x-show="ua.quota && ua.quota.credits !== undefined" x-text="ua.quota.credits + ' ' + vt('ua_credits')"></span>
+          </button>
+          <button type="button" class="btn ghost xs" @click="uaSignOut()" x-text="vt('ua_signout')"></button>
         </span>
       </template>
       <label class="sr" for="lang" x-text="t('lang')"></label>
@@ -101,18 +105,18 @@
 <template x-if="ready">
 <div>
 
-<!-- ================= SURFACE 1: GAME TITLE SCREEN LANDING (#/) - v14 Sunroom After Hours ================= -->
+<!-- ================= SURFACE 1: V2 CINEMA GAME TITLE SCREEN (#/) ================= -->
 <template x-if="route.name==='home'">
 <div class="title-page">
-  <section class="ed-hero title-screen">
+  <section class="ed-hero title-screen v2-hero">
     <div id="hero3d" class="ed-hero-bg" x-show="has3d"></div>
     <div class="ed-hero-bg" x-show="!has3d" x-html="heroVisual()"></div>
     <div class="ed-hero-scrim title-scrim"></div>
     <div class="title-sun" aria-hidden="true"></div>
     <div class="title-grain" aria-hidden="true"></div>
-    <div class="ed-hero-inner title-inner">
+    <div class="ed-hero-inner title-inner v2-hero-inner">
       <div class="ed-hero-copy title-copy">
-        <p class="title-chapter"><span class="title-chapter-dot" aria-hidden="true"></span><span x-text="t('title_kicker')"></span></p>
+        <p class="title-chapter"><span class="title-chapter-dot" aria-hidden="true"></span><span x-text="vt('v2_badge') + ' · ' + t('title_kicker')"></span></p>
         <p class="title-wordmark" aria-label="WHAT IF"><span class="tw-what">WHAT</span><span class="tw-if">IF</span></p>
         <h1 class="ed-hero-h1 title-slogan" x-text="t('hero_h')"></h1>
         <p class="ed-hero-sub title-bridge-1" x-text="t('title_bridge_1')"></p>
@@ -123,12 +127,18 @@
         </div>
         <p class="title-indep" x-text="t('title_indep')"></p>
       </div>
-      <aside class="title-preview" aria-hidden="true">
-        <div class="tp-head"><span class="tp-live"></span><span x-text="t('title_ex_kicker')"></span></div>
-        <p class="tp-q" x-text="t('title_ex_q')"></p>
-        <div class="tp-opt tp-opt-a"><span class="tp-key mono">A</span><span x-text="t('title_ex_a')"></span></div>
-        <div class="tp-opt tp-opt-b"><span class="tp-key mono">B</span><span x-text="t('title_ex_b')"></span></div>
-        <div class="tp-price"><span class="mono" x-text="t('title_ex_price')"></span></div>
+      <aside class="v2-hero-dock" aria-label="3D Scenario Preview">
+        <p class="v2-hero-dock-kicker"><span class="tp-live"></span><span x-text="vt('v2_hero_pick')"></span></p>
+        <div class="v2-hero-pills">
+          <template x-for="(hs, hsi) in heroShowcases" :key="hs.id">
+            <button type="button" class="v2-hero-pill" :class="{on: heroShowcaseIdx===hsi}" @click="selectHeroShowcase(hsi)" x-text="hs.tag"></button>
+          </template>
+        </div>
+        <p class="v2-hero-dock-q" x-text="lang==='zh' ? heroShowcases[heroShowcaseIdx].q_zh : heroShowcases[heroShowcaseIdx].q_en"></p>
+        <div class="v2-hero-dock-foot">
+          <span class="mono" x-text="t('title_ex_price')"></span>
+          <a class="v2-hero-dock-go" :href="'#/scenario/' + heroShowcases[heroShowcaseIdx].id" x-text="t('title_cta_enter') + ' →'"></a>
+        </div>
       </aside>
     </div>
     <a class="title-scroll" href="#how-it-works" @click.prevent="scrollToHow()"><span x-text="t('beats_scroll')"></span><span class="title-scroll-line" aria-hidden="true"></span></a>
@@ -651,8 +661,8 @@
       </div>
     </div>
 
-    <!-- Wave 3: Optional Zhihu Interests Sync (5 Official Zhihu User Data Endpoints) -->
-    <div class="dz-zhihu-sync">
+    <!-- Optional Focus Topics (manual tags; no dead Zhihu OAuth button) -->
+    <div class="dz-zhihu-sync" x-show="setup.draft.zhihuTopics && setup.draft.zhihuTopics.length">
       <div class="dz-zhihu-head">
         <div class="dz-zhihu-copy">
           <span class="dz-zhihu-kicker mono" x-text="t('zh_sync_kicker')"></span>
@@ -2893,6 +2903,10 @@
     </div>
   </section>
 <section class="wrap pad">
+  <div class="v2-sync-banner" x-show="!ua.user">
+    <span x-text="vt('ua_sync_cta')"></span>
+    <button type="button" class="btn primary sm" @click="openUaModal()" x-text="vt('ua_account')"></button>
+  </div>
 
   <div class="ed-my-tabs">
     <button type="button" class="ed-my-tab" :class="{on: myTab==='all'}" @click="myTab='all'" x-text="t('my_tab_all')"></button>
@@ -3340,31 +3354,95 @@
 </template>
 </main>
 
-<!-- ================= SIMPLE ACCOUNT LOGIN / REGISTER MODAL ================= -->
-<template x-if="auth.open">
-  <div class="modal-bg" @click.self="auth.open=false" @keydown.escape.window="auth.open=false">
-    <div class="modal-card modal-sm" role="dialog" aria-modal="true">
-      <div class="row between" style="margin-top:0;align-items:center">
-        <h2 class="h3" style="margin:0" x-text="t('auth_title')"></h2>
-        <button type="button" class="x" @click="auth.open=false" aria-label="Close">×</button>
+<!-- ================= UNFOLDIA ACCOUNT V2 MODAL (CHINA-SAFE OTP + PASSWORD + GOOGLE 2.5S FALLBACK) ================= -->
+<template x-if="ua.open">
+  <div class="modal-bg" @click.self="closeUaModal()" @keydown.escape.window="closeUaModal()">
+    <div class="modal-card v2-ua-modal" role="dialog" aria-modal="true" data-wi-auth-modal>
+      <div class="v2-ua-head">
+        <div>
+          <p class="kicker" style="margin:0 0 2px">UNFOLDIA</p>
+          <h2 class="v2-ua-title" x-text="vt('ua_account')"></h2>
+        </div>
+        <button type="button" class="x" @click="closeUaModal()" aria-label="Close">×</button>
       </div>
-      <p class="muted small" style="margin:6px 0 12px" x-text="t('auth_sub')"></p>
-      <p class="banner err small" style="margin:0 0 12px" x-show="zhAuth.err" x-text="zhAuth.err"></p>
-      <p class="dz-zhihu-notice small" style="margin:0 0 12px" x-show="zhAuth.notice" x-text="zhAuth.notice"></p>
-      <button type="button" class="btn zh-sync-btn" style="width:100%;justify-content:center;margin-bottom:14px" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
-        <span class="zh-badge-dot" aria-hidden="true">知</span>
-        <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin'))"></span>
-      </button>
-      <div class="lang-seg" style="margin-bottom:14px">
-        <button type="button" :class="{on: auth.mode==='login'}" @click="auth.mode='login'; auth.err=''" x-text="t('auth_signin')"></button>
-        <button type="button" :class="{on: auth.mode==='register'}" @click="auth.mode='register'; auth.err=''" x-text="t('auth_register')"></button>
-      </div>
-      <form @submit.prevent="submitAuth()">
-        <input class="adm-input" type="text" required minlength="3" maxlength="64" x-model="auth.username" :placeholder="t('auth_user_ph')">
-        <input class="adm-input" type="password" required minlength="6" maxlength="64" x-model="auth.password" :placeholder="t('auth_pass_ph')">
-        <p class="banner" style="margin:0 0 12px" x-show="auth.err" x-text="auth.err"></p>
-        <button type="submit" class="btn primary" style="width:100%" :disabled="auth.busy" x-text="auth.busy ? '...' : (auth.mode==='register' ? t('auth_register') : t('auth_signin'))"></button>
-      </form>
+      <p class="v2-ua-sub" x-text="vt('ua_sub')"></p>
+
+      <template x-if="ua.step==='form'">
+        <div>
+          <div class="v2-ua-google-wrap" x-show="ua.googleState !== 'off'" x-cloak>
+            <div id="ua-google-slot" class="v2-ua-google-slot"></div>
+            <div class="v2-ua-divider" x-show="ua.googleState === 'ready'"><span x-text="vt('ua_or_email')"></span></div>
+          </div>
+
+          <div class="v2-ua-tabs">
+            <button type="button" class="v2-ua-tab" :class="{on: ua.tab==='code'}" x-show="ua.loginCodeOn" @click="ua.tab='code'; ua.err=''; ua.note=''" x-text="vt('ua_tab_code')"></button>
+            <button type="button" class="v2-ua-tab" :class="{on: ua.tab==='pw'}" @click="ua.tab='pw'; ua.err=''; ua.note=''" x-text="vt('ua_tab_pw')"></button>
+            <button type="button" class="v2-ua-tab" :class="{on: ua.tab==='reg'}" @click="ua.tab='reg'; ua.err=''; ua.note=''" x-text="vt('ua_tab_reg')"></button>
+          </div>
+
+          <p class="v2-ua-err" x-show="ua.err" x-text="ua.err"></p>
+          <div class="v2-ua-note" x-show="ua.note">
+            <span x-text="ua.note"></span>
+            <button type="button" class="link-btn" style="margin-left:8px" x-show="ua.needsVerifyEmail" @click="uaResendVerify()" x-text="vt('ua_resend_verify')"></button>
+          </div>
+
+          <form x-show="ua.tab==='code'" @submit.prevent="uaSendCode()">
+            <p class="small muted" style="margin:0 0 10px" x-text="vt('ua_code_hint')"></p>
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="email" required x-model="ua.ident" :placeholder="vt('ua_email_ph')" autocomplete="email">
+            </div>
+            <button type="submit" class="btn primary" style="width:100%" :disabled="ua.busy" x-text="ua.busy ? '...' : vt('ua_send_code')"></button>
+          </form>
+
+          <form x-show="ua.tab==='pw'" @submit.prevent="uaSubmitPassword()">
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="text" required minlength="2" maxlength="80" x-model="ua.ident" :placeholder="vt('ua_ident_ph')" autocomplete="username">
+            </div>
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="password" required minlength="6" maxlength="72" x-model="ua.password" :placeholder="vt('ua_pw_ph')" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn primary" style="width:100%" :disabled="ua.busy" x-text="ua.busy ? '...' : vt('ua_login_btn')"></button>
+            <div class="v2-ua-foot-links">
+              <button type="button" class="link-btn" @click="uaResetPassword()" x-text="vt('ua_forgot')"></button>
+            </div>
+          </form>
+
+          <form x-show="ua.tab==='reg'" @submit.prevent="uaSubmitPassword()">
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="email" required x-model="ua.email" :placeholder="vt('ua_email_ph')" autocomplete="email">
+            </div>
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="text" minlength="2" maxlength="32" x-model="ua.handle" :placeholder="vt('ua_handle_ph')" autocomplete="nickname">
+            </div>
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="password" required minlength="8" maxlength="72" x-model="ua.password" :placeholder="vt('ua_pw_ph')" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn primary" style="width:100%" :disabled="ua.busy" x-text="ua.busy ? '...' : vt('ua_reg_btn')"></button>
+          </form>
+        </div>
+      </template>
+
+      <template x-if="ua.step==='otp'">
+        <form @submit.prevent="uaVerifyCode()">
+          <p class="small" style="margin:0 0 10px" x-text="'Code sent to ' + (ua.sentTo || ua.ident)"></p>
+          <p class="v2-ua-err" x-show="ua.err" x-text="ua.err"></p>
+          <p class="v2-ua-note" x-show="ua.note" x-text="ua.note"></p>
+          <div class="v2-ua-field">
+            <input class="v2-ua-input v2-ua-otp-input" type="text" inputmode="numeric" maxlength="6" pattern="\d{6}" required x-model="ua.code" @input="if(ua.code.replace(/\D/g,'').length===6) uaVerifyCode()" placeholder="000000" autocomplete="one-time-code" autofocus>
+          </div>
+          <label class="v2-ua-check">
+            <input type="checkbox" x-model="ua.remember">
+            <span x-text="vt('ua_trust')"></span>
+          </label>
+          <button type="submit" class="btn primary" style="width:100%" :disabled="ua.busy || ua.code.replace(/\D/g,'').length!==6" x-text="ua.busy ? '...' : vt('ua_verify_btn')"></button>
+          <div class="v2-ua-foot-links">
+            <button type="button" class="link-btn" :disabled="ua.busy || ua.cooldown > 0" @click="uaResendCode()" x-text="ua.cooldown > 0 ? vt('ua_resend_wait', {s: ua.cooldown}) : vt('ua_resend')"></button>
+            <button type="button" class="link-btn" @click="ua.step='form'; ua.err=''; ua.note=''" x-text="vt('ua_back')"></button>
+          </div>
+        </form>
+      </template>
+
+      <p class="v2-ua-zhihu-note" x-text="vt('ua_zhihu_note')"></p>
     </div>
   </div>
 </template>
@@ -3582,6 +3660,7 @@
       <div class="foot-links">
         <span class="kicker" style="margin:0 0 4px" x-text="t('foot_info_h')"></span>
         <a href="#/about" x-text="t('about')"></a>
+        <a href="v1/" x-text="vt('v2_v1_link')"></a>
         <a class="studio-foot" href="https://getunfoldia.com/studio" target="_blank" rel="noopener">
           <span class="powered-lbl">Powered by</span>
           <span class="unf-badge-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4.2 3.2v5.4a3.8 3.8 0 0 0 7.6 0V3.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></span>
