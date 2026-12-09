@@ -7,6 +7,7 @@
     <meta charset="UTF-8" />
     <script>/* Static sub-apps live in folders (whatif/, sprout/, penguin-mart/); the host serves this SPA for bare folder paths, so hand them to the folder's own page. */(function(){var p=location.pathname.replace(/\/+$/,"");if(p==="/whatif/admin"){location.replace("/whatif/#/admin");return}if(p==="/whatif"||p==="/sprout"||p==="/penguin-mart"){location.replace(p+"/index.html"+location.search+location.hash)}})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -45,7 +46,7 @@
       // GitHub Pages sends deep links to 404.html, which stores the path here
       try { var r = sessionStorage.getItem('pl-redirect'); if (r) { sessionStorage.removeItem('pl-redirect'); history.replaceState(null, '', r); } } catch (e) {}
     </script>
-    <script type="module" crossorigin src="/assets/index-fo57d6ex.js"></script>
+    <script type="module" crossorigin src="/assets/index-CRSyAFgq.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-BhQ8IATC.js">
     <link rel="modulepreload" crossorigin href="/assets/radix-CPViqrij.js">
     <link rel="stylesheet" crossorigin href="/assets/index-Bxw2Z88w.css">
