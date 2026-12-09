@@ -38,7 +38,7 @@
 <script src="static/share-v2.js?v=c8fe848840"></script>
 <script src="static/auth-v2.js?v=c8fe848840"></script>
 <script>window.WHATIF_V = "c8fe848840"; window.WHATIF_AI = window.WHATIF_AI || "";</script>
-<script src="static/game-v2.js?v=c8fe848840"></script>
+<script src="static/game-v2.js?v=f2b-20261209"></script>
 <script defer src="static/vendor/alpine.min.js?v=c8fe848840"></script>
 </head>
 <body x-data="app()" :class="'r-'+route.name">
@@ -2544,7 +2544,8 @@
         </template>
 
         <div class="end-actions">
-          <button type="button" class="btn primary" @click="openShare()" x-text="'📤 ' + t('share_zhihu')"></button>
+          <button type="button" class="btn primary" @click="openMemoryCardShare()" data-wi-memory-card-btn x-text="'✦ ' + memT('btn')"></button>
+          <button type="button" class="btn" @click="openShare()" x-text="'📤 ' + t('share_zhihu')"></button>
           <a class="btn" :href="'#/roads/'+kase.id" x-text="t('try_road')"></a>
           <a class="btn" :href="'#/compare/'+kase.id" x-text="t('compare')"></a>
           <a class="btn ghost" href="#/explore" x-text="t('hero_cta')"></a>
@@ -3492,6 +3493,72 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</template>
+
+<!-- ================= F2-B: SHAREABLE SUNROOM MEMORY CARD & PUBLIC READ-ONLY STORY MODAL ================= -->
+<template x-if="memCard.open">
+  <div class="modal-bg" @click.self="memCard.open=false" @keydown.escape.window="memCard.open=false" data-wi-memory-modal>
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:680px;background:#FAF4E8;border:1px solid rgba(59,44,36,.16);color:#2A1F1A">
+      <div class="row between" style="margin-top:0;align-items:center;gap:12px">
+        <div>
+          <p class="small" style="margin:0;letter-spacing:.14em;text-transform:uppercase;color:#C46B43;font-weight:700">WHAT IF? · SUNROOM AFTER HOURS</p>
+          <h2 class="h3" style="margin:2px 0 0;color:#2A1F1A" x-text="memCard.readOnly ? memT('sharedTitle') : memT('title')"></h2>
+        </div>
+        <button type="button" class="x" @click="memCard.open=false" aria-label="Close">×</button>
+      </div>
+
+      <template x-if="memCard.busy">
+        <div style="padding:36px 12px;text-align:center">
+          <p class="muted" style="margin:0" x-text="memCard.readOnly ? memT('loading') : memT('creating')"></p>
+        </div>
+      </template>
+
+      <template x-if="!memCard.busy && memCard.err">
+        <div style="padding:20px 16px;margin-top:12px;border-radius:14px;background:#FFFDF9;border:1px solid rgba(184,74,57,.28)">
+          <p style="margin:0 0 12px;color:#8A2E20" x-text="memCard.err"></p>
+          <div class="row" style="gap:8px;margin:0">
+            <button type="button" class="btn primary" @click="playOwnWhatIfFromShare()" x-text="memT('playOwn')"></button>
+            <button type="button" class="btn ghost" x-show="!memCard.readOnly" @click="openMemoryCardShare()" x-text="t('again') || 'Try again'"></button>
+          </div>
+        </div>
+      </template>
+
+      <template x-if="!memCard.busy && !memCard.err">
+        <div style="margin-top:14px">
+          <template x-if="memCard.imgSrc">
+            <img :src="memCard.imgSrc" alt="What If? Sunroom Memory Card" data-wi-memory-card-img style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(59,44,36,.15);box-shadow:0 12px 30px -16px rgba(42,31,26,.35);display:block">
+          </template>
+
+          <template x-if="memCard.readOnly && memCard.story">
+            <div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#FFFDF9;border:1px solid rgba(59,44,36,.12)">
+              <h3 style="margin:0 0 6px;font-size:1.05rem;color:#2A1F1A" x-text="memCard.story.title"></h3>
+              <p class="small" style="margin:0 0 10px;color:#5D4B41" x-text="memCard.story.premise"></p>
+              <template x-if="Array.isArray(memCard.story.choices) && memCard.story.choices.length">
+                <div style="margin-bottom:10px">
+                  <p class="small" style="margin:0 0 6px;font-weight:700;color:#7D685C;text-transform:uppercase;letter-spacing:.08em" x-text="memT('choicesLabel')"></p>
+                  <div class="chips" style="margin:0">
+                    <template x-for="(ch, chi) in memCard.story.choices" :key="'mc-ch-'+chi">
+                      <span class="chip" style="background:#EFE4D2;color:#3B2C24;border-color:rgba(196,107,67,.3)" x-text="ch"></span>
+                    </template>
+                  </div>
+                </div>
+              </template>
+              <p class="small" style="margin:0 0 4px;font-weight:700;color:#7D685C;text-transform:uppercase;letter-spacing:.08em" x-text="memT('endingLabel')"></p>
+              <p style="margin:0;color:#342620;font-style:italic" x-text="memCard.story.ending_summary"></p>
+            </div>
+          </template>
+
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <input type="text" readonly :value="memCard.shareUrl" aria-label="Share link" style="flex:1 1 220px;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid rgba(59,44,36,.18);background:#FFFDF9;color:#3B2C24;font-size:.82rem;font-family:monospace">
+            <button type="button" class="btn primary" @click="copyMemoryCardLink()" data-wi-copy-share-link x-text="memCard.copied ? memT('copied') : memT('copyLink')"></button>
+            <template x-if="memCard.readOnly">
+              <button type="button" class="btn" @click="playOwnWhatIfFromShare()" data-wi-play-own-cta x-text="memT('playOwn')"></button>
+            </template>
+          </div>
+        </div>
+      </template>
     </div>
   </div>
 </template>
