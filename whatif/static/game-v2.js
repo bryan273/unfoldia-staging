@@ -121,6 +121,17 @@ const V2_STRINGS = {
     v2_badge: "V2 CINEMA EDITION",
     v2_hero_pick: "PREVIEW DILEMMA IN 3D",
     v2_v1_link: "Classic V1",
+    v2_sound_on: "Sound On",
+    v2_sound_off: "Sound",
+    v2_sound_aria: "Toggle ambient soundscape",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "Contact",
+    hs_tag_career: "CAREER",
+    hs_tag_founder: "FOUNDER",
+    hs_tag_family: "FAMILY",
+    hs_q_career: "Take the overseas offer, or stay in your hometown role?",
+    hs_q_founder: "Sign the term sheet with 40% dilution, or bootstrap solo?",
+    hs_q_family: "Move back to care for aging parents, or stay in a tier-1 city?",
   },
   zh: {
     ua_signin: "登录",
@@ -155,6 +166,17 @@ const V2_STRINGS = {
     v2_badge: "V2 电影级交互版",
     v2_hero_pick: "3D 场景实时预览",
     v2_v1_link: "经典 V1",
+    v2_sound_on: "音效已开",
+    v2_sound_off: "环境音",
+    v2_sound_aria: "切换环境音乐与交互音效",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "联系邮箱",
+    hs_tag_career: "职业抉择",
+    hs_tag_founder: "创业分岔",
+    hs_tag_family: "家庭羁绊",
+    hs_q_career: "拿海外高薪 Offer，还是留守国内稳定岗位？",
+    hs_q_founder: "接受稀释 40% 的投资条款，还是独自冷启动？",
+    hs_q_family: "回老家照顾日渐年迈的父母，还是留在一线城市？",
   },
   id: {
     ua_signin: "Masuk",
@@ -189,6 +211,17 @@ const V2_STRINGS = {
     v2_badge: "EDISI SINEMA V2",
     v2_hero_pick: "PRATINJAU DIORAMA 3D",
     v2_v1_link: "V1 Klasik",
+    v2_sound_on: "Suara Aktif",
+    v2_sound_off: "Suara",
+    v2_sound_aria: "Aktifkan atau matikan musik suasana",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "Kontak",
+    hs_tag_career: "KARIER",
+    hs_tag_founder: "FOUNDER",
+    hs_tag_family: "KELUARGA",
+    hs_q_career: "Ambil tawaran kerja luar negeri, atau bertahan di peran stabil dekat rumah?",
+    hs_q_founder: "Tanda tangani term sheet dilusi 40%, atau bangun mandiri dari nol?",
+    hs_q_family: "Pulang merawat orang tua yang menua, atau tetap meniti karier di kota besar?",
   },
   vi: {
     ua_signin: "Đăng nhập",
@@ -220,9 +253,245 @@ const V2_STRINGS = {
     ua_quota_left: "còn lại hôm nay",
     ua_sync_cta: "Đăng nhập Tài khoản Unfoldia để đồng bộ lịch sử chơi và hạn mức AI.",
     ua_zhihu_note: "Zhihu không mở OAuth web công khai, nên Unfoldia Account dùng mã Email OTP thân thiện mọi mạng.",
-    v2_badge: "PHIÊN BẢN V2",
+    v2_badge: "PHIÊN BẢN ĐIỆN ẢNH V2",
     v2_hero_pick: "XEM TRƯỚC BỐI CẢNH 3D",
     v2_v1_link: "Bản V1",
+    v2_sound_on: "Âm thanh Bật",
+    v2_sound_off: "Âm thanh",
+    v2_sound_aria: "Bật hoặc tắt nhạc nền không gian",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "Liên hệ",
+    hs_tag_career: "SỰ NGHIỆP",
+    hs_tag_founder: "KHỞI NGHIỆP",
+    hs_tag_family: "GIA ĐÌNH",
+    hs_q_career: "Nhận lời mời làm việc nước ngoài, hay ở lại vị trí ổn định tại quê nhà?",
+    hs_q_founder: "Ký term sheet pha loãng 40% cổ phần, hay tự lực gây dựng từ đầu?",
+    hs_q_family: "Về quê chăm sóc cha mẹ già yếu, hay tiếp tục bám trụ ở thành phố lớn?",
+  },
+  ja: {
+    ua_signin: "ログイン",
+    ua_account: "Unfoldia アカウント",
+    ua_sub: "すべての Unfoldia 製品で共通のアカウント。ログインなしで自由に探索、ログインで記録と AI 枠を同期できます。",
+    ua_tab_code: "メールコード",
+    ua_tab_pw: "パスワード",
+    ua_tab_reg: "新規登録",
+    ua_code_hint: "6桁の認証コードをメールでお送りします。パスワード不要で利用できます。",
+    ua_email_ph: "メールアドレス",
+    ua_ident_ph: "メールまたはユーザー名",
+    ua_handle_ph: "ユーザー名（英数字と _）",
+    ua_pw_ph: "パスワード（8文字以上）",
+    ua_send_code: "6桁コードを送信",
+    ua_verify_btn: "認証してログイン",
+    ua_resend: "コードを再送信",
+    ua_resend_wait: "{s}秒後に再送可能",
+    ua_trust: "この端末を30日間信頼する",
+    ua_back: "別のメールを使う",
+    ua_login_btn: "ログイン",
+    ua_reg_btn: "Unfoldia アカウントを作成",
+    ua_forgot: "パスワードをお忘れですか？",
+    ua_forgot_sent: "登録済みの場合、リセット用リンクを送信しました。",
+    ua_verify_sent: "ログイン前に確認メールのリンクを開いてください。",
+    ua_resend_verify: "確認メールを再送信",
+    ua_or_email: "またはメールで続行",
+    ua_signout: "ログアウト",
+    ua_credits: "クレジット",
+    ua_quota_left: "本日の残り",
+    ua_sync_cta: "Unfoldia アカウントでログインすると、保存した分岐記録と AI 枠を同期できます。",
+    ua_zhihu_note: "Zhihu は一般向け Web OAuth を公開していないため、安定したメール OTP / パスワード認証を採用しています。",
+    v2_badge: "V2 シネマエディション",
+    v2_hero_pick: "3D シーンをプレビュー",
+    v2_v1_link: "クラシック V1",
+    v2_sound_on: "サウンド ON",
+    v2_sound_off: "サウンド",
+    v2_sound_aria: "環境サウンドの切り替え",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "連絡先",
+    hs_tag_career: "キャリア",
+    hs_tag_founder: "起業",
+    hs_tag_family: "家族",
+    hs_q_career: "海外オファーを受けるか、地元の安定した職にとどまるか？",
+    hs_q_founder: "40%希薄化の投資契約に署名するか、独力で立ち上げるか？",
+    hs_q_family: "老いた両親の介護で帰郷するか、大都市に残るか？",
+  },
+  ko: {
+    ua_signin: "로그인",
+    ua_account: "Unfoldia 계정",
+    ua_sub: "모든 Unfoldia 제품 통합 계정. 로그인 없이 자유롭게 탐색하거나 로그인하여 기록과 AI 한도를 동기화하세요.",
+    ua_tab_code: "이메일 코드",
+    ua_tab_pw: "비밀번호",
+    ua_tab_reg: "회원가입",
+    ua_code_hint: "이메일로 6자리 인증 코드를 보내드립니다. 비밀번호 없이 간편하게 로그인하세요.",
+    ua_email_ph: "이메일 주소",
+    ua_ident_ph: "이메일 또는 사용자명",
+    ua_handle_ph: "사용자명 (영문, 숫자, _)",
+    ua_pw_ph: "비밀번호 (8자 이상)",
+    ua_send_code: "6자리 코드 전송",
+    ua_verify_btn: "인증 및 로그인",
+    ua_resend: "새 코드 전송",
+    ua_resend_wait: "{s}초 후 재전송",
+    ua_trust: "30일 동안 이 기기 신뢰",
+    ua_back: "다른 이메일 사용",
+    ua_login_btn: "로그인",
+    ua_reg_btn: "Unfoldia 계정 만들기",
+    ua_forgot: "비밀번호를 잊으셨나요?",
+    ua_forgot_sent: "등록된 이메일이라면 재설정 링크가 전송되었습니다.",
+    ua_verify_sent: "로그인하기 전에 이메일 확인 링크를 열어주세요.",
+    ua_resend_verify: "확인 이메일 재전송",
+    ua_or_email: "또는 이메일로 계속",
+    ua_signout: "로그아웃",
+    ua_credits: "크레딧",
+    ua_quota_left: "오늘 남음",
+    ua_sync_cta: "Unfoldia 계정으로 로그인해 저장된 시나리오와 AI 한도를 동기화하세요.",
+    ua_zhihu_note: "Zhihu 공개 웹 OAuth가 지원되지 않으므로 안정적인 이메일 OTP 및 비밀번호 로그인을 제공합니다.",
+    v2_badge: "V2 시네마 에디션",
+    v2_hero_pick: "3D 디오라마 미리보기",
+    v2_v1_link: "클래식 V1",
+    v2_sound_on: "사운드 켜짐",
+    v2_sound_off: "사운드",
+    v2_sound_aria: "배경 사운드 전환",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "문의",
+    hs_tag_career: "커리어",
+    hs_tag_founder: "창업",
+    hs_tag_family: "가족",
+    hs_q_career: "해외 오퍼를 수락할까, 고향의 안정된 직장에 남을까?",
+    hs_q_founder: "지분 40% 희석 투자 조건에 서명할까, 홀로 자력 성장할까?",
+    hs_q_family: "연로하신 부모님을 돌보러 귀향할까, 대도시에 남을까?",
+  },
+  es: {
+    ua_signin: "Iniciar sesión",
+    ua_account: "Cuenta Unfoldia",
+    ua_sub: "Una sola cuenta para todos los productos de Unfoldia. Explora libremente o inicia sesión para guardar partidas y cuota de IA.",
+    ua_tab_code: "Código Email",
+    ua_tab_pw: "Contraseña",
+    ua_tab_reg: "Registrarse",
+    ua_code_hint: "Enviaremos un código de 6 dígitos a tu correo, sin necesidad de contraseña.",
+    ua_email_ph: "Correo electrónico",
+    ua_ident_ph: "Correo o usuario",
+    ua_handle_ph: "Usuario (letras, números, _)",
+    ua_pw_ph: "Contraseña (8+ caracteres)",
+    ua_send_code: "Enviar código de 6 dígitos",
+    ua_verify_btn: "Verificar y entrar",
+    ua_resend: "Enviar nuevo código",
+    ua_resend_wait: "Reenviar en {s}s",
+    ua_trust: "Confiar en este dispositivo 30 días",
+    ua_back: "Usar otro correo",
+    ua_login_btn: "Iniciar sesión",
+    ua_reg_btn: "Crear Cuenta Unfoldia",
+    ua_forgot: "¿Olvidaste tu contraseña?",
+    ua_forgot_sent: "Si el correo está registrado, enviamos un enlace de recuperación.",
+    ua_verify_sent: "Revisa tu correo para confirmar tu dirección antes de entrar.",
+    ua_resend_verify: "Reenviar correo de confirmación",
+    ua_or_email: "o continuar con correo",
+    ua_signout: "Salir",
+    ua_credits: "créditos",
+    ua_quota_left: "restantes hoy",
+    ua_sync_cta: "Inicia sesión con tu Cuenta Unfoldia para sincronizar tus dilemas y partidas.",
+    ua_zhihu_note: "Zhihu no ofrece OAuth web público, por lo que Cuenta Unfoldia protege tus partidas con código OTP por correo.",
+    v2_badge: "EDICIÓN CINEMA V2",
+    v2_hero_pick: "VISTA PREVIA 3D",
+    v2_v1_link: "V1 Clásico",
+    v2_sound_on: "Sonido Activo",
+    v2_sound_off: "Sonido",
+    v2_sound_aria: "Alternar sonido ambiental",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "Contacto",
+    hs_tag_career: "CARRERA",
+    hs_tag_founder: "FUNDADOR",
+    hs_tag_family: "FAMILIA",
+    hs_q_career: "¿Aceptar la oferta en el extranjero o quedarte en tu puesto estable?",
+    hs_q_founder: "¿Firmar la inversión con 40% de dilución o crecer por cuenta propia?",
+    hs_q_family: "¿Volver para cuidar a tus padres mayores o seguir en la gran ciudad?",
+  },
+  fr: {
+    ua_signin: "Connexion",
+    ua_account: "Compte Unfoldia",
+    ua_sub: "Un seul compte pour tous les produits Unfoldia. Explorez librement ou connectez-vous pour synchroniser vos parcours et quotas IA.",
+    ua_tab_code: "Code Email",
+    ua_tab_pw: "Mot de passe",
+    ua_tab_reg: "S'inscrire",
+    ua_code_hint: "Nous enverrons un code à 6 chiffres par e-mail, sans mot de passe requis.",
+    ua_email_ph: "Adresse e-mail",
+    ua_ident_ph: "E-mail ou identifiant",
+    ua_handle_ph: "Identifiant (lettres, chiffres, _)",
+    ua_pw_ph: "Mot de passe (8+ caractères)",
+    ua_send_code: "Envoyer le code à 6 chiffres",
+    ua_verify_btn: "Vérifier et entrer",
+    ua_resend: "Renvoyer un code",
+    ua_resend_wait: "Renvoyer dans {s}s",
+    ua_trust: "Faire confiance à cet appareil 30 jours",
+    ua_back: "Utiliser un autre e-mail",
+    ua_login_btn: "Se connecter",
+    ua_reg_btn: "Créer un Compte Unfoldia",
+    ua_forgot: "Mot de passe oublié ?",
+    ua_forgot_sent: "Si cet e-mail existe, un lien de réinitialisation a été envoyé.",
+    ua_verify_sent: "Vérifiez votre boîte mail pour confirmer votre adresse.",
+    ua_resend_verify: "Renvoyer l'e-mail de confirmation",
+    ua_or_email: "ou continuer par e-mail",
+    ua_signout: "Déconnexion",
+    ua_credits: "crédits",
+    ua_quota_left: "restants aujourd'hui",
+    ua_sync_cta: "Connectez votre Compte Unfoldia pour synchroniser vos parcours et votre quota IA.",
+    ua_zhihu_note: "Zhihu n'offrant pas d'OAuth web public, le Compte Unfoldia assure vos sauvegardes par code OTP e-mail.",
+    v2_badge: "ÉDITION CINÉMA V2",
+    v2_hero_pick: "APERÇU 3D DU DILEMME",
+    v2_v1_link: "V1 Classique",
+    v2_sound_on: "Son Activé",
+    v2_sound_off: "Son",
+    v2_sound_aria: "Activer ou couper l'ambiance sonore",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "Contact",
+    hs_tag_career: "CARRIÈRE",
+    hs_tag_founder: "FONDATEUR",
+    hs_tag_family: "FAMILLE",
+    hs_q_career: "Accepter l'offre à l'étranger ou garder votre poste stable au pays ?",
+    hs_q_founder: "Signer la levée avec 40 % de dilution ou autofinancer en solo ?",
+    hs_q_family: "Rentrer aider vos parents vieillissants ou rester dans la métropole ?",
+  },
+  de: {
+    ua_signin: "Anmelden",
+    ua_account: "Unfoldia-Konto",
+    ua_sub: "Ein Konto für alle Unfoldia-Produkte. Frei erkunden oder anmelden, um Durchläufe und KI-Kontingent zu synchronisieren.",
+    ua_tab_code: "E-Mail-Code",
+    ua_tab_pw: "Passwort",
+    ua_tab_reg: "Registrieren",
+    ua_code_hint: "Wir senden Ihnen einen 6-stelligen Code per E-Mail, ganz ohne Passwort.",
+    ua_email_ph: "E-Mail-Adresse",
+    ua_ident_ph: "E-Mail oder Benutzername",
+    ua_handle_ph: "Benutzername (Buchstaben, Zahlen, _)",
+    ua_pw_ph: "Passwort (mind. 8 Zeichen)",
+    ua_send_code: "6-stelligen Code senden",
+    ua_verify_btn: "Bestätigen & anmelden",
+    ua_resend: "Neuen Code senden",
+    ua_resend_wait: "Erneut senden in {s}s",
+    ua_trust: "Diesem Gerät 30 Tage vertrauen",
+    ua_back: "Andere E-Mail nutzen",
+    ua_login_btn: "Anmelden",
+    ua_reg_btn: "Unfoldia-Konto erstellen",
+    ua_forgot: "Passwort vergessen?",
+    ua_forgot_sent: "Falls registriert, wurde ein Link zum Zurücksetzen gesendet.",
+    ua_verify_sent: "Bitte bestätigen Sie Ihre E-Mail-Adresse vor der Anmeldung.",
+    ua_resend_verify: "Bestätigungs-E-Mail erneut senden",
+    ua_or_email: "oder mit E-Mail fortfahren",
+    ua_signout: "Abmelden",
+    ua_credits: "Credits",
+    ua_quota_left: "heute übrig",
+    ua_sync_cta: "Melden Sie sich mit Ihrem Unfoldia-Konto an, um gespeicherte Entscheidungen zu synchronisieren.",
+    ua_zhihu_note: "Da Zhihu kein öffentliches Web-OAuth anbietet, schützt das Unfoldia-Konto Ihre Spielstände per E-Mail-OTP.",
+    v2_badge: "V2 CINEMA EDITION",
+    v2_hero_pick: "3D-SZENEN-VORSCHAU",
+    v2_v1_link: "Klassisch V1",
+    v2_sound_on: "Ton An",
+    v2_sound_off: "Ton",
+    v2_sound_aria: "Umgebungsklang umschalten",
+    v2_brand_line: "What If? by Unfoldia Lab · unfoldialab.com",
+    v2_contact_lbl: "Kontakt",
+    hs_tag_career: "KARRIERE",
+    hs_tag_founder: "GRÜNDER",
+    hs_tag_family: "FAMILIE",
+    hs_q_career: "Das Auslandsangebot annehmen oder in der vertrauten Rolle vor Ort bleiben?",
+    hs_q_founder: "Term Sheet mit 40 % Verwässerung unterschreiben oder solo aufbauen?",
+    hs_q_family: "Zur Pflege der alternden Eltern zurückziehen oder in der Metropole bleiben?",
   },
 };
 
@@ -255,11 +524,12 @@ function app() {
     customPath: { open: false, origin: "road", stage: "compose", input: "", followUpQuestion: "", followUpAnswer: "", busy: false, err: "", suggestedPivot: "", eligibility: null, generated: null },
     contrib: { runId: "", step: "rating", realityMatch: "", hasPersonalExperience: "", perspectiveType: "personal_experience", consentScope: "anonymous_review", expanded: false, diffTags: [], diffNote: "", actual: "", followUpAnswer: "", needsFollowUp: false, includeTags: [], includeNote: "", optionalContext: { timePeriod: "", financialRange: "", roleIndustry: "", responsibilities: "" }, attributionMode: "anonymous", pseudonym: "", visibilityIntent: "submit_for_review", busy: false, err: "", result: null },
     scenarioUpdates: {},
+    soundOn: false,
     heroShowcaseIdx: 0,
     heroShowcases: [
-      { id: "career", zone: "horizon_overlook", mood: "dawn", tag: "CAREER", q_en: "Take the overseas offer, or stay in your hometown role?", q_zh: "拿海外高薪 Offer，还是留守国内稳定岗位？" },
-      { id: "startup", zone: "boardroom", mood: "dusk", tag: "FOUNDER", q_en: "Sign the term sheet with 40% dilution, or bootstrap solo?", q_zh: "接受稀释 40% 的投资条款，还是独自冷启动？" },
-      { id: "aging_parents", zone: "hearth", mood: "cinematic", tag: "FAMILY", q_en: "Move back to care for aging parents, or stay in tier-1 city?", q_zh: "回老家照顾日渐年迈的父母，还是留在一线城市？" },
+      { id: "career", zone: "horizon_overlook", mood: "dawn", tagKey: "hs_tag_career", qKey: "hs_q_career", tag: "CAREER", q_en: "Take the overseas offer, or stay in your hometown role?", q_zh: "拿海外高薪 Offer，还是留守国内稳定岗位？" },
+      { id: "startup", zone: "boardroom", mood: "dusk", tagKey: "hs_tag_founder", qKey: "hs_q_founder", tag: "FOUNDER", q_en: "Sign the term sheet with 40% dilution, or bootstrap solo?", q_zh: "接受稀释 40% 的投资条款，还是独自冷启动？" },
+      { id: "aging_parents", zone: "hearth", mood: "cinematic", tagKey: "hs_tag_family", qKey: "hs_q_family", tag: "FAMILY", q_en: "Move back to care for aging parents, or stay in tier-1 city?", q_zh: "回老家照顾日渐年迈的父母，还是留在一线城市？" },
     ],
     ua: {
       open: false, tab: "code", step: "form", ident: "", email: "", handle: "", password: "",
@@ -271,6 +541,7 @@ function app() {
     async init() {
       try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
       this.has3d = !!(window.WhatIfWorld3D && window.WhatIfWorld3D.available());
+      this.soundOn = Boolean(window.WhatIfAudioV2 && window.WhatIfAudioV2.isEnabled());
       this.load();
       this.loadAuthSession();
       this.loadZhihuOAuthSession();
@@ -311,9 +582,25 @@ function app() {
         });
       }
     },
+    toggleSound() {
+      if (!window.WhatIfAudioV2) return;
+      this.soundOn = window.WhatIfAudioV2.toggle();
+    },
+    heroShowcaseTag(hs) {
+      if (!hs) return "";
+      return hs.tagKey ? this.vt(hs.tagKey) : (hs.tag || "");
+    },
+    heroShowcaseQuestion(hs) {
+      if (!hs) return "";
+      return hs.qKey ? this.vt(hs.qKey) : (this.lang === "zh" ? hs.q_zh : hs.q_en);
+    },
     selectHeroShowcase(idx) {
       this.heroShowcaseIdx = idx;
       const item = this.heroShowcases[idx];
+      if (window.WhatIfAudioV2) {
+        window.WhatIfAudioV2.hoverChoice(idx);
+        if (item && item.mood) window.WhatIfAudioV2.setMood(item.mood);
+      }
       if (_worldHero) {
         if (_worldHero.lookAtPath) _worldHero.lookAtPath(idx);
         if (item && _worldHero.switchHeroShowcase) _worldHero.switchHeroShowcase(item.zone, item.mood);
@@ -724,6 +1011,7 @@ function app() {
         if (name === "home") {
           const el = document.getElementById("hero3d");
           if (el) _worldHero = window.WhatIfWorld3D.mountHero(el, { onContextLost: () => { this.has3d = false; } });
+          if (window.WhatIfAudioV2) window.WhatIfAudioV2.setMood("dawn");
         } else if (name === "play" && this.hasRun) {
           const el = document.getElementById("play3d");
           if (el) {
@@ -743,6 +1031,7 @@ function app() {
             const norm = window.WhatIfWorld3D.normalizeSceneSpec
               ? window.WhatIfWorld3D.normalizeSceneSpec(raw, this.kase, ev)
               : raw;
+            if (window.WhatIfAudioV2) window.WhatIfAudioV2.setMood(norm.mood);
             _worldPlay = window.WhatIfWorld3D.mountPlay(
               el, norm.zone, norm.action, norm.mood, norm.actorMode, norm.prop,
               {
@@ -770,6 +1059,7 @@ function app() {
     heroLook(idx) { if (_worldHero) _worldHero.lookAtPath(idx); },
     onHoverChoice(c, idx) {
       this.hoverChoice = c;
+      if (c && window.WhatIfAudioV2) window.WhatIfAudioV2.hoverChoice(idx);
       if (!_worldPlay) return;
       if (!c) { _worldPlay.preview("", 1, { choice: null }); return; }
       const ds = Object.values(c.deltas || {}).filter(Boolean);
@@ -2195,7 +2485,7 @@ function app() {
           remains: this.t("share_card_remains"),
           snap: this.t("share_card_snap"),
           cta: this.t("share_card_cta"),
-          powered: this.t("share_card_powered"),
+          powered: this.vt("v2_brand_line"),
         },
         metrics,
         shareUrl,
@@ -2948,6 +3238,10 @@ function app() {
       const norm = (window.WhatIfWorld3D && window.WhatIfWorld3D.normalizeSceneSpec)
         ? window.WhatIfWorld3D.normalizeSceneSpec(rawScene, k, nextEv || ev)
         : rawScene;
+      if (window.WhatIfAudioV2) {
+        window.WhatIfAudioV2.commitChoice((h && h.outcomeBand) || c.band || "moderate");
+        window.WhatIfAudioV2.setMood(norm.mood);
+      }
       if (_worldPlay) {
         const choiceRows = this.availableChoiceRows ? this.availableChoiceRows() : [];
         const choiceIdx = choiceRows.findIndex((r) => r && r.choice && r.choice.id === cid);
@@ -3031,6 +3325,7 @@ function app() {
       if (this.run.status === "ended") {
         this.breather = null;
         this.triggerReceiptReveal();
+        if (window.WhatIfAudioV2) window.WhatIfAudioV2.printReceipt();
         if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass", { isEnding: true, band: "high" });
         if (this.kase.custom && this.ai.v7 && !this.run.conclusion) this.loadConclusion();
       } else {
@@ -3059,6 +3354,7 @@ function app() {
           const normTurn = window.WhatIfWorld3D && window.WhatIfWorld3D.normalizeSceneSpec
             ? window.WhatIfWorld3D.normalizeSceneSpec(rawTurn, this.kase, curEv)
             : rawTurn;
+          if (window.WhatIfAudioV2) window.WhatIfAudioV2.sceneTransition(normTurn.mood);
           _worldPlay.syncTurn(normTurn, {
             turnIndex: (this.run.history || []).length,
             chapterChanged,
@@ -3084,6 +3380,7 @@ function app() {
       this.beat = null; this.breather = null; this.hoverChoice = null; this.more = false; this.walking = false; this.cardDrawer = ""; this.timelineOpen = false;
       this.resetPlayCardScroll();
       this.triggerReceiptReveal();
+      if (window.WhatIfAudioV2) window.WhatIfAudioV2.printReceipt();
       if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass", { isEnding: true, band: "high" });
       if (this.kase.custom && this.ai.v7 && !ended.conclusion) this.loadConclusion();
     },

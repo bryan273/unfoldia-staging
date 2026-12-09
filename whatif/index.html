@@ -22,22 +22,24 @@
     history.replaceState(null, "", location.pathname + "/" + location.search + location.hash);
   }
 </script>
-<link rel="stylesheet" href="static/fonts.css?v=bcccd62da3">
-<link rel="stylesheet" href="static/art.css?v=bcccd62da3">
-<link rel="stylesheet" href="static/game.css?v=bcccd62da3">
-<link rel="stylesheet" href="static/v2.css?v=bcccd62da3">
-<script src="static/vendor/three.min.js?v=bcccd62da3"></script>
-<script src="static/engine.js?v=bcccd62da3"></script>
-<script src="static/art.js?v=bcccd62da3"></script>
-<script src="static/world3d-v2.js?v=bcccd62da3"></script>
-<script src="static/viz.js?v=bcccd62da3"></script>
-<script src="static/story.js?v=bcccd62da3"></script>
-<script src="static/i18n4.js?v=bcccd62da3"></script>
-<script src="static/share.js?v=bcccd62da3"></script>
-<script src="static/auth-v2.js?v=bcccd62da3"></script>
-<script>window.WHATIF_V = "bcccd62da3"; window.WHATIF_AI = window.WHATIF_AI || "";</script>
-<script src="static/game-v2.js?v=bcccd62da3"></script>
-<script defer src="static/vendor/alpine.min.js?v=bcccd62da3"></script>
+<link rel="stylesheet" href="static/fonts.css?v=c8fe848840">
+<link rel="stylesheet" href="static/art.css?v=c8fe848840">
+<link rel="stylesheet" href="static/game.css?v=c8fe848840">
+<link rel="stylesheet" href="static/v2.css?v=c8fe848840">
+<script src="static/vendor/three.min.js?v=c8fe848840"></script>
+<script src="static/vendor/GLTFLoader.js?v=c8fe848840"></script>
+<script src="static/engine.js?v=c8fe848840"></script>
+<script src="static/art.js?v=c8fe848840"></script>
+<script src="static/world3d-v2.js?v=c8fe848840"></script>
+<script src="static/audio-v2.js?v=c8fe848840"></script>
+<script src="static/viz.js?v=c8fe848840"></script>
+<script src="static/story.js?v=c8fe848840"></script>
+<script src="static/i18n4.js?v=c8fe848840"></script>
+<script src="static/share-v2.js?v=c8fe848840"></script>
+<script src="static/auth-v2.js?v=c8fe848840"></script>
+<script>window.WHATIF_V = "c8fe848840"; window.WHATIF_AI = window.WHATIF_AI || "";</script>
+<script src="static/game-v2.js?v=c8fe848840"></script>
+<script defer src="static/vendor/alpine.min.js?v=c8fe848840"></script>
 </head>
 <body x-data="app()" :class="'r-'+route.name">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,6 +75,10 @@
         <span x-text="t('nav_my')"></span>
         <span class="nav-badge" x-show="myCount() > 0" x-text="myCount()"></span>
       </a>
+      <button type="button" class="v2-sound-btn" :class="{on: soundOn}" @click="toggleSound()" :aria-pressed="soundOn" :aria-label="vt('v2_sound_aria')" :title="vt('v2_sound_aria')" data-wi-sound-btn>
+        <span class="v2-sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span x-text="soundOn ? vt('v2_sound_on') : vt('v2_sound_off')"></span>
+      </button>
       <template x-if="!ua.user">
         <button type="button" class="v2-ua-btn" @click="openUaModal(); menu=false" data-wi-signin-btn>
           <span class="v2-ua-dot" aria-hidden="true"></span>
@@ -132,10 +138,10 @@
         <p class="v2-hero-dock-kicker"><span class="tp-live"></span><span x-text="vt('v2_hero_pick')"></span></p>
         <div class="v2-hero-pills">
           <template x-for="(hs, hsi) in heroShowcases" :key="hs.id">
-            <button type="button" class="v2-hero-pill" :class="{on: heroShowcaseIdx===hsi}" @click="selectHeroShowcase(hsi)" x-text="hs.tag"></button>
+            <button type="button" class="v2-hero-pill" :class="{on: heroShowcaseIdx===hsi}" @click="selectHeroShowcase(hsi)" x-text="heroShowcaseTag(hs)"></button>
           </template>
         </div>
-        <p class="v2-hero-dock-q" x-text="lang==='zh' ? heroShowcases[heroShowcaseIdx].q_zh : heroShowcases[heroShowcaseIdx].q_en"></p>
+        <p class="v2-hero-dock-q" x-text="heroShowcaseQuestion(heroShowcases[heroShowcaseIdx])"></p>
         <div class="v2-hero-dock-foot">
           <span class="mono" x-text="t('title_ex_price')"></span>
           <a class="v2-hero-dock-go" :href="'#/scenario/' + heroShowcases[heroShowcaseIdx].id" x-text="t('title_cta_enter') + ' →'"></a>
@@ -2546,7 +2552,7 @@
       </div>
     </template>
   </div>
-  <a class="play-studio-pill" href="https://unfoldialab.com" target="_blank" rel="noopener noreferrer"><img class="unf-badge-img unf-badge-sm" src="static/img/unfoldia-prism-mark-64.png" onerror="this.onerror=null;this.src='img/unfoldia-prism-mark-64.png'" alt="" width="14" height="14" aria-hidden="true"><span x-text="t('attr_powered_joint')"></span></a>
+  <a class="play-studio-pill" href="https://unfoldialab.com" target="_blank" rel="noopener noreferrer"><img class="unf-badge-img unf-badge-sm" src="static/img/unfoldia-prism-mark-64.png" onerror="this.onerror=null;this.src='img/unfoldia-prism-mark-64.png'" alt="" width="14" height="14" aria-hidden="true"><span x-text="vt('v2_brand_line')"></span></a>
 
   <!-- Scenario Analyst Drawer -->
   <template x-if="ask.open">
@@ -3116,6 +3122,10 @@
     <p x-text="t('about_team_studio')"></p>
     <p class="muted small" x-text="t('about_team_collab')"></p>
     <p class="muted small" x-text="t('made')"></p>
+    <p class="small" style="margin:10px 0 0">
+      <strong x-text="vt('v2_brand_line')"></strong> ·
+      <a class="v2-contact-link" href="mailto:whatif@unfoldialab.com">whatif@unfoldialab.com</a>
+    </p>
   </div>
 </section>
 </template>
@@ -3662,10 +3672,10 @@
         <span class="kicker" style="margin:0 0 4px" x-text="t('foot_info_h')"></span>
         <a href="#/about" x-text="t('about')"></a>
         <a href="v1/" x-text="vt('v2_v1_link')"></a>
+        <a class="v2-contact-link" href="mailto:whatif@unfoldialab.com"><span x-text="vt('v2_contact_lbl') + ': '"></span>whatif@unfoldialab.com</a>
         <a class="studio-foot" href="https://unfoldialab.com" target="_blank" rel="noopener noreferrer">
-          <span class="powered-lbl">Powered by</span>
           <img class="unf-badge-img" src="static/img/unfoldia-prism-mark-64.png" onerror="this.onerror=null;this.src='img/unfoldia-prism-mark-64.png'" alt="" width="18" height="18" aria-hidden="true">
-          <b>Unfoldia Lab</b> · unfoldialab.com
+          <span x-text="vt('v2_brand_line')"></span>
         </a>
       </div>
     </div>
