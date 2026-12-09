@@ -5,10 +5,21 @@ const CASE_IDS = ["career", "startup", "masters"];
 const STORE = "wi5";
 const _qApi = (() => {
   try {
+    if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return "";
     const u = new URLSearchParams(location.search).get("api") || "";
     return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/whatif-ai)?\/?$/.test(u) ? u.replace(/\/$/, "") : "";
   } catch (e) { return ""; }
 })();
+function safeHref(raw) {
+  try {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    const u = new URL(s);
+    return (u.protocol === "https:" || u.protocol === "http:") ? s : "";
+  } catch (e) {
+    return "";
+  }
+}
 const AI_URL = (_qApi || (window.WHATIF_AI && window.WHATIF_AI !== "none" ? window.WHATIF_AI : "") || "https://wzdkroxbfrlqijbeiwpk.supabase.co/functions/v1/whatif-ai").replace(/\/$/, "");
 const REGION = "forceFunctionRegion=ap-southeast-1";
 const OAUTH_REGION = "forceFunctionRegion=ap-northeast-1";
@@ -258,6 +269,7 @@ function app() {
     },
 
     async init() {
+      try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
       this.has3d = !!(window.WhatIfWorld3D && window.WhatIfWorld3D.available());
       this.load();
       this.loadAuthSession();
@@ -1052,6 +1064,7 @@ function app() {
     },
 
     // ---------- v11 Admin Login, Telemetry & Users Console (#/admin) ----------
+    safeHref(raw) { return safeHref(raw); },
     async adminLoginSubmit() {
       this.adm.loginBusy = true; this.adm.loginErr = "";
       try {
@@ -1062,7 +1075,7 @@ function app() {
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok || !j.token) throw new Error(j.error || "Invalid admin credentials");
         this.adm.token = j.token; this.adm.authed = true; this.adm.pass = "";
-        try { localStorage.setItem("wi_adm_tok", j.token); } catch (e) { /* blocked */ }
+        try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
         try { sessionStorage.setItem("wi_adm_tok", j.token); } catch (e) { /* blocked */ }
         await this.loadAdmin();
       } catch (e) { this.adm.loginErr = String(e.message || e); }
@@ -1075,7 +1088,7 @@ function app() {
     },
     async loadAdmin() {
       if (!this.adm.token) {
-        try { this.adm.token = localStorage.getItem("wi_adm_tok") || sessionStorage.getItem("wi_adm_tok") || ""; } catch (e) { /* blocked */ }
+        try { this.adm.token = sessionStorage.getItem("wi_adm_tok") || ""; } catch (e) { /* blocked */ }
       }
       if (!this.adm.token) { this.adm.authed = false; this.adm.loading = false; return; }
       this.adm.loading = true; this.adm.err = "";
@@ -1140,10 +1153,10 @@ function app() {
     zhihuRedirectUri() {
       try {
         const org = String(location.origin || "");
-        if (/getunfoldia\.com$/i.test(location.hostname || "")) return "https://getunfoldia.com/whatif/";
+        if (/(getunfoldia|unfoldialab)\.com$/i.test(location.hostname || "")) return "https://unfoldialab.com/whatif/";
         if (/^https?:\/\//i.test(org)) return org + (location.pathname || "/");
       } catch (e) { /* sandbox */ }
-      return "https://getunfoldia.com/whatif/";
+      return "https://unfoldialab.com/whatif/";
     },
     zhihuDisplayName() {
       const p = this.zhAuth && this.zhAuth.profile;
@@ -1171,21 +1184,26 @@ function app() {
         this.zhAuth.signals = parsed.signals || null;
         this.zhAuth.isAdmin = Boolean(parsed.isAdmin);
         if (!this.adm.token) {
-          this.adm.token = String(parsed.adminToken || localStorage.getItem("wi_adm_tok") || sessionStorage.getItem("wi_adm_tok") || "");
+          let sessAdm = "";
+          try {
+            const sRaw = sessionStorage.getItem("wi_zh_oauth") || "";
+            const sParsed = sRaw ? JSON.parse(sRaw) : null;
+            sessAdm = (sParsed && sParsed.adminToken) || sessionStorage.getItem("wi_adm_tok") || "";
+          } catch (e) { sessAdm = ""; }
+          this.adm.token = String(sessAdm || "");
         }
       } catch (e) { /* storage blocked */ }
     },
     persistZhihuOAuthSession() {
-      const payload = JSON.stringify({
+      const base = {
         sessionToken: this.zhAuth.sessionToken,
         expiresAt: this.zhAuth.expiresAt,
         profile: this.zhAuth.profile || {},
         signals: this.zhAuth.signals || null,
         isAdmin: Boolean(this.zhAuth.isAdmin),
-        adminToken: this.adm.token || "",
-      });
-      try { sessionStorage.setItem("wi_zh_oauth", payload); } catch (e) { /* blocked */ }
-      try { localStorage.setItem("wi_zh_oauth", payload); } catch (e) { /* blocked */ }
+      };
+      try { sessionStorage.setItem("wi_zh_oauth", JSON.stringify(Object.assign({}, base, { adminToken: this.adm.token || "" }))); } catch (e) { /* blocked */ }
+      try { localStorage.setItem("wi_zh_oauth", JSON.stringify(base)); } catch (e) { /* blocked */ }
     },
     signOutZhihu() {
       const wasZhAdmin = Boolean(this.zhAuth.isAdmin);
@@ -1325,16 +1343,23 @@ function app() {
         } finally { clearTimeout(tm); }
         const j = r ? await r.json().catch(() => ({})) : {};
         if (r && r.ok && j && j.ok && j.authorize_url) {
+          let authUrl = "";
           try {
-            sessionStorage.setItem("wi_zh_oauth_pending", JSON.stringify({
-              hash: location.hash || "#/",
-              redirectUri: j.redirect_uri || redirectUri,
-              state: j.state || "",
-              at: Date.now(),
-            }));
-          } catch (e) { /* blocked */ }
-          window.location.assign(j.authorize_url);
-          return;
+            const parsedAuth = new URL(String(j.authorize_url));
+            if (parsedAuth.protocol === "https:") authUrl = parsedAuth.href;
+          } catch (e) { authUrl = ""; }
+          if (authUrl) {
+            try {
+              sessionStorage.setItem("wi_zh_oauth_pending", JSON.stringify({
+                hash: location.hash || "#/",
+                redirectUri: j.redirect_uri || redirectUri,
+                state: j.state || "",
+                at: Date.now(),
+              }));
+            } catch (e) { /* blocked */ }
+            window.location.assign(authUrl);
+            return;
+          }
         }
         if ((r && r.status === 503) || (j && j.error === "ZHIHU_OAUTH_NOT_CONFIGURED")) {
           this.zhAuth.oauthUnavailable = true;
@@ -1382,7 +1407,7 @@ function app() {
         } catch (e) { /* non-fatal */ }
       };
 
-      if (!code) {
+      if (!code || !pending || !pending.state || !state || pending.state !== state) {
         cleanCallbackUrl();
         this.zhAuth.oauthFailed = true;
         this.zhAuth.err = this.t("zh_oauth_denied_err");
@@ -1440,7 +1465,7 @@ function app() {
           this.zhAuth.isAdmin = Boolean(j.is_admin && j.admin_token);
           if (this.zhAuth.isAdmin) {
             this.adm.token = String(j.admin_token);
-            try { localStorage.setItem("wi_adm_tok", this.adm.token); } catch (e) { /* blocked */ }
+            try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
             try { sessionStorage.setItem("wi_adm_tok", this.adm.token); } catch (e) { /* blocked */ }
           }
           try { sessionStorage.removeItem("wi_zh_guest"); } catch (e) { /* blocked */ }
@@ -2134,8 +2159,8 @@ function app() {
       const road = r ? this.pathOf(r) : null;
       const L = k.custom ? k.lang : this.lang;
       const shareUrl = (k.custom && k.visibility === "public")
-        ? `https://getunfoldia.com/whatif/#/public/${k.id}`
-        : (k.custom ? "https://getunfoldia.com/whatif/" : `https://getunfoldia.com/whatif/#/scenario/${k.id}`);
+        ? `https://unfoldialab.com/whatif/#/public/${k.id}`
+        : (k.custom ? "https://unfoldialab.com/whatif/" : `https://unfoldialab.com/whatif/#/scenario/${k.id}`);
       const metrics = (k.indicators || []).slice(0, 5).map((ind) => ({
         id: ind.id, label: ind.label || ind.id, value: r ? (r.vars[ind.id] ?? 50) : (ind.start ?? 50),
       }));
@@ -2183,8 +2208,8 @@ function app() {
       const k = this.caseById(this.share.caseId);
       if (k && k.custom) {
         this.share.opts.shareUrl = k.visibility === "public"
-          ? `https://getunfoldia.com/whatif/#/public/${k.id}`
-          : "https://getunfoldia.com/whatif/";
+          ? `https://unfoldialab.com/whatif/#/public/${k.id}`
+          : "https://unfoldialab.com/whatif/";
       }
       const { dataUrl } = window.WhatIfShare.renderCard(this.share.opts);
       this.share.dataUrl = dataUrl;

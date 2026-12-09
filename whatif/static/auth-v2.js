@@ -36,10 +36,11 @@
 
   function writeCookie(name, val) {
     try {
+      const sec = location.protocol === "https:" ? "; Secure" : "";
       if (val) {
-        document.cookie = name + "=" + encodeURIComponent(val) + "; path=/; max-age=2592000; SameSite=Lax";
+        document.cookie = name + "=" + encodeURIComponent(val) + "; path=/; max-age=2592000; SameSite=Lax" + sec;
       } else {
-        document.cookie = name + "=; path=/; max-age=0; SameSite=Lax";
+        document.cookie = name + "=; path=/; max-age=0; SameSite=Lax" + sec;
       }
     } catch (e) { /* blocked */ }
   }

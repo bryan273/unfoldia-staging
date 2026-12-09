@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FAF7F1">
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>WHAT IF V2 | Every Choice Has a Price.</title>
 <meta name="description" content="Experience the possibilities. Understand the trade-offs. Discover what you're willing to lose.">
 <meta property="og:title" content="WHAT IF V2 | Every Choice Has a Price.">
@@ -21,22 +22,22 @@
     history.replaceState(null, "", location.pathname + "/" + location.search + location.hash);
   }
 </script>
-<link rel="stylesheet" href="static/fonts.css?v=57500c0039">
-<link rel="stylesheet" href="static/art.css?v=57500c0039">
-<link rel="stylesheet" href="static/game.css?v=57500c0039">
-<link rel="stylesheet" href="static/v2.css?v=57500c0039">
-<script src="static/vendor/three.min.js?v=57500c0039"></script>
-<script src="static/engine.js?v=57500c0039"></script>
-<script src="static/art.js?v=57500c0039"></script>
-<script src="static/world3d-v2.js?v=57500c0039"></script>
-<script src="static/viz.js?v=57500c0039"></script>
-<script src="static/story.js?v=57500c0039"></script>
-<script src="static/i18n4.js?v=57500c0039"></script>
-<script src="static/share.js?v=57500c0039"></script>
-<script src="static/auth-v2.js?v=57500c0039"></script>
-<script>window.WHATIF_V = "57500c0039"; window.WHATIF_AI = window.WHATIF_AI || "";</script>
-<script src="static/game-v2.js?v=57500c0039"></script>
-<script defer src="static/vendor/alpine.min.js?v=57500c0039"></script>
+<link rel="stylesheet" href="static/fonts.css?v=bcccd62da3">
+<link rel="stylesheet" href="static/art.css?v=bcccd62da3">
+<link rel="stylesheet" href="static/game.css?v=bcccd62da3">
+<link rel="stylesheet" href="static/v2.css?v=bcccd62da3">
+<script src="static/vendor/three.min.js?v=bcccd62da3"></script>
+<script src="static/engine.js?v=bcccd62da3"></script>
+<script src="static/art.js?v=bcccd62da3"></script>
+<script src="static/world3d-v2.js?v=bcccd62da3"></script>
+<script src="static/viz.js?v=bcccd62da3"></script>
+<script src="static/story.js?v=bcccd62da3"></script>
+<script src="static/i18n4.js?v=bcccd62da3"></script>
+<script src="static/share.js?v=bcccd62da3"></script>
+<script src="static/auth-v2.js?v=bcccd62da3"></script>
+<script>window.WHATIF_V = "bcccd62da3"; window.WHATIF_AI = window.WHATIF_AI || "";</script>
+<script src="static/game-v2.js?v=bcccd62da3"></script>
+<script defer src="static/vendor/alpine.min.js?v=bcccd62da3"></script>
 </head>
 <body x-data="app()" :class="'r-'+route.name">
 <a class="skip" href="#main">Skip to content</a>
@@ -462,7 +463,7 @@
                     <span x-text="h.ask"></span>
                     <span class="level-go" x-text="t('hot_play') + ' →'"></span>
                   </button>
-                  <a class="hot-topic" :href="h.url" target="_blank" rel="noopener noreferrer"><span x-text="lang==='zh' ? h.topic : (h.topic_local || h.topic)"></span> ↗</a>
+                  <a class="hot-topic" :href="safeHref(h.url)" target="_blank" rel="noopener noreferrer"><span x-text="lang==='zh' ? h.topic : (h.topic_local || h.topic)"></span> ↗</a>
                 </article>
               </template>
             </div>
@@ -1283,7 +1284,7 @@
               <div x-show="x.context"><strong x-text="t('context')+': '"></strong><span x-text="x.context"></span></div>
               <div x-show="x.limit"><strong x-text="t('limits')+': '"></strong><span x-text="x.limit"></span></div>
             </div>
-            <a class="zh-src" :href="x.url" target="_blank" rel="noopener noreferrer">
+            <a class="zh-src" :href="safeHref(x.url)" target="_blank" rel="noopener noreferrer">
               <span class="zh-title" x-text="lang==='zh' ? x.title : (x.title_local || x.claim || x.title)"></span>
               <span class="muted small" x-text="[x.author, x.votes ? x.votes+' ▲' : '', t('view_original')+' ↗'].filter(Boolean).join(' · ')"></span>
             </a>
@@ -1324,7 +1325,7 @@
             </div>
             <p class="vquote" x-show="e.excerpt" lang="zh-CN" x-text="e.excerpt"></p>
             <template x-if="e.source_url">
-              <a class="vsrc" :href="e.source_url" target="_blank" rel="noopener noreferrer">
+              <a class="vsrc" :href="safeHref(e.source_url)" target="_blank" rel="noopener noreferrer">
                 <span class="zh-title" lang="zh-CN" x-text="e.source_title"></span>
                 <span class="muted small" x-text="[e.author_name, e.published_at, t('view_original')+' ↗'].filter(Boolean).join(' · ')"></span>
               </a>
@@ -2035,7 +2036,7 @@
                   <p class="zp-detail" x-show="expPost['b'+zi]" x-text="zp.detail"></p>
                   <div class="zp-foot">
                     <button type="button" class="link-btn" x-show="zp.detail && zp.detail !== zp.claim" @click="togglePost('b'+zi)" x-text="expPost['b'+zi] ? t('hide_summary') : t('read_summary')"></button>
-                    <a :href="zp.url" target="_blank" rel="noopener noreferrer" x-text="(zp.author||'Zhihu')+' · '+t('view_original')+' ↗'"></a>
+                    <a :href="safeHref(zp.url)" target="_blank" rel="noopener noreferrer" x-text="(zp.author||'Zhihu')+' · '+t('view_original')+' ↗'"></a>
                   </div>
                 </div>
               </template>
@@ -2545,7 +2546,7 @@
       </div>
     </template>
   </div>
-  <a class="play-studio-pill" href="https://getunfoldia.com" target="_blank" rel="noopener"><span x-text="t('attr_powered_joint')"></span></a>
+  <a class="play-studio-pill" href="https://unfoldialab.com" target="_blank" rel="noopener noreferrer"><img class="unf-badge-img unf-badge-sm" src="static/img/unfoldia-prism-mark-64.png" onerror="this.onerror=null;this.src='img/unfoldia-prism-mark-64.png'" alt="" width="14" height="14" aria-hidden="true"><span x-text="t('attr_powered_joint')"></span></a>
 
   <!-- Scenario Analyst Drawer -->
   <template x-if="ask.open">
@@ -2572,7 +2573,7 @@
                 <div class="ask-cites">
                   <span class="muted small" x-text="t('ask_cited_h') + ':'"></span>
                   <template x-for="(cs, csi) in m.citedSources" :key="'acs'+csi">
-                    <a class="ask-cite-link" :href="cs.url" target="_blank" rel="noopener noreferrer" x-text="(cs.author || 'Zhihu') + ': ' + cs.title + ' ↗'"></a>
+                    <a class="ask-cite-link" :href="safeHref(cs.url)" target="_blank" rel="noopener noreferrer" x-text="(cs.author || 'Zhihu') + ': ' + cs.title + ' ↗'"></a>
                   </template>
                 </div>
               </template>
@@ -3360,7 +3361,7 @@
     <div class="modal-card v2-ua-modal" role="dialog" aria-modal="true" data-wi-auth-modal>
       <div class="v2-ua-head">
         <div>
-          <p class="kicker" style="margin:0 0 2px">UNFOLDIA</p>
+          <p class="kicker" style="margin:0 0 2px;display:inline-flex;align-items:center;gap:6px"><img class="unf-badge-img unf-badge-sm" src="static/img/unfoldia-prism-mark-64.png" onerror="this.onerror=null;this.src='img/unfoldia-prism-mark-64.png'" alt="" width="14" height="14" aria-hidden="true"><span>UNFOLDIA LAB</span></p>
           <h2 class="v2-ua-title" x-text="vt('ua_account')"></h2>
         </div>
         <button type="button" class="x" @click="closeUaModal()" aria-label="Close">×</button>
@@ -3595,7 +3596,7 @@
                 <div>
                   <strong x-text="zp.claim"></strong>
                   <div class="small muted" x-show="zp.context" x-text="zp.context"></div>
-                  <a class="ask-cite-link" x-show="zp.url" :href="zp.url" target="_blank" rel="noopener noreferrer" x-text="(zp.author || 'Zhihu') + ' · ' + t('view_original') + ' ↗'"></a>
+                  <a class="ask-cite-link" x-show="safeHref(zp.url)" :href="safeHref(zp.url)" target="_blank" rel="noopener noreferrer" x-text="(zp.author || 'Zhihu') + ' · ' + t('view_original') + ' ↗'"></a>
                 </div>
               </div>
             </template>
@@ -3661,10 +3662,10 @@
         <span class="kicker" style="margin:0 0 4px" x-text="t('foot_info_h')"></span>
         <a href="#/about" x-text="t('about')"></a>
         <a href="v1/" x-text="vt('v2_v1_link')"></a>
-        <a class="studio-foot" href="https://getunfoldia.com" target="_blank" rel="noopener">
+        <a class="studio-foot" href="https://unfoldialab.com" target="_blank" rel="noopener noreferrer">
           <span class="powered-lbl">Powered by</span>
-          <span class="unf-badge-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4.2 3.2v5.4a3.8 3.8 0 0 0 7.6 0V3.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-          <b>Unfoldia Lab</b> · getunfoldia.com
+          <img class="unf-badge-img" src="static/img/unfoldia-prism-mark-64.png" onerror="this.onerror=null;this.src='img/unfoldia-prism-mark-64.png'" alt="" width="18" height="18" aria-hidden="true">
+          <b>Unfoldia Lab</b> · unfoldialab.com
         </a>
       </div>
     </div>

@@ -421,16 +421,20 @@
   function charPortrait(spec, opts) {
     opts = opts || {};
     spec = spec || {};
-    const size = opts.size || 52;
+    const size = Number.isFinite(Number(opts.size)) && Number(opts.size) > 0 ? Number(opts.size) : 52;
     const face = spec.face || {};
     const hair = spec.hair || {};
     const outfit = spec.outfit || {};
-    const skin = face.skinTone || "#ECC7AA";
-    const hairCol = spec.ageGroup === "elder" ? "#D6CABD" : (hair.color || "#231E29");
-    const coatHex = typeof outfit.primary === "number" ? ("#" + outfit.primary.toString(16).padStart(6, "0")) : (outfit.primary || "#5B5EA6");
-    const secHex = typeof outfit.secondary === "number" ? ("#" + outfit.secondary.toString(16).padStart(6, "0")) : (outfit.secondary || "#FAF7F1");
-    const accHex = typeof outfit.accent === "number" ? ("#" + outfit.accent.toString(16).padStart(6, "0")) : (outfit.accent || "#E8A78F");
-    const irisHex = face.eyeColor || "#231E29";
+    const safeHex = (v, fb) => {
+      const s = typeof v === "number" ? ("#" + (v >>> 0).toString(16).padStart(6, "0").slice(-6)) : String(v || "").trim();
+      return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : fb;
+    };
+    const skin = safeHex(face.skinTone, "#ECC7AA");
+    const hairCol = spec.ageGroup === "elder" ? "#D6CABD" : safeHex(hair.color, "#231E29");
+    const coatHex = safeHex(outfit.primary, "#5B5EA6");
+    const secHex = safeHex(outfit.secondary, "#FAF7F1");
+    const accHex = safeHex(outfit.accent, "#E8A78F");
+    const irisHex = safeHex(face.eyeColor, "#231E29");
     const acc = new Set(spec.accessories || []);
     const rx = face.shape === "angular" ? 13 : face.shape === "round" ? 16 : 14.5;
     const ry = face.shape === "round" ? 15 : 17;
