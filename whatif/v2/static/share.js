@@ -526,7 +526,7 @@
     roundRect(ctx, 116, fy, W - 232, 134, 22);
     ctx.fill();
 
-    const shareUrl = opts.shareUrl || "https://getunfoldia.com/whatif/";
+    const shareUrl = opts.shareUrl || "https://unfoldialab.com/whatif/";
     drawQrBadge(ctx, W - 116 - 116, fy + 21, 92, shareUrl);
 
     ctx.fillStyle = "#E8C69B";
@@ -569,7 +569,7 @@
 
   function buildZhihuPost(opts, mode) {
     opts = opts || {};
-    const url = opts.shareUrl || "https://getunfoldia.com/whatif/";
+    const url = opts.shareUrl || "https://unfoldialab.com/whatif/";
     const lang = opts.lang || "zh";
     const title = cleanShareStr(opts.caseTitle || "");
     const head = cleanShareStr(opts.headline || opts.endTitle || "");
