@@ -17,13 +17,7 @@
 
   const REALM_KEYS = ["plaza", "atelier", "forge", "shrine", "sanctuary"];
 
-  function available() {
-    if (!window.THREE) return false;
-    try {
-      const c = document.createElement("canvas");
-      return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
-    } catch (e) { return false; }
-  }
+  function available() { return window.WIStage.available(); }
   function reducedMotion() {
     try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
   }
@@ -43,20 +37,6 @@
     });
   }
   // Soft gradient environment so chrome, brass and glossy ceramics reflect a bright dreamlike sky instead of black.
-  function applyEnv(renderer, scene, colors) {
-    try {
-      const pm = new THREE.PMREMGenerator(renderer);
-      const es = new THREE.Scene();
-      es.add(skyDome([colors[0], colors[1], colors[2], "#FFFFFF"]));
-      const lightBox = new THREE.Mesh(new THREE.BoxGeometry(30, 4, 30), new THREE.MeshBasicMaterial({ color: "#FFFFFF", side: THREE.DoubleSide }));
-      lightBox.position.y = 60; es.add(lightBox);
-      const tex = pm.fromScene(es, 0.03, 0.1, 400).texture; // far must exceed the 180u sky sphere
-      scene.environment = tex;
-      es.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
-      pm.dispose();
-      return tex;
-    } catch (e) { return null; }
-  }
   const col = (h) => new THREE.Color(h);
 
   // ---------- Shared stage core ----------
@@ -68,12 +48,12 @@
     const lowp = lowPower();
     const renderer = new THREE.WebGLRenderer({ antialias: !lowp, alpha: !!opts.alpha, powerPreference: "high-performance" });
     const qa = (() => { try { return !!navigator.webdriver || /[?&]qa=1\b/.test(location.search); } catch (e) { return false; } })();
-    renderer.setPixelRatio(qa ? 0.75 : lowp ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(qa ? 0.75 : lowp ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(w, h, false);
     if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = opts.exposure || 0.98;
-    renderer.shadowMap.enabled = !lowp && opts.shadows !== false;
+    renderer.shadowMap.enabled = false;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     Object.assign(renderer.domElement.style, { width: "100%", height: "100%", display: "block" });
     renderer.domElement.setAttribute("aria-hidden", "true");
@@ -84,9 +64,16 @@
     const camera = new THREE.PerspectiveCamera(opts.fov || 42, w / h, 0.1, 400);
     const frameFns = [];
     const pickables = [];
+    function addHitbox(group, w, h, d, y) {
+      const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+      box.position.y = y;
+      group.add(box);
+      pickables.push(box);
+    }
     const clock = new THREE.Clock();
     const reduced = reducedMotion();
-    let raf = 0, disposed = false, visible = true;
+    let disposed = false;
 
     const onResize = () => {
       if (disposed) return;
@@ -99,8 +86,6 @@
     };
     let ro = null;
     if (window.ResizeObserver) { ro = new ResizeObserver(onResize); ro.observe(el); } else window.addEventListener("resize", onResize);
-    const onVis = () => { visible = !document.hidden; };
-    document.addEventListener("visibilitychange", onVis);
     const onLost = (e) => { e.preventDefault(); if (opts.onContextLost) opts.onContextLost(); };
     renderer.domElement.addEventListener("webglcontextlost", onLost);
 
@@ -113,10 +98,17 @@
       const r = renderer.domElement.getBoundingClientRect();
       ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
       ray.setFromCamera(ndc, camera);
-      const hit = ray.intersectObjects(pickables, true)[0];
+      const hit = ray.intersectObjects(pickables, false)[0];
       return hit ? findPick(hit.object) : null;
     };
-    const onMove = (ev) => {
+    let pointerDirty = false, lastPick = -Infinity;
+    const pointer = { clientX: 0, clientY: 0 };
+    const onMove = ev => {
+      pointer.clientX = ev.clientX;
+      pointer.clientY = ev.clientY;
+      pointerDirty = true;
+    };
+    const updateHover = (ev) => {
       const p = pickAt(ev);
       if (p !== hoverObj) {
         hoverObj = p;
@@ -129,14 +121,17 @@
     renderer.domElement.addEventListener("click", onClick);
 
     let tamed = false;
-    const loop = () => {
+    const loop = (now) => {
       if (disposed) return;
-      raf = requestAnimationFrame(loop);
-      if (!visible) return;
+      if (pointerDirty && now - lastPick >= 50) {
+        pointerDirty = false;
+        lastPick = now;
+        updateHover(pointer);
+      }
       if (!tamed) {
         tamed = true;
         if (lowp) tameMaterials(scene);
-        if (opts.env !== false && !scene.environment) applyEnv(renderer, scene, opts.envColors || ["#BFD4F5", "#FFE9EF", "#FFF6E8"]);
+        if (opts.env !== false && !scene.environment) scene.environment = WIStage.environment(opts.envColors || ["#BFD4F5", "#FFE9EF", "#FFF6E8"]);
         // Env light is a reflection layer, not extra fill: keep colors saturated instead of washed out.
         scene.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach((m) => { if (m && "envMapIntensity" in m && !m.userData.wiEnvSet) { m.envMapIntensity = m.metalness > 0.5 ? 1 : 0.35; m.userData.wiEnvSet = true; } }); });
       }
@@ -145,17 +140,16 @@
       for (const fn of frameFns) fn(dt, reduced ? 0 : t, reduced);
       renderer.render(scene, camera);
     };
-    raf = requestAnimationFrame(loop);
+    const stop = WIStage.animate(el, clock, loop);
 
     return {
-      el, renderer, scene, camera, pickables, reduced, clock, lowp, isDisposed: () => disposed,
+      el, renderer, scene, camera, addHitbox, reduced, clock, lowp, isDisposed: () => disposed,
       size: () => ({ w, h }),
       onFrame(fn) { frameFns.push(fn); },
       dispose() {
         disposed = true;
-        cancelAnimationFrame(raf);
+        stop();
         if (ro) ro.disconnect(); else window.removeEventListener("resize", onResize);
-        document.removeEventListener("visibilitychange", onVis);
         renderer.domElement.removeEventListener("webglcontextlost", onLost);
         renderer.domElement.removeEventListener("pointermove", onMove);
         renderer.domElement.removeEventListener("click", onClick);
@@ -168,6 +162,7 @@
         });
         if (scene.environment) scene.environment.dispose();
         renderer.dispose();
+        renderer.forceContextLoss();
         if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
       },
     };
@@ -511,7 +506,7 @@
       g.add(frame);
       g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
       scene.add(g);
-      S.pickables.push(g);
+      S.addHitbox(g, 1.8, 3.2, 0.6, 1.5);
       doors.push({ g, pivot, spot, glowPlane });
     }
     authoredKit(S, "doors_threshold", root => {
@@ -620,7 +615,7 @@
     for (let i = 0; i < 6; i++) { const c = cloud(0.9 + Math.random() * 0.8, i % 2 ? "#FFFFFF" : "#FFF1F4"); c.position.set((Math.random() - 0.5) * 34, -2.6 - Math.random() * 2, -8 - Math.random() * 14); scene.add(c); }
     const pts = particles(220, [26, 9, 14, -1], ["#F5D77E", "#F3B9A9", "#A99BE8", "#77D5DE", "#FFFFFF"], 0.08, { additive: true });
     scene.add(pts);
-    S.pickables.push(w1, w2);
+    [w1, w2].forEach(g => S.addHitbox(g, 4.6, 3.6, 3.4, 0.6));
     authoredKit(S, "hub_two_worlds", root => {
       const model = root.clone(true);
       const anchors = [model.getObjectByName("World01_Time_Island"), model.getObjectByName("World02_Dream_Island")];
@@ -711,7 +706,7 @@
         const echo = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.03, 8, 48), new THREE.MeshBasicMaterial({ color: "#789ACB" })); echo.rotation.x = Math.PI / 2; echo.position.y = 1.2; echo.userData.pulse = true; g.add(echo);
       }
       const beacon = lightBeam(L.color, 6, 0.6); beacon.position.y = 3; g.add(beacon); g.userData.beacon = beacon;
-      scene.add(g); groups[key] = g; S.pickables.push(g);
+      scene.add(g); groups[key] = g; S.addHitbox(g, 3, 2.8, 2.8, 0.6);
     });
     if (window.WhatIfAssetsV2) {
       window.WhatIfAssetsV2.ready().then(() => window.WhatIfAssetsV2.loadEnv("w2_dream_realm_hub", 4.6)).then((env) => {
@@ -802,7 +797,7 @@
       p.userData.pick = i;
       const kit = genreKit(s.genre, 0.42); kit.position.set(0, -1.05, 0.5); p.add(kit); p.userData.kit = kit;
       const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.05, 0.22, 32), new THREE.MeshStandardMaterial({ color: "#FFF6EC", roughness: 0.3 })); ped.position.y = -1.22; p.add(ped);
-      scene.add(p); S.pickables.push(p);
+      scene.add(p); S.addHitbox(p, 2.4, 2.6, 0.7, 0);
       return p;
     });
     authoredKit(S, "w2_genre_portals_kit", root => {

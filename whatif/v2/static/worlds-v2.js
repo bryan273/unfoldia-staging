@@ -61,10 +61,61 @@
       },
 
       // ---------- lifecycle ----------
+      coverFor(key) {
+        const story = key?.startsWith("custom_") && DE().getStory(this.w2.dl.st, key);
+        return REG().coverFor(story?.genre || key);
+      },
+      cgFor(key) { return REG().cgFor(key); },
+      realmVibe(key) {
+        return {realistic:"Everyday lives and turning points", fantasy:"Floating islands and ancient magic",
+          lifestyle:"Slow summers by the sea", romance:"Late nights and unexpected company",
+          historical:"Palace intrigue and hidden letters", scifi:"A signal beyond the clouds",
+          scratch:"Build a world from a blank page", surprise:"Let chance choose your setting"}[key];
+      },
+      openTutorial() { window.WhatIfTutorialV2.open(this.lang); },
+      previewFx(choice) {
+        return Object.entries(choice.fx || {}).map(([id, stats]) =>
+          (this.dlStory().cast.find(n => n.id === id)?.name || id) + ": " +
+          Object.entries(stats).map(([k,v]) => k + " " + (v > 0 ? "+" : "") + v).join(", ")
+        ).join(" · ");
+      },
+      buyPreview() {
+        const r = this.dlRun();
+        if (!r.previewPaid && !DE().debit(this.w2.dl.wallet, 1, "Butterfly Effect Preview")) return;
+        r.previewPaid = true;
+        r.previewOn = !r.previewOn;
+        DE().saveState(this.w2.dl.st);
+      },
+      rewindTo(i) {
+        const run = this.dlRun(), point = run.checkpoints[i];
+        const cost = window.WhatIfAccountPricingV2.state().plan === "free" ? 1 : 0;
+        if (!point || !confirm("Rewind for " + cost + " Coins?")) return;
+        if (cost && !DE().debit(this.w2.dl.wallet, cost, "Destiny Rewind")) return;
+        Object.assign(run, JSON.parse(JSON.stringify(point)), {status:"playing", endingId:""});
+        run.journal.length = point.journalLength;
+        run.checkpoints.splice(i);
+        this.w2.dl.play.drawer = "";
+        DE().saveState(this.w2.dl.st);
+      },
       w2Init() {
+        window.addEventListener("wi:account-change", () => { this.w2.dl.wallet = DE().loadWallet(); });
+        window.addEventListener("wi:preference", e => {
+          if (e.detail.key === "battery") { this.w2Dispose(); this.w2Mount(); }
+          if (e.detail.key === "sound") this.soundOn = window.WhatIfAudioV2.isEnabled();
+        });
+        const refreshPause = () => {
+          window.__WI_3D_PAUSED = Boolean(this.w2.dl.play.drawer || this.w2.dl.play.confirm);
+          window.wiRefresh3dPause?.();
+        };
+        if (this.$watch) {
+          this.$watch("ua.user", () => window.WhatIfAccountPricingV2.balance());
+          this.$watch("w2.dl.play.drawer", refreshPause);
+          this.$watch("w2.dl.play.confirm", refreshPause);
+        }
         if (DE()) {
           this.w2.dl.st = DE().loadState();
           this.w2.dl.wallet = DE().loadWallet();
+          window.WhatIfAccountPricingV2.balance();
         }
         if (typeof window.addEventListener === "function") window.addEventListener("keydown", (e) => this.w2Key(e));
       },
@@ -94,10 +145,12 @@
         this.w2Mount();
       },
       w2Dispose() {
+        this.w2.dl.play.drawer = "";
+        this.w2.dl.play.confirm = null;
         if (_s3d) { try { _s3d.dispose(); } catch (e) { /* already gone */ } _s3d = null; }
         if (this.w2.dl.play._autoTm) { clearInterval(this.w2.dl.play._autoTm); this.w2.dl.play._autoTm = null; this.w2.dl.play.auto = false; }
       },
-      w2Can3d() { return this.has3d && !!window.Dreamlife3D && window.Dreamlife3D.available(); },
+      w2Can3d() { return localStorage.getItem("wi_v2_3d_off") !== "1" && this.has3d && !!window.Dreamlife3D && window.Dreamlife3D.available(); },
       w2Mount() {
         const n = this.route.name, id = this.route.id;
         if (window.WhatIfAudioV2 && ["world1", "dreamlife"].includes(n))
@@ -106,6 +159,7 @@
           if (_s3d || this.route.name !== n || this.route.id !== id) return;
           const lost = () => { this.has3d = false; };
           const D3 = window.Dreamlife3D;
+          if (n === "dreamlife" && id === "character") return;
           if (!this.w2Can3d()) return;
           const el = (x) => document.getElementById(x);
           if (n === "intro" && el("doors3d")) {
@@ -119,13 +173,12 @@
             _s3d = D3.mountRealm(el("realm3d"), { focus: this.w2.dl.realmFocus, onSelect: (k) => { this.w2.dl.realmFocus = k; }, onContextLost: lost });
           } else if (n === "dreamlife" && id === "library" && el("portals3d")) {
             _s3d = D3.mountPortals(el("portals3d"), { stories: this.dlStories(), genres: DD().GENRES, active: this.w2.dl.libIdx, onSelect: (i) => { this.w2.dl.libIdx = i; }, onEnter: (i) => this.libEnter(i), onContextLost: lost });
-          } else if (n === "dreamlife" && id === "character" && el("avatar3d")) {
-            _s3d = D3.mountAvatar(el("avatar3d"), { look: this.chDraft().look, characterId: this.chArt(this.chDraft()), onContextLost: lost });
           } else if (n === "dreamlife" && id === "play" && el("story3d")) {
             const s = this.dlStory();
             const reg = REG();
             const overlay = !!(reg && reg.backgroundFor(s ? s.genre : ""));
-            if (s) _s3d = D3.mountStoryStage(el("story3d"), { genre: s.genre, stage: this.dlStage(s), overlay, onContextLost: lost });
+            el("story3d").classList.toggle("ambient-particles", overlay);
+            if (s && !overlay) _s3d = D3.mountStoryStage(el("story3d"), { genre: s.genre, stage: this.dlStage(s), overlay, onContextLost: lost });
           }
         };
         if (this.$nextTick) this.$nextTick(() => { go(); setTimeout(go, 30); });
@@ -248,10 +301,9 @@
         return c.artVariantId || "";
       },
       dlPortrait(look, expr, label, charId, glow) {
-        const reg = REG();
-        const img = reg && charId ? reg.portraitFor(typeof charId === "string" ? charId : this.chArt(charId), expr, charId.palette) : "";
-        if (img) return `<img class="dl-portrait-img" src="${esc(img)}" alt="${esc(label || "")}" loading="lazy">`;
-        return ART() ? ART().portrait(look || {}, { expression: expr || "neutral", label: label || "", glow }) : "";
+        return window.WhatIfChar2D.renderHtml(look || {}, {
+          expression: expr, label, glow, charId: typeof charId === "string" ? charId : charId?.artVariantId
+        });
       },
       dlEnter() {
         const id = this.route.id;
@@ -301,6 +353,15 @@
       },
       chSet(k, v) {
         const d = this.chDraft();
+        if (k === "outfit" && window.WhatIfChar2D.WARDROBES.includes(v) && !this.w2.dl.st.unlockedWardrobes.includes(v)) {
+          if (!window.WhatIfAccountPricingV2.state().wardrobes.includes(v) && (!confirm("Unlock this wardrobe for 2 Coins?") || !DE().debit(this.w2.dl.wallet, 2, v))) return;
+          this.w2.dl.st.unlockedWardrobes.push(v);
+          DE().saveState(this.w2.dl.st);
+        }
+        if (k === "hairStyle" || k === "silhouette") {
+          d.artVariantId = "protagonist_" + v[0];
+          d.look = {...d.look, silhouette: v, bodyType: v};
+        }
         d.customLook = true;
         d.look = Object.assign({}, d.look, { [k]: v });
         if (_s3d && _s3d.setLook) _s3d.setLook(d.look, this.chArt(d));
@@ -333,18 +394,12 @@
         if (_s3d && _s3d.setLook) _s3d.setLook(c.look, this.chArt(c));
       },
       chOptions(kind) {
-        const A = ART();
-        if (!A) return [];
-        return { skin: Object.keys(A.SKIN_TONES), hairStyle: A.HAIR_STYLES, hairColor: Object.keys(A.HAIR_COLORS), eyeColor: Object.keys(A.EYE_COLORS), eyeShape: ["round", "soft", "sharp"], outfit: A.OUTFITS, accessory: A.ACCESSORIES }[kind] || [];
+        if (kind === "hairStyle") return ["feminine", "masculine", "neutral"];
+        if (kind === "eyeShape") return [];
+        return window.WhatIfChar2D.OPTIONS[kind] || [];
       },
       chSwatch(kind, v) {
-        const A = ART();
-        if (!A) return "#ccc";
-        if (kind === "skin") return A.SKIN_TONES[v].base;
-        if (kind === "hairColor") return A.HAIR_COLORS[v][1];
-        if (kind === "eyeColor") return A.EYE_COLORS[v][1];
-        if (kind === "outfit") return A.OUTFIT_COLORS[v][0];
-        return "";
+        return window.WhatIfChar2D.SWATCHES[kind]?.[v] || "#fff";
       },
 
       // ---------- Create My Dreamlife ----------
@@ -487,7 +542,7 @@
         const p = this.w2.dl.play;
         p.auto = !p.auto;
         if (p._autoTm) { clearInterval(p._autoTm); p._autoTm = null; }
-        if (p.auto) p._autoTm = setInterval(() => { if (this.dlAtChoices()) return; this.dlAdvance(); }, 2600);
+        if (p.auto) p._autoTm = setInterval(() => { if (this.dlAtChoices()) return; this.dlAdvance(); }, ({slow:3800,fast:1500})[localStorage.getItem("wi_v2_speed")] || 2600);
       },
       dlSave() {
         DE().saveState(this.w2.dl.st);
@@ -528,7 +583,7 @@
       dlCancel() { this.w2.dl.play.confirm = null; },
       cfCost() { const c = this.w2.dl.play.confirm; return c ? c.cost || 0 : 0; },
       cfTitle() { const c = this.w2.dl.play.confirm; return c ? c.title || "" : ""; },
-      dlTopUp() { DE().sandboxTopUp(this.w2.dl.wallet); this.w2.dl.play.rev++; },
+      dlTopUp() { DE().sandboxTopUp(this.w2.dl.wallet, 25); this.w2.dl.play.rev++; },
       dlEnding() { const s = this.dlStory(), r = this.dlRun(); return s && r && r.status === "ended" ? (s.endings || []).find((e) => e.id === r.endingId) || null : null; },
       dlRel() {
         const s = this.dlStory(), r = this.dlRun();
@@ -537,7 +592,7 @@
       },
       dlSecretKnown(rel) {
         const r = this.dlRun();
-        return !!(r && (r.status === "ended" || (rel.trust || 0) >= 30));
+        return !!(r && (rel.secretKnown || r.status === "ended" || (rel.trust || 0) >= 30));
       },
       dlStatPct(v) { return Math.max(0, Math.min(100, Math.round(((v || 0) + 20) / 80 * 100))); },
       dlPct() { const s = this.dlStory(), r = this.dlRun(); return s && r ? DE().progressOf(s, r) : 0; },
@@ -558,7 +613,7 @@
       walletDaily() {
         if (DE() && DE().claimDaily(this.w2.dl.wallet)) this.w2.dl.play.rev++;
       },
-      walletTopUp() { DE().sandboxTopUp(this.w2.dl.wallet); this.w2.dl.play.rev++; },
+      walletTopUp() { DE().sandboxTopUp(this.w2.dl.wallet, 25); this.w2.dl.play.rev++; },
       walletDailyAvail() { return !!(DE() && this.w2.dl.wallet && DE().dailyAvailable(this.w2.dl.wallet)); },
       fmtTs(ts) { try { return new Date(ts).toLocaleString(this.lang === "zh" ? "zh-CN" : this.lang); } catch (e) { return ""; } },
       dlMyRuns() {

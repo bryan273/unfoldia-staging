@@ -14,9 +14,9 @@
   const STATE_KEY = "wi_v2_dreamlife";
   const WALLET_KEY = "wi_v2_wallet";
   const STARTER_COINS = 120;
-  const DAILY_COINS = 40;
+  const DAILY_COINS = 15;
   const TOPUP_COINS = 100;
-  const GENERATION_COST = 40;
+  const GENERATION_COST = 5;
   const STATS = ["trust", "affection", "tension", "respect"];
 
   const D = () => window.DreamlifeData || { STORIES: [], GENRES: {}, ARCHETYPES: [] };
@@ -35,6 +35,13 @@
   function loadState() {
     const s = safeGet(STATE_KEY) || {};
     const characters = Array.isArray(s.characters) ? s.characters : [];
+    for (const story of D().STORIES) {
+      if (story.legacyId && s.runs?.[story.legacyId] && !s.runs[story.id]) {
+        s.runs[story.id] = s.runs[story.legacyId];
+        s.runs[story.id].storyId = story.id;
+        delete s.runs[story.legacyId];
+      }
+    }
     const protagonists = Object.values(s.runs || {}).map(run => run?.protagonist);
     for (const c of characters.concat(protagonists)) {
       if (!c || c.artVariantId) continue;
@@ -44,6 +51,8 @@
       c.palette = preset?.palette || "base";
     }
     return {
+      unlockedCgs: Array.isArray(s.unlockedCgs) ? s.unlockedCgs : [],
+      unlockedWardrobes: Array.isArray(s.unlockedWardrobes) ? s.unlockedWardrobes : [],
       characters,
       activeCharId: s.activeCharId || "",
       runs: s.runs && typeof s.runs === "object" ? s.runs : {},
@@ -65,6 +74,7 @@
   }
   function saveWallet(w) { safeSet(WALLET_KEY, w); }
   function credit(w, amount, type, label) {
+    if (type === "daily") w.freeBalance = (w.freeBalance || 0) + amount;
     w.balance += amount;
     w.ledger.unshift({ ts: now(), type, amount, label, balanceAfter: w.balance });
     if (w.ledger.length > 80) w.ledger.length = 80;
@@ -74,6 +84,7 @@
   function canAfford(w, cost) { return (w.balance || 0) >= (cost || 0); }
   function debit(w, cost, label) {
     if (!canAfford(w, cost)) return false;
+    w.freeBalance = Math.max(0, (w.freeBalance || 0) - cost);
     w.balance -= cost;
     w.ledger.unshift({ ts: now(), type: "spend", amount: -cost, label, balanceAfter: w.balance });
     if (w.ledger.length > 80) w.ledger.length = 80;
@@ -87,7 +98,7 @@
     credit(w, DAILY_COINS, "daily", "Daily sandbox bonus");
     return true;
   }
-  function sandboxTopUp(w) { return credit(w, TOPUP_COINS, "topup", "Sandbox top-up (free preview)"); }
+  function sandboxTopUp(w, amount = TOPUP_COINS) { return credit(w, amount, "topup", "Sandbox top-up (free preview)"); }
 
   // ---------- Characters ----------
   function newCharacter(seedLook) {
@@ -114,7 +125,7 @@
   function allStories(st) {
     return D().STORIES.concat(Object.values((st && st.custom) || {}));
   }
-  function getStory(st, id) { return allStories(st).find((s) => s.id === id) || null; }
+  function getStory(st, id) { return allStories(st).find((s) => s.id === id || s.legacyId === id) || null; }
   function genreOf(story) { return (D().GENRES[story && story.genre]) || D().GENRES.fantasy || {}; }
 
   function stageOf(rel) {
@@ -139,7 +150,7 @@
     const run = {
       id: uid("run"), storyId: story.id, sceneId: story.start, beatIdx: 0, chapter: 1,
       protagonist: { id: ch.id, name: (opts.name || ch.name || "Rin").slice(0, 24), pronouns: ch.pronouns, look: Object.assign({}, ch.look), artVariantId: ch.artVariantId, palette: ch.palette, customLook: ch.customLook, archetype: ch.archetype },
-      rel, flags: [], clues: [], journal: [], purchases: [], twist: null, status: "playing", endingId: "",
+      checkpoints: [], rel, flags: [], clues: [], journal: [], purchases: [], twist: null, status: "playing", endingId: "",
       seed: opts.seed || uid("seed"), startedAt: now(), updatedAt: now(),
     };
     st.runs[story.id] = run;
@@ -220,6 +231,11 @@
     run.beatIdx = 0;
     const sc = sceneOf(story, run);
     if (!sc) return;
+    if (sc.premiumScene && (sc.unlocksCg || sc.revealsSecret)) {
+      const id = sc.unlocksCg || "cg_" + (story.custom ? ({school:"sakura_rooftop", romance:"twilight_florist", fantasy:"floating_ruins", scifi:"sky_harbor", historical:"jade_pavilion", lifestyle:"cliffside_summer"}[story.genre] || "sakura_rooftop") : story.id);
+      if (!st.unlockedCgs.includes(id)) st.unlockedCgs.push(id);
+      if (run.rel[sc.revealsSecret]) run.rel[sc.revealsSecret].secretKnown = true;
+    }
     if (sc.ending) {
       const end = resolveEnding(story, run);
       run.status = "ended";
@@ -245,6 +261,13 @@
   function choose(st, story, run, choice) {
     if (!choice || run.status !== "playing") return false;
     if (choice.premium && run.purchases.indexOf(run.sceneId + ":" + choice.idx) < 0) return false;
+    run.checkpoints ||= [];
+    run.checkpoints.push(JSON.parse(JSON.stringify({
+      sceneId: run.sceneId, chapter: run.chapter, title: sceneOf(story, run).title,
+      rel: run.rel, flags: run.flags, clues: run.clues, beatIdx: run.beatIdx,
+      twist: run.twist, journalLength: run.journal.length
+    })));
+    if (run.checkpoints.length > 20) run.checkpoints.shift();
     applyFx(story, run, choice.fx);
     if (choice.flag && run.flags.indexOf(choice.flag) < 0) run.flags.push(choice.flag);
     if (choice.clue && run.clues.indexOf(choice.clue) < 0) run.clues.push(choice.clue);
@@ -402,8 +425,8 @@
     const pick = (arr) => arr[Math.floor(r() * arr.length) % arr.length];
     const opener = pick(["The first thing you notice is the light.", "Nobody here expected you, and it shows.", "You arrive with one bag and too many questions.", "It starts, as these things do, with a door left open."]);
     const id = "custom_" + hash(seed).toString(36);
-    return {
-      id, custom: true, sandbox: true, genre: vs.genre, chapters: 4, minutes: 10,
+    const story = {
+      id, custom: true, sandbox: true, genre: vs.genre, chapters: 6, minutes: 18,
       title: bible.title, tagline: bible.logline, premise: bible.logline,
       bible, visualSystem: vs, cast: npcs, start: "s1",
       scenes: {
@@ -426,7 +449,7 @@
             { text: `Side with ${a.name}`, to: "bb", fx: { [a.id]: { trust: 8 }, [b.id]: { tension: 6 } }, flag: "side_a" },
             { text: `Side with ${b.name}`, to: "bb", fx: { [b.id]: { trust: 8 }, [a.id]: { tension: 6 } }, flag: "side_b" },
             { text: "Look for a third way", to: "bb", fx: { [a.id]: { respect: 6 }, [b.id]: { respect: 6 } }, flag: "third" },
-            { text: `Premium scene: a quiet moment with ${a.name}`, to: "p1", cost: 20, premium: true, fx: { [a.id]: { affection: 10, trust: 6 } } },
+            { text: `Premium scene: a quiet moment with ${a.name}`, to: "p1", cost: 3, premium: true, fx: { [a.id]: { affection: 10, trust: 6 } } },
           ] },
         p1: { chapter: 2, title: `Private Scene: ${a.name}`, setting: bible.setting, premiumScene: true,
           beats: [{ who: a.id, expr: "blush", text: `Nobody asks me how I am. You did. That is... unexpected.` }],
@@ -437,7 +460,7 @@
           choices: [
             { text: "Choose the people over the prize", to: "end", fx: { [a.id]: { trust: 8 }, [b.id]: { trust: 8 } }, flag: "people" },
             { text: "Choose your own freedom", to: "end", fx: { [a.id]: { respect: 6 } }, flag: "freedom" },
-            { text: "Premium expression: a grand gesture everyone remembers", to: "end", cost: 30, premium: true, fx: { [a.id]: { affection: 12 }, [b.id]: { respect: 10 } }, flag: "grand" },
+            { text: "Premium expression: a grand gesture everyone remembers", to: "end", cost: 3, premium: true, fx: { [a.id]: { affection: 12 }, [b.id]: { respect: 10 } }, flag: "grand" },
           ] },
         end: { ending: true },
       },
@@ -450,6 +473,53 @@
       createdAt: now(),
       protagonistId: protagonist && protagonist.id,
     };
+    const episodes = [
+      ["The unopened letter", "A folded letter catches beneath the door.", "I recognize that handwriting.", "Somebody meant us to find it.", "The envelope bears yesterday's date.", "Open it here. I want a witness.", "Inside is a map with one unmarked street."],
+      ["A line on the map", "Rain has blurred the last turn.", "This street used to have a different name.", "What did people call it?", "A shopkeeper draws a little bird in the margin.", "Follow the bird. The old signs still have it.", "At the corner, a brass bird swings above a shutter."],
+      ["After closing", "A chair holds the shutter open.", "Someone left in a hurry.", "Or wanted to come back.", "A ledger lies open beside two cold cups.", "Look at the dates before you blame anyone.", "One entry is dated tomorrow."],
+      ["Tomorrow's debt", "The page names a debt nobody remembers.", "That signature is mine.", "Do you remember signing?", "A thumbprint smears the wet ink.", "I remember what I wanted to protect.", "Outside, a bicycle bell rings twice."],
+      ["The messenger", "A cyclist waits under the awning.", "They sent me for the ledger.", "Who sent you?", "The cyclist unfolds a photograph of the shop.", "Look in the window. See who is missing?", "A familiar face is cut out of the print."],
+      ["Negative space", "Light shines through the missing face.", "Someone wanted to be forgotten.", "Maybe someone needed to disappear.", "The cyclist slides a key across the counter.", "You can still ask them yourself.", "Across the street a lamp switches on."],
+      ["A light upstairs", "The key fits a narrow blue door.", "I thought this room was empty.", "Listen. Someone is upstairs.", "A floorboard creaks above the landing.", "Come up, but leave the ledger there.", "You set the book down and climb."],
+      ["An open window", "The window looks out over the whole street.", "I kept the duplicates. Every single page.", "Then everyone can see what happened.", "A stack of carbon copies flutters in the breeze.", "What happens after that is up to you.", "You carry the pages back into the light."]
+    ];
+    story.scenes.bb.then = "extra0";
+    episodes.forEach(([title,...lines], i) => {
+      story.scenes["extra"+i] = {title, chapter: 3 + Math.floor(i/3), setting:bible.setting,
+        beats:lines.map((text,j) => ({text,who:["narrator",a.id,"you","narrator",b.id,"narrator"][j]})),
+        choices:[{text:"Share what you noticed",fx:{[a.id]:{trust:2}},to:i===7?"s4":"extra"+(i+1)},
+          {text:"Keep the detail to yourself",fx:{[a.id]:{tension:2}},to:i===7?"s4":"extra"+(i+1)}]};
+    });
+    story.scenes.s4.chapter = 6;
+    story.scenes.p1.revealsSecret = a.id;
+    const addDialogue = (scene, lines) => {
+      for (const [who, text] of lines) scene.beats.push({who, text});
+    };
+    addDialogue(story.scenes.s1, [
+      ["narrator", "A bell rings inside the empty shop."], [a.id, "That bell should be disconnected."],
+      ["you", "Then someone wants us to hear it."], ["narrator", "A shadow moves behind the frosted glass."]
+    ]);
+    addDialogue(story.scenes.s2, [
+      [b.id, "The last person who tried that left town."], ["you", "Did they leave anything behind?"],
+      ["narrator", "Two people reach for the same envelope."], [a.id, "Decide whose hand you trust."]
+    ]);
+    addDialogue(story.scenes.s4, [
+      [b.id, "If we publish these, everyone will know."], [a.id, "Including the people who signed in confidence."],
+      ["you", "We could give them back their own pages."], ["narrator", "A breeze lifts a loose corner of the stack."],
+      [b.id, "The courier is downstairs. Decide what goes in the bag."]
+    ]);
+    addDialogue(story.scenes.p1, [
+      ["narrator", "Behind the shop a little lamp glows over a workbench."], [a.id, "I wrote the first entry here."],
+      ["you", "Before anyone asked you to?"], [a.id, "Before I understood who might read it."],
+      ["narrator", "A scrap of carbon paper still clings to the wood."], [a.id, a.secret],
+      ["you", "Do you want me to keep that to myself?"], [a.id, "For tonight. Tomorrow, ask me again."],
+      ["narrator", "For a moment neither of you reaches to put out the lamp."]
+    ]);
+    for (const twist of twists) addDialogue(twist, [
+      ["you", "When did you know?"], [a.id, "Just before the bell."],
+      ["narrator", "Across the square a shutter rattles closed."], [b.id, "We should go before the rain."]
+    ]);
+    return story;
   }
 
   /** Continuity validation for AI or sandbox chapters. Returns list of problems. */

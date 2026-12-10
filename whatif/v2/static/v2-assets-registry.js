@@ -1,3 +1,10 @@
+window.WI_V2_ASSET_BYTES = Object.assign({
+  "assets3d/v2/doors_threshold.glb": 430404,
+  "assets3d/v2/w1_past_bloom.glb": 447424,
+  "assets3d/v2/w1_present_vivid.glb": 440664,
+  "assets3d/v2/w2_dream_realm_hub.glb": 459432,
+  "assets3d/v2/w2_genre_portals_kit.glb": 448136
+}, window.WI_V2_ASSET_BYTES);
 /* What If? V2 - Asset Manifest & Character Asset Registry.
  *
  * Plug-and-play bridge between the parallel 3D/2D asset pipeline
@@ -291,7 +298,18 @@
     return holder;
   }
 
+  const artAliases = {
+    ringfall_ruins: "floating_ruins", skyharbor_signal: "sky_harbor", glass_villa: "cliffside_summer",
+    fantasy: "floating_ruins", lifestyle: "cliffside_summer", romance: "twilight_florist",
+    historical: "jade_pavilion", scifi: "sky_harbor", school: "sakura_rooftop",
+    realistic: "real_realistic", scratch: "real_scratch", surprise: "real_surprise"
+  };
+  function artKey(key) {
+    return artAliases[key] || key;
+  }
   window.WhatIfAssetsV2 = {
+    coverFor: key => "static/assets2d/v2/covers/cover_" + artKey(key) + ".webp",
+    cgFor: key => "static/assets2d/v2/cgs/cg_" + artKey(key) + ".webp",
     ASSET_MANIFEST_V2, CHARACTER_ASSET_REGISTRY, CHARACTER_IDS,
     ready: initPresence,
     has, url, portraitFor, backgroundFor, envGlbFor, characterGlbFor,

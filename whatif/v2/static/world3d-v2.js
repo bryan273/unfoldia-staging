@@ -1130,15 +1130,7 @@
     };
   })();
 
-  function available() {
-    if (!window.THREE) return false;
-    try {
-      const c = document.createElement("canvas");
-      return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
-    } catch (e) {
-      return false;
-    }
-  }
+  function available() { return window.WIStage.available(); }
 
   function prefersReducedMotion() {
     try {
@@ -3823,11 +3815,30 @@
   }
 
   function setGroupWeight(g, w) {
-    g.visible = w > 0.01;
-    g.traverse((o) => {
-      if (!o.material) return;
-      const m = o.material;
-      if (m.userData.baseOpacity === undefined) { m.userData.baseOpacity = m.opacity; m.transparent = true; }
+    if (!g.userData.fadeMaterials) {
+      const materials = new Set();
+      g.userData.animated = [];
+      g.traverse(o => {
+        if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => materials.add(m));
+        const u = o.userData;
+        if (u.float || u.spin || u.spinZ || u.trail || u.leak) g.userData.animated.push(o);
+      });
+      g.userData.fadeMaterials = Array.from(materials);
+    } else if (g.userData.weight === w) return;
+    g.userData.weight = w;
+    g.visible = w > 0.005;
+    g.userData.fadeMaterials.forEach(m => {
+      if (m.userData.baseOpacity === undefined) {
+        // Use the studio reflection and alpha for glass, including late-loaded GLBs.
+        if (m.transmission > 0) {
+          m.transmission = 0;
+          m.opacity = Math.min(m.opacity, 0.75);
+          m.transparent = true;
+        }
+        m.userData.baseOpacity = m.opacity;
+        m.userData.baseTransparent = m.transparent;
+      }
+      m.transparent = m.userData.baseTransparent || w < 1;
       m.opacity = m.userData.baseOpacity * w;
     });
     const s = 0.85 + 0.15 * w;
@@ -3845,11 +3856,11 @@
     const renderer = new THREE.WebGLRenderer({ antialias: !lowp, powerPreference: "high-performance" });
     let qaMode = false;
     try { qaMode = !!navigator.webdriver || /[?&]qa=1\b/.test(location.search); } catch (e) { /* keep */ }
-    renderer.setPixelRatio(qaMode ? 0.75 : lowp ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(qaMode ? 0.75 : lowp ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(w, h, false);
     if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.shadowMap.enabled = !lowp; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     Object.assign(renderer.domElement.style, { width: "100%", height: "100%", display: "block" });
     renderer.domElement.setAttribute("aria-hidden", "true");
     el.innerHTML = ""; el.appendChild(renderer.domElement);
@@ -3888,15 +3899,8 @@
     const tex = dotTex();
     const groups = { past: buildPast(tex), present: buildPresent(), future: buildFuture(tex) };
     // Bright pearl environment so chrome / ceramic / glass reflect light instead of rendering black.
-    let envTex = null;
-    try {
-      const pm = new THREE.PMREMGenerator(renderer);
-      const es = new THREE.Scene();
-      es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: sky.material.vertexShader, fragmentShader: "varying vec3 vP; void main(){ float y = vP.y; vec3 c = mix(vec3(1.0, 0.93, 0.86), vec3(0.86, 0.9, 1.0), smoothstep(-0.2, 0.8, y)); gl_FragColor = vec4(c, 1.0); }" })));
-      envTex = pm.fromScene(es, 0.03).texture; scene.environment = envTex;
-      es.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
-      pm.dispose();
-    } catch (e) { /* no env */ }
+    const envTex = WIStage.environment(P.sky);
+    scene.environment = envTex;
     scene.traverse((o) => { if (o.material && "envMapIntensity" in o.material) o.material.envMapIntensity = o.material.metalness > 0.5 ? 1 : 0.4; });
     Object.values(groups).forEach((g) => g.traverse((o) => { if (o.material && "envMapIntensity" in o.material) o.material.envMapIntensity = o.material.metalness > 0.5 ? 1 : 0.4; }));
     if (lowp) Object.values(groups).forEach((g) => g.traverse((o) => { if (o.material && o.material.transmission > 0) { o.material.transmission = 0; o.material.opacity = Math.min(o.material.opacity, 0.75); o.material.transparent = true; } }));
@@ -3907,13 +3911,14 @@
     let disposedEnv = false;
     let artifactMixer;
     const assets = window.WhatIfAssetsV2;
-    if (assets) DIMS.forEach(async era => {
+    async function loadArtifact(era) {
       await assets.ready();
       const key = "w1_artifact_" + era;
       const model = await assets.loadEnv(key, 2.2);
       if (!model || disposedEnv) return;
       model.position.set(0, 0, -1.5);
       groups[era].add(model);
+      delete groups[era].userData.fadeMaterials;
       setGroupWeight(groups[era], weights[era]);
       if (era === "present") {
         const file = await assets.loadGlb(assets.envGlbFor(key));
@@ -3921,15 +3926,21 @@
         artifactMixer = new THREE.AnimationMixer(model);
         file.animations.forEach(clip => artifactMixer.clipAction(clip).play());
       }
-    });
-    if (window.WhatIfAssetsV2) {
-      window.WhatIfAssetsV2.ready().then(() => Promise.all(DIMS.map((d) => window.WhatIfAssetsV2.loadEnv(ENV_KEYS[d], small ? 8 : 9.5).then((env) => {
+    }
+    const requested = new Set();
+    function loadDimension(d) {
+      if (!assets || requested.has(d)) return;
+      requested.add(d);
+      loadArtifact(d).catch(() => {});
+      assets.ready().then(() => assets.loadEnv(ENV_KEYS[d], small ? 8 : 9.5)).then(env => {
         if (!env || disposedEnv) return;
         env.position.set(0, 0, -5.2);
         groups[d].add(env);
+        delete groups[d].userData.fadeMaterials;
         setGroupWeight(groups[d], weights[d]);
-      })))).catch(() => {});
+      }).catch(() => {});
     }
+    loadDimension(dim);
 
     const N = small ? 140 : 260;
     const geo = new THREE.BufferGeometry(); const pos = new Float32Array(N * 3), cl = new Float32Array(N * 3), sp = new Float32Array(N);
@@ -3954,7 +3965,7 @@
 
     const red = reduced();
     const clock = new THREE.Clock();
-    let raf = 0, disposed = false;
+    let disposed = false;
     const onResize = () => {
       const nw = el.clientWidth || 0, nh = el.clientHeight || 0;
       if (nw < 10 || nh < 10) return;
@@ -3967,8 +3978,6 @@
 
     const loop = () => {
       if (disposed) return;
-      raf = requestAnimationFrame(loop);
-      if (document.hidden) return;
       const dt = Math.min(0.05, clock.getDelta()); const t = clock.elapsedTime;
       if (artifactMixer && !red) artifactMixer.update(dt);
       const k = Math.min(1, dt * (red ? 8 : 1.6));
@@ -3982,11 +3991,11 @@
       renderer.toneMappingExposure += (goal.exposure - renderer.toneMappingExposure) * k;
       DIMS.forEach((d) => {
         const target = d === dim ? 1 : 0;
-        weights[d] += (target - weights[d]) * k;
+        weights[d] = Math.abs(target - weights[d]) < 0.002 ? target : weights[d] + (target - weights[d]) * k;
         setGroupWeight(groups[d], weights[d]);
       });
       const tm = red ? 0 : t;
-      Object.values(groups).forEach((g) => g.traverse((o) => {
+      Object.values(groups).forEach((g) => g.userData.animated.forEach((o) => {
         if (o.userData.float) { if (o.userData.baseY === undefined) o.userData.baseY = o.position.y; o.position.y = o.userData.baseY + Math.sin(tm * o.userData.float + o.id) * 0.18; }
         if (o.userData.spin) o.rotation.y += (red ? 0 : dt) * o.userData.spin;
         if (o.userData.spinZ) o.rotation.z += (red ? 0 : dt) * o.userData.spinZ;
@@ -4006,22 +4015,23 @@
       camera.lookAt(0, 1.5, -3);
       renderer.render(scene, camera);
     };
-    raf = requestAnimationFrame(loop);
+    const stop = WIStage.animate(el, clock, loop);
 
     const api = {
       dimension: () => dim,
       setTemporalDimension(d) {
         if (DIMS.indexOf(d) < 0) return dim;
-        dim = d; setGoal(d);
+        dim = d; setGoal(d); loadDimension(d);
         if (window.WhatIfAudioV2 && window.WhatIfAudioV2.setMood) window.WhatIfAudioV2.setMood(d);
         return dim;
       },
       dispose() {
-        disposed = true; disposedEnv = true; cancelAnimationFrame(raf);
+        disposed = true; disposedEnv = true; stop();
         if (ro) ro.disconnect(); else window.removeEventListener("resize", onResize);
         renderer.domElement.removeEventListener("webglcontextlost", onLost);
         scene.traverse((o) => { if (o.geometry && !o.geometry.userData.cached) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); } });
-        tex.dispose(); if (envTex) envTex.dispose(); renderer.dispose();
+        tex.dispose(); envTex.dispose(); renderer.dispose();
+        renderer.forceContextLoss(); renderer.domElement.remove();
         if (_active === api) _active = null;
       },
     };

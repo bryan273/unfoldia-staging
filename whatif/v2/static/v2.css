@@ -3,11 +3,21 @@
  * Zero em dashes. Fixes desktop/mobile 3D stage overlaps and styles Unfoldia Account V2 modal. */
 
 /* ---- V2 Header & Unfoldia Account Pill ---- */
+/* The shared game stylesheet also supplies overlays on V2 routes. */
+body :is(.btn.glass, .glass-hero, .hud, .journey li button, .game-dock,
+    .choice, .scrim, .modal-bg, .play-studio-pill, .ed-card-tag, .nav-scrim,
+    .j-more-btn, .journey-popover, .stat, .stat-tip, .play3d-overlay, .title-preview) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.glass-hero, .choice, .j-more-btn, .btn.glass { background-color: rgba(255,255,255,.94); }
+.play3d-overlay, .game-dock { background-color: rgba(248,244,238,.94); }
+.ed-card-tag { background-color: rgba(48,51,66,.94); }
 .top.v2-top {
-  background: rgba(250, 247, 241, 0.92);
+  background: rgba(250, 247, 241, .94);
   border-bottom: 1px solid rgba(48, 51, 66, 0.09);
-  backdrop-filter: blur(16px) saturate(145%);
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: 0 4px 16px rgba(48,51,66,.10);
+  backdrop-filter: blur(8px);
 }
 .v2-badge-pill {
   display: inline-flex;
@@ -210,11 +220,9 @@
   width: min(410px, 100%);
   padding: 14px 16px;
   border-radius: 18px;
-  background: rgba(255, 253, 249, 0.88);
+  background: rgba(255, 253, 249, .94);
   border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow: 0 18px 46px rgba(48, 51, 66, 0.16);
-  backdrop-filter: blur(16px) saturate(145%);
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
 }
 .v2-hero-dock-kicker {
   display: flex;
