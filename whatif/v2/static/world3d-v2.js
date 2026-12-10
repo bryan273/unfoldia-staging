@@ -3712,3 +3712,327 @@
     resolveCameraShot,
   };
 })();
+
+/* ===================================================================================
+ * World 01 - Dimensions of Time: temporal stage + setTemporalDimension("past"|"present"|"future").
+ * Each dimension interpolates sky dome, sun/hemisphere lighting, fog, materials, floating props and
+ * atmospheric particles (not a background swap). All three dimensions are bright and dreamlike.
+ *   PAST    - Memory in Bloom: golden hour, frosted glass, satin ribbons, ceramic, petals, light leaks.
+ *   PRESENT - Vivid Reality: crisp daylight, cobalt-tinted shadows, glossy ceramic, polished metal, colored glass.
+ *   FUTURE  - Beyond the Horizon: luminous horizon, holographic Fresnel glass, chrome, light trails, pearl-gold motes.
+ * =================================================================================== */
+(function () {
+  "use strict";
+  if (!window.WhatIfWorld3D) return;
+
+  const TEMPORAL = {
+    past: {
+      sky: ["#F3B9A9", "#F5D77E", "#FFF0D9"], sun: "#FFD9A0", sunInt: 1.25, sunPos: [-10, 6, 6],
+      hemiSky: "#FFF0D9", hemiGnd: "#E9A9B8", hemiInt: 0.95, fog: "#F9DCC8", floor: "#FFF0D9", accent: "#C49A83",
+      particles: ["#F3B9A9", "#E9A9B8", "#F5D77E", "#FFF0D9"], exposure: 1.05,
+    },
+    present: {
+      sky: ["#477CC6", "#66C6C2", "#F5E8CE"], sun: "#FFFFFF", sunInt: 1.6, sunPos: [8, 16, 8],
+      hemiSky: "#F5E8CE", hemiGnd: "#477CC6", hemiInt: 0.85, fog: "#CFE7E6", floor: "#F5E8CE", accent: "#344A55",
+      particles: ["#F28E78", "#A9C96B", "#66C6C2", "#FFFFFF"], exposure: 1.02,
+    },
+    future: {
+      sky: ["#6F91DB", "#A99BE8", "#F4EFFF"], sun: "#F4D59D", sunInt: 1.2, sunPos: [0, 4, -18],
+      hemiSky: "#F4EFFF", hemiGnd: "#A99BE8", hemiInt: 1.0, fog: "#DCD6F6", floor: "#F4EFFF", accent: "#77D5DE",
+      particles: ["#F4D59D", "#77D5DE", "#D8C8F1", "#FFFFFF"], exposure: 1.08,
+    },
+  };
+  const DIMS = ["past", "present", "future"];
+  let _active = null;
+
+  function reduced() { try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+  const C = (h) => new THREE.Color(h);
+
+  function dotTex() {
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const g = c.getContext("2d"); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.4, "rgba(255,255,255,.6)"); r.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+
+  function buildPast(tex) {
+    const g = new THREE.Group();
+    const frost = new THREE.MeshPhysicalMaterial({ color: "#FFF0D9", roughness: 0.35, transmission: 0.7, thickness: 0.4, transparent: true });
+    const ceramic = new THREE.MeshPhysicalMaterial({ color: "#F3B9A9", roughness: 0.35, clearcoat: 0.6, sheen: 1, sheenColor: C("#F5D77E") });
+    const satin = new THREE.MeshPhysicalMaterial({ color: "#E9A9B8", roughness: 0.4, sheen: 1, sheenColor: C("#FFF0D9"), side: THREE.DoubleSide });
+    const aqua = new THREE.MeshStandardMaterial({ color: "#91C7BE", roughness: 0.4 });
+    for (let i = 0; i < 9; i++) {
+      const shard = new THREE.Mesh(new THREE.BoxGeometry(0.7 + Math.random() * 0.5, 0.9 + Math.random() * 0.6, 0.04), frost);
+      const a = (i / 9) * Math.PI * 2; shard.position.set(Math.cos(a) * (4 + (i % 3)), 1.4 + (i % 4) * 0.7, Math.sin(a) * 3 - 3);
+      shard.rotation.set(Math.random() * 0.5, a, Math.random() * 0.4); shard.userData.float = 0.4 + Math.random() * 0.5; g.add(shard);
+    }
+    const vase = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.3, 0.05], [0.42, 0.4], [0.2, 0.85], [0.24, 1.05], [0, 1.05]].map((p) => new THREE.Vector2(p[0], p[1])), 28), ceramic);
+    vase.position.set(-2.4, 0, -1.2); g.add(vase);
+    const vase2 = vase.clone(); vase2.material = aqua; vase2.scale.setScalar(0.7); vase2.position.set(-1.7, 0, -0.6); g.add(vase2);
+    const ribbonCurve = new THREE.CatmullRomCurve3([[-5, 2.4, -4], [-2, 3.2, -2], [1, 2.2, -3], [4, 3.4, -5]].map((p) => new THREE.Vector3(...p)));
+    const ribbon = new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve, 60, 0.07, 6, false), satin); ribbon.scale.z = 0.4; g.add(ribbon);
+    const frame = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.05, 10, 40), new THREE.MeshStandardMaterial({ color: "#C49A83", metalness: 0.6, roughness: 0.3 }));
+    frame.position.set(2.6, 2.2, -2); frame.userData.float = 0.6; g.add(frame);
+    const photo = new THREE.Mesh(new THREE.CircleGeometry(0.56, 32), new THREE.MeshBasicMaterial({ color: "#F5D77E", transparent: true, opacity: 0.55 })); photo.position.copy(frame.position); photo.userData.float = 0.6; g.add(photo);
+    // light leaks
+    const leakMat = new THREE.MeshBasicMaterial({ color: "#FFB08A", transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
+    const leak = new THREE.Mesh(new THREE.PlaneGeometry(6, 10), leakMat); leak.position.set(-6, 3, -1); leak.rotation.z = 0.5; leak.userData.leak = true; g.add(leak);
+    const leak2 = new THREE.Mesh(new THREE.PlaneGeometry(4, 8), leakMat.clone()); leak2.material.color.set("#F5D77E"); leak2.position.set(6, 4, -2); leak2.rotation.z = -0.4; leak2.userData.leak = true; g.add(leak2);
+    return g;
+  }
+
+  function buildPresent() {
+    const g = new THREE.Group();
+    const cols = ["#F28E78", "#A9C96B", "#66C6C2", "#477CC6"];
+    for (let i = 0; i < 7; i++) {
+      const m = new THREE.MeshPhysicalMaterial({ color: cols[i % 4], roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 });
+      const geo = i % 3 === 0 ? new THREE.SphereGeometry(0.45, 32, 20) : i % 3 === 1 ? new THREE.TorusKnotGeometry(0.3, 0.1, 64, 10) : new THREE.CylinderGeometry(0.35, 0.35, 0.8, 28);
+      const mesh = new THREE.Mesh(geo, m); const a = (i / 7) * Math.PI * 2;
+      mesh.position.set(Math.cos(a) * 4.2, 0.9 + (i % 3) * 0.8, Math.sin(a) * 2.5 - 2.5); mesh.castShadow = true; mesh.userData.float = 0.3 + (i % 3) * 0.2; mesh.userData.spin = 0.3; g.add(mesh);
+    }
+    const metal = new THREE.MeshStandardMaterial({ color: "#E8ECEF", metalness: 1, roughness: 0.15 });
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.06, 10, 80, Math.PI), metal); arc.position.set(0, 0, -4); g.add(arc);
+    for (let i = 0; i < 4; i++) {
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.6, 0.05), new THREE.MeshPhysicalMaterial({ color: cols[i], roughness: 0.05, transmission: 0.75, thickness: 0.3, transparent: true, opacity: 0.85 }));
+      pane.position.set(-3 + i * 2, 1.4, -5 + (i % 2) * 0.6); pane.rotation.y = (i - 1.5) * 0.25; pane.userData.float = 0.25; g.add(pane);
+    }
+    return g;
+  }
+
+  function buildFuture(tex) {
+    const g = new THREE.Group();
+    const holo = new THREE.MeshPhysicalMaterial({ color: "#D8C8F1", roughness: 0.04, transmission: 0.8, thickness: 0.5, iridescence: 1, iridescenceIOR: 1.7, clearcoat: 1, transparent: true });
+    const chrome = new THREE.MeshStandardMaterial({ color: "#F4EFFF", metalness: 1, roughness: 0.1 });
+    for (let i = 0; i < 3; i++) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.2 + i * 0.9, 0.04, 10, 100), chrome);
+      ring.position.set(0, 2.2, -5); ring.rotation.set(Math.PI / 2 + i * 0.25, 0, i * 0.4); ring.userData.spinZ = 0.1 + i * 0.05; g.add(ring);
+    }
+    for (let i = 0; i < 6; i++) {
+      const prism = new THREE.Mesh(new THREE.OctahedronGeometry(0.35 + (i % 2) * 0.2, 0), holo);
+      const a = (i / 6) * Math.PI * 2; prism.position.set(Math.cos(a) * 4, 1.6 + (i % 3) * 0.7, Math.sin(a) * 2.6 - 3); prism.userData.float = 0.5; prism.userData.spin = 0.5; g.add(prism);
+    }
+    const horizon = new THREE.Mesh(new THREE.PlaneGeometry(60, 6), new THREE.MeshBasicMaterial({ map: tex, color: "#F4D59D", transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+    horizon.position.set(0, 1.2, -30); g.add(horizon);
+    const trails = [];
+    for (let i = 0; i < 6; i++) {
+      const t = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.02, 0.02), new THREE.MeshBasicMaterial({ color: i % 2 ? "#77D5DE" : "#F4D59D", transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending }));
+      t.position.set(-12 + Math.random() * 24, 0.6 + Math.random() * 4, -6 - Math.random() * 10); t.userData.trail = 3 + Math.random() * 4; g.add(t); trails.push(t);
+    }
+    return g;
+  }
+
+  function setGroupWeight(g, w) {
+    g.visible = w > 0.01;
+    g.traverse((o) => {
+      if (!o.material) return;
+      const m = o.material;
+      if (m.userData.baseOpacity === undefined) { m.userData.baseOpacity = m.opacity; m.transparent = true; }
+      m.opacity = m.userData.baseOpacity * w;
+    });
+    const s = 0.85 + 0.15 * w;
+    g.scale.set(s, s, s);
+  }
+
+  function mountTemporal(el, opts) {
+    opts = opts || {};
+    if (!el || !window.WhatIfWorld3D.available()) return null;
+    let dim = DIMS.indexOf(opts.dimension) >= 0 ? opts.dimension : "present";
+    const small = (window.innerWidth || 1200) < 760;
+    let w = Math.max(10, el.clientWidth || 1200), h = Math.max(10, el.clientHeight || 520);
+    let lowp = small;
+    try { lowp = lowp || !!(navigator.webdriver || /[?&]qa=1\b/.test(location.search) || (navigator.deviceMemory && navigator.deviceMemory <= 4)); } catch (e) { /* keep */ }
+    const renderer = new THREE.WebGLRenderer({ antialias: !lowp, powerPreference: "high-performance" });
+    let qaMode = false;
+    try { qaMode = !!navigator.webdriver || /[?&]qa=1\b/.test(location.search); } catch (e) { /* keep */ }
+    renderer.setPixelRatio(qaMode ? 0.75 : lowp ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setSize(w, h, false);
+    if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.shadowMap.enabled = !lowp; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    Object.assign(renderer.domElement.style, { width: "100%", height: "100%", display: "block" });
+    renderer.domElement.setAttribute("aria-hidden", "true");
+    el.innerHTML = ""; el.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(small ? 54 : 42, w / h, 0.1, 300);
+    camera.position.set(0, 2.6, small ? 11 : 9.2);
+
+    const P = TEMPORAL[dim];
+    const skyU = { top: { value: C(P.sky[0]) }, mid: { value: C(P.sky[1]) }, bot: { value: C(P.sky[2]) }, sunCol: { value: C(P.sun) }, sunDir: { value: new THREE.Vector3(...P.sunPos).normalize() } };
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(150, 32, 16), new THREE.ShaderMaterial({
+      uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+      vertexShader: "varying vec3 vP; void main(){ vP = normalize((modelMatrix*vec4(position,1.0)).xyz - cameraPosition); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+      fragmentShader: "uniform vec3 top; uniform vec3 mid; uniform vec3 bot; uniform vec3 sunCol; uniform vec3 sunDir; varying vec3 vP;" +
+        "void main(){ float y = vP.y; vec3 c = y > 0.05 ? mix(mid, top, smoothstep(0.05, 0.7, y)) : mix(mid, bot, smoothstep(0.05, -0.35, y));" +
+        " float s = max(dot(normalize(vP), sunDir), 0.0); c += sunCol * (pow(s, 18.0) * 0.6 + pow(s, 2.5) * 0.15); gl_FragColor = vec4(c, 1.0); }",
+    }));
+    scene.add(sky);
+    scene.fog = new THREE.Fog(C(P.fog), 16, 70);
+    const hemi = new THREE.HemisphereLight(C(P.hemiSky), C(P.hemiGnd), P.hemiInt);
+    const sun = new THREE.DirectionalLight(C(P.sun), P.sunInt);
+    sun.position.set(...P.sunPos); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = -10; sun.shadow.camera.right = 10; sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
+    scene.add(hemi, sun);
+
+    const floorMat = new THREE.MeshPhysicalMaterial({ color: P.floor, roughness: 0.25, clearcoat: 0.5 });
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 64), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    const dais = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.4, 0.25, 64), new THREE.MeshPhysicalMaterial({ color: "#FFFFFF", roughness: 0.2, clearcoat: 1 }));
+    dais.position.y = 0.12; dais.receiveShadow = true; dais.castShadow = true; scene.add(dais);
+    const accentRing = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.05, 10, 80), new THREE.MeshStandardMaterial({ color: P.accent, emissive: C(P.accent), emissiveIntensity: 0.6 }));
+    accentRing.rotation.x = Math.PI / 2; accentRing.position.y = 0.26; scene.add(accentRing);
+    // the timeline ribbon path walking off toward the horizon
+    const pathCurve = new THREE.CatmullRomCurve3([[0, 0.27, 0], [1.5, 0.3, -4], [-1.2, 0.3, -9], [0.8, 0.3, -16], [0, 0.3, -26]].map((p) => new THREE.Vector3(...p)));
+    const pathMat = new THREE.MeshStandardMaterial({ color: P.accent, emissive: C(P.accent), emissiveIntensity: 0.45, transparent: true, opacity: 0.9 });
+    const path = new THREE.Mesh(new THREE.TubeGeometry(pathCurve, 80, 0.08, 6, false), pathMat); scene.add(path);
+
+    const tex = dotTex();
+    const groups = { past: buildPast(tex), present: buildPresent(), future: buildFuture(tex) };
+    // Bright pearl environment so chrome / ceramic / glass reflect light instead of rendering black.
+    let envTex = null;
+    try {
+      const pm = new THREE.PMREMGenerator(renderer);
+      const es = new THREE.Scene();
+      es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: sky.material.vertexShader, fragmentShader: "varying vec3 vP; void main(){ float y = vP.y; vec3 c = mix(vec3(1.0, 0.93, 0.86), vec3(0.86, 0.9, 1.0), smoothstep(-0.2, 0.8, y)); gl_FragColor = vec4(c, 1.0); }" })));
+      envTex = pm.fromScene(es, 0.03).texture; scene.environment = envTex;
+      es.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+      pm.dispose();
+    } catch (e) { /* no env */ }
+    scene.traverse((o) => { if (o.material && "envMapIntensity" in o.material) o.material.envMapIntensity = o.material.metalness > 0.5 ? 1 : 0.4; });
+    Object.values(groups).forEach((g) => g.traverse((o) => { if (o.material && "envMapIntensity" in o.material) o.material.envMapIntensity = o.material.metalness > 0.5 ? 1 : 0.4; }));
+    if (lowp) Object.values(groups).forEach((g) => g.traverse((o) => { if (o.material && o.material.transmission > 0) { o.material.transmission = 0; o.material.opacity = Math.min(o.material.opacity, 0.75); o.material.transparent = true; } }));
+    const weights = { past: 0, present: 0, future: 0 }; weights[dim] = 1;
+    Object.entries(groups).forEach(([k, g]) => { scene.add(g); setGroupWeight(g, weights[k]); });
+    // Optional authored environments from the parallel asset pipeline (ASSET_MANIFEST_V2); procedural props stay as fallback.
+    const ENV_KEYS = { past: "w1_past_bloom", present: "w1_present_vivid", future: "w1_future_horizon" };
+    let disposedEnv = false;
+    let artifactMixer;
+    const assets = window.WhatIfAssetsV2;
+    if (assets) DIMS.forEach(async era => {
+      await assets.ready();
+      const key = "w1_artifact_" + era;
+      const model = await assets.loadEnv(key, 2.2);
+      if (!model || disposedEnv) return;
+      model.position.set(0, 0, -1.5);
+      groups[era].add(model);
+      setGroupWeight(groups[era], weights[era]);
+      if (era === "present") {
+        const file = await assets.loadGlb(assets.envGlbFor(key));
+        if (disposedEnv) return;
+        artifactMixer = new THREE.AnimationMixer(model);
+        file.animations.forEach(clip => artifactMixer.clipAction(clip).play());
+      }
+    });
+    if (window.WhatIfAssetsV2) {
+      window.WhatIfAssetsV2.ready().then(() => Promise.all(DIMS.map((d) => window.WhatIfAssetsV2.loadEnv(ENV_KEYS[d], small ? 8 : 9.5).then((env) => {
+        if (!env || disposedEnv) return;
+        env.position.set(0, 0, -5.2);
+        groups[d].add(env);
+        setGroupWeight(groups[d], weights[d]);
+      })))).catch(() => {});
+    }
+
+    const N = small ? 140 : 260;
+    const geo = new THREE.BufferGeometry(); const pos = new Float32Array(N * 3), cl = new Float32Array(N * 3), sp = new Float32Array(N);
+    for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * 22; pos[i * 3 + 1] = Math.random() * 8; pos[i * 3 + 2] = (Math.random() - 0.5) * 16 - 3; sp[i] = 0.3 + Math.random(); }
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(cl, 3));
+    const ptsMat = new THREE.PointsMaterial({ size: 0.11, map: tex, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending });
+    const pts = new THREE.Points(geo, ptsMat); scene.add(pts);
+    const goalCols = []; const curCols = [];
+    const setParticleGoal = (d) => { for (let i = 0; i < N; i++) goalCols[i] = C(TEMPORAL[d].particles[i % 4]); };
+    setParticleGoal(dim); for (let i = 0; i < N; i++) { curCols[i] = goalCols[i].clone(); }
+
+    const goal = {};
+    const setGoal = (d) => {
+      const T = TEMPORAL[d];
+      goal.top = C(T.sky[0]); goal.mid = C(T.sky[1]); goal.bot = C(T.sky[2]); goal.sun = C(T.sun); goal.fog = C(T.fog);
+      goal.hemiSky = C(T.hemiSky); goal.hemiGnd = C(T.hemiGnd); goal.floor = C(T.floor); goal.accent = C(T.accent);
+      goal.sunPos = new THREE.Vector3(...T.sunPos); goal.sunInt = T.sunInt; goal.hemiInt = T.hemiInt; goal.exposure = T.exposure;
+      setParticleGoal(d);
+    };
+    setGoal(dim);
+    renderer.toneMappingExposure = P.exposure;
+
+    const red = reduced();
+    const clock = new THREE.Clock();
+    let raf = 0, disposed = false;
+    const onResize = () => {
+      const nw = el.clientWidth || 0, nh = el.clientHeight || 0;
+      if (nw < 10 || nh < 10) return;
+      w = nw; h = nh; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
+    };
+    const ro = window.ResizeObserver ? new ResizeObserver(onResize) : null;
+    if (ro) ro.observe(el); else window.addEventListener("resize", onResize);
+    const onLost = (e) => { e.preventDefault(); if (opts.onContextLost) opts.onContextLost(); };
+    renderer.domElement.addEventListener("webglcontextlost", onLost);
+
+    const loop = () => {
+      if (disposed) return;
+      raf = requestAnimationFrame(loop);
+      if (document.hidden) return;
+      const dt = Math.min(0.05, clock.getDelta()); const t = clock.elapsedTime;
+      if (artifactMixer && !red) artifactMixer.update(dt);
+      const k = Math.min(1, dt * (red ? 8 : 1.6));
+      skyU.top.value.lerp(goal.top, k); skyU.mid.value.lerp(goal.mid, k); skyU.bot.value.lerp(goal.bot, k); skyU.sunCol.value.lerp(goal.sun, k);
+      skyU.sunDir.value.lerp(goal.sunPos.clone().normalize(), k);
+      scene.fog.color.lerp(goal.fog, k); hemi.color.lerp(goal.hemiSky, k); hemi.groundColor.lerp(goal.hemiGnd, k);
+      hemi.intensity += (goal.hemiInt - hemi.intensity) * k; sun.intensity += (goal.sunInt - sun.intensity) * k;
+      sun.color.lerp(goal.sun, k); sun.position.lerp(goal.sunPos, k);
+      floorMat.color.lerp(goal.floor, k); accentRing.material.color.lerp(goal.accent, k); accentRing.material.emissive.lerp(goal.accent, k);
+      pathMat.color.lerp(goal.accent, k); pathMat.emissive.lerp(goal.accent, k);
+      renderer.toneMappingExposure += (goal.exposure - renderer.toneMappingExposure) * k;
+      DIMS.forEach((d) => {
+        const target = d === dim ? 1 : 0;
+        weights[d] += (target - weights[d]) * k;
+        setGroupWeight(groups[d], weights[d]);
+      });
+      const tm = red ? 0 : t;
+      Object.values(groups).forEach((g) => g.traverse((o) => {
+        if (o.userData.float) { if (o.userData.baseY === undefined) o.userData.baseY = o.position.y; o.position.y = o.userData.baseY + Math.sin(tm * o.userData.float + o.id) * 0.18; }
+        if (o.userData.spin) o.rotation.y += (red ? 0 : dt) * o.userData.spin;
+        if (o.userData.spinZ) o.rotation.z += (red ? 0 : dt) * o.userData.spinZ;
+        if (o.userData.trail) { o.position.x += (red ? 0 : dt) * o.userData.trail; if (o.position.x > 14) o.position.x = -14; }
+        if (o.userData.leak) o.material.opacity = (o.material.userData.baseOpacity || 0.18) * weights.past * (0.7 + Math.sin(tm * 0.5 + o.id) * 0.3);
+      }));
+      const p = geo.attributes.position.array, c = geo.attributes.color.array;
+      const fall = dim === "past" ? -1 : 1;
+      for (let i = 0; i < N; i++) {
+        p[i * 3 + 1] += fall * (red ? 0 : dt) * 0.3 * sp[i] * (dim === "present" ? 0.4 : 1);
+        if (p[i * 3 + 1] > 8) p[i * 3 + 1] = 0; if (p[i * 3 + 1] < 0) p[i * 3 + 1] = 8;
+        curCols[i].lerp(goalCols[i], k);
+        c[i * 3] = curCols[i].r; c[i * 3 + 1] = curCols[i].g; c[i * 3 + 2] = curCols[i].b;
+      }
+      geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+      camera.position.x = red ? 0 : Math.sin(t * 0.15) * 0.7;
+      camera.lookAt(0, 1.5, -3);
+      renderer.render(scene, camera);
+    };
+    raf = requestAnimationFrame(loop);
+
+    const api = {
+      dimension: () => dim,
+      setTemporalDimension(d) {
+        if (DIMS.indexOf(d) < 0) return dim;
+        dim = d; setGoal(d);
+        if (window.WhatIfAudioV2 && window.WhatIfAudioV2.setMood) window.WhatIfAudioV2.setMood(d);
+        return dim;
+      },
+      dispose() {
+        disposed = true; disposedEnv = true; cancelAnimationFrame(raf);
+        if (ro) ro.disconnect(); else window.removeEventListener("resize", onResize);
+        renderer.domElement.removeEventListener("webglcontextlost", onLost);
+        scene.traverse((o) => { if (o.geometry && !o.geometry.userData.cached) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); } });
+        tex.dispose(); if (envTex) envTex.dispose(); renderer.dispose();
+        if (_active === api) _active = null;
+      },
+    };
+    _active = api;
+    return api;
+  }
+
+  window.WhatIfWorld3D.TEMPORAL = TEMPORAL;
+  window.WhatIfWorld3D.mountTemporal = mountTemporal;
+  window.WhatIfWorld3D.setTemporalDimension = function (d) {
+    try { document.documentElement.setAttribute("data-timeline", d); } catch (e) { /* no DOM */ }
+    return _active ? _active.setTemporalDimension(d) : d;
+  };
+})();

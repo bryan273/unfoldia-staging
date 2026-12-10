@@ -518,6 +518,18 @@ function app() {
     zhGate: { open: false, mode: "" },
     _pendingResume: null,
     share: { open: false, mode: "result", dataUrl: "", text: "", copied: false, opts: null, caseId: "" },
+    memCard: {
+      open: false,
+      busy: false,
+      err: "",
+      shareId: "",
+      shareUrl: "",
+      imgSrc: "",
+      provider: "",
+      copied: false,
+      readOnly: false,
+      story: null,
+    },
     pubList: [], zhFilter: "all", showOrigZh: {},
     cmpPick: [], copied: false,
     cpRev: 0,
@@ -561,6 +573,7 @@ function app() {
       await this.handleZhihuOAuthCallback();
       await this.loadCases();
       await this.parse();
+      await this.checkIncomingShareLink();
       await this.health();
       await this.resumePendingOwnAction();
       this.loadPublic();
@@ -1008,7 +1021,7 @@ function app() {
       if (!this.has3d || !window.WhatIfWorld3D) return;
       const tryMount = () => {
         if (this.route.name !== name) return;
-        if (name === "home") {
+        if (name === "title") {
           const el = document.getElementById("hero3d");
           if (el) _worldHero = window.WhatIfWorld3D.mountHero(el, { onContextLost: () => { this.has3d = false; } });
           if (window.WhatIfAudioV2) window.WhatIfAudioV2.setMood("dawn");
@@ -1053,7 +1066,7 @@ function app() {
       this.$nextTick(() => {
         tryMount();
         if (name === "play" && !_worldPlay) setTimeout(tryMount, 16);
-        if (name === "home" && !_worldHero) setTimeout(tryMount, 16);
+        if (name === "title" && !_worldHero) setTimeout(tryMount, 16);
       });
     },
     heroLook(idx) { if (_worldHero) _worldHero.lookAtPath(idx); },
@@ -2520,6 +2533,205 @@ function app() {
       this.share.copied = true;
       const target = this.share.mode === "ask" ? "https://www.zhihu.com/question/ask" : "https://www.zhihu.com/write";
       window.open(target, "_blank", "noopener,noreferrer");
+    },
+
+    // ---------- F2-B: Shareable Sunroom Memory Card + Public Read-Only Story Link ----------
+    memT(key) {
+      const dict = {
+        en: {
+          btn: "Share Memory Card",
+          title: "Memory Card",
+          sharedTitle: "Shared What If? Story",
+          creating: "Crafting your Sunroom Memory Card...",
+          loading: "Opening shared story...",
+          copyLink: "Copy Share Link",
+          copied: "Share link copied!",
+          playOwn: "Play Your Own What If?",
+          choicesLabel: "Choices Taken",
+          endingLabel: "Where It Led",
+          errCreate: "Could not create Memory Card right now. Please try again.",
+          errNotFound: "This shared story link was not found or has expired.",
+        },
+        id: {
+          btn: "Bagikan Kartu Memori",
+          title: "Kartu Memori",
+          sharedTitle: "Cerita What If? Dibagikan",
+          creating: "Menyiapkan Kartu Memori Anda...",
+          loading: "Membuka cerita yang dibagikan...",
+          copyLink: "Salin Tautan Bagikan",
+          copied: "Tautan bagikan disalin!",
+          playOwn: "Mainkan What If? Versimu",
+          choicesLabel: "Pilihan yang Diambil",
+          endingLabel: "Akhir Cerita",
+          errCreate: "Kartu Memori belum dapat dibuat saat ini. Silakan coba lagi.",
+          errNotFound: "Tautan cerita ini tidak ditemukan atau sudah kedaluwarsa.",
+        },
+        zh: {
+          btn: "分享记忆卡片",
+          title: "记忆卡片",
+          sharedTitle: "分享的 What If? 故事",
+          creating: "正在生成你的记忆卡片...",
+          loading: "正在打开分享的故事...",
+          copyLink: "复制分享链接",
+          copied: "分享链接已复制！",
+          playOwn: "开启你自己的 What If?",
+          choicesLabel: "关键选择",
+          endingLabel: "故事结局",
+          errCreate: "暂时无法生成记忆卡片，请稍后重试。",
+          errNotFound: "该分享链接不存在或已过期。",
+        },
+        vi: {
+          btn: "Chia sẻ Thẻ Ký Ức",
+          title: "Thẻ Ký Ức",
+          sharedTitle: "Câu chuyện What If? được chia sẻ",
+          creating: "Đang tạo Thẻ Ký Ức của bạn...",
+          loading: "Đang mở câu chuyện được chia sẻ...",
+          copyLink: "Sao chép liên kết chia sẻ",
+          copied: "Đã sao chép liên kết!",
+          playOwn: "Tự chơi What If? của bạn",
+          choicesLabel: "Những lựa chọn đã đi",
+          endingLabel: "Kết cục câu chuyện",
+          errCreate: "Không thể tạo Thẻ Ký Ức lúc này. Vui lòng thử lại.",
+          errNotFound: "Liên kết chia sẻ này không tồn tại hoặc đã hết hạn.",
+        },
+      };
+      const pack = dict[this.lang] || dict.en;
+      return pack[key] || dict.en[key] || key;
+    },
+    _memoryCardImgSrc(cardUrl, cardSvg) {
+      if (typeof cardUrl === "string" && /^https?:\/\//i.test(cardUrl.trim())) {
+        return cardUrl.trim();
+      }
+      if (typeof cardSvg === "string" && cardSvg.trim()) {
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cardSvg);
+      }
+      return "";
+    },
+    async openMemoryCardShare() {
+      const endpoint = "https://wzdkroxbfrlqijbeiwpk.supabase.co/functions/v1/whatif-share";
+      const k = this.kase || {};
+      const r = this.hasRun && this.run && this.run.caseId === k.id ? this.run : null;
+      const endMeta = r && r.status === "ended" ? this.ending() : null;
+      const conc = r && r.status === "ended" ? this.activeConclusion() : null;
+      const road = r ? this.pathOf(r) : null;
+
+      const title = String(
+        (conc && conc.title) || (endMeta && endMeta.title) || this.displayTitle(k) || "What If? Story"
+      ).slice(0, 120);
+      const premise = String(k.question || k.blurb || this.displayTitle(k) || title).slice(0, 260);
+      const endingSummary = String(
+        (conc && (conc.whatHappened || conc.deeperInsight || conc.summary)) ||
+        (endMeta && endMeta.summary) ||
+        k.blurb ||
+        "Every choice leaves a lasting mark."
+      ).slice(0, 420);
+
+      const rawChoices = [];
+      if (road && road.title) rawChoices.push(String(road.title));
+      const hist = (r && (r.history || r.log || r.choices)) || [];
+      if (Array.isArray(hist)) {
+        for (const item of hist) {
+          const label = typeof item === "string"
+            ? item
+            : (item && (item.choiceLabel || item.label || item.choice || item.title || item.text));
+          if (label && rawChoices.length < 5) rawChoices.push(String(label).slice(0, 72));
+        }
+      }
+      const choices = Array.from(new Set(rawChoices.filter(Boolean))).slice(0, 5);
+      const tone = "reflective";
+      const lang = this.lang || "en";
+
+      this.memCard.open = true;
+      this.memCard.readOnly = false;
+      this.memCard.busy = true;
+      this.memCard.err = "";
+      this.memCard.copied = false;
+      this.memCard.imgSrc = "";
+      this.memCard.shareId = "";
+      this.memCard.shareUrl = "";
+      this.memCard.story = { title, premise, ending_summary: endingSummary, choices, tone, lang };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "create_share",
+            title,
+            premise,
+            ending_summary: endingSummary,
+            choices,
+            tone,
+            lang,
+          }),
+        });
+        const body = await res.json().catch(() => null);
+        if (!res.ok || !body || !body.ok || !body.share_id) {
+          throw new Error((body && body.error) || this.memT("errCreate"));
+        }
+        this.memCard.shareId = String(body.share_id);
+        this.memCard.shareUrl = `${window.location.origin}/whatif/?share=${encodeURIComponent(this.memCard.shareId)}`;
+        this.memCard.imgSrc = this._memoryCardImgSrc(body.card_url, body.card_svg);
+        this.memCard.provider = String(body.provider || "svg-sunroom");
+      } catch (e) {
+        this.memCard.err = (e && e.message) ? String(e.message) : this.memT("errCreate");
+      } finally {
+        this.memCard.busy = false;
+      }
+    },
+    async copyMemoryCardLink() {
+      if (!this.memCard.shareUrl) return;
+      try {
+        await navigator.clipboard.writeText(this.memCard.shareUrl);
+        this.memCard.copied = true;
+        window.setTimeout(() => { this.memCard.copied = false; }, 2500);
+      } catch (e) {
+        this.memCard.copied = false;
+      }
+    },
+    async checkIncomingShareLink() {
+      let shareId = "";
+      try {
+        shareId = (new URLSearchParams(location.search || "").get("share") || "").trim();
+      } catch (e) {
+        shareId = "";
+      }
+      if (!shareId || !/^[a-zA-Z0-9_-]{4,64}$/.test(shareId)) return;
+
+      const endpoint = `https://wzdkroxbfrlqijbeiwpk.supabase.co/functions/v1/whatif-share?id=${encodeURIComponent(shareId)}`;
+      this.memCard.open = true;
+      this.memCard.readOnly = true;
+      this.memCard.busy = true;
+      this.memCard.err = "";
+      this.memCard.copied = false;
+      this.memCard.shareId = shareId;
+      this.memCard.shareUrl = `${window.location.origin}/whatif/?share=${encodeURIComponent(shareId)}`;
+      this.memCard.imgSrc = "";
+      this.memCard.story = null;
+
+      try {
+        const res = await fetch(endpoint);
+        const body = await res.json().catch(() => null);
+        if (!res.ok || !body || !body.ok || !body.share) {
+          throw new Error(this.memT("errNotFound"));
+        }
+        this.memCard.story = body.share;
+        this.memCard.provider = String(body.share.provider || "svg-sunroom");
+        this.memCard.imgSrc = this._memoryCardImgSrc(body.share.card_url, body.share.card_svg);
+      } catch (e) {
+        this.memCard.err = (e && e.message) ? String(e.message) : this.memT("errNotFound");
+      } finally {
+        this.memCard.busy = false;
+      }
+    },
+    playOwnWhatIfFromShare() {
+      this.memCard.open = false;
+      this.memCard.readOnly = false;
+      try {
+        const cleanPath = location.pathname.replace(/\/index\.html$/, "/");
+        history.replaceState(null, "", cleanPath + "#/explore");
+      } catch (e) { /* ignore */ }
+      this.go("#/explore");
     },
 
     // ---------- Slice 2 Setup: 4-Pillar Adaptive Personalization & Editable Decision Profile ----------

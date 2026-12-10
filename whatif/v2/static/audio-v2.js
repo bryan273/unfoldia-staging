@@ -37,6 +37,7 @@
   }
 
   function moodToTrackKey(mood) {
+    if (["past", "future", "dreamlife"].includes(mood)) return mood;
     return (mood === "night" || mood === "storm" || mood === "dusk") ? "dusk" : "day";
   }
 
@@ -62,19 +63,14 @@
 
   function ensureTracks() {
     if (IS_QA || typeof Audio === "undefined") return;
-    if (!tracks.day) {
-      const a = new Audio(assetUrl("sunroom_day.wav"));
-      a.loop = true;
-      a.preload = "auto";
-      a.volume = 0;
-      tracks.day = a;
-    }
-    if (!tracks.dusk) {
-      const b = new Audio(assetUrl("afterglow_dusk.wav"));
-      b.loop = true;
-      b.preload = "auto";
-      b.volume = 0;
-      tracks.dusk = b;
+    const files = {day: "sunroom_day.wav", dusk: "afterglow_dusk.wav", past: "w1_past_bloom.wav", future: "w1_future_horizon.wav", dreamlife: "w2_dream_realm.wav"};
+    for (const [key, file] of Object.entries(files)) {
+      if (tracks[key]) continue;
+      const track = new Audio(assetUrl(file));
+      track.loop = true;
+      track.preload = "none";
+      track.volume = 0;
+      tracks[key] = track;
     }
   }
 
@@ -91,16 +87,7 @@
     const targetKey = moodToTrackKey(curMood);
     activeTrackKey = targetKey;
 
-    if (enabled) {
-      [tracks.day, tracks.dusk].forEach((tr) => {
-        if (tr.paused) {
-          tr.play().catch(() => {});
-        }
-      });
-    }
-
-    const goalDay = (enabled && targetKey === "day") ? 0.24 : 0.0;
-    const goalDusk = (enabled && targetKey === "dusk") ? 0.24 : 0.0;
+    if (enabled && tracks[targetKey].paused) tracks[targetKey].play().catch(() => {});
 
     fadeTimer = setInterval(() => {
       let done = true;
@@ -109,7 +96,7 @@
         const diff = goal - tr.volume;
         if (Math.abs(diff) <= 0.015) {
           tr.volume = goal;
-          if (goal === 0 && !enabled && !tr.paused) {
+          if (goal === 0 && !tr.paused) {
             try { tr.pause(); } catch (e) {}
           }
         } else {
@@ -117,8 +104,7 @@
           done = false;
         }
       };
-      step(tracks.day, goalDay);
-      step(tracks.dusk, goalDusk);
+      Object.entries(tracks).forEach(([key, track]) => step(track, enabled && key === targetKey ? 0.24 : 0));
       if (done && fadeTimer) {
         clearInterval(fadeTimer);
         fadeTimer = 0;
