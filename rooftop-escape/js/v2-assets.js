@@ -370,14 +370,15 @@ export const V2 = {
     if (!gltf || !gltf.scene) return null;
     const root = new THREE.Group();
     const model = gltf.scene.clone(true);
-    // GLB nose is +Z, tail is -Z; V1 nose is +X, tail is -X -> rotate +PI/2 around Y!
-    model.rotation.y = Math.PI / 2;
+    // The GLB nose already points along the flight path (+X).
+    model.rotation.y = 0;
     model.position.y = -0.9; // align cabin belly with V1's ladder & searchlight offsets
     model.scale.setScalar(0.82);
 
     let mainRotor = null;
     let tailRotor = null;
     let searchLens = null;
+    const airframe = model.getObjectByName('helicopter_uh60');
     model.traverse((o) => {
       if (o.name === 'MainRotor') mainRotor = o;
       else if (o.name === 'TailRotor') tailRotor = o;
@@ -395,6 +396,34 @@ export const V2 = {
         }
       }
     });
+    if (airframe?.geometry.index && mainRotor?.geometry.index) {
+      // The export baked blade fragments into the hull and tail fragments into MainRotor.
+      // Keep the original hub and mount complete blades on its existing pivot.
+      const keepTriangles = (mesh, keep) => {
+        const geometry = mesh.geometry;
+        const { index, attributes: { position } } = geometry;
+        const indices = [];
+        for (let i = 0; i < index.count; i += 3) {
+          const a = index.getX(i), b = index.getX(i + 1), c = index.getX(i + 2);
+          const x = (position.getX(a) + position.getX(b) + position.getX(c)) / 3;
+          const y = (position.getY(a) + position.getY(b) + position.getY(c)) / 3;
+          const z = (position.getZ(a) + position.getZ(b) + position.getZ(c)) / 3;
+          if (keep(x, y, z)) indices.push(a, b, c);
+        }
+        mesh.geometry = geometry.clone().setIndex(indices);
+      };
+      keepTriangles(airframe, (x, y, z) => y < 2.95 || Math.abs(x - 1.08) > 0.8 || Math.abs(z) < 1.18);
+      keepTriangles(mainRotor, (x, y, z) => Math.hypot(x, z) < 0.84);
+      const bladeGeometry = new THREE.BoxGeometry(0.32, 0.032, 4.53);
+      bladeGeometry.translate(0, 0.16, 2.73);
+      const bladeMaterial = new THREE.MeshStandardMaterial({color: 0x26292a, roughness: 0.86, metalness: 0.18});
+      for (let i = 0; i < 4; i++) {
+        const blade = new THREE.Mesh(bladeGeometry, bladeMaterial);
+        blade.rotation.y = i * Math.PI / 2;
+        blade.castShadow = true;
+        mainRotor.add(blade);
+      }
+    }
     root.add(model);
     // Volumetric searchlight cone under the UH-60 belly so it reads dramatically over the stormy rooftop
     const beamCone = new THREE.Mesh(
@@ -428,13 +457,13 @@ export const V2 = {
       emissiveIntensity: 0.55,
     });
     const cuffMat = new THREE.MeshStandardMaterial({
-      color: 0xd4cec2,
+      color: 0xa7a298,
       roughness: 0.75,
       emissive: 0x161410,
       emissiveIntensity: 0.35,
     });
     const skinMat = new THREE.MeshStandardMaterial({
-      color: 0xc29b7f,
+      color: 0x926e56,
       roughness: 0.72,
       emissive: 0x1d130c,
       emissiveIntensity: 0.42,
@@ -465,6 +494,7 @@ export const V2 = {
 
     forearm.add(sleeveMesh, cuffMesh, palmMesh, fingersMesh);
     vm.add(forearm);
+    vm.forearm = forearm;
 
     const prepFpWeapon = (key, scale = 1, pos = [0, 0, 0], rot = [0, 0, 0]) => {
       const g = new THREE.Group();
@@ -478,11 +508,16 @@ export const V2 = {
           if (o.isMesh && o.material) {
             o.castShadow = false;
             o.receiveShadow = false;
-            const ms = Array.isArray(o.material) ? o.material : [o.material];
-            for (const m of ms) {
-              m.metalness = Math.min(m.metalness ?? 0.25, 0.42);
-              m.roughness = Math.max(m.roughness ?? 0.45, 0.28);
-            }
+            const tune = (material) => {
+              const m = material.clone();
+              m.color.multiplyScalar(0.55);
+              // Account for the beam hitting the held gear at close range.
+              m.color.multiply(new THREE.Color(key === 'crowbar_fp' ? 0x916c62 : 0x777e87));
+              m.roughness = Math.max(m.roughness ?? 0.8, 0.78);
+              m.metalness = Math.min(m.metalness ?? 0.2, 0.25);
+              return m;
+            };
+            o.material = Array.isArray(o.material) ? o.material.map(tune) : tune(o.material);
           }
         });
         g.add(cl);
@@ -490,14 +525,14 @@ export const V2 = {
       return g;
     };
 
-    // 1. Crowbar FP (claw forward -Z, angled menacingly in bottom-right)
-    vm.crowbar = prepFpWeapon('crowbar_fp', 0.92, [0.0, 0.015, -0.10], [0.34, 0.12, 0.16]);
+    // Face the curved claw toward the camera, with the grip low and right.
+    vm.crowbar = prepFpWeapon('crowbar_fp', 0.43, [0.035, 0.055, -0.24], [0.06, -0.65, 0.08]);
 
     // 2. Compact SMG FP (muzzle forward -Z, crisp iron sights)
-    vm.pistol = prepFpWeapon('smg_fp', 1.12, [0.0, -0.045, -0.09], [0.04, 0.02, 0.0]);
+    vm.pistol = prepFpWeapon('smg_fp', 0.60, [0.015, 0.026, -0.23], [0.06, -2.52, -0.08]);
 
     // 3. Tactical Flashlight FP (when unarmed)
-    vm.torch = prepFpWeapon('flashlight_fp', 1.05, [0.0, 0.006, -0.05], [0.08, 0.0, 0.0]);
+    vm.torch = prepFpWeapon('flashlight_fp', 0.85, [0.025, -0.015, -0.19], [0.10, 2.70, 0.0]);
     const lensMat = new THREE.MeshStandardMaterial({
       color: 0xfff1c0,
       emissive: 0xffe9a8,
@@ -505,7 +540,8 @@ export const V2 = {
     });
     const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.008, 12), lensMat);
     lens.rotation.x = Math.PI / 2;
-    lens.position.set(0, 0.006, -0.188);
+    lens.position.set(0.018, -0.008, -0.296);
+    lens.visible = !this.vmGltf.flashlight_fp; // The GLB already includes its lens.
     vm.torch.add(lens);
     vm.lens = lens;
 
@@ -524,9 +560,9 @@ export const V2 = {
     vm.fist.rotation.set(0.38, 0.14, 0.08);
 
     // 5. Optional quick-action Flare & Medkit FP props (shown during flare strike / medkit heal)
-    vm.flare = prepFpWeapon('flare_fp', 1.05, [-0.02, 0.02, -0.10], [0.35, 0.1, 0.2]);
+    vm.flare = prepFpWeapon('flare_fp', 0.86, [0.02, -0.015, -0.24], [0.20, 0.1, 0.42]);
     vm.flare.visible = false;
-    vm.medkit = prepFpWeapon('medkit_fp', 0.85, [-0.05, 0.01, -0.14], [0.25, 0.2, 0.0]);
+    vm.medkit = prepFpWeapon('medkit_fp', 0.72, [0.025, -0.018, -0.23], [0.38, -0.35, -0.13]);
     vm.medkit.visible = false;
 
     vm.add(vm.crowbar, vm.torch, vm.pistol, vm.fist, vm.flare, vm.medkit);
@@ -575,12 +611,11 @@ export const V2 = {
     if (bbox && bbox.min.y < -0.02 && charKey !== 'boss' && charKey !== 'bot') {
       model.position.y = -bbox.min.y;
     }
-    // Note: Zombie class in game.js applies `this.g.scale.setScalar(this.cfg.scale)`.
-    // Since boss_butcher.glb is already sculpted at 2.35m (1.36x human height), normalize its base model scale
-    // so when game.js multiplies by `this.cfg.scale` (1.75), he stands an imposing ~2.45m instead of 4.1m clipping through ceilings!
     if (charKey === 'boss') {
-      model.scale.setScalar(1.0 / 1.32);
-      model.position.y = 0;
+      // The Zombie root applies another 1.75x scale.
+      const scale = 2.45 / (1.75 * (bbox.max.y - bbox.min.y));
+      model.scale.setScalar(scale);
+      model.position.y = -bbox.min.y * scale;
     } else if (charKey === 'watcher') {
       model.scale.setScalar(1.0 / 1.12);
     } else if (charKey === 'park' && !Z) {
@@ -645,7 +680,7 @@ export const V2 = {
     const weaponNodes = [];
     if (charKey === 'jieun') {
       model.traverse((o) => {
-        if (/^(Grip|Rear sight|Slide)$/.test(o.name)) {
+        if (/^(Grip|Rear[ _]sight|Slide)$/.test(o.name)) {
           o.visible = false;
           weaponNodes.push(o);
         }
@@ -757,23 +792,11 @@ export const V2 = {
     return parts;
   },
 
-  /* Drive Rigged GLB via AnimationMixer + V1's Signature Asymmetric Broken-Body Procedural Horror Offsets! */
+  /* Play the rig's grounded locomotion and attack clips. */
   animateRiggedZombie(z, dt, moving, chase, reach) {
     const b = z.body;
     if (!b || !b.isV2Rig) return;
     const gt = z.gait;
-    const t = z.v2Time || 0;
-    z.v2Time = t + dt;
-
-    // Restore pure post-mixer quaternions BEFORE mixer.update(dt) so additive horror offsets NEVER accumulate across frames!
-    if (b._savedQuats) {
-      for (const [bName, q] of b._savedQuats) {
-        if (b.bones[bName]) b.bones[bName].quaternion.copy(q);
-      }
-    } else {
-      b._savedQuats = new Map();
-    }
-
     // 1. Choose base embedded clip & playback speed
     if (z.dead) {
       b.playClip('death', 0.12, 1.0, true);
@@ -796,7 +819,7 @@ export const V2 = {
     } else if (z.type === 'crawler') {
       b.playClip(moving ? 'crawl' : 'idle', 0.2, moving ? (chase ? 1.45 : 0.95) : 0.8, false);
     } else if (moving) {
-      const useRun = chase && (z.type === 'runner' || z.type === 'watcher');
+      const useRun = chase && (z.type === 'runner' || z.type === 'watcher' || z.type === 'screamer');
       // Warped stride speed from V1's `gt.limp`: surges on good leg, stalls on bad leg!
       const limpWarp = z.robot ? 1.0 : 1.0 + gt.limp * 0.42 * Math.sin(z.phase);
       const baseRate = useRun ? (z.type === 'runner' ? 1.32 : 1.08) : (chase ? 1.18 : 0.88);
@@ -808,85 +831,8 @@ export const V2 = {
     // Advance skeletal animation
     b.mixer.update(dt);
 
-    // Snapshot clean post-mixer bone orientations before applying single-frame procedural horror offsets
-    for (const bName of ['Spine1', 'Chest', 'Spine', 'Neck', 'Head', 'UpperArm_L', 'ForeArm_L', 'UpperArm_R', 'ForeArm_R']) {
-      const bn = b.bones[bName];
-      if (bn) {
-        let q = b._savedQuats.get(bName);
-        if (!q) {
-          q = new THREE.Quaternion();
-          b._savedQuats.set(bName, q);
-        }
-        q.copy(bn.quaternion);
-      }
-    }
-
-    // Daylight Helper-Bots keep clean robotic motion + spinning antenna
-    if (z.robot) {
-      if (b.bones.Antenna) b.bones.Antenna.rotation.y += dt * 4.0;
-      return;
-    }
-
-    // 2. LAYER V1'S PROCEDURAL HORROR TWITCHES & BROKEN-SPINE GAIT ON TOP OF SKELETAL POSE!
-    gt.jerkT -= dt;
-    if (gt.jerkT <= 0) {
-      gt.jerkT = chase ? 0.65 + Math.random() * 1.5 : 1.8 + Math.random() * 3.6;
-      gt.jd = (0.08 + Math.random() * 0.14) * (z.type === 'brute' || z.type === 'boss' ? 0.6 : 1);
-      gt.jx = (Math.random() - 0.5) * 0.65;
-      gt.jz = (Math.random() - 0.5) * 0.85;
-      gt.jy = (Math.random() - 0.5) * 0.9;
-    }
-    const jk = gt.jd > 0 ? 1 : 0;
-    gt.jd = Math.max(0, gt.jd - dt);
-    const tw = z.twitchT > 0 ? 1 : 0;
-    const sgn = gt.side > 0 ? 1 : -1;
-    const wph = z.phase + gt.limp * 0.65 * Math.sin(z.phase);
-    const sw = moving ? Math.sin(wph) : 0;
-
-    if (z.type !== 'crawler') {
-      // Body dip & roll onto the ruined leg
-      const plant = Math.max(0, -sgn * sw);
-      b.model.position.y = -(moving ? gt.limp * 0.055 * plant : 0);
-      z.g.rotation.z = (moving ? gt.limp * 0.11 * sgn * plant : 0) + gt.lean * 0.35 + jk * gt.jz * 0.12;
-
-      // Twisted spine & hunch
-      const sp = b.bones.Spine1 || b.bones.Chest || b.bones.Spine;
-      if (sp) {
-        const hunch = z.type === 'watcher' ? 0.05 : z.type === 'runner' ? 0.28 : chase ? 0.22 : 0.14;
-        sp.rotation.x += hunch + 0.04 * Math.sin(2 * wph) + jk * gt.jx * 0.45 + tw * 0.16;
-        sp.rotation.z += gt.lean * 0.7 + 0.06 * sw + jk * gt.jz * 0.35;
-        sp.rotation.y += gt.twist * 0.65 + 0.09 * sw + jk * gt.jy * 0.22;
-      }
-
-      // Lolling head & sudden disturbing neck snaps
-      const hd = b.bones.Head;
-      const nk = b.bones.Neck;
-      if (nk) {
-        nk.rotation.z += sgn * gt.loll * 0.45 + jk * gt.jz * 0.4;
-        nk.rotation.x += jk * gt.jx * 0.35 + tw * 0.25;
-      }
-      if (hd) {
-        hd.rotation.z += sgn * gt.loll * 0.55 + z.headTilt * 0.45 + 0.08 * Math.sin(wph * 0.5) + jk * gt.jz * 0.6 + tw * 0.28;
-        hd.rotation.x += 0.11 * Math.sin(t * 0.7 + z.id) + jk * gt.jx * 0.5 + tw * 0.32;
-        hd.rotation.y += (chase ? 0.12 : 0.30) * Math.sin(t * 0.8 + z.id * 2) + jk * gt.jy * 0.55;
-      }
-
-      // Dead pendulum arm (if this zombie rolled `gt.deadArm`)
-      if (gt.deadArm && z.windup < 0) {
-        const uArm = b.bones['UpperArm_' + gt.deadArm];
-        const fArm = b.bones['ForeArm_' + gt.deadArm];
-        if (uArm) {
-          uArm.rotation.x += 0.45 + (moving ? -sw * 0.22 : Math.sin(t * 1.1 + z.id) * 0.04);
-        }
-        if (fArm) {
-          fArm.rotation.x *= 0.25;
-        }
-      }
-    } else if (b.bones.Head) {
-      // Crawler neck snap upward toward prey
-      b.bones.Head.rotation.z += gt.loll * 0.35 + jk * gt.jz * 0.5;
-      b.bones.Head.rotation.y += jk * gt.jy * 0.4 + tw * 0.25;
-    }
+    // The authored horror clips include body offsets and per-frame floor contact.
+    if (z.robot && b.bones.Antenna) b.bones.Antenna.rotation.y += dt * 4;
   },
 
   /* Drive Rigged Survivor NPCs (Mr. Park Floor 3 wounded/convulsing & Ji-eun Floor 5 cowering/companion) */

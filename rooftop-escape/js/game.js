@@ -2021,9 +2021,16 @@ function furnishRoom(f,r,name){
       put(cx,r.z0+1.1,1.8,0.85,0.7,MAT.desk); // teacher desk
       addBox(f,cx,y+0.28,r.z0+1.1,0.42,0.05,0.42,MAT.dark,{col:false});
     }
-    const backWallZ=r.z0>0?r.z1-0.4:r.z0+0.4;
-    if(!boxHitsWall(f,r.x1-1.3,backWallZ,1.15,0.55)&&!boxHitsKeepClear(f,r.x1-1.3,backWallZ,1.15,0.55)){
-      put(r.x1-1.3,backWallZ,1.08,1.72,0.48,MAT.locker,{col:false},'locker_bank',1.0,r.z0>0?Math.PI:0);
+    const lockerBounds=V2.ready&&V2.propGltf.locker_bank?.userData.bbox;
+    const lockerScale=lockerBounds?1.72/(lockerBounds.max.y-lockerBounds.min.y):1;
+    const lockerWidth=lockerBounds?(lockerBounds.max.z-lockerBounds.min.z)*lockerScale:1.08;
+    const lockerDepth=lockerBounds?(lockerBounds.max.x-lockerBounds.min.x)*lockerScale:0.48;
+    const north=r.z0>0;
+    const wallZ=north?r.z1:r.z0;
+    // The classroom exterior wall extends 0.12 m inward from its centerline.
+    const backWallZ=wallZ+(north?-1:1)*(lockerBounds?0.122+lockerDepth/2:0.4);
+    if(!boxHitsWall(f,r.x1-1.3,backWallZ,lockerWidth,lockerDepth)){
+      put(r.x1-1.3,backWallZ,lockerWidth,1.72,lockerDepth,MAT.locker,{col:false},'locker_bank',lockerScale,north?Math.PI/2:-Math.PI/2);
     }
     addBox(f,r.x0+1.2,y+1.4,r.z0>0?r.z1-0.12:r.z0+0.12,2.6,1.1,0.1,MAT.dark,{col:false}); // blackboard
   }else if(th===1){ // office
@@ -2428,13 +2435,29 @@ function specialCCTV(L,y){
     if(cc){
       deskBox.material=new THREE.MeshBasicMaterial({visible:false});
       cc.position.y=-0.4;
+      // The Craft.QQ console has one baked mesh and its bezel faces raw +X.
+      cc.rotation.y=-Math.PI/2;
       world.termMons=world.termMons||[];
-      cc.traverse(o=>{
-        if(o.isMesh&&/^Screen_\d/.test(o.name)){
-          o.material=MAT.screen.clone();
-          world.termMons.push(o);
-        }
-      });
+      // Four channels across the three CRTs, with two feeds stacked in the middle.
+      const screens=[
+        {floor:0,z:0.48,y:1.425,w:0.35,h:0.27},
+        {floor:2,z:-0.04,y:1.495,w:0.35,h:0.13},
+        {floor:4,z:-0.04,y:1.355,w:0.35,h:0.13},
+        {floor:6,z:-0.535,y:1.425,w:0.35,h:0.27},
+      ];
+      for(const {floor,z,y,w,h} of screens){
+        const canvas=document.createElement('canvas');
+        canvas.width=256;canvas.height=Math.round(canvas.width*h/w);
+        const feed=new THREE.CanvasTexture(canvas);
+        feed.colorSpace=THREE.SRGBColorSpace;
+        const material=new THREE.MeshBasicMaterial({color:0x121b19});
+        const screen=new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);
+        screen.position.set(-0.012,y,z);
+        screen.rotation.y=Math.PI/2;
+        screen.userData.cctv={canvas,feed,floor,nextFrame:0};
+        cc.add(screen);
+        world.termMons.push(screen);
+      }
       deskBox.add(cc);
     }
   }else{
@@ -2863,7 +2886,7 @@ const player={
   pos:new THREE.Vector3(-21.5,0.1,0),vy:0,yaw:Math.PI/2,pitch:0,
   hp:100,st:100,battery:70,flash:false,on:false,crouch:false,third:false,weapon:'melee',
   floor:0,grounded:true,down:false,dead:false,respawnT:0,bleedT:0,invulnT:0,
-  bob:0,bobT:0,stepAcc:0,attackT:0,swingT:0,shakeT:0,dmgFlash:0,speed:0,
+  bob:0,bobT:0,stepAcc:0,attackT:0,medkitT:0,swingT:0,shakeT:0,dmgFlash:0,speed:0,
 };
 const CHECK={floor:0};
 let spot,camFill,camShake=0,muzzle=null,muzzleT=0;
@@ -3246,13 +3269,32 @@ function updateViewModel(dt,t){
   const isV2=!!(vm.userData&&vm.userData.isV2);
   vm.visible=!player.third&&!player.dead&&!player.down;
   const usePistol=player.weapon==='pistol'&&INV.pistol;
-  const holdFlare=!!(holdAct&&holdAct.kind!=='pry'&&holdAct.kind!=='lever'&&isV2&&vm.flare);
-  if(isV2&&vm.flare)vm.flare.visible=holdFlare;
-  vm.crowbar.visible=!holdFlare&&!usePistol&&INV.crowbar;
-  vm.pistol.visible=!holdFlare&&usePistol;
-  vm.torch.visible=!holdFlare&&!INV.crowbar&&!usePistol;
+  player.medkitT=Math.max(0,player.medkitT-dt);
+  const heal=!!(isV2&&vm.medkit&&player.medkitT>0);
+  const holdFlare=!heal&&isV2&&vm.flare&&holdAct?.kind==='flare';
+  if(isV2&&vm.medkit){
+    vm.medkit.visible=heal;
+    vm.medkit.position.y=heal?Math.sin(Math.PI*player.medkitT/0.85)*0.095:0;
+  }
+  if(isV2&&vm.flare){
+    vm.flare.visible=!!holdFlare;
+    vm.flare.position.y=holdFlare?0.044:0;
+  }
+  if(isV2){
+    if(holdFlare){
+      vm.forearm.position.set(0.012,0.045,-0.095);
+      vm.forearm.rotation.x=0.36;
+    }else{
+      vm.forearm.position.set(usePistol&&!heal?-0.015:0,heal?vm.medkit.position.y*0.7+0.035:usePistol?0.044:0.014,
+        heal?-0.095:usePistol?-0.08:-0.025);
+      vm.forearm.rotation.x=0;
+    }
+  }
+  vm.crowbar.visible=!heal&&!holdFlare&&!usePistol&&INV.crowbar;
+  vm.pistol.visible=!heal&&!holdFlare&&usePistol;
+  vm.torch.visible=!heal&&!holdFlare&&INV.flashlight&&!INV.crowbar&&!usePistol;
   player.punchT=Math.max(0,(player.punchT||0)-dt);
-  vm.fist.visible=isV2?(!INV.crowbar&&!usePistol&&player.punchT>0.01):(!INV.crowbar&&!usePistol);
+  vm.fist.visible=!heal&&!holdFlare&&!INV.crowbar&&!usePistol&&(!isV2||player.punchT>0.01);
   if(vm.fist.visible){   // the jab: forward, slightly across, then back
     const k=player.punchT/0.24,s=Math.sin(Math.max(0,k)*Math.PI);
     const side=player.punchSide?1:-1;
@@ -5781,7 +5823,25 @@ function showBar(p){$('promptBar').classList.remove('hidden');$('promptFill').st
 function hideBar(){$('promptBar').classList.add('hidden');}
 /* lights that move on their own: CCTV monitors, flickering tubes, Floor 5 alarm strobes */
 function updateAmbientLights(){
-  if(world.termMons)for(const m of world.termMons)m.material.emissiveIntensity=G.flags.power?1.2+Math.sin(G.time*7)*0.5:0.35;
+  for(const m of world.termMons||[]){
+    const crt=m.userData.cctv;
+    if(!crt){
+      m.material.emissiveIntensity=G.flags.power?1.2+Math.sin(G.time*7)*0.5:0.35;
+      continue;
+    }
+    const map=G.flags.power?crt.feed:null;
+    if(m.material.map!==map){
+      m.material.map=map;
+      m.material.color.setHex(map?0xffffff:0x121b19);
+      m.material.needsUpdate=true;
+      crt.nextFrame=0;
+    }
+    if(map&&player.floor===2&&G.time>=crt.nextFrame){
+      drawCCTVFeed(crt.canvas,crt.floor,true);
+      crt.feed.needsUpdate=true;
+      crt.nextFrame=G.time+0.2;
+    }
+  }
   if(world.flicker)for(const pl of world.flicker){
     if(pl.userData.bo)continue;
     pl.intensity=pl.userData.base*(Math.random()<0.05?rand(0.05,0.5):1);
@@ -6107,41 +6167,47 @@ function releaseShutter(){
 $('shutterBtn').onclick=releaseShutter;
 $('camPrev').onclick=()=>{camFloor=(camFloor+CFG.FLOORS-1)%CFG.FLOORS;drawCCTV();};
 $('camNext').onclick=()=>{camFloor=(camFloor+1)%CFG.FLOORS;drawCCTV();};
-function drawCCTV(){
-  const cv=$('cctvC'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
+function drawCCTVFeed(cv,floor,monitor=false){
+  const x=cv.getContext('2d'),W=cv.width,H=cv.height;
   x.fillStyle='#03160c';x.fillRect(0,0,W,H);
   // V2 dark night-vision CRT room feed behind live tactical floor radar
-  const bgImg=V2.cctvImgs&&V2.cctvImgs[camFloor];
+  const bgImg=V2.cctvImgs&&V2.cctvImgs[floor];
   if(bgImg&&bgImg.complete&&bgImg.naturalWidth>0){
     x.save();
-    x.globalAlpha=0.34;
+    x.globalAlpha=monitor?0.94:0.34;
     x.drawImage(bgImg,0,0,W,H);
     x.globalAlpha=1;
-    x.fillStyle='rgba(3,28,13,0.58)';
-    x.fillRect(0,0,W,H);
+    if(!monitor){
+      x.fillStyle='rgba(3,28,13,0.58)';
+      x.fillRect(0,0,W,H);
+    }
     x.restore();
   }
-  const lay=world.layout[camFloor];
-  const s=15.5,ox=W/2,oz=H/2;
+  const lay=world.layout[floor];
+  const s=monitor?Math.min(W/50,H/22):15.5,ox=W/2,oz=H/2;
   const mx=px=>ox+px*s,mz=pz=>oz+pz*s;
+  if(monitor)x.globalAlpha=0.48;
   x.strokeStyle='#2ca854';x.lineWidth=2.2;
   x.strokeRect(mx(-24),mz(-10),48*s,20*s);
   x.strokeStyle='#48df78';
   x.strokeRect(mx(-24),mz(-1.6),40*s,3.2*s); // corridor
   x.strokeRect(mx(16),mz(-2.5),8*s,5*s);     // tower
   for(const r of lay.rooms){x.strokeRect(mx(r.x0),mz(Math.min(r.z0,r.z1)),(r.x1-r.x0)*s,Math.abs(r.z1-r.z0)*s);}
-  x.fillStyle='#72e896';x.font='bold 12px Consolas,monospace';
-  lay.rooms.forEach((r,i)=>{x.fillText(r.name||('ROOM '+(i+1)),mx((r.x0+r.x1)/2)-30,mz((r.z0+r.z1)/2)+4);});
+  x.globalAlpha=1;
+  if(!monitor){
+    x.fillStyle='#72e896';x.font='bold 12px Consolas,monospace';
+    lay.rooms.forEach((r,i)=>{x.fillText(r.name||('ROOM '+(i+1)),mx((r.x0+r.x1)/2)-30,mz((r.z0+r.z1)/2)+4);});
+  }
   // zombies
   const pulse=1+Math.sin(G.time*5)*0.4;
   for(const z of world.zombies){
-    if(z.dead||z.f!==camFloor)continue;
+    if(z.dead||z.f!==floor)continue;
     x.fillStyle=z.state==='chase'?'#ff4a3a':'#ff9a3a';
     x.beginPath();x.arc(mx(z.g.position.x),mz(z.g.position.z),3.4*pulse,0,TAU);x.fill();
   }
   // survivors nobody has named on the feed: a cold blue dot, no label · who is that?
   for(const npc of world.npcs||[]){
-    if(npc.gone||npc.corpse||npc.f!==camFloor)continue;
+    if(npc.gone||npc.corpse||npc.f!==floor)continue;
     const q=npc.parts.g.position;
     x.fillStyle='#7ec8ff';x.shadowColor='#7ec8ff';x.shadowBlur=8;
     x.beginPath();x.arc(mx(q.x),mz(q.z),4,0,TAU);x.fill();x.shadowBlur=0;
@@ -6154,16 +6220,23 @@ function drawCCTV(){
     x.strokeStyle='#02120a';x.lineWidth=1.5;x.stroke();
     x.fillStyle=me?'#9dffb4':'#ecff9a';x.fillText(name,mx(px)+7,mz(pz)-6);
   };
-  if(player.floor===camFloor&&!player.spec)dot(player.pos.x,player.pos.z,G.mp?(G.myName||T('cc_you')):T('cc_you'),true);
+  if(player.floor===floor&&!player.spec)dot(player.pos.x,player.pos.z,G.mp?(G.myName||T('cc_you')):T('cc_you'),true);
   if(G.mp)for(const r of net.remotes.values()){
-    if((r.f||0)!==camFloor||r.spec||r.dead)continue;
+    if((r.f||0)!==floor||r.spec||r.dead)continue;
     dot(r.x,r.z,r.name||'?',false);
+  }
+  if(monitor){
+    x.font='bold 13px monospace';x.fillStyle='#a8ffd0';
+    x.fillText('CAM '+(floor+1),9,17);
   }
   // noise + scanlines
   x.fillStyle='rgba(120,255,150,0.05)';
   for(let i=0;i<40;i++)x.fillRect(rand(0,W),rand(0,H),rand(20,90),1);
   x.fillStyle='rgba(0,0,0,0.22)';
   for(let yy=0;yy<H;yy+=4)x.fillRect(0,yy,W,2);
+}
+function drawCCTV(){
+  drawCCTVFeed($('cctvC'),camFloor);
   $('cctvLbl').textContent=T('cctv_cam',{n:String(camFloor).padStart(2,'0'),m:camFloor>=CFG.FLOORS?T('fl_roof'):(camFloor===0?T('fl_ground'):T('floor',{n:camFloor}))});
 }
 
@@ -7161,7 +7234,7 @@ function onKey(code){
     case 'KeyG':throwFlare();break;
     case 'KeyH':
       if(player.down||player.dead)break;
-      if(INV.medkit>0&&player.hp<100){INV.medkit--;player.hp=Math.min(100,player.hp+60);play('paper',{vol:.7});toast(T('t_medused'));hudInv();hudStats();}
+      if(INV.medkit>0&&player.hp<100){INV.medkit--;player.hp=Math.min(100,player.hp+60);player.medkitT=0.85;play('paper',{vol:.7});toast(T('t_medused'));hudInv();hudStats();}
       else if(INV.medkit<=0)toast(T('t_nomedi'));break;
     case 'KeyC':player.crouch=!player.crouch;if(!G.sneakTip&&player.crouch){G.sneakTip=true;toast(T('t_sneak'));}break;
     case 'KeyV':player.third=!player.third;break;
@@ -7799,6 +7872,7 @@ $('modeScary').onclick=()=>setSelMode('scary');
 $('modeLite').onclick=()=>setSelMode('lite');
 setSelMode(G.selMode);
 function resetWorld(){
+  player.medkitT=0;
   archiveRunning=false;choiceSt=null;jieunResolved=false;
   {const c=$('choice');if(c)c.style.display='none';}
   for(const d of drips)scene.remove(d.sp);drips.length=0;dripDecals.length=0;
@@ -7810,6 +7884,12 @@ function resetWorld(){
   world.cols=Array.from({length:CFG.FLOORS+1},()=>[]);
   world.levels=[];world.layout=[];world.items=[];world.doors=[];world.gates=[];world.zombies=[];world.npcs=[];
   navReset();
+  for(const monitor of world.termMons||[]){
+    if(!monitor.userData.cctv)continue;
+    monitor.userData.cctv.feed.dispose();
+    monitor.material.dispose();
+    monitor.geometry.dispose();
+  }
   world.furn=[];world.keep=[];world.zmap=new Map();world.flicker=[];world.termMons=[];world.trails=[];
   world.roomDoor={};world.frontWalls=[];world.breakers={};world.terminal=null;world.roofGroup=null;world.heli=null;
   ending=null;G.jTension=0;

@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
-  var b = document.createElement('base');
-  b.href = location.pathname + '/';
-  document.head.appendChild(b);
+if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
+  var base = document.createElement('base');
+  base.href = '/rooftop-escape/';
+  document.head.appendChild(base);
+  if (/\/rooftop-escape\/(index\.html)?$/.test(location.pathname)) {
+    history.replaceState(null, '', '/rooftop-escape' + location.search + location.hash);
+  }
 }
 </script>
 <title>Rooftop Escape · Outbreak at Seowon High</title>
@@ -48,6 +51,12 @@ if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
     <a href="#features">Features</a>
     <a href="#preview">Preview</a>
     <a class="navPlay" href="play.html">PLAY NOW</a>
+    <div class="langSwitch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" lang="zh" aria-label="中文" aria-pressed="false">中文</button>
+      <button type="button" data-lang="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="false">ID</button>
+      <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button>
+    </div>
   </nav>
 </header>
 
@@ -60,7 +69,7 @@ if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
 
     <div class="heroInner">
       <img src="assets/logo-emblem.png" alt="Rooftop Escape logo" class="heroEmblem">
-      <div class="kicker"><i class="dot" aria-hidden="true"></i>SEOWON HIGH SCHOOL · 02:14 AM</div>
+      <div class="kicker"><i class="dot" aria-hidden="true"></i><span>SEOWON HIGH SCHOOL · 02:14 AM</span></div>
       <h1>ROOFTOP ESCAPE</h1>
       <p class="heroLead">Six locked floors. One rescue chopper. Zero room for noise.</p>
 
@@ -108,8 +117,8 @@ if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
       </div>
 
       <figure class="storyVisual">
-        <img src="assets/v2/webtoon/ch_f7_rooftop.jpg" alt="Stormy Seowon High rooftop extraction scene in Korean manhwa style" loading="eager">
-        <figcaption>Seowon High rooftop · 02:14 AM</figcaption>
+        <img src="assets/v2/webtoon/ch_f2_cctv.jpg" alt="Seowon High security room in Korean manhwa style" loading="eager">
+        <figcaption>Seowon High security room</figcaption>
       </figure>
     </div>
   </section>
@@ -149,7 +158,7 @@ if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
       <div class="previewWrap" id="preview">
         <div class="previewGrid">
           <figure class="shot">
-            <img src="assets/promo/hero.jpg" alt="Dark Seowon High corridor lit by flashlight beam" loading="lazy">
+            <img src="assets/promo/preview_corridor_v2.jpg" alt="Infected student in a dark Seowon High corridor" loading="lazy">
             <figcaption>Flashlight-only blackout corridors</figcaption>
           </figure>
           <figure class="shot">
@@ -157,7 +166,7 @@ if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
             <figcaption>Stormy rooftop extraction finale</figcaption>
           </figure>
           <figure class="shot">
-            <img src="assets/promo/daylight.jpg" alt="Daylight Drill practice mode inside Seowon High" loading="lazy">
+            <img src="assets/promo/preview_daylight_v2.jpg" alt="Daylight Drill practice mode inside Seowon High" loading="lazy">
             <figcaption>Daylight Drill mode with Helper-Bot</figcaption>
           </figure>
         </div>
@@ -191,7 +200,7 @@ if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
       </svg>
       <div>
         <div class="footerTitle">Rooftop Escape by Unfoldia Lab · <a href="https://unfoldialab.com" target="_blank" rel="noopener">unfoldialab.com</a></div>
-        <div class="footerSub">Contact: <a href="mailto:rooftop@unfoldialab.com">rooftop@unfoldialab.com</a> · &copy; 2026 Unfoldia Lab</div>
+        <div class="footerSub"><span>Contact:</span> <a href="mailto:rooftop@unfoldialab.com">rooftop@unfoldialab.com</a> · &copy; 2026 Unfoldia Lab</div>
       </div>
     </div>
     <a class="footerPlay" href="play.html">Play Rooftop Escape &rarr;</a>
@@ -205,6 +214,97 @@ if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
     nav.classList.toggle('scrolled', window.scrollY > 36);
   }, { passive: true });
 
+  var languages = ['en', 'zh', 'id', 'vi'];
+  var copy = [
+    ["title", "Rooftop Escape · 书园高中疫情", "Rooftop Escape · Wabah di SMA Seowon", "Rooftop Escape · Dịch bệnh tại trường Seowon"],
+    ["meta[name=description]@content", "免费的韩式第一人称 3D 生存恐怖逃脱游戏。六层封锁，一架救援直升机。可单人游玩，也可用语音与 2 至 4 人合作。", "Game horor bertahan hidup FPS 3D Korea gratis di browser. Enam lantai terkunci. Satu helikopter penyelamat. Main solo atau kooperatif 2–4 pemain dengan obrolan suara.", "Game kinh dị sinh tồn 3D góc nhìn thứ nhất miễn phí trên trình duyệt. Sáu tầng bị khóa. Một trực thăng cứu hộ. Chơi một mình hoặc hợp tác 2–4 người với trò chuyện thoại."],
+    ["meta[property=\"og:title\"]@content", "Rooftop Escape · 书园高中疫情", "Rooftop Escape · Wabah di SMA Seowon", "Rooftop Escape · Dịch bệnh tại trường Seowon"],
+    ["meta[property=\"og:description\"]@content", "六层封锁，一架救援直升机。在浏览器里独自或与 2 至 4 人合作，登上漆黑的韩国高中楼顶。", "Enam lantai terkunci. Satu helikopter penyelamat. Naiki SMA Korea yang gelap di browser, sendiri atau bersama 2–4 pemain.", "Sáu tầng bị khóa. Một trực thăng cứu hộ. Leo lên mái trường trung học Hàn Quốc chìm trong bóng tối, một mình hoặc cùng 2–4 người."],
+    [".mnTag", "电脑游玩", "MAIN DI KOMPUTER", "CHƠI TRÊN MÁY TÍNH"],
+    [".mnHead b", "推荐使用笔记本或台式电脑游玩", "Paling nyaman dimainkan di laptop atau komputer", "Chơi tốt nhất trên máy tính xách tay hoặc máy bàn"],
+    ["#mobileNote > span", "Rooftop Escape 使用键盘和鼠标进行第一人称操作。复制链接，在电脑上打开：", "Rooftop Escape memakai keyboard dan mouse untuk kontrol orang pertama. Salin tautan ini untuk membuka game di komputer:", "Rooftop Escape dùng bàn phím và chuột để điều khiển góc nhìn thứ nhất. Sao chép liên kết để mở trên máy tính:"],
+    ["#mnCopy", "复制游戏链接", "Salin tautan game", "Sao chép liên kết"],
+    ["#mnClose", "继续浏览", "Lanjut menjelajah", "Tiếp tục xem"],
+    [".brandLogo@alt", "Rooftop Escape 徽章", "Lambang Rooftop Escape", "Biểu tượng Rooftop Escape"],
+    [".nav nav@aria-label", "主要栏目", "Bagian utama", "Các mục chính"],
+    [".nav [href=\"#story\"]", "剧情", "Cerita", "Cốt truyện"],
+    [".nav [href=\"#features\"]", "特色", "Fitur", "Tính năng"],
+    [".nav [href=\"#preview\"]", "预览", "Pratinjau", "Xem trước"],
+    [".navPlay", "立即游玩", "MAIN SEKARANG", "CHƠI NGAY"],
+    [".langSwitch@aria-label", "语言", "Bahasa", "Ngôn ngữ"],
+    [".heroEmblem@alt", "Rooftop Escape 标志", "Logo Rooftop Escape", "Logo Rooftop Escape"],
+    [".hero .kicker span", "书园高中 · 凌晨 02:14", "SMA SEOWON · 02.14 DINI HARI", "TRƯỜNG SEOWON · 02:14 SÁNG"],
+    [".heroLead", "六层封锁。一架救援直升机。别发出一点声音。", "Enam lantai terkunci. Satu helikopter penyelamat. Jangan bersuara.", "Sáu tầng bị khóa. Một trực thăng cứu hộ. Im lặng để sống sót."],
+    [".hero .btnPrimary", "在浏览器中游玩", "MAIN DI BROWSER", "CHƠI TRÊN TRÌNH DUYỆT"],
+    [".hero .btnGhost", "了解剧情", "BACA CERITA", "XEM CỐT TRUYỆN"],
+    [".heroMeta@aria-label", "游戏亮点", "Sorotan game", "Điểm nổi bật"],
+    [".heroMeta li:nth-child(1)", "免费 3D 网页 FPS", "FPS 3D Gratis di Browser", "FPS 3D miễn phí trên trình duyệt"],
+    [".heroMeta li:nth-child(2)", "单人及 2 至 4 人合作", "Solo & Kooperatif 2–4 Pemain", "Chơi đơn & hợp tác 2–4 người"],
+    [".heroMeta li:nth-child(3)", "内置语音聊天", "Obrolan Suara Bawaan", "Tích hợp trò chuyện thoại"],
+    [".scrollHint@aria-label", "滚动到剧情", "Gulir ke cerita", "Cuộn tới cốt truyện"],
+    [".scrollHint span", "向下滚动", "GULIR", "CUỘN XUỐNG"],
+    [".storyCopy .kicker", "故事背景", "PREMIS", "BỐI CẢNH"],
+    [".storyCopy h2", "晚自习集训的最后一夜", "Malam Terakhir Kamp Belajar", "Đêm cuối của đợt ôn thi"],
+    [".storyCopy p:nth-of-type(1)", "书园高中的考前集训本该在天亮前结束。走廊灯突然熄灭，楼梯门被封死，教室门后传来了动静。", "Kamp persiapan ujian di SMA Seowon seharusnya selesai sebelum fajar. Lalu lampu koridor padam, gerbang tangga terkunci, dan sesuatu bergerak di balik pintu kelas.", "Đợt ôn thi khuya ở trường Seowon lẽ ra kết thúc trước bình minh. Rồi đèn hành lang tắt, cổng cầu thang khóa chặt và có thứ gì đó chuyển động sau cửa lớp."],
+    [".storyCopy p:nth-of-type(2)", "暴风雨上空只有一架救援直升机。你唯一的机会是从底层入口一路爬上楼顶。省着用手电，放轻脚步，在黑暗中判断谁还值得信任。", "Satu helikopter darurat berputar di atas badai. Satu-satunya peluangmu adalah naik dari pintu masuk lantai dasar ke atap. Hemat baterai senter, langkahkan kaki pelan, dan putuskan siapa yang masih bisa dipercaya dalam gelap.", "Chỉ có một trực thăng cứu hộ lượn trên cơn bão. Cơ hội duy nhất là leo từ lối vào tầng trệt lên sân thượng. Tiết kiệm pin đèn, bước thật khẽ và quyết định còn có thể tin ai trong bóng tối."],
+    [".stat:nth-child(1) b", "6 层楼", "6 LANTAI", "6 TẦNG"],
+    [".stat:nth-child(1) span", "逐层向上", "Pendakian ke Atap", "Đường lên sân thượng"],
+    [".stat:nth-child(2) b", "1 至 4 人", "1–4 PEMAIN", "1–4 NGƯỜI"],
+    [".stat:nth-child(2) span", "单人或合作", "Solo atau Kooperatif", "Chơi đơn hoặc hợp tác"],
+    [".stat:nth-child(3) b", "15 至 25 分钟", "15–25 MENIT", "15–25 PHÚT"],
+    [".stat:nth-child(3) span", "完整一局", "Satu Sesi Penuh", "Một lượt chơi trọn vẹn"],
+    [".storyVisual img@alt", "韩漫风格的书园高中监控室", "Ruang keamanan SMA Seowon bergaya manhwa Korea", "Phòng an ninh trường Seowon theo phong cách manhwa Hàn Quốc"],
+    [".storyVisual figcaption", "书园高中监控室", "Ruang keamanan SMA Seowon", "Phòng an ninh trường Seowon"],
+    [".secHead .kicker", "楼上有什么", "APA YANG MENANTI DI ATAS", "ĐIỀU CHỜ ĐỢI TRÊN TẦNG CAO"],
+    [".secHead h2", "紧张刺激，即开即玩", "Tegang Sejak Awal, Langsung Bisa Dimainkan", "Căng thẳng từ đầu, vào chơi ngay"],
+    [".secLead", "无需下载或安装。独自走进黑暗，或把房间代码分享给朋友。", "Tanpa unduhan atau instalasi. Masuki kegelapan sendiri atau bagikan kode ruangan kepada teman.", "Không cần tải hay cài đặt. Bước vào bóng tối một mình hoặc chia sẻ mã phòng với bạn bè."],
+    [".featCard:nth-child(1) h3", "单人或 2 至 4 人合作", "Solo atau Kooperatif 2–4 Pemain", "Chơi đơn hoặc hợp tác 2–4 người"],
+    [".featCard:nth-child(1) p", "用四字母代码加入同一个网页房间。配合照明、救起队友，并使用内置语音聊天。", "Masuk ke sesi browser yang sama dengan kode empat huruf. Koordinasikan cahaya senter, bangkitkan rekan, dan bicara lewat obrolan suara bawaan.", "Dùng mã bốn chữ cái để vào chung phòng trên trình duyệt. Phối hợp chiếu đèn, cứu đồng đội và trò chuyện bằng giọng nói."],
+    [".featCard:nth-child(2) h3", "在声响与阴影中求生", "Bertahan di Tengah Bising dan Bayangan", "Sinh tồn giữa tiếng động và bóng tối"],
+    [".featCard:nth-child(2) p", "奔跑声、开门声与枪声都会传遍走廊。留意黑暗中的动静，节省电池和弹药，把握出手时机。", "Suara lari, gerbang yang dibuka, dan tembakan terdengar sepanjang koridor. Amati kegelapan, hemat baterai dan amunisi, lalu pilih waktu untuk bertindak.", "Tiếng chạy, tiếng mở cổng và tiếng súng đều vọng dọc hành lang. Quan sát trong bóng tối, quản lý pin và đạn, rồi chọn đúng thời điểm hành động."],
+    [".featCard:nth-child(3) h3", "瞬间抉择", "Pilihan dalam Sekejap", "Quyết định trong tích tắc"],
+    [".featCard:nth-child(3) p", "被困在书园高中的人并非都如自己所说。压力之下的选择决定谁能登上楼顶。", "Sebagian orang yang terjebak di SMA Seowon menyembunyikan identitasnya. Keputusanmu dalam tekanan menentukan siapa yang sampai ke atap.", "Một số người mắc kẹt ở trường Seowon che giấu thân phận. Quyết định của bạn dưới áp lực sẽ định đoạt ai lên được sân thượng."],
+    [".featCard:nth-child(4) h3", "噩梦与日间演练", "Nightmare & Latihan Siang Hari", "Ác mộng & Diễn tập ban ngày"],
+    [".featCard:nth-child(4) p", "挑战完整的午夜恐怖剧情，或在日间演练中与友好的辅助机器人一起慢慢熟悉路线。", "Hadapi kampanye horor tengah malam, atau gunakan Latihan Siang Hari bersama Helper-Bot untuk mengenal denah sesuai ritmemu.", "Đối mặt với chiến dịch kinh dị lúc nửa đêm, hoặc dùng chế độ Diễn tập ban ngày cùng robot hỗ trợ thân thiện để làm quen với đường đi theo nhịp của bạn."],
+    [".shot:nth-child(1) img@alt", "漆黑走廊里的书园高中感染学生", "Siswa terinfeksi di koridor gelap SMA Seowon", "Học sinh nhiễm bệnh trong hành lang tối ở trường Seowon"],
+    [".shot:nth-child(1) figcaption", "只能靠手电照亮的断电走廊", "Koridor gelap yang hanya diterangi senter", "Hành lang mất điện chỉ có ánh đèn pin"],
+    [".shot:nth-child(2) img@alt", "红色信号弹照亮雨中的楼顶", "Atap diguyur hujan di bawah suar merah", "Sân thượng dưới mưa và ánh pháo hiệu đỏ"],
+    [".shot:nth-child(2) figcaption", "暴风雨中的楼顶救援", "Evakuasi terakhir dari atap saat badai", "Cuộc giải cứu cuối trên sân thượng giữa cơn bão"],
+    [".shot:nth-child(3) img@alt", "书园高中的日间演练模式", "Mode Latihan Siang Hari di SMA Seowon", "Chế độ Diễn tập ban ngày ở trường Seowon"],
+    [".shot:nth-child(3) figcaption", "与辅助机器人一起日间演练", "Latihan Siang Hari bersama Helper-Bot", "Diễn tập ban ngày cùng robot hỗ trợ"],
+    [".closingCta .kicker", "无需下载", "TANPA UNDUHAN", "KHÔNG CẦN TẢI"],
+    [".closingCta h3", "直升机不会一直等下去。", "Helikopter tak akan menunggu selamanya.", "Trực thăng sẽ không đợi mãi."],
+    [".closingCta .btnPrimary", "进入书园高中", "MASUK KE SMA SEOWON", "VÀO TRƯỜNG SEOWON"],
+    [".footerSub span", "联系：", "Kontak:", "Liên hệ:"],
+    [".footerPlay", "游玩 Rooftop Escape →", "Main Rooftop Escape →", "Chơi Rooftop Escape →"]
+  ].map(function(row) {
+    var target = row[0].split('@');
+    var el = document.querySelector(target[0]);
+    var attr = target[1];
+    return { el: el, attr: attr, text: [attr ? el.getAttribute(attr) : el.textContent].concat(row.slice(1)) };
+  });
+  var buttons = document.querySelectorAll('.langSwitch button');
+  function setLanguage(lang) {
+    var index = languages.indexOf(lang);
+    if (index < 0) return;
+    document.documentElement.lang = lang;
+    copy.forEach(function(item) {
+      if (item.attr) item.el.setAttribute(item.attr, item.text[index]);
+      else item.el.textContent = item.text[index];
+    });
+    buttons.forEach(function(button) {
+      button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+    });
+  }
+  buttons.forEach(function(button) {
+    button.addEventListener('click', function() { setLanguage(button.dataset.lang); });
+  });
+
+  // The base resolves assets and play.html; section links stay on the current document.
+  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+    link.setAttribute('href', location.pathname + location.search + link.hash);
+  });
+
   var isTouch = matchMedia('(pointer: coarse)').matches && window.innerWidth < 900;
   var note = document.getElementById('mobileNote');
   if (isTouch && note) note.hidden = false;
@@ -214,7 +314,7 @@ if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
   if (copyBtn) copyBtn.addEventListener('click', function() {
     var u = 'https://unfoldialab.com/rooftop-escape';
     if (navigator.clipboard) navigator.clipboard.writeText(u);
-    copyBtn.textContent = 'Link copied';
+    copyBtn.textContent = { en: 'Link copied', zh: '链接已复制', id: 'Tautan disalin', vi: 'Đã sao chép liên kết' }[document.documentElement.lang];
   });
 })();
 </script>
