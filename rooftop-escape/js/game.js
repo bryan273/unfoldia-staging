@@ -1791,7 +1791,13 @@ class Pickup{
     }
     else if(type==='crowbar'){
       const v2c=V2.ready&&V2.cloneProp('crowbar_pickup',{ground:false,scale:0.95,emissiveBoost:0.28,emissiveColor:0x551616});
-      if(v2c){v2c.rotation.set(Math.PI/2,0.35,0.15);mesh=v2c;}
+      if(v2c){
+        // Lay the obliquely authored shaft on its broad side.
+        const normal=new THREE.Vector3(0.684524,-0.225336,0.693290).normalize();
+        v2c.quaternion.setFromUnitVectors(normal,new THREE.Vector3(0,1,0));
+        v2c.rotateOnWorldAxis(new THREE.Vector3(0,1,0),0.35);
+        mesh=v2c;
+      }
       else{
         const cg=new THREE.Group();
         const bm=new THREE.MeshStandardMaterial({color:0x7d1f22,emissive:0x551515,emissiveIntensity:.3,metalness:.36,roughness:.32});
@@ -1820,7 +1826,7 @@ class Pickup{
       }
     }
     else if(type==='ammo'){
-      const v2a=V2.ready&&V2.cloneProp('ammo_crate',{ground:true,scale:0.13,emissiveBoost:0.22,emissiveColor:0x443614});
+      const v2a=V2.ready&&V2.cloneProp('ammo_crate',{ground:true,scale:0.44,emissiveBoost:0.22,emissiveColor:0x443614});
       if(v2a){mesh=v2a;}
       else{
         const ag=new THREE.Group();
@@ -1830,15 +1836,12 @@ class Pickup{
       }
     }
     else if(type==='note'){mesh=new THREE.Mesh(new THREE.PlaneGeometry(0.3,0.4),new THREE.MeshStandardMaterial({color:0xd8d2b8,emissive:0x8a8870,emissiveIntensity:.45,side:THREE.DoubleSide}));mesh.rotation.x=-Math.PI/2;mesh.rotation.z=rand(-0.6,0.6);}
+    if(!mesh.userData.raw)mesh.scale.multiplyScalar(type==='battery'?1.6:1.3);
+    const bottom=new THREE.Box3().setFromObject(mesh,true).min.y;
+    mesh.position.y+=f*CFG.FH+(opts.surfaceHeight||0)-y-bottom;
     g.add(mesh);world.levels[f].add(g);
-    mesh.scale.setScalar(type==='battery'?1.6:1.3);
     this.g=g;
     world.items.push(this);
-  }
-  update(t){
-    if(this.taken)return;
-    // rest on the surface; gentle pulse so it catches the eye (no floating/spinning)
-    this.g.scale.setScalar((this.type==='battery'?1.6:1.3)*(1+Math.sin(t*2.2+this.f)*0.06));
   }
   take(){
     if(this.taken)return;
@@ -2071,7 +2074,10 @@ function furnishRoom(f,r,name){
         for(let k=0;k<nSeg;k++){
           const lb=V2.cloneProp('lab_bench_jars',{ground:true,scale:1.05});
           if(lb){
-            lb.position.set((k-(nSeg-1)/2)*1.48,-0.45,0);
+            const span=w*0.7/nSeg;
+            V2.fitQuarterTurn(lb,span,0.8);
+            lb.position.x+=(k-(nSeg-1)/2)*span;
+            lb.position.y=-0.45;
             benchBox.add(lb);
           }
         }
@@ -2089,7 +2095,7 @@ function furnishRoom(f,r,name){
     for(let i=0;i<irand(1,3);i++){
       for(let t=0;t<4;t++){
         const x=rand(r.x0+1.2,r.x1-1.2);
-        if(!boxHitsWall(f,x,r.z1-0.7,0.55,1.15)&&!boxHitsKeepClear(f,x,r.z1-0.7,0.55,1.15)){put(x,r.z1-0.7,0.5,1.9,1.1,MAT.locker,{los:true},'locker_bank',1.0,Math.PI);break;}
+        if(!boxHitsWall(f,x,r.z1-0.7,0.55,1.15)&&!boxHitsKeepClear(f,x,r.z1-0.7,0.55,1.15)){put(x,r.z1-0.7,0.5,1.9,1.1,MAT.locker,{los:true},'locker_bank',1.0,Math.PI/2);break;}
       }
     }
   }
@@ -2402,7 +2408,7 @@ function specialEntrance(L,y){
   addBox(0,-22.6,y+0.45,1.15,1.6,0.9,0.7,MAT.desk); // reception desk
   // co-op: one flashlight per survivor, so nobody is left in the dark
   const copies=G.mp?4:1;
-  for(let i=0;i<copies;i++)new Pickup('flashlight',0,-23.05+i*0.42,y+0.95,1.15,{id:i===0?'story-flashlight':'story-flashlight'+(i+1)});
+  for(let i=0;i<copies;i++)new Pickup('flashlight',0,-23.05+i*0.42,y+0.95,1.15,{surfaceHeight:0.9,id:i===0?'story-flashlight':'story-flashlight'+(i+1)});
   // janitor closet: x[12.2,16] z[-10,-6.8], doorway in the west wall, boarded from the hall side
   addWall(0,12.2,-10,12.2,-9.3);
   addWall(0,12.2,-7.9,12.2,-6.8);
@@ -2422,7 +2428,7 @@ function specialCCTV(L,y){
   const gen=addBox(2,0.8,y+0.8,-8.8,1.4,1.6,1.0,MAT.gen,{los:true});
   if(V2.ready&&V2.propGltf.diesel_generator){
     const dg=V2.cloneProp('diesel_generator',{ground:true,scale:1.15});
-    if(dg){gen.material=new THREE.MeshBasicMaterial({visible:false});dg.position.y=-0.8;gen.add(dg);}
+    if(dg){gen.material=new THREE.MeshBasicMaterial({visible:false});V2.fitQuarterTurn(dg,1.4,1);dg.position.y=-0.8;gen.add(dg);}
   }
   const handle=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.34,0.1),new THREE.MeshStandardMaterial({color:0xaa1111,emissive:0xff2222,emissiveIntensity:1.6}));
   handle.position.set(0,0.45,0.55);gen.add(handle);
@@ -2467,11 +2473,11 @@ function specialCCTV(L,y){
     }
   }
   world.terminal={f:2,x:-5,z:-4.2};
-  new Pickup('card-red',2,-4.4,y+0.84,-4.0,{id:'story-card-red'});
+  new Pickup('card-red',2,-4.4,y+0.84,-4.0,{surfaceHeight:0.8,id:'story-card-red'});
   const side=G.mp?[[-3.95,-3.9],[-4.2,-3.9],[-3.95,-4.15],[-4.2,-4.15]]:[[-4.05,-3.82]];
-  side.forEach((pp,i)=>new Pickup('pistol',2,pp[0],y+0.85,pp[1],{id:i===0?'story-pistol':'story-pistol'+(i+1)}));
+  side.forEach((pp,i)=>new Pickup('pistol',2,pp[0],y+0.85,pp[1],{surfaceHeight:0.8,id:i===0?'story-pistol':'story-pistol'+(i+1)}));
   const ammoSpots=G.mp?[[-5.75,-3.82],[-5.95,-3.82],[-5.75,-4.05],[-5.95,-4.05]]:[[-5.82,-3.82]];
-  ammoSpots.forEach((pp,i)=>new Pickup('ammo',2,pp[0],y+0.86,pp[1],{id:'story-ammo'+(i+1)}));
+  ammoSpots.forEach((pp,i)=>new Pickup('ammo',2,pp[0],y+0.86,pp[1],{surfaceHeight:0.8,id:'story-ammo'+(i+1)}));
   signOn(2,-5,y+2.6,-1.44,0,TEX.sign(T('sg_cctv'),'#101020','#59ff7a'),2.4,0.5,EXIT_GLOW);
 }
 function specialElectrical(L,y){
@@ -2571,7 +2577,7 @@ function buildRoof(){
   if(V2.ready&&V2.propGltf.diesel_generator){
     const hvac=addBox(CFG.FLOORS,-18.5,y+0.8,-7.8,1.5,1.6,1.1,MAT.gen,{los:true});
     const dg=V2.cloneProp('diesel_generator',{ground:true,scale:1.18});
-    if(dg){hvac.material=new THREE.MeshBasicMaterial({visible:false});dg.position.y=-0.8;hvac.add(dg);}
+    if(dg){hvac.material=new THREE.MeshBasicMaterial({visible:false});V2.fitQuarterTurn(dg,1.5,1.1);dg.position.y=-0.8;hvac.add(dg);}
   }
   // 360-degree blacked-out Korean city skyline silhouettes (no more floating slab in empty void)
   {
@@ -2673,7 +2679,7 @@ function buildWorld(){
   // notes · always on open floor (never inside a desk, bed or locker)
   for(const n of notesList()){
     const p=n.fixed?[n.x,n.z]:nearFree(n.f,n.x,n.z);
-    new Pickup('note',n.f,p[0],n.f*CFG.FH+n.y,p[1],{id:n.id});
+    new Pickup('note',n.f,p[0],n.f*CFG.FH+n.y,p[1],{surfaceHeight:n.id==='n2'?0.8:0,id:n.id});
   }
   // MR. PARK · already bitten, lying in the Floor 3 hall right outside the stairwell arch:
   // the first thing you see on that floor. Talk, take his card… then he turns.
@@ -8033,7 +8039,7 @@ function loop(){
     updateEvents(dt);
     updateSub(dt);
     updatePings(dt);
-    for(const it of world.items)it.update(G.time);
+    
     for(const d of world.doors)d.update(dt);
     for(const gt of world.gates)gt.update(dt);
     for(const npc of world.npcs)npc.update(dt,G.time);
@@ -8091,7 +8097,7 @@ window.__game={V2,G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,net,scene
       updateEvents(dt);
       updateSub(dt);
       updatePings(dt);
-      for(const it of world.items)it.update(G.time);
+      
       for(const d of world.doors)d.update(dt);
       for(const gt of world.gates)gt.update(dt);
       for(const npc of world.npcs)npc.update(dt,G.time);

@@ -364,6 +364,17 @@ export const V2 = {
     return wrap;
   },
 
+  fitQuarterTurn(model,width,depth) {
+    const bounds=model.userData.bbox;
+    const size=bounds.getSize(new THREE.Vector3());
+    const center=bounds.getCenter(new THREE.Vector3());
+    model.rotation.y=Math.PI/2;
+    model.scale.x=depth/size.x;
+    model.scale.z=width/size.z;
+    model.position.x=-center.z*model.scale.z;
+    model.position.z=center.x*model.scale.x;
+  },
+
   /* Clone UH-60 Extraction Helicopter aligned to V1's +X nose convention */
   buildHelicopter() {
     const gltf = this.propGltf.helicopter_uh60;
@@ -476,7 +487,8 @@ export const V2 = {
       emissiveIntensity: 0.4,
     });
 
-    const sleeveMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.045, 0.30, 12), blazerMat);
+    const sleeveMesh = new THREE.Mesh(new THREE.LatheGeometry([[0.034,-0.15],[0.035,-0.14],[0.039,-0.12],[0.037,-0.10],[0.040,-0.07],[0.043,0.01],[0.045,0.10],[0.046,0.15]].map(([r,y])=>new THREE.Vector2(r,y)),32), blazerMat);
+    sleeveMesh.scale.z=0.88;
     sleeveMesh.rotation.x = Math.PI / 2;
     sleeveMesh.position.set(0.015, -0.02, 0.18);
 
@@ -569,6 +581,12 @@ export const V2 = {
     // Exact V1 slim bottom-right screen framing
     vm.position.set(0.28, -0.28, -0.48);
     vm.rotation.y = -0.13;
+    // Compress camera-space depth and translation together to preserve projected framing.
+    const viewScale=new THREE.Matrix4().makeScale(0.23,0.23,0.23);
+    vm.updateMatrix=function(){
+      THREE.Object3D.prototype.updateMatrix.call(this);
+      this.matrix.premultiply(viewScale);
+    };
     vm.userData.isV2 = true;
     return vm;
   },
