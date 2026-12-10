@@ -63,16 +63,28 @@
   function saveState(st) { safeSet(STATE_KEY, st); }
 
   // ---------- Wallet (Sandbox Preview Wallet) ----------
+  function walletKey() {
+    const id = window.UnfoldiaAccountV2?.getCachedMe?.()?.user?.id;
+    return id ? WALLET_KEY + "_" + id : WALLET_KEY;
+  }
   function loadWallet() {
-    let w = safeGet(WALLET_KEY);
+    const key = walletKey();
+    let w = safeGet(key);
+    if (!w && key !== WALLET_KEY) {
+      const id = window.UnfoldiaAccountV2.getCachedMe().user.id, legacy = safeGet(WALLET_KEY);
+      const account = safeGet("wi_v2_account_" + id);
+      w = legacy?.owner === "wi_v2_account_" + id ? legacy : account?.wallet;
+      if (!w && Number.isFinite(account?.balance)) w = {balance: account.balance, ledger: []};
+      if (w) safeSet(key,w);
+    }
     if (!w || typeof w.balance !== "number") {
       w = { balance: STARTER_COINS, ledger: [{ ts: now(), type: "starter", amount: STARTER_COINS, label: "Starter coins", balanceAfter: STARTER_COINS }], lastDaily: "" };
-      safeSet(WALLET_KEY, w);
+      safeSet(walletKey(), w);
     }
     if (!Array.isArray(w.ledger)) w.ledger = [];
     return w;
   }
-  function saveWallet(w) { safeSet(WALLET_KEY, w); }
+  function saveWallet(w) { safeSet(walletKey(), w); }
   function credit(w, amount, type, label) {
     if (type === "daily") w.freeBalance = (w.freeBalance || 0) + amount;
     w.balance += amount;
@@ -123,7 +135,7 @@
 
   // ---------- Stories ----------
   function allStories(st) {
-    return D().STORIES.concat(Object.values((st && st.custom) || {}));
+    return D().STORIES.concat(Object.values((st && st.custom) || {}).filter(s => !Array.isArray(s.chapters)));
   }
   function getStory(st, id) { return allStories(st).find((s) => s.id === id || s.legacyId === id) || null; }
   function genreOf(story) { return (D().GENRES[story && story.genre]) || D().GENRES.fantasy || {}; }
@@ -596,5 +608,194 @@
     allStories, getStory, genreOf, stageOf, startRun, fill, sceneOf, beatsOf, currentBeat, atChoices, choicesOf,
     advance, choose, purchase, resolveEnding, progressOf,
     worldBible, visualSystem, sandboxStory, validateStory, generateStory, saveCustomStory, surpriseNpc, blindBoxPick,
+  };
+})();
+
+(() => {
+  const PRODUCT_CONFIG = { dailyFreeChapters: 3 };
+  function key() {
+    const me = window.UnfoldiaAccountV2?.getCachedMe?.();
+    return "wi_v2_episodes_" + (me?.id || me?.user?.id || "guest");
+  }
+  function preview() {
+    return typeof location !== "undefined" && location.hash.startsWith("#/dreamlife/preview/");
+  }
+  function storage() { return preview() ? sessionStorage : localStorage; }
+  function load() {
+    return JSON.parse(
+      storage().getItem(key()) ||
+        '{"runs":{},"unlocks":{},"unlockedChaptersToday":{}}',
+    );
+  }
+  function save(s) {
+    storage().setItem(key(), JSON.stringify(s));
+  }
+  function quota(state, date = new Date()) {
+    const localDateString = [
+      date.getFullYear(),
+      date.getMonth() + 1,
+      date.getDate(),
+    ].join("-");
+    const midnight = new Date(date);
+    midnight.setHours(24, 0, 0, 0);
+    return {
+      localDateString,
+      remaining: Math.max(
+        0,
+        PRODUCT_CONFIG.dailyFreeChapters -
+          (state.unlockedChaptersToday[localDateString] || []).length,
+      ),
+      resetMs: midnight - date,
+    };
+  }
+  function start(story, chapterId, portrait, name, prefs, date = new Date()) {
+    const state = load(),
+      id = story.id + ":" + chapterId,
+      c = story.chapters.find((c) => c.chapterId === chapterId);
+    if (!c || !story.portraitOptions.some((p) => p.id === portrait))
+      throw Error("Choose an available chapter and portrait.");
+    const old = state.runs[story.id];
+    if (old?.chapterId === chapterId && !old.complete) return old;
+    const chapterIndex = story.chapters.indexOf(c);
+    if (
+      chapterIndex > 0 && !preview() &&
+      !state.unlocks[id] &&
+      !(
+        old?.complete &&
+        old.chapterId === story.chapters[chapterIndex - 1].chapterId
+      )
+    )
+      throw Error("Finish the previous chapter first.");
+    const continuing =
+      chapterIndex > 0 &&
+      old?.complete &&
+      old.chapterId === story.chapters[chapterIndex - 1].chapterId;
+    const q = quota(state, date);
+    if (!state.unlocks[id] && !preview()) {
+      if (!q.remaining)
+        throw Error(
+          "Daily allowance used. Resume an unlocked chapter or return after midnight.",
+        );
+      (state.unlockedChaptersToday[q.localDateString] ||= []).push(id);
+      state.unlocks[id] = true;
+    }
+    const run = {
+      storyId: story.id,
+      chapterId,
+      sceneId: c.startSceneId,
+      beatIdx: 0,
+      portrait,
+      name: name.trim().slice(0, 24) || story.defaultName,
+      prefs,
+      flags: {},
+      characterState: {},
+      inventory: [],
+      knowledge: [],
+      endingEligibility: [],
+      log: [],
+      complete: false,
+    };
+    if (continuing) {
+      for (const k of [
+        "name",
+        "portrait",
+        "prefs",
+        "inventory",
+        "knowledge",
+        "decisions",
+        "flags",
+        "characterState",
+        "endingEligibility",
+        "outfit",
+      ])
+        if (k in old) run[k] = old[k];
+    }
+    state.runs[story.id] = run;
+    save(state);
+    return run;
+  }
+  function scene(story, r) {
+    return story.chapters
+      .find((c) => c.chapterId === r.chapterId)
+      .scenes.find((x) => x.sceneId === r.sceneId);
+  }
+  function beatText(s, r) {
+    const x = scene(s, r),
+      n = s.cast.find((c) => c.id === x.speaker);
+    let text = x.beats[r.beatIdx];
+    if (s.storyBible) return text;
+    if (
+      n &&
+      n.id === s.cast[1]?.id &&
+      window.DreamlifeSchemas.activeRouteType(n, r.prefs) === "romance"
+    )
+      text += " When this is over, I would like to see you again.";
+    if (n && r.flags.testify && r.characterState[n.id]?.trust)
+      text += " I remember who stood beside me.";
+    if (
+      n &&
+      window.DreamlifeSchemas.activeRouteType(n, r.prefs) === "romance" &&
+      r.flags.testify
+    )
+      text += " Take my hand?";
+    return text;
+  }
+  function apply(story, action, value) {
+    const state = load(),
+      r = state.runs[story.id],
+      x = scene(story, r);
+    if (r.complete) return;
+    if (action === "inspect" && x.clue) {
+      if (!r.inventory.includes(x.clue)) {
+        r.inventory.push(x.clue);
+        r.knowledge.push(x.beats[0]);
+        r.log.push(x.clue);
+      }
+    } else if (action === "choose") {
+      const choice = x.choices?.find((c) => c.id === value);
+      if (!choice) throw Error("Unavailable choice");
+      for (const flag of choice.effects?.flags || []) r.flags[flag] = true;
+      for (const [npc, deltas] of Object.entries(
+        choice.effects?.relationships || {},
+      )) {
+        const axes = (r.characterState[npc] ||= {});
+        for (const [axis, change] of Object.entries(deltas))
+          axes[axis] = (axes[axis] || 0) + change;
+      }
+      const bond =
+        choice.bondOutcome &&
+        r.knowledge.length &&
+        story.cast.some(
+          (n) =>
+            window.DreamlifeSchemas.activeRouteType(n, r.prefs) === "romance",
+        );
+      if (choice.outcome)
+        r.endingEligibility.push(bond ? choice.bondOutcome : choice.outcome);
+      (r.decisions ||= []).push({chapter: story.chapters.findIndex(c => c.chapterId === r.chapterId) + 1, sceneId: r.sceneId, choiceId: choice.id, summary: choice.label});
+      for (const clue of choice.stateEffects?.cluesAdd || []) if (!r.knowledge.includes(clue)) r.knowledge.push(clue);
+      r.log.push(choice.label);
+      r.sceneId = choice.targetSceneId;
+      r.beatIdx = 0;
+    } else if (action === "next" && !x.choices) {
+      r.log.push(beatText(story, r));
+      if (r.beatIdx + 1 < x.beats.length) r.beatIdx++;
+      else if (x.outcome) r.complete = true;
+      else {
+        r.sceneId = x.nextSceneId;
+        r.beatIdx = 0;
+      }
+    }
+    save(state);
+    return r;
+  }
+  window.DreamlifeEpisodes = {
+    PRODUCT_CONFIG,
+    beatText,
+    load,
+    quota,
+    start,
+    scene,
+    apply,
+    save,
   };
 })();

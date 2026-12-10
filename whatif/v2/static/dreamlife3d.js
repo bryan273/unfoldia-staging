@@ -54,7 +54,6 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = opts.exposure || 0.98;
     renderer.shadowMap.enabled = false;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     Object.assign(renderer.domElement.style, { width: "100%", height: "100%", display: "block" });
     renderer.domElement.setAttribute("aria-hidden", "true");
     el.innerHTML = "";
@@ -448,84 +447,60 @@
       onPick: (k) => api.enter(k),
     });
     const { scene, camera } = S;
-    scene.fog = new THREE.Fog(col("#F6E6E9"), 18, 60);
-    const sky = skyDome(["#BFD4F5", "#F9DCE4", "#FFF1DC", "#FFE7B8"]);
-    scene.add(sky);
-    addLights(scene, "#FFE9C8", "#FFF4EA", "#E9D2C8", 1.15);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 48), new THREE.MeshStandardMaterial({ color: "#F4E6DA", roughness: 0.35, metalness: 0.05 }));
-    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    scene.background = col("#090C13");
+    scene.fog = new THREE.Fog(col("#0E121B"), 10, 34);
+    addLights(scene, "#E6C487", "#B6BACF", "#281E18", 1.1);
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = 512;
+    const ctx = tile.getContext("2d");
+    ctx.fillStyle = "#171920";
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = "#AF8952";
+    for (const r of [18, 31, 73, 76, 110, 141, 145, 190, 230]) {
+      ctx.beginPath(); ctx.arc(256, 256, r, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.fillStyle = "#FFE29E";
+    ctx.fillRect(255, 0, 2, 512);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(25, 25), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(tile), roughness: 0.5 }));
+    floor.rotation.x = -Math.PI / 2; scene.add(floor);
     const glowRing = new THREE.Mesh(new THREE.RingGeometry(5.2, 5.5, 64), new THREE.MeshBasicMaterial({ color: "#F7C96B", transparent: true, opacity: 0.35 }));
     glowRing.rotation.x = -Math.PI / 2; glowRing.position.y = 0.01; scene.add(glowRing);
 
     const spacing = isSmall() ? 2.15 : 3.3;
     const doors = [];
-    const behindColors = ["#F5D77E", "#F3B9A9", "#A99BE8"];
-    for (let i = 0; i < 3; i++) {
-      const g = new THREE.Group(); g.position.set((i - 1) * spacing, 0, 0); g.userData.pick = i;
-      const spot = new THREE.SpotLight(col(behindColors[i]), 0.0, 9, 0.5, 0.6); spot.position.set(0, 5, 3); spot.target.position.set(0, 1.4, 0);
-      g.add(spot, spot.target);
-      const glowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 2.6), new THREE.MeshBasicMaterial({ color: behindColors[i], transparent: true, opacity: 0.55 }));
-      glowPlane.position.set(0, 1.3, -0.05);
-      g.add(glowPlane);
-      let frame, leaf;
-      const pivot = new THREE.Group(); pivot.position.set(-0.62, 0, 0); g.add(pivot);
-      if (i === 0) {
-        const brass = new THREE.MeshStandardMaterial({ color: "#C9A15A", metalness: 1, roughness: 0.32 });
-        const woodMat = new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55 });
-        frame = new THREE.Group();
-        [[-0.72, 1.4, 0.18, 2.9], [0.72, 1.4, 0.18, 2.9], [0, 2.86, 1.62, 0.2]].forEach(([x, y, w, h]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.32), new THREE.MeshStandardMaterial({ color: "#7E4A2E", roughness: 0.6 })); m.position.set(x, y, 0); frame.add(m); });
-        leaf = new THREE.Mesh(new THREE.BoxGeometry(1.24, 2.62, 0.12), woodMat); leaf.position.set(0.62, 1.31, 0);
-        const inlay = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.04, 0.14), brass); inlay.position.set(0.62, 1.38, 0.01);
-        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.018, 8, 20), brass); handle.position.set(1.08, 1.25, 0.09);
-        pivot.add(leaf, inlay, handle);
-      } else if (i === 1) {
-        const ivory = new THREE.MeshPhysicalMaterial({ color: "#FFF3E4", roughness: 0.45, sheen: 1, sheenColor: col("#F3B9A9"), map: floralTexture(false), bumpMap: floralTexture(true), bumpScale: 0.04 });
-        const shape = archShape(1.24, 2.7);
-        const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.12, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 });
-        geo.computeBoundingBox();
-        const bb = geo.boundingBox; const uv = geo.attributes.uv;
-        for (let k = 0; k < uv.count; k++) { const x = geo.attributes.position.getX(k), y = geo.attributes.position.getY(k); uv.setXY(k, (x - bb.min.x) / (bb.max.x - bb.min.x), (y - bb.min.y) / (bb.max.y - bb.min.y)); }
-        leaf = new THREE.Mesh(geo, ivory); leaf.position.set(0.62, 0, -0.06);
-        pivot.add(leaf);
-        frame = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.09, 12, 40, Math.PI), new THREE.MeshPhysicalMaterial({ color: "#FFF8EE", roughness: 0.4, sheen: 1, sheenColor: col("#E9A9B8") }));
-        frame.position.set(0, 2.08, 0);
-        [-0.72, 0.72].forEach((x) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 2.08, 16), frame.material); p.position.set(x, 1.04, 0); g.add(p); });
-      } else {
-        const chrome = new THREE.MeshStandardMaterial({ color: "#E6E9F2", metalness: 1, roughness: 0.18 });
-        const glass = new THREE.MeshPhysicalMaterial({ color: "#E8E2FF", roughness: 0.05, transmission: 0.82, thickness: 0.3, iridescence: 1, iridescenceIOR: 1.6, clearcoat: 1, transparent: true, opacity: 0.85 });
-        frame = new THREE.Group();
-        const f1 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.0, 0.3), chrome); f1.position.set(-0.7, 1.5, 0); f1.rotation.z = 0.04;
-        const f2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.6, 0.3), chrome); f2.position.set(0.72, 1.3, 0);
-        const f3 = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 0.3), chrome); f3.position.set(0.05, 2.9, 0); f3.rotation.z = -0.08;
-        frame.add(f1, f2, f3);
-        leaf = new THREE.Mesh(new THREE.BoxGeometry(1.24, 2.62, 0.06), glass); leaf.position.set(0.62, 1.31, 0);
-        const seam = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.025, 0.08), new THREE.MeshBasicMaterial({ color: "#77D5DE" })); seam.position.set(0.62, 1.0, 0.02); seam.rotation.z = 0.18;
-        const seam2 = seam.clone(); seam2.material = new THREE.MeshBasicMaterial({ color: "#F4D59D" }); seam2.position.y = 1.7; seam2.rotation.z = -0.12;
-        pivot.add(leaf, seam, seam2);
+    const colors = ["#E6C487", "#F6B95E", "#9E8CFF"];
+    const rims = ["#C89D54", "#FFE29E", "#6EB6FF"];
+    colors.forEach((color, i) => {
+      const g = new THREE.Group();
+      g.position.x = (i - 1) * spacing;
+      g.scale.setScalar(i === 1 ? 1.18 : 1);
+      g.userData.pick = i;
+      const stone = new THREE.MeshStandardMaterial({color: "#423C39", roughness: .7});
+      const trim = new THREE.MeshStandardMaterial({color: rims[i], metalness: .65, roughness: .32});
+      const light = new THREE.MeshBasicMaterial({color});
+      function part(geometry, material, x, y, z) {
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.set(x,y,z); g.add(mesh); return mesh;
       }
-      g.add(frame);
-      g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-      scene.add(g);
-      S.addHitbox(g, 1.8, 3.2, 0.6, 1.5);
-      doors.push({ g, pivot, spot, glowPlane });
-    }
-    authoredKit(S, "doors_threshold", root => {
-      ["Door_01_Wood", "Door_02_Ivory", "Door_03_Future"].forEach((name, i) => {
-        const model = root.getObjectByName(name)?.clone(true);
-        const leaf = model?.getObjectByName("Door_0" + (i + 1) + "_Leaf");
-        if (!leaf) return;
-        const door = doors[i];
-        door.g.children.slice(3).forEach(o => { o.visible = false; });
-        model.position.set(0, 0, 0);
-        door.g.add(model);
-        door.pivot = leaf;
-        door.closedYaw = leaf.rotation.y;
-      });
+      for (let j = 0; j < 3; j++) {
+        const radius = .72 + j * .09, material = j === 1 ? stone : trim;
+        part(new THREE.TorusGeometry(radius,.065,8,36,Math.PI), material,0,2,-j*.07);
+        for (const sign of [-1,1]) part(new THREE.CylinderGeometry(.065,.08,2,12),material,sign*radius,1,-j*.07);
+        part(new THREE.BoxGeometry(2.3-j*.16,.08,1.25-j*.22),stone,0,.04+j*.08,.12);
+      }
+      for (const x of [-1,1]) part(new THREE.SphereGeometry(.09,12,8),light,x,1.5,.1);
+      const glowPlane = part(new THREE.ShapeGeometry(archShape(1.42,2.7)),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.65}),0,0,-.16);
+      const beam = part(new THREE.ConeGeometry(.68,2.5,24,1,true),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false}),0,1.4,.25);
+      beam.rotation.x = .2;
+      const spot = new THREE.PointLight(color,.8,4);
+      spot.position.set(0,1.5,.5); g.add(spot);
+      scene.add(g); S.addHitbox(g,1.9,3.2,.6,1.5);
+      doors.push({g,spot,glowPlane});
     });
     const pts = particles(160, [12, 5, 6, 0.2], ["#F5D77E", "#F3B9A9", "#A99BE8", "#FFFFFF"], 0.07, { additive: true });
     scene.add(pts);
 
-    const camBase = new THREE.Vector3(0, 1.7, isSmall() ? 9.8 : 8.2);
+    const camBase = new THREE.Vector3(0, 1.7, Math.max(8.2, (spacing + 1.25) / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect)));
     camera.position.copy(camBase);
     const look = new THREE.Vector3(0, 1.35, 0);
     S.onFrame((dt, t, reduced) => {
@@ -533,20 +508,17 @@
       glowRing.material.opacity = 0.25 + Math.sin(t * 1.4) * 0.1;
       doors.forEach((d, i) => {
         const active = i === hovered || i === entering;
-        const open = i === entering ? Math.min(1.35, enterT * 2.2) : active ? 0.32 : 0;
-        d.pivot.rotation.y += ((d.closedYaw || 0) - open - d.pivot.rotation.y) * Math.min(1, dt * 6);
         d.spot.intensity += ((active ? 2.4 : 0.15) - d.spot.intensity) * Math.min(1, dt * 5);
         d.glowPlane.material.opacity = 0.35 + (active ? 0.5 : 0) + Math.sin(t * 2 + i) * 0.05;
-        if (!reduced) d.g.position.y = Math.sin(t * 0.8 + i) * 0.02;
       });
       if (entering >= 0) {
         enterT = (performance.now() - enterStart) / 1000 + (S.reduced ? 1.2 : 0);
         const target = new THREE.Vector3(doors[entering].g.position.x, 1.4, -2.5);
-        const k = Math.min(1, Math.max(0, (enterT - 0.35) / 1.0));
+        const k = Math.min(1, Math.max(0, enterT / .65));
         const e = k * k * (3 - 2 * k);
         camera.position.lerpVectors(camBase, target, e);
         look.lerp(new THREE.Vector3(doors[entering].g.position.x, 1.35, -6), Math.min(1, dt * 3));
-        if (enterT > 1.45 && !api._done) { api._done = true; if (opts.onEnter) opts.onEnter(entering); }
+        if (enterT >= .65 && !api._done) { api._done = true; if (opts.onEnter) opts.onEnter(entering); }
       } else if (!reduced) {
         camera.position.x = camBase.x + Math.sin(t * 0.25) * 0.25;
         camera.position.y = camBase.y + Math.sin(t * 0.3) * 0.08;

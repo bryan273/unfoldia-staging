@@ -42,7 +42,7 @@
   function worldsMixin() {
     return {
       w2: {
-        doorHover: -1, doorEntering: false, hubHover: null,
+        intent: (() => { try { return localStorage.getItem("wi_v2_intent") || "both"; } catch { return "both"; } })(), doorHover: -1, doorEntering: false, hubHover: null,
         tl: "present", tlFilter: "all", sel: { past: "", present: "", future: "" }, scrub: 1, horizon: 5, must: {},
         dl: {
           st: null, wallet: null, realmFocus: "plaza", libIdx: 0, rolling: false,
@@ -72,7 +72,7 @@
           historical:"Palace intrigue and hidden letters", scifi:"A signal beyond the clouds",
           scratch:"Build a world from a blank page", surprise:"Let chance choose your setting"}[key];
       },
-      openTutorial() { window.WhatIfTutorialV2.open(this.lang); },
+      openTutorial(track) { window.WhatIfTutorialV2.open(track, this.lang); },
       previewFx(choice) {
         return Object.entries(choice.fx || {}).map(([id, stats]) =>
           (this.dlStory().cast.find(n => n.id === id)?.name || id) + ": " +
@@ -130,7 +130,7 @@
       },
       w2AfterParse() {
         const n = this.route.name, id = this.route.id;
-        const world = n === "dreamlife" || n === "store" ? "w2" : (n === "home" || n === "intro" ? "hub" : "w1");
+        const world = n === "dreamlife" || n === "store" ? "w2" : (n === "intro" ? "doors" : n === "home" ? "hub" : "w1");
         try {
           document.documentElement.setAttribute("data-world", world);
           if (n === "world1" && DIMS.indexOf(id) >= 0) this.w2.tl = id;
@@ -145,6 +145,8 @@
         this.w2Mount();
       },
       w2Dispose() {
+        clearTimeout(this.w2.doorTimer);
+        this.w2.doorEntering = false;
         this.w2.dl.play.drawer = "";
         this.w2.dl.play.confirm = null;
         if (_s3d) { try { _s3d.dispose(); } catch (e) { /* already gone */ } _s3d = null; }
@@ -160,13 +162,10 @@
           const lost = () => { this.has3d = false; };
           const D3 = window.Dreamlife3D;
           if (n === "dreamlife" && id === "character") return;
-          if (!this.w2Can3d()) return;
+          if (n === "home" || n === "intro" || !this.w2Can3d()) return;
           const el = (x) => document.getElementById(x);
           if (n === "intro" && el("doors3d")) {
             _s3d = D3.mountDoors(el("doors3d"), { onEnter: (i) => this.doorFinish(i), onHover: (i) => { this.w2.doorHover = i; }, onContextLost: lost });
-          } else if (n === "home" && el("hub3d")) {
-            _s3d = D3.mountTwinHub(el("hub3d"), { onSelect: (k) => this.hubSelect(k), onHover: (k) => { this.w2.hubHover = k; }, onContextLost: lost });
-            if (window.WhatIfAudioV2) window.WhatIfAudioV2.setMood("dawn");
           } else if (n === "world1" && el("w1stage3d") && window.WhatIfWorld3D && window.WhatIfWorld3D.mountTemporal) {
             _s3d = window.WhatIfWorld3D.mountTemporal(el("w1stage3d"), { dimension: this.w2.tl, onContextLost: lost });
           } else if (n === "dreamlife" && !id && el("realm3d")) {
@@ -185,7 +184,7 @@
         else go();
       },
       w2Key(e) {
-        if (this.route.name !== "dreamlife" || this.route.id !== "play") return;
+        if (this.route.name !== "dreamlife" || this.route.id !== "play" || DD().packageById?.(this.route.run)) return;
         const tag = (e.target && e.target.tagName) || "";
         if (/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(tag)) return;
         if (e.key === " " || e.key === "Enter") { e.preventDefault(); this.dlAdvance(); }
@@ -198,10 +197,14 @@
         if (_s3d && _s3d.enter) {
           _s3d.enter(i);
           // Safety net for slow GPUs: never leave the player stuck mid-animation.
-          setTimeout(() => { if (this.route.name === "intro") this.doorFinish(i); }, 2200);
-        } else setTimeout(() => this.doorFinish(i), 380);
+          this.w2.doorTimer = setTimeout(() => this.doorFinish(i), 800);
+        } else this.w2.doorTimer = setTimeout(() => this.doorFinish(i), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380);
       },
-      doorFinish() {
+      doorFinish(i) {
+        if (this.route.name !== "intro") return;
+        clearTimeout(this.w2.doorTimer);
+        this.w2.intent = ["timemachine", "both", "dreamlife"][i] || "both";
+        try { localStorage.setItem("wi_v2_intent", this.w2.intent); } catch {}
         try { localStorage.setItem(DOORS_KEY, "1"); } catch (e) { /* storage blocked */ }
         this.w2.doorEntering = false;
         if (this.route.name === "intro") this.go("#/");
@@ -232,6 +235,10 @@
           if (!s) return;
           out.push({ key: "dl:" + r.id, world: "w2", tl: "", title: s.title, sub: this.w2t("w2_title") + " · " + this.w2t("hud_chapter", { n: r.chapter, m: s.chapters }), href: "#/dreamlife/play/" + s.id });
         });
+        for(const run of Object.values(window.DreamlifeEpisodes?.load().runs || {})){
+          const story=DD().packageById?.(run.storyId);
+          if(story&&!run.complete)out.push({key:"episode:"+story.id,world:"w2",title:story.title,sub:this.w2t("w2_title"),href:"#/dreamlife/play/"+story.id});
+        }
         return out;
       },
 
@@ -311,8 +318,8 @@
           const n = this.dlStories().length;
           if (this.w2.dl.libIdx >= n) this.w2.dl.libIdx = 0;
         }
-        if (id === "character") this.chDraft();
-        if (id === "play") this.dlPrepare();
+        if (id === "character") location.replace("#/dreamlife");
+        if (id === "play" && !DD().packageById?.(this.route.run)) this.dlPrepare();
       },
       realmGo(k) {
         this.w2.dl.realmFocus = k;
@@ -435,7 +442,7 @@
       crRemove(i) { this.w2.dl.cr.cast.splice(i, 1); },
       crBriefObj() {
         const cr = this.w2.dl.cr;
-        const b = Object.assign({}, cr.brief, { reality: cr.reality || "fantasy" });
+        const b = Object.assign({}, cr.brief, { preferences: window.DreamlifePreferences.read(), reality: cr.reality || "fantasy" });
         if (b.text && !b.setting) b.setting = b.text.slice(0, 80);
         return b;
       },

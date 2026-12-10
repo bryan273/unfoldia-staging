@@ -56,6 +56,7 @@
     }
   }
   const stateKey = () => "wi_v2_account_" + (user().id || "guest");
+  const walletKey = () => user().id ? "wi_v2_wallet_" + user().id : "wi_v2_wallet";
   function state() {
     const local = {
       plan: "free",
@@ -66,7 +67,7 @@
       ...read(stateKey(), {}),
     };
     if (local.planUntil && local.planUntil <= Date.now()) local.plan = "free";
-    const wallet = read("wi_v2_wallet", null);
+    const wallet = read(walletKey(), null);
     if (
       wallet &&
       Number.isFinite(wallet.balance) &&
@@ -79,7 +80,7 @@
     return local;
   }
   function save(s, label = "Account", freeCredit = 0) {
-    let prior = read("wi_v2_wallet", {});
+    let prior = read(walletKey(), {});
     if (prior.owner && prior.owner !== stateKey()) {
       localStorage.setItem(prior.owner, JSON.stringify({...read(prior.owner, {}), balance: prior.balance, wallet: prior}));
       prior = s.wallet || {};
@@ -96,7 +97,7 @@
         balanceAfter: s.balance,
       });
     localStorage.setItem(
-      "wi_v2_wallet",
+      walletKey(),
       JSON.stringify({
         ...prior,
         owner: stateKey(),
@@ -116,7 +117,7 @@
       s.balance += 15;
       save(s, "Weekly free Coins", 15);
     }
-    if (read("wi_v2_wallet", {}).owner !== stateKey()) save(s);
+    if (read(walletKey(), {}).owner !== stateKey()) save(s);
     return s.balance;
   }
   function redeem(code) {
@@ -466,7 +467,7 @@
       {
         profile: () => '<b class="wi-initial">' + escape(Array.from(name())[0].toUpperCase()) + "</b><h3>" + escape(name()) + "</h3><p>" + escape(user().email || user().handle || "") + "</p>" + title(state().plan) + overview() + btn("signin", "Sign in / Switch Account"),
         coins: () => {
-          const total = balance(), free = read("wi_v2_wallet", {}).freeBalance || 0;
+          const total = balance(), free = read(walletKey(), {}).freeBalance || 0;
           return "<strong>"+total+" "+t.coins+"</strong><p>Free Weekly · "+free+"</p><p>Forever Coins · "+(total-free)+'</p><a href="#/pricing">Get Plans &amp; Forever Coins →</a>';
         },
         redeem: () =>
@@ -476,7 +477,7 @@
           t.redeem +
           '</button><output role="status"></output></form>',
         gallery,
-        preferences: () =>
+        preferences: () => "<episode-preferences></episode-preferences>" +
           languages() +
           pref("sound") +
           pref("battery") +
@@ -490,6 +491,7 @@
   }
   function mount(el, route = location.hash, section, language) {
     if (language) lang = language;
+    if (route === "#/account" && new URLSearchParams(location.hash.split("?")[1]).get("tab")==="preferences") section="preferences";
     if (route === "#/account") tab = tabs.includes(section) ? section : "profile";
     host = el;
     view = route;

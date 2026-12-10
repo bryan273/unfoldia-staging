@@ -308,6 +308,7 @@ window.WI_V2_ASSET_BYTES = Object.assign({
     return artAliases[key] || key;
   }
   window.WhatIfAssetsV2 = {
+    redesign: (folder, file) => "static/assets2d/v2/redesign/" + folder + "/" + file,
     coverFor: key => "static/assets2d/v2/covers/cover_" + artKey(key) + ".webp",
     cgFor: key => "static/assets2d/v2/cgs/cg_" + artKey(key) + ".webp",
     ASSET_MANIFEST_V2, CHARACTER_ASSET_REGISTRY, CHARACTER_IDS,

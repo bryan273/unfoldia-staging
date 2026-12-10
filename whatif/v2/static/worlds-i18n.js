@@ -12,10 +12,10 @@
     w2_name: "World 02", w2_title: "Dreamlife", w2_desc: "An anime-inspired cinematic game multiverse. Every story is a world with its own light, cast and secrets.",
     enter_world: "Enter World", continue_h: "Continue Where You Left Off", continue_empty: "Nothing in progress yet. Pick a world to begin.",
     feat_tl_h: "Featured Timelines", feat_portals_h: "Featured Dreamlife Portals", my_universe: "My Universe", store: "Store", wallet: "Wallet", coins: "coins",
-    sandbox_wallet: "Sandbox Preview Wallet", replay_intro: "Replay Intro", skip_intro: "Skip Intro",
+    sandbox_wallet: "Sandbox Preview Wallet", replay_intro: "Replay Intro", skip_intro: "Skip to Landing",
     doors_kicker: "Choose a door", doors_h: "Every threshold opens a different light.",
-    door1: "Carved Wood & Brass", door1_sub: "Warm, dimensional, grounded", door2: "Ivory Bloom Relief", door2_sub: "Poetic, luminous, organic",
-    door3: "Chrome & Iridescent Glass", door3_sub: "Asymmetric, bright, horizon-bound", doors_hint: "Hover or focus a door, then press Enter to step through.",
+    door1: "I have a decision to make", door1_sub: "Explore real-world trade-offs and the possible cost of a choice.", door2: "I want to explore both", door2_sub: "Enter the neutral crossroads and compare both experiences side by side.",
+    door3: "I want to live another life", door3_sub: "Step into long-form anime episodes, shape relationships, or build your own world.", doors_hint: "Hover or focus a door, then press Enter to step through.",
     tl_all: "All Timelines", tl_past: "Past", tl_present: "Present", tl_future: "Future",
     tl_past_name: "Memory in Bloom", tl_present_name: "Vivid Reality", tl_future_name: "Beyond the Horizon",
     tl_past_mode: "Rewind", tl_present_mode: "Right Now", tl_future_mode: "Fast Forward",
@@ -35,7 +35,7 @@
     isl_plaza: "Portal Plaza", isl_plaza_d: "Browse every story world", isl_atelier: "Starlight Atelier", isl_atelier_d: "Design your protagonist",
     isl_forge: "The World Forge", isl_forge_d: "Create your own Dreamlife", isl_shrine: "Astral Blind-Box Shrine", isl_shrine_d: "Let fate pick a world",
     isl_sanctuary: "Sanctuary of Echoes", isl_sanctuary_d: "Your stories and characters", compass: "World Map", go_there: "Go",
-    lib_h: "Story Library", lib_sub: "Every portal is a living world with its own art direction.", chapters: "chapters", minutes: "min",
+    lib_h: "Story Library", lib_sub: "Every portal is a living world with its own art direction.", chapters: "chapters",
     free: "Free", coin_scenes: "Optional coin scenes", continue: "Continue", progress: "Progress", routes: "{n} endings", prev: "Previous", next: "Next",
     genre_school: "School & Youth", genre_romance: "Romance", genre_historical: "Historical Fantasy", genre_fantasy: "Fantasy & Mythology",
     genre_scifi: "Sci-fi & Alternate Universe", genre_lifestyle: "Dream Lifestyle",
@@ -75,7 +75,10 @@
     daily_done: "Daily bonus claimed", topup: "Free sandbox top-up", ledger: "Transaction Ledger",
     collection_h: "My Dreamlife", my_stories: "My Stories", achievements: "Achievements", none_yet: "None yet.",
     blindbox: "Blind Box", surprise_rolling: "Rolling the Blind Box...", worlds_nav: "Worlds", custom_tag: "Custom",
-  };
+      door1_brow: "Door I · Reality",
+    door2_brow: "Door II · The threshold",
+    door3_brow: "Door III · Fiction",
+};
 
   W.zh = {
     hub_kicker: "WHAT IF? V2 · UNFOLDIA LAB", hub_h: "两个世界，无限可能。",
@@ -84,10 +87,10 @@
     w2_name: "世界 02", w2_title: "梦想人生", w2_desc: "动漫风格的电影级游戏多元宇宙。每个故事都有自己的光影、角色与秘密。",
     enter_world: "进入世界", continue_h: "继续上次的旅程", continue_empty: "暂无进行中的内容。选择一个世界开始吧。",
     feat_tl_h: "精选时间线", feat_portals_h: "精选梦想传送门", my_universe: "我的宇宙", store: "商店", wallet: "钱包", coins: "金币",
-    sandbox_wallet: "沙盒预览钱包", replay_intro: "重播开场", skip_intro: "跳过开场",
+    sandbox_wallet: "沙盒预览钱包", replay_intro: "重播开场", skip_intro: "跳到首页",
     doors_kicker: "选择一扇门", doors_h: "每一道门槛，都通向不同的光。",
-    door1: "雕花木与黄铜", door1_sub: "温暖、立体、踏实", door2: "象牙花卉浮雕", door2_sub: "诗意、明亮、有机",
-    door3: "铬金属与虹彩玻璃", door3_sub: "不对称、明亮、通往地平线", doors_hint: "悬停或聚焦一扇门，然后按回车键穿过。",
+    door1: "我正面临一个现实抉择", door1_sub: "探索现实中的取舍与选择的代价。", door2: "我想同时探索两个世界", door2_sub: "在交汇点并排比较两种体验。",
+    door3: "我想体验另一种人生故事", door3_sub: "进入动漫长篇故事，建立关系或创造自己的世界。", doors_hint: "悬停或聚焦一扇门，然后按回车键穿过。",
     tl_all: "全部时间线", tl_past: "过去", tl_present: "现在", tl_future: "未来",
     tl_past_name: "记忆绽放", tl_present_name: "鲜活现实", tl_future_name: "地平线之外",
     tl_past_mode: "回溯", tl_present_mode: "此刻", tl_future_mode: "快进",
@@ -107,7 +110,7 @@
     isl_plaza: "传送门广场", isl_plaza_d: "浏览所有故事世界", isl_atelier: "星光工坊", isl_atelier_d: "设计你的主角",
     isl_forge: "世界熔炉", isl_forge_d: "创造你自己的梦想人生", isl_shrine: "星辰盲盒神社", isl_shrine_d: "让命运挑选一个世界",
     isl_sanctuary: "回响圣所", isl_sanctuary_d: "你的故事与角色", compass: "世界地图", go_there: "前往",
-    lib_h: "故事图书馆", lib_sub: "每扇传送门都是一个拥有独特美术风格的鲜活世界。", chapters: "章", minutes: "分钟",
+    lib_h: "故事图书馆", lib_sub: "每扇传送门都是一个拥有独特美术风格的鲜活世界。", chapters: "章",
     free: "免费", coin_scenes: "可选金币场景", continue: "继续", progress: "进度", routes: "{n} 个结局", prev: "上一个", next: "下一个",
     genre_school: "校园青春", genre_romance: "浪漫爱情", genre_historical: "古风奇幻", genre_fantasy: "奇幻神话",
     genre_scifi: "科幻与平行宇宙", genre_lifestyle: "梦想生活",
@@ -147,7 +150,10 @@
     daily_done: "今日奖励已领取", topup: "免费沙盒充值", ledger: "交易记录",
     collection_h: "我的梦想人生", my_stories: "我的故事", achievements: "成就", none_yet: "暂无。",
     blindbox: "盲盒", surprise_rolling: "正在开启盲盒...", worlds_nav: "世界", custom_tag: "自定义",
-  };
+      door1_brow: "门 I · 现实",
+    door2_brow: "门 II · 交汇点",
+    door3_brow: "门 III · 虚构",
+};
 
   W.vi = {
     hub_kicker: "WHAT IF? V2 · UNFOLDIA LAB", hub_h: "Hai thế giới. Vô vàn khả năng.",
@@ -156,10 +162,10 @@
     w2_name: "Thế giới 02", w2_title: "Dreamlife", w2_desc: "Đa vũ trụ game điện ảnh phong cách anime. Mỗi câu chuyện có ánh sáng, nhân vật và bí mật riêng.",
     enter_world: "Vào thế giới", continue_h: "Tiếp tục hành trình", continue_empty: "Chưa có gì đang dở. Hãy chọn một thế giới để bắt đầu.",
     feat_tl_h: "Dòng thời gian nổi bật", feat_portals_h: "Cổng Dreamlife nổi bật", my_universe: "Vũ trụ của tôi", store: "Cửa hàng", wallet: "Ví", coins: "xu",
-    sandbox_wallet: "Ví xem trước Sandbox", replay_intro: "Xem lại mở đầu", skip_intro: "Bỏ qua mở đầu",
+    sandbox_wallet: "Ví xem trước Sandbox", replay_intro: "Xem lại mở đầu", skip_intro: "Đến trang chính",
     doors_kicker: "Chọn một cánh cửa", doors_h: "Mỗi ngưỡng cửa mở ra một thứ ánh sáng khác.",
-    door1: "Gỗ chạm & Đồng thau", door1_sub: "Ấm áp, chiều sâu, vững chãi", door2: "Phù điêu hoa ngà", door2_sub: "Thơ mộng, rạng rỡ, tự nhiên",
-    door3: "Chrome & Kính óng ánh", door3_sub: "Bất đối xứng, sáng, hướng chân trời", doors_hint: "Di chuột hoặc chọn một cánh cửa, rồi nhấn Enter để bước qua.",
+    door1: "Tôi đang đứng trước một quyết định", door1_sub: "Khám phá những đánh đổi thực tế và cái giá của lựa chọn.", door2: "Tôi muốn khám phá cả hai", door2_sub: "So sánh hai trải nghiệm tại giao điểm.",
+    door3: "Tôi muốn sống một cuộc đời khác", door3_sub: "Bước vào truyện anime dài tập, xây dựng quan hệ hoặc tạo thế giới riêng.", doors_hint: "Di chuột hoặc chọn một cánh cửa, rồi nhấn Enter để bước qua.",
     tl_all: "Mọi dòng thời gian", tl_past: "Quá khứ", tl_present: "Hiện tại", tl_future: "Tương lai",
     tl_past_name: "Ký ức nở hoa", tl_present_name: "Thực tại sống động", tl_future_name: "Phía sau chân trời",
     tl_past_mode: "Tua lại", tl_present_mode: "Ngay lúc này", tl_future_mode: "Tua nhanh",
@@ -179,7 +185,7 @@
     isl_plaza: "Quảng trường Cổng", isl_plaza_d: "Xem mọi thế giới truyện", isl_atelier: "Xưởng Ánh Sao", isl_atelier_d: "Thiết kế nhân vật chính",
     isl_forge: "Lò rèn Thế giới", isl_forge_d: "Tạo Dreamlife của riêng bạn", isl_shrine: "Đền Hộp Mù Tinh Tú", isl_shrine_d: "Để định mệnh chọn thế giới",
     isl_sanctuary: "Thánh địa Tiếng Vọng", isl_sanctuary_d: "Truyện và nhân vật của bạn", compass: "Bản đồ thế giới", go_there: "Đi",
-    lib_h: "Thư viện truyện", lib_sub: "Mỗi cánh cổng là một thế giới sống với phong cách nghệ thuật riêng.", chapters: "chương", minutes: "phút",
+    lib_h: "Thư viện truyện", lib_sub: "Mỗi cánh cổng là một thế giới sống với phong cách nghệ thuật riêng.", chapters: "chương",
     free: "Miễn phí", coin_scenes: "Cảnh xu tùy chọn", continue: "Tiếp tục", progress: "Tiến độ", routes: "{n} kết thúc", prev: "Trước", next: "Tiếp",
     genre_school: "Học đường & Tuổi trẻ", genre_romance: "Lãng mạn", genre_historical: "Cổ trang kỳ ảo", genre_fantasy: "Kỳ ảo & Thần thoại",
     genre_scifi: "Khoa học viễn tưởng & Vũ trụ song song", genre_lifestyle: "Cuộc sống mơ ước",
@@ -219,7 +225,10 @@
     daily_done: "Đã nhận thưởng hôm nay", topup: "Nạp sandbox miễn phí", ledger: "Lịch sử giao dịch",
     collection_h: "Dreamlife của tôi", my_stories: "Truyện của tôi", achievements: "Thành tựu", none_yet: "Chưa có.",
     blindbox: "Hộp mù", surprise_rolling: "Đang mở hộp mù...", worlds_nav: "Thế giới", custom_tag: "Tự tạo",
-  };
+      door1_brow: "Cửa I · Thực tế",
+    door2_brow: "Cửa II · Giao điểm",
+    door3_brow: "Cửa III · Hư cấu",
+};
 
   W.id = {
     hub_kicker: "WHAT IF? V2 · UNFOLDIA LAB", hub_h: "Dua dunia. Kemungkinan tak terbatas.",
@@ -228,10 +237,10 @@
     w2_name: "Dunia 02", w2_title: "Dreamlife", w2_desc: "Multiverse game sinematik bergaya anime. Setiap cerita punya cahaya, tokoh, dan rahasianya sendiri.",
     enter_world: "Masuk Dunia", continue_h: "Lanjutkan Petualangan", continue_empty: "Belum ada yang berjalan. Pilih dunia untuk mulai.",
     feat_tl_h: "Linimasa Unggulan", feat_portals_h: "Portal Dreamlife Unggulan", my_universe: "Semestaku", store: "Toko", wallet: "Dompet", coins: "koin",
-    sandbox_wallet: "Dompet Pratinjau Sandbox", replay_intro: "Putar Ulang Intro", skip_intro: "Lewati Intro",
+    sandbox_wallet: "Dompet Pratinjau Sandbox", replay_intro: "Putar Ulang Intro", skip_intro: "Ke beranda",
     doors_kicker: "Pilih sebuah pintu", doors_h: "Setiap ambang membuka cahaya yang berbeda.",
-    door1: "Kayu Ukir & Kuningan", door1_sub: "Hangat, berdimensi, membumi", door2: "Relief Bunga Gading", door2_sub: "Puitis, bercahaya, organik",
-    door3: "Krom & Kaca Pelangi", door3_sub: "Asimetris, cerah, menuju cakrawala", doors_hint: "Arahkan kursor atau fokus ke pintu, lalu tekan Enter untuk melangkah.",
+    door1: "Saya punya keputusan nyata", door1_sub: "Telusuri konsekuensi dan harga sebuah pilihan nyata.", door2: "Saya ingin menjelajahi keduanya", door2_sub: "Bandingkan kedua pengalaman di persimpangan.",
+    door3: "Saya ingin menjalani kisah lain", door3_sub: "Masuki episode anime, jalin hubungan, atau ciptakan duniamu.", doors_hint: "Arahkan kursor atau fokus ke pintu, lalu tekan Enter untuk melangkah.",
     tl_all: "Semua Linimasa", tl_past: "Masa Lalu", tl_present: "Masa Kini", tl_future: "Masa Depan",
     tl_past_name: "Kenangan Bermekaran", tl_present_name: "Realitas Hidup", tl_future_name: "Di Balik Cakrawala",
     tl_past_mode: "Putar Balik", tl_present_mode: "Saat Ini", tl_future_mode: "Percepat",
@@ -251,7 +260,7 @@
     isl_plaza: "Alun-alun Portal", isl_plaza_d: "Jelajahi semua dunia cerita", isl_atelier: "Atelier Cahaya Bintang", isl_atelier_d: "Rancang tokoh utamamu",
     isl_forge: "Tempa Dunia", isl_forge_d: "Ciptakan Dreamlife-mu sendiri", isl_shrine: "Kuil Kotak Misteri Astral", isl_shrine_d: "Biarkan takdir memilih dunia",
     isl_sanctuary: "Suaka Gema", isl_sanctuary_d: "Cerita dan tokohmu", compass: "Peta Dunia", go_there: "Pergi",
-    lib_h: "Pustaka Cerita", lib_sub: "Setiap portal adalah dunia hidup dengan arah seninya sendiri.", chapters: "bab", minutes: "mnt",
+    lib_h: "Pustaka Cerita", lib_sub: "Setiap portal adalah dunia hidup dengan arah seninya sendiri.", chapters: "bab",
     free: "Gratis", coin_scenes: "Adegan koin opsional", continue: "Lanjutkan", progress: "Progres", routes: "{n} akhir", prev: "Sebelumnya", next: "Berikutnya",
     genre_school: "Sekolah & Remaja", genre_romance: "Romansa", genre_historical: "Fantasi Sejarah", genre_fantasy: "Fantasi & Mitologi",
     genre_scifi: "Fiksi Ilmiah & Semesta Alternatif", genre_lifestyle: "Gaya Hidup Impian",
@@ -291,7 +300,10 @@
     daily_done: "Bonus harian sudah diklaim", topup: "Isi ulang sandbox gratis", ledger: "Riwayat Transaksi",
     collection_h: "Dreamlife-ku", my_stories: "Ceritaku", achievements: "Pencapaian", none_yet: "Belum ada.",
     blindbox: "Kotak Misteri", surprise_rolling: "Membuka kotak misteri...", worlds_nav: "Dunia", custom_tag: "Kustom",
-  };
+      door1_brow: "Pintu I · Realitas",
+    door2_brow: "Pintu II · Persimpangan",
+    door3_brow: "Pintu III · Fiksi",
+};
 
   W.ja = {
     hub_kicker: "WHAT IF? V2 · UNFOLDIA LAB", hub_h: "ふたつの世界。無数の可能性。",
@@ -300,10 +312,10 @@
     w2_name: "ワールド 02", w2_title: "ドリームライフ", w2_desc: "アニメ調のシネマティックなゲーム多元宇宙。物語ごとに光と登場人物と秘密がある。",
     enter_world: "ワールドに入る", continue_h: "続きから遊ぶ", continue_empty: "進行中のものはまだありません。ワールドを選んで始めましょう。",
     feat_tl_h: "注目の時間軸", feat_portals_h: "注目のドリームライフ・ポータル", my_universe: "マイユニバース", store: "ストア", wallet: "ウォレット", coins: "コイン",
-    sandbox_wallet: "サンドボックス・プレビューウォレット", replay_intro: "イントロを再生", skip_intro: "イントロをスキップ",
+    sandbox_wallet: "サンドボックス・プレビューウォレット", replay_intro: "イントロを再生", skip_intro: "ホームへ",
     doors_kicker: "扉を選んでください", doors_h: "どの扉の向こうにも、違う光がある。",
-    door1: "彫刻木と真鍮", door1_sub: "温かく、立体的で、確か", door2: "象牙の花のレリーフ", door2_sub: "詩的で、明るく、有機的",
-    door3: "クロームと虹色ガラス", door3_sub: "非対称で、明るく、地平線へ", doors_hint: "扉にカーソルを合わせるかフォーカスし、Enterで通り抜けます。",
+    door1: "現実の決断に向き合いたい", door1_sub: "現実の選択で得るものと失うものを探る。", door2: "両方の世界を探索したい", door2_sub: "交差点で二つの体験を見比べる。",
+    door3: "別の人生を生きたい", door3_sub: "長編アニメの世界で絆を育み、自分の世界を作る。", doors_hint: "扉にカーソルを合わせるかフォーカスし、Enterで通り抜けます。",
     tl_all: "すべての時間軸", tl_past: "過去", tl_present: "現在", tl_future: "未来",
     tl_past_name: "花ひらく記憶", tl_present_name: "鮮やかな現実", tl_future_name: "地平線の彼方",
     tl_past_mode: "巻き戻し", tl_present_mode: "いま", tl_future_mode: "早送り",
@@ -323,7 +335,7 @@
     isl_plaza: "ポータル広場", isl_plaza_d: "すべての物語世界を見る", isl_atelier: "星明かりのアトリエ", isl_atelier_d: "主人公をデザイン",
     isl_forge: "ワールド・フォージ", isl_forge_d: "自分だけのドリームライフを作る", isl_shrine: "星のブラインドボックス神社", isl_shrine_d: "運命に世界を選ばせる",
     isl_sanctuary: "残響の聖域", isl_sanctuary_d: "あなたの物語とキャラクター", compass: "ワールドマップ", go_there: "行く",
-    lib_h: "ストーリーライブラリ", lib_sub: "どのポータルも、独自のアートディレクションを持つ生きた世界。", chapters: "章", minutes: "分",
+    lib_h: "ストーリーライブラリ", lib_sub: "どのポータルも、独自のアートディレクションを持つ生きた世界。", chapters: "章",
     free: "無料", coin_scenes: "任意のコインシーン", continue: "続ける", progress: "進行度", routes: "エンディング{n}種", prev: "前へ", next: "次へ",
     genre_school: "学園・青春", genre_romance: "ロマンス", genre_historical: "歴史ファンタジー", genre_fantasy: "ファンタジー・神話",
     genre_scifi: "SF・パラレルワールド", genre_lifestyle: "ドリームライフスタイル",
@@ -363,7 +375,10 @@
     daily_done: "本日のボーナス受取済み", topup: "無料サンドボックスチャージ", ledger: "取引履歴",
     collection_h: "マイ・ドリームライフ", my_stories: "マイストーリー", achievements: "実績", none_yet: "まだありません。",
     blindbox: "ブラインドボックス", surprise_rolling: "ブラインドボックスを開封中...", worlds_nav: "ワールド", custom_tag: "カスタム",
-  };
+      door1_brow: "扉 I · 現実",
+    door2_brow: "扉 II · 交差点",
+    door3_brow: "扉 III · 物語",
+};
 
   W.ko = {
     hub_kicker: "WHAT IF? V2 · UNFOLDIA LAB", hub_h: "두 개의 세계. 무한한 가능성.",
@@ -372,10 +387,10 @@
     w2_name: "월드 02", w2_title: "드림라이프", w2_desc: "애니메이션풍 시네마틱 게임 멀티버스. 이야기마다 고유한 빛과 인물과 비밀이 있습니다.",
     enter_world: "월드 입장", continue_h: "이어서 하기", continue_empty: "진행 중인 것이 없습니다. 월드를 골라 시작하세요.",
     feat_tl_h: "추천 타임라인", feat_portals_h: "추천 드림라이프 포털", my_universe: "나의 유니버스", store: "상점", wallet: "지갑", coins: "코인",
-    sandbox_wallet: "샌드박스 미리보기 지갑", replay_intro: "인트로 다시 보기", skip_intro: "인트로 건너뛰기",
+    sandbox_wallet: "샌드박스 미리보기 지갑", replay_intro: "인트로 다시 보기", skip_intro: "홈으로",
     doors_kicker: "문을 선택하세요", doors_h: "모든 문턱 너머에는 다른 빛이 있습니다.",
-    door1: "조각 목재와 황동", door1_sub: "따뜻하고 입체적이며 단단한", door2: "상아빛 꽃 부조", door2_sub: "시적이고 빛나며 유기적인",
-    door3: "크롬과 무지갯빛 유리", door3_sub: "비대칭, 밝음, 지평선을 향해", doors_hint: "문에 마우스를 올리거나 포커스한 뒤 Enter를 눌러 지나가세요.",
+    door1: "현실의 결정을 내리고 싶어요", door1_sub: "현실에서 선택의 대가를 살펴보세요.", door2: "두 세계를 모두 탐험하고 싶어요", door2_sub: "갈림길에서 두 경험을 비교해 보세요.",
+    door3: "다른 삶을 살아 보고 싶어요", door3_sub: "애니메이션 이야기 속에서 관계를 맺거나 나만의 세계를 만드세요.", doors_hint: "문에 마우스를 올리거나 포커스한 뒤 Enter를 눌러 지나가세요.",
     tl_all: "모든 타임라인", tl_past: "과거", tl_present: "현재", tl_future: "미래",
     tl_past_name: "피어나는 기억", tl_present_name: "생생한 현실", tl_future_name: "지평선 너머",
     tl_past_mode: "되감기", tl_present_mode: "지금", tl_future_mode: "빨리 감기",
@@ -395,7 +410,7 @@
     isl_plaza: "포털 광장", isl_plaza_d: "모든 이야기 세계 둘러보기", isl_atelier: "별빛 아틀리에", isl_atelier_d: "주인공 디자인",
     isl_forge: "월드 포지", isl_forge_d: "나만의 드림라이프 만들기", isl_shrine: "별의 랜덤박스 신전", isl_shrine_d: "운명이 세계를 고르게 하기",
     isl_sanctuary: "메아리 성소", isl_sanctuary_d: "나의 이야기와 캐릭터", compass: "월드 맵", go_there: "이동",
-    lib_h: "스토리 라이브러리", lib_sub: "모든 포털은 고유한 아트 디렉션을 가진 살아 있는 세계입니다.", chapters: "챕터", minutes: "분",
+    lib_h: "스토리 라이브러리", lib_sub: "모든 포털은 고유한 아트 디렉션을 가진 살아 있는 세계입니다.", chapters: "챕터",
     free: "무료", coin_scenes: "선택형 코인 장면", continue: "계속", progress: "진행도", routes: "엔딩 {n}개", prev: "이전", next: "다음",
     genre_school: "학원 & 청춘", genre_romance: "로맨스", genre_historical: "사극 판타지", genre_fantasy: "판타지 & 신화",
     genre_scifi: "SF & 평행 세계", genre_lifestyle: "드림 라이프스타일",
@@ -435,7 +450,10 @@
     daily_done: "오늘의 보너스 수령 완료", topup: "무료 샌드박스 충전", ledger: "거래 내역",
     collection_h: "나의 드림라이프", my_stories: "나의 이야기", achievements: "업적", none_yet: "아직 없습니다.",
     blindbox: "랜덤박스", surprise_rolling: "랜덤박스 여는 중...", worlds_nav: "월드", custom_tag: "커스텀",
-  };
+      door1_brow: "문 I · 현실",
+    door2_brow: "문 II · 갈림길",
+    door3_brow: "문 III · 이야기",
+};
 
   W.es = {
     hub_kicker: "WHAT IF? V2 · UNFOLDIA LAB", hub_h: "Dos mundos. Posibilidades infinitas.",
@@ -444,10 +462,10 @@
     w2_name: "Mundo 02", w2_title: "Dreamlife", w2_desc: "Un multiverso de juego cinematográfico de inspiración anime. Cada historia tiene su propia luz, elenco y secretos.",
     enter_world: "Entrar al mundo", continue_h: "Continúa donde lo dejaste", continue_empty: "Aún no hay nada en curso. Elige un mundo para empezar.",
     feat_tl_h: "Líneas temporales destacadas", feat_portals_h: "Portales Dreamlife destacados", my_universe: "Mi Universo", store: "Tienda", wallet: "Cartera", coins: "monedas",
-    sandbox_wallet: "Cartera de vista previa Sandbox", replay_intro: "Repetir intro", skip_intro: "Saltar intro",
+    sandbox_wallet: "Cartera de vista previa Sandbox", replay_intro: "Repetir intro", skip_intro: "Ir al inicio",
     doors_kicker: "Elige una puerta", doors_h: "Cada umbral abre una luz distinta.",
-    door1: "Madera tallada y latón", door1_sub: "Cálida, dimensional, firme", door2: "Relieve floral de marfil", door2_sub: "Poética, luminosa, orgánica",
-    door3: "Cromo y vidrio iridiscente", door3_sub: "Asimétrica, brillante, hacia el horizonte", doors_hint: "Pasa el cursor o enfoca una puerta y pulsa Enter para cruzarla.",
+    door1: "Tengo que tomar una decisión", door1_sub: "Explora las alternativas y el coste de una decisión real.", door2: "Quiero explorar ambos mundos", door2_sub: "Compara ambas experiencias en la encrucijada.",
+    door3: "Quiero vivir otra vida", door3_sub: "Entra en una saga de anime, forja vínculos o crea tu mundo.", doors_hint: "Pasa el cursor o enfoca una puerta y pulsa Enter para cruzarla.",
     tl_all: "Todas las líneas", tl_past: "Pasado", tl_present: "Presente", tl_future: "Futuro",
     tl_past_name: "Memoria en flor", tl_present_name: "Realidad vívida", tl_future_name: "Más allá del horizonte",
     tl_past_mode: "Rebobinar", tl_present_mode: "Ahora mismo", tl_future_mode: "Avance rápido",
@@ -467,7 +485,7 @@
     isl_plaza: "Plaza de los Portales", isl_plaza_d: "Explora todos los mundos", isl_atelier: "Taller Luz de Estrellas", isl_atelier_d: "Diseña a tu protagonista",
     isl_forge: "La Forja de Mundos", isl_forge_d: "Crea tu propia Dreamlife", isl_shrine: "Santuario Astral de Cajas Sorpresa", isl_shrine_d: "Deja que el destino elija",
     isl_sanctuary: "Santuario de los Ecos", isl_sanctuary_d: "Tus historias y personajes", compass: "Mapa del mundo", go_there: "Ir",
-    lib_h: "Biblioteca de historias", lib_sub: "Cada portal es un mundo vivo con su propia dirección de arte.", chapters: "capítulos", minutes: "min",
+    lib_h: "Biblioteca de historias", lib_sub: "Cada portal es un mundo vivo con su propia dirección de arte.", chapters: "capítulos",
     free: "Gratis", coin_scenes: "Escenas opcionales con monedas", continue: "Continuar", progress: "Progreso", routes: "{n} finales", prev: "Anterior", next: "Siguiente",
     genre_school: "Escolar y juventud", genre_romance: "Romance", genre_historical: "Fantasía histórica", genre_fantasy: "Fantasía y mitología",
     genre_scifi: "Ciencia ficción y universos alternos", genre_lifestyle: "Vida soñada",
@@ -507,7 +525,10 @@
     daily_done: "Bono diario reclamado", topup: "Recarga sandbox gratis", ledger: "Historial de transacciones",
     collection_h: "Mi Dreamlife", my_stories: "Mis historias", achievements: "Logros", none_yet: "Nada todavía.",
     blindbox: "Caja sorpresa", surprise_rolling: "Abriendo la caja sorpresa...", worlds_nav: "Mundos", custom_tag: "Personalizada",
-  };
+      door1_brow: "Puerta I · Realidad",
+    door2_brow: "Puerta II · El umbral",
+    door3_brow: "Puerta III · Ficción",
+};
 
   W.fr = {
     hub_kicker: "WHAT IF? V2 · UNFOLDIA LAB", hub_h: "Deux mondes. D'innombrables possibles.",
@@ -516,10 +537,10 @@
     w2_name: "Monde 02", w2_title: "Dreamlife", w2_desc: "Un multivers de jeu cinématographique inspiré de l'anime. Chaque histoire a sa lumière, ses personnages et ses secrets.",
     enter_world: "Entrer dans le monde", continue_h: "Reprendre là où vous en étiez", continue_empty: "Rien en cours pour l'instant. Choisissez un monde pour commencer.",
     feat_tl_h: "Lignes temporelles à la une", feat_portals_h: "Portails Dreamlife à la une", my_universe: "Mon Univers", store: "Boutique", wallet: "Portefeuille", coins: "pièces",
-    sandbox_wallet: "Portefeuille d'aperçu Sandbox", replay_intro: "Revoir l'intro", skip_intro: "Passer l'intro",
+    sandbox_wallet: "Portefeuille d'aperçu Sandbox", replay_intro: "Revoir l'intro", skip_intro: "Vers l’accueil",
     doors_kicker: "Choisissez une porte", doors_h: "Chaque seuil ouvre sur une autre lumière.",
-    door1: "Bois sculpté et laiton", door1_sub: "Chaleureuse, profonde, ancrée", door2: "Relief floral ivoire", door2_sub: "Poétique, lumineuse, organique",
-    door3: "Chrome et verre irisé", door3_sub: "Asymétrique, lumineuse, vers l'horizon", doors_hint: "Survolez ou sélectionnez une porte, puis appuyez sur Entrée pour la franchir.",
+    door1: "J’ai une décision à prendre", door1_sub: "Explorez les compromis et le coût possible d’un choix réel.", door2: "Je veux explorer les deux mondes", door2_sub: "Comparez les deux expériences au carrefour.",
+    door3: "Je veux vivre une autre vie", door3_sub: "Entrez dans une saga animée, nouez des liens ou créez votre monde.", doors_hint: "Survolez ou sélectionnez une porte, puis appuyez sur Entrée pour la franchir.",
     tl_all: "Toutes les lignes", tl_past: "Passé", tl_present: "Présent", tl_future: "Futur",
     tl_past_name: "Mémoire en fleurs", tl_present_name: "Réalité vive", tl_future_name: "Au-delà de l'horizon",
     tl_past_mode: "Rembobiner", tl_present_mode: "Maintenant", tl_future_mode: "Avance rapide",
@@ -539,7 +560,7 @@
     isl_plaza: "Place des Portails", isl_plaza_d: "Parcourir tous les mondes", isl_atelier: "Atelier Lumière d'Étoile", isl_atelier_d: "Créer votre protagoniste",
     isl_forge: "La Forge des Mondes", isl_forge_d: "Créer votre propre Dreamlife", isl_shrine: "Sanctuaire astral des boîtes mystère", isl_shrine_d: "Laisser le destin choisir",
     isl_sanctuary: "Sanctuaire des Échos", isl_sanctuary_d: "Vos histoires et personnages", compass: "Carte du monde", go_there: "Aller",
-    lib_h: "Bibliothèque d'histoires", lib_sub: "Chaque portail est un monde vivant avec sa propre direction artistique.", chapters: "chapitres", minutes: "min",
+    lib_h: "Bibliothèque d'histoires", lib_sub: "Chaque portail est un monde vivant avec sa propre direction artistique.", chapters: "chapitres",
     free: "Gratuit", coin_scenes: "Scènes optionnelles en pièces", continue: "Continuer", progress: "Progression", routes: "{n} fins", prev: "Précédent", next: "Suivant",
     genre_school: "École et jeunesse", genre_romance: "Romance", genre_historical: "Fantasy historique", genre_fantasy: "Fantasy et mythologie",
     genre_scifi: "Science-fiction et univers alternatifs", genre_lifestyle: "Vie de rêve",
@@ -579,7 +600,10 @@
     daily_done: "Bonus du jour récupéré", topup: "Recharge sandbox gratuite", ledger: "Historique des transactions",
     collection_h: "Ma Dreamlife", my_stories: "Mes histoires", achievements: "Succès", none_yet: "Rien pour l'instant.",
     blindbox: "Boîte mystère", surprise_rolling: "Ouverture de la boîte mystère...", worlds_nav: "Mondes", custom_tag: "Personnalisée",
-  };
+      door1_brow: "Porte I · Réalité",
+    door2_brow: "Porte II · Le seuil",
+    door3_brow: "Porte III · Fiction",
+};
 
   W.de = {
     hub_kicker: "WHAT IF? V2 · UNFOLDIA LAB", hub_h: "Zwei Welten. Unzählige Möglichkeiten.",
@@ -588,10 +612,10 @@
     w2_name: "Welt 02", w2_title: "Dreamlife", w2_desc: "Ein anime-inspiriertes, filmisches Spiel-Multiversum. Jede Geschichte hat ihr eigenes Licht, ihre Figuren und Geheimnisse.",
     enter_world: "Welt betreten", continue_h: "Dort weitermachen, wo du warst", continue_empty: "Noch nichts begonnen. Wähle eine Welt, um zu starten.",
     feat_tl_h: "Ausgewählte Zeitlinien", feat_portals_h: "Ausgewählte Dreamlife-Portale", my_universe: "Mein Universum", store: "Shop", wallet: "Geldbörse", coins: "Münzen",
-    sandbox_wallet: "Sandbox-Vorschau-Geldbörse", replay_intro: "Intro erneut abspielen", skip_intro: "Intro überspringen",
+    sandbox_wallet: "Sandbox-Vorschau-Geldbörse", replay_intro: "Intro erneut abspielen", skip_intro: "Zur Startseite",
     doors_kicker: "Wähle eine Tür", doors_h: "Jede Schwelle öffnet ein anderes Licht.",
-    door1: "Geschnitztes Holz und Messing", door1_sub: "Warm, plastisch, geerdet", door2: "Elfenbein-Blütenrelief", door2_sub: "Poetisch, leuchtend, organisch",
-    door3: "Chrom und schillerndes Glas", door3_sub: "Asymmetrisch, hell, dem Horizont zu", doors_hint: "Bewege den Zeiger über eine Tür oder fokussiere sie und drücke Enter, um hindurchzugehen.",
+    door1: "Ich stehe vor einer Entscheidung", door1_sub: "Erkunde die möglichen Folgen einer realen Entscheidung.", door2: "Ich möchte beide Welten erkunden", door2_sub: "Vergleiche beide Erlebnisse an der Weggabelung.",
+    door3: "Ich möchte ein anderes Leben führen", door3_sub: "Erlebe Anime-Episoden, knüpfe Beziehungen oder erschaffe deine Welt.", doors_hint: "Bewege den Zeiger über eine Tür oder fokussiere sie und drücke Enter, um hindurchzugehen.",
     tl_all: "Alle Zeitlinien", tl_past: "Vergangenheit", tl_present: "Gegenwart", tl_future: "Zukunft",
     tl_past_name: "Erinnerung in Blüte", tl_present_name: "Lebendige Wirklichkeit", tl_future_name: "Jenseits des Horizonts",
     tl_past_mode: "Zurückspulen", tl_present_mode: "Jetzt", tl_future_mode: "Vorspulen",
@@ -611,7 +635,7 @@
     isl_plaza: "Portalplatz", isl_plaza_d: "Alle Geschichtswelten ansehen", isl_atelier: "Sternenlicht-Atelier", isl_atelier_d: "Deine Hauptfigur gestalten",
     isl_forge: "Die Weltenschmiede", isl_forge_d: "Dein eigenes Dreamlife erschaffen", isl_shrine: "Astraler Wundertüten-Schrein", isl_shrine_d: "Das Schicksal wählen lassen",
     isl_sanctuary: "Heiligtum der Echos", isl_sanctuary_d: "Deine Geschichten und Figuren", compass: "Weltkarte", go_there: "Los",
-    lib_h: "Geschichtenbibliothek", lib_sub: "Jedes Portal ist eine lebendige Welt mit eigener Art Direction.", chapters: "Kapitel", minutes: "Min.",
+    lib_h: "Geschichtenbibliothek", lib_sub: "Jedes Portal ist eine lebendige Welt mit eigener Art Direction.", chapters: "Kapitel",
     free: "Gratis", coin_scenes: "Optionale Münzszenen", continue: "Weiter", progress: "Fortschritt", routes: "{n} Enden", prev: "Zurück", next: "Weiter",
     genre_school: "Schule und Jugend", genre_romance: "Romanze", genre_historical: "Historische Fantasy", genre_fantasy: "Fantasy und Mythologie",
     genre_scifi: "Sci-Fi und Paralleluniversen", genre_lifestyle: "Traumleben",
@@ -651,7 +675,10 @@
     daily_done: "Tagesbonus abgeholt", topup: "Kostenlose Sandbox-Aufladung", ledger: "Transaktionsverlauf",
     collection_h: "Mein Dreamlife", my_stories: "Meine Geschichten", achievements: "Erfolge", none_yet: "Noch nichts.",
     blindbox: "Wundertüte", surprise_rolling: "Wundertüte wird geöffnet...", worlds_nav: "Welten", custom_tag: "Eigene",
-  };
+      door1_brow: "Tor I · Realität",
+    door2_brow: "Tor II · Die Schwelle",
+    door3_brow: "Tor III · Fiktion",
+};
 
   W.en.story_language = "Story dialogue is in English.";
   W.zh.story_language = "故事对白为英语。";
