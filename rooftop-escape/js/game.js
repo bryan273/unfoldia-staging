@@ -1,7 +1,8 @@
 import * as THREE from 'three';
+import { V2, IS_BROWSER } from './v2-assets.js';
 
 /* =====================================================================
-   SECTION A — CONFIG · STATE · UTILS · DOM · INPUT
+   SECTION A · CONFIG · STATE · UTILS · DOM · INPUT
 ===================================================================== */
 window.addEventListener('error', e=>{
   const el=document.getElementById('err');
@@ -9,7 +10,8 @@ window.addEventListener('error', e=>{
   el.textContent+='[ERR] '+(e.message||e.error)+'\n  at '+(e.filename||'')+':'+(e.lineno||'')+'\n';
 });
 const $=id=>document.getElementById(id);
-const NOLOCK=new URLSearchParams(location.search).has('nolock'); // debug/trackpad mode: no pointer-lock pause
+const QA_HEADLESS=Boolean((typeof navigator!=='undefined'&&navigator.webdriver)||new URLSearchParams(location.search).has('qa'));
+const NOLOCK=QA_HEADLESS||new URLSearchParams(location.search).has('nolock'); // debug/trackpad/headless-QA mode: never lock pointer or auto-pause
 const CFG={
   FLOORS:7, FH:3.4,                       // levels: 0 = GROUND, 1..6 = FLOORS 1..6, 7 = ROOF
   PLATE:{x0:-24,x1:24,z0:-11,z1:11},
@@ -48,7 +50,7 @@ const MODES={
     ringC:'60,150,255',ringW:'255,175,60',
     winE:0xdfeeff,winI:1.5},
 };
-let MD=MODES.scary;   // active mode params — set before world build
+let MD=MODES.scary;   // active mode params · set before world build
 /* scary sound name -> friendly replacement (used only when MD is lite) */
 const LMAP={growl1:'servo',growl2:'whir',growl3:'beep',scream:'boing',screech:'boing',zstep:'rstep',
   stinger:'boing',alarm:'happyAlarm',hurt:'pop',whisper:'whir',creak:'servo',clang:'pop',
@@ -64,35 +66,35 @@ en:{
  /* ---- menu / lobby ---- */
  sub_scary:'Seowon High School · The Last Night',sub_lite:'Seowon High School · Helper-Bot Mischief Day',
  m_modelabel:'GAME MODE',m_namelabel:'YOUR NAME',lbl_lang:'Language',m_solo:'Solo Escape',m_host:'Host Co-op',m_join:'Join Co-op',m_connect:'Connect',
- m_roomcode:'ROOM CODE',tab_play:'Play',tab_how:'How to play',wake:'– CLICK TO WAKE UP –',
- footer:'A fan-made zombie escape · Three.js + WebAudio · free to deploy',
+ m_roomcode:'ROOM CODE',tab_play:'Play',tab_how:'How to play',wake:' -  CLICK TO WAKE UP  - ',
+ footer:'Rooftop Escape by Unfoldia Lab · unfoldialab.com',
  mode_scary:'NIGHTMARE',mode_lite:'DAYLIGHT DRILL',
  mode_scary_d:'Dark halls · zombies · blood · jump scares · heartbeat',
  mode_lite_d:'Bright & friendly · silly helper-bots · paint splats · zero scares',
- howto:'<div class="hl"><b>What makes it special:</b> 🔀 <b>Branching story</b> – your 7-second choice about Ji-eun changes what happens next · 🧠 <b>AI companion</b> who fights, retreats and talks · 🔗 <b>24-step mission chain</b> · 🎧 <b>Heartbeat tension system</b> · 🚁 <b>Last stand</b> + cinematic ending.</div>'+
-  '<b>Goal:</b> climb from the entrance hall to the <b>rooftop</b> – 6 floors – light the <b>signal flare</b> and survive <b>30 seconds</b> in the landing circle until the helicopter picks you up.<br>'+
-  '<b>Missions are a chain.</b> Every step must be finished in order before the next one unlocks – the panel top-left always shows the current step and which key to use. Hold <b>[Tab]</b> for the whole plan.<br>'+
+ howto:'<div class="hl"><b>What makes it special:</b> 🔀 <b>Branching story</b> · your 7-second choice about Ji-eun changes what happens next · 🧠 <b>AI companion</b> who fights, retreats and talks · 🔗 <b>24-step mission chain</b> · 🎧 <b>Heartbeat tension system</b> · 🚁 <b>Last stand</b> + cinematic ending.</div>'+
+  '<b>Goal:</b> climb from the entrance hall to the <b>rooftop</b> · 6 floors · light the <b>signal flare</b> and survive <b>30 seconds</b> in the landing circle until the helicopter picks you up.<br>'+
+  '<b>Missions are a chain.</b> Every step must be finished in order before the next one unlocks · the panel top-left always shows the current step and which key to use. Hold <b>[Tab]</b> for the whole plan.<br>'+
   '<b>Controls:</b> <b>[E]</b> take items · open doors · read notes · use terminals · swipe keycards · <b>talk</b> to survivors (again for the next line). '+
-  '<b>[Q]</b> for physical work: <b>tap</b> it to kick boards in, <b>hold</b> it to pry boards, pull breakers, light the flare or revive a friend (you can let go and come back – progress is kept). <b>[Space]</b> only jumps.<br>'+
-  '<b>Stairwell gates</b> are locked – keycards, power, the CCTV terminal (Floor 2) and a crowbar open them. You will have to go back down.<br>'+
-  '<b>Listen.</b> The ring around your crosshair lights up when something moves near you. <b>Look.</b> Blood around a door means something inside. The upper floors have <b>no power</b> – flashlight [F] eats battery, grab batteries.<br>'+
+  '<b>[Q]</b> for physical work: <b>tap</b> it to kick boards in, <b>hold</b> it to pry boards, pull breakers, light the flare or revive a friend (you can let go and come back · progress is kept). <b>[Space]</b> only jumps.<br>'+
+  '<b>Stairwell gates</b> are locked · keycards, power, the CCTV terminal (Floor 2) and a crowbar open them. You will have to go back down.<br>'+
+  '<b>Listen.</b> The ring around your crosshair lights up when something moves near you. <b>Look.</b> Blood around a door means something inside. The upper floors have <b>no power</b> · flashlight [F] eats battery, grab batteries.<br>'+
   '<b>Flares [G]</b> pull enemies away. <b>Medkits [H]</b> heal. <b>Crouch [C]</b> to sneak. <b>Sprint [Shift]</b> is loud. <b>SMG [2]</b> (hold the mouse button for full-auto) is in the Floor 2 security room.<br>'+
-  '<b>Two modes:</b> 🧟 NIGHTMARE – dark, zombies, blood. 🤖 DAYLIGHT DRILL – bright, friendly robots, zero scares. <b>Co-op:</b> host a room and share the code (up to 4, the host\'s mode applies; [T] chat, [Z] ping).<br>Keyboard + mouse. Click the game once to lock the mouse.<br><b>No weapon? Use your fists.</b> <b>[LMB]</b> always punches – about four punches to put a zombie down, two swings with the crowbar, two SMG rounds. The rooftop boss takes a magazine.',
- cont:'CONTINUE – {f} · {m}',
+  '<b>Two modes:</b> 🧟 NIGHTMARE · dark, zombies, blood. 🤖 DAYLIGHT DRILL · bright, friendly robots, zero scares. <b>Co-op:</b> host a room and share the code (up to 4, the host\'s mode applies; [T] chat, [Z] ping).<br>Keyboard + mouse. Click the game once to lock the mouse.<br><b>No weapon? Use your fists.</b> <b>[LMB]</b> always punches · about four punches to put a zombie down, two swings with the crowbar, two SMG rounds. The rooftop boss takes a magazine.',
+ cont:'CONTINUE · {f} · {m}',
  lb_title:'SURVIVORS LOBBY',lb_share:'SHARE THIS ROOM CODE WITH YOUR FRIENDS',lb_copy:'click the code to copy · friends press “Join Co-op” and type it',
  lb_startn:'Start escape ({n} survivors)',lb_start0:'Start solo anyway',lb_wait:'Waiting for host…',lb_leave:'Leave',lb_copied:'COPIED!',
- lb_hostnote:'Host: keep this tab open and in front – the whole building runs on your computer.',
+ lb_hostnote:'Host: keep this tab open and in front · the whole building runs on your computer.',
  msg_creating:'Creating room…',t_midjoin:'Joining an escape in progress…',t_midkit:'Starter kit: flashlight, crowbar and a few 9mm rounds.',lb_squad:'SURVIVORS',
  msg_connecting:'Connecting to {c}…',msg_connected:'Connected! Waiting for host…',msg_entercode:'Enter the room code your friend shared.',
- msg_slow:'Still connecting… some networks take up to 15 seconds.',msg_retry:'No answer yet – trying again…',msg_relay:'No direct route (VPN, proxy or network rules) – connecting through the relay…',msg_noroom:'Room {c} not found. Check the code, and keep the host\'s lobby open.',msg_p2pfail:'Couldn\'t reach the room, directly or through the relay. Check the code, make sure the host\'s lobby is still open, and that the internet works.',msg_neterr:'Network error: {e} – check your connection.',msg_hostclosed:'Host closed the room.',msg_kbm:'⚠ This game needs a keyboard and mouse.',
+ msg_slow:'Still connecting… some networks take up to 15 seconds.',msg_retry:'No answer yet · trying again…',msg_relay:'No direct route (VPN, proxy or network rules) · connecting through the relay…',msg_noroom:'Room {c} not found. Check the code, and keep the host\'s lobby open.',msg_p2pfail:'Couldn\'t reach the room, directly or through the relay. Check the code, make sure the host\'s lobby is still open, and that the internet works.',msg_neterr:'Network error: {e} · check your connection.',msg_hostclosed:'Host closed the room.',msg_kbm:'⚠ This game needs a keyboard and mouse.',
  /* ---- HUD ---- */
  hud_hp:'HEALTH',hud_st:'STAMINA',hud_bt:'FLASHLIGHT',hud_crowbar:'CROWBAR [1]',hud_fists:'FISTS [LMB]',
  boss_tag:'THE BUTCHER',boss_in:'<b>Something huge comes over the parapet. It is not in a hurry.</b>',boss_down:'<i>The big one goes down. The roof shakes.</i>',
  t_kill_wrong:'She was human. The whole floor heard what you did.',
- jieun_kill_swarm:'<b>They heard the scream. They are coming down the corridor – hold the room or run for the stairs.</b>',hud_flare:'FLARE [G]',hud_med:'MEDKIT [H]',hud_cards:'KEYCARDS',hud_ammo:'SMG [2]',
- floor:'FLOOR {n}',floor0:'GROUND – ENTRANCE',roof:'ROOFTOP – EXTRACTION',fl_ground:'GROUND',fl_roof:'ROOF',fl_floor:'F{n}',
- wp_roof:'⬆ STAIRWELL – up to the ROOFTOP',wp_up:'⬆ STAIRWELL – east end of the hall · up to {f}',wp_down:'⬇ STAIRWELL – east end of the hall · back down to {f}',
- wp_here:'OBJECTIVE · {d} m',wp_search:'NO MARKER – SEARCH THE ROOMS ON {f}',
+ jieun_kill_swarm:'<b>They heard the scream. They are coming down the corridor · hold the room or run for the stairs.</b>',hud_flare:'FLARE [G]',hud_med:'MEDKIT [H]',hud_cards:'KEYCARDS',hud_ammo:'SMG [2]',
+ floor:'FLOOR {n}',floor0:'GROUND · ENTRANCE',roof:'ROOFTOP · EXTRACTION',fl_ground:'GROUND',fl_roof:'ROOF',fl_floor:'F{n}',
+ wp_roof:'⬆ STAIRWELL · up to the ROOFTOP',wp_up:'⬆ STAIRWELL · east end of the hall · up to {f}',wp_down:'⬇ STAIRWELL · east end of the hall · back down to {f}',
+ wp_here:'OBJECTIVE · {d} m',wp_search:'NO MARKER · SEARCH THE ROOMS ON {f}',
  hint:'[E] take / open / use / talk · [Q] kick · [HOLD Q] pry / breaker / flare<br>[F] light · [G] flare · [H] medkit · [C] sneak · [1]/[2] weapon · [LMB] attack (fists if unarmed) · [V] camera · [Tab] goals · [I] help · [Esc] pause',
  hint_mp:'<br>[T] chat · [Z] ping · HOLD [Q] on a downed friend to revive',
  k_e:'E',k_hold:'HOLD Q',k_enter:'E',k_space:'Q',mw_how:'HOW',help_show:'<b>[I]</b> Stuck? Show the way',help_hide:'<b>[I]</b> Hide help',
@@ -100,33 +102,33 @@ en:{
  pause_title:'PAUSED',opt_sens:'Mouse sensitivity',opt_vol:'Volume',opt_fov:'Field of view',btn_resume:'Resume',btn_quit:'Quit to menu',
  ctrl:'<div><b>WASD</b> move</div><div><b>Mouse</b> look</div><div><b>Shift</b> sprint (loud)</div><div><b>Space</b> jump</div><div><b>E</b> take · open · use · talk</div><div><b>Q (tap)</b> kick boards</div><div><b>Hold Q</b> pry · breaker · flare · revive</div><div><b>E / Enter</b> respawn</div><div><b>C</b> crouch (sneak)</div><div><b>F</b> flashlight</div><div><b>G</b> throw flare</div><div><b>H</b> use medkit</div><div><b>LMB</b> attack</div><div><b>1 / 2</b> crowbar / SMG</div><div><b>V</b> 1st / 3rd person</div><div><b>I</b> mission help</div><div><b>Tab</b> objectives</div><div><b>T / Z</b> chat / ping (co-op)</div><div><b>Esc</b> pause</div>',
  goals_title:'ESCAPE PLAN',
- cctv_hint:'◀ ▶ / A D – switch camera · [Q] – release the shutter (when it is time) · [E] / [Esc] – leave',cctv_cam:'CAM {n} – {m}',cl_next:'[SPACE] ▸ next',cc_you:'YOU',
- shutter_btn:'RELEASE FLOOR 3 SHUTTER',note_close:'[E] / [ESC] – put it down',
+ cctv_hint:'◀ ▶ / A D · switch camera · [Q] · release the shutter (when it is time) · [E] / [Esc] · leave',cctv_cam:'CAM {n} · {m}',cl_next:'[SPACE] ▸ next',cc_you:'YOU',
+ shutter_btn:'RELEASE FLOOR 3 SHUTTER',note_close:'[E] / [ESC] · put it down',
  death_h:'YOU DIED',death_l:'YOU GOT BONKED',death_p:'The building keeps your bones.',death_pl:'The bots gently roll you to a safe corner.',
  down_h:'YOU ARE DOWN',down_hl:'TACKLED!',
- down_mp:'A friend can revive you – hold on!',down_mp_l:'A friend can un-bonk you – hold on!',down_sp:'Nobody left to help you…',down_sp_l:'The bots are politely waiting. Ow.',
- down_help:'No retries left – a friend can HOLD [Q] next to you to help you up. Nobody coming? The run ends here.',
+ down_mp:'A friend can revive you · hold on!',down_mp_l:'A friend can un-bonk you · hold on!',down_sp:'Nobody left to help you…',down_sp_l:'The bots are politely waiting. Ow.',
+ down_help:'No retries left · a friend can HOLD [Q] next to you to help you up. Nobody coming? The run ends here.',
  death_restart:'The run is over. You will start again from the beginning.',
- lives_lbl:'RETRIES',btn_respawn:'RESPAWN NOW – [E]',death_left:'Respawning. Retries left after this: {n}',death_last:'This was your last retry – you get ONE more life. Die again and the run ends.',death_out:'No retries left. The tower keeps you.',skip:'SKIP ▶',
+ lives_lbl:'RETRIES',btn_respawn:'RESPAWN NOW · [E]',death_left:'Respawning. Retries left after this: {n}',death_last:'This was your last retry · you get ONE more life. Die again and the run ends.',death_out:'No retries left. The tower keeps you.',skip:'SKIP ▶',
  /* ---- Ji-eun: suspicion, verdict, her voice ---- */
  sus_h:"⚠ SUSPICIOUS SURVIVOR",sus_hl:"🤔 SUSPICIOUS?",
  sus_who:"JI-EUN · alone on the infected floor",sus_whol:"JI-EUN · alone on the bot floor",
  sus_tell:"She might be <b>INFECTED</b>. Watch her closely while you talk <b>[E]</b>. When the talk ends you have <b>7 seconds</b> to decide: <b>TRUST</b> her or <b>KILL</b> her.",
  sus_telll:"Is she secretly a <b>bot</b>? Talk to her <b>[E]</b> and look for clues. Then you have <b>7 seconds</b> to decide.",
  sus_meter:"SUSPICION",
- sus_c0:"🩸 Blood on her sleeve, her hands, her cardigan",sus_c1:"😰 Shaking and sweating – won’t let you near",
- sus_c2:"🩹 Hides a bandage on her left arm",sus_c3:"🔥 Says the wound “burns” – like the bitten ones did",
+ sus_c0:"🩸 Blood on her sleeve, her hands, her cardigan",sus_c1:"😰 Shaking and sweating · won’t let you near",
+ sus_c2:"🩹 Hides a bandage on her left arm",sus_c3:"🔥 Says the wound “burns” · like the bitten ones did",
  sus_c4:"👁 …but her eyes are clear, and she still sounds like herself",
  sus_c0l:"🎨 Paint splats on her sleeve",sus_c1l:"🙈 Won’t let you come close",sus_c2l:"💡 Something on her arm… blinking?",
  sus_c3l:"🤖 Says “beep” by accident",sus_c4l:"👁 …but she laughs like a real person",
  vd_trust_h:"YOU WERE RIGHT",vd_trust:"Ji-eun is <b>HUMAN</b>. The blood was Min-ho’s. The wound is a cut from a door.",
  vd_kill_h:"WRONG CHOICE",vd_kill:"Ji-eun was <b>HUMAN</b>. You killed your friend.<br>The wound was only a cut from a door.",
- vd_time_h:"TOO LATE",vd_time:"Ji-eun is <b>HUMAN</b> – but you hesitated, and they heard you. <b>Fight!</b>",
+ vd_time_h:"TOO LATE",vd_time:"Ji-eun is <b>HUMAN</b> · but you hesitated, and they heard you. <b>Fight!</b>",
  vd_trust_l:"Ji-eun is a <b>real person</b>! Team-up time.",vd_kill_hl:"WRONG CALL",vd_kill_l:"Ji-eun was a <b>real person</b>. She walks home, a bit sad.",
- vd_card:"The <b style=\"color:#ffd23f\">YELLOW KEYCARD</b> is on the floor beside her – take it <b>[E]</b>.",
+ vd_card:"The <b style=\"color:#ffd23f\">YELLOW KEYCARD</b> is on the floor beside her · take it <b>[E]</b>.",
  jb_1:"“…Thank you for not leaving me in there.”",jb_2:"“I keep thinking about Min-ho. I held the door shut. I just… held it.”",
- jb_3:"“If I start acting weird… you do it. Okay? Promise me.”",jb_4:"“My hands won’t stop shaking. Keep going – I’m right behind you.”",
- jb_5:"“We’re really going to make it to the roof, right? Say yes.”",jb_see:"“Behind you– no, THERE!”",
+ jb_3:"“If I start acting weird… you do it. Okay? Promise me.”",jb_4:"“My hands won’t stop shaking. Keep going · I’m right behind you.”",
+ jb_5:"“We’re really going to make it to the roof, right? Say yes.”",jb_see:"“Behind you -  no, THERE!”",
  jb_hurt:"“I’m okay… I’m okay. Keep moving.”",jb_med:"“…Thank you. Really. I thought you’d let me die.”",
  jbl_1:"“Thanks for teaming up!”",jbl_2:"“These bots are SO clingy.”",jbl_3:"“If I start beeping, that’s a joke. Probably.”",
  jbl_4:"“Onward! Roof or bust!”",jbl_5:"“Snacks after this. Big snacks.”",jbl_see:"“Bot incoming!”",jbl_hurt:"“Oof. Still fine!”",jbl_med:"“Thanks! Good as new.”",
@@ -144,90 +146,90 @@ en:{
  end_4l:"The seat is soft. The hum is cozy. What a night.",end_5l:"Zzz…",
  end_skip:"[Space] skip",
  vic_h:"CONGRATULATIONS",vic_sub:"YOU SURVIVED THE LAST NIGHT AT SEOWON HIGH",vic_subl:"YOU ESCAPED THE BOT-POCALYPSE",
- st_je:"Ji-eun: ",je_saved:"saved – she escaped with you",je_killed:"killed by you (she was human)",je_turned:"lost – she turned",je_left:"left behind",je_out:"went home safe",
+ st_je:"Ji-eun: ",je_saved:"saved · she escaped with you",je_killed:"killed by you (she was human)",je_turned:"lost · she turned",je_left:"left behind",je_out:"went home safe",
  vic:'EXTRACTED',vic_p:'The helicopter lifts away from Seowon High. You made it.',vic_pl:'The rescue drone whisks you away from Seowon High. The bots wave goodbye. 🤖',
  st_time:'Time: ',st_kills:'Zombies put down: ',st_killsl:'Bots bounced: ',st_down:'Times down: ',st_squad:'Squad: {n} survivors',st_solo:'Solo escape',
- ring_a:'🟠 A faint arc – something is moving on that side. Listen. Guess.',
- ring_al:'🔵 A faint arc – a bot is active on that side',
+ ring_a:'🟠 A faint arc · something is moving on that side. Listen. Guess.',
+ ring_al:'🔵 A faint arc · a bot is active on that side',
  ring_b:'🔴 RED arc = it is CHASING you from that side! RUN.',ring_bl:'🔵 BRIGHT BLUE arc = the bot is coming straight for you!',
  p_wait:'Waiting for your squad in the circle ({i}/{t})',
- p_circle:'Light the flare first – HOLD [Q] in the circle',
- p_extract:'HELICOPTER IN {n}s – STAY IN THE CIRCLE',
- p_out:'OUT OF THE CIRCLE – the clock is rewinding ({n}s)',
+ p_circle:'Light the flare first · HOLD [Q] in the circle',
+ p_extract:'HELICOPTER IN {n}s · STAY IN THE CIRCLE',
+ p_out:'OUT OF THE CIRCLE · the clock is rewinding ({n}s)',
  lock_hint:'🖱️ CLICK THE GAME TO CAPTURE THE MOUSE',
  chat_ph:'say something… (Enter to send)',
  /* ---- prologue ---- */
  pro_ss:'It was supposed to be one all-nighter at <em>Seowon High</em>. Study camp. Phones collected at the door. Main doors locked at 22:00.<br><br>At 23:12 a scream came from the <em>biology lab on Floor 5</em>. By 23:20 the corridors were <em>running</em>.<br><br>At 23:36 the school was <em>shut down</em>: gates locked, elevators and power cut. Only a few emergency lights stayed on.<br><br>Then the teachers stopped answering.<br><br>You wake on the entrance-hall floor. <em>Six floors</em> between you and the roof. You are not alone.',
  pro_sm:'It was supposed to be one all-nighter at <em>Seowon High</em>. Study camp. Phones collected at the door. Main doors locked at 22:00.<br><br>At 23:12 a scream came from the <em>biology lab on Floor 5</em>. By 23:20 the corridors were <em>running</em>.<br><br>At 23:36 the school was <em>shut down</em>: gates locked, elevators and power cut.<br><br>You and your friends wake on the entrance-hall floor, split in the dark. <em>Six floors</em> to the roof. You are not alone.',
- pro_ls:'It was <em>Science Fair prep night</em> at Seowon High – until somebody spilled a soda on the charging dock in the <em>Floor 5 robotics lab</em>.<br><br>Now every <em>helper-bot</em> in the building wants to hug you at 15 km/h. The school powered itself down to stop them. It did not work.<br><br>Ji-woo is on the radio: the <em>rescue drone-copter</em> lands on the <em>rooftop</em> at midnight. <em>Six floors</em> of overly enthusiastic robots. Say excuse me.',
- pro_lm:'It was <em>Science Fair prep night</em> at Seowon High – until somebody spilled a soda on the charging dock in the <em>Floor 5 robotics lab</em>.<br><br>Now every <em>helper-bot</em> in the building wants to hug you at 15 km/h. The school powered itself down to stop them. It did not work.<br><br>Ji-woo is on the radio: the <em>rescue drone-copter</em> lands on the <em>rooftop</em> at midnight. <em>Six floors</em>. Find your friends. Say excuse me.',
- br_h:'DAY 1 – 23:47 · SEOWON HIGH SCHOOL',
- br1:'Study camp. Phones collected. Doors locked at 22:00. Then the screaming started – and the school shut itself down.',
+ pro_ls:'It was <em>Science Fair prep night</em> at Seowon High · until somebody spilled a soda on the charging dock in the <em>Floor 5 robotics lab</em>.<br><br>Now every <em>helper-bot</em> in the building wants to hug you at 15 km/h. The school powered itself down to stop them. It did not work.<br><br>Ji-woo is on the radio: the <em>rescue drone-copter</em> lands on the <em>rooftop</em> at midnight. <em>Six floors</em> of overly enthusiastic robots. Say excuse me.',
+ pro_lm:'It was <em>Science Fair prep night</em> at Seowon High · until somebody spilled a soda on the charging dock in the <em>Floor 5 robotics lab</em>.<br><br>Now every <em>helper-bot</em> in the building wants to hug you at 15 km/h. The school powered itself down to stop them. It did not work.<br><br>Ji-woo is on the radio: the <em>rescue drone-copter</em> lands on the <em>rooftop</em> at midnight. <em>Six floors</em>. Find your friends. Say excuse me.',
+ br_h:'DAY 1 · 23:47 · SEOWON HIGH SCHOOL',
+ br1:'Study camp. Phones collected. Doors locked at 22:00. Then the screaming started · and the school shut itself down.',
  br2:'Ji-woo, a student who made it upstairs, is on the radio: a military helicopter reaches the ROOFTOP at MIDNIGHT. It needs a signal flare to land.',
  br3:'Six floors. No elevator. No power above Floor 3. And something is moving in the dark between you and the roof.',
- br_m:'MAIN OBJECTIVE: ESCAPE – REACH THE ROOFTOP',
+ br_m:'MAIN OBJECTIVE: ESCAPE · REACH THE ROOFTOP',
  /* ---- radio / story lines ---- */
  radio_name:'Ji-woo (radio)',
- radio_intro:'The stairwell tower is the only way up. Watch the blood on the floors – it marks where they nest.',
- radio_intro_l:'The stairwell is the only way up. The bots left paint footprints everywhere – cute, but watch the ring.',
+ radio_intro:'The stairwell tower is the only way up. Watch the blood on the floors · it marks where they nest.',
+ radio_intro_l:'The stairwell is the only way up. The bots left paint footprints everywhere · cute, but watch the ring.',
  radio_cont:'Back in the tower. The stairwell remembers you.',radio_cont_l:'Back in the tower! The bots saved your spot in the queue.',
- radio_stairs:'The stairwell is the tower at the EAST end of the hall – follow the green arrows on the floor, through the glowing arch.',
- hint_stairtop:'Top of the stairs – step out SIDEWAYS onto the landing, then follow the signs.',
+ radio_stairs:'The stairwell is the tower at the EAST end of the hall · follow the green arrows on the floor, through the glowing arch.',
+ hint_stairtop:'Top of the stairs · step out SIDEWAYS onto the landing, then follow the signs.',
  phone_buzz:'Your phone buzzes. 3%.',phone_msg:'If you\'re alive, don\'t use your phone.',phone_die:'The phone dies.',
- s0:'Can you hear me? I\'m Ji-woo – I made it upstairs. A helicopter reaches the rooftop at midnight. Six floors. The only way out is up.',
- s1:'Floor 1. Classrooms. The stairwell gate up is boarded – you\'ll need that crowbar.',
- s2:'Floor 2. The security room still has backup power. Check the cameras – find out what happened.',
- s3:'Floor 3. Someone is on that floor with you. I can hear him on the intercom – breathing hard.',
- s4:'Floor 4. The dark floor. The power has been off since the shutdown. Don\'t run – running wakes them.',
+ s0:'Can you hear me? I\'m Ji-woo · I made it upstairs. A helicopter reaches the rooftop at midnight. Six floors. The only way out is up.',
+ s1:'Floor 1. Classrooms. The stairwell gate up is boarded · you\'ll need that crowbar.',
+ s2:'Floor 2. The security room still has backup power. Check the cameras · find out what happened.',
+ s3:'Floor 3. Someone is on that floor with you. I can hear him on the intercom · breathing hard.',
+ s4:'Floor 4. The dark floor. The power has been off since the shutdown. Don\'t run · running wakes them.',
  s5:'Floor 5. The lab. The whole floor is a quarantine that failed. Ji-eun is up there somewhere.',
  s6:'Floor 6. Administration. No power, no sound. It should not be this quiet.',
  sl0:'Ground floor! The bots are charging… and hugging. The flashlight is on the front desk.',
- sl1:'Floor 1. Classrooms. The stair gate up is boarded – crowbar time.',
+ sl1:'Floor 1. Classrooms. The stair gate up is boarded · crowbar time.',
  sl2:'Floor 2. The security room has the camera terminal. Let\'s see what the bots did.',
- sl3:'Floor 3. Someone is on this floor – I heard an "ow" on the intercom.',
+ sl3:'Floor 3. Someone is on this floor · I heard an "ow" on the intercom.',
  sl4:'Floor 4. The bots unplugged everything up here. Flashlight on!',
  sl5:'Floor 5. The robotics lab. Ji-eun is hiding somewhere on this floor.',
  sl6:'Floor 6. Very quiet. Suspiciously quiet.',
- radio_horde:'GET THROUGH FLOOR 5 – QUIETLY! Find Ji-eun, then climb!',radio_horde_l:'The bots arranged a surprise parade on Floor 5. Find Ji-eun!',
+ radio_horde:'GET THROUGH FLOOR 5 · QUIETLY! Find Ji-eun, then climb!',radio_horde_l:'The bots arranged a surprise parade on Floor 5. Find Ji-eun!',
  radio_finale:'Pilot: we can\'t land blind! Light a signal flare in the landing circle!',
- radio_powerfail:'Wait – even your exit lights just died. That wasn\'t me.',
- radio_wait:'It stopped hiding. It\'s coming for you – RUN for the roof!',
+ radio_powerfail:'Wait · even your exit lights just died. That wasn\'t me.',
+ radio_wait:'It stopped hiding. It\'s coming for you · RUN for the roof!',
  knock_sub:'<i>Knock. Knock. Knock.</i>',
- w_seen:'<i>At the end of the corridor – something tall. Standing very still. Watching.</i>',
+ w_seen:'<i>At the end of the corridor · something tall. Standing very still. Watching.</i>',
  w_gone:'<i>You blink. It\'s gone.</i>',
  w_chase:'<b style="color:#ff6b6b">IT STOPPED HIDING. RUN.</b>',
  w_roof:'<i>It is here too. It looks at the helicopter. Then at you.</i>',
  w_roofgone:'<i>The spotlight sweeps past. It is gone into the smoke.</i>',
  w_door:'<i>The roof door slams shut behind you.</i>',
- sub_scream:'<i style="color:#ff8080">A scream – the whole floor heard it.</i>',sub_scream_l:'<i>A bot squealed for its friends.</i>',
+ sub_scream:'<i style="color:#ff8080">A scream · the whole floor heard it.</i>',sub_scream_l:'<i>A bot squealed for its friends.</i>',
  sub_notbefore:'<i>That was not here before… was it?</i>',
  sub_behind:'<i>Something moved in the dark behind you.</i>',sub_blink:'<i>The lights blinked. Phew.</i>',
  sub_steps:'<i>Footsteps… then nothing.</i>',sub_thump:'<i>THUMP. Something in the hall.</i>',
- sub_farend:'<i>At the far end of the hallway – something is standing there.</i>',
+ sub_farend:'<i>At the far end of the hallway · something is standing there.</i>',
  sub_card:'<i>The card reader beeped. Something answered it.</i>',
  sub_saw:'<b style="color:#ff6b6b">IT SAW YOU. RUN.</b>',
  sub_flare:'<i>Red light floods the roof. Every head on the rooftop turns toward you.</i>',
  /* ---- missions (a strict chain) ---- */
  mis:'MISSION: ESCAPE THE BUILDING',obj_upd:'NEW OBJECTIVE',objective_n:'OBJECTIVE {n}/{t}',t_objdone:'Objective complete',
- t_notyet:'Not yet – first: {o}',
- q_torch:'Find a flashlight – reception desk, Ground floor.',
+ t_notyet:'Not yet · first: {o}',
+ q_torch:'Find a flashlight · reception desk, Ground floor.',
  q_crowbar:'Get the crowbar from the janitor closet (Ground, south-east).',
  q_boards:'Floor 1: pry the boards off the stairwell gate.',
  q_sec:'Floor 2: find the security room (CCTV & POWER).',
- q_arch:'Use the CCTV terminal – watch the evacuation record.',
+ q_arch:'Use the CCTV terminal · watch the evacuation record.',
  q_red:'Take the RED keycard from the security desk.',
- q_power:'Start the generator – restore main power.',
+ q_power:'Start the generator · restore main power.',
  q_gate2:'Floor 2: unlock the stairwell gate with the RED card.',
- q_park:'Floor 3: someone is lying in the hall – check on him.',
+ q_park:'Floor 3: someone is lying in the hall · check on him.',
  q_parktalk:'Talk to Mr. Park.',
  q_blue:'Take the BLUE keycard beside Mr. Park.',
  q_killpark:'Mr. Park has turned. Put him down.',q_killpark_l:'Mr. Park got reprogrammed! Bonk him to reboot him.',
- q_shutter:'Back to the Floor 2 terminal – release the Floor 3 shutter.',
+ q_shutter:'Back to the Floor 2 terminal · release the Floor 3 shutter.',
  q_gate3:'Floor 3: go through the open shutter up to Floor 4.',
  q_breaker:'Floor 4: reset the utility breaker (ELECTRICAL room).',
  q_gate4:'Floor 4: unlock the stairwell gate with the BLUE card.',
  q_jieun:'Floor 5: find Ji-eun in one of the rooms.',
- q_jtalk:'Talk to Ji-eun – then decide what to do about her.',
+ q_jtalk:'Talk to Ji-eun · then decide what to do about her.',
  q_yellow:'Take the ROOFTOP key (YELLOW card) Ji-eun put down.',
  q_gate5:'Floor 5: open the stairwell gate.',
  q_gate6:'Floor 6: unlock the rooftop gate with the YELLOW card.',
@@ -250,126 +252,126 @@ en:{
  qh_gate3:'The shutter on Floor 3 is up · take the stairs to Floor 4.',
  qh_breaker:'South-east room of Floor 4 · HOLD [Q] on the green handle.',
  qh_gate4:'Stairwell gate on Floor 4 · [E] swipes the card.',
- qh_jieun:'No marker – open doors [E] and search. Listen: she makes small noises.',
+ qh_jieun:'No marker · open doors [E] and search. Listen: she makes small noises.',
  qh_jtalk:'Careful. Stand next to her · [E] to talk. When the choice appears you have 7 s: [1] or [2].',
  qh_yellow:'She left it on the floor for you · [E] take it.',
  qh_gate5:'Stairwell gate on Floor 5 · the lamp is green now · [E] opens it.',
  qh_gate6:'Stairwell gate on Floor 6 · [E] swipes the card.',
  qh_roof:'The stairwell goes all the way up.',
  qh_flare:'Green circle on the helipad · HOLD [Q] inside it to light the flare.',
- qh_hold:'Stay inside the circle – stepping out rewinds the clock · [H] medkit · [G] flare lures them away.',
- r_crowbar:'Good, a light. Keep the beam low. The janitor closet on the Ground floor has a crowbar – kick the boards in.',
- r_boards:'Crowbar? Good. The stairwell is the tower at the east end. The Floor 1 gate is boarded – pry it.',
+ qh_hold:'Stay inside the circle · stepping out rewinds the clock · [H] medkit · [G] flare lures them away.',
+ r_crowbar:'Good, a light. Keep the beam low. The janitor closet on the Ground floor has a crowbar · kick the boards in.',
+ r_boards:'Crowbar? Good. The stairwell is the tower at the east end. The Floor 1 gate is boarded · pry it.',
  r_sec:'Floor 2 is security. The terminal there still has backup power.',
  r_arch:'That\'s the security room. The terminal archive recorded everything. Watch it.',
  r_red:'You saw it. The gate keys are on that desk. Take the red one.',
- r_power:'Red card. But the card readers are dead without power – the generator is in that room.',
+ r_power:'Red card. But the card readers are dead without power · the generator is in that room.',
  r_gate2:'MAIN POWER. The Floor 2 gate will take the red card now. Go up.',
- r_park:'Wait – I hear someone on Floor 3. Groaning. Right by the stairwell.',
- r_parktalk:'That\'s Mr. Park – the biology teacher. He\'s hurt. Talk to him. Carefully.',
+ r_park:'Wait · I hear someone on Floor 3. Groaning. Right by the stairwell.',
+ r_parktalk:'That\'s Mr. Park · the biology teacher. He\'s hurt. Talk to him. Carefully.',
  r_blue:'He wants you to take his card. Do it. Quickly.',
- r_killpark:'He\'s turning! Don\'t hesitate – that isn\'t Mr. Park anymore!',
+ r_killpark:'He\'s turning! Don\'t hesitate · that isn\'t Mr. Park anymore!',
  r_shutter:'…I\'m sorry. He was a good teacher. The Floor 3 shutter is released from the terminal on Floor 2. Go back down.',
- r_gate3:'The shutter is up. Floor 4 is the dark floor – no power at all up there. Batteries.',
+ r_gate3:'The shutter is up. Floor 4 is the dark floor · no power at all up there. Batteries.',
  r_breaker:'The electrical room on Floor 4 has a utility breaker. It powers the lock on the Floor 5 gate.',
- r_gate4:'Breaker on. Now the blue card – the Floor 4 gate.',
- r_jieun:'Floor 5. Ji-eun was hiding there – she stopped answering an hour ago. Find her. Check every room.',
+ r_gate4:'Breaker on. Now the blue card · the Floor 4 gate.',
+ r_jieun:'Floor 5. Ji-eun was hiding there · she stopped answering an hour ago. Find her. Check every room.',
  r_jtalk:'You found her? Thank god. Talk to her.',
- r_yellow:'She has the rooftop key – and she\'s coming with you. Good. Take the key.',
+ r_yellow:'She has the rooftop key · and she\'s coming with you. Good. Take the key.',
  r_gate5:'The breaker you pulled released the Floor 5 gate. Open it and climb.',
  r_gate6:'Floor 6. No power, not a sound. The rooftop gate takes the yellow card.',
- r_roof:'The last gate is open. The roof – go!',
+ r_roof:'The last gate is open. The roof · go!',
  r_flare:'THE ROOF! Light the signal flare in the circle so the pilot can see you!',
- r_hold:'The pilot sees the flare! Thirty seconds – HOLD THE CIRCLE!',
+ r_hold:'The pilot sees the flare! Thirty seconds · HOLD THE CIRCLE!',
  /* ---- survivors ---- */
  l_talk:'Talk to {n}',
  npc1_name:'Mr. Park (bitten)',npc1l_name:'Mr. Park (zapped)',
- npc1_1:'…Don\'t come closer. Stay there. It bit me – my arm. I don\'t have long.',
+ npc1_1:'…Don\'t come closer. Stay there. It bit me · my arm. I don\'t have long.',
  npc1_2:'I\'m Park. I teach biology. It started in the Floor 5 lab… then the school shut down. No power above this floor.',
  npc1_3:'My BLUE keycard opens the Floor 4 stairwell gate. It fell by my hand. Take it. Now.',
  npc1l_1:'Ow… a helper-bot zapped me with its "friendship beam". I feel… beepy.',
  npc1l_2:'I teach robotics. The bots got a bad update in the Floor 5 lab… then the school powered itself down.',
- npc1l_3:'My BLUE keycard opens the Floor 4 gate. It\'s right by my hand – take it!',
+ npc1l_3:'My BLUE keycard opens the Floor 4 gate. It\'s right by my hand · take it!',
  park_run:'RUN… I can feel it… I\'m going to turn… RUN!',park_run_l:'Uh oh… beep… I\'m being REPROGRAMMED… get away… BOOP!',
  park_turn:'<i>Mr. Park\'s body jerks. His eyes roll back. He is getting up.</i>',park_turn_l:'<i>Mr. Park\'s eyes glow blue. He wants a hug. A BIG one.</i>',
  park_dead:'<i>Mr. Park is still. It\'s over.</i>',park_dead_l:'<i>Mr. Park sits down and reboots. He\'ll be fine. Probably.</i>',
  park_moan:'<i>A weak voice by the stairwell: “…help… over here…”</i>',
  park_tag:'MR. PARK',
  npc2_name:'Ji-eun',
- npc2_1:'Don\'t– don\'t come any closer. …I\'m fine. I\'m FINE. Stop staring at me.',
- npc2_2:'The blood? It\'s not mine. It\'s Min-ho\'s. My lab partner. I held the door and he– he isn\'t Min-ho anymore. <i>(She pulls her sleeve down over the bandage.)</i>',
+ npc2_1:'Don\'t -  don\'t come any closer. …I\'m fine. I\'m FINE. Stop staring at me.',
+ npc2_2:'The blood? It\'s not mine. It\'s Min-ho\'s. My lab partner. I held the door and he -  he isn\'t Min-ho anymore. <i>(She pulls her sleeve down over the bandage.)</i>',
  npc2_3:'My arm? I cut it on the door when I ran. It just… burns a little. Everyone who got bitten said it burns. …I know how that sounds.',
  npc2_4:'I\'ve been sitting here an hour, waiting to change. I don\'t feel different. I just feel scared. …I have the ROOFTOP key. Please don\'t leave me here.',
- ch_warn:'⚠ DECIDE NOW',ch_q:'Is Ji-eun infected? Take her with you – or end it before it\'s too late.',
+ ch_warn:'⚠ DECIDE NOW',ch_q:'Is Ji-eun infected? Take her with you · or end it before it\'s too late.',
  ch_trust:'[1] TRUST HER',ch_trust_d:'take her with you',ch_kill:'[2] KILL HER',ch_kill_d:'don\'t take the risk',
- ch_q_l:'Is Ji-eun a bot in disguise? Team up – or send her home?',ch_kill_l:'[2] SEND HER HOME',ch_kill_dl:'don\'t take the risk',
+ ch_q_l:'Is Ji-eun a bot in disguise? Team up · or send her home?',ch_kill_l:'[2] SEND HER HOME',ch_kill_dl:'don\'t take the risk',
  jieun_killed:'<i>She drops without a sound. You check her arm. A cut from a door. No bite. The blood was someone else\'s.</i>',
  jieun_killed_l:'<i>Ji-eun shrugs and walks off to the safe room. She was just a person after all.</i>',
- jieun_trusted:'<b>Ji-eun:</b> “Thank you… I– I can barely stand. If you have a medkit…”',
- jieun_timeout:'⚠ TOO LATE – THEY FOUND YOU BOTH!',
+ jieun_trusted:'<b>Ji-eun:</b> “Thank you… I -  I can barely stand. If you have a medkit…”',
+ jieun_timeout:'⚠ TOO LATE · THEY FOUND YOU BOTH!',
  jieun_timeout_sub:'<b>Ji-eun:</b> “They heard us! Behind you!”',
- t_jieun_weak:'Ji-eun is exhausted and hurt – stand next to her and press [E] to give her a medkit.',
- l_givemed:'Give Ji-eun a medkit (+80)',t_gavemed:'Ji-eun is patched up – she can keep up now.',
+ t_jieun_weak:'Ji-eun is exhausted and hurt · stand next to her and press [E] to give her a medkit.',
+ l_givemed:'Give Ji-eun a medkit (+80)',t_gavemed:'Ji-eun is patched up · she can keep up now.',
  btn_givemed:'💉 GIVE JI-EUN A MEDKIT',t_givemed_far:'Get next to Ji-eun first.',
- t_jieun_join:'Ji-eun joins you – she stays near you, keeps you in sight and shoots anything that gets close. Keep her alive: zombies go for her too.',
- t_jieun_hurt:'Ji-eun is badly hurt – cover her!',t_jmed_by:'{n} patched Ji-eun up with a medkit.',
+ t_jieun_join:'Ji-eun joins you · she stays near you, keeps you in sight and shoots anything that gets close. Keep her alive: zombies go for her too.',
+ t_jieun_hurt:'Ji-eun is badly hurt · cover her!',t_jmed_by:'{n} patched Ji-eun up with a medkit.',
  jieun_dying:'<b>Ji-eun:</b> “It bit me… I’m sorry… r-run…”',
  jieun_turn:'<i>Ji-eun gets up. Her eyes are wrong.</i> Put her down.',
  jieun_zdead:'<i>It’s over, Ji-eun. You kept her from wandering the halls.</i>',
- jieun_out_l:'Ji-eun got bonked too many times – she heads back to the safe room.',
- npc2l_1:'Shh! Don\'t come closer! …I\'m fine. Totally fine. Beep. I mean – hi.',
+ jieun_out_l:'Ji-eun got bonked too many times · she heads back to the safe room.',
+ npc2l_1:'Shh! Don\'t come closer! …I\'m fine. Totally fine. Beep. I mean · hi.',
  npc2l_2:'The paint on my sleeve? Not mine. A bot hugged me. Hard.',
  npc2l_3:'Why is my arm blinking? It isn\'t. Stop looking at it.',
  npc2l_4:'I have the ROOFTOP key. Take me with you? …You look like you don\'t trust me.',
- jieun_sub:'<i>Somewhere in the south-west rooms – a bottle rolls across the floor.</i>',
+ jieun_sub:'<i>Somewhere in the south-west rooms · a bottle rolls across the floor.</i>',
  jieun_whisper:'<i>A whisper behind a door: “…is someone there?”</i>',
- jieun_found:'<i>Behind the shelf – a girl, knees pulled up, shaking. Blood on her sleeve. She hides her arm when she sees you. Careful.</i>',
+ jieun_found:'<i>Behind the shelf · a girl, knees pulled up, shaking. Blood on her sleeve. She hides her arm when she sees you. Careful.</i>',
  /* ---- toasts ---- */
  t_need_crowbar:'Boarded shut. You need a crowbar.',
  t_need_crowbar2:'You need a crowbar. (The janitor closet on the Ground floor can be kicked open.)',
- t_batt:'Battery +40%',t_flare:'Flare picked up – [G] to throw.',t_medkit:'Medkit picked up – [H] to use.',
- t_crowbar:'Crowbar – pry boards, swing at heads. [1] to select.',t_pistol:'SMG – HOLD [LMB] for full-auto · [1]/[2] switch weapons.',
- t_ammo:'Ammo +20 rounds.',t_torch:'Flashlight – [F] to toggle.',t_notorch:'No flashlight yet – check the reception desk (Ground floor).',
+ t_batt:'Battery +40%',t_flare:'Flare picked up · [G] to throw.',t_medkit:'Medkit picked up · [H] to use.',
+ t_crowbar:'Crowbar · pry boards, swing at heads. [1] to select.',t_pistol:'SMG · HOLD [LMB] for full-auto · [1]/[2] switch weapons.',
+ t_ammo:'Ammo +20 rounds.',t_torch:'Flashlight · [F] to toggle.',t_notorch:'No flashlight yet · check the reception desk (Ground floor).',
  t_batdead:'Battery is dead.',t_torchdead:'Flashlight died. Find batteries.',t_noflare:'No flares left.',t_nomedi:'No medkits.',t_medused:'Medkit used (+60 HP)',
- t_empty:'Click – empty. Ammo: STORAGE room (Floor 3, north-west) · ARMORY (Floor 5, north-east) · crate on the roof. [1] = crowbar.',
- sg_storage:'STORAGE · AMMO',sg_armory:'ARMORY · AMMO',t_nopistol:'No gun yet – the security guard left an SMG in the CCTV room (Floor 2).',
- t_w_melee:'Crowbar out.',t_w_pistol:'SMG out – {n} rounds.',t_up:'Back on your feet. Watch yourself.',
- t_respawn:'You wake up by the stairwell. Keep moving.',t_power:'MAIN POWER RESTORED – card readers online',
- t_power2:'BREAKER ON – the Floor 5 gate lock is released',t_shutter:'FLOOR 3 SHUTTER RELEASED',t_boards:'Boards pried off.',
- t_cardtaken:"{n} took the {c} keycard – mission updated.",t_rev_left:"Revived – back at half health. Revives left: {n}. Use a medkit.",t_rev_last:"Last revive used – if you go down again, you turn.",
- down_revleft:"revives left: {n}",turned_tag:"{n} (TURNED)",turned_sub:"{n} has turned into a zombie – put them down!",
+ t_empty:'Click · empty. Ammo: STORAGE room (Floor 3, north-west) · ARMORY (Floor 5, north-east) · crate on the roof. [1] = crowbar.',
+ sg_storage:'STORAGE · AMMO',sg_armory:'ARMORY · AMMO',t_nopistol:'No gun yet · the security guard left an SMG in the CCTV room (Floor 2).',
+ t_w_melee:'Crowbar out.',t_w_pistol:'SMG out · {n} rounds.',t_up:'Back on your feet. Watch yourself.',
+ t_respawn:'You wake up by the stairwell. Keep moving.',t_power:'MAIN POWER RESTORED · card readers online',
+ t_power2:'BREAKER ON · the Floor 5 gate lock is released',t_shutter:'FLOOR 3 SHUTTER RELEASED',t_boards:'Boards pried off.',
+ t_cardtaken:"{n} took the {c} keycard · mission updated.",t_rev_left:"Revived · back at half health. Revives left: {n}. Use a medkit.",t_rev_last:"Last revive used · if you go down again, you turn.",
+ down_revleft:"revives left: {n}",turned_tag:"{n} (TURNED)",turned_sub:"{n} has turned into a zombie · put them down!",
  wipe_h:"EVERYONE TURNED",wipe_p:"The whole squad is gone. Seowon High keeps you all.",
  spec_h:"YOU TURNED",spec_watch:"Watching through {n}'s eyes",spec_none:"No one left to watch…",spec_prev:"◀ Prev [A]",spec_next:"Next [D] ▶",spec_quit:"Quit game",
  gv_h:"Give to {n}",gv_medkit:"Medkit",gv_ammo:"Ammo (up to 20)",gv_pistol:"SMG",gv_battery:"Battery (30%)",gv_flare:"Flare",gv_close:"[Esc] close",
  gv_hint:"<b>[B]</b> Give items to {n}",t_give_none:"Stand next to a friend to give items.",t_gave:"You gave {n} a {i}.",t_gotgift:"{n} gave you: {i}",
- v_mic_on:"Mic ON",v_mic_off:"Mic off",v_spk_on:"Voices",v_spk_off:"Muted",t_mic_on:"🎤 Mic on – talk to your squad. [M] to mute.",t_mic_off:"Mic off.",
- t_mic_denied:"Microphone blocked – allow it in the browser's address bar.",t_mic_na:"Voice chat isn't supported in this browser.",t_spk_on:"🔊 Friends' voices on.",t_spk_off:"🔇 Friends' voices muted.",
- t_friendcard:'A friend found the {c} keycard.',t_friendpower2:'A friend reset the breaker – the Floor 5 gate lock is released.',
+ v_mic_on:"Mic ON",v_mic_off:"Mic off",v_spk_on:"Voices",v_spk_off:"Muted",t_mic_on:"🎤 Mic on · talk to your squad. [M] to mute.",t_mic_off:"Mic off.",
+ t_mic_denied:"Microphone blocked · allow it in the browser's address bar.",t_mic_na:"Voice chat isn't supported in this browser.",t_spk_on:"🔊 Friends' voices on.",t_spk_off:"🔇 Friends' voices muted.",
+ t_friendcard:'A friend found the {c} keycard.',t_friendpower2:'A friend reset the breaker · the Floor 5 gate lock is released.',
  t_friendpower:'A friend restored MAIN POWER.',t_friendshutter:'A friend released the Floor 3 shutter.',
- t_revived:'You helped {n} up.',t_horde:'⚠ CONTAINMENT BREACH – FLOOR 5',t_horde_l:'🤖 BOT PARADE – FLOOR 5',
+ t_revived:'You helped {n} up.',t_horde:'⚠ CONTAINMENT BREACH · FLOOR 5',t_horde_l:'🤖 BOT PARADE · FLOOR 5',
  t_disc:'Disconnected from host.',t_ping:'📡 {n} pinged {f}',t_joined:'{n} joined.',
- t_hostfocus:'Tab hidden – the squad keeps playing without you.',
- t_sneak:'[C] CROUCH to sneak – slow steps, lights off. They only see what is in front of them.',
- t_flarelit:'SIGNAL FLARE LIT – the helicopter is coming down!',
- t_lang:'Language switched: English',t_lang_mp:'Cannot change language mid-co-op – restart the room.',
+ t_hostfocus:'Tab hidden · the squad keeps playing without you.',
+ t_sneak:'[C] CROUCH to sneak · slow steps, lights off. They only see what is in front of them.',
+ t_flarelit:'SIGNAL FLARE LIT · the helicopter is coming down!',
+ t_lang:'Language switched: English',t_lang_mp:'Cannot change language mid-co-op · restart the room.',
  /* ---- interaction labels ---- */
- l_open:'Open door',l_close:'Close door',l_pry:'Pry the boards off',l_kick:'Kick the boards in',l_boarded:'Boarded – you need a crowbar',
- l_gpry:'Pry the gate boards off',l_gboarded:'Boarded gate – you need a crowbar',
- l_gate:'Open the gate',l_gswipe:'Swipe the {c} keycard',l_glock:'Locked – {c} keycard',l_shutter:'Security shutter',l_maglock:'Gate – magnetic lock',
+ l_open:'Open door',l_close:'Close door',l_pry:'Pry the boards off',l_kick:'Kick the boards in',l_boarded:'Boarded · you need a crowbar',
+ l_gpry:'Pry the gate boards off',l_gboarded:'Boarded gate · you need a crowbar',
+ l_gate:'Open the gate',l_gswipe:'Swipe the {c} keycard',l_glock:'Locked · {c} keycard',l_shutter:'Security shutter',l_maglock:'Gate · magnetic lock',
  l_cctv:'Use CCTV terminal',l_cctv_bak:'Use CCTV terminal (backup power)',
  l_br1:'Start the generator',l_br2:'Reset the utility breaker',l_revive:'Revive {n}',l_flarelight:'Light the signal flare',
  l_batt:'Take battery',l_flare:'Take flare',l_medkit:'Take medkit',l_crowbar:'Take crowbar',l_torch:'Take flashlight',l_note:'Read note',
  l_pistol:'Take SMG (+30 rounds)',l_ammo:'Take ammo box (+20)',l_card:'Take {c} keycard',l_elev:'Try the elevator',
- g_locked2:'Locked. It takes the {c} keycard – {where}.',g_accept:'{c} keycard accepted.',g_got:'{c} keycard picked up.',
- g_nopower:'The card reader is dead – no power. Start the generator in the Floor 2 security room.',
- g_shutter1:'Security shutter. No power – the generator is in the Floor 2 security room.',g_shutter2:'Powered. Release it from the CCTV terminal (Floor 2).',
+ g_locked2:'Locked. It takes the {c} keycard · {where}.',g_accept:'{c} keycard accepted.',g_got:'{c} keycard picked up.',
+ g_nopower:'The card reader is dead · no power. Start the generator in the Floor 2 security room.',
+ g_shutter1:'Security shutter. No power · the generator is in the Floor 2 security room.',g_shutter2:'Powered. Release it from the CCTV terminal (Floor 2).',
  g_power:'Magnetic lock engaged. Reset the utility breaker on Floor 4.',
  gw_red:'security room, Floor 2',gw_blue:'Mr. Park, Floor 3',gw_yellow:'Ji-eun, Floor 5',
- elev_dead:'ELEVATOR – NO POWER. The school shutdown cut it. The stairwell at the end of the hall is the only way up.',
- elev_jam:'ELEVATOR – DEAD. Something is knocking on the other side of the doors. Don\'t.',
+ elev_dead:'ELEVATOR · NO POWER. The school shutdown cut it. The stairwell at the end of the hall is the only way up.',
+ elev_jam:'ELEVATOR · DEAD. Something is knocking on the other side of the doors. Don\'t.',
  /* ---- signs & rooms ---- */
  sg_stairs:'STAIRWELL',sg_up:'↑ STAIRS',sg_exit:'◀ EXIT THIS WAY',sg_down:'↓ DOWN: {f}',sg_stairs_to:'STAIRS ⬅',sg_ooo:'OUT OF ORDER',sg_access:'{c} ACCESS',
- sg_entrance:'MAIN ENTRANCE – SEALED',sg_cctv:'CCTV & POWER',sg_elec:'ELECTRICAL',sg_server:'SERVER ROOM',
+ sg_entrance:'MAIN ENTRANCE · SEALED',sg_cctv:'CCTV & POWER',sg_elec:'ELECTRICAL',sg_server:'SERVER ROOM',
  sg_infir:'INFIRMARY',sg_roof:'ROOF ACCESS',sg_allfloors:'STAIRWELL ➜ ALL FLOORS',sg_wentup:'WE WENT UP →',sg_notsame:'THEY ARE NOT ALL THE SAME',
  rn00:'CLASS 1-1',rn01:'CLASS 1-2',rn02:'CLASS 2-1',rn03:'MUSIC ROOM',rn04:'ART ROOM',rn05:'LIBRARY',
  rn10:'STAFF ROOM',rn11:'OFFICE A',rn12:'OFFICE B',rn13:'ARCHIVE',rn14:'MEETING RM',rn15:'COPY ROOM',
@@ -377,49 +379,49 @@ en:{
  rn30:'DORM A',rn31:'DORM B',rn32:'COMMONS',rn33:'LAUNDRY',rn34:'PANTRY',rn35:'GYM STORE',
  /* ---- notes ---- */
  n1t:'JANITOR\'S LOG',n1b:'Third night shift this week. The bio lab on 5 keeps calling me to mop up "spills". Whatever they are, they smell wrong. Locked the stairwell gate like they asked. Red card is with the CCTV people on 2.',
- n2t:'CCTV OPERATOR NOTE',n2b:'Cameras 4 and up went dark at the shutdown. Before that, the Floor 6 feed showed SOMETHING pacing the east stairwell. It knows where the camera is. It looks BACK. Red keycard is on this desk – take it if you\'re reading this.',
- n3t:'LAB PREP ROOM SIGN-IN',n3b:'Blue access cards issued: ONE – Mr. Park (Biology). Last entry: "Subject 0 moved back to the Floor 5 lab. God forgive us." The door was boarded from the INSIDE.',
- n4t:'NOTE ON A BACKPACK',n4b:'We hid in the gym. Too loud. Too open. WE WENT UP. If anyone reads this – the east stairwell still works, but the dark floors… bring flares. And don\'t answer if something calls your name. – S.M.',
+ n2t:'CCTV OPERATOR NOTE',n2b:'Cameras 4 and up went dark at the shutdown. Before that, the Floor 6 feed showed SOMETHING pacing the east stairwell. It knows where the camera is. It looks BACK. Red keycard is on this desk · take it if you\'re reading this.',
+ n3t:'LAB PREP ROOM SIGN-IN',n3b:'Blue access cards issued: ONE · Mr. Park (Biology). Last entry: "Subject 0 moved back to the Floor 5 lab. God forgive us." The door was boarded from the INSIDE.',
+ n4t:'NOTE ON A BACKPACK',n4b:'We hid in the gym. Too loud. Too open. WE WENT UP. If anyone reads this · the east stairwell still works, but the dark floors… bring flares. And don\'t answer if something calls your name. · S.M.',
  n5t:'ELECTRICAL WARNING',n5b:'The shutdown cut the main feed. This utility breaker only powers the magnetic lock on the Floor 5 stairwell gate. Flip it and the lock releases. Watch the dark between here and there.',
- n6t:'INFIRMARY INTAKE',n6b:'Bite victims turn fast – minutes, not hours. That\'s what the sheet says now. They took the head nurse down to the Floor 5 lab at her own request. Nobody has written anything since.',
- n7t:'TORN DIARY PAGE',n7b:'The helicopter comes at midnight. They said the roof. They said it can\'t land without a flare. Our class made it to Floor 6 before the shouting started. If anyone reads this – RUN, don\'t count the dead.',
+ n6t:'INFIRMARY INTAKE',n6b:'Bite victims turn fast · minutes, not hours. That\'s what the sheet says now. They took the head nurse down to the Floor 5 lab at her own request. Nobody has written anything since.',
+ n7t:'TORN DIARY PAGE',n7b:'The helicopter comes at midnight. They said the roof. They said it can\'t land without a flare. Our class made it to Floor 6 before the shouting started. If anyone reads this · RUN, don\'t count the dead.',
  n8t:'PAINTED ON THE WALL',n8b:'THE ROOF IS THE WAY OUT. LIGHT THE FLARE. HOLD THE CIRCLE. DON\'T LOOK DOWN THE STAIRWELL.',
  ph1t:'A STUDENT\'S PHONE (3%)',ph1b:'One new voice message, 23:29:\n\n"Everyone went to the gym. Someone said the roof was safe."\n\n(static)\n\n"…They were wrong."',
- bc_t:'EMERGENCY BROADCAST',bc_b:'MILITARY RELAY – 23:54\n\n"Extraction remains scheduled. Rooftop. Midnight. Light a signal flare in the landing circle – we will not land blind."\n\n"Do not engage the infected. Do not use elevators. Move between rooms, never along corridors."',
+ bc_t:'EMERGENCY BROADCAST',bc_b:'MILITARY RELAY · 23:54\n\n"Extraction remains scheduled. Rooftop. Midnight. Light a signal flare in the landing circle · we will not land blind."\n\n"Do not engage the infected. Do not use elevators. Move between rooms, never along corridors."',
  /* ---- CCTV archive ---- */
- cl_h:'CCTV ARCHIVE – BACKUP POWER',cl_note:'A RED keycard sits on this desk. The generator in this room restores main power.',
- cl1:'23:31 · CAM 03 – STUDENTS MOVING UP. THE STAIRWELL IS THE ONLY ROUTE.',cl2:'23:33 · EMERGENCY LOCKDOWN BEGINS.',
- cl3:'23:34 · FLOOR 5 BIOLOGY LAB SEALED – CONTAINMENT FAILURE.',cl4:'23:35 · ELEVATORS DISABLED. 23:36 · SCHOOL SHUTDOWN – GATES LOCKED, POWER CUT.',
- cl5:'23:37 · SECURITY LEAVES. 23:38 · CAM 04 OFFLINE. 23:41 · CAM 03 – A TEACHER RUNNING. BLEEDING.',
+ cl_h:'CCTV ARCHIVE · BACKUP POWER',cl_note:'A RED keycard sits on this desk. The generator in this room restores main power.',
+ cl1:'23:31 · CAM 03 · STUDENTS MOVING UP. THE STAIRWELL IS THE ONLY ROUTE.',cl2:'23:33 · EMERGENCY LOCKDOWN BEGINS.',
+ cl3:'23:34 · FLOOR 5 BIOLOGY LAB SEALED · CONTAINMENT FAILURE.',cl4:'23:35 · ELEVATORS DISABLED. 23:36 · SCHOOL SHUTDOWN · GATES LOCKED, POWER CUT.',
+ cl5:'23:37 · SECURITY LEAVES. 23:38 · CAM 04 OFFLINE. 23:41 · CAM 03 · A TEACHER RUNNING. BLEEDING.',
  /* ---- chapter comics ---- */
- ch2_t:'CHAPTER 2 – WHAT THE CAMERAS SAW',ch2_c:'Floor 2. The security room still has power – backup only. Whatever happened in this school tonight, the cameras recorded every minute of it.',
- ch3_t:'CHAPTER 3 – THE DARK FLOORS',ch3_c:'The Floor 3 shutter grinds open. Above it the school is dead: the shutdown cut the power. No lights. No cameras. Only your flashlight.',
- ch4_t:'CHAPTER 4 – THE BREACH',ch4_c:'Floor 5 is the biology lab – where it all began. The alarms say containment failed hours ago. Somewhere on this floor, Ji-eun is still hiding.',
- ch5_t:'CHAPTER 5 – MIDNIGHT',ch5_c:'The roof. Cold air and a helicopter circling in the dark. The pilot cannot land blind – light the signal flare, then hold the circle for thirty seconds.',
+ ch2_t:'CHAPTER 2 · WHAT THE CAMERAS SAW',ch2_c:'Floor 2. The security room still has power · backup only. Whatever happened in this school tonight, the cameras recorded every minute of it.',
+ ch3_t:'CHAPTER 3 · THE DARK FLOORS',ch3_c:'The Floor 3 shutter grinds open. Above it the school is dead: the shutdown cut the power. No lights. No cameras. Only your flashlight.',
+ ch4_t:'CHAPTER 4 · THE BREACH',ch4_c:'Floor 5 is the biology lab · where it all began. The alarms say containment failed hours ago. Somewhere on this floor, Ji-eun is still hiding.',
+ ch5_t:'CHAPTER 5 · MIDNIGHT',ch5_c:'The roof. Cold air and a helicopter circling in the dark. The pilot cannot land blind · light the signal flare, then hold the circle for thirty seconds.',
 },
 zh:{
  sub_scary:'书元高中 · 最后一夜',sub_lite:'书元高中 · 助手机器人捣乱日',
  m_modelabel:'游戏模式',m_namelabel:'你的名字',lbl_lang:'语言',m_solo:'单人逃生',m_host:'创建联机',m_join:'加入联机',m_connect:'连接',
- m_roomcode:'房间代码',tab_play:'开始',tab_how:'玩法说明',wake:'– 点击苏醒 –',
+ m_roomcode:'房间代码',tab_play:'开始',tab_how:'玩法说明',wake:' -  点击苏醒  - ',
  footer:'粉丝自制丧尸逃生游戏 · Three.js + WebAudio · 可免费部署',
  mode_scary:'噩梦模式',mode_lite:'日间演习',
  mode_scary_d:'黑暗走廊 · 丧尸 · 血迹 · 惊吓场面 · 心跳音效',
  mode_lite_d:'明亮友好 · 呆萌机器人 · 颜料泼溅 · 零惊吓',
- howto:'<div class="hl"><b>特色：</b>🔀 <b>分支剧情</b>––你对智恩的7秒选择会改变之后的故事 · 🧠 <b>AI同伴</b>会战斗、后撤、说话 · 🔗 <b>24步任务链</b> · 🎧 <b>心跳紧张系统</b> · 🚁 <b>天台死守</b>与电影式结局。</div><b>目标：</b>从大厅爬到<b>天台</b>（共6层），点燃<b>信号弹</b>，在降落圈里坚持<b>30秒</b>，等直升机接你。<br><b>任务是一条链。</b>每一步都必须按顺序完成，下一步才会解锁––左上角面板永远显示当前步骤和要按的键。按住 <b>[Tab]</b> 查看完整计划。<br><b>操作：</b><b>[E]</b> 拾取物品 · 开关门 · 阅读纸条 · 使用终端 · 刷门禁卡 · 与幸存者<b>对话</b>（再按一次看下一句）。<b>[Q]</b> 做体力活：<b>连按</b>踹开木板，<b>按住</b>撬木板、拉电闸、点燃信号弹、扶起队友（中途松手也会保留进度）。<b>[Space]</b> 只用来跳跃。<br><b>楼梯闸门</b>都锁着––需要门禁卡、电力、2层的监控终端和撬棍。你将不得不折返。<br><b>听。</b>准星周围的光弧会指示附近的动静。<b>看。</b>门口的血迹说明里面有东西。高层<b>没有电</b>––手电筒 [F] 很耗电，记得捡电池。<br><b>信号弹 [G]</b> 引开敌人。<b>医疗包 [H]</b> 回血。<b>[C] 蹲下</b>潜行。<b>[Shift] 冲刺</b>很吵。<b>冲锋枪 [2]</b>（按住鼠标连发）在2层保安室。<br><b>两种模式：</b>🧟 噩梦模式––黑暗、丧尸、血迹。🤖 日间演习––明亮、友好的机器人、零惊吓。<b>联机：</b>创建房间并分享代码（最多4人，以房主模式为准；[T] 聊天，[Z] 标记）。<br>需要键盘和鼠标。点击游戏画面锁定鼠标。<br><b>没有武器就用拳头。</b><b>[LMB]</b> 永远可以出拳––一只丧尸大约四拳，撬棍两下，冲锋枪两发。天台上的首领要打上一梭子。',
- cont:'继续游戏 – {f} · {m}',
+ howto:'<div class="hl"><b>特色：</b>🔀 <b>分支剧情</b> -  - 你对智恩的7秒选择会改变之后的故事 · 🧠 <b>AI同伴</b>会战斗、后撤、说话 · 🔗 <b>24步任务链</b> · 🎧 <b>心跳紧张系统</b> · 🚁 <b>天台死守</b>与电影式结局。</div><b>目标：</b>从大厅爬到<b>天台</b>（共6层），点燃<b>信号弹</b>，在降落圈里坚持<b>30秒</b>，等直升机接你。<br><b>任务是一条链。</b>每一步都必须按顺序完成，下一步才会解锁 -  - 左上角面板永远显示当前步骤和要按的键。按住 <b>[Tab]</b> 查看完整计划。<br><b>操作：</b><b>[E]</b> 拾取物品 · 开关门 · 阅读纸条 · 使用终端 · 刷门禁卡 · 与幸存者<b>对话</b>（再按一次看下一句）。<b>[Q]</b> 做体力活：<b>连按</b>踹开木板，<b>按住</b>撬木板、拉电闸、点燃信号弹、扶起队友（中途松手也会保留进度）。<b>[Space]</b> 只用来跳跃。<br><b>楼梯闸门</b>都锁着 -  - 需要门禁卡、电力、2层的监控终端和撬棍。你将不得不折返。<br><b>听。</b>准星周围的光弧会指示附近的动静。<b>看。</b>门口的血迹说明里面有东西。高层<b>没有电</b> -  - 手电筒 [F] 很耗电，记得捡电池。<br><b>信号弹 [G]</b> 引开敌人。<b>医疗包 [H]</b> 回血。<b>[C] 蹲下</b>潜行。<b>[Shift] 冲刺</b>很吵。<b>冲锋枪 [2]</b>（按住鼠标连发）在2层保安室。<br><b>两种模式：</b>🧟 噩梦模式 -  - 黑暗、丧尸、血迹。🤖 日间演习 -  - 明亮、友好的机器人、零惊吓。<b>联机：</b>创建房间并分享代码（最多4人，以房主模式为准；[T] 聊天，[Z] 标记）。<br>需要键盘和鼠标。点击游戏画面锁定鼠标。<br><b>没有武器就用拳头。</b><b>[LMB]</b> 永远可以出拳 -  - 一只丧尸大约四拳，撬棍两下，冲锋枪两发。天台上的首领要打上一梭子。',
+ cont:'继续游戏 · {f} · {m}',
  lb_title:'幸存者大厅',lb_share:'把这个房间代码分享给你的朋友',lb_copy:'点击代码复制 · 朋友点“加入联机”后输入即可',
  lb_startn:'开始逃生（{n} 名幸存者）',lb_start0:'仍要单人开始',lb_wait:'等待房主…',lb_leave:'离开',lb_copied:'已复制！',
- lb_hostnote:'房主：请保持此页面打开并在前台––整栋楼都在你的电脑上运行。',
+ lb_hostnote:'房主：请保持此页面打开并在前台 -  - 整栋楼都在你的电脑上运行。',
  msg_creating:'正在创建房间…',t_midjoin:'正在加入进行中的逃生…',t_midkit:'新手装备：手电筒、撬棍和几发9毫米子弹。',lb_squad:'幸存者',
  msg_connecting:'正在连接 {c}…',msg_connected:'已连接！等待房主…',msg_entercode:'请输入朋友分享的房间代码。',
- msg_slow:'仍在连接……有些网络最多需要 15 秒。',msg_retry:'暂无响应––正在重试…',msg_relay:'无法直连（VPN、代理或网络限制）––正在通过中继连接…',msg_noroom:'找不到房间 {c}。请检查代码，并让房主保持大厅打开。',msg_p2pfail:'无论直连还是中继都无法连到房间。请检查代码、确认房主的大厅仍然打开，并确认网络正常。',msg_neterr:'网络错误：{e}––请检查网络。',msg_hostclosed:'房主已关闭房间。',msg_kbm:'⚠ 本游戏需要键盘和鼠标。',
+ msg_slow:'仍在连接……有些网络最多需要 15 秒。',msg_retry:'暂无响应 -  - 正在重试…',msg_relay:'无法直连（VPN、代理或网络限制） -  - 正在通过中继连接…',msg_noroom:'找不到房间 {c}。请检查代码，并让房主保持大厅打开。',msg_p2pfail:'无论直连还是中继都无法连到房间。请检查代码、确认房主的大厅仍然打开，并确认网络正常。',msg_neterr:'网络错误：{e} -  - 请检查网络。',msg_hostclosed:'房主已关闭房间。',msg_kbm:'⚠ 本游戏需要键盘和鼠标。',
  hud_hp:'生命',hud_st:'体力',hud_bt:'手电筒',hud_crowbar:'撬棍 [1]',hud_fists:'拳头 [左键]',
  boss_tag:'屠夫',boss_in:'<b>有个巨物翻过女儿墙。它一点也不着急。</b>',boss_down:'<i>大家伙倒下了，整个天台都在震。</i>',
  t_kill_wrong:'她是人。整层楼都听见了你干的事。',
- jieun_kill_swarm:'<b>它们听见了那声惨叫，正从走廊涌过来––守住房间，或者冲向楼梯。</b>',hud_flare:'信号弹 [G]',hud_med:'医疗包 [H]',hud_cards:'门禁卡',hud_ammo:'冲锋枪 [2]',
- floor:'第 {n} 层',floor0:'地面层––大厅',roof:'天台––撤离点',fl_ground:'地面层',fl_roof:'天台',fl_floor:'{n}层',
- wp_roof:'⬆ 楼梯间––上到天台',wp_up:'⬆ 楼梯间––走廊东端 · 上到{f}',wp_down:'⬇ 楼梯间––走廊东端 · 下到{f}',
- wp_here:'目标 · {d} 米',wp_search:'没有标记––搜查{f}的房间',
+ jieun_kill_swarm:'<b>它们听见了那声惨叫，正从走廊涌过来 -  - 守住房间，或者冲向楼梯。</b>',hud_flare:'信号弹 [G]',hud_med:'医疗包 [H]',hud_cards:'门禁卡',hud_ammo:'冲锋枪 [2]',
+ floor:'第 {n} 层',floor0:'地面层 -  - 大厅',roof:'天台 -  - 撤离点',fl_ground:'地面层',fl_roof:'天台',fl_floor:'{n}层',
+ wp_roof:'⬆ 楼梯间 -  - 上到天台',wp_up:'⬆ 楼梯间 -  - 走廊东端 · 上到{f}',wp_down:'⬇ 楼梯间 -  - 走廊东端 · 下到{f}',
+ wp_here:'目标 · {d} 米',wp_search:'没有标记 -  - 搜查{f}的房间',
  hint:'[E] 拾取/开门/使用/对话 · [Q] 踹 · [按住 Q] 撬/电闸/信号弹<br>[F] 手电 · [G] 信号弹 · [H] 医疗包 · [C] 潜行 · [1]/[2] 武器 · [LMB] 攻击 · [V] 视角 · [Tab] 目标 · [I] 帮助 · [Esc] 暂停',
  hint_mp:'<br>[T] 聊天 · [Z] 标记 · 在倒地队友旁按住 [Q] 救起',
  k_e:'E',k_hold:'按住 Q',k_enter:'E',k_space:'Q',mw_how:'怎么做',help_show:'<b>[I]</b> 卡住了？显示路线',help_hide:'<b>[I]</b> 隐藏帮助',
@@ -427,32 +429,32 @@ zh:{
  pause_title:'已暂停',opt_sens:'鼠标灵敏度',opt_vol:'音量',opt_fov:'视野',btn_resume:'继续',btn_quit:'退出到菜单',
  ctrl:'<div><b>WASD</b> 移动</div><div><b>鼠标</b> 视角</div><div><b>Shift</b> 冲刺（很吵）</div><div><b>Space</b> 跳跃</div><div><b>E</b> 拾取 · 开门 · 使用 · 对话</div><div><b>Q（连按）</b> 踹木板</div><div><b>按住 Q</b> 撬木板 · 电闸 · 信号弹 · 救人</div><div><b>E / Enter</b> 重生</div><div><b>C</b> 蹲下潜行</div><div><b>F</b> 手电筒</div><div><b>G</b> 投掷信号弹</div><div><b>H</b> 医疗包</div><div><b>LMB</b> 攻击</div><div><b>1 / 2</b> 撬棍 / 冲锋枪</div><div><b>V</b> 第一/第三人称</div><div><b>I</b> 任务帮助</div><div><b>Tab</b> 目标列表</div><div><b>T / Z</b> 聊天 / 标记（联机）</div><div><b>Esc</b> 暂停</div>',
  goals_title:'逃生计划',
- cctv_hint:'◀ ▶ / A D – 切换摄像头 · [Q] – 解除卷帘门（时机到了再按） · [E] / [Esc] – 离开',cctv_cam:'摄像头 {n} – {m}',cl_next:'[Space] ▸ 下一条',cc_you:'你',
- shutter_btn:'解除3层卷帘门',note_close:'[E] / [ESC] – 放下',
+ cctv_hint:'◀ ▶ / A D · 切换摄像头 · [Q] · 解除卷帘门（时机到了再按） · [E] / [Esc] · 离开',cctv_cam:'摄像头 {n} · {m}',cl_next:'[Space] ▸ 下一条',cc_you:'你',
+ shutter_btn:'解除3层卷帘门',note_close:'[E] / [ESC] · 放下',
  death_h:'你死了',death_l:'被撞飞了！',death_p:'大楼留下了你的骸骨。',death_pl:'机器人轻轻把你挪到安全的角落。',
  down_h:'你倒下了',down_hl:'被扑倒了！',
- down_mp:'队友可以救你––坚持住！',down_mp_l:'队友可以把你扶起来––坚持住！',down_sp:'没有人能帮你了…',down_sp_l:'机器人正礼貌地等着。哎哟。',
- down_help:'没有重试机会了––队友可以在你身边按住 [Q] 扶起你。没人来？本次逃亡就到此为止。',
+ down_mp:'队友可以救你 -  - 坚持住！',down_mp_l:'队友可以把你扶起来 -  - 坚持住！',down_sp:'没有人能帮你了…',down_sp_l:'机器人正礼貌地等着。哎哟。',
+ down_help:'没有重试机会了 -  - 队友可以在你身边按住 [Q] 扶起你。没人来？本次逃亡就到此为止。',
  death_restart:'逃亡失败。你将从头开始。',
- lives_lbl:'剩余重生',btn_respawn:'立即重生 – [E]',death_left:'正在重生。剩余重生次数：{n}',death_last:'这是你最后一次重生––你只剩这一条命了。再死一次，本次逃亡就结束。',death_out:'重生次数已用完。大楼留下了你。',skip:'跳过 ▶',
+ lives_lbl:'剩余重生',btn_respawn:'立即重生 · [E]',death_left:'正在重生。剩余重生次数：{n}',death_last:'这是你最后一次重生 -  - 你只剩这一条命了。再死一次，本次逃亡就结束。',death_out:'重生次数已用完。大楼留下了你。',skip:'跳过 ▶',
  sus_h:"⚠ 可疑的幸存者",sus_hl:"🤔 可疑？",
  sus_who:"智恩 · 独自躲在感染楼层",sus_whol:"智恩 · 独自躲在机器人楼层",
  sus_tell:"她可能已经<b>被感染</b>。交谈<b>[E]</b>时仔细观察她。对话结束后，你只有<b>7秒</b>做决定：<b>相信</b>她，还是<b>杀了</b>她。",
  sus_telll:"她其实是<b>机器人</b>吗？和她交谈<b>[E]</b>，寻找线索。然后你有<b>7秒</b>做决定。",
  sus_meter:"怀疑度",
- sus_c0:"🩸 袖子、双手、开衫上都是血",sus_c1:"😰 发抖、冒冷汗––不让你靠近",
- sus_c2:"🩹 藏着左臂上的绷带",sus_c3:"🔥 说伤口“烧得慌”––被咬的人也这么说",
+ sus_c0:"🩸 袖子、双手、开衫上都是血",sus_c1:"😰 发抖、冒冷汗 -  - 不让你靠近",
+ sus_c2:"🩹 藏着左臂上的绷带",sus_c3:"🔥 说伤口“烧得慌” -  - 被咬的人也这么说",
  sus_c4:"👁 ……但她眼神清醒，说话还是她自己",
  sus_c0l:"🎨 袖子上有颜料点",sus_c1l:"🙈 不让你靠近",sus_c2l:"💡 她手臂上……有东西在闪？",
  sus_c3l:"🤖 不小心说了一声“哔”",sus_c4l:"👁 ……但她笑起来像个真人",
  vd_trust_h:"你判断对了",vd_trust:"智恩是<b>人类</b>。那血是珉浩的，伤口只是被门划的。",
  vd_kill_h:"错误的选择",vd_kill:"智恩是<b>人类</b>。你杀了你的朋友。<br>那伤口只是被门划的。",
- vd_time_h:"太迟了",vd_time:"智恩是<b>人类</b>––但你犹豫了，它们听见了。<b>战斗！</b>",
+ vd_time_h:"太迟了",vd_time:"智恩是<b>人类</b> -  - 但你犹豫了，它们听见了。<b>战斗！</b>",
  vd_trust_l:"智恩是<b>真人</b>！组队出发。",vd_kill_hl:"判断失误",vd_kill_l:"智恩是<b>真人</b>。她有点难过地回家了。",
- vd_card:"<b style=\"color:#ffd23f\">黄色门禁卡</b>就在她身边的地上––按<b>[E]</b>拿走。",
+ vd_card:"<b style=\"color:#ffd23f\">黄色门禁卡</b>就在她身边的地上 -  - 按<b>[E]</b>拿走。",
  jb_1:"“……谢谢你没有把我丢在那里。”",jb_2:"“我一直在想珉浩。我把门抵住了。我就只是……抵住了。”",
- jb_3:"“要是我开始不对劲……你就动手。好吗？答应我。”",jb_4:"“我的手一直在抖。继续走––我就在你后面。”",
- jb_5:"“我们真的能到天台的，对吧？说是。”",jb_see:"“你后面––不，那边！”",
+ jb_3:"“要是我开始不对劲……你就动手。好吗？答应我。”",jb_4:"“我的手一直在抖。继续走 -  - 我就在你后面。”",
+ jb_5:"“我们真的能到天台的，对吧？说是。”",jb_see:"“你后面 -  - 不，那边！”",
  jb_hurt:"“我没事……我没事。继续走。”",jb_med:"“……谢谢你。真的。我以为你会让我死。”",
  jbl_1:"“谢谢你和我组队！”",jbl_2:"“这些机器人也太黏人了。”",jbl_3:"“如果我开始哔哔叫，那是开玩笑。大概吧。”",
  jbl_4:"“前进！不到天台不罢休！”",jbl_5:"“结束后去吃零食。很多零食。”",jbl_see:"“机器人来了！”",jbl_hurt:"“哎哟。还好！”",jbl_med:"“谢谢！满血复活。”",
@@ -469,87 +471,87 @@ zh:{
  end_4l:"座位软软的，嗡嗡声很舒服。真是漫长的一夜。",end_5l:"呼呼……",
  end_skip:"[Space] 跳过",
  vic_h:"恭喜你",vic_sub:"你在书元高中的最后一夜活了下来",vic_subl:"你逃出了机器人末日",
- st_je:"智恩：",je_saved:"获救––她和你一起逃了出来",je_killed:"被你杀死（她是人类）",je_turned:"已失去––她变异了",je_left:"被留下了",je_out:"平安回家了",
+ st_je:"智恩：",je_saved:"获救 -  - 她和你一起逃了出来",je_killed:"被你杀死（她是人类）",je_turned:"已失去 -  - 她变异了",je_left:"被留下了",je_out:"平安回家了",
  vic:'成功撤离',vic_p:'直升机载你飞离书元高中。你活下来了。',vic_pl:'救援无人机带你飞离书元高中。机器人向你挥手告别。🤖',
  st_time:'用时：',st_kills:'消灭丧尸：',st_killsl:'弹开的机器人：',st_down:'倒地次数：',st_squad:'小队：{n} 名幸存者',st_solo:'单人逃生',
- ring_a:'🟠 微弱的光弧––那个方向有东西在动。听。猜。',
- ring_al:'🔵 微弱的光弧––那个方向有机器人活动',
+ ring_a:'🟠 微弱的光弧 -  - 那个方向有东西在动。听。猜。',
+ ring_al:'🔵 微弱的光弧 -  - 那个方向有机器人活动',
  ring_b:'🔴 红色光弧 = 它正从那边追你！快跑！',ring_bl:'🔵 亮蓝色光弧 = 机器人正朝你冲来！',
  p_wait:'在圈里等待队友（{i}/{t}）',
- p_circle:'先点燃信号弹––在圈内按住 [Q]',
- p_extract:'直升机 {n} 秒后到达––待在圈里',
- p_out:'离开了降落圈––倒计时正在倒退（{n} 秒）',
+ p_circle:'先点燃信号弹 -  - 在圈内按住 [Q]',
+ p_extract:'直升机 {n} 秒后到达 -  - 待在圈里',
+ p_out:'离开了降落圈 -  - 倒计时正在倒退（{n} 秒）',
  lock_hint:'🖱️ 点击游戏画面以锁定鼠标',
  chat_ph:'说点什么…（回车发送）',
  pro_ss:'本该只是<em>书元高中</em>的一夜通宵自习。学习集训。手机在门口统一收走。22:00 锁上大门。<br><br>23:12，<em>5层的生物实验室</em>里传出一声尖叫。23:20，走廊里的人已经在<em>狂奔</em>。<br><br>23:36，学校<em>全面封锁</em>：大门上锁，电梯和电源被切断。只剩几盏应急灯还亮着。<br><br>然后，老师们再也没有回应。<br><br>你在门厅的地板上醒来。你和天台之间隔着<em>六层楼</em>。你，不是一个人。',
  pro_sm:'本该只是<em>书元高中</em>的一夜通宵自习。学习集训。手机在门口统一收走。22:00 锁上大门。<br><br>23:12，<em>5层的生物实验室</em>里传出一声尖叫。23:20，走廊里的人已经在<em>狂奔</em>。<br><br>23:36，学校<em>全面封锁</em>：大门上锁，电梯和电源被切断。<br><br>你和朋友们在门厅醒来，散落在黑暗里。离天台还有<em>六层楼</em>。你，不是一个人。',
- pro_ls:'本来是书元高中的<em>科学展准备之夜</em>––直到有人把汽水洒在了<em>5层机器人实验室</em>的充电底座上。<br><br>现在大楼里的每一台<em>助手机器人</em>都想以15公里时速拥抱你。学校自动断电想阻止它们。没用。<br><br>智宇在无线电里说：<em>救援无人直升机</em>午夜降落<em>天台</em>。<em>六层楼</em>热情过头的机器人。记得说“借过”。',
- pro_lm:'本来是书元高中的<em>科学展准备之夜</em>––直到有人把汽水洒在了<em>5层机器人实验室</em>的充电底座上。<br><br>现在大楼里的每一台<em>助手机器人</em>都想以15公里时速拥抱你。学校自动断电想阻止它们。没用。<br><br>智宇在无线电里说：<em>救援无人直升机</em>午夜降落<em>天台</em>。<em>六层楼</em>。找到你的朋友。记得说“借过”。',
- br_h:'第一天 – 23:47 · 书元高中',
- br1:'通宵自习。手机统一上交。22:00 锁门。然后尖叫声响起––学校自动封锁了。',
+ pro_ls:'本来是书元高中的<em>科学展准备之夜</em> -  - 直到有人把汽水洒在了<em>5层机器人实验室</em>的充电底座上。<br><br>现在大楼里的每一台<em>助手机器人</em>都想以15公里时速拥抱你。学校自动断电想阻止它们。没用。<br><br>智宇在无线电里说：<em>救援无人直升机</em>午夜降落<em>天台</em>。<em>六层楼</em>热情过头的机器人。记得说“借过”。',
+ pro_lm:'本来是书元高中的<em>科学展准备之夜</em> -  - 直到有人把汽水洒在了<em>5层机器人实验室</em>的充电底座上。<br><br>现在大楼里的每一台<em>助手机器人</em>都想以15公里时速拥抱你。学校自动断电想阻止它们。没用。<br><br>智宇在无线电里说：<em>救援无人直升机</em>午夜降落<em>天台</em>。<em>六层楼</em>。找到你的朋友。记得说“借过”。',
+ br_h:'第一天 · 23:47 · 书元高中',
+ br1:'通宵自习。手机统一上交。22:00 锁门。然后尖叫声响起 -  - 学校自动封锁了。',
  br2:'逃到楼上的学生智宇在无线电里说：军用直升机午夜到达天台。它需要信号弹才能降落。',
  br3:'六层楼。没有电梯。3层以上没有电。而在你和天台之间的黑暗里，有什么东西在动。',
- br_m:'主要目标：逃生––登上天台',
+ br_m:'主要目标：逃生 -  - 登上天台',
  radio_name:'智宇（无线电）',
- radio_intro:'楼梯塔是唯一的上楼通道。留意地上的血迹––那是它们巢穴的标记。',
- radio_intro_l:'楼梯间是唯一的上楼通道。机器人到处踩了颜料脚印––挺可爱，但盯紧光弧。',
+ radio_intro:'楼梯塔是唯一的上楼通道。留意地上的血迹 -  - 那是它们巢穴的标记。',
+ radio_intro_l:'楼梯间是唯一的上楼通道。机器人到处踩了颜料脚印 -  - 挺可爱，但盯紧光弧。',
  radio_cont:'回到大楼。楼梯间还记得你。',radio_cont_l:'回到大楼！机器人帮你留了队的位置。',
- radio_stairs:'楼梯间在走廊最东边的塔楼里––跟着地上的绿色箭头，穿过发光的拱门。',
- hint_stairtop:'到楼梯顶了––侧身走上平台，再跟着指示牌走。',
+ radio_stairs:'楼梯间在走廊最东边的塔楼里 -  - 跟着地上的绿色箭头，穿过发光的拱门。',
+ hint_stairtop:'到楼梯顶了 -  - 侧身走上平台，再跟着指示牌走。',
  phone_buzz:'你的手机震了一下。电量3%。',phone_msg:'如果你还活着，别用手机。',phone_die:'手机关机了。',
- s0:'能听到吗？我是智宇––我逃到楼上了。直升机午夜到天台。六层楼。唯一的出路：向上。',
- s1:'1层。教室。上楼的楼梯闸门被木板钉死了––你需要那根撬棍。',
- s2:'2层。保安室还有备用电源。看看摄像头––搞清楚发生了什么。',
- s3:'3层。那层还有别人。我在对讲系统里听到他––喘得很厉害。',
- s4:'4层。黑暗楼层。封锁之后这里就一直没电。别跑––跑动会吵醒它们。',
+ s0:'能听到吗？我是智宇 -  - 我逃到楼上了。直升机午夜到天台。六层楼。唯一的出路：向上。',
+ s1:'1层。教室。上楼的楼梯闸门被木板钉死了 -  - 你需要那根撬棍。',
+ s2:'2层。保安室还有备用电源。看看摄像头 -  - 搞清楚发生了什么。',
+ s3:'3层。那层还有别人。我在对讲系统里听到他 -  - 喘得很厉害。',
+ s4:'4层。黑暗楼层。封锁之后这里就一直没电。别跑 -  - 跑动会吵醒它们。',
  s5:'5层。实验室。整层都是失效的隔离区。智恩就在上面某个地方。',
  s6:'6层。行政区。没有电，没有声音。不该这么安静。',
  sl0:'地面层！机器人在充电……还在抱人。手电筒在前台上。',
- sl1:'1层。教室。上楼的楼梯闸门被木板钉住了––该用撬棍了。',
+ sl1:'1层。教室。上楼的楼梯闸门被木板钉住了 -  - 该用撬棍了。',
  sl2:'2层。保安室有监控终端。看看机器人干了什么。',
- sl3:'3层。这层有人––我在对讲系统里听到一声“哎哟”。',
+ sl3:'3层。这层有人 -  - 我在对讲系统里听到一声“哎哟”。',
  sl4:'4层。机器人把这里的电全拔了。打开手电！',
  sl5:'5层。机器人实验室。智恩就躲在这层某处。',
  sl6:'6层。非常安静。安静得可疑。',
  radio_horde:'安静地穿过5层！先找到智恩，再往上爬！',radio_horde_l:'机器人在5层办了场惊喜游行。快找到智恩！',
  radio_finale:'飞行员：我们看不见，没法降落！在降落圈里点燃信号弹！',
- radio_powerfail:'等等––连你那边的出口灯都灭了。不是我干的。',
- radio_wait:'它不躲了。它冲你来了––快跑上天台！',
+ radio_powerfail:'等等 -  - 连你那边的出口灯都灭了。不是我干的。',
+ radio_wait:'它不躲了。它冲你来了 -  - 快跑上天台！',
  knock_sub:'<i>咚。咚。咚。</i>',
- w_seen:'<i>走廊尽头––一个高高的影子。站着一动不动。看着。</i>',
+ w_seen:'<i>走廊尽头 -  - 一个高高的影子。站着一动不动。看着。</i>',
  w_gone:'<i>你眨了下眼。它不见了。</i>',
  w_chase:'<b style="color:#ff6b6b">它不躲了。快跑。</b>',
  w_roof:'<i>它也在这里。它看了看直升机。然后看向你。</i>',
  w_roofgone:'<i>探照灯扫过。它消失在烟雾里。</i>',
  w_door:'<i>你身后的天台门砰地关上了。</i>',
- sub_scream:'<i style="color:#ff8080">一声尖叫––整层楼都听到了。</i>',sub_scream_l:'<i>一台机器人尖叫着呼唤同伴。</i>',
+ sub_scream:'<i style="color:#ff8080">一声尖叫 -  - 整层楼都听到了。</i>',sub_scream_l:'<i>一台机器人尖叫着呼唤同伴。</i>',
  sub_notbefore:'<i>这东西……刚才不在这里吧？</i>',
  sub_behind:'<i>黑暗中，有什么东西在你身后动了一下。</i>',sub_blink:'<i>灯闪了一下。呼。</i>',
  sub_steps:'<i>脚步声……然后什么都没有了。</i>',sub_thump:'<i>咚。走廊里有东西。</i>',
- sub_farend:'<i>走廊的另一头––有什么东西站在那里。</i>',
+ sub_farend:'<i>走廊的另一头 -  - 有什么东西站在那里。</i>',
  sub_card:'<i>读卡器“嘀”了一声。有什么东西回应了它。</i>',
  sub_saw:'<b style="color:#ff6b6b">它看见你了。快跑。</b>',
  sub_flare:'<i>红光照亮了整个天台。天台上所有的脑袋都转向了你。</i>',
  mis:'任务：逃出大楼',obj_upd:'新目标',objective_n:'目标 {n}/{t}',t_objdone:'目标完成',
- t_notyet:'还不行––先完成：{o}',
- q_torch:'找到手电筒––地面层前台。',
+ t_notyet:'还不行 -  - 先完成：{o}',
+ q_torch:'找到手电筒 -  - 地面层前台。',
  q_crowbar:'从杂物间（地面层东南角）拿到撬棍。',
  q_boards:'1层：撬开楼梯闸门上的木板。',
  q_sec:'2层：找到保安室（监控配电室）。',
- q_arch:'使用监控终端––查看撤离记录。',
+ q_arch:'使用监控终端 -  - 查看撤离记录。',
  q_red:'从保安室的桌上拿走红色门禁卡。',
- q_power:'启动发电机––恢复主电源。',
+ q_power:'启动发电机 -  - 恢复主电源。',
  q_gate2:'2层：用红卡打开楼梯闸门。',
- q_park:'3层：走廊里躺着一个人––去看看他。',
+ q_park:'3层：走廊里躺着一个人 -  - 去看看他。',
  q_parktalk:'和朴老师交谈。',
  q_blue:'拿走朴老师身边的蓝色门禁卡。',
  q_killpark:'朴老师已经变异了。解决掉他。',q_killpark_l:'朴老师被重新编程了！敲一下让他重启。',
- q_shutter:'回到2层终端––解除3层卷帘门。',
+ q_shutter:'回到2层终端 -  - 解除3层卷帘门。',
  q_gate3:'3层：穿过已打开的卷帘门，上到4层。',
  q_breaker:'4层：重置电气室的电闸。',
  q_gate4:'4层：用蓝卡打开楼梯闸门。',
- q_jieun:'5层：找到智恩––她躲在某个房间里。',
- q_jtalk:'和智恩交谈––然后决定怎么处置她。',
+ q_jieun:'5层：找到智恩 -  - 她躲在某个房间里。',
+ q_jtalk:'和智恩交谈 -  - 然后决定怎么处置她。',
  q_yellow:'拿起智恩放下的天台钥匙（黄卡）。',
  q_gate5:'5层：打开楼梯闸门。',
  q_gate6:'6层：用黄卡打开天台闸门。',
@@ -572,145 +574,145 @@ zh:{
  qh_gate3:'3层的卷帘门已升起 · 走楼梯上4层。',
  qh_breaker:'4层东南角的房间 · 在绿色手柄上按住 [Q]。',
  qh_gate4:'4层的楼梯闸门 · [E] 刷卡。',
- qh_jieun:'没有标记––用 [E] 开门搜查。仔细听：她会发出轻微的声音。',
+ qh_jieun:'没有标记 -  - 用 [E] 开门搜查。仔细听：她会发出轻微的声音。',
  qh_jtalk:'小心。站到她身边 · [E] 对话。选项出现后你只有 7 秒：[1] 或 [2]。',
  qh_yellow:'她把卡放在地上了 · [E] 拾取。',
  qh_gate5:'5层的楼梯闸门 · 指示灯已变绿 · [E] 打开。',
  qh_gate6:'6层的楼梯闸门 · [E] 刷卡。',
  qh_roof:'楼梯一直通到顶。',
  qh_flare:'直升机坪上的绿色圆圈 · 站在圈内按住 [Q] 点燃信号弹。',
- qh_hold:'待在圈内––离开会让倒计时倒退 · [H] 医疗包 · [G] 信号弹引开它们。',
- r_crowbar:'有光了，很好。手电压低。地面层的杂物间里有撬棍––把木板踹开。',
- r_boards:'拿到撬棍了？好。楼梯间在走廊东端的塔楼。1层的楼梯闸门被木板封住了––撬开它。',
+ qh_hold:'待在圈内 -  - 离开会让倒计时倒退 · [H] 医疗包 · [G] 信号弹引开它们。',
+ r_crowbar:'有光了，很好。手电压低。地面层的杂物间里有撬棍 -  - 把木板踹开。',
+ r_boards:'拿到撬棍了？好。楼梯间在走廊东端的塔楼。1层的楼梯闸门被木板封住了 -  - 撬开它。',
  r_sec:'2层是保安区。那里的终端还有备用电源。',
  r_arch:'那就是保安室。终端的存档记录了一切。看看吧。',
  r_red:'你看到了。开闸门的卡就在那张桌上。拿红色的。',
- r_power:'红卡。但没电的话读卡器是死的––发电机就在那个房间。',
+ r_power:'红卡。但没电的话读卡器是死的 -  - 发电机就在那个房间。',
  r_gate2:'主电源恢复！2层的楼梯闸门现在认红卡了。上去。',
- r_park:'等等––我听到3层有人。在呻吟。就在楼梯间旁边。',
- r_parktalk:'那是朴老师––生物老师。他受伤了。跟他说话。小心点。',
+ r_park:'等等 -  - 我听到3层有人。在呻吟。就在楼梯间旁边。',
+ r_parktalk:'那是朴老师 -  - 生物老师。他受伤了。跟他说话。小心点。',
  r_blue:'他要你拿走他的卡。快拿。',
- r_killpark:'他在变异！别犹豫––那已经不是朴老师了！',
+ r_killpark:'他在变异！别犹豫 -  - 那已经不是朴老师了！',
  r_shutter:'……对不起。他是个好老师。3层的卷帘门要在2层的终端解除。回下面去。',
- r_gate3:'卷帘门升起来了。4层是黑暗楼层––那里完全没电。备好电池。',
+ r_gate3:'卷帘门升起来了。4层是黑暗楼层 -  - 那里完全没电。备好电池。',
  r_breaker:'4层的电气室里有一个电闸。它给5层楼梯闸门的锁供电。',
- r_gate4:'电闸合上了。现在用蓝卡––4层的楼梯闸门。',
- r_jieun:'5层。智恩一直躲在那里––一个小时前她就不回话了。找到她。每个房间都查一遍。',
+ r_gate4:'电闸合上了。现在用蓝卡 -  - 4层的楼梯闸门。',
+ r_jieun:'5层。智恩一直躲在那里 -  - 一个小时前她就不回话了。找到她。每个房间都查一遍。',
  r_jtalk:'你找到她了？谢天谢地。跟她说话。',
- r_yellow:'天台钥匙在她那里––她也要跟你走。很好。拿上钥匙。',
+ r_yellow:'天台钥匙在她那里 -  - 她也要跟你走。很好。拿上钥匙。',
  r_gate5:'你合上的电闸解除了5层楼梯闸门的锁。打开它，往上爬。',
  r_gate6:'6层。没有电，没有声音。天台闸门认黄卡。',
- r_roof:'最后一道门开了。天台––快去！',
+ r_roof:'最后一道门开了。天台 -  - 快去！',
  r_flare:'天台！在圈里点燃信号弹，让飞行员看到你！',
- r_hold:'飞行员看到信号弹了！三十秒––守住圆圈！',
+ r_hold:'飞行员看到信号弹了！三十秒 -  - 守住圆圈！',
  l_talk:'和 {n} 交谈',
  npc1_name:'朴老师（被咬伤）',npc1l_name:'朴老师（被电晕）',
- npc1_1:'……别靠近。就站在那儿。它咬了我––胳膊。我撑不了多久了。',
+ npc1_1:'……别靠近。就站在那儿。它咬了我 -  - 胳膊。我撑不了多久了。',
  npc1_2:'我姓朴，教生物。一切是从5层实验室开始的……然后学校就封锁了。这层以上都没有电。',
  npc1_3:'我的蓝色门禁卡能打开4层的楼梯闸门。它掉在我手边。拿走。快。',
  npc1l_1:'哎哟……一台助手机器人用“友谊光束”电了我。我感觉……嘀嘀的。',
  npc1l_2:'我教机器人课。5层实验室的机器人更新出错了……然后学校自动断电了。',
- npc1l_3:'我的蓝色门禁卡能打开4层的闸门。就在我手边––拿走！',
+ npc1l_3:'我的蓝色门禁卡能打开4层的闸门。就在我手边 -  - 拿走！',
  park_run:'快跑……我感觉到了……我要变了……快跑！',park_run_l:'糟了……嘀……我正在被重新编程……快走开……哔！',
  park_turn:'<i>朴老师的身体猛地一抽。眼睛翻白。他站了起来。</i>',park_turn_l:'<i>朴老师的眼睛发出蓝光。他想要一个拥抱。一个超大的拥抱。</i>',
  park_dead:'<i>朴老师不动了。结束了。</i>',park_dead_l:'<i>朴老师坐下来重启了。他会没事的。大概吧。</i>',
  park_moan:'<i>楼梯间旁传来微弱的声音：“……救命……这边……”</i>',
  park_tag:'朴老师',
  npc2_name:'智恩',
- npc2_1:'别––别再靠近了。……我没事。我没事！别盯着我看。',
- npc2_2:'血？不是我的。是珉浩的，我的实验搭档。我抵住了门，然后他––他已经不是珉浩了。<i>（她把袖子往下拉，盖住绷带。）</i>',
+ npc2_1:'别 -  - 别再靠近了。……我没事。我没事！别盯着我看。',
+ npc2_2:'血？不是我的。是珉浩的，我的实验搭档。我抵住了门，然后他 -  - 他已经不是珉浩了。<i>（她把袖子往下拉，盖住绷带。）</i>',
  npc2_3:'我的手臂？逃跑时被门划的。只是……有点烧。被咬的人都说会烧。……我知道这听起来像什么。',
  npc2_4:'我在这里坐了一个小时，等着自己变异。我没觉得有什么不同，只是很害怕。……我有天台钥匙。求你别把我丢在这里。',
- ch_warn:'⚠ 立刻决定',ch_q:'智恩被感染了吗？带她一起走––还是趁来得及结束这一切？',
+ ch_warn:'⚠ 立刻决定',ch_q:'智恩被感染了吗？带她一起走 -  - 还是趁来得及结束这一切？',
  ch_trust:'[1] 相信她',ch_trust_d:'带她一起走',ch_kill:'[2] 杀了她',ch_kill_d:'不冒这个险',
- ch_q_l:'智恩是伪装的机器人吗？组队––还是送她回家？',ch_kill_l:'[2] 送她回家',ch_kill_dl:'不冒这个险',
+ ch_q_l:'智恩是伪装的机器人吗？组队 -  - 还是送她回家？',ch_kill_l:'[2] 送她回家',ch_kill_dl:'不冒这个险',
  jieun_killed:'<i>她无声地倒下。你查看她的手臂。只是门划的伤口。没有咬痕。那血是别人的。</i>',
  jieun_killed_l:'<i>智恩耸耸肩，走回安全屋。原来她只是个普通人。</i>',
- jieun_trusted:'<b>智恩：</b>“谢谢……我––我快站不住了。你要是有医疗包……”',
- jieun_timeout:'⚠ 太迟了––它们找到你们俩了！',
+ jieun_trusted:'<b>智恩：</b>“谢谢……我 -  - 我快站不住了。你要是有医疗包……”',
+ jieun_timeout:'⚠ 太迟了 -  - 它们找到你们俩了！',
  jieun_timeout_sub:'<b>智恩：</b>“它们听见了！你后面！”',
- t_jieun_weak:'智恩又累又伤––站到她身边按 [E] 给她医疗包。',
- l_givemed:'给智恩医疗包（+80）',t_gavemed:'智恩包扎好了––她能跟上了。',
+ t_jieun_weak:'智恩又累又伤 -  - 站到她身边按 [E] 给她医疗包。',
+ l_givemed:'给智恩医疗包（+80）',t_gavemed:'智恩包扎好了 -  - 她能跟上了。',
  btn_givemed:'💉 给智恩医疗包',t_givemed_far:'先走到智恩身边。',
- t_jieun_join:'智恩加入了你––她会待在你附近、不让你离开视线，并射击靠近的丧尸。保护好她：丧尸也会攻击她。',
- t_jieun_hurt:'智恩伤得很重––掩护她！',t_jmed_by:'{n} 用医疗包给智恩包扎了伤口。',
+ t_jieun_join:'智恩加入了你 -  - 她会待在你附近、不让你离开视线，并射击靠近的丧尸。保护好她：丧尸也会攻击她。',
+ t_jieun_hurt:'智恩伤得很重 -  - 掩护她！',t_jmed_by:'{n} 用医疗包给智恩包扎了伤口。',
  jieun_dying:'<b>智恩：</b>“它咬到我了……对不起……快、快跑……”',
  jieun_turn:'<i>智恩站了起来。她的眼神不对了。</i>解决她。',
  jieun_zdead:'<i>结束了，智恩。至少她不会在走廊里游荡了。</i>',
- jieun_out_l:'智恩被敲中太多次––她回安全屋去了。',
- npc2l_1:'嘘！别过来！……我没事。完全没事。哔。我是说––你好。',
+ jieun_out_l:'智恩被敲中太多次 -  - 她回安全屋去了。',
+ npc2l_1:'嘘！别过来！……我没事。完全没事。哔。我是说 -  - 你好。',
  npc2l_2:'我袖子上的颜料？不是我的。一个机器人抱了我。很用力。',
  npc2l_3:'我的手臂为什么在闪？没有在闪。别看了。',
  npc2l_4:'我有天台钥匙。带我一起走？……你看起来不太相信我。',
- jieun_sub:'<i>西南边的某个房间里––一个瓶子滚过地板。</i>',
+ jieun_sub:'<i>西南边的某个房间里 -  - 一个瓶子滚过地板。</i>',
  jieun_whisper:'<i>门后传来一声低语：“……外面有人吗？”</i>',
- jieun_found:'<i>书架后面––一个女孩抱着膝盖，浑身发抖。袖子上有血。看到你，她把手臂藏了起来。小心。</i>',
+ jieun_found:'<i>书架后面 -  - 一个女孩抱着膝盖，浑身发抖。袖子上有血。看到你，她把手臂藏了起来。小心。</i>',
  t_need_crowbar:'被木板封死了。你需要撬棍。',
  t_need_crowbar2:'你需要撬棍。（地面层的杂物间可以踹开。）',
- t_batt:'电池 +40%',t_flare:'拾取信号弹––按 [G] 投掷。',t_medkit:'拾取医疗包––按 [H] 使用。',
- t_crowbar:'撬棍––可撬木板、攻击头部。按 [1] 选用。',t_pistol:'冲锋枪––按住 [LMB] 连发 · [1]/[2] 切换武器。',
- t_ammo:'弹药 +20 发。',t_torch:'手电筒––按 [F] 开关。',t_notorch:'还没有手电筒––去地面层前台看看。',
+ t_batt:'电池 +40%',t_flare:'拾取信号弹 -  - 按 [G] 投掷。',t_medkit:'拾取医疗包 -  - 按 [H] 使用。',
+ t_crowbar:'撬棍 -  - 可撬木板、攻击头部。按 [1] 选用。',t_pistol:'冲锋枪 -  - 按住 [LMB] 连发 · [1]/[2] 切换武器。',
+ t_ammo:'弹药 +20 发。',t_torch:'手电筒 -  - 按 [F] 开关。',t_notorch:'还没有手电筒 -  - 去地面层前台看看。',
  t_batdead:'电池耗尽了。',t_torchdead:'手电筒没电了。去找电池。',t_noflare:'没有信号弹了。',t_nomedi:'没有医疗包了。',t_medused:'使用医疗包（+60 生命）',
- t_empty:'咔哒––空仓。弹药：3层西北的储藏室 · 5层东北的军械室 · 天台的弹药箱。按 [1] 换撬棍。',
- sg_storage:'储藏室 · 弹药',sg_armory:'军械室 · 弹药',t_nopistol:'还没有枪––保安把一把冲锋枪落在了2层监控室。',
- t_w_melee:'已切换撬棍。',t_w_pistol:'已切换冲锋枪––{n} 发。',t_up:'重新站了起来。小心点。',
- t_respawn:'你在楼梯间醒来。继续前进。',t_power:'主电源已恢复––读卡器上线',
- t_power2:'电闸已合上––5层楼梯闸门的锁已解除',t_shutter:'3层卷帘门已解除',t_boards:'木板被撬开。',
- t_cardtaken:"{n}拿到了{c}门禁卡––任务已更新。",t_rev_left:"已被救起––只剩一半血量。剩余救援次数：{n}。快用医疗包。",t_rev_last:"最后一次救援已用完––再倒下你就会变异。",
- down_revleft:"剩余救援：{n}",turned_tag:"{n}（已变异）",turned_sub:"{n}变成了丧尸––解决掉他！",
+ t_empty:'咔哒 -  - 空仓。弹药：3层西北的储藏室 · 5层东北的军械室 · 天台的弹药箱。按 [1] 换撬棍。',
+ sg_storage:'储藏室 · 弹药',sg_armory:'军械室 · 弹药',t_nopistol:'还没有枪 -  - 保安把一把冲锋枪落在了2层监控室。',
+ t_w_melee:'已切换撬棍。',t_w_pistol:'已切换冲锋枪 -  - {n} 发。',t_up:'重新站了起来。小心点。',
+ t_respawn:'你在楼梯间醒来。继续前进。',t_power:'主电源已恢复 -  - 读卡器上线',
+ t_power2:'电闸已合上 -  - 5层楼梯闸门的锁已解除',t_shutter:'3层卷帘门已解除',t_boards:'木板被撬开。',
+ t_cardtaken:"{n}拿到了{c}门禁卡 -  - 任务已更新。",t_rev_left:"已被救起 -  - 只剩一半血量。剩余救援次数：{n}。快用医疗包。",t_rev_last:"最后一次救援已用完 -  - 再倒下你就会变异。",
+ down_revleft:"剩余救援：{n}",turned_tag:"{n}（已变异）",turned_sub:"{n}变成了丧尸 -  - 解决掉他！",
  wipe_h:"全员变异",wipe_p:"整支小队都没了。书元高中留下了你们所有人。",
  spec_h:"你变异了",spec_watch:"正在通过{n}的视角观看",spec_none:"已经没有可观看的人了……",spec_prev:"◀ 上一个 [A]",spec_next:"下一个 [D] ▶",spec_quit:"退出游戏",
  gv_h:"给{n}",gv_medkit:"医疗包",gv_ammo:"弹药（最多20）",gv_pistol:"冲锋枪",gv_battery:"电池（30%）",gv_flare:"信号弹",gv_close:"[Esc] 关闭",
  gv_hint:"<b>[B]</b> 给{n}物品",t_give_none:"站到队友旁边才能给物品。",t_gave:"你给了{n}：{i}。",t_gotgift:"{n}给了你：{i}",
- v_mic_on:"麦克风开",v_mic_off:"麦克风关",v_spk_on:"语音开",v_spk_off:"已静音",t_mic_on:"🎤 麦克风已开––和队友说话。[M] 静音。",t_mic_off:"麦克风已关。",
- t_mic_denied:"麦克风被阻止––请在浏览器地址栏允许。",t_mic_na:"此浏览器不支持语音聊天。",t_spk_on:"🔊 已开启队友语音。",t_spk_off:"🔇 已静音队友语音。",
- t_friendcard:'队友找到了{c}门禁卡。',t_friendpower2:'队友合上了电闸––5层楼梯闸门的锁已解除。',
+ v_mic_on:"麦克风开",v_mic_off:"麦克风关",v_spk_on:"语音开",v_spk_off:"已静音",t_mic_on:"🎤 麦克风已开 -  - 和队友说话。[M] 静音。",t_mic_off:"麦克风已关。",
+ t_mic_denied:"麦克风被阻止 -  - 请在浏览器地址栏允许。",t_mic_na:"此浏览器不支持语音聊天。",t_spk_on:"🔊 已开启队友语音。",t_spk_off:"🔇 已静音队友语音。",
+ t_friendcard:'队友找到了{c}门禁卡。',t_friendpower2:'队友合上了电闸 -  - 5层楼梯闸门的锁已解除。',
  t_friendpower:'队友恢复了主电源。',t_friendshutter:'队友解除了3层卷帘门。',
- t_revived:'你把 {n} 扶了起来。',t_horde:'⚠ 收容失效––5层',t_horde_l:'🤖 机器人大游行––5层',
+ t_revived:'你把 {n} 扶了起来。',t_horde:'⚠ 收容失效 -  - 5层',t_horde_l:'🤖 机器人大游行 -  - 5层',
  t_disc:'与房主断开连接。',t_ping:'📡 {n} 标记了{f}',t_joined:'{n} 加入了。',
- t_hostfocus:'标签页已隐藏––小队会在没有你的情况下继续游戏。',
- t_sneak:'[C] 蹲下潜行––脚步放轻，关掉手电。它们只看得见正前方。',
- t_flarelit:'信号弹已点燃––直升机正在下降！',
- t_lang:'语言已切换：中文',t_lang_mp:'联机中无法切换语言––请重开房间。',
- l_open:'开门',l_close:'关门',l_pry:'撬开木板',l_kick:'踹开木板',l_boarded:'被木板封住––需要撬棍',
- l_gpry:'撬开闸门上的木板',l_gboarded:'闸门被木板封住––需要撬棍',
- l_gate:'打开楼梯闸门',l_gswipe:'刷{c}门禁卡',l_glock:'已上锁––需要{c}门禁卡',l_shutter:'安全卷帘门',l_maglock:'楼梯闸门––电磁锁',
+ t_hostfocus:'标签页已隐藏 -  - 小队会在没有你的情况下继续游戏。',
+ t_sneak:'[C] 蹲下潜行 -  - 脚步放轻，关掉手电。它们只看得见正前方。',
+ t_flarelit:'信号弹已点燃 -  - 直升机正在下降！',
+ t_lang:'语言已切换：中文',t_lang_mp:'联机中无法切换语言 -  - 请重开房间。',
+ l_open:'开门',l_close:'关门',l_pry:'撬开木板',l_kick:'踹开木板',l_boarded:'被木板封住 -  - 需要撬棍',
+ l_gpry:'撬开闸门上的木板',l_gboarded:'闸门被木板封住 -  - 需要撬棍',
+ l_gate:'打开楼梯闸门',l_gswipe:'刷{c}门禁卡',l_glock:'已上锁 -  - 需要{c}门禁卡',l_shutter:'安全卷帘门',l_maglock:'楼梯闸门 -  - 电磁锁',
  l_cctv:'使用监控终端',l_cctv_bak:'使用监控终端（备用电源）',
  l_br1:'启动发电机',l_br2:'重置电闸',l_revive:'救起 {n}',l_flarelight:'点燃信号弹',
  l_batt:'拾取电池',l_flare:'拾取信号弹',l_medkit:'拾取医疗包',l_crowbar:'拾取撬棍',l_torch:'拾取手电筒',l_note:'阅读纸条',
  l_pistol:'拾取冲锋枪（+30发）',l_ammo:'拾取弹药箱（+20）',l_card:'拾取{c}门禁卡',l_elev:'试试电梯',
- g_locked2:'已上锁。需要{c}门禁卡––{where}。',g_accept:'{c}门禁卡已验证。',g_got:'已拾取{c}门禁卡。',
- g_nopower:'读卡器没反应––没有电。先启动2层保安室的发电机。',
- g_shutter1:'安全卷帘门。没有电力––发电机在2层保安室。',g_shutter2:'已通电。请在2层监控终端解除。',
+ g_locked2:'已上锁。需要{c}门禁卡 -  - {where}。',g_accept:'{c}门禁卡已验证。',g_got:'已拾取{c}门禁卡。',
+ g_nopower:'读卡器没反应 -  - 没有电。先启动2层保安室的发电机。',
+ g_shutter1:'安全卷帘门。没有电力 -  - 发电机在2层保安室。',g_shutter2:'已通电。请在2层监控终端解除。',
  g_power:'电磁锁已锁死。请重置4层的电闸。',
  gw_red:'2层保安室',gw_blue:'3层的朴老师',gw_yellow:'5层的智恩',
- elev_dead:'电梯––没有电。学校封锁时被切断了。走廊尽头的楼梯间是唯一上楼的路。',
- elev_jam:'电梯––已失灵。有东西在门的另一侧敲。别开。',
+ elev_dead:'电梯 -  - 没有电。学校封锁时被切断了。走廊尽头的楼梯间是唯一上楼的路。',
+ elev_jam:'电梯 -  - 已失灵。有东西在门的另一侧敲。别开。',
  sg_stairs:'楼梯间',sg_up:'↑ 楼梯',sg_exit:'◀ 从这边出去',sg_down:'↓ 下楼：{f}',sg_stairs_to:'楼梯 ⬅',sg_ooo:'暂停使用',sg_access:'{c} 通行',
- sg_entrance:'正门––已封闭',sg_cctv:'监控配电室',sg_elec:'电气室',sg_server:'服务器室',
+ sg_entrance:'正门 -  - 已封闭',sg_cctv:'监控配电室',sg_elec:'电气室',sg_server:'服务器室',
  sg_infir:'医务室',sg_roof:'天台通道',sg_allfloors:'楼梯间 ➜ 通往所有楼层',sg_wentup:'我们上楼了 →',sg_notsame:'它们并不都一样',
  rn00:'1-1教室',rn01:'1-2教室',rn02:'2-1教室',rn03:'音乐教室',rn04:'美术教室',rn05:'图书馆',
  rn10:'教师办公室',rn11:'办公室A',rn12:'办公室B',rn13:'档案室',rn14:'会议室',rn15:'文印室',
  rn20:'实验室1',rn21:'实验室2',rn22:'心理咨询室',rn23:'暗房',rn24:'储藏室A',rn25:'储藏室B',
  rn30:'宿舍A',rn31:'宿舍B',rn32:'公共区',rn33:'洗衣房',rn34:'配餐室',rn35:'器材室',
  n1t:'保洁员日志',n1b:'这周第三次夜班了。5层的生物实验室总让我去拖“洒出来的东西”。不管那是什么，气味都不对劲。按他们的要求锁了楼梯闸门。红卡在2层监控室的人手里。',
- n2t:'监控员留言',n2b:'学校封锁时，4号以上的摄像头全黑了。在那之前，6层的画面里有东西在东侧楼梯间来回踱步。它知道摄像头在哪。它会回头看你。红色门禁卡就在这张桌上––看到这张纸条就拿走吧。',
- n3t:'实验室准备室签到表',n3b:'已发放的蓝色门禁卡：一张––朴老师（生物）。最后一条记录：“0号样本已送回5层实验室。上帝原谅我们。”那扇门是从里面用木板封住的。',
- n4t:'书包上的便签',n4b:'我们躲在体育馆。太吵。太空旷。我们上楼了。如果有人看到这张纸––东侧楼梯间还能走，但黑暗的楼层……带上信号弹。还有，如果有东西喊你的名字，别回答。–– S.M.',
+ n2t:'监控员留言',n2b:'学校封锁时，4号以上的摄像头全黑了。在那之前，6层的画面里有东西在东侧楼梯间来回踱步。它知道摄像头在哪。它会回头看你。红色门禁卡就在这张桌上 -  - 看到这张纸条就拿走吧。',
+ n3t:'实验室准备室签到表',n3b:'已发放的蓝色门禁卡：一张 -  - 朴老师（生物）。最后一条记录：“0号样本已送回5层实验室。上帝原谅我们。”那扇门是从里面用木板封住的。',
+ n4t:'书包上的便签',n4b:'我们躲在体育馆。太吵。太空旷。我们上楼了。如果有人看到这张纸 -  - 东侧楼梯间还能走，但黑暗的楼层……带上信号弹。还有，如果有东西喊你的名字，别回答。 -  -  S.M.',
  n5t:'电气警告',n5b:'封锁切断了主电源。这个电闸只给5层楼梯闸门的电磁锁供电。合上它，锁就会解除。小心这一路的黑暗。',
- n6t:'医务室登记',n6b:'被咬的人变异得很快––几分钟，不是几小时。登记表现在是这么写的。他们应护士长自己的要求，把她送去了5层实验室。从那以后，再没人写过任何东西。',
- n7t:'撕下的日记',n7b:'直升机午夜会来。他们说去天台。他们说没有信号弹它就没法降落。喊叫声响起前，我们班已经爬到了6层。如果有人读到这张纸––快跑，别去数死者。',
+ n6t:'医务室登记',n6b:'被咬的人变异得很快 -  - 几分钟，不是几小时。登记表现在是这么写的。他们应护士长自己的要求，把她送去了5层实验室。从那以后，再没人写过任何东西。',
+ n7t:'撕下的日记',n7b:'直升机午夜会来。他们说去天台。他们说没有信号弹它就没法降落。喊叫声响起前，我们班已经爬到了6层。如果有人读到这张纸 -  - 快跑，别去数死者。',
  n8t:'墙上的涂写',n8b:'天台是出路。点燃信号弹。守住圆圈。别朝楼梯间下面看。',
  ph1t:'学生的手机（3%）',ph1b:'一条新语音留言，23:29：\n\n“大家都去体育馆了。有人说天台是安全的。”\n\n（杂音）\n\n“……他们错了。”',
- bc_t:'紧急广播',bc_b:'军方中继 – 23:54\n\n“撤离计划不变。天台。午夜。在降落圈里点燃信号弹––我们不会盲降。”\n\n“不要与感染者交战。不要使用电梯。在房间之间移动，不要沿走廊走。”',
- cl_h:'监控存档 – 备用电源',cl_note:'这张桌上有一张红色门禁卡。这个房间里的发电机可以恢复主电源。',
- cl1:'23:31 · 03 号摄像头––学生正在向上撤离。楼梯间是唯一的路线。',cl2:'23:33 · 紧急封锁开始。',
- cl3:'23:34 · 5层生物实验室封闭––收容失败。',cl4:'23:35 · 电梯停用。23:36 · 学校封锁––大门锁闭，电源切断。',
- cl5:'23:37 · 保安撤离。23:38 · 04 号摄像头离线。23:41 · 03 号摄像头––一位老师在奔跑。在流血。',
- ch2_t:'第二章 – 摄像头看到了什么',ch2_c:'2层。保安室还有电––只是备用电源。今晚学校里发生的一切，摄像头都记录了下来。',
- ch3_t:'第三章 – 黑暗楼层',ch3_c:'3层的卷帘门嘎嘎升起。再往上，学校已经死了：封锁切断了电源。没有灯，没有摄像头。只有你的手电筒。',
- ch4_t:'第四章 – 收容失效',ch4_c:'5层是生物实验室––一切开始的地方。警报说收容几小时前就失败了。智恩还躲在这层的某个地方。',
- ch5_t:'第五章 – 午夜',ch5_c:'天台。冷风，直升机在黑暗中盘旋。飞行员没法盲降––点燃信号弹，然后在圈里坚持三十秒。',
+ bc_t:'紧急广播',bc_b:'军方中继 · 23:54\n\n“撤离计划不变。天台。午夜。在降落圈里点燃信号弹 -  - 我们不会盲降。”\n\n“不要与感染者交战。不要使用电梯。在房间之间移动，不要沿走廊走。”',
+ cl_h:'监控存档 · 备用电源',cl_note:'这张桌上有一张红色门禁卡。这个房间里的发电机可以恢复主电源。',
+ cl1:'23:31 · 03 号摄像头 -  - 学生正在向上撤离。楼梯间是唯一的路线。',cl2:'23:33 · 紧急封锁开始。',
+ cl3:'23:34 · 5层生物实验室封闭 -  - 收容失败。',cl4:'23:35 · 电梯停用。23:36 · 学校封锁 -  - 大门锁闭，电源切断。',
+ cl5:'23:37 · 保安撤离。23:38 · 04 号摄像头离线。23:41 · 03 号摄像头 -  - 一位老师在奔跑。在流血。',
+ ch2_t:'第二章 · 摄像头看到了什么',ch2_c:'2层。保安室还有电 -  - 只是备用电源。今晚学校里发生的一切，摄像头都记录了下来。',
+ ch3_t:'第三章 · 黑暗楼层',ch3_c:'3层的卷帘门嘎嘎升起。再往上，学校已经死了：封锁切断了电源。没有灯，没有摄像头。只有你的手电筒。',
+ ch4_t:'第四章 · 收容失效',ch4_c:'5层是生物实验室 -  - 一切开始的地方。警报说收容几小时前就失败了。智恩还躲在这层的某个地方。',
+ ch5_t:'第五章 · 午夜',ch5_c:'天台。冷风，直升机在黑暗中盘旋。飞行员没法盲降 -  - 点燃信号弹，然后在圈里坚持三十秒。',
 }};
 if(typeof window!=='undefined'&&window.ROOFTOP_I18N)Object.assign(I18N,window.ROOFTOP_I18N);   // + Vietnamese, Indonesian
 function T(k,vars){
@@ -801,7 +803,7 @@ $('sensR').value=SET.sens*100; $('volR').value=SET.vol*100; $('fovR').value=SET.
 const KEY={};
 const mouse={dx:0,dy:0,lmb:false};
 let pointerLocked=false;
-let uiEscAt=0;   // timestamp of an [Esc] that closed a secondary menu — its pointer-lock drop must not become a pause
+let uiEscAt=0;   // timestamp of an [Esc] that closed a secondary menu · its pointer-lock drop must not become a pause
 addEventListener('keydown',e=>{
   if(e.code==='Tab'){e.preventDefault();}
   if(G.chatOpen){
@@ -827,7 +829,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('pointerlockchange',()=>{
   pointerLocked=(document.pointerLockElement===$('c'));
   if(pointerLocked)return;
-  // An [Esc] that just closed a secondary menu also drops pointer-lock — swallow that here so it
+  // An [Esc] that just closed a secondary menu also drops pointer-lock · swallow that here so it
   // doesn't fall through to a pause; the close handler re-locks the pointer itself.
   if(Date.now()-uiEscAt<400){uiEscAt=0;return;}
   // In co-op the world keeps running: pausing the host would freeze every teammate.
@@ -837,10 +839,12 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&G.mp&&G.mode==='playing')toast(T('t_hostfocus'));
 });
 function lockPointer(){
-  try{
-    const p=$('c').requestPointerLock&&$('c').requestPointerLock();
-    if(p&&p.catch)p.catch(()=>{}); // silent if browser refuses — hint will show instead
-  }catch(e){}
+  if (!navigator.webdriver && !new URLSearchParams(location.search).has('qa') && !NOLOCK) {
+    try{
+      const p=$('c').requestPointerLock&&$('c').requestPointerLock();
+      if(p&&p.catch)p.catch(()=>{}); // silent if browser refuses - hint will show instead
+    }catch(e){}
+  }
 }
 
 /* grain overlay */
@@ -855,7 +859,7 @@ setInterval(()=>{
 },120);
 
 /* =====================================================================
-   SECTION B — PROCEDURAL TEXTURES + AUDIO ENGINE
+   SECTION B · PROCEDURAL TEXTURES + AUDIO ENGINE
 ===================================================================== */
 function makeCanvas(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);return c;}
 function grunge(x,w,h,n,alpha){for(let i=0;i<n;i++){x.fillStyle=`rgba(${irand(0,40)},${irand(0,35)},${irand(0,30)},${rand(0.02,alpha)})`;const r=rand(2,26);x.beginPath();x.arc(rand(0,w),rand(0,h),r,0,TAU);x.fill();}}
@@ -1064,13 +1068,13 @@ function buildTextures(){
     x.strokeStyle='#1c2a4a';x.lineWidth=2;x.beginPath();x.moveTo(w/2-14,4);x.lineTo(w/2,h*0.34);x.lineTo(w/2+14,4);x.stroke(); // collar
     splatter(x,w,h,7,110,150,0.45,0.85); // fresh blood across the uniform
   });
-  TEX.zface=makeCanvas(128,128,(x,w,h)=>{ // a dead face: sunken sockets, dried blood, grey skin — no cartoon eyes
+  TEX.zface=makeCanvas(128,128,(x,w,h)=>{ // a dead face: sunken sockets, dried blood, grey skin · no cartoon eyes
     x.fillStyle='#7a736a';x.fillRect(0,0,w,h);
     for(let i=0;i<300;i++){const v=irand(95,140);x.fillStyle=`rgba(${v},${v-6},${v-16},.16)`;x.fillRect(rand(0,w),rand(0,h),rand(1,4),rand(1,3));}
     // cheekbones / temples: soft dark shading
     const shade=(cx,cy,r,al)=>{const gr=x.createRadialGradient(cx,cy,1,cx,cy,r);gr.addColorStop(0,`rgba(28,20,18,${al})`);gr.addColorStop(1,'rgba(28,20,18,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r,0,TAU);x.fill();};
     shade(20,60,26,.35);shade(108,60,26,.35);shade(64,96,22,.28);
-    for(const ex of [42,86]){                       // sunken sockets, hollow — the glow comes from the eye meshes
+    for(const ex of [42,86]){                       // sunken sockets, hollow · the glow comes from the eye meshes
       shade(ex,52,17,.85);shade(ex,50,9,.9);
       x.strokeStyle='rgba(50,30,28,.5)';x.lineWidth=1.5;x.beginPath();x.moveTo(ex-13,62);x.quadraticCurveTo(ex,68,ex+13,62);x.stroke();
     }
@@ -1084,7 +1088,7 @@ function buildTextures(){
     x.fillStyle='rgba(75,6,8,.6)';x.beginPath();x.moveTo(86,58);x.quadraticCurveTo(92,80,88,104);x.quadraticCurveTo(82,80,80,60);x.closePath();x.fill();
     for(let i=0;i<30;i++){x.fillStyle='rgba(38,30,24,.3)';x.fillRect(rand(0,w),rand(0,h),rand(1,3),rand(1,3));}
   });
-  // the school's GREEN uniform shirt (every infected student wears it) — front is the texture centre
+  // the school's GREEN uniform shirt (every infected student wears it) · front is the texture centre
   const greenShirt=(x,w,h,blood,base)=>{
     x.fillStyle=base;x.fillRect(0,0,w,h);
     for(let i=0;i<260;i++){const g2=irand(80,120);x.fillStyle=`rgba(${g2-50},${g2},${g2-40},.16)`;x.fillRect(rand(0,w),rand(0,h),rand(1,5),rand(1,3));}
@@ -1115,7 +1119,7 @@ function buildTextures(){
     for(let i=0;i<5;i++){const bx=rand(0,w);x.fillStyle=`rgba(${irand(70,100)},6,8,.75)`;x.fillRect(bx,0,rand(2,5),rand(20,64));}
     splatter(x,w,h,4,70,100,0.4,0.7);
   });
-  // Ji-eun: green knit cardigan over a white blouse — a smear of someone else's blood on the sleeve side
+  // Ji-eun: green knit cardigan over a white blouse · a smear of someone else's blood on the sleeve side
   const cardigan=(x,w,h,heavy)=>{
     x.fillStyle='#2f5c48';x.fillRect(0,0,w,h);
     for(let yy=0;yy<h;yy+=3)for(let xx=0;xx<w;xx+=3){x.fillStyle=`rgba(${irand(30,60)},${irand(80,110)},${irand(60,85)},.25)`;x.fillRect(xx,yy,2,2);} // knit
@@ -1140,7 +1144,7 @@ function buildTextures(){
     x.fillStyle='#1d2a24';x.fillRect(0,4,w,3);x.fillRect(0,10,w,3);
     x.fillStyle='rgba(120,110,100,.25)';x.fillRect(0,h-10,w,10);
   });
-  TEX.zgown=makeCanvas(128,128,(x,w,h)=>{ // hospital gown — patient that never checked out
+  TEX.zgown=makeCanvas(128,128,(x,w,h)=>{ // hospital gown · patient that never checked out
     x.fillStyle='#b8bcb0';x.fillRect(0,0,w,h);
     x.strokeStyle='rgba(120,124,116,.7)';x.lineWidth=1;
     for(let i=0;i<6;i++){x.beginPath();x.moveTo(0,i*h/6);x.lineTo(w,i*h/6);x.stroke();}
@@ -1151,7 +1155,7 @@ function buildTextures(){
 /* ================= AUDIO ================= */
 const HEART_ONLY=new URLSearchParams(location.search).has('heartonly'); // debug: mute everything except the heartbeat
 /* AUD.B = synthesized buffers (always there) · AUD.V = zombie voice recordings (js/vox.js)
-   AUD.R = recorded SFX (assets/sfx/*.wav, Mixkit free license) — play() prefers R/V and falls back to B */
+   AUD.R = recorded SFX (assets/sfx/*.wav, Mixkit free license) · play() prefers R/V and falls back to B */
 const AUD={ctx:null,master:null,loops:{},B:{},V:{},R:{},ready:false,heartT:0,breathT:0.9,threat:0};
 const SFX_FILES=['alarm','breath','buzz','clang','click','clunk','creak','eat','flare','growl1','growl2','growl3','heart','hurt',
   'paper','pickup','pstepRun','pstepSneak','pstepWalk','radio','rumble','scream','shot','snarl','stinger','swing','win',
@@ -1215,7 +1219,7 @@ function ensureAudio(){
       const dr=ND[Math.floor(t*SR*0.6)%ND.length]*0.3*Math.pow(1-p,1.3)*Math.sin(p*Math.PI);
       return th+dr;}),
     pstep:mk(0.09,(t,p)=>(R()*2-1)*Math.pow(1-p,3)*0.5),
-    heart:mk(0.66,(t,p)=>{ // lub-dub, deep and close — the reference "you hear your own heart" feel
+    heart:mk(0.66,(t,p)=>{ // lub-dub, deep and close · the reference "you hear your own heart" feel
       const a=p<0.16?Math.sin(t*46*Math.PI*2)*Math.pow(1-p/0.16,1.4):0;
       const b=(p>0.27&&p<0.44)?Math.sin(t*40*Math.PI*2)*0.66*Math.pow(1-(p-0.27)/0.17,1.4):0;
       return (a+b)*Math.pow(1-p,0.55);
@@ -1234,7 +1238,7 @@ function ensureAudio(){
     paper:mk(0.35,(t,p)=>(R()*2-1)*Math.sin(p*Math.PI)*0.25),
     clunk:mk(0.3,(t,p)=>Math.sin(t*75*Math.PI*2)*Math.pow(1-p,2)*0.8+(R()*2-1)*Math.pow(1-p,3)*0.5),
     rumble:mk(1.6,(t,p)=>{let s=0;for(let i=0;i<4;i++)s+=Math.sin(t*(38+i*7)*Math.PI*2+R());return (s*0.2+(R()*2-1)*0.5)*Math.pow(1-p,0.8)*0.7;}),
-    alarm:mk(2.0,(t,p)=>{ // low mournful siren whoop (was a 620/840 Hz beeper — read as "bee" beeps)
+    alarm:mk(2.0,(t,p)=>{ // low mournful siren whoop (was a 620/840 Hz beeper · read as "bee" beeps)
       const f=lerp(196,262,0.5+0.5*Math.sin(t*0.9*Math.PI*2));
       const w=Math.min(1,p*5)*Math.sin(Math.min(1,(1-p)*5)*Math.PI);
       return (Math.sin(t*f*Math.PI*2)*0.4+Math.sin(t*f*1.5*Math.PI*2)*0.18)*w*0.7;}),
@@ -1242,11 +1246,11 @@ function ensureAudio(){
     flare:mk(1.2,(t,p)=>(R()*2-1)*Math.pow(1-p,1.5)*0.35),
     hurt:mk(0.35,(t,p)=>{return (Math.sin(t*lerp(150,85,p)*Math.PI*2)*0.5+(R()*2-1)*0.3)*Math.pow(1-p,1.2);}),
     swing:mk(0.18,(t,p)=>(R()*2-1)*Math.sin(p*Math.PI)*0.3),
-    /* short warning alert: two sharp tones, ~0.35 s — for "RUN" / ⚠ moments, never a long siren */
+    /* short warning alert: two sharp tones, ~0.35 s · for "RUN" / ⚠ moments, never a long siren */
     alert:mk(0.36,(t,p)=>{
       const tone=(f0,t0,t1)=>t>=t0&&t<t1?Math.sign(Math.sin((t-t0)*f0*Math.PI*2))*0.35*Math.min(1,(t-t0)*200)*Math.min(1,(t1-t)*60):0;
       return tone(1046,0,0.13)+tone(784,0.18,0.33);}),
-    /* zombie impacts — body hits, never a voice: crowbar = heavy blunt crunch, bullet = wet slap */
+    /* zombie impacts · body hits, never a voice: crowbar = heavy blunt crunch, bullet = wet slap */
     hitMelee:mk(0.26,(t,p)=>{
       const body=Math.sin(t*lerp(95,48,p)*Math.PI*2)*Math.pow(1-p,2.2)*0.95;           // meat thump
       const crack=t<0.018?ND[Math.floor(t*SR*3)%ND.length]*(1-t/0.018)*0.9:0;           // bone crack
@@ -1279,7 +1283,7 @@ function ensureAudio(){
       const exh=p>=0.5?Math.sin((p-0.5)/0.5*Math.PI):0;
       const rasp=1+0.3*Math.sin(t*92)*Math.sin(t*37); // throat rasp
       return n*0.34*(inh*0.75+exh)*rasp*(1+0.2*Math.sin(t*26*TAU));}),
-    /* close-range zombie roar: sub-bass + raspy harmonics + breath — INTENSE (near only) */
+    /* close-range zombie roar: sub-bass + raspy harmonics + breath · INTENSE (near only) */
     zroar:(()=>{let ph=0,ph2=0,ph3=0;return mk(1.8,(t,p)=>{
       const f=lerp(58,34,p)+Math.sin(t*11)*4;
       ph+=f/SR;ph2+=f*1.5/SR;ph3+=f*2.94/SR;
@@ -1296,7 +1300,7 @@ function ensureAudio(){
           out+=(ND[Math.floor(t*SR*2)%ND.length]*0.5+Math.sin(t*lerp(220,90,q)*TAU)*0.3)*Math.sin(q*Math.PI)*0.5;}
       }
       return out;}),
-    /* mouth: dry clicks and lip smacks — they are always working their jaws */
+    /* mouth: dry clicks and lip smacks · they are always working their jaws */
     zmouth:mk(1.3,(t,p)=>{let out=0;
       const clicks=[[0.05,0.04],[0.3,0.05],[0.55,0.04],[0.8,0.06],[1.05,0.04]];
       for(const[st,d]of clicks){
@@ -1306,7 +1310,7 @@ function ensureAudio(){
       return out;}),
   };
   AUD.noise=noiseBuf;
-  /* === real zombie voice recordings (CC0, OpenGameArt) — embedded, decoded async, replaces synth === */
+  /* === real zombie voice recordings (CC0, OpenGameArt) · embedded, decoded async, replaces synth === */
   const VOX_B64=window.VOX_B64||{};
   for(const k in VOX_B64){const bin=atob(VOX_B64[k].split(',')[1]),u=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
@@ -1321,7 +1325,7 @@ function ensureAudio(){
     const wet=ctx.createGain();wet.gain.value=0.3;
     AUD.master.connect(conv);conv.connect(wet);wet.connect(ctx.destination);
   }
-  // loops — the world is SILENT by design now: no music, no drone bed.
+  // loops · the world is SILENT by design now: no music, no drone bed.
   // The helicopter rotor is kept because it is diegetic (you can really hear it on the roof).
   function loop(name,buf,vol){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;
     const g=ctx.createGain();g.gain.value=vol;s.connect(g);g.connect(AUD.master);s.start();g._src=s;AUD.loops[name]=g;return g;}
@@ -1329,7 +1333,7 @@ function ensureAudio(){
     return (n*rot*0.5+Math.sin(t*41*Math.PI*2)*0.15)*0.8;});
     if(!HEART_ONLY)loop('chopper',chop,0.0);
   // calm horror bed: a slow tonal sub-drone. Pure tones only (integer # of cycles over the
-  // loop) so the wrap is seamless — a noise bed would click on every loop point.
+  // loop) so the wrap is seamless · a noise bed would click on every loop point.
   if(MD.jumpscares){
     const drone=mk(16,(t,p)=>{
       const sw=(0.7+0.3*Math.sin(TAU*t/16+1.3)*Math.sin(TAU*t/8));
@@ -1361,7 +1365,7 @@ function swapLoop(name,buf){
 }
 /* zombie voices exist twice (recordings + samples): alternate for variety */
 const VOICES=new Set(['growl1','growl2','growl3','scream','snarl','zbreath','zmouth','eat','zroar','hurt']);
-/* zombie vocal calls: always through the monster bus, pitched down. 'hurt' is NOT here — zombies take
+/* zombie vocal calls: always through the monster bus, pitched down. 'hurt' is NOT here · zombies take
    hits with impact sounds (hitMelee/hitBullet); 'hurt' and 'pscream' are the player's own voice. */
 const ZVOX=new Set(['growl1','growl2','growl3','scream','snarl','zbreath','zmouth','eat','zroar']);
 function pickBuffer(key){
@@ -1408,7 +1412,7 @@ function emitNoise(x,z,f,radius){ // gameplay noise event (attracts zombies)
 }
 
 /* =====================================================================
-   SECTION C — WORLD GENERATION + PHYSICS
+   SECTION C · WORLD GENERATION + PHYSICS
 ===================================================================== */
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x020204);
@@ -1430,35 +1434,54 @@ const world={cols:Array.from({length:CFG.FLOORS+1},()=>[]),levels:[],layout:[],i
 let MAT={};
 
 function buildMaterials(){
+  const LITE=MD.id==='lite';
+  const pbr=(k,rx,ry,ns=0.85)=>V2.ready?V2.pbrMaps(k,rx,ry,ns):null;
+  const wPbr=pbr('wall',8,2.2,0.9),fPbr=pbr('floor',20,8,0.8),cPbr=pbr('ceil',14,6,0.75),
+        sPbr=pbr('stair',2,1,0.85),bPbr=pbr('board',1,1,0.9),rPbr=pbr('roof',16,8,0.95),
+        blPbr=pbr('blood',1,1,0.7);
   MAT={
-    wall:new THREE.MeshStandardMaterial({map:texOf(TEX.wall,6,2),bumpMap:texOf(TEX.wallB,6,2),bumpScale:0.6,roughness:.95}),
-    wallDark:new THREE.MeshStandardMaterial({map:texOf(TEX.wall,6,2),bumpMap:texOf(TEX.wallB,6,2),bumpScale:0.6,color:0x8a8a8a,roughness:1}),
-    floor:new THREE.MeshStandardMaterial({map:texOf(TEX.floor,20,8),bumpMap:texOf(TEX.floorB,20,8),bumpScale:0.5,roughness:.9}),
-    ceil:new THREE.MeshStandardMaterial({map:texOf(TEX.ceil,14,6),roughness:1}),
-    door:new THREE.MeshStandardMaterial({map:texOf(TEX.door,1,1),bumpMap:texOf(TEX.doorB,1,1),bumpScale:0.8,roughness:.8}),
-    metal:new THREE.MeshStandardMaterial({map:texOf(TEX.metal,2,1),roughness:.55,metalness:.6}),
-    rail:new THREE.MeshStandardMaterial({color:0x3c4046,roughness:.5,metalness:.7}),
-    stair:new THREE.MeshStandardMaterial({map:texOf(TEX.stair,1,1),roughness:.95}),
+    wall:wPbr?new THREE.MeshStandardMaterial({...wPbr,color:LITE?0xe4e0d8:0xc2bcb2,roughness:.88,metalness:.04})
+      :new THREE.MeshStandardMaterial({map:texOf(TEX.wall,6,2),bumpMap:texOf(TEX.wallB,6,2),bumpScale:0.6,roughness:.95}),
+    wallDark:wPbr?new THREE.MeshStandardMaterial({...wPbr,color:LITE?0xb4b0a8:0x868078,roughness:.94,metalness:.04})
+      :new THREE.MeshStandardMaterial({map:texOf(TEX.wall,6,2),bumpMap:texOf(TEX.wallB,6,2),bumpScale:0.6,color:0x8a8a8a,roughness:1}),
+    floor:fPbr?new THREE.MeshStandardMaterial({...fPbr,color:LITE?0xe6e2da:0xb8b2a8,roughness:.78,metalness:.05})
+      :new THREE.MeshStandardMaterial({map:texOf(TEX.floor,20,8),bumpMap:texOf(TEX.floorB,20,8),bumpScale:0.5,roughness:.9}),
+    ceil:cPbr?new THREE.MeshStandardMaterial({...cPbr,color:LITE?0xdcd8d0:0xa8a298,roughness:.92,metalness:.02})
+      :new THREE.MeshStandardMaterial({map:texOf(TEX.ceil,14,6),roughness:1}),
+    door:new THREE.MeshStandardMaterial({map:texOf(TEX.door,1,1),bumpMap:texOf(TEX.doorB,1,1),bumpScale:0.8,roughness:.78}),
+    metal:sPbr?new THREE.MeshStandardMaterial({...sPbr,color:0x8a9098,roughness:.52,metalness:.34})
+      :new THREE.MeshStandardMaterial({map:texOf(TEX.metal,2,1),roughness:.55,metalness:.36}),
+    rail:new THREE.MeshStandardMaterial({color:0x3c4046,roughness:.48,metalness:.36}),
+    stair:sPbr?new THREE.MeshStandardMaterial({...sPbr,color:LITE?0xb8bcc2:0x74787e,roughness:.86,metalness:.24})
+      :new THREE.MeshStandardMaterial({map:texOf(TEX.stair,1,1),roughness:.95}),
     desk:new THREE.MeshStandardMaterial({map:texOf(TEX.door,2,1),color:0xb08a5a,roughness:.85}),
-    locker:new THREE.MeshStandardMaterial({map:texOf(TEX.metal,1,2),color:0x6a7f6a,roughness:.6,metalness:.4}),
-    bed:new THREE.MeshStandardMaterial({color:0x7a7466,roughness:1}),
-    dark:new THREE.MeshStandardMaterial({color:0x17181c,roughness:.9}),
-    glass:new THREE.MeshStandardMaterial({color:0x0a1018,roughness:.15,metalness:.8,emissive:0x0a1420,emissiveIntensity:.6}),
-    board:new THREE.MeshStandardMaterial({map:texOf(TEX.board,1,1),transparent:true,alphaTest:0.3,side:THREE.DoubleSide,roughness:.9}),
-    plank:new THREE.MeshStandardMaterial({color:0x7a5a38,roughness:.95}),
+    locker:new THREE.MeshStandardMaterial({map:texOf(TEX.metal,1,2),color:0x6a7f6a,roughness:.58,metalness:.32}),
+    bed:new THREE.MeshStandardMaterial({color:0x7a7466,roughness:.95}),
+    dark:new THREE.MeshStandardMaterial({color:0x17181c,roughness:.88}),
+    roofAsphalt:rPbr?new THREE.MeshStandardMaterial({...rPbr,color:LITE?0x8c9098:0x4a4e56,roughness:.62,metalness:.12})
+      :new THREE.MeshStandardMaterial({color:0x17181c,roughness:.85}),
+    glass:new THREE.MeshStandardMaterial({color:0x0a1018,roughness:.18,metalness:.36,emissive:0x0a1420,emissiveIntensity:.6}),
+    board:bPbr?new THREE.MeshStandardMaterial({...bPbr,color:0x967c5e,side:THREE.DoubleSide,roughness:.88})
+      :new THREE.MeshStandardMaterial({map:texOf(TEX.board,1,1),transparent:true,alphaTest:0.3,side:THREE.DoubleSide,roughness:.9}),
+    plank:bPbr?new THREE.MeshStandardMaterial({...bPbr,color:0x856848,roughness:.9})
+      :new THREE.MeshStandardMaterial({color:0x7a5a38,roughness:.95}),
     arrow:new THREE.MeshBasicMaterial({color:0x2fbf5f,transparent:true,opacity:0.5,map:new THREE.CanvasTexture(makeCanvas(64,128,(x,w,h)=>{
       x.clearRect(0,0,w,h);x.fillStyle='#fff';
       x.beginPath();x.moveTo(w/2,4);x.lineTo(w-8,h*0.55);x.lineTo(w*0.68,h*0.55);x.lineTo(w*0.68,h-4);
       x.lineTo(w*0.32,h-4);x.lineTo(w*0.32,h*0.55);x.lineTo(8,h*0.55);x.closePath();x.fill();
     })),depthWrite:false}),
-    blood:TEX.blood.map(c=>new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),transparent:true,roughness:.4,color:0xffffff,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2})),
+    blood:TEX.blood.map((c,idx)=>new THREE.MeshStandardMaterial({
+      map:new THREE.CanvasTexture(c),
+      ...(blPbr&&blPbr.normalMap?{normalMap:blPbr.normalMap,normalScale:blPbr.normalScale}:{}),
+      transparent:true,roughness:LITE?.6:.26,metalness:.08,color:0xffffff,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2-idx
+    })),
     posters:TEX.posters.map(c=>new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:.9})),
-    lamp:new THREE.MeshStandardMaterial({color:0x222222,emissive:0xfff2cc,emissiveIntensity:MD.id==='lite'?2.4:1.6}),
+    lamp:new THREE.MeshStandardMaterial({color:0x222222,emissive:0xfff2cc,emissiveIntensity:LITE?2.4:1.6}),
     lampOff:new THREE.MeshStandardMaterial({color:0x1a1a1a,emissive:0x000000}),
     lampRed:new THREE.MeshStandardMaterial({color:0x220000,emissive:0xff2211,emissiveIntensity:2.2}),
     screen:new THREE.MeshStandardMaterial({color:0x020a04,emissive:0x1fdd6a,emissiveIntensity:1.4}),
-    gen:new THREE.MeshStandardMaterial({color:0x3a4046,roughness:.6,metalness:.5}),
-    bloodPool:new THREE.MeshStandardMaterial({color:0x4a0508,roughness:.35}),
+    gen:new THREE.MeshStandardMaterial({color:0x3a4046,roughness:.58,metalness:.34}),
+    bloodPool:new THREE.MeshStandardMaterial({color:0x4a0508,roughness:.24,metalness:.1}),
     flare:new THREE.MeshStandardMaterial({color:0x881100,emissive:0xff3300,emissiveIntensity:3}),
     card:{
       red:new THREE.MeshStandardMaterial({color:0x881111,emissive:0xff3333,emissiveIntensity:.7}),
@@ -1466,7 +1489,7 @@ function buildMaterials(){
       green:new THREE.MeshStandardMaterial({color:0x118844,emissive:0x33ff88,emissiveIntensity:.7}),
       yellow:new THREE.MeshStandardMaterial({color:0x887711,emissive:0xffdd33,emissiveIntensity:.7}),
     },
-    heli:new THREE.MeshStandardMaterial({color:0x2e3a2e,roughness:.6,metalness:.4}),
+    heli:new THREE.MeshStandardMaterial({color:0x2e3a2e,roughness:.55,metalness:.35}),
   };
 }
 
@@ -1700,7 +1723,7 @@ class GateC{
   }
   update(dt){
     if(!this.mesh||this.type==='board')return;
-    // roll up: the bars/shutter shrink into the housing at the top — an open gate leaves the stairs clear
+    // roll up: the bars/shutter shrink into the housing at the top · an open gate leaves the stairs clear
     this.roll=lerp(this.roll??(this.open?1:0),this.open?1:0,Math.min(1,dt*1.6));
     const top=(this.baseY-this.f*CFG.FH)+2.45,s=1-0.93*this.roll;
     this.mesh.scale.y=s;
@@ -1756,32 +1779,55 @@ class Pickup{
     this.type=type;this.f=f;this.taken=false;this.baseY=y;
     const g=new THREE.Group();g.position.set(x,y,z);
     let mesh,glow=0xffcc66;
-    if(type==='battery'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.16,10),new THREE.MeshStandardMaterial({color:0x225522,emissive:0x33ff66,emissiveIntensity:.5,metalness:.5}));mesh.rotation.z=Math.PI/2;}
-    else if(type==='flare'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.035,0.26,8),MAT.flare);}
-    else if(type==='medkit'){mesh=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.14,0.22),new THREE.MeshStandardMaterial({color:0xcfcfcf,emissive:0xff2222,emissiveIntensity:.25}));}
-    else if(type==='crowbar'){
-      const cg=new THREE.Group();
-      const bm=new THREE.MeshStandardMaterial({color:0x7d1f22,emissive:0x551515,emissiveIntensity:.3,metalness:.75,roughness:.32});
-      const bar=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.03,0.03),bm);
-      const bend=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.028,0.028),bm);
-      bend.position.set(0.35,0.006,0.02);bend.rotation.y=0.65;
-      cg.add(bar,bend);cg.rotation.z=0.12;mesh=cg;
+    if(type==='battery'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.16,10),new THREE.MeshStandardMaterial({color:0x225522,emissive:0x33ff66,emissiveIntensity:.5,metalness:.35}));mesh.rotation.z=Math.PI/2;}
+    else if(type==='flare'){
+      const v2f=V2.ready&&V2.cloneProp('signal_flare',{ground:false,scale:0.95,emissiveBoost:0.55,emissiveColor:0x882208});
+      if(v2f){v2f.rotation.set(Math.PI*0.44,rand(0,TAU),0.2);mesh=v2f;}
+      else mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.035,0.26,8),MAT.flare);
     }
-    else if(type==='flashlight'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,0.3,10),new THREE.MeshStandardMaterial({color:0x333333,emissive:0xffdd88,emissiveIntensity:.4,metalness:.6}));mesh.rotation.z=Math.PI/2;}
+    else if(type==='medkit'){
+      const v2m=V2.ready&&V2.cloneProp('medkit_box',{ground:true,scale:0.88,emissiveBoost:0.22,emissiveColor:0x4a1616});
+      mesh=v2m||new THREE.Mesh(new THREE.BoxGeometry(0.3,0.14,0.22),new THREE.MeshStandardMaterial({color:0xcfcfcf,emissive:0xff2222,emissiveIntensity:.25}));
+    }
+    else if(type==='crowbar'){
+      const v2c=V2.ready&&V2.cloneProp('crowbar_pickup',{ground:false,scale:0.95,emissiveBoost:0.28,emissiveColor:0x551616});
+      if(v2c){v2c.rotation.set(Math.PI/2,0.35,0.15);mesh=v2c;}
+      else{
+        const cg=new THREE.Group();
+        const bm=new THREE.MeshStandardMaterial({color:0x7d1f22,emissive:0x551515,emissiveIntensity:.3,metalness:.36,roughness:.32});
+        const bar=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.03,0.03),bm);
+        const bend=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.028,0.028),bm);
+        bend.position.set(0.35,0.006,0.02);bend.rotation.y=0.65;
+        cg.add(bar,bend);cg.rotation.z=0.12;mesh=cg;
+      }
+    }
+    else if(type==='flashlight'){
+      const v2fl=V2.ready&&V2.cloneProp('flashlight_pickup',{ground:false,scale:1.05,emissiveBoost:0.32,emissiveColor:0x554422});
+      if(v2fl){v2fl.rotation.set(0,0.4,0);mesh=v2fl;}
+      else{mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,0.3,10),new THREE.MeshStandardMaterial({color:0x333333,emissive:0xffdd88,emissiveIntensity:.4,metalness:.36}));mesh.rotation.z=Math.PI/2;}
+    }
     else if(type.startsWith('card')){mesh=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.02,0.14),MAT.card[type.split('-')[1]]);}
     else if(type==='pistol'){
-      const pg=new THREE.Group();
-      const gm=new THREE.MeshStandardMaterial({color:0x23262b,metalness:.8,roughness:.3});
-      const slide=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.07,0.2),gm);
-      const grip=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.11,0.06),gm);
-      grip.position.set(0,-0.07,0.07);grip.rotation.x=0.25;
-      pg.add(slide,grip);pg.rotation.z=Math.PI/2*0.9;pg.rotation.y=0.3;mesh=pg;
+      const v2s=V2.ready&&V2.cloneProp('smg_pickup',{ground:false,scale:0.98,emissiveBoost:0.22,emissiveColor:0x242a34});
+      if(v2s){v2s.rotation.set(0,0.35,Math.PI/2*0.92);mesh=v2s;}
+      else{
+        const pg=new THREE.Group();
+        const gm=new THREE.MeshStandardMaterial({color:0x23262b,metalness:.36,roughness:.3});
+        const slide=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.07,0.2),gm);
+        const grip=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.11,0.06),gm);
+        grip.position.set(0,-0.07,0.07);grip.rotation.x=0.25;
+        pg.add(slide,grip);pg.rotation.z=Math.PI/2*0.9;pg.rotation.y=0.3;mesh=pg;
+      }
     }
     else if(type==='ammo'){
-      const ag=new THREE.Group();
-      const bx=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.09,0.11),new THREE.MeshStandardMaterial({color:0x6b5a2a,roughness:.8}));
-      const tip=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.02,0.11),new THREE.MeshStandardMaterial({color:0xc9a227,metalness:.8,roughness:.3,emissive:0x6b4e10,emissiveIntensity:.4}));
-      tip.position.y=0.055;ag.add(bx,tip);mesh=ag;
+      const v2a=V2.ready&&V2.cloneProp('ammo_crate',{ground:true,scale:0.13,emissiveBoost:0.22,emissiveColor:0x443614});
+      if(v2a){mesh=v2a;}
+      else{
+        const ag=new THREE.Group();
+        const bx=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.09,0.11),new THREE.MeshStandardMaterial({color:0x6b5a2a,roughness:.8}));
+        const tip=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.02,0.11),new THREE.MeshStandardMaterial({color:0xc9a227,metalness:.36,roughness:.3,emissive:0x6b4e10,emissiveIntensity:.4}));
+        tip.position.y=0.055;ag.add(bx,tip);mesh=ag;
+      }
     }
     else if(type==='note'){mesh=new THREE.Mesh(new THREE.PlaneGeometry(0.3,0.4),new THREE.MeshStandardMaterial({color:0xd8d2b8,emissive:0x8a8870,emissiveIntensity:.45,side:THREE.DoubleSide}));mesh.rotation.x=-Math.PI/2;mesh.rotation.z=rand(-0.6,0.6);}
     g.add(mesh);world.levels[f].add(g);
@@ -1828,7 +1874,7 @@ function freeSpot(f,x,z,r=0.35){
   }
   return true;
 }
-/* a random open spot inside a box — never inside a desk, bed, locker or wall */
+/* a random open spot inside a box · never inside a desk, bed, locker or wall */
 function randSpot(f,x0,x1,z0,z1,tries=40){
   for(let i=0;i<tries;i++){const x=rand(x0,x1),z=rand(z0,z1);if(freeSpot(f,x,z))return [x,z];}
   return null;
@@ -1938,42 +1984,60 @@ function furnishRoom(f,r,name){
   const cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2;
   const y=f*CFG.FH;
   const w=r.x1-r.x0-1.6,d=r.z1-r.z0-1.6;
-  const put=(x,z,sx,sy,sz,mat,opts)=>{
+  const put=(x,z,sx,sy,sz,mat,opts,v2Prop=null,v2Scale=1,v2RotY=0)=>{
     if(boxHitsKeepClear(f,x,z,sx,sz))return null;
     world.furn=world.furn||[];
     const m=addBox(f,x,y+sy/2,z,sx,sy,sz,mat,opts);
+    if(v2Prop&&V2.ready){
+      const pm=V2.cloneProp(v2Prop,{ground:true,scale:v2Scale});
+      if(pm){
+        m.material=new THREE.MeshBasicMaterial({visible:false});
+        m.castShadow=false;m.receiveShadow=false;
+        pm.position.y=-sy/2;
+        pm.rotation.y=v2RotY;
+        m.add(pm);
+      }
+    }
     const col=world.cols[f][world.cols[f].length-1];
     world.furn.push({f,x0:x-sx/2,x1:x+sx/2,z0:z-sz/2,z1:z+sz/2,y0:y,y1:y+sy,mesh:m,col});
     return m;
   };
-  if(th===0){ // classroom
+  if(th===0){ // classroom (Korean desk_chair_kr + locker_bank)
     const rows=Math.max(2,Math.floor(d/2.2)),cols=Math.max(2,Math.floor(w/2.0));
+    const faceRot=r.z0>0?0:Math.PI;
     for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
       if(Math.random()<0.14)continue;
       const x=r.x0+1.4+j*(w-0.6)/Math.max(1,cols-1||1),z=r.z0+1.6+i*(d-0.8)/Math.max(1,rows-1||1);
       if(boxHitsWall(f,x,z,1.1,1.5)||boxHitsKeepClear(f,x,z,1.1,1.5))continue; // never block a door
-      put(x,z,1.05,0.72,0.55,MAT.desk);put(x,z+0.45,0.4,0.45,0.4,MAT.dark,{col:false});
-      // chair
-      addBox(f,x,y+0.23,z-0.5,0.4,0.045,0.4,MAT.dark,{col:false});
-      addBox(f,x,y+0.55,z-0.68,0.4,0.5,0.045,MAT.dark,{col:false});
+      if(V2.ready&&V2.propGltf.desk_chair_kr){
+        put(x,z,1.05,0.76,0.62,MAT.desk,{},'desk_chair_kr',1.12,faceRot);
+      }else{
+        put(x,z,1.05,0.72,0.55,MAT.desk);put(x,z+0.45,0.4,0.45,0.4,MAT.dark,{col:false});
+        addBox(f,x,y+0.23,z-0.5,0.4,0.045,0.4,MAT.dark,{col:false});
+        addBox(f,x,y+0.55,z-0.68,0.4,0.5,0.045,MAT.dark,{col:false});
+      }
     }
     if(!boxHitsWall(f,cx,r.z0+1.1,1.9,0.8)&&!boxHitsKeepClear(f,cx,r.z0+1.1,1.9,0.8)){
       put(cx,r.z0+1.1,1.8,0.85,0.7,MAT.desk); // teacher desk
       addBox(f,cx,y+0.28,r.z0+1.1,0.42,0.05,0.42,MAT.dark,{col:false});
     }
-    addBox(f,r.x0+1.2,y+1.4,r.z0>0?r.z1-0.12:r.z0+0.12,2.6,1.1,0.1,MAT.dark,{col:false}); // blackboard, mounted on the wall opposite the door — south-side rooms have z1 as the door wall
+    const backWallZ=r.z0>0?r.z1-0.4:r.z0+0.4;
+    if(!boxHitsWall(f,r.x1-1.3,backWallZ,1.15,0.55)&&!boxHitsKeepClear(f,r.x1-1.3,backWallZ,1.15,0.55)){
+      put(r.x1-1.3,backWallZ,1.08,1.72,0.48,MAT.locker,{col:false},'locker_bank',1.0,r.z0>0?Math.PI:0);
+    }
+    addBox(f,r.x0+1.2,y+1.4,r.z0>0?r.z1-0.12:r.z0+0.12,2.6,1.1,0.1,MAT.dark,{col:false}); // blackboard
   }else if(th===1){ // office
     const n=irand(3,5);
     for(let i=0;i<n;i++){
       const x=rand(r.x0+1.4,r.x1-1.4),z=rand(r.z0+1.6,r.z1-1.2);
       if(boxHitsWall(f,x,z,1.35,0.7)||boxHitsKeepClear(f,x,z,1.35,0.7))continue;
-      put(x,z,1.3,0.75,0.65,MAT.desk);
-      if(Math.random()<0.5)addBox(f,x,y+0.95,z,1.4,0.4,0.1,MAT.wallDark,{col:false,ry:rand(0,TAU)});
+      put(x,z,1.3,0.75,0.65,MAT.desk,{},'desk_chair_kr',1.18,(i*1.9)%TAU);
+      if(Math.random()<0.5){if(!V2.ready)addBox(f,x,y+0.95,z,1.4,0.4,0.1,MAT.wallDark,{col:false,ry:rand(0,TAU)});else rand(0,TAU);}
     }
     for(let i=0;i<irand(1,3);i++){
       for(let t=0;t<4;t++){
         const x=rand(r.x0+1.2,r.x1-1.2);
-        if(!boxHitsWall(f,x,r.z0+0.8,0.55,1.15)&&!boxHitsKeepClear(f,x,r.z0+0.8,0.55,1.15)){put(x,r.z0+0.8,0.5,1.9,1.1,MAT.locker,{los:true});break;}
+        if(!boxHitsWall(f,x,r.z0+0.8,0.55,1.15)&&!boxHitsKeepClear(f,x,r.z0+0.8,0.55,1.15)){put(x,r.z0+0.8,0.5,1.9,1.1,MAT.locker,{los:true},'locker_bank',1.05,Math.PI/2);break;}
       }
     }
     // bookshelf with books
@@ -1986,15 +2050,28 @@ function furnishRoom(f,r,name){
       bp.position.set(bx,y+0.95,r.z1-0.53);world.levels[f].add(bp);
       break;
     }
-  }else if(th===2){ // lab
+  }else if(th===2){ // biology & chemistry labs (lab_bench_jars + locker_bank)
     for(let i=0;i<irand(2,4);i++){
       const z=r.z0+1.6+i*1.9;
       if(z>r.z1-0.8)break;
-      if(boxHitsWall(f,cx,clamp(z,r.z0+1,r.z1-1),w*0.7+0.2,0.85)||boxHitsKeepClear(f,cx,clamp(z,r.z0+1,r.z1-1),w*0.7+0.2,0.85))continue;
-      put(cx,clamp(z,r.z0+1,r.z1-1),w*0.7,0.9,0.8,MAT.dark,{});
+      const cz2=clamp(z,r.z0+1,r.z1-1);
+      if(boxHitsWall(f,cx,cz2,w*0.7+0.2,0.85)||boxHitsKeepClear(f,cx,cz2,w*0.7+0.2,0.85))continue;
+      const benchBox=put(cx,cz2,w*0.7,0.9,0.8,MAT.dark,{});
+      if(benchBox&&V2.ready&&V2.propGltf.lab_bench_jars){
+        benchBox.material=new THREE.MeshBasicMaterial({visible:false});
+        benchBox.castShadow=false;
+        const nSeg=Math.max(1,Math.round((w*0.7)/1.55));
+        for(let k=0;k<nSeg;k++){
+          const lb=V2.cloneProp('lab_bench_jars',{ground:true,scale:1.05});
+          if(lb){
+            lb.position.set((k-(nSeg-1)/2)*1.48,-0.45,0);
+            benchBox.add(lb);
+          }
+        }
+      }
     }
-    if(!boxHitsWall(f,r.x0+1,r.z1-1,0.65,0.95)&&!boxHitsKeepClear(f,r.x0+1,r.z1-1,0.65,0.95))put(r.x0+1,r.z1-1,0.6,1.9,0.9,MAT.locker,{los:true});
-    if(!boxHitsWall(f,r.x1-1,r.z0+1,0.65,0.95)&&!boxHitsKeepClear(f,r.x1-1,r.z0+1,0.65,0.95))put(r.x1-1,r.z0+1,0.6,1.9,0.9,MAT.locker,{los:true});
+    if(!boxHitsWall(f,r.x0+1,r.z1-1,0.65,0.95)&&!boxHitsKeepClear(f,r.x0+1,r.z1-1,0.65,0.95))put(r.x0+1,r.z1-1,0.6,1.9,0.9,MAT.locker,{los:true},'locker_bank',0.95,Math.PI/2);
+    if(!boxHitsWall(f,r.x1-1,r.z0+1,0.65,0.95)&&!boxHitsKeepClear(f,r.x1-1,r.z0+1,0.65,0.95))put(r.x1-1,r.z0+1,0.6,1.9,0.9,MAT.locker,{los:true},'locker_bank',0.95,-Math.PI/2);
   }else{ // dorm
     for(let i=0;i<irand(2,4);i++){
       for(let t=0;t<4;t++){
@@ -2005,7 +2082,7 @@ function furnishRoom(f,r,name){
     for(let i=0;i<irand(1,3);i++){
       for(let t=0;t<4;t++){
         const x=rand(r.x0+1.2,r.x1-1.2);
-        if(!boxHitsWall(f,x,r.z1-0.7,0.55,1.15)&&!boxHitsKeepClear(f,x,r.z1-0.7,0.55,1.15)){put(x,r.z1-0.7,0.5,1.9,1.1,MAT.locker,{los:true});break;}
+        if(!boxHitsWall(f,x,r.z1-0.7,0.55,1.15)&&!boxHitsKeepClear(f,x,r.z1-0.7,0.55,1.15)){put(x,r.z1-0.7,0.5,1.9,1.1,MAT.locker,{los:true},'locker_bank',1.0,Math.PI);break;}
       }
     }
   }
@@ -2034,7 +2111,7 @@ function buildFloor(f){
   const FH=CFG.FH,TOW=CFG.TOWER,LA=CFG.LANE;
   const PW=floorPower(f);
   SIGN_GLOW=PW.signs;
-  // plate (4 boxes, leaving lane hole) — the hole is cut WIDER than the stairs so the
+  // plate (4 boxes, leaving lane hole) · the hole is cut WIDER than the stairs so the
   // slab above can never read like a "roof" blocking the climb
   const SHAFT={x0:LA.x0-0.12,x1:LA.x1+0.16,z0:LA.z0-0.16,z1:LA.z1+0.16};
   const pf=(x0,z0,x1,z1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,0.22,z1-z0),MAT.floor);m.position.set((x0+x1)/2,y-0.11,(z0+z1)/2);m.receiveShadow=true;L.add(m);};
@@ -2060,7 +2137,7 @@ function buildFloor(f){
   addWall(f,16,-1.4,16,1.8,{y:y+2.3,h:FH-2.3});
   // stairs (steps + analytic ground). Steps are THIN TREADS (0.22 slabs at walking height):
   // full-height boxes from the flight above used to wedge down to zero headroom over the
-  // flight below — the "invisible rooftop" that blocked the way to the next floor.
+  // flight below · the "invisible rooftop" that blocked the way to the next floor.
   const nSteps=Math.round((LA.x1-LA.x0)/CFG.STEP);
   for(let i=0;i<nSteps;i++){
     const h=(i+1)*FH/nSteps;
@@ -2079,7 +2156,7 @@ function buildFloor(f){
   if(f===0)addWall(f,SHAFT.x1,SHAFT.z0,SHAFT.x1,SHAFT.z1,{mat:MAT.wall,los:false,h:FH-0.06});
   // the way DOWN, painted on the shaft wall end at each landing (the top of the flight below)
   if(f>0)signOn(f,22.31,y+2.55,SHAFT.z0,Math.PI/2,TEX.sign(T('sg_down',{f:floorName(f-1)}),'#06180a','#59ff7a'),0.9,0.22,EXIT_GLOW);
-  // EXIT signs on the shaft-wall end faces — visible while you climb; the landing is sideways
+  // EXIT signs on the shaft-wall end faces · visible while you climb; the landing is sideways
   const exitSign=(zz)=>signOn(f,22.31,y+2.0,zz,Math.PI/2,TEX.sign(T('sg_exit'),'#06180a','#59ff7a'),0.9,0.26,EXIT_GLOW);
   exitSign(SHAFT.z0);exitSign(SHAFT.z1);
   // glowing arrow on the landing plate pointing out of the shaft
@@ -2093,10 +2170,10 @@ function buildFloor(f){
   // floor label + stairwell sign
   signOn(f,16.13,y+1.9,0.2,-Math.PI/2,TEX.floorLabel(f),1.1,0.55,EXIT_GLOW);
   signOn(f,15.84,y+2.55,0.2,-Math.PI/2,TEX.sign(T('sg_stairs'),'#06180a','#59ff7a'),1.5,0.38,EXIT_GLOW);
-  // ---- corridor lights — FIXED INVENTORY. three.js bakes the visible light counts into every
+  // ---- corridor lights · FIXED INVENTORY. three.js bakes the visible light counts into every
   // material's shader program: a floor with a different light count than its neighbours forces a
   // full program recompile on each stairwell crossing (multi-second stalls). So every floor
-  // carries the SAME slots — a light that is "off" is intensity 0, never omitted.
+  // carries the SAME slots · a light that is "off" is intensity 0, never omitted.
   const LITE=MD.id==='lite';
   for(let lx=-21,lidx=0;lx<16;lx+=6,lidx++){
     const slot=(lidx===1||lidx===3||lidx===5);   // the 3 real-light slots among the 7 lamp fixtures
@@ -2109,7 +2186,7 @@ function buildFloor(f){
       if(lit&&Math.random()<PW.flicker){pl.userData.flicker=true;pl.userData.base=pl.intensity;world.flicker=world.flicker||[];world.flicker.push(pl);}
     }
   }
-  // red emergency slot — always present (a fixed light inventory), lit by the power profile
+  // red emergency slot · always present (a fixed light inventory), lit by the power profile
   const er=new THREE.PointLight(0xff2211,PW.red,PW.alarm?11:8,2);
   er.position.set(PW.alarm?-4:rand(-20,10),y+FH-0.7,PW.alarm?0:rand(-1,1));L.add(er);
   if(PW.alarm){er.userData.base=PW.red;(world.alarms=world.alarms||[]).push(er);}
@@ -2137,7 +2214,7 @@ function buildFloor(f){
     ar.rotation.x=-Math.PI/2;ar.rotation.z=-Math.PI/2;   // tip (+Y of the texture) turned to point EAST (+x), toward the stairwell
     ar.position.set(ax,y+0.02,0);L.add(ar);
   }
-  // glowing portal frame around the tower archway — the way up is impossible to miss
+  // glowing portal frame around the tower archway · the way up is impossible to miss
   const archM=new THREE.MeshStandardMaterial({color:0x0d2010,emissive:0x2fbf5f,emissiveIntensity:1.3*PW.exit});
   const archTop=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.16,3.6),archM);archTop.position.set(16.06,y+2.32,0.2);L.add(archTop);
   const archSide1=new THREE.Mesh(new THREE.BoxGeometry(0.14,2.3,0.16),archM);archSide1.position.set(16.06,y+1.15,-1.45);L.add(archSide1);
@@ -2166,7 +2243,7 @@ function buildFloor(f){
   ];
   const names=[...ROOM_NAMES()[themeOf(f)]];
   const layout={rooms:[],corridor:{x0:-24,z0:-1.6,x1:16,z1:1.6},tower:{x0:TOW.x0,z0:TOW.z0,x1:TOW.x1,z1:TOW.z1}};
-  const northDoorXs=[];   // door-label signs live on the same wall/z as the stairs wayfinding signs below — track them so the two never overlap
+  const northDoorXs=[];   // door-label signs live on the same wall/z as the stairs wayfinding signs below · track them so the two never overlap
   for(const r of rooms){
     // front wall with 1-2 doors
     const frontZ=r.z0>0?r.z0:r.z1;
@@ -2176,7 +2253,7 @@ function buildFloor(f){
       const dx2=dx1>=(r.x0+r.x1)/2?rand(r.x0+2,r.x0+4.5):rand(r.x1-4.5,r.x1-2);
       if(Math.abs(dx2-dx1)>2.2)doorXs.push(dx2);
     }
-    // front wall: always built — full-height pieces between the doorways + a lintel over each gap.
+    // front wall: always built · full-height pieces between the doorways + a lintel over each gap.
     // (Before, a second door rolled too close to the first skipped the WHOLE wall: an open room.)
     doorXs.sort((p,q)=>p-q);
     let wx=r.x0;
@@ -2189,7 +2266,7 @@ function buildFloor(f){
     (world.frontWalls=world.frontWalls||[]).push({f,key:r.key,x0:r.x0,x1:r.x1,z:frontZ,doors:doorXs.slice()});
     // side divider walls between rooms
     addWall(f,r.x0,frontZ,r.x0,r.z0>0?r.z1:r.z0);
-    // doors (1.6m leaf in a 1.7m gap — comfortable to walk through; swing into the room)
+    // doors (1.6m leaf in a 1.7m gap · comfortable to walk through; swing into the room)
     for(const dx of doorXs){
       const d=new DoorC(f,dx-0.8,frontZ,1.6,'x',{label:'Open door',swing:r.z0>0?1:-1});
       d.room=r.key;
@@ -2247,7 +2324,7 @@ function buildFloor(f){
   if(f===5)signOn(5,12,y+2.5,1.46,Math.PI,TEX.sign(T('sg_infir'),'#101020','#59ff7a'),2,0.44);
   if(f===CFG.FLOORS-1)specialTop(L,y);
   pruneFurniture();
-  // boarded deco doors (loot inside) — never on a mission room
+  // boarded deco doors (loot inside) · never on a mission room
   const questRoom=r=>(f===2&&r.key==='S2')||(f===4&&r.key==='S3')||(f===5&&r.key==='S1')||(f===3&&r.key==='N1')||(f===5&&r.key==='N3');
   let boardedN=0;
   for(const r of rooms){
@@ -2261,7 +2338,7 @@ function buildFloor(f){
       if(Math.random()<0.6)spawnSupply(pick(['battery','flare']),f,r.x0+1,r.x1-1,Math.min(r.z0,r.z1)+1,Math.max(r.z0,r.z1)-1);
     }
   }
-  // ---- regular pickups (more supplies in lite) — resting on open floor
+  // ---- regular pickups (more supplies in lite) · resting on open floor
   const X0=-22.5,X1=14.5,Z0=-9,Z1=9;
   const nB=Math.max(2,Math.round(irand(2,4)*MD.loot));
   for(let i=0;i<nB;i++)spawnSupply('battery',f,X0,X1,Z0,Z1);
@@ -2269,7 +2346,7 @@ function buildFloor(f){
   if(Math.random()<MD.loot-0.9)spawnSupply('medkit',f,X0,X1,Z0,Z1);
   if(f>=3)for(let i=0;i<Math.round(irand(1,2)*MD.loot);i++)spawnSupply('flare',f,X0,X1,Z0,Z1);
   if(f>=2)for(let i=0;i<irand(1,2);i++)spawnSupply('ammo',f,X0,X1,Z0,Z1);
-  // ---- zombies — encounter escalation: floors 1-2 keep a lone drifter each (plus the
+  // ---- zombies · encounter escalation: floors 1-2 keep a lone drifter each (plus the
   // scripted first contact), then density climbs with height. Ji-eun's room stays empty.
   let zCount;
   if(MD.jumpscares){
@@ -2332,41 +2409,63 @@ function specialEntrance(L,y){
   world.f0door=world.roomDoor['0:S2'];
 }
 function specialCCTV(L,y){
-  // S2 = CCTV & POWER (x[-10,2] z[-10,-1.6]) — FLOOR 2
+  // S2 = CCTV & POWER (x[-10,2] z[-10,-1.6]) - FLOOR 2
   world.roomDoor['2:S2'].label='CCTV & POWER';
-  // generator
+  // diesel generator
   const gen=addBox(2,0.8,y+0.8,-8.8,1.4,1.6,1.0,MAT.gen,{los:true});
+  if(V2.ready&&V2.propGltf.diesel_generator){
+    const dg=V2.cloneProp('diesel_generator',{ground:true,scale:1.15});
+    if(dg){gen.material=new THREE.MeshBasicMaterial({visible:false});dg.position.y=-0.8;gen.add(dg);}
+  }
   const handle=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.34,0.1),new THREE.MeshStandardMaterial({color:0xaa1111,emissive:0xff2222,emissiveIntensity:1.6}));
-  handle.position.set(0,1.0,0.55);gen.add(handle);
+  handle.position.set(0,0.45,0.55);gen.add(handle);
   world.breakers.main={mesh:handle,f:2,x:0.8,z:-8.25};
   clearArea(2,0.8,-7.2,1.4);clearArea(2,-5,-3.0,1.7);   // keep the generator and the terminal reachable
-  // terminal desk with monitors
-  addBox(2,-5,y+0.4,-4.2,2.4,0.8,1.0,MAT.desk);
-  for(let i=0;i<3;i++){
-    const mon=addBox(2,-5.8+i*0.8,y+1.25,-4.45,0.62,0.5,0.08,MAT.screen,{col:false});
-    world.termMons=world.termMons||[];world.termMons.push(mon);
+  // terminal desk with 4-CRT CCTV console
+  const deskBox=addBox(2,-5,y+0.4,-4.2,2.4,0.8,1.0,MAT.desk);
+  if(V2.ready&&V2.propGltf.cctv_console){
+    const cc=V2.cloneProp('cctv_console',{ground:true,scale:1.25});
+    if(cc){
+      deskBox.material=new THREE.MeshBasicMaterial({visible:false});
+      cc.position.y=-0.4;
+      world.termMons=world.termMons||[];
+      cc.traverse(o=>{
+        if(o.isMesh&&/^Screen_\d/.test(o.name)){
+          o.material=MAT.screen.clone();
+          world.termMons.push(o);
+        }
+      });
+      deskBox.add(cc);
+    }
+  }else{
+    for(let i=0;i<3;i++){
+      const mon=addBox(2,-5.8+i*0.8,y+1.25,-4.45,0.62,0.5,0.08,MAT.screen,{col:false});
+      world.termMons=world.termMons||[];world.termMons.push(mon);
+    }
   }
   world.terminal={f:2,x:-5,z:-4.2};
-  // (CCTV green light = the per-floor "room" light slot, lit in the corridor block above)
   new Pickup('card-red',2,-4.4,y+0.84,-4.0,{id:'story-card-red'});
-  // co-op: a sidearm + spare rounds for each survivor (all on the desk, in front of the monitors)
-  const side=G.mp?[[-3.95,-3.9],[-4.2,-3.9],[-3.95,-4.15],[-4.2,-4.15]]:[[-4.0,-3.95]];
+  const side=G.mp?[[-3.95,-3.9],[-4.2,-3.9],[-3.95,-4.15],[-4.2,-4.15]]:[[-4.05,-3.82]];
   side.forEach((pp,i)=>new Pickup('pistol',2,pp[0],y+0.85,pp[1],{id:i===0?'story-pistol':'story-pistol'+(i+1)}));
-  const ammoSpots=G.mp?[[-5.3,-3.9],[-5.55,-3.9],[-5.3,-4.15],[-5.55,-4.15]]:[[-5.4,-3.95]];
+  const ammoSpots=G.mp?[[-5.75,-3.82],[-5.95,-3.82],[-5.75,-4.05],[-5.95,-4.05]]:[[-5.82,-3.82]];
   ammoSpots.forEach((pp,i)=>new Pickup('ammo',2,pp[0],y+0.86,pp[1],{id:'story-ammo'+(i+1)}));
   signOn(2,-5,y+2.6,-1.44,0,TEX.sign(T('sg_cctv'),'#101020','#59ff7a'),2.4,0.5,EXIT_GLOW);
 }
 function specialElectrical(L,y){
-  // S3 = ELECTRICAL (x[2,16] z[-10,-1.6]) — utility breaker, FLOOR 4
+  // S3 = ELECTRICAL (x[2,16] z[-10,-1.6]) - utility breaker, FLOOR 4
   const box=addBox(4,9,y+0.8,-9.2,1.2,1.6,0.6,MAT.gen,{los:true});
+  if(V2.ready&&V2.propGltf.electrical_breaker){
+    const eb=V2.cloneProp('electrical_breaker',{ground:true,scale:1.45});
+    if(eb){box.material=new THREE.MeshBasicMaterial({visible:false});eb.position.y=-0.8;box.add(eb);}
+  }
   const handle=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.34,0.1),new THREE.MeshStandardMaterial({color:0x117711,emissive:0x33ff66,emissiveIntensity:1.6}));
-  handle.position.set(0,0,0.36);box.add(handle);
+  handle.position.set(0,0.05,0.36);box.add(handle);
   world.breakers.sub={mesh:handle,f:4,x:9,z:-8.9};
   clearArea(4,9,-8.0,1.5);
   signOn(4,9,y+2.5,-1.44,0,TEX.sign(T('sg_elec'),'#101020','#59ff7a'),2,0.44);
 }
 function specialServer(L,y){
-  // S1 inner boarded rack room x[-24,-19] z[-10,-6], doorway in z=-6 wall — FLOOR 4
+  // S1 inner boarded rack room x[-24,-19] z[-10,-6], doorway in z=-6 wall · FLOOR 4
   addWall(4,-19,-10,-19,-6);
   addWall(4,-24,-6,-21.3,-6);
   addWall(4,-19.9,-6,-19,-6);
@@ -2378,7 +2477,7 @@ function specialServer(L,y){
   new Pickup('medkit',4,-20.2,y+0.09,-7.3,{id:'prep-med'});
   signOn(4,-17,y+2.5,-1.44,0,TEX.sign(T('sg_server'),'#101020','#59ff7a'),2,0.44);
 }
-/* Floor 5, room S1: Ji-eun's hiding place — a shelf screens her corner from the doorway */
+/* Floor 5, room S1: Ji-eun's hiding place · a shelf screens her corner from the doorway */
 function specialHideout(L,y){
   clearArea(5,-22.6,-8.4,2.4);
   addBox(5,-22.35,y+0.95,-7.35,1.5,1.9,0.4,MAT.wallDark,{los:true});
@@ -2396,7 +2495,7 @@ function specialTop(L,y){
 function buildRoof(){
   const L=new THREE.Group();world.levels.push(L);world.roofGroup=L;scene.add(L);
   const y=CFG.ROOF_Y,LA=CFG.LANE;
-  // same fixed light slots as every other floor (see buildFloor) — the roof's extraction
+  // same fixed light slots as every other floor (see buildFloor) · the roof's extraction
   // beacon, helicopter beam and moon/sun sunlight CLAIM the room/spot/dir slots instead of
   // adding extra lights, so the renderer's light counts never change at the top of the tower
   const roomSlot=new THREE.PointLight(0xff3a22,0,12,1.8);roomSlot.position.set(2,y+0.8,3.5);L.add(roomSlot);
@@ -2406,7 +2505,7 @@ function buildRoof(){
   const dirSlot=new THREE.DirectionalLight(MD.sky==='night'?0x8fa8ff:0xfff0d8,0);
   dirSlot.position.set(-40,y+60,-60);L.add(dirSlot,dirSlot.target);dirSlot.target.position.set(0,y,0);
   (world.slotLights=world.slotLights||[]).push({floor:CFG.FLOORS,room:roomSlot,spot:spotSlot,dir:dirSlot});
-  const pf=(x0,z0,x1,z1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,0.3,z1-z0),MAT.dark);m.position.set((x0+x1)/2,y-0.15,(z0+z1)/2);m.receiveShadow=true;L.add(m);};
+  const pf=(x0,z0,x1,z1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,0.3,z1-z0),MAT.roofAsphalt||MAT.dark);m.position.set((x0+x1)/2,y-0.15,(z0+z1)/2);m.receiveShadow=true;L.add(m);};
   pf(-24,-10,LA.x0,10);pf(LA.x0,-10,LA.x1,LA.z0);pf(LA.x0,LA.z1,LA.x1,10);pf(LA.x1,-10,24,10);
   // parapet
   addWall(CFG.FLOORS,-24,-10,-24,10,{h:1.05,mat:MAT.wallDark});
@@ -2417,9 +2516,9 @@ function buildRoof(){
   addWall(CFG.FLOORS,LA.x0,LA.z0-0.05,22.25,LA.z0+0.05,{h:1.0,mat:MAT.rail,los:false});
   addWall(CFG.FLOORS,LA.x0,LA.z1-0.05,22.25,LA.z1+0.05,{h:1.0,mat:MAT.rail,los:false});
   // helipad
-  const padC=makeCanvas(256,256,(x,w,h)=>{x.fillStyle='#2b2b2e';x.fillRect(0,0,w,h);x.strokeStyle='#e8e4da';x.lineWidth=10;x.beginPath();x.arc(w/2,h/2,100,0,TAU);x.stroke();x.fillStyle='#e8e4da';x.font='bold 150px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('H',w/2,h/2+8);});
+  const padC=makeCanvas(256,256,(x,w,h)=>{x.fillStyle='rgba(26,28,32,0.78)';x.fillRect(0,0,w,h);x.strokeStyle='#e8e4da';x.lineWidth=10;x.beginPath();x.arc(w/2,h/2,100,0,TAU);x.stroke();x.fillStyle='#e8e4da';x.font='bold 150px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('H',w/2,h/2+8);});
   const padT=new THREE.CanvasTexture(padC);padT.colorSpace=THREE.SRGBColorSpace;
-  const pad=new THREE.Mesh(new THREE.CircleGeometry(4.4,40),new THREE.MeshStandardMaterial({map:padT,roughness:.9}));
+  const pad=new THREE.Mesh(new THREE.CircleGeometry(4.4,40),new THREE.MeshStandardMaterial({map:padT,transparent:true,roughness:.68}));
   pad.rotation.x=-Math.PI/2;pad.position.set(2,y+0.02,0);L.add(pad);
   // extraction zone
   const ring=new THREE.Mesh(new THREE.TorusGeometry(ROOF.RADIUS-0.2,0.07,8,40),new THREE.MeshStandardMaterial({color:0x113311,emissive:0x33ff66,emissiveIntensity:0.7}));
@@ -2428,32 +2527,88 @@ function buildRoof(){
   beam.position.set(2,y+4.5,3.5);L.add(beam);
   // the signal flare stand in the middle of the circle (unlit until you light it)
   const stand=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,0.34,8),new THREE.MeshStandardMaterial({color:0x5a1a10,emissive:0xff3300,emissiveIntensity:0.0}));
-  stand.position.set(2,y+0.17,3.5);L.add(stand);
+  stand.position.set(2,y+0.17,3.5);
+  if(V2.ready&&V2.propGltf.signal_flare){
+    const sf=V2.cloneProp('signal_flare',{ground:false,scale:1.45});
+    if(sf)stand.add(sf);
+  }
+  L.add(stand);
   world.extract={x:2,z:3.5,y:y,ring,beam,stand,smoke:[],smokeT:0};
   // a military drop by the roof door: ammo for the last stand
-  addBox(CFG.FLOORS,12.6,y+0.3,-5.2,1.2,0.6,0.7,MAT.gen,{los:true});
+  const dropBox=addBox(CFG.FLOORS,12.6,y+0.3,-5.2,1.2,0.6,0.7,MAT.gen,{los:true});
+  if(V2.ready&&V2.propGltf.ammo_crate){
+    dropBox.material=new THREE.MeshBasicMaterial({visible:false});
+    for(const ox of [-0.28,0.28]){
+      const ac=V2.cloneProp('ammo_crate',{ground:true,scale:1.15});
+      if(ac){ac.position.set(ox,-0.3,0);dropBox.add(ac);}
+    }
+  }
   for(let i=0;i<5;i++)spawnSupply('ammo',CFG.FLOORS,10.5,14.5,-4.3,-2.8);
+  // Rooftop HVAC & diesel backup unit along outer edge (keeps center helipad clear)
+  if(V2.ready&&V2.propGltf.diesel_generator){
+    const hvac=addBox(CFG.FLOORS,-18.5,y+0.8,-7.8,1.5,1.6,1.1,MAT.gen,{los:true});
+    const dg=V2.cloneProp('diesel_generator',{ground:true,scale:1.18});
+    if(dg){hvac.material=new THREE.MeshBasicMaterial({visible:false});dg.position.y=-0.8;hvac.add(dg);}
+  }
+  // 360-degree blacked-out Korean city skyline silhouettes (no more floating slab in empty void)
+  {
+    const skyG=new THREE.Group();
+    const bldgMat=new THREE.MeshBasicMaterial({color:MD.sky==='night'?0x05070c:0x78889a,fog:false});
+    const fireGlowMat=new THREE.MeshBasicMaterial({color:0x380c06,fog:false});
+    const winTex=makeCanvas(64,128,(x,w,h)=>{
+      x.fillStyle=MD.sky==='night'?'#05070c':'#7c8c9e';x.fillRect(0,0,w,h);
+      for(let r=0;r<16;r++)for(let c=0;c<6;c++){
+        const hsh=((r*37+c*73+11)%100);
+        if(MD.sky==='night'&&hsh<7){
+          x.fillStyle=hsh<2?'rgba(255,95,45,0.65)':'rgba(255,205,120,0.45)';
+          x.fillRect(6+c*9,6+r*7.5,5,4);
+        }else if(MD.sky!=='night'&&hsh<55){
+          x.fillStyle='rgba(205,228,248,0.5)';x.fillRect(6+c*9,6+r*7.5,5,4);
+        }
+      }
+    });
+    const wt=new THREE.CanvasTexture(winTex);wt.colorSpace=THREE.SRGBColorSpace;
+    const towerMat=new THREE.MeshBasicMaterial({map:wt,fog:false});
+    for(let i=0;i<32;i++){
+      const ang=(i/32)*TAU+0.08,dist=54+(i%5)*7.5;
+      const bw=7+(i%4)*3.2,bh=16+((i*13)%26),bd=6+(i%3)*2.5;
+      const m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),(i%2===0)?towerMat:bldgMat);
+      m.position.set(Math.cos(ang)*dist,y-14+bh/2,Math.sin(ang)*dist);
+      m.lookAt(0,m.position.y,0);
+      skyG.add(m);
+    }
+    L.add(skyG);
+  }
   // moon + city glow
   const moon=new THREE.Mesh(new THREE.CircleGeometry(3.4,24),new THREE.MeshBasicMaterial({color:0xd8dcff,fog:false}));
   moon.position.set(-60,y+42,-90);moon.lookAt(2,y,-8);L.add(moon);world.moon=moon;
   // moonlight (night) / sunlight (day) = the roof's directional slot
-  dirSlot.intensity=MD.sky==='night'?0.5:1.0;
+  dirSlot.intensity=MD.sky==='night'?0.48:1.0;
   dirSlot.position.set(MD.sky==='night'?-40:-30,MD.sky==='night'?60:40,MD.sky==='night'?-60:-40);
-  // helicopter
-  const heli=new THREE.Group();heli.position.set(2,y+9,3.5);
-  const body=new THREE.Mesh(new THREE.CapsuleGeometry(1.5,2.6,6,12),MAT.heli);body.rotation.z=Math.PI/2;body.position.y=-1;heli.add(body);
-  const nose=new THREE.Mesh(new THREE.SphereGeometry(1.1,12,10),new THREE.MeshStandardMaterial({color:0x182028,roughness:.2,metalness:.6}));nose.position.set(2.4,-1.1,0);heli.add(nose);
-  const tail=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.5,0.4),MAT.heli);tail.position.set(-3.6,-0.8,0);heli.add(tail);
-  const fin=new THREE.Mesh(new THREE.BoxGeometry(0.5,1.4,0.12),MAT.heli);fin.position.set(-5.6,-0.4,0);heli.add(fin);
-  const rotor=new THREE.Mesh(new THREE.BoxGeometry(11,0.06,0.4),MAT.dark);rotor.position.y=0.7;heli.add(rotor);
-  const rotor2=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.06,11),MAT.dark);rotor2.position.y=0.7;heli.add(rotor2);
-  const skid1=new THREE.Mesh(new THREE.BoxGeometry(3.4,0.1,0.14),MAT.rail);skid1.position.set(0,-2.35,0.9);heli.add(skid1);
-  const skid2=skid1.clone();skid2.position.z=-0.9;heli.add(skid2);
+  // UH-60 Extraction Helicopter (GLB in browser, procedural fallback in Node _sim)
+  let heli=new THREE.Group();heli.position.set(2,y+9,3.5);
+  let rotor=null,rotor2=null,tailRotor=null;
+  const v2Heli=V2.ready&&V2.buildHelicopter();
+  if(v2Heli){
+    heli.add(v2Heli.root);
+    rotor=v2Heli.mainRotor||new THREE.Group();
+    tailRotor=v2Heli.tailRotor||null;
+    rotor2=new THREE.Group();
+  }else{
+    const body=new THREE.Mesh(new THREE.CapsuleGeometry(1.5,2.6,6,12),MAT.heli);body.rotation.z=Math.PI/2;body.position.y=-1;heli.add(body);
+    const nose=new THREE.Mesh(new THREE.SphereGeometry(1.1,12,10),new THREE.MeshStandardMaterial({color:0x182028,roughness:.2,metalness:.36}));nose.position.set(2.4,-1.1,0);heli.add(nose);
+    const tail=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.5,0.4),MAT.heli);tail.position.set(-3.6,-0.8,0);heli.add(tail);
+    const fin=new THREE.Mesh(new THREE.BoxGeometry(0.5,1.4,0.12),MAT.heli);fin.position.set(-5.6,-0.4,0);heli.add(fin);
+    rotor=new THREE.Mesh(new THREE.BoxGeometry(11,0.06,0.4),MAT.dark);rotor.position.y=0.7;heli.add(rotor);
+    rotor2=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.06,11),MAT.dark);rotor2.position.y=0.7;heli.add(rotor2);
+    const skid1=new THREE.Mesh(new THREE.BoxGeometry(3.4,0.1,0.14),MAT.rail);skid1.position.set(0,-2.35,0.9);heli.add(skid1);
+    const skid2=skid1.clone();skid2.position.z=-0.9;heli.add(skid2);
+  }
   // helicopter spotlight = the roof's spot slot (re-parented into the heli, same light count)
   const spot=spotSlot;spot.intensity=900;
   spot.position.set(0,-2,0);heli.add(spot);heli.add(spot.target);spot.target.position.set(0,-11,0);
   L.add(heli);
-  world.heli={g:heli,rotor,rotor2};
+  world.heli={g:heli,rotor,rotor2,tailRotor};
   // ---- sky per mode
   if(MD.sky==='night'){
     const starGeo=new THREE.BufferGeometry();
@@ -2492,19 +2647,19 @@ function buildWorld(){
   buildRoof();
   // gates
   for(const[k,type]of Object.entries(GATE_PLAN))new GateC(+k,type);
-  // notes — always on open floor (never inside a desk, bed or locker)
+  // notes · always on open floor (never inside a desk, bed or locker)
   for(const n of notesList()){
     const p=n.fixed?[n.x,n.z]:nearFree(n.f,n.x,n.z);
     new Pickup('note',n.f,p[0],n.f*CFG.FH+n.y,p[1],{id:n.id});
   }
-  // MR. PARK — already bitten, lying in the Floor 3 hall right outside the stairwell arch:
+  // MR. PARK · already bitten, lying in the Floor 3 hall right outside the stairwell arch:
   // the first thing you see on that floor. Talk, take his card… then he turns.
   new SurvivorNPC('park',3,10.9,0.95,{pose:'lying',yaw:Math.PI/2,skin:0xa89684,cloth:0x2c2f36,pants:0x2c2f36,hair:0x8e8a84,
     nameKey:'npc1_name',nameKeyL:'npc1l_name',
     lines:['npc1_1','npc1_2','npc1_3'],linesL:['npc1l_1','npc1l_2','npc1l_3'],
     talkQuest:'q_parktalk',onDone:()=>{G.flags.parkTalked=true;netFlag('parkTalked');spawnParkItems();questCheck();}});
   decal(3,11.9,0.95,0.75,MAT.bloodPool);
-  // JI-EUN — hiding on Floor 5, in the south-west room, behind a shelf. She stays there.
+  // JI-EUN · hiding on Floor 5, in the south-west room, behind a shelf. She stays there.
   new SurvivorNPC('jieun',5,-22.95,-8.95,{pose:'sit',yaw:-Math.PI*0.8,skin:0xc9a88e,cloth:0x2e3a5a,hair:0x120e0c,hp:160,
     nameKey:'npc2_name',lines:['npc2_1','npc2_2','npc2_3','npc2_4'],linesL:['npc2l_1','npc2l_2','npc2l_3','npc2l_4'],
     talkQuest:'q_jtalk',onDone:()=>startJieunChoice()});
@@ -2520,7 +2675,7 @@ const ZR=0.46;   // shoulders stay out of the plaster, but they still fit betwee
 function inCorridor(x,z){return z>CORR.z0&&z<CORR.z1&&x<CORR.x1;}
 function roomSide(z){return z>=0?1:-1;}
 /* ---------- walkable grid + flow field ----------
-   The building is stamped into a 0.5 m grid once per floor (walls and furniture block, doors do not —
+   The building is stamped into a 0.5 m grid once per floor (walls and furniture block, doors do not  - 
    a hunting zombie opens those). A breadth-first search from the hunted human then gives every cell a
    step count, and each zombie simply walks to the neighbouring cell with the smaller number. That is
    what makes them come round the partition and out of the doorway instead of scraping along a wall. */
@@ -2702,7 +2857,7 @@ function losClear(x0,z0,x1,z1,f){
 }
 
 /* =====================================================================
-   SECTION D — PLAYER · ZOMBIES · COMBAT · FLARES
+   SECTION D · PLAYER · ZOMBIES · COMBAT · FLARES
 ===================================================================== */
 const player={
   pos:new THREE.Vector3(-21.5,0.1,0),vy:0,yaw:Math.PI/2,pitch:0,
@@ -2714,7 +2869,9 @@ const CHECK={floor:0};
 let spot,camFill,camShake=0,muzzle=null,muzzleT=0;
 
 function setupCameraRig(){
-  spot=new THREE.SpotLight(0xfff1d0,0,30,0.5,0.5,1.4);
+  spot=new THREE.SpotLight(0xfff1d0,0,30,0.55,0.68,1.35);
+  const cookie=V2.getFlashlightCookie();
+  if(cookie)spot.map=cookie;
   spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.camera.near=0.2;spot.shadow.camera.far=30;spot.shadow.bias=-0.004;
   spot.position.set(0.16,-0.12,0);
   camera.add(spot);
@@ -2736,6 +2893,10 @@ const hgeo=(k,f)=>_HGEO[k]||(_HGEO[k]=f());
 const _HMAT={};
 const hmat=(k,f)=>_HMAT[k]||(_HMAT[k]=f());
 function buildHumanoid(opts={}){
+  if(V2.ready){
+    const v2p=V2.spawnCharacter(opts);
+    if(v2p)return v2p;
+  }
   const g=new THREE.Group();
   const Z=!!opts.zombie,RB=!!opts.robot;
   const ztype=opts.ztype||'shambler';
@@ -3017,13 +3178,17 @@ function updateBursts(dt){
 /* ---------- first-person view model (arms + crowbar / flashlight) ---------- */
 let vm=null;
 function setupViewModel(){
+  if(V2.ready){
+    const v2vm=V2.buildSlimViewModel();
+    if(v2vm){vm=v2vm;camera.add(vm);return;}
+  }
   vm=new THREE.Group();
   const skinM=new THREE.MeshStandardMaterial({color:0xb08a6a,roughness:.9});
   const sleeve=new THREE.MeshStandardMaterial({color:0x35404e,roughness:1});
   const arm=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.09,0.36),sleeve);arm.position.set(0.01,0,0.16);
   const hand=new THREE.Mesh(new THREE.BoxGeometry(0.085,0.08,0.11),skinM);hand.position.set(0,0,-0.06);
   vm.add(arm,hand);
-  // crowbar — shaft + bent steel claw, looks like the real thing
+  // crowbar · shaft + bent steel claw, looks like the real thing
   vm.crowbar=new THREE.Group();
   const cbMat=new THREE.MeshStandardMaterial({color:0x7d1f22,metalness:.75,roughness:.32});
   const cbSteel=new THREE.MeshStandardMaterial({color:0x9aa2ad,metalness:.85,roughness:.28});
@@ -3078,24 +3243,28 @@ function setupViewModel(){
 }
 function updateViewModel(dt,t){
   if(!vm)return;
+  const isV2=!!(vm.userData&&vm.userData.isV2);
   vm.visible=!player.third&&!player.dead&&!player.down;
   const usePistol=player.weapon==='pistol'&&INV.pistol;
-  vm.crowbar.visible=!usePistol&&INV.crowbar;
-  vm.pistol.visible=usePistol;
-  vm.torch.visible=!INV.crowbar&&!usePistol;
-  vm.fist.visible=!INV.crowbar&&!usePistol;
+  const holdFlare=!!(holdAct&&holdAct.kind!=='pry'&&holdAct.kind!=='lever'&&isV2&&vm.flare);
+  if(isV2&&vm.flare)vm.flare.visible=holdFlare;
+  vm.crowbar.visible=!holdFlare&&!usePistol&&INV.crowbar;
+  vm.pistol.visible=!holdFlare&&usePistol;
+  vm.torch.visible=!holdFlare&&!INV.crowbar&&!usePistol;
   player.punchT=Math.max(0,(player.punchT||0)-dt);
+  vm.fist.visible=isV2?(!INV.crowbar&&!usePistol&&player.punchT>0.01):(!INV.crowbar&&!usePistol);
   if(vm.fist.visible){   // the jab: forward, slightly across, then back
     const k=player.punchT/0.24,s=Math.sin(Math.max(0,k)*Math.PI);
     const side=player.punchSide?1:-1;
-    vm.fist.position.set(-0.4+side*0.03+s*side*0.04,-0.16+s*0.1,0.06-s*0.42);
+    const bx=isV2?-0.32:-0.4,by=isV2?-0.22:-0.16;
+    vm.fist.position.set(bx+side*0.03+s*side*0.05,by+s*0.11,0.06-s*0.42);
     vm.fist.rotation.set(0.42-s*0.62,0.12,0.1+side*s*0.25);
-
   }
   vm.lens.material.emissiveIntensity=player.on?2.6:0.15;
+  const baseX=isV2?0.28:0.3,baseY=isV2?-0.28:-0.29,baseZ=isV2?-0.48:-0.5;
   const bob=player.speed>0.5&&player.grounded?Math.sin(player.bobT)*0.012:0;
   const sway=Math.sin(t*1.3)*0.004;
-  vm.position.y=-0.29+bob+sway+(usePistol?0.012:0);
+  vm.position.y=baseY+bob+sway+(usePistol?0.012:0);
   player.fireKick=Math.max(0,(player.fireKick||0)-dt*14);
   const kick=usePistol?player.fireKick:0;
   vm.rotation.z=lerp(vm.rotation.z,0,Math.min(1,dt*8));
@@ -3103,12 +3272,12 @@ function updateViewModel(dt,t){
     const ht=holdAct.t;
     if(holdAct.kind==='pry'){           // levering the planks: short hard pulls
       vm.rotation.x=-0.5+Math.sin(ht*9)*0.35;vm.rotation.z=Math.sin(ht*4.5)*0.14;
-      vm.position.z=-0.6+Math.sin(ht*9)*0.05;vm.position.y-=0.04;
+      vm.position.z=baseZ-0.1+Math.sin(ht*9)*0.05;vm.position.y-=0.04;
     }else if(holdAct.kind==='lever'){   // hauling a breaker handle down
       const k2=Math.min(1,ht/holdAct.dur);
-      vm.rotation.x=-0.2-k2*0.9;vm.position.y-=k2*0.12;vm.position.z=-0.55;
+      vm.rotation.x=-0.2-k2*0.9;vm.position.y-=k2*0.12;vm.position.z=baseZ-0.05;
     }else{                               // striking the flare / helping a friend
-      vm.rotation.x=-0.45+Math.sin(ht*18)*0.06;vm.position.z=-0.56;
+      vm.rotation.x=-0.45+Math.sin(ht*18)*0.06;vm.position.z=baseZ-0.06;
     }
     return;
   }
@@ -3116,14 +3285,15 @@ function updateViewModel(dt,t){
   if(player.swingT>0){
     const k=player.swingT/0.3;
     vm.rotation.x=-Math.sin(k*Math.PI)*1.15;
-    vm.position.z=-0.5-Math.sin(k*Math.PI)*0.14;
+    vm.position.z=baseZ-Math.sin(k*Math.PI)*0.14;
   }else if(usePistol){
     vm.rotation.x=kick*0.12;
-    vm.position.z=-0.5+kick*0.035;
-    vm.position.x=0.3+(kick>0?rand(-0.004,0.004):0);
+    vm.position.z=baseZ+kick*0.035;
+    vm.position.x=baseX+(kick>0?rand(-0.004,0.004):0);
   }else{
+    vm.position.x=lerp(vm.position.x,baseX,Math.min(1,dt*10));
     vm.rotation.x=lerp(vm.rotation.x,0,Math.min(1,dt*10));
-    vm.position.z=lerp(vm.position.z,-0.5,Math.min(1,dt*10));
+    vm.position.z=lerp(vm.position.z,baseZ,Math.min(1,dt*10));
   }
 }
 
@@ -3165,17 +3335,17 @@ function setupPlayerBody(){
 
 /* ---------- zombies ---------- */
 const ELEV={x:19.8};   // the dead elevator, in the stair tower
-/* Weapon damage vs. zombie health — the whole fight is tuned here.
+/* Weapon damage vs. zombie health · the whole fight is tuned here.
    fists 2 · crowbar 4 (6 from behind) · SMG body 6, head 10  →  a shambler (7 hp) takes
    4 punches, 2 crowbar swings or 2 bullets; a brute 8 / 4 / 3; the rooftop boss 30 / 15 / 10. */
 const MELEE={FIST:2,CROWBAR:4,BACK:1.5,R_FIST:1.95,R_BAR:2.4};
 const ZTYPES={
   shambler:{speed:1.0,chase:2.8,hp:7,dmg:14,scale:1.0,sight:7,aimH:1.15},
-  runner:{speed:2.0,chase:4.3,hp:6,dmg:18,scale:0.95,sight:8,aimH:1.1},   // freshly turned — still wears the school uniform
+  runner:{speed:2.0,chase:4.3,hp:6,dmg:18,scale:0.95,sight:8,aimH:1.1},   // freshly turned · still wears the school uniform
   brute:{speed:0.85,chase:2.4,hp:16,dmg:30,scale:1.28,sight:7,aimH:1.4},
   screamer:{speed:1.2,chase:3.0,hp:5,dmg:10,scale:0.98,sight:9,aimH:1.15}, // screams in the whole floor
   crawler:{speed:0.8,chase:1.9,hp:5,dmg:12,scale:0.92,sight:6,aimH:0.35},  // drags itself on its belly, lunges at your ankles
-  watcher:{speed:2.6,chase:5.1,hp:30,dmg:26,scale:1.14,sight:14,aimH:1.25},// THE WATCHER — predator; scripted states
+  watcher:{speed:2.6,chase:5.1,hp:30,dmg:26,scale:1.14,sight:14,aimH:1.25},// THE WATCHER · predator; scripted states
   park:{speed:1.4,chase:3.8,hp:12,dmg:16,scale:1.0,sight:16,aimH:1.15},    // Mr. Park, freshly turned
   jieun:{speed:1.5,chase:3.9,hp:10,dmg:14,scale:0.94,sight:16,aimH:1.1},   // Ji-eun, if she dies
   turned:{speed:1.3,chase:3.4,hp:10,dmg:16,scale:1.0,sight:14,aimH:1.15},  // co-op: a friend who didn't make it
@@ -3227,14 +3397,15 @@ class Zombie{
     }else{
       this.body=buildHumanoid({zombie:true,ztype:type,skin:this.cfg.skin,cloth:this.cfg.cloth,variant:irand(0,2),girl:Math.random()<0.35});
     }
-    // clone torso/head materials so hit-flash is per-zombie (head uses a material ARRAY)
-    const cl=m=>Array.isArray(m)?m.map(x=>x.clone()):m.clone();
-    this.body.torso.material=cl(this.body.torso.material);
-    this.body.head.material=cl(this.body.head.material);
+    // clone torso/head materials so hit-flash is per-zombie (V2 rigged GLBs already clone per-instance in spawnCharacter)
+    if(!this.body.isV2Rig){
+      const cl=m=>Array.isArray(m)?m.map(x=>x.clone()):m.clone();
+      this.body.torso.material=cl(this.body.torso.material);
+      this.body.head.material=cl(this.body.head.material);
+    }
     this.g=this.body.g;this.g.scale.setScalar(this.cfg.scale);
-    // a crawler lies on its belly: the whole body sits low inside its group (the group stays on the floor,
-    // so hit tests, stairs and collisions keep working and nothing sinks into the ground)
-    if(type==='crawler'&&!this.robot)for(const ch of this.g.children)ch.position.y-=0.6;
+    // a crawler lies on its belly: V1 procedural mesh shifts down; V2 crawler GLB animates prone natively
+    if(type==='crawler'&&!this.robot&&!this.body.isV2Rig)for(const ch of this.g.children)ch.position.y-=0.6;
     this.g.rotation.order='YXZ';   // lie down / get up / fall along the facing direction
     // the tower gets meaner the higher you climb
     const diff=1+Math.max(0,Math.min(f,CFG.FLOORS-1)-2)*0.05;
@@ -3356,7 +3527,7 @@ class Zombie{
         if(cost<od){od=cost;out=nid;}
       }
       if(out<0){
-        // nothing on the route nearby: this is the stair tower behind a shut gate — walk back to the corridor mouth
+        // nothing on the route nearby: this is the stair tower behind a shut gate · walk back to the corridor mouth
         if(g.x>14&&!inCorridor(g.x,g.z))return {x:15.2,z:0.4};
         return null;
       }
@@ -3434,6 +3605,11 @@ class Zombie{
     this.tickBar(dt);
     this.visTick(dt);
     if(this.dead){
+      if(this.body.isV2Rig){
+        g.rotation.x=0;g.rotation.z=0;
+        V2.animateRiggedZombie(this,dt,false,false,false);
+        return;
+      }
       if(this.type==='crawler'&&!this.robot){g.rotation.z=0;return;}
       if(this.corpseT<1){
         this.corpseT+=dt*2.4;
@@ -3443,8 +3619,15 @@ class Zombie{
       return;
     }
     if(G.mp&&!G.host){this.applyNet(dt);return;}
-    if(this.riseT>0){ // getting up off the floor (Mr. Park)
+    if(this.riseT>0){ // getting up off the floor (Mr. Park / Butcher)
       this.riseT-=dt;
+      if(this.body.isV2Rig&&this.body.actions&&this.body.actions.convulse_rise){
+        g.rotation.x=0;g.rotation.y=this.yaw;g.position.y=this.f*CFG.FH;
+        this.body.playClip('convulse_rise',0.08,1.8,false);
+        this.body.mixer.update(dt);
+        if(this.riseT<=0){this.state='chase';this.loseT=0;}
+        return;
+      }
       const k=Math.max(0,this.riseT/this.riseDur);
       g.rotation.x=k*Math.PI/2;g.rotation.y=this.yaw;
       g.position.y=this.f*CFG.FH+k*0.16;
@@ -3472,7 +3655,7 @@ class Zombie{
       const inv=1/Math.max(0.001,Math.sqrt(hum.d2));
       const tox=(hum.x-g.position.x)*inv,toz=(hum.z-g.position.z)*inv;
       const facing=(-Math.sin(this.yaw))*tox+(-Math.cos(this.yaw))*toz;
-      const inCone=facing>0.55||d<1.6; // inside their facing wedge — or practically touching you
+      const inCone=facing>0.55||d<1.6; // inside their facing wedge · or practically touching you
       const seen=this.lureT>0?d<1.2:((d<sight&&inCone&&losClear(g.position.x,g.position.z,hum.x,hum.z,this.f))||d<1.9);
       if(seen){
         this.state='chase';this.loseT=0;this.lastPX=hum.x;this.lastPZ=hum.z;
@@ -3482,7 +3665,7 @@ class Zombie{
           play(Math.random()<0.65?'scream':'screech',{pos:g.position,vol:sc?1.25:0.7,ref:sc?46:26,rate:sc?1.2:0.82});
         }
         if(this.type==='screamer'&&!this.screamed){ // the screamer summons the whole floor
-          this.screamed=true;
+          this.screamed=true;this.screamAnimT=1.5;
           for(const z2 of world.zombies){
             if(z2===this||z2.dead||z2.f!==this.f)continue;
             if(dist2(z2.g.position.x,z2.g.position.z,g.position.x,g.position.z)<30*30)z2.hear(hum.x,hum.z);
@@ -3493,7 +3676,7 @@ class Zombie{
       }
       else if(this.state==='chase'){this.loseT=(this.loseT||0)+dt;if(this.loseT>5){this.state='investigate';this.invest={x:this.lastPX,z:this.lastPZ};this.investT=6;}}
     }
-    // flare attraction — on the roof a FRESH flare even pulls a hunting zombie off you for a few seconds
+    // flare attraction · on the roof a FRESH flare even pulls a hunting zombie off you for a few seconds
     for(const fl of flares){
       if(fl.life<=0||fl.f!==this.f)continue;
       const d2f=dist2(g.position.x,g.position.z,fl.x,fl.z);
@@ -3513,12 +3696,12 @@ class Zombie{
           if(d<7&&Math.random()<0.6)play('zroar',{pos:g.position,vol:1.25,ref:30,rate:voiceRate}); // close: full roar
           else play(pick(['growl3','snarl','screech']),{pos:g.position,vol:1.0,ref:30,rate:voiceRate});
         }else{
-          // idle: RARE and deliberate — one call in the dark, then nothing. Where is it?
+          // idle: RARE and deliberate · one call in the dark, then nothing. Where is it?
           this.growlT=rand(9,19);
           if(d<18&&Math.random()<0.7)play(pick(['growl1','growl2','growl3']),{pos:g.position,vol:0.55,ref:24,rate:voiceRate});
         }
       }
-      // wet jaw-work: clicks, smacks, feeding — only when it is RIGHT there
+      // wet jaw-work: clicks, smacks, feeding · only when it is RIGHT there
       this.mouthT=(this.mouthT??rand(3,8))-dt;
       if(this.mouthT<=0){
         this.mouthT=rand(6,13);
@@ -3548,6 +3731,7 @@ class Zombie{
       }
       if(d<1.25*this.cfg.scale&&sameFloor&&this.attackCd<=0&&this.windup<0&&reachClear(g.position.x,g.position.z,hum.x,hum.z,this.f)){
         this.windup=(this.type==='crawler'?0.28:0.5)*(roof?ROOF.WINDUP:1);
+        if(this.type==='boss')this._bossMove=pick(['cleave','slam','attack']);
       }
     }else if(this.state==='investigate'&&this.invest){
       tx=this.invest.x;tz=this.invest.z;spd=this.cfg.speed*1.4;this.investT-=dt;
@@ -3604,7 +3788,7 @@ class Zombie{
           if(g.position.x>c.x0-0.3&&g.position.x<c.x1+0.3){const hz=(c.z0+c.z1)/2,e=g.position.z-hz;if(Math.abs(e)<0.72)g.position.z=hz+(e>=0?0.72:-0.72);}
         }else if(g.position.z>c.z0-0.3&&g.position.z<c.z1+0.3){const hx=(c.x0+c.x1)/2,e=g.position.x-hx;if(Math.abs(e)<0.72)g.position.x=hx+(e>=0?0.72:-0.72);}
       }
-      // hunted enemies force closed doors open (knock first — scary!)
+      // hunted enemies force closed doors open (knock first · scary!)
       if(this.state==='chase'||this.state==='investigate'){
         let nearDoor=null;
         for(const dd of world.doors){
@@ -3665,12 +3849,17 @@ class Zombie{
     const hurt=this.hurtT>0?1:0;
     const flashMats=[].concat(this.body.torso.material).concat(this.body.head.material);
     for(const mm of flashMats){
-      if(hurt){mm.emissive.setHex(this.robot?0x5a4400:0x551111);mm.emissiveIntensity=0.9;}
-      else mm.emissiveIntensity=0;
+      if(!mm||!mm.emissive)continue;
+      if(hurt){mm.emissive.setHex(this.robot?0x5a4400:0x661212);mm.emissiveIntensity=0.95;}
+      else{
+        const bHex=mm.userData&&mm.userData.baseEmissiveHex!==undefined?mm.userData.baseEmissiveHex:0x000000;
+        const bInt=mm.userData&&mm.userData.baseEmissiveInt!==undefined?mm.userData.baseEmissiveInt:0;
+        mm.emissive.setHex(bHex);mm.emissiveIntensity=bInt;
+      }
     }
     g.position.y+=hurt*0; // (kept simple)
   }
-  /* legs move with the ground actually covered and a footstep sounds when a foot lands —
+  /* legs move with the ground actually covered and a footstep sounds when a foot lands  - 
      nothing while it is blocked, knocking on a door or winding up a swing */
   stepFx(moved,d){
     const crawl=this.type==='crawler';
@@ -3699,6 +3888,10 @@ class Zombie{
   /* ---- how a ruined body moves: uneven stride, a dragging pigeon-toed leg, a dead arm,
      a lolling head, and sudden snaps of the spine and neck ---- */
   animateBody(dt,moving,chase,reach){
+    if(this.body&&this.body.isV2Rig){
+      V2.animateRiggedZombie(this,dt,moving,chase,reach);
+      return;
+    }
     const b=this.body,gt=this.gait,t=G.time,g=this.g;
     if(!b.kneeL){ // (robots in Daylight mode keep the simple walk)
       const sw=moving?Math.sin(this.phase):0;
@@ -3819,12 +4012,14 @@ class SurvivorNPC{
     g.rotation.order='YXZ';
     this.yaw=opts.yaw||0;this.ph=rand(0,TAU);
     this.baseY=f*CFG.FH;
-    if(this.pose==='lying'){g.rotation.x=Math.PI/2;this.baseY+=0.16;}           // on his back, head toward the arch
-    if(this.pose==='sit'){                                                      // on the floor, knees up
-      this.baseY-=0.72;
-      this.parts.legL.rotation.x=this.parts.legR.rotation.x=1.35;
-      this.parts.armL.rotation.x=this.parts.armR.rotation.x=-1.05;
-      this.parts.torso.rotation.x=0.18;
+    if(!this.parts.isV2Rig){
+      if(this.pose==='lying'){g.rotation.x=Math.PI/2;this.baseY+=0.16;}           // on his back, head toward the arch
+      if(this.pose==='sit'){                                                      // on the floor, knees up
+        this.baseY-=0.72;
+        this.parts.legL.rotation.x=this.parts.legR.rotation.x=1.35;
+        this.parts.armL.rotation.x=this.parts.armR.rotation.x=-1.05;
+        this.parts.torso.rotation.x=0.18;
+      }
     }
     if(this.parts.light)this.parts.light.visible=false;
     g.position.set(x,this.baseY,z);g.rotation.y=this.yaw;
@@ -3844,7 +4039,8 @@ class SurvivorNPC{
   }
   placeLabel(){
     const c=this.center();
-    this.label.position.set(c.x,this.parts.g.position.y+(this.pose==='stand'?2.25:1.25)-(this.pose==='sit'?-0.72:0),c.z);
+    const sitOff=(!this.parts.isV2Rig&&this.pose==='sit')?-0.72:0;
+    this.label.position.set(c.x,this.parts.g.position.y+(this.pose==='stand'?2.18:1.25)-sitOff,c.z);
     if(this.bar){this.bar.position.set(c.x,this.label.position.y-0.2,c.z);this.bar.visible=this.follow&&!this.gone;}
   }
   update(dt,t){
@@ -3852,10 +4048,27 @@ class SurvivorNPC{
     g.visible=this.label.visible=!this.gone;
     if(this.bar)this.bar.visible=this.follow&&!this.gone;
     if(this.gone)return;
-    if(this.corpse){this.label.visible=false;return;}
+    this.talkAnimT=Math.max(0,(this.talkAnimT||0)-dt);
+    if(this.corpse){
+      this.label.visible=false;
+      if(this.parts.isV2Rig)V2.animateRiggedNPC(this,dt,t,{fh:CFG.FH});
+      return;
+    }
     if(this.follow){
       if(!G.mp||G.host)this.followUpdate(dt,t);
-      else this.placeLabel();
+      else{
+        if(this.parts.isV2Rig)V2.animateRiggedNPC(this,dt,t,{moving:true,spd:2.4,fh:CFG.FH});
+        this.placeLabel();
+      }
+      return;
+    }
+    if(this.parts.isV2Rig){
+      if(this.pose==='sit'&&player.floor===this.f&&dist2(g.position.x,g.position.z,player.pos.x,player.pos.z)<6*6){
+        const ty=Math.atan2(g.position.x-player.pos.x,g.position.z-player.pos.z);
+        this.yaw+=angDiff(this.yaw,ty)*Math.min(1,dt*1.5);
+        g.rotation.y=this.yaw;
+      }
+      V2.animateRiggedNPC(this,dt,t,{talking:this.talkAnimT>0,fh:CFG.FH});
       return;
     }
     const br=Math.sin(t*1.6+this.ph)*0.03; // breathing
@@ -3912,9 +4125,9 @@ class SurvivorNPC{
     p.legL.rotation.x=p.legR.rotation.x=0;p.armL.rotation.x=p.armR.rotation.x=0;p.torso.rotation.x=0.05;
     p.g.position.y=this.f*CFG.FH;
     this.drawBar();
-    if(!this.gun){ // a security-office pistol in her right hand
-      this.gun=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.2,0.07),new THREE.MeshStandardMaterial({color:0x23262b,metalness:.8,roughness:.35}));
-      this.gun.position.set(0,-0.1,0.02);(p.handR||p.armR).add(this.gun);   // barrel runs along the forearm
+    if(!this.gun&&!p.isV2Rig){ // V2 jieun.glb already has her sculpted pistol attached to Hand_R
+      this.gun=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.2,0.07),new THREE.MeshStandardMaterial({color:0x23262b,metalness:.36,roughness:.35}));
+      this.gun.position.set(0,-0.1,0.02);(p.handR||p.armR).add(this.gun);
     }
   }
   setFloor(f){
@@ -3939,7 +4152,7 @@ class SurvivorNPC{
   }
   /* Ji-eun with you: she is her own person. She picks a spot near you (beside or behind, never in
      your way), waits there looking around, walks or runs to keep up, backs off from anything that gets
-     too close while she shoots — and never lets you out of her sight for long. */
+     too close while she shoots · and never lets you out of her sight for long. */
   followUpdate(dt,t){
     const g=this.parts.g,p=g.position;
     if(player.dead)return;
@@ -4010,7 +4223,7 @@ class SurvivorNPC{
       this.parts.armR.rotation.x=-1.5;
       if(this.fireT<=0){
         const weakNow=this.hp<this.hpMax*0.6;
-        this.fireT=weakNow?rand(1.8,2.6):rand(0.8,1.2);   // a scared student, not a soldier — worse when she can barely stand
+        this.fireT=weakNow?rand(1.8,2.6):rand(0.8,1.2);   // a scared student, not a soldier · worse when she can barely stand
         const hand=new THREE.Vector3(p.x-Math.sin(this.yaw)*0.5,p.y+1.35,p.z-Math.cos(this.yaw)*0.5);
         play('shot',{pos:hand,vol:.75,ref:22,rate:rand(1.2,1.35)});
         burst(hand,0xffd27a,4,2.4,0.04);
@@ -4022,8 +4235,11 @@ class SurvivorNPC{
       }
     }else this.parts.armR.rotation.x=lerp(this.parts.armR.rotation.x,moving?Math.sin(this.walkPh)*0.5:0,Math.min(1,dt*6));
     g.rotation.y=this.yaw;
-    if(moving){this.walkPh+=dt*(spd>3?12:7.5);const sw=Math.sin(this.walkPh)*(spd>3?0.75:0.45);this.parts.legL.rotation.x=sw;this.parts.legR.rotation.x=-sw;this.parts.armL.rotation.x=-sw*0.7;}
-    else{this.parts.legL.rotation.x=this.parts.legR.rotation.x=0;}
+    if(this.parts.isV2Rig){
+      V2.animateRiggedNPC(this,dt,t,{moving,spd,weak,shooting:!!target,fh:CFG.FH});
+    }else if(moving){
+      this.walkPh+=dt*(spd>3?12:7.5);const sw=Math.sin(this.walkPh)*(spd>3?0.75:0.45);this.parts.legL.rotation.x=sw;this.parts.legR.rotation.x=-sw;this.parts.armL.rotation.x=-sw*0.7;
+    }else{this.parts.legL.rotation.x=this.parts.legR.rotation.x=0;}
     this.placeLabel();
   }
   talk(){
@@ -4032,7 +4248,8 @@ class SurvivorNPC{
     const lines=MD.id==='lite'?this.linesL:this.lines;
     const last=this.li>=lines.length-1;
     if(!last)this.li++;
-    showSub('<b>'+esc(this.name)+':</b> '+T(lines[this.li]),7,true); // they speak in person — no radio static
+    this.talkAnimT=3.2;
+    showSub('<b>'+esc(this.name)+':</b> '+T(lines[this.li]),7,true); // they speak in person - no radio static
     if(this.key==='jieun'){suspectShow();suspectClue(this.li+1);}
     play('paper',{vol:.25,rate:1.6});
     if(!last&&this.li===lines.length-1&&this.onDone)this.onDone();
@@ -4050,6 +4267,7 @@ function suspectShow(){
   $('susTell').innerHTML=T(lite?'sus_telll':'sus_tell');
   $('susMeterLbl').textContent=T('sus_meter');
   $('susClues').innerHTML='';
+  if($('susVisual'))$('susVisual').style.display=lite?'none':'grid';
   el.style.display='block';el.classList.add('big');
   suspectClue(0);
   warnFx();
@@ -4061,6 +4279,7 @@ function suspectClue(i){
   const el=$('suspect'),ul=$('susClues');
   if(!el||el.style.display!=='block'||i>4||!ul||ul.children.length>i)return;
   const lite=MD.id==='lite';
+  if(!lite&&$('susClueImg'))$('susClueImg').src='assets/v2/webtoon/jieun_clue_'+clamp(i||1,1,4)+'.jpg';
   while(ul.children.length<=i){
     const k=ul.children.length,li=document.createElement('li');
     li.innerHTML=T('sus_c'+k+(lite?'l':''));if(k===4)li.className='good';
@@ -4082,7 +4301,7 @@ function showVerdict(kind){
   if(k==='trust')play('win',{vol:.4,force:true});else if(k==='kill')play('stinger',{vol:.8,force:true});
   clearTimeout(showVerdict.t);showVerdict.t=setTimeout(()=>{el.style.display='none';},k==='time'?3600:5600);
 }
-/* Ji-eun speaks while she's with you: fear, guilt, gratitude — a person, not a turret */
+/* Ji-eun speaks while she's with you: fear, guilt, gratitude · a person, not a turret */
 const JBARK={calm:['jb_1','jb_2','jb_3','jb_4','jb_5'],see:['jb_see'],hurt:['jb_hurt'],med:['jb_med']};
 function jieunBark(kind){
   const je=companion();if(!je)return;
@@ -4191,7 +4410,7 @@ function resolveJieun(kind,remote){
   }
   questCheck();
 }
-/* you chose to end it: she falls where she sits — and only then do you see the truth */
+/* you chose to end it: she falls where she sits · and only then do you see the truth */
 function killJieun(quiet){
   const je=npcByKey('jieun');
   if(!je)return;
@@ -4200,8 +4419,13 @@ function killJieun(quiet){
   if(je.bar)je.bar.visible=false;
   if(MD.id==='lite'){je.gone=true;if(!quiet)showSub(T('jieun_killed_l'),5,true);return;}
   const p=je.parts;
-  p.g.rotation.order='YXZ';p.g.rotation.x=Math.PI/2;je.baseY=je.f*CFG.FH+0.16;p.g.position.y=je.baseY;
-  p.legL.rotation.x=p.legR.rotation.x=0;p.armL.rotation.x=0.2;p.armR.rotation.x=-0.3;p.torso.rotation.x=0;
+  p.g.rotation.order='YXZ';
+  if(!p.isV2Rig){
+    p.g.rotation.x=Math.PI/2;je.baseY=je.f*CFG.FH+0.16;p.g.position.y=je.baseY;
+    p.legL.rotation.x=p.legR.rotation.x=0;p.armL.rotation.x=0.2;p.armR.rotation.x=-0.3;p.torso.rotation.x=0;
+  }else{
+    p.g.rotation.x=0;je.baseY=je.f*CFG.FH;p.g.position.y=je.baseY;
+  }
   je.pose='lying';je.convulse=false;je.label.visible=false;
   if(quiet)return;
   const c=je.center();
@@ -4314,7 +4538,7 @@ function spawnParkZombie(quiet){
   if(MD.jumpscares)play('stinger',{vol:.8});
 }
 function dealZombieDamage(z){
-  // choose damaged human (local player or remotes — host authoritative)
+  // choose damaged human (local player or remotes · host authoritative)
   const dmg=z.cfg.dmg*MD.zDmg*(z.f===CFG.FLOORS&&G.flags.finale?ROOF.DMG:1);
   const zp=z.g.position;
   // nothing bites through a wall or a shut door: the swing only lands on what it can actually reach
@@ -4353,14 +4577,14 @@ function damagePlayer(dmg,srcPos){
   if(player.hp<=0){
     player.hp=0;
     if(G.mp){onPlayerDown();} // co-op: downed state, friends can revive
-    else{(typeof G.lives==='number'&&G.lives>0)?onPlayerDeath():gameOver();} // solo: no crawl wait — straight to respawn / game over
+    else{(typeof G.lives==='number'&&G.lives>0)?onPlayerDeath():gameOver();} // solo: no crawl wait · straight to respawn / game over
   }
   hudStats();
 }
 
 /* ---------- player down / death / respawn ---------- */
 const REVIVES_MAX=3;
-/* co-op: out of revives (or nobody came) — you turn. Your friends must put you down; you watch through their eyes. */
+/* co-op: out of revives (or nobody came) · you turn. Your friends must put you down; you watch through their eyes. */
 function playerTurns(){
   if(player.spec)return;
   player.down=false;player.dead=true;player.spec=true;G.turned=true;player.hp=0;
@@ -4578,7 +4802,7 @@ function onPlayerDeath(){
   player.down=false;
   $('downedOv').style.display='none';
   if(typeof G.lives==='number'&&G.lives>0){
-    // retries left: the RESPAWN button is live IMMEDIATELY — no waiting
+    // retries left: the RESPAWN button is live IMMEDIATELY · no waiting
     G.lives--;
     G.respawnPending=true;
     player.dead=true;
@@ -4589,9 +4813,9 @@ function onPlayerDeath(){
     $('btnRespawn').classList.remove('hidden');
     $('btnRespawn').textContent=T('btn_respawn');
     $('btnDeathMenu').classList.add('hidden');
-    // pointer stays locked — one click and you're back in the fight
+    // pointer stays locked · one click and you're back in the fight
   }else{
-    // out of retries: HELP-TO-RESPAWN mode — only a friend can pick you up now
+    // out of retries: HELP-TO-RESPAWN mode · only a friend can pick you up now
     player.dead=false;player.down=true;player.bleedT=G.mp?45:12;
     G.helpMode=true;
     $('downedOv').style.display='flex';
@@ -4708,6 +4932,7 @@ function meleeSwing(bar){
     z.hurtT=0.25;play('hitMelee',{pos:z.g.position,vol:bar?.95:.8,ref:16});
     burst(z.g.position.clone().add(new THREE.Vector3(0,1.25*z.cfg.scale,0)),z.robot?0xffd23f:0x8a0a0f,bar?8:5,2.2,0.06);
   }else z.hit(d);
+  if(IS_BROWSER)G.hitStopT=bar?0.042:0.022; // crisp melee impact hit-stop
   const push=(bar?0.4:0.22)/Math.max(0.6,z.cfg.scale);
   let zx2=z.g.position.x+fx*push,zz2=z.g.position.z+fz*push;
   [zx2,zz2]=collideCircle(zx2,zz2,z.g.position.y,z.f,0.38*z.cfg.scale); // melee knockback respects walls
@@ -4727,6 +4952,11 @@ function firePistol(){
   // gunshots wake the Watcher if it is lurking nearby
   if(WATCHER.state==='lurk'&&WATCHER.z&&Math.abs(WATCHER.z.f-player.floor)<=1)watcherPursue(14);
   burst(camera.position.clone().add(dir.clone().multiplyScalar(0.9)),0xffd27a,6,3,0.05);
+  // ejecting brass shell casing spark to the right of the SMG ejection port
+  if(IS_BROWSER){
+    const rightV=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
+    burst(camera.position.clone().add(dir.clone().multiplyScalar(0.45)).add(rightV.multiplyScalar(0.24)),0xd9b355,2,1.8,0.028);
+  }
   hudInv();
   if(!G.mp||G.host)pistolHit(camera.position,dir,player.floor);
   else netSend({t:'ev',k:'shoot',x:+camera.position.x.toFixed(2),y:+camera.position.y.toFixed(2),z:+camera.position.z.toFixed(2),
@@ -4781,7 +5011,7 @@ function updatePlayer(dt,t){
     camera.rotation.set(player.pitch,player.yaw,0.12,'YXZ');
     return;
   }
-  // look (frozen while UI is open) — mouse + arrow keys
+  // look (frozen while UI is open) · mouse + arrow keys
   if(G.uiLock||G.chatOpen){mouse.dx=0;mouse.dy=0;}
   const sens=SET.sens*0.0022;
   player.yaw-=mouse.dx*sens;player.pitch-=mouse.dy*sens;
@@ -4794,7 +5024,7 @@ function updatePlayer(dt,t){
   }
   player.pitch=clamp(player.pitch,-1.45,1.45);
   mouse.dx=0;mouse.dy=0;
-  // move intent (WASD only — arrows look)
+  // move intent (WASD only · arrows look)
   let ix=0,iz=0;
   if(!G.uiLock&&!G.chatOpen){
     if(KEY.KeyW)iz-=1; if(KEY.KeyS)iz+=1;
@@ -4837,7 +5067,7 @@ function updatePlayer(dt,t){
     player.pos.set(14.5,player.floor*CFG.FH+0.1,0);
     player.vy=0;
   }
-  // steps + noise — each footfall is its own sound, weighted by gait, alternating L/R
+  // steps + noise · each footfall is its own sound, weighted by gait, alternating L/R
   if(player.speed>0.5&&player.grounded){
     player.stepAcc+=player.speed*dt;
     player.bobT+=dt*player.speed*1.7;
@@ -4874,7 +5104,7 @@ function updatePlayer(dt,t){
       emitNoise(player.pos.x,player.pos.z,player.floor,6);
       if(meleeSwing(true))player.shakeT=0.12;
     }else{
-      // BARE FISTS — always available, just slow and weak: about four punches for a shambler
+      // BARE FISTS · always available, just slow and weak: about four punches for a shambler
       player.attackT=0.72;player.punchT=0.24;player.punchSide=player.punchSide?0:1;
       player.st=Math.max(0,player.st-7);
       play('swing',{vol:.45});
@@ -4887,7 +5117,7 @@ function updatePlayer(dt,t){
       }
     }
   }
-  // soft push away from living zombies — and they give way a little, so a body standing in a
+  // soft push away from living zombies · and they give way a little, so a body standing in a
   // doorway or on the stairs can be shouldered past instead of sealing the way like a wall
   for(const z of world.zombies){
     if(z.dead||z.f!==player.floor)continue;
@@ -4947,7 +5177,7 @@ function updatePlayer(dt,t){
   playerBody.armR.rotation.x=player.on?-1.3:sw*0.7;
   // === TENSION ENGINE ===
   // A single 0..1 threat value drives YOUR body: heartbeat + breathing.
-  // Rises fast when danger appears, fades slowly when it passes — like real adrenaline.
+  // Rises fast when danger appears, fades slowly when it passes · like real adrenaline.
   if(MD.jumpscares){
     const vis=nearestVisibleZombieDist();   // you can SEE it
     const threat=nearestThreatDist();       // it is hunting/investigating
@@ -4969,7 +5199,7 @@ function updatePlayer(dt,t){
       AUD.heartT=lerp(1.1,0.28,Math.pow(th,0.8)); // panic = the tempo races, not just the volume
       play('heart',{vol:0.4+th*0.6,rate:lerp(0.9,1.35,th)});
     }
-    // breathing: varies with fear and exertion — never a flat loop
+    // breathing: varies with fear and exertion · never a flat loop
     AUD.breathT-=dt;
     if(AUD.breathT<=0){
       const f=clamp(th+(sprinting?0.3:0)+(player.st<25?0.2:0),0,1);
@@ -5029,7 +5259,7 @@ function pointBlocked(x,y,z,f){
 }
 
 /* =====================================================================
-   SECTION E — INTERACT · CCTV · QUEST · EVENTS · HUD
+   SECTION E · INTERACT · CCTV · QUEST · EVENTS · HUD
 ===================================================================== */
 let holdAct=null;      // a HOLD-[Q] job in progress: {kind,label,t,dur,apply,mesh,base,fx}
 let extractProg=0;
@@ -5054,7 +5284,7 @@ function toast(txt){
   setTimeout(()=>d.remove(),3800);
 }
 const subQ=[];let subT=0;
-/* now=true: a person speaking in front of you — replaces whatever subtitle is up */
+/* now=true: a person speaking in front of you · replaces whatever subtitle is up */
 function showSub(html,dur=4.5,now=false){
   if(WARN_RE.test(html))warnFx();
   if(now){subQ.length=0;$('subtitle').innerHTML=html;subT=dur;return;}
@@ -5101,13 +5331,13 @@ function hudInv(){
   if(G.cards.blue)icons.push('<span class="card" style="background:#3a8dff"></span>');
   if(G.cards.green)icons.push('<span class="card" style="background:#3fd47f"></span>');
   if(G.cards.yellow)icons.push('<span class="card" style="background:#ffd23f"></span>');
-  $('cardIcons').innerHTML=icons.join('')||'–';
+  $('cardIcons').innerHTML=icons.join('')||' - ';
   $('slotCards').classList.toggle('off',icons.length===0);
 }
 
 /* ---------------- quest (the mission chain) ----------------
    A strict chain: a step only completes while it is the CURRENT step, and every interaction
-   that belongs to a later step refuses (notYet) — nothing can be skipped. */
+   that belongs to a later step refuses (notYet) · nothing can be skipped. */
 const takenAny=p=>{for(const id of G.taken)if(id.startsWith(p))return true;return false;};
 const QUEST=[
   {k:'q_torch',   done:()=>INV.flashlight||takenAny('story-flashlight'), at:{x:-23.05,z:1.15,f:0}},
@@ -5195,7 +5425,7 @@ function questCheck(){
 function renderObjective(banner){
   const cur=clamp(qi,0,QUEST.length-1);
   const tag=T('objective_n',{n:cur+1,t:QUEST.length});
-  $('obj').textContent=tag+' – '+T(questKey(cur));
+  $('obj').textContent=tag+' · '+T(questKey(cur));
   // the mission is all you see; HOW (where + which key) and the controls only when you ask: [I]
   $('mwTag').textContent=T('mw_how');
   $('mwTxt').textContent=T('qh_'+QUEST[cur].k.slice(2));
@@ -5215,7 +5445,7 @@ function objectiveBanner(){
   clearTimeout(bannerTO);
   bannerTO=setTimeout(()=>{$('objBanner').style.opacity='0';},3800);
 }
-/* co-op: progress is shared — whoever advances tells everyone */
+/* co-op: progress is shared · whoever advances tells everyone */
 function netTell(m){if(!G.mp)return;if(G.host)netBroadcast(m);else netSend(m);}
 function netQi(){netTell({t:'ev',k:'qi',v:qi});}
 function netFlag(n){netTell({t:'ev',k:'flag',n});}
@@ -5320,9 +5550,9 @@ function doorPoint(d){
   return d.axis==='x'?{x:g.x+0.8,z:g.z}:{x:g.x,z:g.z+0.8};
 }
 /* ---------------- interaction: three keys, three kinds of action ----------------
-   [E]           tap  — take, open/close, read, use a terminal, swipe a card
-   [Q]           tap  — kick boards in (one kick per tap)
-   [HOLD Q]      hold — physical work: pry boards, pull a breaker, light the flare, revive
+   [E]           tap  · take, open/close, read, use a terminal, swipe a card
+   [Q]           tap  · kick boards in (one kick per tap)
+   [HOLD Q]      hold · physical work: pry boards, pull a breaker, light the flare, revive
    [E]           also talks to a survivor (again for the next line); the target you look at wins
    Items and survivors must be in plain sight: nothing is usable through a wall. */
 const ITEM_LABEL={battery:'l_batt',flare:'l_flare',medkit:'l_medkit',crowbar:'l_crowbar',flashlight:'l_torch',note:'l_note',pistol:'l_pistol',ammo:'l_ammo'};
@@ -5421,7 +5651,7 @@ function interactTargets(){
   if(world.terminal&&pf===world.terminal.f){
     add('e',world.terminal.x,world.terminal.z+0.9,pf,{label:T(G.flags.power?'l_cctv':'l_cctv_bak'),fn:()=>{
       if(!G.flags.cctvSeen&&!questAt('q_arch')){notYet();return;}
-      openCCTV();   // the archive runs on backup power — the story is always available
+      openCCTV();   // the archive runs on backup power · the story is always available
     }},false,(qi===QI.q_arch||qi===QI.q_shutter)?0.35:1);
   }
   // the elevator: a dead end with a story
@@ -5614,7 +5844,7 @@ function updateExtraction(dt){
   if(extractProg>=1&&own)doVictory();
   return {row,p:extractProg};
 }
-/* while the flare burns, the whole building comes up — through the roof door and over the parapet */
+/* while the flare burns, the whole building comes up · through the roof door and over the parapet */
 function roofWaves(dt){
   G.flareT=(G.flareT||0)+dt;
   if(G.mp&&!G.host)return;
@@ -5678,7 +5908,9 @@ function updateRoof(dt){
   g.position.y=lerp(g.position.y,ty,Math.min(1,dt*0.9))+Math.sin(t*0.8)*0.01;
   const vx=g.position.x-ox,vz=g.position.z-oz;
   if(vx*vx+vz*vz>1e-6)g.rotation.y+=angDiff(g.rotation.y,Math.atan2(-vz,vx))*Math.min(1,dt*1.5);
-  h.rotor.rotation.y+=dt*22;h.rotor2.rotation.y+=dt*22;
+  if(h.rotor)h.rotor.rotation.y+=dt*24;
+  if(h.tailRotor)h.tailRotor.rotateY(dt*34);
+  else if(h.rotor2)h.rotor2.rotation.y+=dt*22;
   if(G.flags.flareLit&&world.roofLight){
     world.roofLight.intensity=12+Math.sin(t*23)*3+Math.random()*2;
     ex.ring.material.emissiveIntensity=2+Math.sin(t*4)*0.6;
@@ -5722,7 +5954,7 @@ function openCCTV(){
 }
 function closeCCTV(){if(archiveRunning){archiveRunning=false;archiveNext=null;$('cctvLog').style.display='none';}G.uiLock=null;$('cctv').style.display='none';ePrev=enterPrev=true;lockPointer();questCheck();}
 /* the archive: a timestamped evacuation record that explains the whole building */
-/* it only counts once it has played to the end — leave early and it starts over next time */
+/* it only counts once it has played to the end · leave early and it starts over next time */
 let archiveRunning=false;
 function runCctvArchive(){
   archiveRunning=true;
@@ -5795,7 +6027,7 @@ function directorChase(){
   },2600+rand(0,2500));
 }
 
-/* ---------------- THE WATCHER — a predator on scripted states ----------------
+/* ---------------- THE WATCHER · a predator on scripted states ----------------
    lurk: stands where it spawned; if you look at it too long (or get close) it vanishes.
    pursue: full chase for a LIMITED time, then it breaks off.
    Introduced in fragments: a sighting (F5) -> following (F6) -> final chase. */
@@ -5877,17 +6109,28 @@ $('camPrev').onclick=()=>{camFloor=(camFloor+CFG.FLOORS-1)%CFG.FLOORS;drawCCTV()
 $('camNext').onclick=()=>{camFloor=(camFloor+1)%CFG.FLOORS;drawCCTV();};
 function drawCCTV(){
   const cv=$('cctvC'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
-  x.fillStyle='#02120a';x.fillRect(0,0,W,H);
+  x.fillStyle='#03160c';x.fillRect(0,0,W,H);
+  // V2 dark night-vision CRT room feed behind live tactical floor radar
+  const bgImg=V2.cctvImgs&&V2.cctvImgs[camFloor];
+  if(bgImg&&bgImg.complete&&bgImg.naturalWidth>0){
+    x.save();
+    x.globalAlpha=0.34;
+    x.drawImage(bgImg,0,0,W,H);
+    x.globalAlpha=1;
+    x.fillStyle='rgba(3,28,13,0.58)';
+    x.fillRect(0,0,W,H);
+    x.restore();
+  }
   const lay=world.layout[camFloor];
   const s=15.5,ox=W/2,oz=H/2;
   const mx=px=>ox+px*s,mz=pz=>oz+pz*s;
-  x.strokeStyle='#1d5c31';x.lineWidth=2;
+  x.strokeStyle='#2ca854';x.lineWidth=2.2;
   x.strokeRect(mx(-24),mz(-10),48*s,20*s);
-  x.strokeStyle='#2f8c49';
+  x.strokeStyle='#48df78';
   x.strokeRect(mx(-24),mz(-1.6),40*s,3.2*s); // corridor
   x.strokeRect(mx(16),mz(-2.5),8*s,5*s);     // tower
   for(const r of lay.rooms){x.strokeRect(mx(r.x0),mz(Math.min(r.z0,r.z1)),(r.x1-r.x0)*s,Math.abs(r.z1-r.z0)*s);}
-  x.fillStyle='#3f7a4f';x.font='12px Consolas,monospace';
+  x.fillStyle='#72e896';x.font='bold 12px Consolas,monospace';
   lay.rooms.forEach((r,i)=>{x.fillText(r.name||('ROOM '+(i+1)),mx((r.x0+r.x1)/2)-30,mz((r.z0+r.z1)/2)+4);});
   // zombies
   const pulse=1+Math.sin(G.time*5)*0.4;
@@ -5896,7 +6139,7 @@ function drawCCTV(){
     x.fillStyle=z.state==='chase'?'#ff4a3a':'#ff9a3a';
     x.beginPath();x.arc(mx(z.g.position.x),mz(z.g.position.z),3.4*pulse,0,TAU);x.fill();
   }
-  // survivors nobody has named on the feed: a cold blue dot, no label — who is that?
+  // survivors nobody has named on the feed: a cold blue dot, no label · who is that?
   for(const npc of world.npcs||[]){
     if(npc.gone||npc.corpse||npc.f!==camFloor)continue;
     const q=npc.parts.g.position;
@@ -5934,7 +6177,7 @@ let scareT=rand(130,220);
 function updateEvents(dt){
   if(G.paused)return; // a chapter comic is up: the world holds its breath
   storyProximity();
-  // blackouts (scary only — lite gets a harmless blink)
+  // blackouts (scary only · lite gets a harmless blink)
   if(BLACKOUTS.has(player.floor)&&!blackoutDone.has(player.floor)&&G.started&&G.time>8){
     blackoutDone.add(player.floor);
     if(MD.jumpscares){
@@ -5951,7 +6194,7 @@ function updateEvents(dt){
       showSub(T('sub_blink'),2);
     }
   }
-  // CONTAINMENT BREACH — Floor 5, the lab. Multiple doors, staged.
+  // CONTAINMENT BREACH · Floor 5, the lab. Multiple doors, staged.
   if(!hordeDone&&player.floor===5&&G.flags.horde5)hordeDone=true;   // co-op: the breach happens once, for the whole team
   if(!hordeDone&&player.floor===5){
     hordeDone=true;G.flags.horde5=true;netFlag('horde5');
@@ -5972,7 +6215,7 @@ function updateEvents(dt){
     }
     radio(T(MD.jumpscares?'radio_horde':'radio_horde_l'));
   }
-  // JI-EUN — small sounds from her hiding room while you search (spatial: follow your ears)
+  // JI-EUN · small sounds from her hiding room while you search (spatial: follow your ears)
   if(player.floor===5&&G.started&&!G.flags.jieunFound){
     jieunHintT-=dt;
     if(jieunHintT<=0){
@@ -5986,7 +6229,7 @@ function updateEvents(dt){
       }
     }
   }
-  // finale: the roof — they were already up here
+  // finale: the roof · they were already up here
   if(!finaleDone&&player.floor===CFG.FLOORS){
     finaleDone=true;G.flags.finale=true;
     markDanger(CFG.FLOORS,9999);
@@ -6003,7 +6246,7 @@ function updateEvents(dt){
       }
     }
   }
-  // F5 — THE WATCHER: first true sighting, after Ji-eun's warning
+  // F5 · THE WATCHER: first true sighting, after Ji-eun's warning
   if(hordeDone&&G.flags.jieunTalked&&!WATCHER.sighted&&WATCHER.state==='off'&&player.floor===5&&G.started){
     WATCHER.sighted=true;
     setTimeout(()=>{
@@ -6014,7 +6257,7 @@ function updateEvents(dt){
       play('zbreath',{vol:.8,ref:26,rate:0.6});
     },14000);
   }
-  // F6 — the Watcher is following now
+  // F6 · the Watcher is following now
   if(player.floor===6&&G.started&&MD.jumpscares&&!G.mp){
     if(!G.flags.w6a&&G.time>10){
       G.flags.w6a=true;
@@ -6025,13 +6268,13 @@ function updateEvents(dt){
         showSub(T('w_seen'),4.5);
       },24000);
     }
-    if(!G.flags.w6b&&G.gatesOpen.has(6)){ // the final gate is open — it stops hiding
+    if(!G.flags.w6b&&G.gatesOpen.has(6)){ // the final gate is open · it stops hiding
       G.flags.w6b=true;
       radio(T('radio_wait'));
       setTimeout(()=>watcherPursue(24),2000);
     }
   }
-  // tension layer follows the nearest hunting enemy — swells as it closes, dissolves when you slip away
+  // tension layer follows the nearest hunting enemy · swells as it closes, dissolves when you slip away
   if(MD.jumpscares){
     let chD=1e9;
     for(const z of world.zombies)if(!z.dead&&z.state==='chase'&&Math.abs(z.f-player.floor)<=1){
@@ -6040,7 +6283,7 @@ function updateEvents(dt){
     }
     setLoop('tension',chD<1e8?0.07*clamp(1-Math.sqrt(chD)/22,0.12,1):0);
   }
-  // strategic ambience: the building talks — distant moans, impacts, settling doors.
+  // strategic ambience: the building talks · distant moans, impacts, settling doors.
   // Quiet and occasional; every sound is a question the player has to answer.
   ambT-=dt;
   if(ambT<=0){
@@ -6054,8 +6297,8 @@ function updateEvents(dt){
     else if(roll<0.85)play('scream',{pos:farP,vol:.12,ref:4,rate:0.6});   // a distant scream, drawn out
     // and sometimes: nothing at all. Silence is worse.
   }
-  // random ambience — strategic: the building talks
-  // director scares: controlled, paced — never a constant drumbeat
+  // random ambience · strategic: the building talks
+  // director scares: controlled, paced · never a constant drumbeat
   scareT-=dt;
   if(scareT<=0){
     scareT=rand(130,220);
@@ -6092,14 +6335,14 @@ function ambientScare(){
     lightsOut(player.floor,1600);
     play('whisper',{vol:.35});
   }else{
-    // a door creaks somewhere near — closed, but not locked
+    // a door creaks somewhere near · closed, but not locked
     const cand=world.doors.filter(d=>d.f===player.floor&&!d.open&&!d.boarded);
     if(cand.length){const d=pick(cand);play('creak',{pos:d.g.position,vol:.35,ref:6,rate:0.8});}
     else play('creak',{vol:.25});
   }
 }
 
-/* ---------------- director: scripted beats (semi-scripted — never moves the player) ---------------- */
+/* ---------------- director: scripted beats (semi-scripted · never moves the player) ---------------- */
 const directorDone=new Set();
 function directorBeat(f){
   if(directorDone.has(f)||!G.started)return;
@@ -6124,7 +6367,7 @@ function directorBeat(f){
       },20000+rand(0,15000));
     }
   }else if(f===3){
-    // MR. PARK — a weak voice right by the stairwell as you arrive
+    // MR. PARK · a weak voice right by the stairwell as you arrive
     setTimeout(()=>{
       if(!G.started||G.mode!=='playing'||player.floor!==3||G.flags.parkTurned)return;
       const npc=npcByKey('park');if(!npc)return;
@@ -6157,7 +6400,7 @@ function drawRing(){
     if(z.dead||z.f!==player.floor)continue;
     const dx=z.g.position.x-player.pos.x,dz=z.g.position.z-player.pos.z;
     const d=Math.hypot(dx,dz);
-    if(d>11||d<0.4)continue; // short "senses" range — the dark hides them, your ears find them
+    if(d>11||d<0.4)continue; // short "senses" range · the dark hides them, your ears find them
     const dot=(fx*dx+fz*dz)/d,cross=fx*dz-fz*dx;
     const rel=Math.atan2(cross,dot);
     let i=Math.round(((rel+Math.PI)/TAU)*N)%N;
@@ -6170,7 +6413,7 @@ function drawRing(){
   // one-time explanations of the ring
   if(!G.ringTipA){for(let i=0;i<N;i++)if(levels[i]>0){G.ringTipA=1;toast(T(MD.id==='lite'?'ring_al':'ring_a'));break;}}
   if(!G.ringTipB){for(let i=0;i<N;i++)if(cols[i]===1){G.ringTipB=1;toast(T(MD.id==='lite'?'ring_bl':'ring_b'));break;}}
-  // objective marker (amber chevron) — only nearby, or when pointing at the stairwell
+  // objective marker (amber chevron) · only nearby, or when pointing at the stairwell
   const qt=questTarget(),wd=waypointDir();
   const showWp=G.helpOpen&&qt&&wd&&(qt.up||qt.down||wd.dist<32); // no GPS: far objectives live on the signs & the radio
   if(!G.helpOpen){const wp=$('wpText');if(wp)wp.style.display='none';}   // the arrow is part of the help: [I]
@@ -6295,7 +6538,9 @@ function endSub(key){showSub('<i>'+T(key+(MD.id==='lite'&&I18N.en[key+'l']?'l':'
 function updateEnding(dt){
   const E=ending,h=world.heli,ex=world.extract;
   E.t+=dt;const t=E.t;
-  h.rotor.rotation.y+=dt*24;h.rotor2.rotation.y+=dt*24;
+  if(h.rotor)h.rotor.rotation.y+=dt*24;
+  if(h.tailRotor)h.tailRotor.rotateY(dt*34);
+  else if(h.rotor2)h.rotor2.rotation.y+=dt*24;
   h.nav.wht.visible=(t*1.2)%1<0.12;h.nav.bcn.visible=(t*0.9+0.5)%1<0.5;
   h.nav.cone.material.opacity=0.08*clamp(1-(t-8)/2,0,1);
   if(camFill)camFill.intensity=t>3.9&&t<7.6?2.5:0;
@@ -6356,6 +6601,10 @@ function showVictory(){
   const lite=MD.id==='lite';
   if($('vicH'))$('vicH').textContent=T('vic_h');
   if($('vicP'))$('vicP').textContent=T(lite?'vic_subl':'vic_sub');
+  if($('vicArt')){
+    const jeSaved=!!(G.flags.jieunEscaped||companion());
+    $('vicArt').src=lite?'assets/v2/webtoon/ending_liftoff.jpg':(jeSaved?'assets/v2/webtoon/ending_duo.jpg':(G.mp?'assets/v2/webtoon/ending_liftoff.jpg':'assets/v2/webtoon/ending_solo.jpg'));
+  }
   let je='';
   if(G.flags.jieunFound){
     const k=G.flags.jieunKilled?'je_killed':(G.flags.jieunDead?(lite?'je_out':'je_turned'):((G.flags.jieunEscaped||companion())?'je_saved':'je_left'));
@@ -6369,14 +6618,14 @@ function showVictory(){
   $('victory').style.display='flex';
 }
 let hudT=0;
-function hudTick(dt){ // bars move on their own (battery drain, stamina) — refresh a few times a second
+function hudTick(dt){ // bars move on their own (battery drain, stamina) · refresh a few times a second
   updateChoice(dt);
   hudT-=dt;
   if(hudT<=0){hudT=0.12;hudStats();updateGiveMedBtn();if(G.mp)voiceTick();}
 }
 
 /* =====================================================================
-   SECTION F — NETWORKING · MENUS · MAIN LOOP
+   SECTION F · NETWORKING · MENUS · MAIN LOOP
 ===================================================================== */
 let NETAPPLY=false;
 function netEv(fn){NETAPPLY=true;try{fn();}finally{NETAPPLY=false;}}
@@ -6396,7 +6645,7 @@ const RELAY_AFTER_MS=6000;   // no direct route by then: switch to the relay
    isolates devices, strict NAT), all co-op traffic goes through a free public MQTT broker over secure
    WebSocket instead. That is plain HTTPS-like traffic, so it passes through VPNs and proxies.
    Slower than direct (~0.1–0.3 s), so snapshots are thinned; the game itself does not change.
-   Note: public brokers are unauthenticated — only game state travels, keyed by the room code. */
+   Note: public brokers are unauthenticated · only game state travels, keyed by the room code. */
 const RELAY_BROKERS=['wss://broker-cn.emqx.io:8084/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const RELAY_ROOT='rooftop-escape/v1/';
 const relayClients=[];
@@ -6476,7 +6725,7 @@ function relayHost(code){
     }).catch(()=>{});
   }
 }
-/* guest: try each broker in turn — say hello, wait for the host's welcome */
+/* guest: try each broker in turn · say hello, wait for the host's welcome */
 async function relayJoin(code,tok,onUp){
   const gid=Math.random().toString(36).slice(2,10);
   for(const url of RELAY_BROKERS){
@@ -6649,7 +6898,7 @@ function flagsBits(){
   return (player.on?1:0)|(player.crouch?2:0)|(player.down?4:0)|(player.dead?8:0)|(player.spec?16:0);
 }
 /* remote movement arrives in bursts (esp. over the relay): keep the last samples and draw each
-   friend a little in the past, interpolating between two real positions — no snapping, no jitter */
+   friend a little in the past, interpolating between two real positions · no snapping, no jitter */
 function remoteSample(r){
   const now=performance.now();
   (r.buf=r.buf||[]).push({t:now,x:r.x,y:r.y||0,z:r.z,yaw:r.yaw||0});
@@ -6729,7 +6978,7 @@ function applySnap(s){
     if(!z){
       NET_SPAWN=true;
       try{z=spawnZombie(clamp(Math.round(a[2]/CFG.FH),0,CFG.FLOORS),a[1],a[3],ZTYPE_LIST[a[7]]||'shambler',null);}finally{NET_SPAWN=false;}
-      world.zmap.delete(z.id);   // it was filed under a local number — that number belongs to another host zombie
+      world.zmap.delete(z.id);   // it was filed under a local number · that number belongs to another host zombie
       z.id=a[0];world.zmap.set(a[0],z);
       z.g.position.set(a[1],a[2],a[3]);
     }
@@ -6870,7 +7119,7 @@ function addChat(name,msg){
 }
 function onKey(code){
   if(G.mode!=='playing')return;
-  if(code==='Escape'&&G.uiLock)uiEscAt=Date.now();   // this [Esc] is closing/leaving a menu; the browser will also drop pointer-lock — don't let that pause the game
+  if(code==='Escape'&&G.uiLock)uiEscAt=Date.now();   // this [Esc] is closing/leaving a menu; the browser will also drop pointer-lock · don't let that pause the game
   if(G.mp&&code==='KeyM'&&!G.chatOpen){micToggle();return;}
   if(G.mp&&code==='KeyN'&&!G.chatOpen){spkToggle();return;}
   if(player.spec){
@@ -6969,6 +7218,16 @@ function introPanels(){
   draws.forEach((d,i)=>ps.push({cap:caps[i]||caps[caps.length-1]||'',draw:d}));
   return ps;
 }
+const V2_PANEL_MAP={
+  exterior:'prologue_1',
+  corridor:'prologue_2',
+  hall:'prologue_3',
+  eyes:'prologue_4',
+  ch2a:'ch_f2_cctv',ch2b:'ch_f2_cctv',ch2c:'ch_f2_cctv',
+  ch3a:'ch_f3_labs',ch3b:'ch_f3_labs',
+  ch4a:'ch_f5_quarantine',ch4b:'ch_f5_quarantine',ch4c:'ch_f5_quarantine',
+  ch5a:'ch_f7_rooftop',ch5c:'ch_f7_rooftop',
+};
 function drawIntro(cv,kind,alpha,zoom,t){
   const x=cv.getContext('2d'),W=cv.width,H=cv.height;
   x.save();
@@ -6976,7 +7235,29 @@ function drawIntro(cv,kind,alpha,zoom,t){
   const z=1+(zoom||0);
   x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2,-H/2);
   const grain=()=>{x.fillStyle='rgba(255,255,255,0.03)';for(let i=0;i<120;i++)x.fillRect(Math.random()*W,Math.random()*H,2,2);};
-  const vign=()=>{const g2=x.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.75);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,0.55)');x.fillStyle=g2;x.fillRect(0,0,W,H);};
+  const vign=()=>{const g2=x.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.75);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,0.58)');x.fillStyle=g2;x.fillRect(0,0,W,H);};
+  const wtKey=G.gameMode!=='lite'?V2_PANEL_MAP[kind]:null;
+  const wtImg=wtKey&&V2.webtoons&&V2.webtoons[wtKey];
+  if(wtImg&&wtImg.complete&&wtImg.naturalWidth>0){
+    const iw=wtImg.naturalWidth,ih=wtImg.naturalHeight,sc=Math.max(W/iw,H/ih);
+    const dw=iw*sc,dh=ih*sc;
+    const panX=(kind==='ch2b'||kind==='ch4b')?-14:(kind==='ch2c'||kind==='ch4c'?14:0);
+    x.drawImage(wtImg,(W-dw)/2+panX,(H-dh)/2,dw,dh);
+    // Atmospheric rain streaks & emergency red horror pulse over illustrated webtoon panel
+    x.strokeStyle='rgba(195,215,245,0.13)';x.lineWidth=1;
+    for(let i=0;i<36;i++){
+      const rx=((i*97+t*260)%W),ry=((i*71+t*520)%H);
+      x.beginPath();x.moveTo(rx,ry);x.lineTo(rx-7,ry+22);x.stroke();
+    }
+    if(kind==='ch4a'||kind==='ch4b'||kind==='eyes'){
+      const pulse=0.06+0.05*Math.max(0,Math.sin(t*7));
+      x.fillStyle=`rgba(193,39,45,${pulse})`;x.fillRect(0,0,W,H);
+    }
+    vign();grain();
+    x.restore();
+    if(alpha!==undefined){x.fillStyle=`rgba(0,0,0,${clamp(1-alpha,0,1)})`;x.fillRect(0,0,W,H);}
+    return;
+  }
   if(kind==='title'){
     x.fillStyle=G.gameMode==='lite'?'#0e1a12':'#000';x.fillRect(0,0,W,H);
     x.textAlign='center';
@@ -6985,7 +7266,7 @@ function drawIntro(cv,kind,alpha,zoom,t){
     x.fillText('ROOFTOP ESCAPE',W/2,H/2-10);
     x.font='16px Consolas,monospace';
     x.fillStyle=G.gameMode==='lite'?'#3ad488':'#c1272d';
-    x.fillText(G.gameMode==='lite'?'SCIENCE FAIR NIGHT – SEOWON HIGH':'OUTBREAK NIGHT – SEOWON HIGH SCHOOL',W/2,H/2+30);
+    x.fillText(G.gameMode==='lite'?'SCIENCE FAIR NIGHT · SEOWON HIGH':'OUTBREAK NIGHT · SEOWON HIGH SCHOOL',W/2,H/2+30);
     if(G.gameMode!=='lite'&&Math.sin(t*9)>0.6){x.fillStyle='rgba(193,39,45,0.12)';x.fillRect(0,0,W,H);}
   }else if(kind==='exterior'){
     const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#05060f');sky.addColorStop(1,'#0d0f1c');x.fillStyle=sky;x.fillRect(0,0,W,H);
@@ -7144,7 +7425,7 @@ function drawIntro(cv,kind,alpha,zoom,t){
       x.fillStyle='rgba(255,42,26,0.7)';x.fillRect(hx+W*0.006,hh-H*0.02,W*0.006,H*0.006);x.fillRect(hx+W*0.016,hh-H*0.02,W*0.006,H*0.006);
     }
     vign();
-  }else if(kind==='hall'){ // empty hallway, red emergency wash — the teachers stopped answering
+  }else if(kind==='hall'){ // empty hallway, red emergency wash · the teachers stopped answering
     x.fillStyle='#020203';x.fillRect(0,0,W,H);
     x.fillStyle='#0b0b0f';x.fillRect(W*0.2,H*0.3,W*0.6,H*0.52);
     x.fillStyle='#13131a';
@@ -7339,16 +7620,28 @@ function showChapter(ch){
 function bootRun(mode,cont){
   $('menu').style.display='none';$('lobby').style.display='none';$('prologue').style.display='none';
   $('fade').style.opacity='1';
-  setTimeout(()=>{
+  const finishBoot=()=>{
+    if($('v2Load'))$('v2Load').classList.add('hidden');
     startWorld(mode);
     ensureAudio();
     if(cont)applySave(loadSave());
     beginGame(!!cont);
     $('fade').style.opacity='0';
-  },80);
+  };
+  if(!IS_BROWSER||V2.ready){
+    setTimeout(finishBoot,80);
+    return;
+  }
+  const ld=$('v2Load'),lf=$('v2LoadFill'),lt=$('v2LoadTxt');
+  if(ld)ld.classList.remove('hidden');
+  V2.preloadAll((done,total,lbl)=>{
+    const pct=Math.min(100,Math.round((done/Math.max(1,total))*100));
+    if(lf)lf.style.width=pct+'%';
+    if(lt)lt.textContent=`LOADING SEOWON HIGH 3D ASSETS (${pct}%)...`;
+  }).finally(()=>setTimeout(finishBoot,60));
 }
 /* co-op: every player must build the SAME school (rooms, doors, loot, zombies). Without a shared seed
-   each machine rolled its own layout — guests saw doors in walls, frozen extra zombies, etc. */
+   each machine rolled its own layout · guests saw doors in walls, frozen extra zombies, etc. */
 function seededRandom(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
 function startWorld(mode){
   if(world.built)return;
@@ -7372,7 +7665,7 @@ function startWorld(mode){
   if(world.roofGroup)world.roofGroup.visible=false;
   // shader warm-up: walk every 3-floor window and let the renderer compile its programs now,
   // behind the fade. Programs are cached across windows (the per-floor light inventory is
-  // identical everywhere), so this only compiles each floor's unique material variants once —
+  // identical everywhere), so this only compiles each floor's unique material variants once  - 
   // and no stairwell crossing ever builds a shader again. This used to be a 0.3-4 s stall.
   const _vis=world.levels.map(l=>l.visible);
   for(let w=0;w<world.levels.length;w++){
@@ -7489,10 +7782,15 @@ $('tabHow').onclick=()=>{$('tabHow').classList.add('on');$('tabPlay').classList.
 $('nameIn').value=(function(){try{return localStorage.getItem('zf_name')||'';}catch(e){return '';}})();
 /* mode selection */
 G.selMode='scary';
-try{if(localStorage.getItem('zf_mode')==='lite')G.selMode='lite';}catch(e){}
+try{
+  const qMode=new URLSearchParams(location.search).get('mode');
+  if(qMode==='lite'||qMode==='scary')G.selMode=qMode;
+  else if(localStorage.getItem('zf_mode')==='lite')G.selMode='lite';
+}catch(e){}
 function setSelMode(m){
   G.selMode=m;
   try{localStorage.setItem('zf_mode',m);}catch(e){}
+  try{document.body.classList.toggle('liteMenu',m==='lite');}catch(e){}
   $('modeScary').classList.toggle('on',m==='scary');
   $('modeLite').classList.toggle('on',m==='lite');
   document.querySelector('#menu .sub').textContent=T(m==='lite'?'sub_lite':'sub_scary');
@@ -7517,7 +7815,7 @@ function resetWorld(){
   ending=null;G.jTension=0;
   for(const id of ['suspect','verdict','cine'])if($(id))$(id).style.display='none';
   world.slotLights=[];
-  for(const li of (world.flareLights||[]))if(li.parent)li.parent.remove(li); // pooled lights live in the scene — recycle, don't re-add
+  for(const li of (world.flareLights||[]))if(li.parent)li.parent.remove(li); // pooled lights live in the scene · recycle, don't re-add
   world.flareLights=[];
   world.clouds=null;world.built=false;
   world.safe=null;world.parkZ=null;world.alarms=[];world.extract=null;world.roofLight=null;
@@ -7612,6 +7910,11 @@ document.body.addEventListener('click',()=>{if(G.mode==='playing'&&G.started&&!G
 
 /* ---------------- init + main loop ---------------- */
 function init(){
+  if(IS_BROWSER){
+    V2.preloadImages();
+    // Warm up 3D GLBs & 1K PBR textures in background while user is on menu/prologue
+    setTimeout(()=>V2.preloadAll(),50);
+  }
   setupCameraRig();
   setupPlayerBody();
   loop();
@@ -7620,8 +7923,12 @@ let lastT=performance.now(),fpsN=0,fpsT=0,perfTier=0,lockHintShown=false;
 function loop(){
   requestAnimationFrame(loop);
   const now=performance.now();
-  const dt=Math.min(0.05,(now-lastT)/1000);
+  let dt=Math.min(0.05,(now-lastT)/1000);
   lastT=now;
+  if(G.hitStopT>0){
+    G.hitStopT=Math.max(0,G.hitStopT-dt);
+    dt*=0.08;
+  }
   G.dt=dt;
   fpsN++;fpsT+=dt;
   if(fpsT>2.5){
@@ -7688,7 +7995,7 @@ function loop(){
 }
 init();
 /* test hook (harmless in-browser; powers the headless simulation harness) */
-window.__game={G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,net,scene,renderer,
+window.__game={V2,G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,net,scene,renderer,
   getMD:()=>MD,NAV,navIdx,navMask,navField,getXP:()=>extractProg,setXP:v=>{extractProg=v;},drawCCTV,openCCTV,giveJieunMedkit,onKey,questTarget,waypointDir,getQuest:()=>qi,setQuest:v=>{qi=v;},startWorld,beginGame,saveGame,loadSave,applySave,questCheck,resetWorld,addKeepClear,boxHitsKeepClear,
   QUEST,QI,questAt,npcByKey,startJieunChoice,resolveJieun,companion,doVictory,getEnding:()=>ending,takeItem,giveItem,openGive,micToggle,VOICE,damagePlayer,reviveLocal,playerTurns,onPlayerDown,GUN,MELEE,interactTargets,freeSpot,inSafeRoom,lightRoofFlare,parkTurn,debris,ROOF,T,getExtract:()=>extractProg,getHold:()=>holdAct,workProg,
   spawnZombie,collideCircle,groundAt,losClear,doorPoint,noting:null,getAUD:()=>AUD,ensureAudio,

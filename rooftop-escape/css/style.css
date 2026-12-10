@@ -3,7 +3,7 @@
   --panel:rgba(8,8,10,.92); --edge:rgba(193,39,45,.55);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
-/* form controls do NOT inherit fonts by default — force them to match the UI */
+/* form controls do NOT inherit fonts by default · force them to match the UI */
 button,input,select,textarea,optgroup{font-family:inherit;font-size:inherit;letter-spacing:inherit;color:inherit}
 html,body{width:100%;height:100%;overflow:hidden;color:var(--bone);
   /* Arial first: it carries Vietnamese diacritics cleanly on every OS (Segoe UI Black dropped them) */
@@ -251,7 +251,7 @@ h1,h2{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:900;le
 #mobileBlock .mbBtns a{background:transparent}
 #mbAnyway{margin-top:18px;background:none;border:none;color:#6f6a62;font-size:13px;text-decoration:underline;cursor:pointer}
 
-/* Ji-eun: the suspicion panel — huge in the middle when you find her, then docked on the right */
+/* Ji-eun: the suspicion panel · huge in the middle when you find her, then docked on the right */
 #suspect{display:none;position:fixed;z-index:46;pointer-events:none;right:18px;top:26vh;width:min(330px,40vw);padding:14px 16px 12px;
   background:rgba(14,4,5,.9);border:1px solid #5a1a1c;border-top:4px solid #ff3a3a;box-shadow:0 0 40px rgba(255,30,30,.25);
   transition:all .7s cubic-bezier(.2,.8,.2,1);color:#eee}
@@ -281,7 +281,7 @@ h1,h2{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:900;le
 #verdict.v-trust .vbox{border-top:4px solid #3ad488}#verdict.v-trust #vdH{color:#3ad488;text-shadow:0 0 24px rgba(58,212,136,.7)}
 #verdict.v-kill .vbox{border-top:4px solid #e03030}#verdict.v-kill #vdH{color:#ff4040;text-shadow:0 0 24px rgba(255,40,40,.8)}
 #verdict.v-time .vbox{border-top:4px solid #ffb020}#verdict.v-time #vdH{color:#ffb020;text-shadow:0 0 24px rgba(255,176,32,.7)}
-/* the ending cutscene: letterbox, eyelids, fades — subtitles stay on top */
+/* the ending cutscene: letterbox, eyelids, fades · subtitles stay on top */
 #cine{display:none;position:fixed;inset:0;z-index:19;pointer-events:none}
 #cine .lb{position:absolute;left:0;right:0;height:11vh;background:#000}
 #cine .lb.top{top:0}#cine .lb.bot{bottom:0}
@@ -326,6 +326,39 @@ body.spec #hud>*:not(#subtitle):not(#toasts),body.spec #giveMed,body.spec #lockH
 #cctvLogNext{margin-top:18px;font:13px Consolas,monospace;letter-spacing:3px;color:#59ff7a;animation:cblink 1.1s steps(2) infinite}
 @keyframes cblink{50%{opacity:.25}}
 
-#poweredMenu{color:#9a938a;text-decoration:none;letter-spacing:1px}
-#poweredMenu b{color:#e8e2d8}
-#poweredMenu:hover{color:#fff}
+/* ---------- V2 Remaster Atmospheric Menu, Preloader, Dossier Evidence & Victory Art ---------- */
+#menu{position:fixed;overflow-y:auto}
+#menuBg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(193,39,45,.22) 0%,rgba(6,6,9,.86) 62%,#040406 100%),
+    url(../assets/v2/webtoon/ch_f7_rooftop.jpg) center 38%/cover no-repeat;
+  filter:saturate(.85) contrast(1.08);
+  animation:menuDrift 20s ease-in-out infinite alternate}
+body.liteMenu #menuBg{
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(58,212,136,.22) 0%,rgba(12,26,20,.84) 68%,#08120e 100%),
+    url(../assets/v2/webtoon/prologue_1.jpg) center 42%/cover no-repeat;
+  filter:brightness(1.18) saturate(1.05)}
+@keyframes menuDrift{from{transform:scale(1.03)}to{transform:scale(1.09) translateX(-1.2%)}}
+#menu>*:not(#menuBg){position:relative;z-index:2}
+#menuCard{backdrop-filter:blur(8px);box-shadow:0 24px 70px rgba(0,0,0,.85)}
+
+#v2Load{z-index:66;background:radial-gradient(ellipse at center,#140507 0%,#040406 75%);display:flex;align-items:center;justify-content:center;padding:20px}
+.v2lBox{width:min(460px,90vw);padding:22px 26px;background:rgba(10,10,13,.94);border:1px solid #332224;border-top:3px solid var(--red);text-align:center;box-shadow:0 24px 70px #000}
+.v2lKicker{font:700 11px Consolas,monospace;letter-spacing:3px;color:var(--red);margin-bottom:8px}
+#v2LoadTxt{font-size:13px;letter-spacing:2px;color:var(--bone);margin-bottom:14px}
+.v2lBar{height:8px;background:#160c0d;border:1px solid #442224;overflow:hidden}
+#v2LoadFill{height:100%;width:8%;background:linear-gradient(90deg,#c1272d,#ff6b4a);transition:width .18s ease-out}
+
+#susVisual{display:grid;grid-template-columns:84px 1fr;gap:8px;margin:10px 0 8px;align-items:stretch}
+#suspect.big #susVisual{grid-template-columns:126px 1fr;gap:12px}
+#susPortrait,#susClueImg{width:100%;height:78px;object-fit:cover;border:1px solid #5a1a1c;background:#09080a;display:block}
+#suspect.big #susPortrait,#suspect.big #susClueImg{height:122px}
+.choiceHead{display:flex;gap:14px;align-items:center;text-align:left;justify-content:center}
+#choicePortrait{width:76px;height:76px;object-fit:cover;border:1px solid #6a1f22;background:#0a090c;flex-shrink:0;box-shadow:0 0 18px rgba(193,39,45,.35)}
+
+#victory{overflow-y:auto;padding:20px 16px}
+#vicArtWrap{width:min(500px,88vw);margin:0 auto 12px;border:1px solid rgba(159,208,255,.35);box-shadow:0 20px 60px #000;overflow:hidden;background:#04070d}
+#vicArt{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+#victory .vicTrophy{font-size:42px;margin-bottom:2px}
+#victory h1{font-size:clamp(30px,4.5vw,44px)}
