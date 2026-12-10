@@ -1,0 +1,1 @@
+import{j as t}from"./radix-BVL6keBY.js";import{u as a,bx as r,n,a as o}from"./index-DXuE5xo-.js";function m({className:s}){const{t:e}=a();return t.jsxs("p",{"data-ai-note":!0,className:o("flex items-start gap-1.5 text-xs leading-snug text-muted-foreground",s),children:[t.jsx(r,{className:"mt-px h-3.5 w-3.5 shrink-0","aria-hidden":!0}),e(n.aiNote)]})}export{m as A};
