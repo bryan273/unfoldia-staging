@@ -38,6 +38,7 @@ const CHAR_FILES = {
 };
 
 const PROP_FILES = {
+  battery_pack: 'models/props/battery_pack.glb',
   ammo_crate: 'models/props/ammo_crate.glb',
   cctv_console: 'models/props/cctv_console.glb',
   crowbar_pickup: 'models/props/crowbar_pickup.glb',
@@ -54,6 +55,7 @@ const PROP_FILES = {
 };
 
 const VM_FILES = {
+  fp_hands: 'models/viewmodel/fp_hands_seowon.glb',
   crowbar_fp: 'models/viewmodel/crowbar_fp.glb',
   smg_fp: 'models/viewmodel/smg_fp.glb',
   flashlight_fp: 'models/viewmodel/flashlight_fp.glb',
@@ -284,6 +286,9 @@ export const V2 = {
   pbrMaps(setKey, rx = 1, ry = 1, normalStrength = 0.85) {
     const raw = this.pbrRaw[setKey];
     if (!raw || !raw.albedo) return null;
+    const key = `${setKey}|${rx.toFixed(3)}|${ry.toFixed(3)}|${normalStrength.toFixed(2)}`;
+    this._pbrCache ??= new Map();
+    if (this._pbrCache.has(key)) return this._pbrCache.get(key);
     const cl = (t, isSrgb) => {
       if (!t) return null;
       const c = t.clone();
@@ -304,6 +309,7 @@ export const V2 = {
     if (raw.roughness) {
       out.roughnessMap = cl(raw.roughness, false);
     }
+    this._pbrCache.set(key, out);
     return out;
   },
 
@@ -312,21 +318,20 @@ export const V2 = {
     if (!IS_BROWSER) return null;
     if (this.flashlightCookie) return this.flashlightCookie;
     const c = document.createElement('canvas');
-    c.width = 256;
-    c.height = 256;
+    c.width = c.height = 512;
     const x = c.getContext('2d');
     x.fillStyle = '#000';
-    x.fillRect(0, 0, 256, 256);
-    const g = x.createRadialGradient(128, 128, 4, 128, 128, 124);
-    g.addColorStop(0.0, 'rgba(255, 248, 232, 1.0)');
-    g.addColorStop(0.32, 'rgba(255, 240, 210, 0.92)');
-    g.addColorStop(0.58, 'rgba(240, 216, 178, 0.48)');
-    g.addColorStop(0.78, 'rgba(215, 188, 148, 0.22)');
-    g.addColorStop(0.88, 'rgba(230, 202, 162, 0.26)'); // subtle realistic flashlight reflector halo
-    g.addColorStop(0.96, 'rgba(120, 100, 78, 0.05)');
-    g.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+    x.fillRect(0, 0, 512, 512);
+    const g = x.createRadialGradient(256, 256, 0, 256, 256, 256);
+    g.addColorStop(0, 'rgba(255,248,234,1)');
+    g.addColorStop(0.18, 'rgba(255,242,218,.94)');
+    g.addColorStop(0.38, 'rgba(246,224,190,.64)');
+    g.addColorStop(0.58, 'rgba(228,202,166,.34)');
+    g.addColorStop(0.78, 'rgba(198,174,142,.15)');
+    g.addColorStop(0.92, 'rgba(140,122,98,.05)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = g;
-    x.fillRect(0, 0, 256, 256);
+    x.fillRect(0, 0, 512, 512);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     this.flashlightCookie = t;
@@ -346,18 +351,25 @@ export const V2 = {
     if (opts.scale) {
       wrap.scale.setScalar(opts.scale);
     }
-    if (opts.emissiveBoost) {
-      clone.traverse((o) => {
-        if (o.isMesh && o.material) {
-          o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
-          const ms = Array.isArray(o.material) ? o.material : [o.material];
-          for (const m of ms) {
-            m.emissive = new THREE.Color(opts.emissiveColor || 0x2a2218);
-            m.emissiveIntensity = opts.emissiveBoost;
-          }
-        }
-      });
-    }
+    const small = ['desk_chair_kr','ammo_crate','battery_pack','medkit_box','crowbar_pickup','flashlight_pickup','signal_flare','smg_pickup'].includes(key);
+    this._propMatCache ??= new Map();
+    const boosted = m => {
+      const id = `${key}|${m.uuid}|${opts.emissiveColor||0}|${opts.emissiveBoost}`;
+      if (!this._propMatCache.has(id)) {
+        const mat = m.clone();
+        mat.emissive.setHex(opts.emissiveColor || 0x2a2218);
+        mat.emissiveIntensity = opts.emissiveBoost;
+        this._propMatCache.set(id, mat);
+      }
+      return this._propMatCache.get(id);
+    };
+    clone.traverse(o => {
+      o.updateMatrix();
+      o.matrixAutoUpdate = false;
+      if (!o.isMesh) return;
+      if (small) o.castShadow = o.receiveShadow = false;
+      if (opts.emissiveBoost) o.material = Array.isArray(o.material) ? o.material.map(boosted) : boosted(o.material);
+    });
     wrap.add(clone);
     wrap.userData.raw = clone;
     wrap.userData.bbox = bbox;
@@ -458,55 +470,36 @@ export const V2 = {
     if (!this.ready) return null;
     const vm = new THREE.Group();
 
-    // Sleek, slim right-hand & Seowon uniform cuff tucked strictly in the bottom-right corner (< 11% screen)
-    const forearm = new THREE.Group();
-    const blazerMat = new THREE.MeshStandardMaterial({
-      color: 0x263830, // Seowon High dark forest-green uniform blazer
-      roughness: 0.82,
-      metalness: 0.05,
-      emissive: 0x09100d,
-      emissiveIntensity: 0.55,
-    });
-    const cuffMat = new THREE.MeshStandardMaterial({
-      color: 0xa7a298,
-      roughness: 0.75,
-      emissive: 0x161410,
-      emissiveIntensity: 0.35,
-    });
-    const skinMat = new THREE.MeshStandardMaterial({
-      color: 0x926e56,
-      roughness: 0.72,
-      emissive: 0x1d130c,
-      emissiveIntensity: 0.42,
-    });
-    const gloveMat = new THREE.MeshStandardMaterial({
-      color: 0x1c1e22,
-      roughness: 0.65,
-      metalness: 0.15,
-      emissive: 0x08090b,
-      emissiveIntensity: 0.4,
-    });
-
-    const sleeveMesh = new THREE.Mesh(new THREE.LatheGeometry([[0.034,-0.15],[0.035,-0.14],[0.039,-0.12],[0.037,-0.10],[0.040,-0.07],[0.043,0.01],[0.045,0.10],[0.046,0.15]].map(([r,y])=>new THREE.Vector2(r,y)),32), blazerMat);
-    sleeveMesh.scale.z=0.88;
-    sleeveMesh.rotation.x = Math.PI / 2;
-    sleeveMesh.position.set(0.015, -0.02, 0.18);
-
-    const cuffMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.035, 0.035, 12), cuffMat);
-    cuffMesh.rotation.x = Math.PI / 2;
-    cuffMesh.position.set(0.012, -0.016, 0.025);
-
-    const palmMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.028, 0.048, 4, 10), gloveMat);
-    palmMesh.rotation.x = Math.PI / 2;
-    palmMesh.position.set(0.004, -0.014, -0.028);
-
-    const fingersMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, 0.036, 4, 8), skinMat);
-    fingersMesh.rotation.z = Math.PI / 2;
-    fingersMesh.position.set(-0.006, -0.01, -0.062);
-
-    forearm.add(sleeveMesh, cuffMesh, palmMesh, fingersMesh);
-    vm.add(forearm);
-    vm.forearm = forearm;
+    const hands = this.vmGltf.fp_hands?.scene;
+    const materials = new Map();
+    for (const [slot, name] of Object.entries({handGripR:'RightHandGrip', handFistR:'RightHandFist', handFistL:'LeftHandFist'})) {
+      const source = hands?.getObjectByName(name);
+      if (!source) return null;
+      const hand = source.clone();
+      hand.castShadow = hand.receiveShadow = false;
+      if (!materials.has(hand.material)) {
+        const mat = hand.material.clone();
+        mat.normalMap = null;
+        // The camera lights are centimeters from these meshes. Limit their
+        // incident radiance while preserving hue, shadow, and beam response.
+        mat.onBeforeCompile = shader => {
+          const lights = THREE.ShaderChunk.lights_fragment_begin.replaceAll(
+            'if (directLight.visible) RE_Direct(',
+            'directLight.color /= max(1.0, max(max(directLight.color.r, directLight.color.g), directLight.color.b) / 5.0); if (directLight.visible) RE_Direct('
+          );
+          shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_begin>', lights);
+        };
+        mat.roughness = 0.90;
+        mat.metalness = 0;
+        mat.color.multiplyScalar(0.30);
+        mat.emissive.setHex(0x181310);
+        mat.emissiveIntensity = 0.28;
+        materials.set(hand.material, mat);
+      }
+      hand.material = materials.get(hand.material);
+      vm[slot] = hand;
+      vm.add(hand);
+    }
 
     const prepFpWeapon = (key, scale = 1, pos = [0, 0, 0], rot = [0, 0, 0]) => {
       const g = new THREE.Group();
@@ -557,27 +550,13 @@ export const V2 = {
     vm.torch.add(lens);
     vm.lens = lens;
 
-    // 4. Slim Left Defensive Fist (only visible during active unarmed jab punch, tucked low otherwise!)
-    vm.fist = new THREE.Group();
-    const fistGlove = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.045, 4, 10), gloveMat);
-    fistGlove.rotation.z = Math.PI / 2;
-    fistGlove.position.set(0, 0, -0.05);
-    const fistKnuck = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.048, 0.045), skinMat);
-    fistKnuck.position.set(0, 0.006, -0.075);
-    const fistSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.042, 0.22, 10), blazerMat);
-    fistSleeve.rotation.x = Math.PI / 2;
-    fistSleeve.position.set(0, -0.01, 0.09);
-    vm.fist.add(fistGlove, fistKnuck, fistSleeve);
-    vm.fist.position.set(-0.34, -0.22, 0.08);
-    vm.fist.rotation.set(0.38, 0.14, 0.08);
-
     // 5. Optional quick-action Flare & Medkit FP props (shown during flare strike / medkit heal)
     vm.flare = prepFpWeapon('flare_fp', 0.86, [0.02, -0.015, -0.24], [0.20, 0.1, 0.42]);
     vm.flare.visible = false;
     vm.medkit = prepFpWeapon('medkit_fp', 0.72, [0.025, -0.018, -0.23], [0.38, -0.35, -0.13]);
     vm.medkit.visible = false;
 
-    vm.add(vm.crowbar, vm.torch, vm.pistol, vm.fist, vm.flare, vm.medkit);
+    vm.add(vm.crowbar, vm.torch, vm.pistol, vm.flare, vm.medkit);
     // Exact V1 slim bottom-right screen framing
     vm.position.set(0.28, -0.28, -0.48);
     vm.rotation.y = -0.13;

@@ -41,7 +41,7 @@ const ROOF={
 
 /* ---------------- game modes ---------------- */
 const MODES={
-  scary:{id:'scary',label:'NIGHTMARE',fog:0x040406,fogD:0.052,bg:0x020204,hemi:false,
+  scary:{id:'scary',label:'NIGHTMARE',fog:0x040406,fogD:0.040,bg:0x020204,hemi:false,
     zSpeed:1,zDmg:1,zHp:1,batDrain:1,loot:1,blood:true,jumpscares:true,reverb:true,sky:'night',
     ringC:'255,45,35',ringW:'255,150,50',
     winE:0x141f33,winI:0.9},
@@ -821,7 +821,7 @@ addEventListener('mousemove',e=>{
   // Pointer lock is preferred but never required: if the browser refused it we still rotate
   // from raw mouse deltas, so a player can never be stuck unable to look around.
   if(G.mode!=='playing'||G.paused||G.uiLock||G.chatOpen)return;
-  mouse.dx+=e.movementX||0;mouse.dy+=e.movementY||0;
+  mouse.dx+=clamp(e.movementX||0,-135,135);mouse.dy+=clamp(e.movementY||0,-135,135);
 });
 addEventListener('mousedown',e=>{if(e.button===0)mouse.lmb=true;});
 addEventListener('mouseup',e=>{if(e.button===0)mouse.lmb=false;});
@@ -840,23 +840,29 @@ document.addEventListener('visibilitychange',()=>{
 });
 function lockPointer(){
   if (!navigator.webdriver && !new URLSearchParams(location.search).has('qa') && !NOLOCK) {
-    try{
-      const p=$('c').requestPointerLock&&$('c').requestPointerLock();
-      if(p&&p.catch)p.catch(()=>{}); // silent if browser refuses - hint will show instead
-    }catch(e){}
+    const el=$('c');
+    const fallback=()=>{try{el?.requestPointerLock?.()?.catch?.(()=>{});}catch{}};
+    try{el?.requestPointerLock?.({unadjustedMovement:true})?.catch?.(fallback);}catch{fallback();}
+
   }
 }
 
 /* grain overlay */
-const grainC=$('grain'),grainCtx=grainC.getContext('2d');
-function sizeGrain(){grainC.width=Math.ceil(innerWidth/4);grainC.height=Math.ceil(innerHeight/4);}
-sizeGrain();
-setInterval(()=>{
-  if(G.mode!=='playing')return;
-  const w=grainC.width,h=grainC.height,img=grainCtx.createImageData(w,h),d=img.data;
-  for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=26;}
-  grainCtx.putImageData(img,0,0);
-},120);
+if(IS_BROWSER){
+  const grain=$('grain'),tile=document.createElement('canvas');
+  tile.width=tile.height=160;
+  const ctx=tile.getContext('2d'),pixels=ctx.createImageData(160,160);
+  for(let i=0;i<pixels.data.length;i+=4){
+    const value=Math.random()*255;
+    pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=value;
+    pixels.data[i+3]=26;
+  }
+  ctx.putImageData(pixels,0,0);
+  grain.width=grain.height=1;
+  grain.style.backgroundImage='url('+tile.toDataURL()+')';
+  grain.style.backgroundRepeat='repeat';
+  grain.animate([{backgroundPosition:'0px 0px'},{backgroundPosition:'137px 93px'}],{duration:1000,easing:'steps(8)',iterations:Infinity});
+}
 
 /* =====================================================================
    SECTION B · PROCEDURAL TEXTURES + AUDIO ENGINE
@@ -1420,13 +1426,19 @@ scene.fog=new THREE.FogExp2(0x040406,0.052);
 const camera=new THREE.PerspectiveCamera(SET.fov,innerWidth/innerHeight,0.08,120);
 const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+// Three r160 computes the BRDF even when a local light contributes zero.
+THREE.ShaderChunk.lights_fragment_begin = THREE.ShaderChunk.lights_fragment_begin.replaceAll(
+  'RE_Direct( directLight,', 'if (directLight.visible) RE_Direct( directLight,'
+);
+renderer.setPixelRatio(1);
+renderer.setOpaqueSort?.((a,b) => a.groupOrder-b.groupOrder || a.renderOrder-b.renderOrder ||
+  a.z-b.z || a.material.id-b.material.id || a.id-b.id);
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.05;
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);sizeGrain();});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 
 const world={cols:Array.from({length:CFG.FLOORS+1},()=>[]),levels:[],layout:[],items:[],doors:[],gates:[],zombies:[],npcs:[],
   terminal:null,breakers:{},extract:null,heli:null,roofGroup:null,burstDoor:null,moon:null,
@@ -1773,20 +1785,66 @@ function updateDebris(dt){
 
 /* ---------- items ---------- */
 let ITEM_N=0;
+let haloTexture,haloPlane;
+function pickupHaloTex(){
+  if(haloTexture)return haloTexture;
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=64;
+  const ctx=canvas.getContext('2d'),gradient=ctx.createRadialGradient(32,32,0,32,32,32);
+  gradient.addColorStop(0,'white');gradient.addColorStop(.45,'rgba(255,255,255,.36)');gradient.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=gradient;ctx.fillRect(0,0,64,64);
+  return haloTexture=new THREE.CanvasTexture(canvas);
+}
+function updatePickupLights(t){
+  const nearby=world.nearbyPickups;
+  nearby.fill(null);
+  for(const item of world.items){
+    if(item.taken||item.f!==player.floor)continue;
+    const dx=item.g.position.x-player.pos.x,dz=item.g.position.z-player.pos.z;
+    item.distanceSq=dx*dx+dz*dz;
+    if(item.mote)item.mote.material.opacity=.26+.05*Math.sin(t*2+item.g.position.x);
+    if(item.distanceSq>=9.5**2)continue;
+    for(let i=0;i<nearby.length;i++){
+      if(nearby[i]&&nearby[i].distanceSq<=item.distanceSq)continue;
+      for(let j=nearby.length-1;j>i;j--)nearby[j]=nearby[j-1];
+      nearby[i]=item;
+      break;
+    }
+  }
+  world.pickupLights.forEach((light,i)=>{
+    const item=nearby[i];
+    if(!item){light.intensity=0;return;}
+    const d=Math.sqrt(item.distanceSq);
+    light.position.copy(item.g.position);light.position.y=item.surfaceY+.30;
+    light.color.setHex(item.type==='medkit'?0xffc2ba:0xffe5b8);
+    light.intensity=1.25*clamp((9.5-d)/3.5,0,1);
+  });
+}
 class Pickup{
   constructor(type,f,x,y,z,opts={}){
     this.id=opts.id||('it'+(ITEM_N++));
     this.type=type;this.f=f;this.taken=false;this.baseY=y;
     const g=new THREE.Group();g.position.set(x,y,z);
     let mesh,glow=0xffcc66;
-    if(type==='battery'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.16,10),new THREE.MeshStandardMaterial({color:0x225522,emissive:0x33ff66,emissiveIntensity:.5,metalness:.35}));mesh.rotation.z=Math.PI/2;}
+    if(type==='battery'){
+      mesh=V2.ready&&V2.cloneProp('battery_pack',{ground:true,scale:1.12,emissiveBoost:0.14,emissiveColor:0x3b2a12});
+      if(!mesh){
+        mesh=new THREE.Group();
+        const mat=new THREE.MeshStandardMaterial({color:0x67411e,roughness:0.72});
+        for(const offset of [-0.043,0.043]){
+          const cell=new THREE.Mesh(new THREE.CylinderGeometry(.042,.042,.16,12),mat);
+          cell.rotation.x=Math.PI/2;cell.position.x=offset;mesh.add(cell);
+        }
+      }
+      mesh.rotation.y=rand(0,TAU);
+    }
     else if(type==='flare'){
       const v2f=V2.ready&&V2.cloneProp('signal_flare',{ground:false,scale:0.95,emissiveBoost:0.55,emissiveColor:0x882208});
       if(v2f){v2f.rotation.set(Math.PI*0.44,rand(0,TAU),0.2);mesh=v2f;}
       else mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.035,0.26,8),MAT.flare);
     }
     else if(type==='medkit'){
-      const v2m=V2.ready&&V2.cloneProp('medkit_box',{ground:true,scale:0.88,emissiveBoost:0.22,emissiveColor:0x4a1616});
+      const v2m=V2.ready&&V2.cloneProp('medkit_box',{ground:true,scale:0.88,emissiveBoost:0.18,emissiveColor:0x3a1818});
       mesh=v2m||new THREE.Mesh(new THREE.BoxGeometry(0.3,0.14,0.22),new THREE.MeshStandardMaterial({color:0xcfcfcf,emissive:0xff2222,emissiveIntensity:.25}));
     }
     else if(type==='crowbar'){
@@ -1814,7 +1872,7 @@ class Pickup{
     }
     else if(type.startsWith('card')){mesh=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.02,0.14),MAT.card[type.split('-')[1]]);}
     else if(type==='pistol'){
-      const v2s=V2.ready&&V2.cloneProp('smg_pickup',{ground:false,scale:0.98,emissiveBoost:0.22,emissiveColor:0x242a34});
+      const v2s=V2.ready&&V2.cloneProp('smg_pickup',{ground:false,scale:0.98,emissiveBoost:0.20,emissiveColor:0x262c36});
       if(v2s){v2s.rotation.set(0,0.35,Math.PI/2*0.92);mesh=v2s;}
       else{
         const pg=new THREE.Group();
@@ -1826,7 +1884,7 @@ class Pickup{
       }
     }
     else if(type==='ammo'){
-      const v2a=V2.ready&&V2.cloneProp('ammo_crate',{ground:true,scale:0.44,emissiveBoost:0.22,emissiveColor:0x443614});
+      const v2a=V2.ready&&V2.cloneProp('ammo_crate',{ground:true,scale:0.44,emissiveBoost:0.18,emissiveColor:0x362b14});
       if(v2a){mesh=v2a;}
       else{
         const ag=new THREE.Group();
@@ -1836,9 +1894,21 @@ class Pickup{
       }
     }
     else if(type==='note'){mesh=new THREE.Mesh(new THREE.PlaneGeometry(0.3,0.4),new THREE.MeshStandardMaterial({color:0xd8d2b8,emissive:0x8a8870,emissiveIntensity:.45,side:THREE.DoubleSide}));mesh.rotation.x=-Math.PI/2;mesh.rotation.z=rand(-0.6,0.6);}
-    if(!mesh.userData.raw)mesh.scale.multiplyScalar(type==='battery'?1.6:1.3);
+    if(!mesh.userData.raw)mesh.scale.multiplyScalar(1.3);
     const bottom=new THREE.Box3().setFromObject(mesh,true).min.y;
     mesh.position.y+=f*CFG.FH+(opts.surfaceHeight||0)-y-bottom;
+    this.surfaceY=f*CFG.FH+(opts.surfaceHeight||0);
+    if(IS_BROWSER){
+      const palette={battery:0xffcb74,flashlight:0xffcb74,medkit:0xff7a7a,flare:0xff7844,note:0xe6dfc4};
+      const color=type.startsWith('card')?mesh.material.color:(palette[type]??0xf2d194);
+      const opts={map:pickupHaloTex(),color,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false};
+      haloPlane??=new THREE.PlaneGeometry(.46,.46);
+      const halo=new THREE.Mesh(haloPlane,new THREE.MeshBasicMaterial({...opts,opacity:.34}));
+      halo.rotation.x=-Math.PI/2;halo.position.y=this.surfaceY-y+.008;
+      this.mote=new THREE.Sprite(new THREE.SpriteMaterial({...opts,opacity:.26}));
+      this.mote.position.y=this.surfaceY-y+.18;this.mote.scale.set(.26,.34,1);
+      g.add(halo,this.mote);
+    }
     g.add(mesh);world.levels[f].add(g);
     this.g=g;
     world.items.push(this);
@@ -2898,10 +2968,10 @@ const CHECK={floor:0};
 let spot,camFill,camShake=0,muzzle=null,muzzleT=0;
 
 function setupCameraRig(){
-  spot=new THREE.SpotLight(0xfff1d0,0,30,0.55,0.68,1.35);
+  spot=new THREE.SpotLight(0xfff2d6,0,36,0.80,0.92,1.20);
   const cookie=V2.getFlashlightCookie();
   if(cookie)spot.map=cookie;
-  spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.camera.near=0.2;spot.shadow.camera.far=30;spot.shadow.bias=-0.004;
+  spot.castShadow=true;spot.shadow.mapSize.set(512,512);spot.shadow.camera.near=0.2;spot.shadow.camera.far=36;spot.shadow.bias=-0.004;
   spot.position.set(0.16,-0.12,0);
   camera.add(spot);
   spot.target.position.set(0.16,-0.12,-1);camera.add(spot.target);
@@ -3207,6 +3277,7 @@ function updateBursts(dt){
 /* ---------- first-person view model (arms + crowbar / flashlight) ---------- */
 let vm=null;
 function setupViewModel(){
+  if(vm)camera.remove(vm);
   if(V2.ready){
     const v2vm=V2.buildSlimViewModel();
     if(v2vm){vm=v2vm;camera.add(vm);return;}
@@ -3286,33 +3357,45 @@ function updateViewModel(dt,t){
     vm.flare.visible=!!holdFlare;
     vm.flare.position.y=holdFlare?0.044:0;
   }
-  if(isV2){
-    if(holdFlare){
-      vm.forearm.position.set(0.012,0.045,-0.095);
-      vm.forearm.rotation.x=0.36;
-    }else{
-      vm.forearm.position.set(usePistol&&!heal?-0.015:0,heal?vm.medkit.position.y*0.7+0.035:usePistol?0.044:0.014,
-        heal?-0.095:usePistol?-0.08:-0.025);
-      vm.forearm.rotation.x=0;
-    }
-  }
   vm.crowbar.visible=!heal&&!holdFlare&&!usePistol&&INV.crowbar;
   vm.pistol.visible=!heal&&!holdFlare&&usePistol;
   vm.torch.visible=!heal&&!holdFlare&&INV.flashlight&&!INV.crowbar&&!usePistol;
   player.punchT=Math.max(0,(player.punchT||0)-dt);
-  vm.fist.visible=!heal&&!holdFlare&&!INV.crowbar&&!usePistol&&(!isV2||player.punchT>0.01);
-  if(vm.fist.visible){   // the jab: forward, slightly across, then back
-    const k=player.punchT/0.24,s=Math.sin(Math.max(0,k)*Math.PI);
-    const side=player.punchSide?1:-1;
-    const bx=isV2?-0.32:-0.4,by=isV2?-0.22:-0.16;
-    vm.fist.position.set(bx+side*0.03+s*side*0.05,by+s*0.11,0.06-s*0.42);
-    vm.fist.rotation.set(0.42-s*0.62,0.12,0.1+side*s*0.25);
+  if(isV2){
+    const pose=heal?'medkit':holdFlare?'flare':usePistol?'smg':INV.crowbar?'crowbar':INV.flashlight?'torch':'guard';
+    if(vm.userData.pose && vm.userData.pose!==pose)vm.userData.equipDip=.035;
+    vm.userData.pose=pose;
+    vm.userData.equipDip=(vm.userData.equipDip||0)*Math.exp(-dt*18);
+    const punch=!heal&&!holdFlare&&!usePistol&&!INV.crowbar&&player.punchT>0;
+    if(punch)vm.torch.visible=false;
+    const grip=vm.handGripR,left=vm.handFistL,right=vm.handFistR;
+    grip.visible=!!(heal||holdFlare||vm.crowbar.visible||vm.pistol.visible||vm.torch.visible);
+    right.visible=!grip.visible;
+    left.visible=!!(right.visible||vm.torch.visible||vm.pistol.visible);
+    if(vm.crowbar.visible){grip.position.set(.10763908,-.01766476,-.26314164);grip.rotation.set(.40444866,.2376699,.87466829);}
+    else if(vm.pistol.visible){grip.position.set(.03988779,-.04471273,-.21513267);grip.rotation.set(.30560053,.17069306,-.07076354);}
+    else{grip.position.set(.03010163,-.00826372+(heal?vm.medkit.position.y:holdFlare ? .044 : 0),heal||holdFlare?-.20:-.14437933);grip.rotation.set(1.4935771,.03873126,-.16659209);}
+    const strike=punch?Math.sin(Math.PI*player.punchT/.24):0;
+    const jab=player.punchSide?0:strike,hook=player.punchSide?strike:0;
+    if(vm.pistol.visible){left.position.set(-.04866278,.02801794,-.27561119);left.rotation.set(.96,-.34,-.55);}
+    else{left.position.set(-.3875+.08*jab,-.175+.035*jab,-.255-.13*jab);left.rotation.set(.40+.40*jab,-.30-.32*jab,-.0875+.25*jab);}
+    right.position.set(.025-.18*hook,.022+.09*hook,-.085-.32*hook);
+    right.rotation.set(.21-.42*hook,-.18+.65*hook,-.19-.48*hook);
+  }else{
+    vm.fist.visible=!heal&&!holdFlare&&!INV.crowbar&&!usePistol;
+    if(vm.fist.visible){   // the jab: forward, slightly across, then back
+      const k=player.punchT/0.24,s=Math.sin(Math.max(0,k)*Math.PI);
+      const side=player.punchSide?1:-1;
+      const bx=-0.4,by=-0.16;
+      vm.fist.position.set(bx+side*0.03+s*side*0.05,by+s*0.11,0.06-s*0.42);
+      vm.fist.rotation.set(0.42-s*0.62,0.12,0.1+side*s*0.25);
+    }
   }
   vm.lens.material.emissiveIntensity=player.on?2.6:0.15;
   const baseX=isV2?0.28:0.3,baseY=isV2?-0.28:-0.29,baseZ=isV2?-0.48:-0.5;
   const bob=player.speed>0.5&&player.grounded?Math.sin(player.bobT)*0.012:0;
   const sway=Math.sin(t*1.3)*0.004;
-  vm.position.y=baseY+bob+sway+(usePistol?0.012:0);
+  vm.position.y=baseY+bob+sway+(usePistol?0.012:0)-(vm.userData.equipDip||0);
   player.fireKick=Math.max(0,(player.fireKick||0)-dt*14);
   const kick=usePistol?player.fireKick:0;
   vm.rotation.z=lerp(vm.rotation.z,0,Math.min(1,dt*8));
@@ -3329,11 +3412,16 @@ function updateViewModel(dt,t){
     }
     return;
   }
+  vm.rotation.y=isV2?-.13:-.14;
   if(camKick>0){vm.position.y-=Math.sin(camKick/0.28*Math.PI)*0.08;vm.rotation.x=-0.3*Math.sin(camKick/0.28*Math.PI);return;}
   if(player.swingT>0){
-    const k=player.swingT/0.3;
-    vm.rotation.x=-Math.sin(k*Math.PI)*1.15;
-    vm.position.z=baseZ-Math.sin(k*Math.PI)*0.14;
+    const p=1-player.swingT/.3,dir=player.swingSide?1:-1;
+    const wind=clamp(p/.20,0,1),slash=clamp((p-.20)/.36,0,1);
+    const recovery=(1-clamp((p-.56)/.44,0,1))**3;
+    const a=wind*(1-slash),b=slash*recovery;
+    vm.position.x=baseX+dir*(.04*a-.13*b);vm.position.y+=.055*a-.08*b;vm.position.z=baseZ-.16*b;
+    vm.rotation.set(.32*a-1.05*b,-.13+dir*(-.22*a+.48*b),dir*(-.35*a+.52*b));
+    camera.rotation.z+=dir*.018*b;
   }else if(usePistol){
     vm.rotation.x=kick*0.12;
     vm.position.z=baseZ+kick*0.035;
@@ -3652,10 +3740,23 @@ class Zombie{
     this.syncLevel();
     this.tickBar(dt);
     this.visTick(dt);
+    const fDist=Math.abs(this.f-player.floor);
+    if(fDist>1&&!G.mp){
+      this.attackCd=Math.max(0,this.attackCd-dt);
+      this.staggerT=Math.max(0,this.staggerT-dt);
+      this.hurtT=Math.max(0,this.hurtT-dt);
+      this.animDt=0;
+      return;
+    }
+    this.animDt=(this.animDt||0)+dt;
+    this.animFrame=(this.animFrame||0)+1;
+    const animDt=fDist<=1&&(fDist===0||this.animFrame%3===0)?this.animDt:0;
+    this.rigStep=animDt;
+    if(animDt||fDist>1)this.animDt=0;
     if(this.dead){
       if(this.body.isV2Rig){
         g.rotation.x=0;g.rotation.z=0;
-        V2.animateRiggedZombie(this,dt,false,false,false);
+        if(animDt)V2.animateRiggedZombie(this,animDt,false,false,false);
         return;
       }
       if(this.type==='crawler'&&!this.robot){g.rotation.z=0;return;}
@@ -3672,7 +3773,7 @@ class Zombie{
       if(this.body.isV2Rig&&this.body.actions&&this.body.actions.convulse_rise){
         g.rotation.x=0;g.rotation.y=this.yaw;g.position.y=this.f*CFG.FH;
         this.body.playClip('convulse_rise',0.08,1.8,false);
-        this.body.mixer.update(dt);
+        if(animDt)this.body.mixer.update(animDt);
         if(this.riseT<=0){this.state='chase';this.loseT=0;}
         return;
       }
@@ -3937,7 +4038,7 @@ class Zombie{
      a lolling head, and sudden snaps of the spine and neck ---- */
   animateBody(dt,moving,chase,reach){
     if(this.body&&this.body.isV2Rig){
-      V2.animateRiggedZombie(this,dt,moving,chase,reach);
+      if(this.rigStep)V2.animateRiggedZombie(this,this.rigStep,moving,chase,reach);
       return;
     }
     const b=this.body,gt=this.gait,t=G.time,g=this.g;
@@ -5060,8 +5161,12 @@ function updatePlayer(dt,t){
     return;
   }
   // look (frozen while UI is open) · mouse + arrow keys
-  if(G.uiLock||G.chatOpen){mouse.dx=0;mouse.dy=0;}
-  const sens=SET.sens*0.0022;
+  if(G.uiLock||G.chatOpen){mouse.dx=mouse.dy=mouse.sx=mouse.sy=0;}
+  const sens=SET.sens*0.00162;
+  const fraction=1-Math.exp(-dt*65);
+  const pendingX=mouse.dx+(mouse.sx||0),pendingY=mouse.dy+(mouse.sy||0);
+  mouse.dx=pendingX*fraction;mouse.dy=pendingY*fraction;
+  mouse.sx=pendingX-mouse.dx;mouse.sy=pendingY-mouse.dy;
   player.yaw-=mouse.dx*sens;player.pitch-=mouse.dy*sens;
   if(!G.uiLock&&!G.chatOpen){
     const turn=2.6*dt*SET.sens;
@@ -5135,8 +5240,9 @@ function updatePlayer(dt,t){
   }
   const dim=player.battery<20?(0.35+0.65*player.battery/20):1;
   const flick=(player.battery<18&&Math.random()<0.08)?rand(0.3,0.8):1;
-  spot.intensity=player.on?60*dim*flick:0;
-  camFill.intensity=player.on?0.45*dim*flick:0;
+  spot.intensity=player.on?70*dim*flick:0;
+  camFill.distance=player.on?9.5:3.8;
+  camFill.intensity=player.on?0.58*dim*flick:0.16;
   muzzleT=Math.max(0,muzzleT-dt);
   if(muzzle)muzzle.intensity=muzzleT>0?50:0;
   // attack: pistol / crowbar / shove
@@ -5147,7 +5253,7 @@ function updatePlayer(dt,t){
         toast(T('t_empty'));
       }else firePistol();
     }else if(INV.crowbar){
-      player.attackT=0.5;player.swingT=0.3;
+      player.attackT=0.5;player.swingT=0.3;player.swingSide=!player.swingSide;
       play('swing',{vol:.6});
       emitNoise(player.pos.x,player.pos.z,player.floor,6);
       if(meleeSwing(true))player.shakeT=0.12;
@@ -7722,13 +7828,43 @@ function bootRun(mode,cont){
 /* co-op: every player must build the SAME school (rooms, doors, loot, zombies). Without a shared seed
    each machine rolled its own layout · guests saw doors in walls, frozen extra zombies, etc. */
 function seededRandom(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+const lightPosition = new THREE.Vector3();
+function makeLightBudget(Type, limit, candidates) {
+  const padding = Array.from({length:limit}, () => {
+    const light = new Type(0xffffff, 0);
+    scene.add(light);
+    return light;
+  });
+  return {limit, candidates, padding, ranked:[]};
+}
+function updateLightBudget() {
+  if (!world.lightBudgets) return;
+  for (const {limit,candidates,padding,ranked} of world.lightBudgets) {
+    ranked.length = 0;
+    for (const light of candidates) {
+      light.visible = false;
+      if (light.intensity <= 0.001) continue;
+      let ancestor = light.parent;
+      while (ancestor && ancestor.visible && ancestor !== scene) ancestor = ancestor.parent;
+      if (ancestor !== scene) continue;
+      light.getWorldPosition(lightPosition);
+      light.userData.budgetScore = lightPosition.distanceTo(player.pos) - light.intensity * 0.4;
+      ranked.push(light);
+    }
+    ranked.sort((a,b) => a.userData.budgetScore - b.userData.budgetScore);
+    const count = Math.min(limit, ranked.length);
+    for (let i=0;i<count;i++) ranked[i].visible = true;
+    for (let i=0;i<limit;i++) padding[i].visible = i >= count;
+  }
+}
 function startWorld(mode){
   if(world.built)return;
   MD=MODES[mode]||MODES.scary;
   G.gameMode=MD.id;
   scene.background=new THREE.Color(MD.bg);
   scene.fog=new THREE.FogExp2(MD.fog,MD.fogD);
-  if(MD.hemi)scene.add(new THREE.HemisphereLight(0xcfe0ff,0x9a9080,0.78));
+  world.hemi=MD.hemi?new THREE.HemisphereLight(0xcfe0ff,0x9a9080,0.78):new THREE.HemisphereLight(0x2c3b52,0x141822,0.30);
+  scene.add(world.hemi);
   const rnd=Math.random;
   if(G.mp&&G.seed)Math.random=seededRandom(G.seed);
   try{buildTextures();buildWorld();}finally{Math.random=rnd;}
@@ -7737,18 +7873,44 @@ function startWorld(mode){
   setupDust();
   // fixed flare-light pool: thrown flares claim one instead of ADDING a scene light
   // (a changing light count recompiles every material's shader mid-fight)
+  world.nearbyPickups=new Array(4);
+  world.pickupLights=Array.from({length:4},()=>{
+    const light=new THREE.PointLight(0xffe4b8,0,2.8,1.7);
+    scene.add(light);return light;
+  });
   world.flareLights=[];
   for(let i=0;i<4;i++){const li=new THREE.PointLight(0xff3300,0,10,1.7);scene.add(li);world.flareLights.push(li);}
   world.flareLightI=0;
+  const points=[], spots=[], directions=[];
+  scene.traverse(light => {
+    if (light.isPointLight && light!==camFill && light!==muzzle) points.push(light);
+    if (light.isSpotLight && light!==spot) spots.push(light);
+    if (light.isDirectionalLight) directions.push(light);
+  });
+  world.allDynPoints=points;
+  world.lightBudgets=[makeLightBudget(THREE.PointLight,8,points),
+    makeLightBudget(THREE.SpotLight,1,spots),makeLightBudget(THREE.DirectionalLight,1,directions)];
   for(let i=0;i<world.levels.length;i++)world.levels[i].visible=(i<=1);
   if(world.roofGroup)world.roofGroup.visible=false;
   // shader warm-up: walk every 3-floor window and let the renderer compile its programs now,
   // behind the fade. Programs are cached across windows (the per-floor light inventory is
   // identical everywhere), so this only compiles each floor's unique material variants once  - 
   // and no stairwell crossing ever builds a shader again. This used to be a 0.3-4 s stall.
+  // Upload map data during loading so entering a new floor doesn't stall on first use.
+  if (renderer.initTexture) {
+    const textures=new Set();
+    scene.traverse(object => {
+      if (!object.material) return;
+      for (const material of [].concat(object.material)) {
+        for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
+      }
+    });
+    for (const texture of textures) renderer.initTexture(texture);
+  }
   const _vis=world.levels.map(l=>l.visible);
   for(let w=0;w<world.levels.length;w++){
     for(let i=0;i<world.levels.length;i++)world.levels[i].visible=(i>=w-1&&i<=w+1);
+    updateLightBudget();
     renderer.compile(scene,camera);
   }
   world.levels.forEach((l,i)=>l.visible=_vis[i]);
@@ -7900,9 +8062,14 @@ function resetWorld(){
   world.roomDoor={};world.frontWalls=[];world.breakers={};world.terminal=null;world.roofGroup=null;world.heli=null;
   ending=null;G.jTension=0;
   for(const id of ['suspect','verdict','cine'])if($(id))$(id).style.display='none';
+  for(const budget of world.lightBudgets||[]) scene.remove(...budget.padding);
+  world.lightBudgets=null;world.allDynPoints=[];
   world.slotLights=[];
   for(const li of (world.flareLights||[]))if(li.parent)li.parent.remove(li); // pooled lights live in the scene · recycle, don't re-add
   world.flareLights=[];
+  if(world.hemi)scene.remove(world.hemi);
+  for(const light of world.pickupLights||[])scene.remove(light);
+  world.pickupLights=[];
   world.clouds=null;world.built=false;
   world.safe=null;world.parkZ=null;world.alarms=[];world.extract=null;world.roofLight=null;
   debris.length=0;
@@ -8005,7 +8172,7 @@ function init(){
   setupPlayerBody();
   loop();
 }
-let lastT=performance.now(),fpsN=0,fpsT=0,perfTier=0,lockHintShown=false;
+let lastT=performance.now(),lockHintShown=false;
 function loop(){
   requestAnimationFrame(loop);
   const now=performance.now();
@@ -8016,15 +8183,6 @@ function loop(){
     dt*=0.08;
   }
   G.dt=dt;
-  fpsN++;fpsT+=dt;
-  if(fpsT>2.5){
-    const fps=fpsN/fpsT;
-    if(G.mode==='playing'&&G.started){
-      if(perfTier<1&&fps<45){perfTier=1;renderer.setPixelRatio(Math.min(devicePixelRatio,1.2));}
-      else if(perfTier<2&&fps<34){perfTier=2;renderer.setPixelRatio(1);}
-    }
-    fpsN=0;fpsT=0;
-  }
   if(G.mode==='playing'&&G.started&&!G.paused&&ending){
     updateEnding(dt);
     updateBursts(dt);
@@ -8033,6 +8191,7 @@ function loop(){
     if(player.spec)updateSpectate(dt);
     else{updatePlayer(dt,G.time);updateInteract(dt);}
     updateChapters();
+    updatePickupLights(G.time);
     for(const z of world.zombies)z.update(dt,G.time);
     watcherUpdate(dt);
     updateFlares(dt,G.time);
@@ -8077,6 +8236,7 @@ function loop(){
   }else if(G.mode==='playing'&&G.paused){
     // frozen; still render
   }
+  updateLightBudget();
   renderer.render(scene,camera);
 }
 init();
@@ -8090,6 +8250,7 @@ window.__game={V2,G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,net,scene
     for(let i=0;i<n;i++){
       G.dt=dt;G.time+=dt;
       updatePlayer(dt,G.time);
+      updatePickupLights(G.time);
       updateInteract(dt);
       updateChapters();
       for(const z of world.zombies)z.update(dt,G.time);
@@ -8110,5 +8271,6 @@ window.__game={V2,G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,net,scene
       updateDust(dt,G.time);
       drawRing();
     }
+    updateLightBudget();
     return G.time;
   }};
