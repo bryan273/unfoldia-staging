@@ -1,0 +1,1 @@
+const t={step:5,min:5,max:200,per:{cny:2,vnd:6e3,idr:4e3}},r=(a,e=t)=>Math.min(e.max,Math.max(e.min,Math.round((Number(a)||0)/e.step)*e.step)),m=(a,e,s=t)=>{var n;return a*((n=s.per[e])!=null?n:t.per[e])},o=[5,10,20,50,100,200];export{o as F,t as a,r as c,m as f};

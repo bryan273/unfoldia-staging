@@ -42,15 +42,69 @@
     <script>
       // theme before first paint, so a dark-mode visitor never sees a white flash
       try { var t = localStorage.getItem('pl-theme') || 'light'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; if (t === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      // Restore the same-origin route passed by the static host.
+      var path = new URL(location.href).searchParams.get('_path');
+      if (path && path.charAt(0) === '/' && new URL(path, location.origin).origin === location.origin) {
+        history.replaceState(history.state, '', path);
+      }
       // GitHub Pages sends deep links to 404.html, which stores the path here
       try { var r = sessionStorage.getItem('pl-redirect'); if (r) { sessionStorage.removeItem('pl-redirect'); history.replaceState(null, '', r); } } catch (e) {}
     </script>
-    <script type="module" crossorigin src="/assets/index-CuPNVUJd.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/react-BLFSDxtj.js">
-    <link rel="modulepreload" crossorigin href="/assets/radix-hxU_YUT9.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-CnyP-7wz.css">
+    <script>
+      (function () {
+        var retryKey = 'pl-last-retry';
+        var last = Number(new URL(location.href).searchParams.get('_r')) || 0;
+        try { last = Math.max(last, Number(sessionStorage.getItem(retryKey)) || 0); } catch (e) {}
+        function retryUrl() {
+          var url = new URL(location.href);
+          url.searchParams.set('_r', Date.now());
+          return url.href;
+        }
+        function show() {
+          var panel = document.getElementById('boot-status');
+          if (!panel) { document.addEventListener('DOMContentLoaded', show, { once: true }); return; }
+          panel.hidden = false;
+          var link = panel.querySelector('a');
+          link.href = retryUrl();
+          link.onclick = function () { link.href = retryUrl(); };
+        }
+        var failed = false;
+        function recover() {
+          failed = true;
+          show();
+          if (Date.now() - last < 60000) return;
+          last = Date.now();
+          try { sessionStorage.setItem(retryKey, last); } catch (e) {}
+          location.replace(retryUrl());
+        }
+        window.addEventListener('error', function (event) {
+          if (event.target instanceof HTMLScriptElement && event.target.type === 'module') recover();
+        }, true);
+        window.addEventListener('vite:preloadError', function (event) { event.preventDefault(); recover(); });
+        var timer = setTimeout(show, 8000);
+        window.addEventListener('app:booted', function () {
+          clearTimeout(timer);
+          if (failed) return;
+          document.getElementById('boot-status').hidden = true;
+          var url = new URL(location.href);
+          if (url.searchParams.has('_r')) {
+            url.searchParams.delete('_r');
+            history.replaceState(history.state, '', url.href);
+          }
+        }, { once: true });
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CJpHo78o.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-BgcBOwvf.js">
+    <link rel="modulepreload" crossorigin href="/assets/radix-BVL6keBY.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BWG_M4pq.css">
   </head>
   <body>
+    <aside hidden id="boot-status" role="status" style="position:fixed;bottom:1rem;left:1rem;z-index:2147483646;padding:1rem;background:white;color:#16243a;border:1px solid #aaa;border-radius:.5rem;font:16px system-ui">
+      Updating, please wait. <a href="?_r=retry">Reload</a>
+    </aside>
+    <noscript>Enable JavaScript to open this page. <a href="?_r=retry">Reload</a></noscript>
     <div id="root"></div>
+
   </body>
 </html>
