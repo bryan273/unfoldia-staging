@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 /* =====================================================================
-   ROOFTOP ESCAPE V2 — PBR, GLTF PROP, RIGGED CHARACTER & VIEWMODEL ENGINE
+   ROOFTOP ESCAPE V2 - PBR, GLTF PROP, RIGGED CHARACTER & VIEWMODEL ENGINE
    Designed to preserve 100% of V1's pitch-black horror lighting, fixed
    per-floor light inventory, 0.5m BFS nav-grid, and Node _sim compatibility.
 ===================================================================== */

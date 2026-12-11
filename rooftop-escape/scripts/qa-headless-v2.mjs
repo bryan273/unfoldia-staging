@@ -79,18 +79,18 @@ async function main() {
       url: location.href,
       hasStudioRedirect: !!document.querySelector('meta[http-equiv="refresh"]'),
       emDashes: (txt.match(/\u2014/g) || []).length,
-      hasOfficialBrand: txt.includes('Rooftop Escape by Unfoldia Lab') && txt.includes('getunfoldia.com'),
+      hasOfficialBrand: txt.includes('Rooftop Escape by Unfoldia Lab') && txt.includes('unfoldialab.com'),
       hasBadPlural: /Unfoldia Labs|Unfoldia Studio/i.test(txt),
-      hasContactMail: !!document.querySelector('a[href="mailto:rooftop@getunfoldia.com"]'),
+      hasContactMail: !!document.querySelector('a[href="mailto:rooftop@unfoldialab.com"]'),
       imgCount: imgs.length,
       brokenImgs,
     };
   });
   assert(!landCheck.hasStudioRedirect, 'Landing page has zero studio redirect meta');
   assert(landCheck.emDashes === 0, `Landing page has 0 em-dashes (got ${landCheck.emDashes})`);
-  assert(landCheck.hasOfficialBrand, 'Landing page displays official attribution "Rooftop Escape by Unfoldia Lab · getunfoldia.com"');
+  assert(landCheck.hasOfficialBrand, 'Landing page displays official attribution "Rooftop Escape by Unfoldia Lab · unfoldialab.com"');
   assert(!landCheck.hasBadPlural, 'Landing page has zero "Unfoldia Labs" / "Unfoldia Studio"');
-  assert(landCheck.hasContactMail, 'Landing page includes mailto:rooftop@getunfoldia.com');
+  assert(landCheck.hasContactMail, 'Landing page includes mailto:rooftop@unfoldialab.com');
   assert(landCheck.brokenImgs.length === 0, `All ${landCheck.imgCount} landing images loaded cleanly`);
 
   await page.screenshot({ path: path.join(OUT_DIR, '01_landing_hero.png') });
