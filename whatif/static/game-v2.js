@@ -22,7 +22,6 @@ function safeHref(raw) {
 }
 const AI_URL = (_qApi || (window.WHATIF_AI && window.WHATIF_AI !== "none" ? window.WHATIF_AI : "") || "https://wzdkroxbfrlqijbeiwpk.supabase.co/functions/v1/whatif-ai").replace(/\/$/, "");
 const REGION = "forceFunctionRegion=ap-southeast-1";
-const OAUTH_REGION = "forceFunctionRegion=ap-northeast-1";
 const E = window.WhatIfEngine, ART = window.WhatIfArt, VIZ = window.WhatIfViz, STORY = window.WI_STORY || {};
 const NULL_CASE = { id: "", title: "", question: "", blurb: "", category: "", minutes: 0, profile: [], indicators: [], paths: [], events: {}, endings: [], evidence: [], queries: [], stress: [] };
 const NULL_RUN = { id: "", caseId: "", pathId: "", mode: "standard", seed: 0, worldSeed: 0, worldContext: null, statusMap: {}, profile: {}, stress: false, status: "none", vars: {}, startVars: {}, flags: [], history: [], branch: null, endingId: null, eventId: null, createdAt: 0, updatedAt: 0 };
@@ -89,35 +88,6 @@ const _mergedCaseCache = new Map();
 
 const V2_STRINGS = {
   en: {
-    ua_signin: "Sign in",
-    ua_account: "Unfoldia Account",
-    ua_sub: "One account across all Unfoldia products. Explore freely, or sign in to save runs and sync AI quota.",
-    ua_tab_code: "Email Code",
-    ua_tab_pw: "Password",
-    ua_tab_reg: "Sign Up",
-    ua_code_hint: "We will email you a 6-digit code. Works with any inbox (QQ, 163, Gmail, Outlook), no password needed.",
-    ua_email_ph: "Email address",
-    ua_ident_ph: "Email or username",
-    ua_handle_ph: "Username (letters, numbers, _ )",
-    ua_pw_ph: "Password (8+ chars)",
-    ua_send_code: "Send 6-digit code",
-    ua_verify_btn: "Verify & Sign in",
-    ua_resend: "Send a new code",
-    ua_resend_wait: "Resend in {s}s",
-    ua_trust: "Trust this device for 30 days",
-    ua_back: "Use a different email",
-    ua_login_btn: "Sign in",
-    ua_reg_btn: "Create Unfoldia Account",
-    ua_forgot: "Forgot password?",
-    ua_forgot_sent: "If that email is registered, a reset link is on its way.",
-    ua_verify_sent: "Check your email to confirm your address before signing in.",
-    ua_resend_verify: "Resend confirmation email",
-    ua_or_email: "or continue with email",
-    ua_signout: "Sign out",
-    ua_credits: "credits",
-    ua_quota_left: "left today",
-    ua_sync_cta: "Sign in with Unfoldia Account to sync your saved dilemmas & runs across devices.",
-    ua_zhihu_note: "Zhihu public web OAuth is unavailable for general web logins, so Unfoldia Account keeps your saves and quota safe everywhere (China-friendly Email OTP).",
     v2_badge: "V2 CINEMA EDITION",
     v2_hero_pick: "PREVIEW DILEMMA IN 3D",
     v2_v1_link: "Classic V1",
@@ -134,35 +104,6 @@ const V2_STRINGS = {
     hs_q_family: "Move back to care for aging parents, or stay in a tier-1 city?",
   },
   zh: {
-    ua_signin: "登录",
-    ua_account: "Unfoldia 账户",
-    ua_sub: "一个账号通用所有 Unfoldia 产品。无需登录即可自由探索，登录后可跨设备保存进度与使用 AI 额度。",
-    ua_tab_code: "邮箱验证码",
-    ua_tab_pw: "密码登录",
-    ua_tab_reg: "免费注册",
-    ua_code_hint: "我们会向你的邮箱发送 6 位验证码。支持 QQ、163、Gmail、校园邮箱，无需密码与科学上网。",
-    ua_email_ph: "邮箱地址",
-    ua_ident_ph: "邮箱或用户名",
-    ua_handle_ph: "用户名（字母、数字、_）",
-    ua_pw_ph: "密码（至少 8 位）",
-    ua_send_code: "发送 6 位验证码",
-    ua_verify_btn: "验证并登录",
-    ua_resend: "重新发送验证码",
-    ua_resend_wait: "{s} 秒后可重发",
-    ua_trust: "30 天内在此设备上免验证",
-    ua_back: "换一个邮箱",
-    ua_login_btn: "登录",
-    ua_reg_btn: "创建 Unfoldia 账户",
-    ua_forgot: "忘记密码？",
-    ua_forgot_sent: "如果该邮箱已注册，重置链接已发送。",
-    ua_verify_sent: "请先打开邮箱中的确认链接完成验证。",
-    ua_resend_verify: "重新发送确认邮件",
-    ua_or_email: "或使用邮箱继续",
-    ua_signout: "退出登录",
-    ua_credits: "积分",
-    ua_quota_left: "今日剩余",
-    ua_sync_cta: "登录 Unfoldia 账户即可跨设备同步决策记录与 AI 额度。",
-    ua_zhihu_note: "知乎网页端不提供公开第三方 OAuth 登录，因此采用国内直连友好的 Unfoldia 邮箱验证码 / 密码账户体系。",
     v2_badge: "V2 电影级交互版",
     v2_hero_pick: "3D 场景实时预览",
     v2_v1_link: "经典 V1",
@@ -179,35 +120,6 @@ const V2_STRINGS = {
     hs_q_family: "回老家照顾日渐年迈的父母，还是留在一线城市？",
   },
   id: {
-    ua_signin: "Masuk",
-    ua_account: "Akun Unfoldia",
-    ua_sub: "Satu akun untuk semua produk Unfoldia. Eksplorasi bebas tanpa login, atau masuk untuk menyimpan simulasi dan kuota AI.",
-    ua_tab_code: "Kode Email",
-    ua_tab_pw: "Kata Sandi",
-    ua_tab_reg: "Daftar",
-    ua_code_hint: "Kami kirim kode 6 digit ke email Anda. Mendukung semua email tanpa perlu kata sandi.",
-    ua_email_ph: "Alamat email",
-    ua_ident_ph: "Email atau nama pengguna",
-    ua_handle_ph: "Nama pengguna (huruf, angka, _)",
-    ua_pw_ph: "Kata sandi (min 8 karakter)",
-    ua_send_code: "Kirim kode 6 digit",
-    ua_verify_btn: "Verifikasi & Masuk",
-    ua_resend: "Kirim kode baru",
-    ua_resend_wait: "Kirim ulang dalam {s} dtk",
-    ua_trust: "Percayai perangkat ini 30 hari",
-    ua_back: "Pakai email lain",
-    ua_login_btn: "Masuk",
-    ua_reg_btn: "Buat Akun Unfoldia",
-    ua_forgot: "Lupa kata sandi?",
-    ua_forgot_sent: "Jika email terdaftar, tautan reset sedang dikirim.",
-    ua_verify_sent: "Silakan cek email Anda untuk konfirmasi sebelum masuk.",
-    ua_resend_verify: "Kirim ulang email konfirmasi",
-    ua_or_email: "atau lanjutkan dengan email",
-    ua_signout: "Keluar",
-    ua_credits: "kredit",
-    ua_quota_left: "sisa hari ini",
-    ua_sync_cta: "Masuk dengan Akun Unfoldia untuk menyinkronkan simulasi tersimpan dan kuota AI.",
-    ua_zhihu_note: "Zhihu tidak menyediakan OAuth web publik, sehingga Unfoldia Account memakai login Email OTP dan kata sandi yang stabil.",
     v2_badge: "EDISI SINEMA V2",
     v2_hero_pick: "PRATINJAU DIORAMA 3D",
     v2_v1_link: "V1 Klasik",
@@ -224,35 +136,6 @@ const V2_STRINGS = {
     hs_q_family: "Pulang merawat orang tua yang menua, atau tetap meniti karier di kota besar?",
   },
   vi: {
-    ua_signin: "Đăng nhập",
-    ua_account: "Tài khoản Unfoldia",
-    ua_sub: "Một tài khoản cho mọi sản phẩm Unfoldia. Khám phá tự do, hoặc đăng nhập để lưu lượt chơi và hạn mức AI.",
-    ua_tab_code: "Mã Email",
-    ua_tab_pw: "Mật khẩu",
-    ua_tab_reg: "Đăng ký",
-    ua_code_hint: "Chúng tôi sẽ gửi mã 6 chữ số qua email. Không cần mật khẩu.",
-    ua_email_ph: "Địa chỉ email",
-    ua_ident_ph: "Email hoặc tên người dùng",
-    ua_handle_ph: "Tên người dùng",
-    ua_pw_ph: "Mật khẩu (tối thiểu 8 ký tự)",
-    ua_send_code: "Gửi mã 6 chữ số",
-    ua_verify_btn: "Xác minh & Đăng nhập",
-    ua_resend: "Gửi mã mới",
-    ua_resend_wait: "Gửi lại sau {s} giây",
-    ua_trust: "Tin cậy thiết bị này 30 ngày",
-    ua_back: "Dùng email khác",
-    ua_login_btn: "Đăng nhập",
-    ua_reg_btn: "Tạo Tài khoản Unfoldia",
-    ua_forgot: "Quên mật khẩu?",
-    ua_forgot_sent: "Nếu email đã đăng ký, liên kết đặt lại đang được gửi.",
-    ua_verify_sent: "Hãy xác nhận email trước khi đăng nhập.",
-    ua_resend_verify: "Gửi lại email xác nhận",
-    ua_or_email: "hoặc tiếp tục bằng email",
-    ua_signout: "Đăng xuất",
-    ua_credits: "tín dụng",
-    ua_quota_left: "còn lại hôm nay",
-    ua_sync_cta: "Đăng nhập Tài khoản Unfoldia để đồng bộ lịch sử chơi và hạn mức AI.",
-    ua_zhihu_note: "Zhihu không mở OAuth web công khai, nên Unfoldia Account dùng mã Email OTP thân thiện mọi mạng.",
     v2_badge: "PHIÊN BẢN ĐIỆN ẢNH V2",
     v2_hero_pick: "XEM TRƯỚC BỐI CẢNH 3D",
     v2_v1_link: "Bản V1",
@@ -269,35 +152,6 @@ const V2_STRINGS = {
     hs_q_family: "Về quê chăm sóc cha mẹ già yếu, hay tiếp tục bám trụ ở thành phố lớn?",
   },
   ja: {
-    ua_signin: "ログイン",
-    ua_account: "Unfoldia アカウント",
-    ua_sub: "すべての Unfoldia 製品で共通のアカウント。ログインなしで自由に探索、ログインで記録と AI 枠を同期できます。",
-    ua_tab_code: "メールコード",
-    ua_tab_pw: "パスワード",
-    ua_tab_reg: "新規登録",
-    ua_code_hint: "6桁の認証コードをメールでお送りします。パスワード不要で利用できます。",
-    ua_email_ph: "メールアドレス",
-    ua_ident_ph: "メールまたはユーザー名",
-    ua_handle_ph: "ユーザー名（英数字と _）",
-    ua_pw_ph: "パスワード（8文字以上）",
-    ua_send_code: "6桁コードを送信",
-    ua_verify_btn: "認証してログイン",
-    ua_resend: "コードを再送信",
-    ua_resend_wait: "{s}秒後に再送可能",
-    ua_trust: "この端末を30日間信頼する",
-    ua_back: "別のメールを使う",
-    ua_login_btn: "ログイン",
-    ua_reg_btn: "Unfoldia アカウントを作成",
-    ua_forgot: "パスワードをお忘れですか？",
-    ua_forgot_sent: "登録済みの場合、リセット用リンクを送信しました。",
-    ua_verify_sent: "ログイン前に確認メールのリンクを開いてください。",
-    ua_resend_verify: "確認メールを再送信",
-    ua_or_email: "またはメールで続行",
-    ua_signout: "ログアウト",
-    ua_credits: "クレジット",
-    ua_quota_left: "本日の残り",
-    ua_sync_cta: "Unfoldia アカウントでログインすると、保存した分岐記録と AI 枠を同期できます。",
-    ua_zhihu_note: "Zhihu は一般向け Web OAuth を公開していないため、安定したメール OTP / パスワード認証を採用しています。",
     v2_badge: "V2 シネマエディション",
     v2_hero_pick: "3D シーンをプレビュー",
     v2_v1_link: "クラシック V1",
@@ -314,35 +168,6 @@ const V2_STRINGS = {
     hs_q_family: "老いた両親の介護で帰郷するか、大都市に残るか？",
   },
   ko: {
-    ua_signin: "로그인",
-    ua_account: "Unfoldia 계정",
-    ua_sub: "모든 Unfoldia 제품 통합 계정. 로그인 없이 자유롭게 탐색하거나 로그인하여 기록과 AI 한도를 동기화하세요.",
-    ua_tab_code: "이메일 코드",
-    ua_tab_pw: "비밀번호",
-    ua_tab_reg: "회원가입",
-    ua_code_hint: "이메일로 6자리 인증 코드를 보내드립니다. 비밀번호 없이 간편하게 로그인하세요.",
-    ua_email_ph: "이메일 주소",
-    ua_ident_ph: "이메일 또는 사용자명",
-    ua_handle_ph: "사용자명 (영문, 숫자, _)",
-    ua_pw_ph: "비밀번호 (8자 이상)",
-    ua_send_code: "6자리 코드 전송",
-    ua_verify_btn: "인증 및 로그인",
-    ua_resend: "새 코드 전송",
-    ua_resend_wait: "{s}초 후 재전송",
-    ua_trust: "30일 동안 이 기기 신뢰",
-    ua_back: "다른 이메일 사용",
-    ua_login_btn: "로그인",
-    ua_reg_btn: "Unfoldia 계정 만들기",
-    ua_forgot: "비밀번호를 잊으셨나요?",
-    ua_forgot_sent: "등록된 이메일이라면 재설정 링크가 전송되었습니다.",
-    ua_verify_sent: "로그인하기 전에 이메일 확인 링크를 열어주세요.",
-    ua_resend_verify: "확인 이메일 재전송",
-    ua_or_email: "또는 이메일로 계속",
-    ua_signout: "로그아웃",
-    ua_credits: "크레딧",
-    ua_quota_left: "오늘 남음",
-    ua_sync_cta: "Unfoldia 계정으로 로그인해 저장된 시나리오와 AI 한도를 동기화하세요.",
-    ua_zhihu_note: "Zhihu 공개 웹 OAuth가 지원되지 않으므로 안정적인 이메일 OTP 및 비밀번호 로그인을 제공합니다.",
     v2_badge: "V2 시네마 에디션",
     v2_hero_pick: "3D 디오라마 미리보기",
     v2_v1_link: "클래식 V1",
@@ -359,35 +184,6 @@ const V2_STRINGS = {
     hs_q_family: "연로하신 부모님을 돌보러 귀향할까, 대도시에 남을까?",
   },
   es: {
-    ua_signin: "Iniciar sesión",
-    ua_account: "Cuenta Unfoldia",
-    ua_sub: "Una sola cuenta para todos los productos de Unfoldia. Explora libremente o inicia sesión para guardar partidas y cuota de IA.",
-    ua_tab_code: "Código Email",
-    ua_tab_pw: "Contraseña",
-    ua_tab_reg: "Registrarse",
-    ua_code_hint: "Enviaremos un código de 6 dígitos a tu correo, sin necesidad de contraseña.",
-    ua_email_ph: "Correo electrónico",
-    ua_ident_ph: "Correo o usuario",
-    ua_handle_ph: "Usuario (letras, números, _)",
-    ua_pw_ph: "Contraseña (8+ caracteres)",
-    ua_send_code: "Enviar código de 6 dígitos",
-    ua_verify_btn: "Verificar y entrar",
-    ua_resend: "Enviar nuevo código",
-    ua_resend_wait: "Reenviar en {s}s",
-    ua_trust: "Confiar en este dispositivo 30 días",
-    ua_back: "Usar otro correo",
-    ua_login_btn: "Iniciar sesión",
-    ua_reg_btn: "Crear Cuenta Unfoldia",
-    ua_forgot: "¿Olvidaste tu contraseña?",
-    ua_forgot_sent: "Si el correo está registrado, enviamos un enlace de recuperación.",
-    ua_verify_sent: "Revisa tu correo para confirmar tu dirección antes de entrar.",
-    ua_resend_verify: "Reenviar correo de confirmación",
-    ua_or_email: "o continuar con correo",
-    ua_signout: "Salir",
-    ua_credits: "créditos",
-    ua_quota_left: "restantes hoy",
-    ua_sync_cta: "Inicia sesión con tu Cuenta Unfoldia para sincronizar tus dilemas y partidas.",
-    ua_zhihu_note: "Zhihu no ofrece OAuth web público, por lo que Cuenta Unfoldia protege tus partidas con código OTP por correo.",
     v2_badge: "EDICIÓN CINEMA V2",
     v2_hero_pick: "VISTA PREVIA 3D",
     v2_v1_link: "V1 Clásico",
@@ -404,35 +200,6 @@ const V2_STRINGS = {
     hs_q_family: "¿Volver para cuidar a tus padres mayores o seguir en la gran ciudad?",
   },
   fr: {
-    ua_signin: "Connexion",
-    ua_account: "Compte Unfoldia",
-    ua_sub: "Un seul compte pour tous les produits Unfoldia. Explorez librement ou connectez-vous pour synchroniser vos parcours et quotas IA.",
-    ua_tab_code: "Code Email",
-    ua_tab_pw: "Mot de passe",
-    ua_tab_reg: "S'inscrire",
-    ua_code_hint: "Nous enverrons un code à 6 chiffres par e-mail, sans mot de passe requis.",
-    ua_email_ph: "Adresse e-mail",
-    ua_ident_ph: "E-mail ou identifiant",
-    ua_handle_ph: "Identifiant (lettres, chiffres, _)",
-    ua_pw_ph: "Mot de passe (8+ caractères)",
-    ua_send_code: "Envoyer le code à 6 chiffres",
-    ua_verify_btn: "Vérifier et entrer",
-    ua_resend: "Renvoyer un code",
-    ua_resend_wait: "Renvoyer dans {s}s",
-    ua_trust: "Faire confiance à cet appareil 30 jours",
-    ua_back: "Utiliser un autre e-mail",
-    ua_login_btn: "Se connecter",
-    ua_reg_btn: "Créer un Compte Unfoldia",
-    ua_forgot: "Mot de passe oublié ?",
-    ua_forgot_sent: "Si cet e-mail existe, un lien de réinitialisation a été envoyé.",
-    ua_verify_sent: "Vérifiez votre boîte mail pour confirmer votre adresse.",
-    ua_resend_verify: "Renvoyer l'e-mail de confirmation",
-    ua_or_email: "ou continuer par e-mail",
-    ua_signout: "Déconnexion",
-    ua_credits: "crédits",
-    ua_quota_left: "restants aujourd'hui",
-    ua_sync_cta: "Connectez votre Compte Unfoldia pour synchroniser vos parcours et votre quota IA.",
-    ua_zhihu_note: "Zhihu n'offrant pas d'OAuth web public, le Compte Unfoldia assure vos sauvegardes par code OTP e-mail.",
     v2_badge: "ÉDITION CINÉMA V2",
     v2_hero_pick: "APERÇU 3D DU DILEMME",
     v2_v1_link: "V1 Classique",
@@ -449,35 +216,6 @@ const V2_STRINGS = {
     hs_q_family: "Rentrer aider vos parents vieillissants ou rester dans la métropole ?",
   },
   de: {
-    ua_signin: "Anmelden",
-    ua_account: "Unfoldia-Konto",
-    ua_sub: "Ein Konto für alle Unfoldia-Produkte. Frei erkunden oder anmelden, um Durchläufe und KI-Kontingent zu synchronisieren.",
-    ua_tab_code: "E-Mail-Code",
-    ua_tab_pw: "Passwort",
-    ua_tab_reg: "Registrieren",
-    ua_code_hint: "Wir senden Ihnen einen 6-stelligen Code per E-Mail, ganz ohne Passwort.",
-    ua_email_ph: "E-Mail-Adresse",
-    ua_ident_ph: "E-Mail oder Benutzername",
-    ua_handle_ph: "Benutzername (Buchstaben, Zahlen, _)",
-    ua_pw_ph: "Passwort (mind. 8 Zeichen)",
-    ua_send_code: "6-stelligen Code senden",
-    ua_verify_btn: "Bestätigen & anmelden",
-    ua_resend: "Neuen Code senden",
-    ua_resend_wait: "Erneut senden in {s}s",
-    ua_trust: "Diesem Gerät 30 Tage vertrauen",
-    ua_back: "Andere E-Mail nutzen",
-    ua_login_btn: "Anmelden",
-    ua_reg_btn: "Unfoldia-Konto erstellen",
-    ua_forgot: "Passwort vergessen?",
-    ua_forgot_sent: "Falls registriert, wurde ein Link zum Zurücksetzen gesendet.",
-    ua_verify_sent: "Bitte bestätigen Sie Ihre E-Mail-Adresse vor der Anmeldung.",
-    ua_resend_verify: "Bestätigungs-E-Mail erneut senden",
-    ua_or_email: "oder mit E-Mail fortfahren",
-    ua_signout: "Abmelden",
-    ua_credits: "Credits",
-    ua_quota_left: "heute übrig",
-    ua_sync_cta: "Melden Sie sich mit Ihrem Unfoldia-Konto an, um gespeicherte Entscheidungen zu synchronisieren.",
-    ua_zhihu_note: "Da Zhihu kein öffentliches Web-OAuth anbietet, schützt das Unfoldia-Konto Ihre Spielstände per E-Mail-OTP.",
     v2_badge: "V2 CINEMA EDITION",
     v2_hero_pick: "3D-SZENEN-VORSCHAU",
     v2_v1_link: "Klassisch V1",
@@ -514,9 +252,7 @@ function app() {
     prog: { kind: "", stageNum: 1, pct: 0, idx: 0, label: "", steps: [], elapsed: "0.0s", _startedAt: 0, _tm: null },
     adm: { loading: false, err: "", days: 30, cur: "USD", q: "", data: null, openCid: "", tab: "cases", token: "", email: "", pass: "", authed: false, loginErr: "", loginBusy: false },
     auth: { open: false, mode: "login", username: "", password: "", busy: false, err: "", user: null, token: "", syncing: false, syncedAt: "", _tm: null },
-    zhAuth: { signedIn: false, isAdmin: false, oauthUnavailable: false, guestBypass: false, oauthFailed: false, busy: false, exchanging: false, syncing: false, sessionToken: "", expiresAt: 0, profile: null, signals: null, topicDraft: "", notice: "", err: "" },
-    zhGate: { open: false, mode: "" },
-    _pendingResume: null,
+    topicDraft: "",
     share: { open: false, mode: "result", dataUrl: "", text: "", copied: false, opts: null, caseId: "" },
     memCard: {
       open: false,
@@ -543,12 +279,7 @@ function app() {
       { id: "startup", zone: "boardroom", mood: "dusk", tagKey: "hs_tag_founder", qKey: "hs_q_founder", tag: "FOUNDER", q_en: "Sign the term sheet with 40% dilution, or bootstrap solo?", q_zh: "接受稀释 40% 的投资条款，还是独自冷启动？" },
       { id: "aging_parents", zone: "hearth", mood: "cinematic", tagKey: "hs_tag_family", qKey: "hs_q_family", tag: "FAMILY", q_en: "Move back to care for aging parents, or stay in tier-1 city?", q_zh: "回老家照顾日渐年迈的父母，还是留在一线城市？" },
     ],
-    ua: {
-      open: false, tab: "code", step: "form", ident: "", email: "", handle: "", password: "",
-      code: "", challenge: "", sentTo: "", remember: true, via: "passwordless",
-      busy: false, err: "", note: "", cooldown: 0, _tm: null,
-      googleState: "wait", user: null, quota: null, ready: false, loginCodeOn: true, needsVerifyEmail: "",
-    },
+    ...whatIfAccountPanel(),
 
     async init() {
       try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
@@ -556,7 +287,7 @@ function app() {
       this.soundOn = Boolean(window.WhatIfAudioV2 && window.WhatIfAudioV2.isEnabled());
       this.load();
       this.loadAuthSession();
-      this.loadZhihuOAuthSession();
+      this.clearRetiredLogin();
       this.initUnfoldiaAccount();
       const qLang = queryLangParam();
       const storedLang = normalizeLang(this.store.lang);
@@ -570,18 +301,16 @@ function app() {
         window.addEventListener("keydown", (e) => this.key(e));
       }
       this.recover();
-      await this.handleZhihuOAuthCallback();
       await this.loadCases();
       await this.parse();
       await this.checkIncomingShareLink();
       await this.health();
-      await this.resumePendingOwnAction();
       this.loadPublic();
       if (this.auth.token) this.syncFromCloud();
     },
     vt(k, v) {
       const pack = V2_STRINGS[this.lang] || V2_STRINGS.en;
-      let s = (pack && pack[k]) || (V2_STRINGS.en && V2_STRINGS.en[k]);
+      let s = pack[k] || V2_STRINGS.en[k] || WHATIF_ACCOUNT_COPY[this.lang]?.[k] || WHATIF_ACCOUNT_COPY.en[k];
       if (s) {
         if (v) for (const x in v) s = s.replace("{" + x + "}", v[x]);
         return s;
@@ -618,204 +347,6 @@ function app() {
         if (_worldHero.lookAtPath) _worldHero.lookAtPath(idx);
         if (item && _worldHero.switchHeroShowcase) _worldHero.switchHeroShowcase(item.zone, item.mood);
       }
-    },
-    initUnfoldiaAccount() {
-      const UA = window.UnfoldiaAccountV2;
-      if (!UA) return;
-      const cached = UA.getCachedMe();
-      if (cached && cached.user) {
-        this.ua.user = cached.user;
-        this.ua.quota = cached.quota || null;
-      }
-      const cfg = UA.cachedConfig();
-      if (typeof cfg.login_code === "boolean") this.ua.loginCodeOn = cfg.login_code;
-      if (UA.isGoogleUnavailable()) this.ua.googleState = "off";
-      UA.getConfig().then((c) => {
-        if (c && typeof c.login_code === "boolean") {
-          this.ua.loginCodeOn = c.login_code;
-          if (!c.login_code && this.ua.tab === "code") this.ua.tab = "pw";
-        }
-      }).catch(() => undefined);
-      UA.refreshMe().then((me) => {
-        if (me) {
-          this.ua.user = me.user || null;
-          this.ua.quota = me.quota || null;
-        }
-        this.ua.ready = true;
-      }).catch(() => { this.ua.ready = true; });
-      setTimeout(() => { if (!this.ua.user) UA.preload(); }, 1200);
-    },
-    uaDisplayName() {
-      const UA = window.UnfoldiaAccountV2;
-      return (UA && this.ua.user) ? UA.displayName(this.ua.user) : "";
-    },
-    openUaModal(tab) {
-      const UA = window.UnfoldiaAccountV2;
-      this.ua.err = "";
-      this.ua.note = "";
-      this.ua.needsVerifyEmail = "";
-      this.ua.step = "form";
-      this.ua.code = "";
-      this.ua.tab = tab || (this.ua.loginCodeOn ? "code" : "pw");
-      this.ua.open = true;
-      if (UA && UA.isGoogleUnavailable()) {
-        this.ua.googleState = "off";
-      } else {
-        this.ua.googleState = "wait";
-        this.$nextTick && this.$nextTick(() => this.uaMountGoogle());
-      }
-    },
-    closeUaModal() {
-      this.ua.open = false;
-      this.ua.err = "";
-      this.ua.note = "";
-    },
-    uaMountGoogle() {
-      const UA = window.UnfoldiaAccountV2;
-      const el = document.getElementById("ua-google-slot");
-      if (!UA || !el) return;
-      UA.mountGoogleButton(el, {
-        lang: this.lang,
-        onReady: () => { this.ua.googleState = "ready"; },
-        onUnavailable: () => { this.ua.googleState = "off"; },
-        onSuccess: (me) => {
-          this.ua.user = (me && me.user) || null;
-          this.ua.quota = (me && me.quota) || null;
-          this.closeUaModal();
-        },
-        onError: (err) => { this.ua.err = String((err && err.message) || err); },
-      });
-    },
-    uaStartCooldown() {
-      if (this.ua._tm) clearInterval(this.ua._tm);
-      this.ua.cooldown = 30;
-      this.ua._tm = setInterval(() => {
-        if (this.ua.cooldown > 0) this.ua.cooldown -= 1;
-        else { clearInterval(this.ua._tm); this.ua._tm = null; }
-      }, 1000);
-    },
-    async uaSendCode() {
-      const UA = window.UnfoldiaAccountV2;
-      if (!UA || this.ua.busy) return;
-      this.ua.busy = true; this.ua.err = ""; this.ua.note = "";
-      try {
-        const res = await UA.requestCode(this.ua.ident, this.lang);
-        this.ua.challenge = res.challenge;
-        this.ua.sentTo = res.sentTo || this.ua.ident;
-        this.ua.via = "passwordless";
-        this.ua.step = "otp";
-        this.ua.code = "";
-        this.uaStartCooldown();
-      } catch (e) {
-        if (e && e.code === "mail_off") {
-          this.ua.loginCodeOn = false;
-          this.ua.tab = "pw";
-        }
-        this.ua.err = String((e && e.message) || e);
-      } finally { this.ua.busy = false; }
-    },
-    async uaResendCode() {
-      const UA = window.UnfoldiaAccountV2;
-      if (!UA || this.ua.busy || this.ua.cooldown > 0) return;
-      this.ua.busy = true; this.ua.err = ""; this.ua.note = "";
-      try {
-        const res = await UA.resendCode(this.ua.challenge, this.lang);
-        this.ua.challenge = res.challenge;
-        if (res.sentTo) this.ua.sentTo = res.sentTo;
-        this.ua.code = "";
-        this.uaStartCooldown();
-        this.ua.note = this.vt("ua_send_code");
-      } catch (e) {
-        this.ua.err = String((e && e.message) || e);
-      } finally { this.ua.busy = false; }
-    },
-    async uaVerifyCode() {
-      const UA = window.UnfoldiaAccountV2;
-      if (!UA || this.ua.busy) return;
-      const code = String(this.ua.code || "").replace(/\D/g, "");
-      if (code.length !== 6) return;
-      this.ua.busy = true; this.ua.err = ""; this.ua.note = "";
-      try {
-        const me = await UA.verifyCode(this.ua.challenge, code, this.ua.remember);
-        this.ua.user = (me && me.user) || null;
-        this.ua.quota = (me && me.quota) || null;
-        this.closeUaModal();
-      } catch (e) {
-        this.ua.code = "";
-        this.ua.err = String((e && e.message) || e);
-      } finally { this.ua.busy = false; }
-    },
-    async uaSubmitPassword() {
-      const UA = window.UnfoldiaAccountV2;
-      if (!UA || this.ua.busy) return;
-      this.ua.busy = true; this.ua.err = ""; this.ua.note = ""; this.ua.needsVerifyEmail = "";
-      try {
-        if (this.ua.tab === "reg") {
-          const out = await UA.registerAccount({
-            email: this.ua.email,
-            handle: this.ua.handle,
-            password: this.ua.password,
-            lang: this.lang,
-          });
-          if (out.pending) {
-            this.ua.needsVerifyEmail = out.email || this.ua.email;
-            this.ua.note = this.vt("ua_verify_sent");
-          } else if (out.me) {
-            this.ua.user = out.me.user || null;
-            this.ua.quota = out.me.quota || null;
-            this.closeUaModal();
-          }
-        } else {
-          const out = await UA.loginPassword(this.ua.ident, this.ua.password, this.lang);
-          if (out.needCode) {
-            this.ua.challenge = out.challenge;
-            this.ua.sentTo = out.sentTo || this.ua.ident;
-            this.ua.via = "login";
-            this.ua.step = "otp";
-            this.ua.code = "";
-            this.uaStartCooldown();
-          } else if (out.me) {
-            this.ua.user = out.me.user || null;
-            this.ua.quota = out.me.quota || null;
-            this.closeUaModal();
-          }
-        }
-      } catch (e) {
-        if (e && e.code === "need_verify") {
-          this.ua.needsVerifyEmail = e.email || this.ua.ident || this.ua.email;
-          this.ua.note = this.vt("ua_verify_sent");
-        } else {
-          this.ua.err = String((e && e.message) || e);
-        }
-      } finally { this.ua.busy = false; }
-    },
-    async uaResetPassword() {
-      const UA = window.UnfoldiaAccountV2;
-      if (!UA || this.ua.busy || !this.ua.ident.trim()) return;
-      this.ua.busy = true; this.ua.err = ""; this.ua.note = "";
-      try {
-        await UA.resetPassword(this.ua.ident, this.lang);
-        this.ua.note = this.vt("ua_forgot_sent");
-      } catch (e) {
-        this.ua.err = String((e && e.message) || e);
-      } finally { this.ua.busy = false; }
-    },
-    async uaResendVerify() {
-      const UA = window.UnfoldiaAccountV2;
-      if (!UA || !this.ua.needsVerifyEmail || this.ua.busy) return;
-      this.ua.busy = true; this.ua.err = "";
-      try {
-        await UA.resendVerify(this.ua.needsVerifyEmail, this.lang);
-        this.ua.note = this.vt("ua_verify_sent");
-      } catch (e) {
-        this.ua.err = String((e && e.message) || e);
-      } finally { this.ua.busy = false; }
-    },
-    async uaSignOut() {
-      const UA = window.UnfoldiaAccountV2;
-      if (UA) await UA.signOut();
-      this.ua.user = null;
-      this.ua.quota = null;
     },
     t(k, v) {
       let s = (window.WI4[this.lang] && window.WI4[this.lang][k]) ?? window.WI4.en[k] ?? k;
@@ -963,7 +494,6 @@ function app() {
         const r = await fetch(AI_URL + "/health?" + REGION, { cache: "no-store" });
         const j = await r.json();
         this.ai = { ok: !!j.llm, zhihu: !!j.zhihu, checked: true, v7: Number(j.v || 0) >= 7 };
-        if (j && j.zhihu_oauth === false) this.zhAuth.oauthUnavailable = true;
       } catch (e) {
         this.ai = { ok: false, zhihu: false, checked: true, v7: false };
       }
@@ -1453,354 +983,6 @@ function app() {
       this.auth.token = ""; this.auth.user = null; this.auth.syncedAt = "";
       try { localStorage.removeItem("wi_user_tok"); localStorage.removeItem("wi_user_obj"); } catch (e) { /* blocked */ }
     },
-    zhihuRedirectUri() {
-      try {
-        const org = String(location.origin || "");
-        if (/(getunfoldia|unfoldialab)\.com$/i.test(location.hostname || "")) return "https://unfoldialab.com/whatif/";
-        if (/^https?:\/\//i.test(org)) return org + (location.pathname || "/");
-      } catch (e) { /* sandbox */ }
-      return "https://unfoldialab.com/whatif/";
-    },
-    zhihuDisplayName() {
-      const p = this.zhAuth && this.zhAuth.profile;
-      return (p && (p.name || p.uid)) ? String(p.name || p.uid) : this.t("zh_oauth_user_fallback");
-    },
-    loadZhihuOAuthSession() {
-      try {
-        if (sessionStorage.getItem("wi_zh_guest") === "1") this.zhAuth.guestBypass = true;
-      } catch (e) { /* storage blocked */ }
-      try {
-        const raw = sessionStorage.getItem("wi_zh_oauth") || localStorage.getItem("wi_zh_oauth") || "";
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.sessionToken) return;
-        if (parsed.expiresAt && Number(parsed.expiresAt) < Date.now()) {
-          this.signOutZhihu();
-          return;
-        }
-        this.zhAuth.signedIn = true;
-        this.zhAuth.guestBypass = false;
-        this.zhAuth.oauthFailed = false;
-        this.zhAuth.sessionToken = String(parsed.sessionToken);
-        this.zhAuth.expiresAt = Number(parsed.expiresAt) || 0;
-        this.zhAuth.profile = parsed.profile || {};
-        this.zhAuth.signals = parsed.signals || null;
-        this.zhAuth.isAdmin = Boolean(parsed.isAdmin);
-        if (!this.adm.token) {
-          let sessAdm = "";
-          try {
-            const sRaw = sessionStorage.getItem("wi_zh_oauth") || "";
-            const sParsed = sRaw ? JSON.parse(sRaw) : null;
-            sessAdm = (sParsed && sParsed.adminToken) || sessionStorage.getItem("wi_adm_tok") || "";
-          } catch (e) { sessAdm = ""; }
-          this.adm.token = String(sessAdm || "");
-        }
-      } catch (e) { /* storage blocked */ }
-    },
-    persistZhihuOAuthSession() {
-      const base = {
-        sessionToken: this.zhAuth.sessionToken,
-        expiresAt: this.zhAuth.expiresAt,
-        profile: this.zhAuth.profile || {},
-        signals: this.zhAuth.signals || null,
-        isAdmin: Boolean(this.zhAuth.isAdmin),
-      };
-      try { sessionStorage.setItem("wi_zh_oauth", JSON.stringify(Object.assign({}, base, { adminToken: this.adm.token || "" }))); } catch (e) { /* blocked */ }
-      try { localStorage.setItem("wi_zh_oauth", JSON.stringify(base)); } catch (e) { /* blocked */ }
-    },
-    signOutZhihu() {
-      const wasZhAdmin = Boolean(this.zhAuth.isAdmin);
-      this.zhAuth.signedIn = false;
-      this.zhAuth.guestBypass = false;
-      this.zhAuth.oauthFailed = false;
-      this.zhAuth.busy = false;
-      this.zhAuth.exchanging = false;
-      this.zhAuth.syncing = false;
-      this.zhAuth.sessionToken = "";
-      this.zhAuth.expiresAt = 0;
-      this.zhAuth.profile = null;
-      this.zhAuth.signals = null;
-      this.zhAuth.isAdmin = false;
-      this.zhAuth.notice = "";
-      this.zhAuth.err = "";
-      if (wasZhAdmin) this.adminLogout();
-      try {
-        sessionStorage.removeItem("wi_zh_oauth");
-        sessionStorage.removeItem("wi_zh_oauth_pending");
-        sessionStorage.removeItem("wi_zh_guest");
-      } catch (e) { /* blocked */ }
-      try { localStorage.removeItem("wi_zh_oauth"); } catch (e) { /* blocked */ }
-    },
-    isZhihuGateBypassed() {
-      return true;
-    },
-    async continueAsGuestFromZhGate(keepErr) {
-      this.zhAuth.guestBypass = true;
-      if (!keepErr) this.zhAuth.err = "";
-      try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e) { /* blocked */ }
-      const mode = (this.zhGate && this.zhGate.mode) || "";
-      this.zhGate = { open: false, mode: "" };
-      if (mode === "own" && this.own && this.own.q.trim().length >= 6) {
-        await this.buildOwn();
-        return;
-      }
-      if (mode === "custom_path" && this.customPath && this.customPath.input.trim().length >= 4) {
-        await this.submitCustomPath(false);
-        return;
-      }
-      await this.resumePendingOwnAction(true);
-    },
-    savePendingOwnAction(payload) {
-      try {
-        sessionStorage.setItem("wi_pending_own_q", JSON.stringify(Object.assign({ ts: Date.now() }, payload)));
-      } catch (e) { /* blocked */ }
-    },
-    async resumePendingOwnAction(forceGuest) {
-      let pending = this._pendingResume || null;
-      this._pendingResume = null;
-      if (!pending) {
-        try {
-          const raw = sessionStorage.getItem("wi_pending_own_q") || "";
-          if (raw) pending = JSON.parse(raw);
-        } catch (e) { pending = null; }
-      }
-      if (!pending) return;
-      if (pending.ts && Date.now() - Number(pending.ts) > 30 * 60 * 1000) {
-        try { sessionStorage.removeItem("wi_pending_own_q"); } catch (e) { /* blocked */ }
-        return;
-      }
-      const canAutoRun = Boolean(
-        this.zhAuth.signedIn ||
-        forceGuest ||
-        this.zhAuth.oauthUnavailable ||
-        (this.zhAuth.oauthFailed && this.isZhihuGateBypassed())
-      );
-      const shouldRestore = Boolean(canAutoRun || this.zhAuth.oauthFailed);
-      if (!shouldRestore) return;
-      try { sessionStorage.removeItem("wi_pending_own_q"); } catch (e) { /* blocked */ }
-      this.zhGate = { open: false, mode: "" };
-      if (pending.mode === "own" && pending.question) {
-        this.own.q = String(pending.question).slice(0, 2000);
-        if (pending.lang) this.own.lang = pending.lang;
-        if (Array.isArray(pending.nonNegotiables)) this.own.nonNegotiables = pending.nonNegotiables.slice();
-        if (this.route.name !== "own") {
-          if (window.history && typeof window.history.replaceState === "function") {
-            try { window.history.replaceState(null, "", (location.pathname || "/") + (location.search || "") + "#/own"); } catch (e) { this.go("#/own"); }
-          } else {
-            this.go("#/own");
-          }
-          await this.parse("#/own");
-        }
-        if (canAutoRun) {
-          await this.buildOwn();
-        } else {
-          this.zhGate = { open: true, mode: "own" };
-        }
-      } else if (pending.mode === "custom_path" && pending.caseId && pending.customText) {
-        await this.ensureCase(pending.caseId);
-        const targetHash = (pending.origin === "decision" && pending.runId)
-          ? `#/play/${pending.caseId}/${pending.runId}`
-          : `#/roads/${pending.caseId}`;
-        if (this.route.id !== pending.caseId || (pending.origin === "decision" && pending.runId && this.route.run !== pending.runId)) {
-          if (window.history && typeof window.history.replaceState === "function") {
-            try { window.history.replaceState(null, "", (location.pathname || "/") + (location.search || "") + targetHash); } catch (e) { this.go(targetHash); }
-          } else {
-            this.go(targetHash);
-          }
-          await this.parse(targetHash);
-        }
-        this.customPath = Object.assign({}, this.customPath, {
-          open: true,
-          origin: pending.origin === "decision" ? "decision" : "road",
-          stage: "compose",
-          input: String(pending.customText).slice(0, 400),
-          followUpAnswer: String(pending.followUpAnswer || "").slice(0, 260),
-        });
-        if (canAutoRun) {
-          await this.submitCustomPath(Boolean(pending.allowAssumptions));
-        } else {
-          this.zhGate = { open: true, mode: "custom_path" };
-        }
-      }
-    },
-    async startZhihuOAuth() {
-      if (this.zhAuth.busy) return;
-      this.zhAuth.busy = true;
-      this.zhAuth.exchanging = false;
-      this.zhAuth.err = "";
-      this.zhAuth.notice = "";
-      const redirectUri = this.zhihuRedirectUri();
-      try {
-        try {
-          sessionStorage.setItem("wi_zh_oauth_pending", JSON.stringify({
-            hash: location.hash || "#/",
-            redirectUri,
-            at: Date.now(),
-          }));
-        } catch (e) { /* blocked */ }
-        const ctrl = new AbortController();
-        const tm = setTimeout(() => ctrl.abort(), 8000);
-        let r = null;
-        try {
-          r = await fetch(`${AI_URL}/oauth/start?redirect_uri=${encodeURIComponent(redirectUri)}&${OAUTH_REGION}`, { signal: ctrl.signal, cache: "no-store" });
-        } finally { clearTimeout(tm); }
-        const j = r ? await r.json().catch(() => ({})) : {};
-        if (r && r.ok && j && j.ok && j.authorize_url) {
-          let authUrl = "";
-          try {
-            const parsedAuth = new URL(String(j.authorize_url));
-            if (parsedAuth.protocol === "https:") authUrl = parsedAuth.href;
-          } catch (e) { authUrl = ""; }
-          if (authUrl) {
-            try {
-              sessionStorage.setItem("wi_zh_oauth_pending", JSON.stringify({
-                hash: location.hash || "#/",
-                redirectUri: j.redirect_uri || redirectUri,
-                state: j.state || "",
-                at: Date.now(),
-              }));
-            } catch (e) { /* blocked */ }
-            window.location.assign(authUrl);
-            return;
-          }
-        }
-        if ((r && r.status === 503) || (j && j.error === "ZHIHU_OAUTH_NOT_CONFIGURED")) {
-          this.zhAuth.oauthUnavailable = true;
-          this.zhAuth.notice = this.t("zh_oauth_offline_hint");
-          this.zhAuth.busy = false;
-          if (this.zhGate && this.zhGate.open) await this.continueAsGuestFromZhGate(true);
-          return;
-        }
-        this.zhAuth.oauthFailed = true;
-        this.zhAuth.guestBypass = true;
-        try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e) { /* blocked */ }
-        this.zhAuth.err = this.t("zh_oauth_fallback_guest_err");
-      } catch (e) {
-        this.zhAuth.oauthFailed = true;
-        this.zhAuth.guestBypass = true;
-        try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e2) { /* blocked */ }
-        this.zhAuth.err = this.t("zh_oauth_fallback_guest_err");
-      }
-      this.zhAuth.busy = false;
-      if (this.zhGate && this.zhGate.open) await this.continueAsGuestFromZhGate(true);
-    },
-    async handleZhihuOAuthCallback() {
-      let params = null;
-      try { params = new URLSearchParams(location.search || ""); } catch (e) { return; }
-      const code = String(params.get("authorization_code") || params.get("code") || "").trim();
-      const state = String(params.get("state") || "").trim();
-      const hasOAuthErr = params.has("error") || params.has("error_description");
-      if (!code && !hasOAuthErr) return;
-
-      let pending = null;
-      try {
-        pending = JSON.parse(sessionStorage.getItem("wi_zh_oauth_pending") || "null");
-        sessionStorage.removeItem("wi_zh_oauth_pending");
-      } catch (e) { pending = null; }
-
-      const cleanCallbackUrl = () => {
-        try {
-          ["code", "authorization_code", "state", "error", "error_description"].forEach((k) => params.delete(k));
-          const qs = params.toString();
-          const curHash = String(location.hash || "");
-          const targetHash = (curHash && curHash !== "#" && curHash !== "#/") ? curHash : ((pending && pending.hash) || curHash || "#/");
-          if (window.history && typeof window.history.replaceState === "function") {
-            window.history.replaceState(null, "", (location.pathname || "/") + (qs ? "?" + qs : "") + targetHash);
-          }
-        } catch (e) { /* non-fatal */ }
-      };
-
-      if (!code || !pending || !pending.state || !state || pending.state !== state) {
-        cleanCallbackUrl();
-        this.zhAuth.oauthFailed = true;
-        this.zhAuth.err = this.t("zh_oauth_denied_err");
-        return;
-      }
-      this.zhAuth.busy = true;
-      this.zhAuth.exchanging = true;
-      this.zhAuth.err = "";
-      this.zhAuth.notice = "";
-      this.zhAuth.oauthFailed = false;
-      try {
-        const redirectUri = (pending && pending.redirectUri) || this.zhihuRedirectUri();
-        const tryExchange = async (reg, timeoutMs) => {
-          const ctrl = new AbortController();
-          const tm = setTimeout(() => ctrl.abort(), timeoutMs);
-          let r = null;
-          try {
-            r = await fetch(`${AI_URL}/oauth/exchange?${reg}`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ code, authorization_code: code, state, redirect_uri: redirectUri }),
-              signal: ctrl.signal,
-            });
-          } finally { clearTimeout(tm); }
-          const j = r ? await r.json().catch(() => ({})) : {};
-          return { r, j };
-        };
-
-        let ex = null;
-        try {
-          ex = await tryExchange(OAUTH_REGION, 9000);
-        } catch (e) {
-          ex = null;
-        }
-        if (!ex || !ex.r || (ex.r.status === 502 && ex.j && Number(ex.j.upstream_status) === 0)) {
-          try {
-            ex = await tryExchange("forceFunctionRegion=us-west-1", 8000);
-          } catch (e) {
-            if (!ex) ex = null;
-          }
-        }
-        const r = ex ? ex.r : null;
-        const j = ex ? (ex.j || {}) : {};
-
-        if (r && r.ok && j && j.ok && j.oauth_token_session) {
-          const ttlSec = Math.max(60, Number(j.expires_in) || 7200);
-          this.zhAuth.signedIn = true;
-          this.zhAuth.guestBypass = false;
-          this.zhAuth.oauthFailed = false;
-          this.zhAuth.err = "";
-          this.zhAuth.notice = "";
-          this.zhAuth.sessionToken = String(j.oauth_token_session);
-          this.zhAuth.expiresAt = Date.now() + ttlSec * 1000;
-          this.zhAuth.profile = j.profile || {};
-          this.zhAuth.isAdmin = Boolean(j.is_admin && j.admin_token);
-          if (this.zhAuth.isAdmin) {
-            this.adm.token = String(j.admin_token);
-            try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
-            try { sessionStorage.setItem("wi_adm_tok", this.adm.token); } catch (e) { /* blocked */ }
-          }
-          try { sessionStorage.removeItem("wi_zh_guest"); } catch (e) { /* blocked */ }
-          this.persistZhihuOAuthSession();
-          try {
-            const rawPend = sessionStorage.getItem("wi_pending_own_q") || "";
-            if (rawPend) this._pendingResume = JSON.parse(rawPend);
-          } catch (e) { /* blocked */ }
-        } else if ((r && r.status === 503) || (j && j.error === "ZHIHU_OAUTH_NOT_CONFIGURED")) {
-          this.zhAuth.oauthUnavailable = true;
-          this.zhAuth.notice = this.t("zh_oauth_offline_hint");
-        } else {
-          this.zhAuth.oauthFailed = true;
-          if (!r || r.status >= 500) {
-            this.zhAuth.guestBypass = true;
-            try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e) { /* blocked */ }
-            this.zhAuth.err = this.t("zh_oauth_fallback_guest_err");
-          } else {
-            this.zhAuth.err = this.t("zh_oauth_exchange_err");
-          }
-        }
-      } catch (e) {
-        this.zhAuth.oauthFailed = true;
-        this.zhAuth.guestBypass = true;
-        try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e2) { /* blocked */ }
-        this.zhAuth.err = this.t("zh_oauth_fallback_guest_err");
-      } finally {
-        cleanCallbackUrl();
-        this.zhAuth.exchanging = false;
-        this.zhAuth.busy = false;
-      }
-    },
     applyZhihuTopicsToDraft(topics) {
       if (!this.setup || !this.setup.draft) return;
       const cur = Array.isArray(this.setup.draft.zhihuTopics) ? this.setup.draft.zhihuTopics.slice() : [];
@@ -1816,10 +998,10 @@ function app() {
       this.save();
     },
     addZhihuTopic() {
-      const val = String(this.zhAuth.topicDraft || "").replace(/\u2014/g, "-").trim().slice(0, 64);
+      const val = String(this.topicDraft || "").replace(/\u2014/g, "-").trim().slice(0, 64);
       if (!val) return;
       this.applyZhihuTopicsToDraft([val]);
-      this.zhAuth.topicDraft = "";
+      this.topicDraft = "";
     },
     removeZhihuTopic(idx) {
       if (!this.setup?.draft || !Array.isArray(this.setup.draft.zhihuTopics)) return;
@@ -1837,69 +1019,7 @@ function app() {
       if (this.kase && this.kase.id && this.store.profiles[this.kase.id]) {
         this.store.profiles[this.kase.id].zhihuTopics = [];
       }
-      this.zhAuth.notice = "";
       this.save();
-    },
-    fallbackScenarioTopics() {
-      const k = this.kase;
-      const out = [];
-      for (const q of (k && k.queries) || []) {
-        const s = String(q || "").trim().slice(0, 48);
-        if (s && !out.includes(s) && out.length < 4) out.push(s);
-      }
-      if (!out.length && k && k.category) out.push(String(k.category));
-      return out;
-    },
-    async syncZhihuInterests() {
-      if (this.zhAuth.syncing) return;
-      if (!this.zhAuth.signedIn || !this.zhAuth.sessionToken) {
-        await this.startZhihuOAuth();
-        return;
-      }
-      this.zhAuth.syncing = true;
-      this.zhAuth.err = "";
-      this.zhAuth.notice = "";
-      try {
-        const ctrl = new AbortController();
-        const tm = setTimeout(() => ctrl.abort(), 14000);
-        let r = null;
-        try {
-          r = await fetch(`${AI_URL}/oauth/user-signals?${OAUTH_REGION}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ oauth_token_session: this.zhAuth.sessionToken }),
-            signal: ctrl.signal,
-          });
-        } finally { clearTimeout(tm); }
-        const j = r ? await r.json().catch(() => ({})) : {};
-        if (r && r.status === 401) {
-          this.signOutZhihu();
-          this.zhAuth.err = this.t("zh_oauth_exchange_err");
-          this.zhAuth.syncing = false;
-          return;
-        }
-        if (r && r.ok && j && j.ok && j.summary) {
-          this.zhAuth.signals = j;
-          this.persistZhihuOAuthSession();
-          const topics = Array.isArray(j.summary.topics) ? j.summary.topics : [];
-          if (topics.length) {
-            this.applyZhihuTopicsToDraft(topics);
-            this.zhAuth.notice = this.t("zh_sync_done", { n: topics.length, m: j.summary.availableCount ?? 0 });
-          } else {
-            this.zhAuth.notice = this.t("zh_sync_empty_ok");
-          }
-          this.zhAuth.syncing = false;
-          return;
-        }
-        const fb = this.fallbackScenarioTopics();
-        this.applyZhihuTopicsToDraft(fb);
-        this.zhAuth.notice = this.t("zh_sync_offline");
-      } catch (e) {
-        const fb = this.fallbackScenarioTopics();
-        this.applyZhihuTopicsToDraft(fb);
-        this.zhAuth.notice = this.t("zh_sync_offline");
-      }
-      this.zhAuth.syncing = false;
     },
     scheduleCloudSave() {
       if (this.auth._tm) clearTimeout(this.auth._tm);
@@ -4129,18 +3249,6 @@ function app() {
     },
     async buildOwn() {
       const q = this.own.q.trim().slice(0, 2000); if (q.length < 6 || this.own.busy) return;
-      if (!this.isZhihuGateBypassed()) {
-        this.savePendingOwnAction({
-          question: q,
-          category: (this.own && this.own.category) || "custom",
-          mode: "own",
-          lang: this.own.lang || this.lang,
-          nonNegotiables: Array.isArray(this.own.nonNegotiables) ? this.own.nonNegotiables.slice() : [],
-        });
-        this.zhGate = { open: true, mode: "own" };
-        return;
-      }
-      this.zhGate = { open: false, mode: "" };
       const L = this.own.lang || this.lang;
       const dict = window.WI4[L] || window.WI4.en;
       const preNn = Array.isArray(this.own.nonNegotiables) ? this.own.nonNegotiables.slice() : [];
@@ -4466,22 +3574,6 @@ function app() {
         return;
       }
 
-      if (!this.isZhihuGateBypassed()) {
-        this.savePendingOwnAction({
-          question: k.question || k.title,
-          category: k.cat || k.category || "",
-          mode: "custom_path",
-          caseId: k.id,
-          runId: runOrNull ? runOrNull.id : "",
-          customText: proposal,
-          origin,
-          followUpAnswer: clarAns,
-          allowAssumptions: !!allowAssumptions,
-        });
-        this.zhGate = { open: true, mode: "custom_path" };
-        return;
-      }
-      this.zhGate = { open: false, mode: "" };
       this.customPath.busy = true;
       this.customPath.err = "";
       this.customPath.stage = "transition";

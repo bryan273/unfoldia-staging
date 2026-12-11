@@ -1,0 +1,190 @@
+/* Shared What If sign-in controls for the classic theme. */
+.v2-ua-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(48, 51, 66, 0.16);
+  background: #FFFFFF;
+  color: var(--ink-plum);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.v2-ua-btn:hover {
+  border-color: var(--cobalt-ink);
+  color: var(--cobalt-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(31, 106, 214, 0.14);
+}
+.v2-ua-btn.signed {
+  background: var(--ink-plum);
+  border-color: var(--ink-plum);
+  color: #FAF7F1;
+}
+.v2-ua-btn.signed:hover {
+  background: #303342;
+  color: #FFFFFF;
+}
+.v2-ua-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--persimmon);
+}
+.v2-ua-btn.signed .v2-ua-dot {
+  background: #8CC5A8;
+}
+.v2-ua-credits {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.v2-ua-modal {
+  max-width: 440px;
+  width: min(440px, calc(100vw - 24px));
+  background: #FAF7F1;
+  border: 1px solid rgba(48, 51, 66, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 28px 72px rgba(35, 30, 41, 0.28);
+  padding: 22px 24px 24px;
+}
+.v2-ua-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.v2-ua-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-plum);
+}
+.v2-ua-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-plum-2);
+}
+.v2-ua-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--sunroom);
+  border: 1px solid var(--line-warm);
+  margin-bottom: 14px;
+}
+.v2-ua-tab {
+  flex: 1 1 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-plum-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.v2-ua-tab.on {
+  background: #FFFFFF;
+  color: var(--ink-plum);
+  box-shadow: 0 2px 8px rgba(48, 51, 66, 0.10);
+}
+.v2-ua-google-wrap {
+  margin-bottom: 12px;
+}
+.v2-ua-google-slot {
+  display: flex;
+  justify-content: center;
+  min-height: 40px;
+}
+.v2-ua-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 12px;
+  font-size: 11.5px;
+  color: var(--ink-plum-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.v2-ua-divider::before,
+.v2-ua-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-warm-strong);
+}
+.v2-ua-field {
+  margin-bottom: 10px;
+}
+.v2-ua-input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line-warm-strong);
+  background: #FFFFFF;
+  color: var(--ink-plum);
+  font-size: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.v2-ua-input:focus {
+  outline: none;
+  border-color: var(--cobalt-ink);
+  box-shadow: 0 0 0 3px rgba(31, 106, 214, 0.14);
+}
+.v2-ua-otp-input {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-align: center;
+  padding: 12px;
+}
+.v2-ua-err {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(233, 135, 112, 0.16);
+  border: 1px solid rgba(233, 135, 112, 0.45);
+  color: #9A3B26;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.v2-ua-note {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(31, 106, 214, 0.10);
+  border: 1px solid rgba(31, 106, 214, 0.24);
+  color: var(--cobalt-deep);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.v2-ua-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-plum-2);
+  margin: 8px 0 12px;
+  cursor: pointer;
+}
+.v2-ua-foot-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+}

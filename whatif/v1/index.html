@@ -32,10 +32,13 @@
 <script src="static/world3d.js?v=02dd581d39"></script>
 <script src="static/viz.js?v=02dd581d39"></script>
 <script src="static/story.js?v=02dd581d39"></script>
-<script src="static/i18n4.js?v=02dd581d39"></script>
+<script src="static/i18n4.js?v=fe7597566826"></script>
 <script src="static/share.js?v=02dd581d39"></script>
 <script>window.WHATIF_V = "02dd581d39"; window.WHATIF_AI = window.WHATIF_AI || "";</script>
-<script src="static/game.js?v=02dd581d39"></script>
+<link rel="stylesheet" href="../static/account-panel.css">
+<script src="../static/auth-v2.js?v=c8fe848840"></script>
+<script src="../static/account-panel.js?v=6ce93e3688fa"></script>
+<script src="static/game.js?v=78f80cc352f0"></script>
 <script defer src="static/vendor/alpine.min.js?v=02dd581d39"></script>
 </head>
 <body x-data="app()" :class="'r-'+route.name">
@@ -71,24 +74,23 @@
         <span x-text="t('nav_my')"></span>
         <span class="nav-badge" x-show="myCount() > 0" x-text="myCount()"></span>
       </a>
-      <template x-if="!zhAuth.signedIn && !auth.user">
-        <button type="button" class="auth-chip zh-oauth-nav-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
-          <span class="zh-badge-dot" aria-hidden="true">知</span>
-          <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin'))"></span>
+      <template x-if="!ua.user">
+        <button type="button" class="v2-ua-btn" @click="openUaModal(); menu=false" data-wi-signin-btn>
+          <span class="v2-ua-dot" aria-hidden="true"></span>
+          <span x-text="vt('ua_signin')"></span>
         </button>
       </template>
-      <template x-if="zhAuth.signedIn">
-        <span class="row zh-auth-signed" style="margin:0;gap:6px;align-items:center">
-          <span class="auth-chip is-zhihu">
-            <img class="zh-avatar" x-show="zhAuth.profile && zhAuth.profile.avatar_url" :src="zhAuth.profile && zhAuth.profile.avatar_url" alt="" width="18" height="18">
-            <span class="zh-badge-dot" x-show="!zhAuth.profile || !zhAuth.profile.avatar_url" aria-hidden="true">知</span>
-            <span x-text="zhihuDisplayName()"></span>
-          </span>
-          <button type="button" class="btn ghost xs zh-admin-btn" x-show="zhAuth.isAdmin || adm.token" @click="go('admin'); menu=false">Admin</button>
-          <button type="button" class="btn ghost xs zh-signout-btn" @click="signOutZhihu()" x-text="t('zh_oauth_signout')"></button>
+      <template x-if="ua.user">
+        <span class="row" style="margin:0;gap:6px;align-items:center">
+          <button type="button" class="v2-ua-btn signed" @click="go('#/saves'); menu=false" data-wi-account-pill>
+            <span class="v2-ua-dot" aria-hidden="true"></span>
+            <span x-text="uaDisplayName()"></span>
+            <span class="v2-ua-credits" x-show="ua.quota && ua.quota.credits !== undefined" x-text="ua.quota.credits + ' ' + vt('ua_credits')"></span>
+          </button>
+          <button type="button" class="btn ghost xs" @click="uaSignOut()" x-text="vt('ua_signout')"></button>
         </span>
       </template>
-      <template x-if="!zhAuth.signedIn && auth.user">
+      <template x-if="auth.user && !ua.user">
         <span class="row" style="margin:0;gap:6px;align-items:center">
           <span class="auth-chip" @click="syncToCloud()" :title="auth.syncedAt ? t('auth_synced') : ''" x-text="'👤 ' + auth.user.display"></span>
           <span class="sync-dot" x-show="auth.syncing || auth.syncedAt" x-text="auth.syncing ? t('auth_syncing') : t('auth_synced')"></span>
@@ -107,7 +109,7 @@
 
 <main id="main" tabindex="-1">
 <template x-if="loadErr"><section class="wrap pad center"><p x-text="t('err_load')"></p><button class="btn" @click="loadCases()">↻</button></section></template>
-<template x-if="!ready && !loadErr"><section class="wrap pad center"><p class="muted" x-text="(zhAuth.exchanging || zhAuth.busy) ? t('zh_oauth_completing') : t('loading')"></p></section></template>
+<template x-if="!ready && !loadErr"><section class="wrap pad center"><p class="muted" x-text="t('loading')"></p></section></template>
 
 <template x-if="ready">
 <div>
@@ -662,31 +664,8 @@
       </div>
     </div>
 
-    <!-- Wave 3: Optional Zhihu Interests Sync (5 Official Zhihu User Data Endpoints) -->
     <div class="dz-zhihu-sync">
-      <div class="dz-zhihu-head">
-        <div class="dz-zhihu-copy">
-          <span class="dz-zhihu-kicker mono" x-text="t('zh_sync_kicker')"></span>
-          <p class="small muted" style="margin:2px 0 0" x-text="zhAuth.signedIn ? t('zh_sync_signed_sub') : t('zh_sync_out_hint')"></p>
-        </div>
-        <div class="dz-zhihu-actions">
-          <template x-if="zhAuth.signedIn">
-            <button type="button" class="btn zh-sync-btn" @click="syncZhihuInterests()" :disabled="zhAuth.syncing">
-              <span class="zh-badge-dot" aria-hidden="true">知</span>
-              <span x-text="zhAuth.syncing ? t('zh_sync_busy') : t('zh_sync_btn')"></span>
-            </button>
-          </template>
-          <template x-if="!zhAuth.signedIn">
-            <button type="button" class="btn ghost sm zh-signin-hint-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
-              <span class="zh-badge-dot" aria-hidden="true">知</span>
-              <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin'))"></span>
-            </button>
-          </template>
-        </div>
-      </div>
-      <p class="banner err small" x-show="zhAuth.err" x-text="zhAuth.err"></p>
-      <p class="dz-zhihu-notice small" x-show="zhAuth.notice" x-text="zhAuth.notice"></p>
-      <div class="dz-zhihu-topics" x-show="(setup.draft.zhihuTopics && setup.draft.zhihuTopics.length) || zhAuth.signedIn">
+      <div class="dz-zhihu-topics">
         <div class="chips" style="margin:6px 0" x-show="setup.draft.zhihuTopics && setup.draft.zhihuTopics.length">
           <template x-for="(zt, zti) in (setup.draft.zhihuTopics || [])" :key="'zt-'+zti">
             <span class="pdp-chip zh-topic-chip">
@@ -697,7 +676,7 @@
           <button type="button" class="link-btn danger-link" @click="clearZhihuTopics()" x-text="t('zh_sync_clear')"></button>
         </div>
         <form class="dz-zhihu-add" @submit.prevent="addZhihuTopic()">
-          <input class="input sm" type="text" maxlength="64" x-model="zhAuth.topicDraft" :placeholder="t('zh_sync_add_ph')">
+          <input class="input sm" type="text" maxlength="64" x-model="topicDraft" :placeholder="t('zh_sync_add_ph')">
           <button type="submit" class="btn sm" x-text="t('zh_sync_add_btn')"></button>
         </form>
       </div>
@@ -1489,26 +1468,7 @@
               <button type="button" class="btn ghost sm" @click="closeCustomPath()" x-text="t('cancel') || t('back')"></button>
               <button type="button" class="btn primary" :disabled="customPath.busy || customPath.input.trim().length < 4" @click="submitCustomPath(false)" x-text="t('cp_submit_btn')"></button>
             </div>
-            <template x-if="zhGate.open && zhGate.mode==='custom_path'">
-              <div class="zh-gate-card">
-                <div class="zh-gate-banner">
-                  <span class="zh-badge-dot" aria-hidden="true">知</span>
-                  <div>
-                    <strong x-text="t('zh_gate_title')"></strong>
-                    <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
-                    <p class="banner err small" style="margin:8px 0 0" x-show="zhAuth.err" x-text="zhAuth.err"></p>
-                  </div>
-                </div>
-                <div class="zh-gate-actions">
-                  <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
-                    <span class="zh-badge-dot" aria-hidden="true">知</span>
-                    <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : (zhAuth.err ? t('zh_oauth_retry') : t('zh_gate_btn')))"></span>
-                  </button>
-                  <button type="button" class="btn ghost sm" x-show="zhAuth.oauthFailed || zhAuth.err" @click="continueAsGuestFromZhGate()" x-text="t('zh_oauth_guest')"></button>
-                  <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
-                </div>
-              </div>
-            </template>
+
           </div>
         </template>
 
@@ -1827,26 +1787,7 @@
                     <span class="muted small" x-text="t('cp_play_tag')"></span>
                     <button type="button" class="btn primary sm" :disabled="customPath.busy || customPath.input.trim().length < 4" @click="submitCustomPath(false)" x-text="t('cp_submit_btn')"></button>
                   </div>
-                  <template x-if="zhGate.open && zhGate.mode==='custom_path'">
-                    <div class="zh-gate-card">
-                      <div class="zh-gate-banner">
-                        <span class="zh-badge-dot" aria-hidden="true">知</span>
-                        <div>
-                          <strong x-text="t('zh_gate_title')"></strong>
-                          <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
-                          <p class="banner err small" style="margin:8px 0 0" x-show="zhAuth.err" x-text="zhAuth.err"></p>
-                        </div>
-                      </div>
-                      <div class="zh-gate-actions">
-                        <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
-                          <span class="zh-badge-dot" aria-hidden="true">知</span>
-                          <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : (zhAuth.err ? t('zh_oauth_retry') : t('zh_gate_btn')))"></span>
-                        </button>
-                        <button type="button" class="btn ghost sm" x-show="zhAuth.oauthFailed || zhAuth.err" @click="continueAsGuestFromZhGate()" x-text="t('zh_oauth_guest')"></button>
-                        <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
-                      </div>
-                    </div>
-                  </template>
+
                 </div>
               </template>
               <template x-if="customPath.stage==='clarify'">
@@ -2660,10 +2601,6 @@
         </div>
       </details>
 
-      <div class="banner err" x-show="zhAuth.err && !zhAuth.signedIn" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <span x-text="zhAuth.err"></span>
-        <button type="button" class="btn ghost xs" @click="startZhihuOAuth()" :disabled="zhAuth.busy" x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_retry'))"></button>
-      </div>
       <p class="banner" x-show="own.err" x-text="own.err"></p>
       <p class="banner" x-show="ai.checked && !ai.ok" x-text="t('ai_off')"></p>
 
@@ -2686,27 +2623,6 @@
         </div>
       </template>
 
-      <template x-if="zhGate.open && zhGate.mode==='own'">
-        <div class="zh-gate-card">
-          <div class="zh-gate-banner">
-            <span class="zh-badge-dot" aria-hidden="true">知</span>
-            <div>
-              <strong x-text="t('zh_gate_title')"></strong>
-              <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
-              <p class="banner err small" style="margin:8px 0 0" x-show="zhAuth.err" x-text="zhAuth.err"></p>
-            </div>
-          </div>
-          <div class="zh-gate-actions">
-            <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
-              <span class="zh-badge-dot" aria-hidden="true">知</span>
-              <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : (zhAuth.err ? t('zh_oauth_retry') : t('zh_gate_btn')))"></span>
-            </button>
-            <button type="button" class="btn ghost sm" x-show="zhAuth.oauthFailed || zhAuth.err" @click="continueAsGuestFromZhGate()" x-text="t('zh_oauth_guest')"></button>
-            <a class="btn ghost sm" href="#/explore" @click="zhGate.open=false" x-text="t('zh_gate_cancel')"></a>
-            <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
-          </div>
-        </div>
-      </template>
 
       <div class="row between">
         <a class="btn" href="#/explore" x-text="t('back')"></a>
@@ -3351,31 +3267,94 @@
 </template>
 </main>
 
-<!-- ================= SIMPLE ACCOUNT LOGIN / REGISTER MODAL ================= -->
-<template x-if="auth.open">
-  <div class="modal-bg" @click.self="auth.open=false" @keydown.escape.window="auth.open=false">
-    <div class="modal-card modal-sm" role="dialog" aria-modal="true">
-      <div class="row between" style="margin-top:0;align-items:center">
-        <h2 class="h3" style="margin:0" x-text="t('auth_title')"></h2>
-        <button type="button" class="x" @click="auth.open=false" aria-label="Close">×</button>
+<!-- ================= UNFOLDIA ACCOUNT V2 MODAL (CHINA-SAFE OTP + PASSWORD + GOOGLE 2.5S FALLBACK) ================= -->
+<template x-if="ua.open">
+  <div class="modal-bg" @click.self="closeUaModal()" @keydown.escape.window="closeUaModal()">
+    <div class="modal-card v2-ua-modal" role="dialog" aria-modal="true" data-wi-auth-modal>
+      <div class="v2-ua-head">
+        <div>
+          <p class="kicker" style="margin:0 0 2px;display:inline-flex;align-items:center;gap:6px"><img class="unf-badge-img unf-badge-sm" src="static/img/unfoldia-prism-mark-64.png" onerror="this.onerror=null;this.src='img/unfoldia-prism-mark-64.png'" alt="" width="14" height="14" aria-hidden="true"><span>UNFOLDIA LAB</span></p>
+          <h2 class="v2-ua-title" x-text="vt('ua_account')"></h2>
+        </div>
+        <button type="button" class="x" @click="closeUaModal()" aria-label="Close">×</button>
       </div>
-      <p class="muted small" style="margin:6px 0 12px" x-text="t('auth_sub')"></p>
-      <p class="banner err small" style="margin:0 0 12px" x-show="zhAuth.err" x-text="zhAuth.err"></p>
-      <p class="dz-zhihu-notice small" style="margin:0 0 12px" x-show="zhAuth.notice" x-text="zhAuth.notice"></p>
-      <button type="button" class="btn zh-sync-btn" style="width:100%;justify-content:center;margin-bottom:14px" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
-        <span class="zh-badge-dot" aria-hidden="true">知</span>
-        <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin'))"></span>
-      </button>
-      <div class="lang-seg" style="margin-bottom:14px">
-        <button type="button" :class="{on: auth.mode==='login'}" @click="auth.mode='login'; auth.err=''" x-text="t('auth_signin')"></button>
-        <button type="button" :class="{on: auth.mode==='register'}" @click="auth.mode='register'; auth.err=''" x-text="t('auth_register')"></button>
-      </div>
-      <form @submit.prevent="submitAuth()">
-        <input class="adm-input" type="text" required minlength="3" maxlength="64" x-model="auth.username" :placeholder="t('auth_user_ph')">
-        <input class="adm-input" type="password" required minlength="6" maxlength="64" x-model="auth.password" :placeholder="t('auth_pass_ph')">
-        <p class="banner" style="margin:0 0 12px" x-show="auth.err" x-text="auth.err"></p>
-        <button type="submit" class="btn primary" style="width:100%" :disabled="auth.busy" x-text="auth.busy ? '...' : (auth.mode==='register' ? t('auth_register') : t('auth_signin'))"></button>
-      </form>
+      <p class="v2-ua-sub" x-text="vt('ua_sub')"></p>
+
+      <template x-if="ua.step==='form'">
+        <div>
+          <div class="v2-ua-google-wrap" x-show="ua.googleState !== 'off'" x-cloak>
+            <div id="ua-google-slot" class="v2-ua-google-slot"></div>
+            <div class="v2-ua-divider" x-show="ua.googleState === 'ready'"><span x-text="vt('ua_or_email')"></span></div>
+          </div>
+
+          <div class="v2-ua-tabs">
+            <button type="button" class="v2-ua-tab" :class="{on: ua.tab==='code'}" x-show="ua.loginCodeOn" @click="ua.tab='code'; ua.err=''; ua.note=''" x-text="vt('ua_tab_code')"></button>
+            <button type="button" class="v2-ua-tab" :class="{on: ua.tab==='pw'}" @click="ua.tab='pw'; ua.err=''; ua.note=''" x-text="vt('ua_tab_pw')"></button>
+            <button type="button" class="v2-ua-tab" :class="{on: ua.tab==='reg'}" @click="ua.tab='reg'; ua.err=''; ua.note=''" x-text="vt('ua_tab_reg')"></button>
+          </div>
+
+          <p class="v2-ua-err" x-show="ua.err" x-text="ua.err"></p>
+          <div class="v2-ua-note" x-show="ua.note">
+            <span x-text="ua.note"></span>
+            <button type="button" class="link-btn" style="margin-left:8px" x-show="ua.needsVerifyEmail" @click="uaResendVerify()" x-text="vt('ua_resend_verify')"></button>
+          </div>
+
+          <form x-show="ua.tab==='code'" @submit.prevent="uaSendCode()">
+            <p class="small muted" style="margin:0 0 10px" x-text="vt('ua_code_hint')"></p>
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="email" required x-model="ua.ident" :placeholder="vt('ua_email_ph')" autocomplete="email">
+            </div>
+            <button type="submit" class="btn primary" style="width:100%" :disabled="ua.busy" x-text="ua.busy ? '...' : vt('ua_send_code')"></button>
+          </form>
+
+          <form x-show="ua.tab==='pw'" @submit.prevent="uaSubmitPassword()">
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="text" required minlength="2" maxlength="80" x-model="ua.ident" :placeholder="vt('ua_ident_ph')" autocomplete="username">
+            </div>
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="password" required minlength="6" maxlength="72" x-model="ua.password" :placeholder="vt('ua_pw_ph')" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn primary" style="width:100%" :disabled="ua.busy" x-text="ua.busy ? '...' : vt('ua_login_btn')"></button>
+            <div class="v2-ua-foot-links">
+              <button type="button" class="link-btn" @click="uaResetPassword()" x-text="vt('ua_forgot')"></button>
+            </div>
+          </form>
+
+          <form x-show="ua.tab==='reg'" @submit.prevent="uaSubmitPassword()">
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="email" required x-model="ua.email" :placeholder="vt('ua_email_ph')" autocomplete="email">
+            </div>
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="text" minlength="2" maxlength="32" x-model="ua.handle" :placeholder="vt('ua_handle_ph')" autocomplete="nickname">
+            </div>
+            <div class="v2-ua-field">
+              <input class="v2-ua-input" type="password" required minlength="8" maxlength="72" x-model="ua.password" :placeholder="vt('ua_pw_ph')" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn primary" style="width:100%" :disabled="ua.busy" x-text="ua.busy ? '...' : vt('ua_reg_btn')"></button>
+          </form>
+        </div>
+      </template>
+
+      <template x-if="ua.step==='otp'">
+        <form @submit.prevent="uaVerifyCode()">
+          <p class="small" style="margin:0 0 10px" x-text="'Code sent to ' + (ua.sentTo || ua.ident)"></p>
+          <p class="v2-ua-err" x-show="ua.err" x-text="ua.err"></p>
+          <p class="v2-ua-note" x-show="ua.note" x-text="ua.note"></p>
+          <div class="v2-ua-field">
+            <input class="v2-ua-input v2-ua-otp-input" type="text" inputmode="numeric" maxlength="6" pattern="\d{6}" required x-model="ua.code" @input="if(ua.code.replace(/\D/g,'').length===6) uaVerifyCode()" placeholder="000000" autocomplete="one-time-code" autofocus>
+          </div>
+          <label class="v2-ua-check">
+            <input type="checkbox" x-model="ua.remember">
+            <span x-text="vt('ua_trust')"></span>
+          </label>
+          <button type="submit" class="btn primary" style="width:100%" :disabled="ua.busy || ua.code.replace(/\D/g,'').length!==6" x-text="ua.busy ? '...' : vt('ua_verify_btn')"></button>
+          <div class="v2-ua-foot-links">
+            <button type="button" class="link-btn" :disabled="ua.busy || ua.cooldown > 0" @click="uaResendCode()" x-text="ua.cooldown > 0 ? vt('ua_resend_wait', {s: ua.cooldown}) : vt('ua_resend')"></button>
+            <button type="button" class="link-btn" @click="ua.step='form'; ua.err=''; ua.note=''" x-text="vt('ua_back')"></button>
+          </div>
+        </form>
+      </template>
+
     </div>
   </div>
 </template>
