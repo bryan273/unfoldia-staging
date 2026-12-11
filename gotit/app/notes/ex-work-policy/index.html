@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://unfoldialab.com/gotit/app/notes/ex-work-policy/" />
+    <style data-staging-style>html{--staging-offset:20px}body{padding-top:var(--staging-offset)}[data-staging-pill]{position:fixed;top:0;left:0;right:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;width:100%;height:var(--staging-offset);pointer-events:none;background:#d9480f;color:#fff;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;user-select:none}header.sticky.top-0,aside.sticky.top-0,.ad-top{top:var(--staging-offset)!important}aside.h-dvh{height:calc(100dvh - var(--staging-offset))!important}.min-h-dvh,.ad-root{min-height:calc(100dvh - var(--staging-offset))!important}.ad-nav,.ad-bar{top:calc(var(--ad-top) + var(--staging-offset))!important}.ad-nav{height:calc(100dvh - var(--ad-top) - var(--staging-offset))!important}</style>
+
+    <meta charset="UTF-8" />
+    <script>/* Static sub-apps live in folders (whatif/, sprout/, penguin-mart/); the host serves this SPA for bare folder paths, so hand them to the folder's own page. */(function(){var p=location.pathname.replace(/\/+$/,"");if(p==="/whatif/admin"){location.replace("/whatif/#/admin");return}if(p==="/whatif"||p==="/sprout"||p==="/penguin-mart"){location.replace(p+"/index.html"+location.search+location.hash)}})()</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#041012" />
+    <link rel="preconnect" href="https://wzdkroxbfrlqijbeiwpk.supabase.co" crossorigin />
+    <link rel="preconnect" href="https://accounts.google.com" />
+    <link rel="preconnect" href="https://challenges.cloudflare.com" />
+    <link rel="preload" href="/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Unfoldia Lab | Unfold ideas, yours and ours</title>
+    <meta name="description" content="Unfoldia Lab is an independent creative technology and AI innovation lab by Phan Ngoc Anh and Bryan Tjandra. Explore Got !T (Smart Video and Smart Notes), Blame Not the Beast (山海莫怪 · Shan Hai Mo Guai), What If?, Sprout, Penguin Mart, Scan to Word, and unfold your own idea with us." />
+    <meta property="og:site_name" content="Unfoldia Lab" />
+    <meta property="og:title" content="Unfoldia Lab | Unfold ideas, yours and ours" />
+    <meta property="og:description" content="Independent product and idea lab building document intelligence, AI companions, and interactive 3D worlds. Have an idea? Unfold it with us." />
+    <meta property="og:url" content="https://unfoldialab.com/" />
+    <meta property="og:image" content="https://unfoldialab.com/og.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Unfoldia Lab",
+        "alternateName": ["Unfoldia", "Unfoldia.ai"],
+        "url": "https://unfoldialab.com",
+        "founders": [
+          { "@type": "Person", "name": "Phan Ngoc Anh" },
+          { "@type": "Person", "name": "Bryan Tjandra" }
+        ],
+        "sameAs": ["https://unfoldialab.com"]
+      }
+    </script>
+    <script>
+      // theme before first paint, so a dark-mode visitor never sees a white flash
+      try { var t = localStorage.getItem('pl-theme') || 'light'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; if (t === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      // Restore the same-origin route passed by the static host.
+      var path = new URL(location.href).searchParams.get('_path');
+      if (path && path.charAt(0) === '/' && new URL(path, location.origin).origin === location.origin) {
+        history.replaceState(history.state, '', path);
+      }
+      // GitHub Pages sends deep links to 404.html, which stores the path here
+      try { var r = sessionStorage.getItem('pl-redirect'); if (r) { sessionStorage.removeItem('pl-redirect'); history.replaceState(null, '', r); } } catch (e) {}
+    </script>
+    <script>
+      (function () {
+        var retryKey = 'pl-last-retry';
+        var last = Number(new URL(location.href).searchParams.get('_r')) || 0;
+        try { last = Math.max(last, Number(sessionStorage.getItem(retryKey)) || 0); } catch (e) {}
+        function retryUrl() {
+          var url = new URL(location.href);
+          url.searchParams.set('_r', Date.now());
+          return url.href;
+        }
+        function show() {
+          var panel = document.getElementById('boot-status');
+          if (!panel) { document.addEventListener('DOMContentLoaded', show, { once: true }); return; }
+          panel.hidden = false;
+          var link = panel.querySelector('a');
+          link.href = retryUrl();
+          link.onclick = function () { link.href = retryUrl(); };
+        }
+        var failed = false;
+        function recover() {
+          failed = true;
+          show();
+          if (Date.now() - last < 60000) return;
+          last = Date.now();
+          try { sessionStorage.setItem(retryKey, last); } catch (e) {}
+          location.replace(retryUrl());
+        }
+        window.addEventListener('error', function (event) {
+          if (event.target instanceof HTMLScriptElement && event.target.type === 'module') recover();
+        }, true);
+        window.addEventListener('vite:preloadError', function (event) { event.preventDefault(); recover(); });
+        var timer = setTimeout(show, 8000);
+        window.addEventListener('app:booted', function () {
+          clearTimeout(timer);
+          if (failed) return;
+          document.getElementById('boot-status').hidden = true;
+          var url = new URL(location.href);
+          if (url.searchParams.has('_r')) {
+            url.searchParams.delete('_r');
+            history.replaceState(history.state, '', url.href);
+          }
+        }, { once: true });
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKL7pfAB.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-BgcBOwvf.js">
+    <link rel="modulepreload" crossorigin href="/assets/radix-BVL6keBY.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DwPM9dzB.css">
+  </head>
+  <body>
+    <div data-staging-pill aria-hidden="true">STAGING</div>
+    <aside hidden id="boot-status" role="status" style="position:fixed;bottom:1rem;left:1rem;z-index:2147483646;padding:1rem;background:white;color:#16243a;border:1px solid #aaa;border-radius:.5rem;font:16px system-ui">
+      Updating, please wait. <a href="?_r=retry">Reload</a>
+    </aside>
+    <noscript>Enable JavaScript to open this page. <a href="?_r=retry">Reload</a></noscript>
+    <div id="root"></div>
+  </body>
+</html>

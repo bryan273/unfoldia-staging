@@ -60,7 +60,7 @@ const LMAP={growl1:'servo',growl2:'whir',growl3:'beep',scream:'boing',screech:'b
 /* ---------------- i18n (EN / 简体中文 / Tiếng Việt / Bahasa Indonesia) ---------------- */
 const LANGS=['en','zh','vi','id'];
 let LANG='en';
-try{const l=localStorage.getItem('zf_lang');LANG=LANGS.includes(l)?l:'en';}catch(e){}
+try{const l=localStorage.getItem('zf_lang') || localStorage.getItem('suite-lang') || navigator.language.split('-')[0];LANG=LANGS.includes(l)?l:'en';}catch(e){}
 const I18N={
 en:{
  /* ---- menu / lobby ---- */

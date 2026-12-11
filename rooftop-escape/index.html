@@ -297,8 +297,14 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });
   }
+  var preferred = (navigator.language || 'en').split('-')[0];
+  try { preferred = localStorage.getItem('zf_lang') || localStorage.getItem('suite-lang') || preferred; } catch (e) { /* Storage is optional. */ }
+  setLanguage(languages.includes(preferred) ? preferred : 'en');
   buttons.forEach(function(button) {
-    button.addEventListener('click', function() { setLanguage(button.dataset.lang); });
+    button.addEventListener('click', function() {
+      setLanguage(button.dataset.lang);
+      try { localStorage.setItem('zf_lang', button.dataset.lang); } catch (e) { /* Storage is optional. */ }
+    });
   });
 
   // The base resolves assets and play.html; section links stay on the current document.

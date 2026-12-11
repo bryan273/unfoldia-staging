@@ -7366,7 +7366,7 @@ void main() {
           title="Unfoldia Lab · unfoldialab.com"
         >
           <img src="./brand/unfoldia-prism-mark-64.webp" alt="Unfoldia Lab" class="shs-unfoldia-logo" />
-          <span>Powered by Unfoldia Lab · <span class="shs-unfoldia-domain">unfoldialab.com</span></span>
+          <span>Powered by Unfoldia Lab · unfoldialab.com</span>
         </a>
         <button id="btn-toggle-mute" type="button" class="shs-btn shs-mute-btn">🔊 雅乐 ON</button>
       </div>
@@ -7587,7 +7587,7 @@ void main() {
             rel="noopener noreferrer"
           >
             <img src="./brand/unfoldia-prism-mark-64.webp" alt="Unfoldia Lab" class="shs-unfoldia-logo" />
-            <span>Powered by Unfoldia Lab · <span class="shs-unfoldia-domain">unfoldialab.com</span></span>
+            <span>Powered by Unfoldia Lab · unfoldialab.com</span>
           </a>
         </div>
       </div>
