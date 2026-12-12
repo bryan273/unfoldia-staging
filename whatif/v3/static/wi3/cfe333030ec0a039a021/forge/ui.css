@@ -1,0 +1,180 @@
+.wi3.w5 {
+  --w-edge: clamp(24px, 5vw, 88px);
+  --gold: #f7c96b;
+  --muted: #ced6df;
+  --surface: #232b3d;
+  --ink: #121823;
+  --quiet: #303c52;
+  background: #161c2b;
+  color: #f8f4ee;
+  font: 400 1rem/1.5 var(--ui, system-ui);
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+  padding: env(safe-area-inset-top) var(--w-edge) env(safe-area-inset-bottom);
+  color-scheme: dark;
+}
+.w5,
+.w5 * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.w5 [hidden] {
+  display: none !important;
+}
+.w5 :is(ol, ul, h1, h2, h3, h4, p, figure) {
+  margin: 0;
+  padding: 0;
+}
+.w5 :is(ol, ul) {
+  list-style: none;
+}
+.w5 :is(h1, h2, h3, h4) {
+  font: 700 1.3rem/1.2 var(--display, system-ui);
+  letter-spacing: -0.025em;
+}
+.w5 h1 {
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+.w5 h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+.w5 h4 {
+  font-size: 1rem;
+}
+.w5 :is(button, input, textarea) {
+  color: inherit;
+  font: inherit;
+  min-height: 44px;
+  border: 0;
+}
+.w5 button {
+  min-width: 44px;
+  max-width: 100%;
+  border-radius: 32px;
+  padding: 9px 16px;
+  background: #29354a;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.w5 button:disabled {
+  background: transparent;
+  color: #bbc2d0;
+  cursor: default;
+}
+.w5 button:hover:enabled {
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+.w5
+  button:is(
+    [aria-checked="true"],
+    [aria-pressed="true"],
+    [aria-selected="true"],
+    [aria-current]
+  ) {
+  color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.w5 button.primary {
+  background: #f28e75;
+  color: var(--ink);
+  min-height: 48px;
+  padding: 10px 23px;
+}
+.w5 button.primary:hover {
+  background: var(--gold);
+}
+.w5 :focus-visible {
+  outline: 3px solid #a0e6ff;
+  outline-offset: 3px;
+}
+.w5 :is(header, nav, footer, [role="radiogroup"], .recovery) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.w5 > header {
+  min-height: 68px;
+  gap: 12px;
+  padding-block: 8px;
+}
+.w5 header :is(h1, h2, strong) {
+  flex: 1;
+}
+.w5 :is(small, figcaption, caption) {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.w5 :is(label, figure, dialog[open]) {
+  display: grid;
+  gap: 8px;
+}
+.w5 :is(input, textarea) {
+  width: 100%;
+  background: var(--ink);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: inset 0 -1px #93a2b9;
+  font-size: max(16px, 1rem);
+}
+.w5 textarea {
+  resize: vertical;
+}
+.w5 dialog {
+  position: fixed;
+  width: min(92vw, 630px);
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 28px;
+  margin: auto;
+  border-radius: 24px;
+  border: 1px solid var(--quiet);
+  background: var(--surface);
+  color: #fff4de;
+  gap: 18px;
+}
+.w5 dialog::backdrop {
+  background: #080d17bc;
+}
+.w5 dialog h2 {
+  padding-right: 46px;
+}
+.w5 .dismiss {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+html:has(.w5 dialog[open]) {
+  overflow: hidden;
+}
+.w5 output,
+.w5 .notice {
+  color: #ffdb93;
+}
+.w5 :is(input, button, textarea) {
+  scroll-margin-block: 100px;
+}
+@media (max-width: 1199px) {
+  .wi3.w5 {
+    --w-edge: 32px;
+  }
+}
+@media (max-width: 759px) {
+  .wi3.w5 {
+    --w-edge: 16px;
+  }
+  .w5 > header {
+    gap: 6px;
+    min-height: 56px;
+  }
+  .w5 button {
+    padding: 8px 11px;
+  }
+  .w5 h1 {
+    font-size: 1.2rem;
+  }
+  .w5 > header button {
+    font-size: 0.875rem;
+  }
+}

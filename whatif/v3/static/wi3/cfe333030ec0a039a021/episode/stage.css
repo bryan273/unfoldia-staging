@@ -1,0 +1,597 @@
+.wi3.episode {
+  --gold: #f7c96b;
+  --surface: #232b3d;
+  --glass: linear-gradient(155deg, #1c2331fa, #121823f5);
+  --rim: inset 0 0 0 1px #fff4de40;
+  --frame: 244px;
+  --bottom: max(24px, env(safe-area-inset-bottom));
+  --edge4: 5vw;
+  --clear: 88px;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  isolation: isolate;
+  overflow: clip;
+  background: #161c2b;
+  color: #f8f4ee;
+  font: 400 1rem/1.5 var(--ui, Inter, system-ui, sans-serif);
+}
+.episode[data-genre="historical"] {
+  --dl-accent: #e8ca89;
+}
+.episode[data-genre="romance"] {
+  --dl-accent: #ffaed2;
+}
+.episode[data-genre="scifi"] {
+  --dl-accent: #96def2;
+}
+.episode[data-genre="mystery"] {
+  --dl-accent: #bfc9ec;
+}
+.episode * {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.episode [hidden] {
+  display: none !important;
+}
+.episode :is(h1, h2, h3, p, figure, ol, ul, dd) {
+  margin: 0;
+  padding: 0;
+}
+.episode :is(h1, h2, h3) {
+  font:
+    700 1.18rem/1.25 "Space Grotesk",
+    sans-serif;
+}
+.episode button,
+.episode .hud {
+  font: 600 1rem/1.25 var(--ui, Inter, system-ui, sans-serif);
+  border: 0;
+  border-radius: 99px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 17px;
+  background: var(--glass);
+  box-shadow: var(--rim);
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.episode button:hover,
+.episode button:is([aria-pressed="true"], [aria-checked="true"]) {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.episode button:focus-visible {
+  outline: 3px solid #a0e6ff;
+  outline-offset: -3px;
+}
+.episode button.action {
+  background: var(--gold);
+  color: #121823;
+  min-height: 48px;
+  padding-inline: 24px;
+}
+.episode :is(.environment, .environment picture, .grade, .actors, .cinema) {
+  position: absolute;
+  inset: 0;
+}
+.episode .environment {
+  z-index: 1;
+  overflow: clip;
+}
+.episode .environment picture {
+  opacity: 0;
+  transition: opacity 0.42s;
+}
+.episode .environment picture.lit {
+  opacity: 1;
+}
+.episode:not([data-mode="exploration"]) .lit img {
+  animation: w4-camera 12s ease-out both;
+}
+@keyframes w4-camera {
+  to {
+    transform: scale(1.024) translateX(0.5%);
+  }
+}
+.episode .environment img,
+.episode video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.episode[data-light="dawn"] .grade {
+  background: #ffb38114;
+}
+.episode[data-light="dusk"] .grade {
+  background: #e798a219;
+}
+.episode[data-light="night"] .grade {
+  background: #176fef1f;
+}
+.episode[data-paused] * {
+  animation-play-state: paused !important;
+}
+.wi3.episode .actors {
+  z-index: 2;
+  pointer-events: none;
+  top: var(--clear);
+  bottom: calc(var(--bottom) + var(--frame) + 12px);
+}
+.episode .actors figure {
+  position: absolute;
+  width: auto;
+  bottom: 0;
+  left: 32%;
+  transform: translateX(-50%);
+  height: min(100%, 58dvh);
+  aspect-ratio: 3/4;
+  max-width: 42vw;
+  animation: w4-in 0.13s ease-out;
+}
+.episode .actors img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.episode .actors [data-slot="right"] {
+  left: 68%;
+}
+.episode .actors [data-speaking="false"] {
+  opacity: 0.82;
+  height: 86%;
+}
+.episode[data-shot="close"] .actors [data-speaking="true"],
+.episode .actors figure:only-child {
+  left: 50%;
+  max-width: 46vw;
+}
+@keyframes w4-in {
+  from {
+    opacity: 0.35;
+  }
+}
+.episode .scene-hud {
+  position: absolute;
+  z-index: 3;
+  inset: max(16px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right)) auto
+    max(24px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.episode .scene-hud > button {
+  justify-self: start;
+}
+.episode nav,
+.episode dialog header,
+.episode footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.episode .scene-hud nav {
+  justify-self: end;
+}
+.episode .scene-hud h1 {
+  display: block;
+  cursor: default;
+  text-align: center;
+}
+.episode progress {
+  display: block;
+  height: 3px;
+  width: 100%;
+  margin-top: 4px;
+  accent-color: var(--gold);
+}
+.episode .reader {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--bottom);
+  width: min(1060px, calc(100% - 2 * var(--edge4)));
+  height: var(--frame);
+  padding: 24px 32px;
+  border-radius: 28px;
+  box-shadow:
+    var(--rim),
+    0 8px 24px #090e1938;
+  background: var(--glass);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.episode:is([data-mode="decision"], [data-mode="recap"]) .reader {
+  grid-template-rows: minmax(0, 1fr);
+}
+.episode .passage {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--gold) transparent;
+}
+.episode .passage :is(p, figcaption) {
+  font: 400 clamp(1.125rem, 1.45vw, 1.375rem) / 1.65
+    var(--read, Inter, "Microsoft YaHei", sans-serif);
+  max-width: 62ch;
+  white-space: pre-wrap;
+}
+.episode .passage :is(article, figure, .search) {
+  margin: auto;
+  max-width: 78ch;
+}
+.episode .narration {
+  border-left: 2px solid var(--gold);
+  padding-left: 20px;
+}
+.episode .speech header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+.episode .speaker {
+  font-size: 1.25rem;
+  color: var(--dl-accent, var(--gold));
+  border-bottom: 1px solid var(--gold);
+}
+.episode .speaker:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin-right: 12px;
+}
+.episode .speech .line {
+  font-weight: 500;
+  line-height: 1.52;
+}
+.episode .position,
+.episode .bond {
+  color: #ced6df;
+  font-size: 0.88rem;
+}
+.episode .save-status {
+  position: absolute;
+  right: 18px;
+  top: var(--clear);
+  z-index: 3;
+  background: #121823eb;
+  color: #f8f4ee;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.episode .hotspots {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+}
+.episode .ring {
+  border: 2px solid #fff4de;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: #12182360;
+  animation: w4-ring 1.4s ease;
+}
+.episode .ring:before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--gold);
+}
+@keyframes w4-ring {
+  50% {
+    transform: scale(1.15);
+  }
+}
+.episode .inspect-list {
+  margin-top: 8px;
+  color: var(--gold);
+}
+.episode ol,
+.episode ul {
+  list-style: none;
+}
+.episode .decision ol,
+.episode .looks,
+.episode [role="radiogroup"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.episode .decision h2 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+.episode .option {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  border-radius: 14px;
+  background: #303d53;
+}
+.episode .index {
+  color: var(--gold);
+  font-family: monospace;
+}
+.episode .recap h2 {
+  color: var(--gold);
+}
+.episode .visited {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0;
+}
+.episode .cinema {
+  z-index: 5;
+  background: #121823 center/cover;
+}
+.episode .cinema nav {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 16px);
+  right: 16px;
+}
+.episode .cinema :is(.caption, article) {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  padding: 14px;
+  border-radius: 16px;
+  text-align: center;
+  background: #121823;
+  font-size: 1.15rem;
+}
+.episode .caption:empty {
+  display: none;
+}
+.episode .cinema article button {
+  margin-top: 16px;
+}
+.episode dialog {
+  color: #f8f4ee;
+  background: var(--surface);
+  border: 0;
+  box-shadow:
+    var(--rim),
+    0 24px 72px #09101960;
+  border-radius: 28px;
+  padding: 24px;
+  max-height: 100dvh;
+  max-width: 100%;
+  overscroll-behavior: contain;
+}
+.episode dialog::backdrop {
+  background: #080d17ad;
+}
+.episode .drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  width: 428px;
+}
+.episode .drawer[open],
+.episode :is(.rack, .confirm) {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.episode .drawer li {
+  padding-block: 14px;
+  border-bottom: 1px solid #ffffff30;
+}
+.episode time {
+  margin-right: 12px;
+  color: var(--gold);
+}
+.episode .drawer p {
+  white-space: pre-wrap;
+}
+.episode .drawer img {
+  width: 100%;
+  max-height: 38dvh;
+  object-fit: contain;
+}
+.episode .drawer article img {
+  width: 84px;
+}
+.episode .axes dd {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.episode meter {
+  width: 60%;
+  height: 22px;
+}
+.episode .boutique[open] {
+  width: 1080px;
+  height: min(760px, 90dvh);
+  display: grid;
+  grid-template-columns: 64fr 36fr;
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+}
+.episode .boutique header {
+  grid-column: 1/-1;
+}
+.episode .looks {
+  text-align: center;
+}
+.episode .looks img {
+  height: min(58dvh, 520px);
+  width: 100%;
+  object-fit: contain;
+}
+.episode .rack button {
+  min-height: 56px;
+  border-radius: 16px;
+}
+.episode .confirm {
+  padding: 24px;
+  max-width: 440px;
+}
+@media (max-width: 1199px) {
+  .wi3.episode {
+    --edge4: 32px;
+    --frame: 226px;
+    --bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .episode .reader {
+    padding: 20px 24px;
+  }
+  .episode .drawer {
+    width: 396px;
+  }
+  .episode .boutique[open] {
+    width: 928px;
+  }
+}
+@media (max-width: 759px) {
+  .wi3.episode {
+    --frame: 280px;
+    --bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .wi3.episode[data-mode="decision"] {
+    --frame: 336px;
+  }
+  .episode .scene-hud {
+    inset-inline: 12px;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .episode .scene-hud nav {
+    grid-area: 1/2;
+    gap: 5px;
+  }
+  .episode .scene-hud h1 {
+    grid-area: 2/1/3/-1;
+    justify-self: center;
+    font-size: 16px;
+  }
+  .episode .scene-hud button {
+    font-size: 14px;
+    padding-inline: 11px;
+  }
+  .episode .reader {
+    padding: 18px 16px;
+    width: calc(100% - 24px);
+    border-radius: 22px;
+  }
+  .episode .actors figure[data-speaking="true"] {
+    left: 46%;
+    height: 100%;
+    max-width: 72vw;
+  }
+  .episode .actors figure[data-speaking="false"] {
+    left: auto;
+    right: 12px;
+    top: 0;
+    transform: none;
+    width: 82px;
+    height: 110px;
+    border-radius: 18px;
+    background: #121823c9;
+    overflow: clip;
+  }
+  .episode .speaker {
+    font-size: 1.125rem;
+  }
+  .episode .save-status {
+    right: auto;
+    left: 12px;
+    font-size: 12px;
+  }
+  .episode .decision ol {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .episode .option {
+    min-height: 52px;
+    padding: 8px 12px;
+  }
+  .episode :is(.drawer, .boutique)[open] {
+    margin: auto 0 0;
+    width: 100%;
+    height: 88dvh;
+    padding: 16px;
+    border-radius: 24px 24px 0 0;
+  }
+  .episode .boutique[open] {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 34dvh 1fr;
+    height: 94dvh;
+  }
+  .episode .looks img {
+    height: calc(34dvh - 32px);
+  }
+}
+.episode[data-large="true"] .passage :is(p, figcaption) {
+  font-size: 2.25rem;
+}
+
+.episode:is([data-large="true"], [data-side="true"]) .reader {
+  left: auto;
+  right: 8px;
+  transform: none;
+  top: var(--clear);
+  bottom: 10px;
+  width: 55%;
+  height: auto;
+  padding: 12px;
+  gap: 6px;
+}
+.episode:is([data-large="true"], [data-side="true"]) .actors {
+  right: 56%;
+  bottom: 12px;
+}
+.episode:is([data-large="true"], [data-side="true"])
+  .actors
+  figure[data-speaking="true"] {
+  left: 50%;
+  max-width: 100%;
+  height: 90%;
+}
+.episode:is([data-large="true"], [data-side="true"])
+  .actors
+  figure[data-speaking="false"] {
+  display: none;
+}
+.episode:is([data-large="true"], [data-side="true"]) .save-status {
+  left: 6px;
+  right: auto;
+  max-width: 40%;
+}
+.episode:is([data-large="true"], [data-side="true"]) .decision ol {
+  grid-template-columns: 1fr;
+}
+.episode:is([data-large="true"], [data-side="true"]) footer button {
+  padding-inline: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wi3.episode * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

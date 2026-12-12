@@ -1,0 +1,265 @@
+.w5.forge {
+  --light: #b88952;
+  background:
+    radial-gradient(
+      ellipse at 88% 12%,
+      color-mix(in srgb, var(--light) 20%, transparent),
+      transparent 54%
+    ),
+    #161c2b;
+}
+.w5.forge[data-genre="fantasy"] {
+  --light: #9877aa;
+}
+.w5.forge[data-genre="romance"] {
+  --light: #bc7595;
+}
+.w5.forge[data-genre="scifi"] {
+  --light: #508eac;
+}
+.w5.forge[data-genre="school"] {
+  --light: #64967a;
+}
+.w5.forge[data-genre="mystery"] {
+  --light: #737eaf;
+}
+.w5.forge[data-genre="career"] {
+  --light: #a67f62;
+}
+.w5.forge[data-genre="survival"] {
+  --light: #969755;
+}
+.w5.forge[data-genre="family"] {
+  --light: #ab7569;
+}
+.w5.forge[data-genre="slice_of_life"] {
+  --light: #76a4a3;
+}
+.w5.forge > header h1 {
+  text-align: center;
+}
+.w5 .steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(760px, 100%);
+  margin: 12px auto 32px;
+}
+.w5 .steps button {
+  width: 100%;
+  border-radius: 0;
+  border-bottom: 2px solid #526178;
+  background: none;
+  min-height: 52px;
+}
+.w5 .steps button[aria-current] {
+  box-shadow: none;
+  border-color: var(--gold);
+}
+.w5 .forge-step {
+  max-width: 1240px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px 40px;
+}
+.w5 .workbench,
+.w5 .proof,
+.w5 .folio,
+.w5 .cast,
+.w5 .revise {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.w5 .proof {
+  padding: 20px 28px;
+  border-left: 1px solid #f6dca369;
+}
+.w5 .folio {
+  background: #fff4de;
+  color: #303342;
+  padding: 28px;
+  border-radius: 6px 24px 24px 6px;
+  box-shadow: inset 5px 0 #e8ca89;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+.w5 .folio .premise {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.w5 .acts {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+.w5 .version {
+  color: var(--gold);
+}
+.w5 .diff {
+  display: grid;
+  gap: 6px;
+}
+.w5 del {
+  color: #ffb7ac;
+}
+.w5 ins {
+  color: #a7e5c7;
+}
+.w5 .idea textarea {
+  min-height: 144px;
+  font-size: 1.125rem;
+}
+.w5 .consent {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+}
+.w5 .consent input {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  flex: none;
+  accent-color: var(--gold);
+  box-shadow: none;
+}
+.w5 .forge-step footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  grid-column: 1/-1;
+  min-height: 76px;
+  background: #161c2bfa;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid #526178;
+}
+.w5 footer output {
+  flex: 1;
+}
+.w5.forge picture {
+  display: block;
+  aspect-ratio: 3/4;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.w5.forge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+.w5 .proof picture {
+  width: 100%;
+  max-height: 430px;
+  aspect-ratio: 1/1;
+}
+.w5 .genre-rail {
+  overflow: auto;
+  scroll-snap-type: x proximity;
+  flex-wrap: nowrap;
+  padding: 6px;
+}
+.w5 .genre-rail button {
+  display: block;
+  flex: 0 0 110px;
+  padding: 4px 4px 9px;
+  border-radius: 18px;
+  scroll-snap-align: start;
+  background: none;
+  text-transform: capitalize;
+}
+.w5 .genre-rail picture {
+  margin-bottom: 8px;
+}
+.w5 .portraits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.w5 .portraits button {
+  display: block;
+  padding: 6px;
+  border-radius: 18px;
+}
+.w5 .concept {
+  display: grid;
+  align-content: center;
+  aspect-ratio: 3/4;
+  padding: 8px;
+  color: #fff4de;
+  font-weight: 400;
+  border-radius: 14px;
+  background: #192233;
+  border-bottom: 2px solid var(--gold);
+  margin-bottom: 6px;
+}
+.w5 .mood button {
+  border-left: 5px solid #e8ca89;
+}
+.w5 .mood button:nth-child(2) {
+  border-color: #96def2;
+}
+.w5 .mood button:nth-child(3) {
+  border-color: #f28e75;
+}
+.w5 .mood button:nth-child(4) {
+  border-color: #a7e5c7;
+}
+@media (max-width: 1199px) {
+  .w5 .forge-step {
+    grid-template-columns: 3fr 2fr;
+    column-gap: 24px;
+  }
+  .w5 .genre-rail button {
+    flex-basis: 96px;
+  }
+  .w5 .idea textarea {
+    min-height: 128px;
+  }
+  .w5 .folio {
+    padding: 20px;
+  }
+}
+@media (max-width: 759px) {
+  .w5 .forge-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .w5 .proof {
+    border: 0;
+    padding: 0;
+  }
+  .w5 .steps {
+    margin: 4px auto 20px;
+  }
+  .w5 .steps button {
+    font-size: 0.875rem;
+    padding: 6px 2px;
+  }
+  .w5 .genre-rail button {
+    flex-basis: 88px;
+  }
+  .w5 .idea textarea {
+    min-height: 112px;
+  }
+  .w5 .portraits {
+    grid-template-columns: 1fr 1fr;
+  }
+  .w5 .folio {
+    padding: 16px;
+  }
+  .w5 .proof figure {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .w5 .proof picture {
+    width: 92px;
+  }
+  .w5 .forge-step footer {
+    min-height: 68px;
+  }
+  .w5 .forge-step footer output:not(:empty) {
+    order: -1;
+    flex-basis: 100%;
+  }
+}

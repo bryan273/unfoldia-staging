@@ -1,0 +1,118 @@
+/* What If? V2 - Design System Tokens
+ * Driven by attributes on <html> (set by worlds-v2.js) or on any container:
+ *   data-world="hub | w1 | w2"
+ *   data-timeline="past | present | future"           (World 01)
+ *   data-story-genre="school | romance | historical | fantasy | scifi | lifestyle"   (World 02 stories)
+ * Shared across every world: typography, spacing, radii, motion, focus ring.
+ * Each world/timeline/genre overrides only color, light, material and atmosphere tokens.
+ */
+
+:root {
+  /* ---- Typography (shared) ---- */
+  --w2-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --w2-font-body: "Inter", "Be Vietnam Pro", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Malgun Gothic", system-ui, sans-serif;
+  --w2-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- Spacing / radii / elevation (shared) ---- */
+  --w2-s1: 4px; --w2-s2: 8px; --w2-s3: 12px; --w2-s4: 16px; --w2-s5: 24px; --w2-s6: 32px; --w2-s7: 48px; --w2-s8: 72px;
+  --w2-r-sm: 10px; --w2-r-md: 16px; --w2-r-lg: 24px; --w2-r-xl: 32px; --w2-r-pill: 999px;
+  --w2-shadow-1: 0 2px 10px rgba(52, 44, 70, .08);
+  --w2-shadow-2: 0 12px 34px rgba(52, 44, 70, .14);
+  --w2-shadow-glow: 0 0 0 1px rgba(255, 255, 255, .5) inset, 0 18px 50px rgba(52, 44, 70, .18);
+  --w2-top: 58px;
+
+  /* ---- Motion (shared) ---- */
+  --w2-ease: cubic-bezier(.22, .8, .24, 1);
+  --w2-dur-1: .16s; --w2-dur-2: .32s; --w2-dur-3: .6s;
+
+  /* ---- World 01 PAST: Memory in Bloom ---- */
+  --past-peach: #F3B9A9; --past-butter: #F5D77E; --past-rose: #E9A9B8; --past-aqua: #91C7BE; --past-ivory: #FFF0D9; --past-caramel: #C49A83;
+  --past-ink: #6B4636;        /* 7.33:1 on --past-ivory */
+  /* ---- World 01 PRESENT: Vivid Reality ---- */
+  --present-coral: #F28E78; --present-cobalt: #477CC6; --present-lime: #A9C96B; --present-aqua: #66C6C2; --present-ivory: #F5E8CE; --present-teal: #344A55;
+  --present-ink: #2C3E47;     /* 9.18:1 on --present-ivory */
+  /* ---- World 01 FUTURE: Beyond the Horizon ---- */
+  --future-blue: #6F91DB; --future-lavender: #A99BE8; --future-cyan: #77D5DE; --future-lilac: #D8C8F1; --future-gold: #F4D59D; --future-pearl: #F4EFFF;
+  --future-ink: #33366B;      /* 9.91:1 on --future-pearl */
+  /* ---- World 02 DREAMLIFE master identity ---- */
+  --dl-yellow: #F7C96B; --dl-coral: #F28E75; --dl-jade: #83B8A5; --dl-sky: #789ACB; --dl-cloud: #F5E8CE; --dl-berry: #A94F70; --dl-plum: #453B61;
+  --dl-ink: #2E2742;          /* 11.66:1 on --dl-cloud */
+
+  /* ---- Active semantic tokens (defaults = hub) ---- */
+  --w-bg: #FFF8F1;
+  --w-surface: rgba(255, 255, 255, .78);
+  --w-surface-solid: #FFFFFF;
+  --w-ink: #2E2742;
+  --w-ink-2: #5A5170;
+  --w-line: rgba(69, 59, 97, .14);
+  --w-accent: #F28E75;
+  --w-accent-2: #789ACB;
+  --w-accent-ink: #8E3F25;    /* text-safe accent on light surfaces */
+  --w-on-accent: #2E2742;
+  --w-glow: rgba(247, 201, 107, .45);
+  --w-sky: linear-gradient(180deg, #BFD4F5 0%, #F9DCE4 52%, #FFF1DC 100%);
+  --w-material: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.6));
+  --w-light: radial-gradient(circle at 20% 10%, rgba(255, 233, 184, .6), transparent 55%);
+}
+
+[data-world="hub"] {
+  --w-accent: #F28E75; --w-accent-2: #789ACB; --w-accent-ink: #8E3F25;
+  --w-sky: linear-gradient(180deg, #9FBFF0 0%, #F8D9D2 50%, #FFF1DC 100%);
+}
+
+/* ---- World 01: shared base, timeline overrides ---- */
+[data-world="w1"], [data-timeline] {
+  --w-surface: rgba(255, 255, 255, .8);
+}
+[data-timeline="past"] {
+  --w-bg: var(--past-ivory); --w-ink: var(--past-ink); --w-ink-2: #8A6453; --w-line: rgba(196, 154, 131, .3);
+  --w-accent: var(--past-peach); --w-accent-2: var(--past-aqua); --w-accent-ink: #9A4E37; --w-on-accent: #4A2C20;
+  --w-glow: rgba(245, 215, 126, .55);
+  --w-sky: linear-gradient(180deg, #F3B9A9 0%, #F5D77E 55%, #FFF0D9 100%);
+  --w-material: linear-gradient(140deg, rgba(255, 240, 217, .9), rgba(233, 169, 184, .35)); /* frosted glass + satin */
+  --w-light: radial-gradient(circle at 12% 8%, rgba(255, 196, 140, .55), transparent 50%), radial-gradient(circle at 90% 20%, rgba(245, 215, 126, .4), transparent 45%);
+}
+[data-timeline="present"] {
+  --w-bg: var(--present-ivory); --w-ink: var(--present-ink); --w-ink-2: #4E6470; --w-line: rgba(52, 74, 85, .16);
+  --w-accent: var(--present-coral); --w-accent-2: var(--present-cobalt); --w-accent-ink: #2F5FA5; --w-on-accent: #2C1E1A;
+  --w-glow: rgba(102, 198, 194, .45);
+  --w-sky: linear-gradient(180deg, #477CC6 0%, #66C6C2 55%, #F5E8CE 100%);
+  --w-material: linear-gradient(140deg, rgba(255, 255, 255, .95), rgba(169, 201, 107, .22)); /* glossy ceramic */
+  --w-light: radial-gradient(circle at 80% 0%, rgba(255, 255, 255, .7), transparent 50%);
+}
+[data-timeline="future"] {
+  --w-bg: var(--future-pearl); --w-ink: var(--future-ink); --w-ink-2: #5B5E93; --w-line: rgba(111, 145, 219, .22);
+  --w-accent: var(--future-lavender); --w-accent-2: var(--future-cyan); --w-accent-ink: #4B4BA6; --w-on-accent: #24264F;
+  --w-glow: rgba(244, 213, 157, .5);
+  --w-sky: linear-gradient(180deg, #6F91DB 0%, #A99BE8 50%, #F4EFFF 100%);
+  --w-material: linear-gradient(140deg, rgba(244, 239, 255, .9), rgba(119, 213, 222, .25)); /* holographic glass */
+  --w-light: radial-gradient(ellipse at 50% 100%, rgba(244, 213, 157, .5), transparent 60%);
+}
+
+/* ---- World 02: Dreamlife master identity ---- */
+[data-world="w2"] {
+  --w-bg: #FFF7EC; --w-ink: var(--dl-ink); --w-ink-2: #5E557A; --w-line: rgba(69, 59, 97, .16);
+  --w-accent: var(--dl-coral); --w-accent-2: var(--dl-sky); --w-accent-ink: #8C3B50; --w-on-accent: #2E2742;
+  --w-glow: rgba(247, 201, 107, .5);
+  --w-sky: linear-gradient(180deg, #7F9FE0 0%, #F2C9D8 50%, #FFE9CF 100%);
+  --w-material: linear-gradient(140deg, rgba(255, 255, 255, .88), rgba(247, 201, 107, .18));
+}
+
+/* ---- World 02 per-story genres (override only atmosphere; HUD identity stays Dreamlife) ---- */
+[data-story-genre="school"] { --story-accent: #F28E75; --story-glow: #FFE1D6; --story-sky: linear-gradient(180deg, #BFE3FA, #FFE7EE 55%, #FFF6E8); }
+[data-story-genre="romance"] { --story-accent: #A94F70; --story-glow: #FFD9C9; --story-sky: linear-gradient(180deg, #F6B4A0, #F9CDBE 55%, #FCE6D4); }
+[data-story-genre="historical"] { --story-accent: #2E7D6B; --story-glow: #F4E3B8; --story-sky: linear-gradient(180deg, #F5D9A8, #F8E8C8 55%, #E9F1E4); }
+[data-story-genre="fantasy"] { --story-accent: #6F5BC2; --story-glow: #D8F3EA; --story-sky: linear-gradient(180deg, #9FB8F5, #C9B8F2 55%, #F3E8FF); }
+[data-story-genre="scifi"] { --story-accent: #2FA6B8; --story-glow: #DDF8FB; --story-sky: linear-gradient(180deg, #A9C6F2, #CFE6F7 55%, #F1F5FF); }
+[data-story-genre="lifestyle"] { --story-accent: #C47A3A; --story-glow: #FFE7C4; --story-sky: linear-gradient(180deg, #F7B98A, #FBD7A8 55%, #FFF1DC); }
+
+/* ---- Accessibility & motion safeguards ---- */
+:where(.w2-hub, .w1-page, .dl-root, .w2-doors, .w2-store) :focus-visible {
+  outline: 3px solid var(--w-accent-2);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --w2-dur-1: 0s; --w2-dur-2: 0s; --w2-dur-3: 0s; }
+  .w2-hub *, .w1-page *, .dl-root *, .w2-doors * { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+}

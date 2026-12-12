@@ -1,0 +1,361 @@
+import { check, reduceEpisode, validateRevision } from "./reducer.js";
+import { getStory, normalizePreferences } from "../catalogue/packages.js";
+
+export const fields = {
+  begin: ["portraitId", "name", "prefs"],
+  advance: ["offset"],
+  inspect: ["id"],
+  choose: ["id"],
+  equip: ["sku"],
+  confirmPurchase: ["sku", "priceVersion"],
+  complete: [],
+  pause: [],
+  fork: ["fromSeq"],
+  archive: ["confirm"],
+  deleteSession: ["confirm"],
+  updatePreferences: ["prefs"],
+};
+export const canonical = (x) =>
+  JSON.stringify(x, (_, v) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(
+          Object.keys(v)
+            .sort()
+            .map((k) => [k, v[k]]),
+        )
+      : v,
+  );
+export function empty(owner) {
+  return {
+    schema: 1,
+    owner,
+    revision: 0,
+    cursor: 0,
+    profile: { preferences: normalizePreferences(), overrides: {} },
+    runs: [],
+    active: {},
+    packages: [],
+    events: [],
+    unlocked: {},
+    unlocks: [],
+    days: {},
+    owned: [],
+    ledger: [],
+    balance: null,
+    tombstones: [],
+  };
+}
+export function calendar(d, zone, now) {
+  let fmt;
+  try {
+    fmt = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: d.zone || zone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+  } catch {
+    check(false, "zone");
+  }
+  d.zone = fmt.resolvedOptions().timeZone;
+  const today = fmt.format(now);
+  let low = now,
+    high = now + 36 * 3600000;
+  while (high - low > 1) {
+    const mid = Math.floor((low + high) / 2);
+    if (fmt.format(mid) === today) low = mid;
+    else high = mid;
+  }
+  d.resetAt = new Date(high).toISOString();
+  d.remaining = 3 - (d.days[today]?.ids.length || 0);
+  return today;
+}
+function shape(o, keys) {
+  check(
+    o &&
+      typeof o === "object" &&
+      !Array.isArray(o) &&
+      Object.keys(o).every((k) => keys.includes(k)),
+    "fields",
+    400,
+  );
+}
+export function validateCommand(q) {
+  shape(q, [
+    "action",
+    "commandId",
+    "runId",
+    "storyId",
+    "packageVersion",
+    "expectedRevision",
+    "chapterId",
+    "sceneId",
+    "beatId",
+    "value",
+    "zone",
+  ]);
+  check(
+    typeof q.commandId === "string" &&
+      /^[\w-]{1,100}$/.test(q.commandId) &&
+      typeof q.action === "string" &&
+      Object.hasOwn(fields, q.action) &&
+      Number.isSafeInteger(q.expectedRevision),
+    "command",
+    400,
+  );
+  shape(q.value, fields[q.action]);
+  if (q.zone != null)
+    check(
+      typeof q.zone === "string" &&
+        /^[A-Za-z][A-Za-z0-9_+/-]{0,79}$/.test(q.zone),
+      "zone",
+    );
+  if (q.action === "advance" && q.value.offset !== undefined)
+    check(Number.isSafeInteger(q.value.offset), "offset");
+  check(
+    q.storyId == null ||
+      (typeof q.storyId === "string" &&
+        /^[\w-]+$/.test(q.storyId) &&
+        !(q.storyId in Object.prototype)),
+    "story",
+  );
+  if (q.action === "begin" || q.action === "updatePreferences") {
+    shape(q.value.prefs || {}, Object.keys(normalizePreferences()));
+    check(
+      q.value.name == null ||
+        (typeof q.value.name === "string" && q.value.name.length <= 500),
+      "name",
+    );
+  }
+}
+export function storyFor(d, id, version) {
+  const p = getStory(id, version, { id: d.owner, packages: d.packages });
+  check(p && p.packageVersion === version, "missing", 404);
+  return validateRevision(p);
+}
+export function promote(d, record) {
+  check(
+    record?.owner === d.owner &&
+      record.visibility === "private" &&
+      record.status === "published",
+    "private",
+    403,
+  );
+  validateRevision(record);
+  check(
+    !d.packages.some(
+      (x) => x.id === record.id && x.packageVersion === record.packageVersion,
+    ),
+    "immutable",
+    409,
+  );
+  d.packages.push(structuredClone(record));
+  d.cursor = ++d.revision;
+}
+// Only the host supplies clock, UUID, approved package readiness and pricing.
+export function execute(d, q, { now, uuid, pricing, frameReady }) {
+  validateCommand(q);
+  const { action, storyId: id, packageVersion, chapterId, value: v } = q;
+  check(q.expectedRevision === d.revision, "stale", 409);
+  const date = calendar(d, q.zone, now),
+    time = new Date(now).toISOString();
+  let run = d.runs.find((x) => x.runId === q.runId),
+    receiptId;
+  const append = (p, prev, cmd) => {
+    const { event, state } = reduceEpisode(p, prev, cmd);
+    const next = { ...state, lastSaved: time };
+    d.events.push({
+      ...event,
+      time,
+      stateDigest: checksum(state),
+      previousRevision: d.revision,
+      offset: cmd.value.offset,
+      sku: cmd.value.sku,
+    });
+    d.runs = d.runs.filter((x) => x.runId !== next.runId);
+    d.runs.unshift(next);
+    return next;
+  };
+  if (action === "updatePreferences") {
+    const prefs = normalizePreferences(v.prefs);
+    if (id) {
+      check(
+        getStory(id, null, { id: d.owner, packages: d.packages }),
+        "missing",
+        404,
+      );
+      d.profile.overrides[id] = prefs;
+    } else d.profile.preferences = prefs;
+    for (const x of [...d.runs])
+      if (x.status === "active" && (!id || x.storyId === id)) {
+        append(storyFor(d, x.storyId, x.packageVersion), x, {
+          ...q,
+          commandId: q.commandId + "-" + x.runId,
+          value: { prefs },
+        });
+      }
+    run = null;
+  } else if (action === "deleteSession") {
+    check(run && run.storyId === id, "missing", 404);
+    check(v.confirm === true, "confirm");
+    d.runs = d.runs.filter((x) => x !== run);
+    d.events = d.events.filter((x) => x.runId !== q.runId);
+    if (d.active[id] === q.runId) delete d.active[id];
+    d.tombstones.push({ runId: q.runId, time });
+    run = null;
+  } else {
+    const p = storyFor(d, id, packageVersion);
+    if (action === "begin") {
+      const c = p.chapters.find((x) => x.chapterId === chapterId);
+      check(c && frameReady?.(p, c), "frame");
+      check(
+        p.chapters
+          .filter((x) => x.order < c.order)
+          .every((x) =>
+            d.runs.some(
+              (r) => r.storyId === id && r.completed.includes(x.chapterId),
+            ),
+          ),
+        "prerequisite",
+      );
+      check(!q.runId, "run");
+      const bank = (d.unlocked[id] ??= []);
+      if (!bank.includes(chapterId)) {
+        if (!d.remaining)
+          throw Object.assign(new Error("exhausted"), {
+            status: 429,
+            code: "exhausted",
+            resetAt: d.resetAt,
+          });
+        const day = (d.days[date] ??= {
+          zone: d.zone,
+          limit: 3,
+          policy: 1,
+          ids: [],
+        });
+        day.ids.push([id, chapterId]);
+        bank.push(chapterId);
+        d.remaining--;
+        d.unlocks.push({
+          storyId: id,
+          chapterId,
+          date,
+          zone: d.zone,
+          eventId: q.commandId,
+          time,
+        });
+      }
+      run = append(p, null, { ...q, runId: uuid() });
+    } else {
+      check(run && run.storyId === id, "missing", 404);
+      check(
+        run.packageVersion === packageVersion &&
+          run.chapterId === chapterId &&
+          run.sceneId === q.sceneId &&
+          run.beatId === q.beatId,
+        "stale",
+        409,
+      );
+      if (action === "archive") check(v.confirm === true, "confirm");
+      if (action === "equip" || action === "confirmPurchase") {
+        const item = p.chapters
+          .find((c) => c.chapterId === chapterId)
+          .scenes.find((x) => x.sceneId === run.sceneId)
+          ?.wardrobeOptions?.find((x) => x.id === v.sku);
+        check(id === "sample_gala" && item, "wardrobe");
+        const owned = d.owned.includes(item.id);
+        if (action === "equip")
+          check(!item.cost || (pricing && owned), "unowned", 403);
+        else {
+          check(pricing && item.cost > 0, "disabled", 403);
+          check(!owned, "owned", 409);
+          check(v.priceVersion === pricing.version, "reprice", 409);
+          const cost = pricing.prices[item.id];
+          check(
+            Number.isSafeInteger(cost) && cost > 0 && d.balance >= cost,
+            "insufficient",
+          );
+          receiptId = uuid();
+          d.ledger.push({
+            receiptId,
+            storyId: id,
+            sku: item.id,
+            amount: -cost,
+            before: d.balance,
+            after: d.balance - cost,
+            currency: "Coin",
+            priceVersion: pricing.version,
+            reason: "cosmetic",
+            time,
+          });
+          d.balance -= cost;
+          d.owned.push(item.id);
+        }
+      }
+      if (action === "fork" && v.fromSeq != null && v.fromSeq !== run.seq) {
+        // Replay only transitions from this owner's immutable event stream.
+        const rows = d.events.filter(
+          (e) => e.runId === run.runId && e.seq <= v.fromSeq,
+        );
+        check(
+          Number.isSafeInteger(v.fromSeq) &&
+            rows.length === v.fromSeq &&
+            rows[0]?.action === "begin",
+          "checkpoint",
+        );
+        let saved = null;
+        for (const e of rows) {
+          const ignored = [
+            "confirmPurchase",
+            "equip",
+            "updatePreferences",
+            "archive",
+          ].includes(e.action);
+          saved = reduceEpisode(p, saved, {
+            action: ignored ? "pause" : e.action,
+            commandId: e.eventId,
+            runId: run.runId,
+            chapterId: run.chapterId,
+            value:
+              e.action === "begin"
+                ? {
+                    portraitId: run.portraitId,
+                    name: run.name,
+                    prefs: run.prefs,
+                  }
+                : { id: e.id, offset: e.offset },
+          }).state;
+        }
+        run = { ...saved, routes: run.routes, outfit: run.outfit };
+      }
+      run = append(p, run, {
+        ...q,
+        newRunId: action === "fork" ? uuid() : undefined,
+      });
+    }
+    if (action === "archive") {
+      if (d.active[id] === run.runId) delete d.active[id];
+    } else d.active[id] = run.runId;
+  }
+  d.cursor = ++d.revision;
+  return {
+    revision: d.revision,
+    cursor: d.cursor,
+    checkpoint: run || null,
+    runId: run?.runId,
+    remaining: d.remaining,
+    resetAt: d.resetAt,
+    balance: d.balance,
+    owned: [...d.owned],
+    receiptId,
+  };
+}
+
+// Detect accidental corruption synchronously inside the IDB transaction.
+// The service independently computes SHA-256. This checksum grants no authority.
+export function checksum(value) {
+  let h = 2166136261;
+  for (const c of canonical(value))
+    h = Math.imul(h ^ c.codePointAt(0), 16777619);
+  return (h >>> 0).toString(16);
+}

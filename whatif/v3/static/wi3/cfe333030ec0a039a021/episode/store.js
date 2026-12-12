@@ -1,0 +1,598 @@
+import {
+  calendar,
+  checksum,
+  canonical,
+  empty,
+  execute,
+  fields,
+  promote,
+  storyFor,
+} from "./commands.js";
+import { check, freeze, reduceEpisode } from "./reducer.js";
+import { firstFrame } from "./media.js";
+
+const tables =
+  "profile packages runs active events unlocks days ledger owned bibles jobs assets outbox meta".split(
+    " ",
+  );
+const uuid = () => crypto.randomUUID();
+function database() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("wi3", 1);
+    req.onupgradeneeded = () =>
+      tables.forEach((t) => req.result.createObjectStore(t));
+    req.onerror = req.onblocked = () => reject(Error("storage"));
+    req.onsuccess = () => resolve(req.result);
+  });
+}
+// All reads and writes inside the callback are synchronous. Resolve only on commit.
+function transaction(db, key, work, signal) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(tables, "readwrite"),
+      store = (t) => tx.objectStore(t);
+    const req = store("meta").get(key),
+      backup = store("meta").get([...key, "verified"]);
+    let result, error;
+    const abort = () => {
+      try {
+        tx.abort();
+      } catch {}
+    };
+    signal?.addEventListener("abort", abort, { once: true });
+    const end = () => signal?.removeEventListener("abort", abort);
+    backup.onsuccess = () => {
+      try {
+        check(!signal?.aborted, "session", 401);
+        let value = req.result;
+        if (value?.checksum && value.checksum !== checksum(value.data)) {
+          const copy = backup.result;
+          check(
+            copy?.checksum && copy.checksum === checksum(copy.data),
+            "corrupt",
+          );
+          store("meta").put({ at: Date.now(), checksum: value.checksum }, [
+            ...key,
+            "quarantine",
+          ]);
+          value = copy;
+          store("meta").put(copy, key);
+        }
+        result = work(value, store);
+      } catch (e) {
+        error = e;
+        abort();
+      }
+    };
+    tx.oncomplete = () => {
+      end();
+      resolve(result);
+    };
+    tx.onabort = () => {
+      end();
+      reject(error || Error("storage"));
+    };
+  });
+}
+export async function guestOwner() {
+  const db = await database();
+  try {
+    return await transaction(db, ["origin", "guest"], (id, s) => {
+      if (!id) {
+        id = "g:" + uuid();
+        s("meta").put(id, ["origin", "guest"]);
+      }
+      return id;
+    });
+  } finally {
+    db.close();
+  }
+}
+function mirror(s, k, d, old) {
+  const put = (t, x, ...id) => s(t).put(x, k.concat(id));
+  put("profile", d.profile);
+  for (const r of old?.runs || [])
+    if (!d.runs.some((x) => x.runId === r.runId)) {
+      s("runs").delete(k.concat(r.storyId, r.runId));
+      for (const e of old.events.filter((x) => x.runId === r.runId))
+        s("events").delete(k.concat(e.runId, e.seq));
+    }
+  for (const id of Object.keys(old?.active || {}))
+    if (!d.active[id]) s("active").delete(k.concat(id));
+  for (const sku of old?.owned || [])
+    if (!d.owned.includes(sku)) s("owned").delete(k.concat("sample_gala", sku));
+  for (const r of d.runs) put("runs", r, r.storyId, r.runId);
+  for (const p of d.packages) put("packages", p, p.id, p.packageVersion);
+  for (const t of ["days", "active"])
+    for (const [id, x] of Object.entries(d[t])) put(t, x, id);
+  for (const e of d.events) put("events", e, e.runId, e.seq);
+  for (const x of d.unlocks) put("unlocks", x, x.storyId, x.chapterId);
+  for (const x of d.ledger) put("ledger", x, x.receiptId);
+  for (const sku of d.owned) put("owned", sku, "sample_gala", sku);
+}
+const hash = async (x) =>
+  Array.from(
+    new Uint8Array(
+      await crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(canonical(x)),
+      ),
+    ),
+    (v) => v.toString(16).padStart(2, "0"),
+  ).join("");
+export function openStore(identity, config) {
+  const { mode, media, commandBase } = config;
+  const me = identity.snapshot(),
+    owner = me.owner || me.id,
+    local = mode === "device";
+  const zone = config.zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  check(local || mode === "service", "mode");
+  const loopback =
+    location.hostname === "127.0.0.1" &&
+    /^http:\/\/127\.0\.0\.1:\d+$/.test(commandBase);
+  // No production host has been provisioned. Never send a live session to a fixture.
+  if (!local)
+    check(
+      loopback &&
+        config.fixtureSession &&
+        me.verified &&
+        owner.startsWith("u:"),
+      "unprovisioned",
+      503,
+    );
+  const token = () =>
+    !local ? config.fixtureSession() : window.UnfoldiaAccountV2?.getToken();
+  const initial = token();
+  const ns =
+    location.hostname === "staging.unfoldialab.com"
+      ? "stage"
+      : location.hostname === "unfoldialab.com"
+        ? "prod"
+        : new URL(".", document.baseURI).href;
+  const k = [ns, owner, local ? "device" : commandBase];
+  const abort = new AbortController(),
+    { signal } = abort;
+  const listeners = new Set(),
+    channel =
+      typeof BroadcastChannel === "function"
+        ? new BroadcastChannel("wi3")
+        : null;
+  let view, db, timer, off;
+  function emit() {
+    for (const fn of listeners) fn(view);
+  }
+  function close() {
+    if (signal.aborted) return;
+    view = null;
+    abort.abort();
+    db?.close();
+    channel?.close();
+    clearTimeout(timer);
+    off?.();
+    emit();
+    listeners.clear();
+  }
+  function guard() {
+    const x = identity.snapshot();
+    check(
+      !signal.aborted &&
+        owner === (x.owner || x.id) &&
+        me.epoch === x.epoch &&
+        token() === initial &&
+        !x.pending &&
+        (owner.startsWith("g:")
+          ? local
+          : owner.startsWith("u:") && x.verified === true && initial),
+      "session",
+      401,
+    );
+  }
+  const ready = (async () => {
+    guard();
+    if (owner.startsWith("g:"))
+      check((await guestOwner()) === owner, "guest", 401);
+    guard();
+    db = await database();
+    if (signal.aborted) db.close();
+    guard();
+  })();
+  ready.catch(() => {});
+  const tx = async (fn) => {
+    await ready;
+    guard();
+    const out = await transaction(
+      db,
+      k,
+      (box, s) => {
+        guard();
+        box ??= { data: empty(owner), pending: [], acks: [] };
+        check(box.data.owner === owner, "partition", 403);
+        const save = (d = box.data) => {
+          if (d.owner !== owner || d.cursor < box.data.cursor)
+            check(false, "stale", 409);
+          mirror(s, k, d, box.data);
+          box.data = d;
+          box.checksum = checksum(d);
+          s("meta").put(box, k);
+          s("meta").put(box, k.concat("verified"));
+        };
+        return fn(box, s, save);
+      },
+      signal,
+    );
+    guard();
+    return out;
+  };
+  function publish(data, pending, offline = false) {
+    guard();
+    if (view && view.cursor > data.cursor) return view;
+    const looks = {};
+    for (const r of data.runs)
+      looks[r.storyId] ??= { portraitId: r.portraitId, name: r.name };
+    view = freeze({
+      ...data,
+      runs: data.runs.map((r) => ({
+        ...r,
+        availableActions: [
+          "history",
+          "fork",
+          "restart",
+          "archive",
+          "export",
+          "delete",
+        ],
+      })),
+      looks,
+      mode,
+      pending: pending.length,
+      offline,
+    });
+    clearTimeout(timer);
+    const delay = Date.parse(data.resetAt) - Date.now();
+    if (delay > 0) timer = setTimeout(refresh, delay + 100);
+    return view;
+  }
+  async function request(path, q) {
+    guard();
+    const res = await fetch(commandBase + path, {
+      method: q ? "POST" : "GET",
+      body: q ? JSON.stringify(q) : undefined,
+      headers: {
+        "x-session": token(),
+        ...(q ? { "Content-Type": "application/json" } : {}),
+      },
+      cache: "no-store",
+      credentials: "omit",
+      redirect: "error",
+      signal: AbortSignal.any([
+        signal,
+        AbortSignal.timeout(config.timeout || 12000),
+      ]),
+    });
+    guard();
+    const json = await res.json();
+    guard();
+    check(res.ok, json.error || "service", res.status);
+    check(
+      Number.isSafeInteger(json.cursor) &&
+        json.revision === json.cursor &&
+        (!q
+          ? json.owner === owner && Array.isArray(json.runs)
+          : Object.hasOwn(json, "checkpoint")),
+      "response",
+      503,
+    );
+    return json;
+  }
+  async function read() {
+    if (local || !navigator.onLine)
+      return tx(({ data, pending }) => {
+        if (local) calendar(data, zone, Date.now());
+        return { data, pending };
+      }).then((x) => publish(x.data, x.pending, !local));
+    const d = await request(
+      "/snapshot?after=" +
+        (view?.cursor || 0) +
+        "&zone=" +
+        encodeURIComponent(zone),
+    );
+    const pending = await tx((b, s, save) => {
+      save(d);
+      return b.pending;
+    });
+    return publish(d, pending);
+  }
+  function notify() {
+    channel?.postMessage({ revision: view.revision });
+    emit();
+  }
+  async function refresh() {
+    try {
+      const before = view;
+      await read();
+      if (
+        view.revision !== before?.revision ||
+        view.resetAt !== before?.resetAt ||
+        view.offline !== before?.offline
+      )
+        emit();
+    } catch (e) {
+      if (e.status === 401) close();
+    }
+  }
+  function remember(b, s, q, digest, result) {
+    if (q.action === "deleteSession")
+      for (const x of b.acks)
+        if (x.result?.runId === q.runId) {
+          delete x.result;
+          x.deleted = true;
+        }
+    b.acks.push({ id: q.commandId, digest, result });
+    b.pending = b.pending.filter((x) => x.q.commandId !== q.commandId);
+    s("outbox").delete(k.concat(q.commandId));
+  }
+  async function transmit({ q, digest }) {
+    let result;
+    try {
+      result = await request("/commands", q);
+    } catch (e) {
+      if (e.status === 401) close();
+      else if ([400, 403, 404, 409, 422, 429].includes(e.status)) {
+        await tx((b, s, save) => {
+          b.pending = b.pending.filter((x) => x.q.commandId !== q.commandId);
+          s("outbox").delete(k.concat(q.commandId));
+          save();
+        });
+        await refresh();
+      }
+      throw e;
+    }
+    const d = await request(
+      "/snapshot?after=" + result.cursor + "&zone=" + encodeURIComponent(zone),
+    );
+    check(d.cursor >= result.cursor, "stale", 409);
+    const pending = await tx((b, s, save) => {
+      if (!b.acks.some((x) => x.id === q.commandId))
+        remember(b, s, q, digest, result);
+      save(d);
+      return b.pending;
+    });
+    publish(d, pending);
+    notify();
+    return freeze(result);
+  }
+  async function resume() {
+    await read();
+    const pending = await tx((b) => b.pending);
+    for (const intent of pending) await transmit(intent);
+    return view;
+  }
+  async function command(action, input = {}) {
+    try {
+      guard();
+      const data = view || (await read());
+      const commandId = input.commandId || uuid();
+      const digest = await hash({ action, ...input, commandId });
+      const hit = await tx(
+        (b) =>
+          b.acks.find((x) => x.id === commandId) ||
+          b.pending.find((x) => x.q.commandId === commandId),
+      );
+      if (hit) {
+        check(hit.digest === digest, "reused", 409);
+        check(!hit.deleted, "deleted", 409);
+        return hit.result ? freeze(hit.result) : await transmit(hit);
+      }
+      const r = ["begin", "updatePreferences"].includes(action)
+        ? null
+        : data.runs.find(
+            (x) => x.runId === (input.runId || data.active[input.storyId]),
+          );
+      const q = {
+        action,
+        commandId,
+        expectedRevision: input.expectedRevision ?? data.revision,
+        zone,
+        storyId: input.storyId ?? r?.storyId,
+        runId: r?.runId,
+        packageVersion: input.packageVersion ?? r?.packageVersion,
+        chapterId: input.chapterId ?? r?.chapterId,
+        sceneId: r?.sceneId,
+        beatId: r?.beatId,
+        value: Object.fromEntries(
+          fields[action]
+            .filter((f) => input[f] !== undefined)
+            .map((f) => [f, input[f]]),
+        ),
+      };
+      if (action === "begin")
+        await firstFrame(
+          media,
+          storyFor(data, q.storyId, q.packageVersion),
+          q.chapterId,
+        );
+      guard();
+      if (!local)
+        check(
+          navigator.onLine || (action === "advance" && q.value.offset),
+          "offline",
+          503,
+        );
+      const intent = { q, digest, created: Date.now() };
+      const commit = await tx((b, s, save) => {
+        const prior = b.acks.find((x) => x.id === commandId);
+        if (prior) {
+          check(prior.digest === digest, "reused", 409);
+          check(!prior.deleted, "deleted", 409);
+          return { result: prior.result };
+        }
+        check(!b.pending.length, "pending", 409);
+        check(b.data.revision === q.expectedRevision, "stale", 409);
+        if (!local) {
+          b.pending.push(intent);
+          s("outbox").put(intent, k.concat(commandId));
+          save();
+          return null;
+        }
+        const d = structuredClone(b.data);
+        const result = execute(d, q, {
+          now: Date.now(),
+          uuid,
+          frameReady: () => true,
+        });
+        remember(b, s, q, digest, result);
+        save(d);
+        return { result, d };
+      });
+      if (!local && !commit) {
+        check(navigator.onLine, "pending", 503);
+        return await transmit(intent);
+      }
+      if (commit.d) {
+        publish(commit.d, []);
+        notify();
+      }
+      return freeze(commit.result);
+    } catch (e) {
+      if (e.status === 409) await refresh();
+      return {
+        ok: false,
+        error: e.status ? e.code : "unavailable",
+        status: e.status || 503,
+        resetAt: view?.resetAt,
+      };
+    }
+  }
+  async function importLegacy({ consent, storyId }) {
+    guard();
+    check(local && consent === true, "consent", 403);
+    const scope = owner.startsWith("g:") ? "guest" : owner.slice(2);
+    const key = "wi_v2_episodes_" + scope;
+    const old = JSON.parse(localStorage.getItem(key) || "{}")?.runs?.[storyId];
+    check(old?.storyId === storyId, "missing", 404);
+    // A reviewed mapping pins every visited stable ID and the source checksum.
+    // Legacy beat indices alone cannot establish equivalence.
+    const source = await hash(old),
+      mapping = config.legacyMappings?.[source];
+    guard();
+    if (!mapping) return { ok: false, error: "incompatible", href: "../v2/" };
+    const d = await tx((box, s, save) => {
+      const d = structuredClone(box.data);
+      d.imports ??= {};
+      if (d.imports[source]) return d;
+      const p = storyFor(d, storyId, mapping.packageVersion);
+      check(
+        mapping.chapterId === old.chapterId &&
+          mapping.portraitId === old.portrait,
+        "mapping",
+      );
+      const runId = uuid();
+      let state = null;
+      for (const step of mapping.steps) {
+        check(
+          ["begin", "inspect", "advance", "choose", "complete"].includes(
+            step.action,
+          ),
+          "migration",
+        );
+        const out = reduceEpisode(p, state, {
+          action: step.action,
+          commandId: uuid(),
+          runId,
+          chapterId: old.chapterId,
+          value:
+            step.action === "begin"
+              ? { name: old.name, portraitId: old.portrait, prefs: old.prefs }
+              : { id: step.id },
+        });
+        state = out.state;
+        check(
+          state.sceneId === step.sceneId && state.beatId === step.beatId,
+          "mapping",
+        );
+        d.events.push({
+          ...out.event,
+          previousRevision: d.revision,
+          time: new Date().toISOString(),
+          stateDigest: checksum(state),
+        });
+      }
+      check(
+        state?.sceneId === old.sceneId &&
+          mapping.beatIndex === old.beatIdx &&
+          !!old.complete === (state.status === "completed"),
+        "mapping",
+      );
+      d.imports[source] = { runId, source: key };
+      d.runs.unshift({ ...state, lastSaved: new Date().toISOString() });
+      d.active[storyId] = runId;
+      d.cursor = ++d.revision;
+      save(d);
+      return d;
+    });
+    publish(d, []);
+    notify();
+    return { runId: d.imports[source].runId };
+  }
+  async function promoteChapter(p) {
+    check(local, "service review required", 503);
+    const d = await tx((b, s, save) => {
+      const next = structuredClone(b.data);
+      promote(next, p);
+      save(next);
+      return next;
+    });
+    publish(d, []);
+    notify();
+  }
+  off = identity.subscribe(close);
+  if (channel) channel.onmessage = () => refresh();
+  window.addEventListener("wi:account-change", close, { signal });
+  window.addEventListener(
+    "storage",
+    (e) => {
+      if (!e.key || ["pe-session", "unfoldia_session"].includes(e.key)) close();
+    },
+    { signal },
+  );
+  window.addEventListener(
+    "online",
+    () =>
+      resume()
+        .then(emit)
+        .catch(() => {}),
+    { signal },
+  );
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (!document.hidden) refresh();
+    },
+    { signal },
+  );
+  window.addEventListener(
+    "focus",
+    () => {
+      try {
+        guard();
+      } catch {
+        close();
+      }
+    },
+    { signal },
+  );
+  config.signal?.addEventListener("abort", close, { once: true });
+  return Object.freeze({
+    read,
+    close,
+    resume,
+    importLegacy,
+    promoteChapter,
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    ...Object.fromEntries(
+      Object.keys(fields).map((action) => [action, (x) => command(action, x)]),
+    ),
+  });
+}

@@ -1,0 +1,737 @@
+import {
+  listStories,
+  getStory,
+  normalizePreferences,
+  computeRouteCompatibility,
+  validateStoryPackage,
+} from "./packages.js";
+import { genres } from "./dreamlife-schemas.js";
+import { groups, boundaries } from "./eligibility.js";
+import * as dictionaries from "./locales.js";
+export {
+  listStories,
+  getStory,
+  normalizePreferences,
+  computeRouteCompatibility,
+  validateStoryPackage,
+};
+const base = "#/dreamlife";
+const css = new URL("./catalogue.css", import.meta.url).href;
+const positions = new Map();
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function btn(label, fn) {
+  const node = el("button", label);
+  node.type = "button";
+  node.onclick = fn;
+  return node;
+}
+function link(label, path) {
+  const node = el("a", label);
+  node.href = path;
+  return node;
+}
+function picture(ctx, key, alt, variant) {
+  const p = el("picture");
+  Promise.resolve()
+    .then(() => ctx.media?.resolve(key, variant))
+    .then((record) => {
+      if (ctx.signal?.aborted) return;
+      const url =
+        typeof record === "string" ? record : record?.src || record?.url;
+      if (
+        !url ||
+        /(?:^|[\\/])\.\.(?:[\\/]|$)|%2e|%5c/i.test(url) ||
+        new URL(url, document.baseURI).origin !== location.origin
+      )
+        throw Error();
+      const img = el("img");
+      img.alt = alt;
+      img.src = url;
+      p.append(img);
+      img.onerror = () => p.replaceChildren(el("span", "Artwork unavailable"));
+    })
+    .catch(() => p.replaceChildren(el("span", "Artwork unavailable")));
+  return p;
+}
+function railControls(rail, title) {
+  const controls = el("nav");
+  controls.setAttribute("aria-label", title);
+  for (const [label, dir] of [
+    ["Previous", -1],
+    ["Next", 1],
+  ]) {
+    const b = btn(label, () =>
+      rail.scrollBy({
+        left: dir * rail.clientWidth * 0.8,
+        behavior: "instant",
+      }),
+    );
+    b.setAttribute("aria-label", label + " " + title);
+    controls.append(b);
+  }
+  return controls;
+}
+function radioGroup(labels, selected, onChange, title) {
+  const box = el("div");
+  box.setAttribute("role", "radiogroup");
+  box.setAttribute("aria-label", title);
+  function mark(id) {
+    for (const [i, b] of [...box.children].entries()) {
+      b.setAttribute("aria-checked", String(labels[i][0] === id));
+      b.tabIndex = (id ? labels[i][0] === id : i === 0) ? 0 : -1;
+    }
+  }
+  for (const [i, [id, label]] of labels.entries()) {
+    const b = btn(label, () => {
+      mark(id);
+      onChange(id);
+    });
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-label", label);
+    b.onkeydown = (e) => {
+      const delta = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[
+        e.key
+      ];
+      if (!delta) return;
+      e.preventDefault();
+      const next = box.children[(i + delta + labels.length) % labels.length];
+      next.focus();
+      next.click();
+    };
+    box.append(b);
+  }
+  mark(selected);
+  return box;
+}
+export function portraitPicker(story, selected, onChange, ctx) {
+  const box = radioGroup(
+    story.portraitOptions.map((p) => [p.id, p.label]),
+    selected,
+    onChange,
+    "Who will you be?",
+  );
+  box.className = "portraits";
+  story.portraitOptions.forEach((p, i) => {
+    const b = box.children[i];
+    b.dataset.portrait = p.id;
+    b.prepend(picture(ctx, p.src, p.label, "sm"));
+  });
+  return box;
+}
+export function openPreferences(
+  ctx,
+  input,
+  { story, onSave, returnEl, host = document.body } = {},
+) {
+  const draft = normalizePreferences(input);
+  const dict = {
+    ...dictionaries.en,
+    ...dictionaries[document.documentElement.lang],
+  };
+  const d = el("dialog", null, "w3-prefs");
+  d.setAttribute("aria-label", "Identity & romance");
+  const out = el("output");
+  out.setAttribute("aria-live", "polite");
+  function explain() {
+    const n = story
+      ? Object.values(computeRouteCompatibility(story, draft)).filter(
+          (x) => x.eligible,
+        ).length
+      : 0;
+    if (
+      !story &&
+      ["both", "romance"].includes(draft.romancePreference) &&
+      !["none", "per_story"].includes(draft.interestedGender)
+    ) {
+      out.textContent = "Each story checks its cast against these preferences.";
+      return;
+    }
+    if (
+      draft.interestedGender === "per_story" &&
+      ["both", "romance"].includes(draft.romancePreference)
+    ) {
+      out.textContent =
+        "Choose an interest in the story preferences to enable a compatible route.";
+      return;
+    }
+    out.textContent = n
+      ? n + " compatible romance routes."
+      : "Romance is off. You can still build trust and rivalries.";
+  }
+  const header = el("header"),
+    body = el("section"),
+    footer = el("footer");
+  const close = btn("Close", () => d.close());
+  header.append(
+    el("h2", story ? "Story preferences" : "Identity & romance"),
+    close,
+  );
+  d.append(header, body, footer);
+  for (const [key, values] of Object.entries(groups)) {
+    body.append(
+      el("h3", dict[key]),
+      radioGroup(
+        values.map((v) => [v, dict[v]]),
+        draft[key],
+        (v) => {
+          draft[key] = v;
+          explain();
+        },
+        dict[key],
+      ),
+    );
+  }
+  body.append(el("h3", "Content boundaries"));
+  for (const key of boundaries) {
+    const b = btn(dict[key], () => {
+      draft.boundaries = draft.boundaries.includes(key)
+        ? draft.boundaries.filter((v) => v !== key)
+        : [...draft.boundaries, key];
+      b.setAttribute("aria-pressed", draft.boundaries.includes(key));
+      explain();
+    });
+    b.setAttribute("aria-pressed", draft.boundaries.includes(key));
+    body.append(b);
+  }
+  const label = el("label", "Private boundary");
+  const field = el("textarea");
+  field.value = draft.customBoundary;
+  field.maxLength = 500;
+  field.oninput = () => {
+    draft.customBoundary = field.value;
+    explain();
+  };
+  label.append(field);
+  const save = btn("Save preferences", async () => {
+    save.disabled = true;
+    try {
+      await onSave(normalizePreferences(draft));
+      d.close();
+    } catch {
+      out.textContent = "Preferences could not be saved. Retry.";
+    } finally {
+      save.disabled = false;
+    }
+  });
+  body.append(label, out);
+  footer.append(
+    el("p", "Defaults apply to future runs."),
+    btn("Cancel", () => d.close()),
+    save,
+  );
+  host.append(d);
+  d.onclose = () => {
+    d.remove();
+    if (returnEl?.isConnected) returnEl.focus();
+    else
+      [...host.querySelectorAll("button")]
+        .find((b) => b.textContent === returnEl?.textContent)
+        ?.focus();
+  };
+  ctx.signal?.addEventListener("abort", () => d.remove(), { once: true });
+  explain();
+  d.showModal();
+  return d;
+}
+export function mount(host, route, ctx) {
+  if (!document.querySelector('link[href="' + css + '"]')) {
+    const sheet = el("link");
+    sheet.rel = "stylesheet";
+    sheet.href = css;
+    document.head.append(sheet);
+  }
+  const root = el("section", null, "wi3 w3-cat");
+  host.replaceChildren(root);
+  const sourceHash = location.hash;
+  const path = sourceHash.split("?")[0],
+    query = new URLSearchParams(location.hash.split("?")[1]);
+  const identity = ctx.identity.snapshot(),
+    ownerId = identity.owner || identity.id;
+  let partitionReady = false;
+  let beginning = false;
+  let snap = {},
+    disposed = false,
+    feature = 0,
+    tab = path.endsWith("/character") ? "looks" : "active",
+    focusStory,
+    selection,
+    name = "";
+  const alive = () =>
+    !disposed &&
+    !ctx.signal?.aborted &&
+    (ctx.identity.snapshot().owner || ctx.identity.snapshot().id) === ownerId;
+  function render() {
+    root.replaceChildren();
+    if (!alive()) return;
+    const owner = { id: ownerId, packages: snap.packages },
+      prefs = normalizePreferences(snap.profile?.preferences);
+    const rows = listStories({}, owner),
+      runs = snap.runs || [];
+    function preferences(story) {
+      const b = btn(story ? "Story preferences" : "Identity & romance", () =>
+        openPreferences(
+          ctx,
+          story ? snap.profile?.overrides?.[story.id] || prefs : prefs,
+          {
+            host: root,
+            story,
+            returnEl: b,
+            onSave: async (value) => {
+              if (!alive() || !partitionReady || !ctx.store?.updatePreferences)
+                throw Error();
+              const result = await ctx.store.updatePreferences({
+                storyId: story?.id || null,
+                prefs: value,
+              });
+              if (result?.error || result?.ok === false || !alive())
+                throw Error();
+              await refresh();
+            },
+          },
+        ),
+      );
+      return b;
+    }
+    const bar = el("header", null, "game-bar");
+    bar.append(
+      link("What If?", "#/"),
+      btn(
+        snap.remaining == null
+          ? "Allowance unavailable"
+          : snap.remaining + " free chapters today",
+        () =>
+          ctx.openDialog(
+            "allowance",
+            { resetAt: snap.resetAt, zone: snap.zone },
+            document.activeElement,
+          ),
+      ),
+      preferences(),
+      btn(
+        snap.balance == null ? "Coins unavailable" : "Coins " + snap.balance,
+        () => ctx.navigate("#/store"),
+      ),
+    );
+    const dock = el("nav", null, "game-dock");
+    for (const [label, suffix] of [
+      ["Lobby", ""],
+      ["Library", "/library"],
+      ["Create", "/create"],
+      ["My stories", "/collection"],
+    ])
+      dock.append(link(label, base + suffix));
+    const card = (s, rail = false) => {
+      const li = el("li"),
+        a = link("", base + "/story/" + s.id);
+      a.dataset.story = s.id;
+      a.onclick = () => {
+        focusStory = s.id;
+      };
+      a.append(
+        picture(ctx, rail ? s.hero : s.cover, s.title, rail ? "rail" : "sm"),
+        el("small", s.isSampleDemo ? "ARCHITECTURE SAMPLE" : "Private story"),
+        el("h2", s.title),
+        el("p", s.premise),
+        el(
+          "p",
+          s.playable + " playable chapter · " + s.plannedChapters + " planned",
+        ),
+      );
+      li.append(a);
+      return li;
+    };
+    if (path.includes("/story/")) {
+      const s = getStory(route.id || path.split("/").at(-1), null, owner);
+      root.dataset.view = "story";
+      root.append(
+        link(
+          "Back to library",
+          positions.get(ownerId + "|source") || base + "/library",
+        ),
+      );
+      if (!s) {
+        root.append(el("h1", "Story unavailable"));
+        return;
+      }
+      const savedLook = snap.looks?.[s.id];
+      if (
+        selection === undefined &&
+        savedLook &&
+        s.portraitOptions.some((p) => p.id === savedLook.portraitId)
+      ) {
+        selection = savedLook.portraitId;
+        name = savedLook.name || "";
+      }
+      const effective = normalizePreferences(
+        snap.profile?.overrides?.[s.id] || prefs,
+      );
+      root.append(preferences(s));
+      const back = picture(ctx, s.back, "");
+      back.className = "soft-back";
+      back.setAttribute("aria-hidden", "true");
+      root.prepend(back);
+      const wrap = el("div", null, "dossier-layout"),
+        left = el("article", null, "synopsis"),
+        right = el("section", null, "casting");
+      const summary = el("div");
+      summary.append(
+        el("small", s.isSampleDemo ? "ARCHITECTURE SAMPLE" : "Private story"),
+        el("h1", s.title),
+        el("p", s.premise),
+        el(
+          "p",
+          s.chapters.length +
+            " playable chapter · " +
+            s.plannedChapters +
+            " planned",
+        ),
+        el("p", s.contentNotes),
+      );
+      left.append(
+        picture(ctx, s.cover, s.title),
+        summary,
+        el("h2", "Meet the cast"),
+      );
+      const compat = computeRouteCompatibility(s, effective),
+        cast = el("ul", null, "cast");
+      for (const npc of s.cast) {
+        const li = el("li");
+        li.append(
+          picture(ctx, npc.portrait, npc.name),
+          el("strong", npc.name),
+          el("span", compat[npc.id].routes.join(" / ")),
+          el(
+            "small",
+            {
+              mode: "Your relationship mode keeps this route platonic.",
+              interest: "Your interest setting keeps this route platonic.",
+              boundary: "Your boundaries keep this route platonic.",
+              unavailable: "This character supports platonic paths.",
+              compatible: "Romance Route Eligible",
+            }[compat[npc.id].reason],
+          ),
+        );
+        cast.append(li);
+      }
+      left.append(cast);
+      const field = el("input");
+      field.value = name;
+      field.autocomplete = "off";
+      const label = el("label", "Your name");
+      label.append(field);
+      const note = el("output");
+      const start = btn("Start chapter 1", async () => {
+        if (start.disabled || beginning || !alive()) return;
+        beginning = true;
+        start.disabled = true;
+        try {
+          const result = await ctx.store.begin({
+            commandId: crypto.randomUUID(),
+            storyId: s.id,
+            packageVersion: s.packageVersion,
+            chapterId: s.chapters[0].chapterId,
+            portraitId: selection,
+            name: name.trim(),
+            prefs: effective,
+          });
+          if (!alive()) return;
+          if (
+            result?.error ||
+            result?.ok === false ||
+            !result?.runId ||
+            result.revision == null ||
+            !result.checkpoint
+          )
+            throw Error();
+          ctx.navigate(base + "/play/" + s.id);
+        } catch {
+          note.textContent = "Chapter could not be opened.";
+        } finally {
+          beginning = false;
+          check();
+        }
+      });
+      function check() {
+        start.disabled =
+          beginning ||
+          !partitionReady ||
+          !ctx.store?.begin ||
+          !selection ||
+          !name.trim() ||
+          /[\x00-\x1f\x7f]/.test(name) ||
+          [...new Intl.Segmenter().segment(name.trim())].length > 24;
+      }
+      field.oninput = () => {
+        name = field.value;
+        check();
+      };
+      right.append(
+        el("h2", "Who will you be?"),
+        portraitPicker(
+          s,
+          selection,
+          (id) => {
+            selection = id;
+            check();
+          },
+          ctx,
+        ),
+        label,
+        note,
+        start,
+      );
+      note.textContent =
+        partitionReady && ctx.store?.begin
+          ? snap.unlocked?.[s.id]?.includes("ch1")
+            ? "Already unlocked. Resume free."
+            : snap.remaining != null
+              ? "Uses 1 free chapter. " +
+                snap.remaining +
+                " remaining. Resume and replay are free."
+              : "Check allowance before starting."
+          : "Chapter service unavailable.";
+      check();
+      wrap.append(left, right);
+      root.append(wrap);
+      return;
+    }
+    root.append(bar);
+    if (path.endsWith("/library")) {
+      root.dataset.view = "library";
+      const g = query.get("genre"),
+        sort = query.get("sort");
+      const filter = (genre, order) => {
+        const q = new URLSearchParams();
+        if (genres.includes(genre)) q.set("genre", genre);
+        if (order === "recent") q.set("sort", "recent");
+        ctx.navigate(base + "/library" + (q.size ? "?" + q : ""));
+      };
+      root.append(
+        el("h1", "Library"),
+        btn(sort === "recent" ? "Recent" : "Catalogue order", () =>
+          filter(g, sort === "recent" ? null : "recent"),
+        ),
+      );
+      const rail = el("nav", null, "genres");
+      for (const v of ["", ...genres]) {
+        const b = btn(v.replaceAll("_", " ") || "All", () => filter(v, sort));
+        b.setAttribute("aria-pressed", (g || "") === v);
+        rail.append(b);
+      }
+      const found = listStories(
+          { genre: genres.includes(g) ? g : null, sort },
+          owner,
+        ),
+        grid = el("ul", null, "posters");
+      for (const s of found) grid.append(card(s));
+      const status = el("p", found.length + " stories");
+      const noteFilter = el("div");
+      const notes = [
+        ...new Set(
+          found
+            .map((row) => row.contentNotes)
+            .filter((note) => typeof note === "string" && note.length),
+        ),
+      ];
+      for (const note of notes) {
+        const b = btn("Hide stories with " + note, () => {
+          const excluded = b.getAttribute("aria-pressed") !== "true";
+          b.setAttribute("aria-pressed", excluded);
+          for (const [i, li] of [...grid.children].entries())
+            if (found[i].contentNotes === note) li.hidden = excluded;
+          status.textContent =
+            [...grid.children].filter((li) => !li.hidden).length + " stories";
+        });
+        b.setAttribute("aria-pressed", "false");
+        noteFilter.append(b);
+      }
+      status.setAttribute("role", "status");
+      root.append(railControls(rail, "genres"), rail, noteFilter, status, grid);
+      if (!found.length)
+        root.append(
+          btn("Clear filters", () => filter(null, null)),
+          link("Create", base + "/create"),
+        );
+    } else if (path.endsWith("/collection") || path.endsWith("/character")) {
+      root.dataset.view = "collection";
+      root.append(el("h1", "My stories"));
+      for (const v of ["active", "completed", "archived", "looks"]) {
+        const b = btn(v, () => {
+          tab = v;
+          render();
+        });
+        b.setAttribute("aria-pressed", v === tab);
+        root.append(b);
+      }
+      const subset = runs.filter((r) =>
+        tab === "looks" ? r.portraitId : r.status === tab,
+      );
+      if (!subset.length)
+        root.append(
+          el("p", "No saved " + tab + " yet."),
+          link("Browse library", base + "/library"),
+        );
+      for (const r of subset) {
+        const item = el("article", null, "saved-run");
+        item.append(
+          el("h2", r.title),
+          el(
+            "p",
+            [r.chapterId, r.sceneId, r.lastSaved]
+              .filter(Boolean)
+              .join(" \u00b7 "),
+          ),
+        );
+        if (r.legacy) {
+          item.append(link("Open legacy six-chapter story", "../v2/"));
+          root.append(item);
+          continue;
+        }
+        if (tab === "looks") item.append(el("p", r.portraitId));
+        if (r.status === "completed" && r.storyId.startsWith("sample_"))
+          item.append(el("p", "End of playable sample"));
+        item.append(
+          link(
+            tab === "active" ? "Continue" : "View story",
+            base +
+              (tab === "active" ? "/play/" : "/story/") +
+              encodeURIComponent(r.storyId),
+          ),
+        );
+        if (Array.isArray(r.availableActions) && r.availableActions.length) {
+          const actions = btn("Story actions", () =>
+            ctx.openDialog(
+              "runActions",
+              {
+                runId: r.runId,
+                actions: r.availableActions.filter((a) =>
+                  [
+                    "history",
+                    "fork",
+                    "rename",
+                    "restart",
+                    "archive",
+                    "export",
+                    "delete",
+                  ].includes(a),
+                ),
+              },
+              actions,
+            ),
+          );
+          item.append(actions);
+        }
+        root.append(item);
+      }
+    } else {
+      root.dataset.view = "lobby";
+      const featured = rows.filter((story) => story.isSampleDemo);
+      const s = featured[feature],
+        hero = el("section", null, "spotlight"),
+        copy = el("div", null, "feature");
+      copy.append(
+        el("small", "ARCHITECTURE SAMPLE"),
+        el("h1", s.title),
+        el("p", s.premise),
+        link("View episode", base + "/story/" + s.id),
+      );
+      for (const [label, d] of [
+        ["Previous", -1],
+        ["Next", 1],
+      ])
+        copy.append(
+          btn(label, () => {
+            feature = (feature + d + featured.length) % featured.length;
+            render();
+          }),
+        );
+      hero.append(
+        picture(
+          ctx,
+          matchMedia("(max-width:759px)").matches ? s.heroTall : s.hero,
+          "",
+        ),
+        copy,
+      );
+      const rail = el("ul", null, "rail"),
+        active = runs.filter((r) => r.status === "active");
+      if (active.length)
+        for (const r of active) {
+          const li = el("li");
+          li.append(
+            link(
+              r.title + " · " + r.sceneId,
+              base + "/play/" + encodeURIComponent(r.storyId),
+            ),
+          );
+          rail.append(li);
+        }
+      else for (const row of rows) rail.append(card(row, true));
+      root.append(
+        hero,
+        el("h2", active.length ? "Continue" : "Explore stories"),
+        railControls(rail, "stories"),
+        rail,
+      );
+    }
+    root.append(dock);
+    if (!navigator.onLine) root.prepend(el("p", "Offline"));
+  }
+  let epoch = 0;
+  async function refresh() {
+    const token = ++epoch;
+    try {
+      const data = await ctx.store?.read();
+      if (alive() && token === epoch) {
+        partitionReady = !!data && !!ownerId && data.owner === ownerId;
+        snap = partitionReady ? data : {};
+        render();
+      }
+    } catch {
+      if (alive() && token === epoch)
+        root.replaceChildren(
+          el("h1", "Catalogue unavailable"),
+          btn("Retry", refresh),
+        );
+    }
+  }
+  window.addEventListener("online", render);
+  window.addEventListener("offline", render);
+  const off = ctx.store?.subscribe(refresh),
+    identityOff = ctx.identity.subscribe(() => {
+      if (!alive()) {
+        disposed = true;
+        root.replaceChildren();
+      }
+    });
+  refresh().then(() => {
+    if (!alive()) return;
+    const saved = positions.get(ownerId + "|" + sourceHash);
+    if (saved) {
+      [...root.querySelectorAll("[data-story]")]
+        .find((a) => a.dataset.story === saved.focus)
+        ?.focus({ preventScroll: true });
+      window.scrollTo(0, saved.y);
+    }
+  });
+  return () => {
+    if (alive() && !path.includes("/story/")) {
+      positions.set(ownerId + "|" + sourceHash, {
+        y: scrollY,
+        focus: focusStory,
+      });
+      positions.set(ownerId + "|source", sourceHash);
+    }
+    disposed = true;
+    window.removeEventListener("online", render);
+    window.removeEventListener("offline", render);
+    off?.();
+    identityOff?.();
+    root.remove();
+  };
+}
