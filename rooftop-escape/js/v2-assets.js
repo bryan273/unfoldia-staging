@@ -52,6 +52,9 @@ const PROP_FILES = {
   signal_flare: 'models/props/signal_flare.glb',
   smg_pickup: 'models/props/smg_pickup.glb',
   helicopter_uh60: 'models/helicopter_uh60.glb',
+  teacher_desk_kr: 'astra_pack/models/teacher_desk_kr.glb',
+  blackboard_kr: 'astra_pack/models/blackboard_kr.glb',
+  office_bookshelf: 'astra_pack/models/office_bookshelf.glb',
 };
 
 const VM_FILES = {
@@ -104,7 +107,36 @@ export const V2 = {
   vmGltf: {},
   webtoons: {},
   cctvImgs: {},
+  sfx: { tile: [], metal: [] },
   flashlightCookie: null,
+
+  /* Decode standalone footstep WAV variations (non-blocking) */
+  async loadFootsteps(ctx) {
+    if (!IS_BROWSER || !ctx || this._sfxLoading || this._sfxReady) return;
+    this._sfxLoading = true;
+    const groups = {
+      tile: ['step_tile_01.wav', 'step_tile_02.wav', 'step_tile_03.wav'],
+      metal: ['step_metal_01.wav', 'step_metal_02.wav', 'step_metal_03.wav'],
+    };
+    this._decodedSteps ??= new Set();
+    try {
+      const tasks = Object.entries(groups).flatMap(([surface, files]) => files.map(async file => {
+        if (this._decodedSteps.has(file)) return;
+        try {
+          const res = await fetch(`${ASSET_ROOT}/astra_pack/sfx/${file}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          this.sfx[surface].push(await ctx.decodeAudioData(await res.arrayBuffer()));
+          this._decodedSteps.add(file);
+        } catch (error) {
+          console.warn('Footstep unavailable:', file, error);
+        }
+      }));
+      await Promise.all(tasks);
+      this._sfxReady = this._decodedSteps.size === tasks.length;
+    } finally {
+      this._sfxLoading = false;
+    }
+  },
 
   /* Preload images early (non-blocking) for cutscenes & CCTV */
   preloadImages() {
@@ -130,7 +162,7 @@ export const V2 = {
     }
   },
 
-  /* Preload all 21 PBR textures + 28 GLBs with progress callback */
+  /* Preload all 21 PBR textures + 33 GLBs with progress callback */
   async preloadAll(onProgress) {
     if (!IS_BROWSER) {
       this.ready = false;

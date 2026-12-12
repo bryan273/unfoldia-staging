@@ -403,7 +403,7 @@ zh:{
  sub_scary:'书元高中 · 最后一夜',sub_lite:'书元高中 · 助手机器人捣乱日',
  m_modelabel:'游戏模式',m_namelabel:'你的名字',lbl_lang:'语言',m_solo:'单人逃生',m_host:'创建联机',m_join:'加入联机',m_connect:'连接',
  m_roomcode:'房间代码',tab_play:'开始',tab_how:'玩法说明',wake:' -  点击苏醒  - ',
- footer:'粉丝自制丧尸逃生游戏 · Three.js + WebAudio · 可免费部署',
+ footer:'天台逃生 · Unfoldia Lab · unfoldialab.com',
  mode_scary:'噩梦模式',mode_lite:'日间演习',
  mode_scary_d:'黑暗走廊 · 丧尸 · 血迹 · 惊吓场面 · 心跳音效',
  mode_lite_d:'明亮友好 · 呆萌机器人 · 颜料泼溅 · 零惊吓',
@@ -785,9 +785,10 @@ const INV={flashlight:false,crowbar:false,flare:0,medkit:0,battery:70,pistol:fal
 
 const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
 const lerp=(a,b,t)=>a+(b-a)*t;
-const rand=(a,b)=>a+Math.random()*(b-a);
+let gameRandom=Math.random;
+const rand=(a,b)=>a+gameRandom()*(b-a);
 const irand=(a,b)=>Math.floor(rand(a,b+1));
-const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+const pick=arr=>arr[Math.floor(gameRandom()*arr.length)];
 const dist2=(ax,az,bx,bz)=>{const dx=ax-bx,dz=az-bz;return dx*dx+dz*dz;};
 const TAU=Math.PI*2;
 function angDiff(a,b){let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d;}
@@ -853,7 +854,7 @@ if(IS_BROWSER){
   tile.width=tile.height=160;
   const ctx=tile.getContext('2d'),pixels=ctx.createImageData(160,160);
   for(let i=0;i<pixels.data.length;i+=4){
-    const value=Math.random()*255;
+    const value=gameRandom()*255;
     pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=value;
     pixels.data[i+3]=26;
   }
@@ -1174,7 +1175,7 @@ function loadSample(url,cb){
   }catch(e){}
 }
 function ensureAudio(){
-  if(AUD.ready)return;
+  if(AUD.ready){V2.loadFootsteps?.(AUD.ctx);return;}
   const ctx=new (window.AudioContext||window.webkitAudioContext)();
   if(ctx.state==='suspended'&&ctx.resume)ctx.resume();
   AUD.ctx=ctx;
@@ -1359,6 +1360,7 @@ function ensureAudio(){
   for(const n of SFX_FILES)loadSample('assets/sfx/'+n+'.wav',b=>{AUD.R[n]=b;});
   loadSample('assets/chopper.wav',b=>{AUD.R.chopper=b;swapLoop('chopper',b);});
   loadSample('assets/thunder.wav',b=>{AUD.R.thunder=b;});
+  V2.loadFootsteps?.(AUD.ctx);
   AUD.ready=true;
 }
 function setLoop(name,v){if(!AUD.ready)return;const g=AUD.loops[name];if(g)g.gain.setTargetAtTime(v,AUD.ctx.currentTime,0.4);}
@@ -1374,7 +1376,25 @@ const VOICES=new Set(['growl1','growl2','growl3','scream','snarl','zbreath','zmo
 /* zombie vocal calls: always through the monster bus, pitched down. 'hurt' is NOT here · zombies take
    hits with impact sounds (hitMelee/hitBullet); 'hurt' and 'pscream' are the player's own voice. */
 const ZVOX=new Set(['growl1','growl2','growl3','scream','snarl','zbreath','zmouth','eat','zroar']);
+let lastFootstep=null;
+function onStairTread({x,y,z}){
+  if(!inLane(x,z))return false;
+  // The floor index rounds up halfway through a flight, including the last flight.
+  const flight=Math.round((y-stairH(x,z,0))/CFG.FH);
+  return flight>=0&&flight<CFG.FLOORS&&Math.abs(y-stairH(x,z,flight))<0.15;
+}
 function pickBuffer(key){
+  if(key==='pstepWalk'||key==='pstepRun'||key==='pstepSneak'){
+    const onStair=player&&onStairTread(player.pos);
+    const pool=onStair?V2.sfx?.metal:V2.sfx?.tile;
+    if(pool?.length){
+      const skip=pool.length>1?pool.indexOf(lastFootstep):-1;
+      let i=Math.floor(Math.random()*(pool.length-(skip>=0?1:0)));
+      if(skip>=0&&i>=skip)i++;
+      lastFootstep=pool[i];
+      return lastFootstep;
+    }
+  }
   if(key==='pscream')return AUD.R.scream||AUD.V.scream||AUD.B.scream||AUD.noise;
   if(key==='scream')return AUD.V.scream||AUD.V.screech||AUD.B.scream||AUD.noise; // the zombie pack's scream, never the human one
   const r=AUD.R[key],v=AUD.V[key];
@@ -1548,7 +1568,7 @@ function signOn(f,x,y,z,ry,canvas,w=1.6,h=0.4,glow=SIGN_GLOW){
 class DoorC{
   constructor(f,hx,hz,len,axis,opts={}){
     // axis 'x': wall runs along X, door gap in it (corridor walls). hinge at (hx,hz), leaf extends +len along axis
-    this.f=f;this.axis=axis;this.open=false;this.boarded=!!opts.boarded;this.kick=!!opts.kick;this.swing=opts.swing??1;this.creaky=opts.creaky??(Math.random()<.4);
+    this.f=f;this.axis=axis;this.open=false;this.boarded=!!opts.boarded;this.kick=!!opts.kick;this.swing=opts.swing??1;this.creaky=opts.creaky??(gameRandom()<.4);
     this.id=opts.id||('d'+world.doors.length);
     const y=f*CFG.FH;
     this.g=new THREE.Group();this.g.position.set(hx,y,hz);
@@ -1613,6 +1633,7 @@ class DoorC{
   }
   breakBoards(quiet){
     this.boarded=false;
+    NAV.mask[this.f]=null;NAV.fields.clear();
     if(this.boardMesh){
       if(!quiet)plankBurst(this.f,this.boardMesh.getWorldPosition(new THREE.Vector3()),this.boardMesh.userData.ry||0);
       if(this.boardMesh.parent)this.boardMesh.parent.remove(this.boardMesh);this.boardMesh=null;
@@ -2077,10 +2098,16 @@ function furnishRoom(f,r,name){
   };
   if(th===0){ // classroom (Korean desk_chair_kr + locker_bank)
     const rows=Math.max(2,Math.floor(d/2.2)),cols=Math.max(2,Math.floor(w/2.0));
-    const faceRot=r.z0>0?0:Math.PI;
+    const north=r.z0>0, inward=north?-1:1;
+    const wallZ=north?r.z1:r.z0;
+    const bbX=r.x0+0.12+1.3+0.02,bbZ=wallZ+inward*(0.12+0.05+0.01);
+    const deskZ=wallZ+inward*1.1;
+    const faceRot=north?0:Math.PI;
     for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
-      if(Math.random()<0.14)continue;
+      if(gameRandom()<0.14)continue;
       const x=r.x0+1.4+j*(w-0.6)/Math.max(1,cols-1||1),z=r.z0+1.6+i*(d-0.8)/Math.max(1,rows-1||1);
+      // Reserve the teacher's footprint including clearance behind student chairs.
+      if(Math.abs(x-bbX)<1.6&&Math.abs(z-deskZ)<1.3)continue;
       if(boxHitsWall(f,x,z,1.1,1.5)||boxHitsKeepClear(f,x,z,1.1,1.5))continue; // never block a door
       if(V2.ready&&V2.propGltf.desk_chair_kr){
         put(x,z,1.05,0.76,0.62,MAT.desk,{},'desk_chair_kr',1.12,faceRot);
@@ -2090,29 +2117,33 @@ function furnishRoom(f,r,name){
         addBox(f,x,y+0.55,z-0.68,0.4,0.5,0.045,MAT.dark,{col:false});
       }
     }
-    if(!boxHitsWall(f,cx,r.z0+1.1,1.9,0.8)&&!boxHitsKeepClear(f,cx,r.z0+1.1,1.9,0.8)){
-      put(cx,r.z0+1.1,1.8,0.85,0.7,MAT.desk); // teacher desk
-      addBox(f,cx,y+0.28,r.z0+1.1,0.42,0.05,0.42,MAT.dark,{col:false});
+    if(!boxHitsWall(f,bbX,deskZ,1.8,0.7)){
+      put(bbX,deskZ,1.8,0.85,0.7,MAT.desk,{},'teacher_desk_kr',1,north?Math.PI:0);
     }
     const lockerBounds=V2.ready&&V2.propGltf.locker_bank?.userData.bbox;
     const lockerScale=lockerBounds?1.72/(lockerBounds.max.y-lockerBounds.min.y):1;
     const lockerWidth=lockerBounds?(lockerBounds.max.z-lockerBounds.min.z)*lockerScale:1.08;
     const lockerDepth=lockerBounds?(lockerBounds.max.x-lockerBounds.min.x)*lockerScale:0.48;
-    const north=r.z0>0;
-    const wallZ=north?r.z1:r.z0;
     // The classroom exterior wall extends 0.12 m inward from its centerline.
     const backWallZ=wallZ+(north?-1:1)*(lockerBounds?0.122+lockerDepth/2:0.4);
     if(!boxHitsWall(f,r.x1-1.3,backWallZ,lockerWidth,lockerDepth)){
       put(r.x1-1.3,backWallZ,lockerWidth,1.72,lockerDepth,MAT.locker,{col:false},'locker_bank',lockerScale,north?Math.PI/2:-Math.PI/2);
     }
-    addBox(f,r.x0+1.2,y+1.4,r.z0>0?r.z1-0.12:r.z0+0.12,2.6,1.1,0.1,MAT.dark,{col:false}); // blackboard
+    const bbMesh=V2.ready?V2.cloneProp('blackboard_kr',{ground:false}):null;
+    if(bbMesh){
+      bbMesh.position.set(bbX,y+0.9,bbZ);
+      bbMesh.rotation.y=r.z0>0?Math.PI:0;
+      world.levels[f].add(bbMesh);
+    }else{
+      addBox(f,bbX,y+1.45,bbZ,2.6,1.1,0.1,MAT.dark,{col:false}); // blackboard
+    }
   }else if(th===1){ // office
     const n=irand(3,5);
     for(let i=0;i<n;i++){
       const x=rand(r.x0+1.4,r.x1-1.4),z=rand(r.z0+1.6,r.z1-1.2);
       if(boxHitsWall(f,x,z,1.35,0.7)||boxHitsKeepClear(f,x,z,1.35,0.7))continue;
       put(x,z,1.3,0.75,0.65,MAT.desk,{},'desk_chair_kr',1.18,(i*1.9)%TAU);
-      if(Math.random()<0.5){if(!V2.ready)addBox(f,x,y+0.95,z,1.4,0.4,0.1,MAT.wallDark,{col:false,ry:rand(0,TAU)});else rand(0,TAU);}
+      if(gameRandom()<0.5){if(!V2.ready)addBox(f,x,y+0.95,z,1.4,0.4,0.1,MAT.wallDark,{col:false,ry:rand(0,TAU)});else rand(0,TAU);}
     }
     for(let i=0;i<irand(1,3);i++){
       for(let t=0;t<4;t++){
@@ -2123,11 +2154,15 @@ function furnishRoom(f,r,name){
     // bookshelf with books
     for(let t=0;t<4;t++){
       const bx=rand(r.x0+1.5,r.x1-1.5);
-      if(boxHitsWall(f,bx,r.z1-0.35,1.25,0.4)||boxHitsKeepClear(f,bx,r.z1-0.35,1.25,0.4))continue;
-      put(bx,r.z1-0.35,1.2,1.9,0.35,MAT.wallDark,{los:true});
-      const bt=new THREE.CanvasTexture(TEX.books);bt.colorSpace=THREE.SRGBColorSpace;
-      const bp=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.7),new THREE.MeshStandardMaterial({map:bt,roughness:.9}));
-      bp.position.set(bx,y+0.95,r.z1-0.53);world.levels[f].add(bp);
+      if(boxHitsWall(f,bx,r.z1-0.35,1.45,0.48)||boxHitsKeepClear(f,bx,r.z1-0.35,1.45,0.48))continue;
+      if(V2.ready&&V2.propGltf.office_bookshelf){
+        put(bx,r.z1-0.35,1.4,2.0,0.42,MAT.wallDark,{los:true},'office_bookshelf',1,Math.PI);
+      }else{
+        put(bx,r.z1-0.35,1.4,2.0,0.42,MAT.wallDark,{los:true});
+        const bt=new THREE.CanvasTexture(TEX.books);bt.colorSpace=THREE.SRGBColorSpace;
+        const bp=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.7),new THREE.MeshStandardMaterial({map:bt,roughness:.9}));
+        bp.position.set(bx,y+1,r.z1-0.565);world.levels[f].add(bp);
+      }
       break;
     }
   }else if(th===2){ // biology & chemistry labs (lab_bench_jars + locker_bank)
@@ -2170,9 +2205,9 @@ function furnishRoom(f,r,name){
     }
   }
   // scattered debris + blood
-  for(let i=0;i<3;i++)if(Math.random()<0.5)addBox(f,rand(r.x0+1,r.x1-1),y+0.06,rand(r.z0+1,r.z1-1),rand(0.2,0.5),0.12,rand(0.2,0.5),MAT.dark,{col:false,ry:rand(0,TAU)});
-  if(Math.random()<0.6)decal(f,rand(r.x0+1.5,r.x1-1.5),rand(r.z0+1.5,r.z1-1.5),rand(0.4,0.9),pick(MAT.blood));
-  if(Math.random()<0.5)posterOn(f,Math.random()<0.5?r.x0+0.13:r.x1-0.13,y+1.6,rand(r.z0+1.5,r.z1-1.5),Math.random()<0.5?Math.PI/2:-Math.PI/2,irand(0,3));
+  for(let i=0;i<3;i++)if(gameRandom()<0.5)addBox(f,rand(r.x0+1,r.x1-1),y+0.06,rand(r.z0+1,r.z1-1),rand(0.2,0.5),0.12,rand(0.2,0.5),MAT.dark,{col:false,ry:rand(0,TAU)});
+  if(gameRandom()<0.6)decal(f,rand(r.x0+1.5,r.x1-1.5),rand(r.z0+1.5,r.z1-1.5),rand(0.4,0.9),pick(MAT.blood));
+  if(gameRandom()<0.5)posterOn(f,gameRandom()<0.5?r.x0+0.13:r.x1-0.13,y+1.6,rand(r.z0+1.5,r.z1-1.5),gameRandom()<0.5?Math.PI/2:-Math.PI/2,irand(0,3));
 }
 
 /* ---------- per-floor power ----------
@@ -2253,6 +2288,7 @@ function buildFloor(f){
   // floor label + stairwell sign
   signOn(f,16.13,y+1.9,0.2,-Math.PI/2,TEX.floorLabel(f),1.1,0.55,EXIT_GLOW);
   signOn(f,15.84,y+2.55,0.2,-Math.PI/2,TEX.sign(T('sg_stairs'),'#06180a','#59ff7a'),1.5,0.38,EXIT_GLOW);
+  const interiorStart=L.children.length;
   // ---- corridor lights · FIXED INVENTORY. three.js bakes the visible light counts into every
   // material's shader program: a floor with a different light count than its neighbours forces a
   // full program recompile on each stairwell crossing (multi-second stalls). So every floor
@@ -2260,13 +2296,13 @@ function buildFloor(f){
   const LITE=MD.id==='lite';
   for(let lx=-21,lidx=0;lx<16;lx+=6,lidx++){
     const slot=(lidx===1||lidx===3||lidx===5);   // the 3 real-light slots among the 7 lamp fixtures
-    const lit=Math.random()<(slot?Math.min(1,PW.lamps*1.6):PW.lamps);
+    const lit=gameRandom()<(slot?Math.min(1,PW.lamps*1.6):PW.lamps);
     const li=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.07,0.24),lit?MAT.lamp:MAT.lampOff);
     li.position.set(lx,y+FH-0.16,0);L.add(li);
     if(slot){
       const pl=new THREE.PointLight(0xffe6b8,lit?PW.white:0,12,1.9);
       pl.position.set(lx,y+FH-0.5,0);L.add(pl);
-      if(lit&&Math.random()<PW.flicker){pl.userData.flicker=true;pl.userData.base=pl.intensity;world.flicker=world.flicker||[];world.flicker.push(pl);}
+      if(lit&&gameRandom()<PW.flicker){pl.userData.flicker=true;pl.userData.base=pl.intensity;world.flicker=world.flicker||[];world.flicker.push(pl);}
     }
   }
   // red emergency slot · always present (a fixed light inventory), lit by the power profile
@@ -2332,7 +2368,7 @@ function buildFloor(f){
     const frontZ=r.z0>0?r.z0:r.z1;
     const dx1=rand(r.x0+2.5,r.x1-2.5);
     const doorXs=[dx1];
-    if(r.x1-r.x0>11&&Math.random()<0.7){
+    if(r.x1-r.x0>11&&gameRandom()<0.7){
       const dx2=dx1>=(r.x0+r.x1)/2?rand(r.x0+2,r.x0+4.5):rand(r.x1-4.5,r.x1-2);
       if(Math.abs(dx2-dx1)>2.2)doorXs.push(dx2);
     }
@@ -2359,7 +2395,7 @@ function buildFloor(f){
       signOn(f,dx,y+2.5,sz,r.z0>0?Math.PI:0,TEX.sign(names[layout.rooms.length%names.length],'#15151a','#b9b1a4'),1.7,0.34);
       if(r.z0>0)northDoorXs.push(dx);
     }
-    if(r.x1-r.x0>10&&Math.random()<0.5){ // internal partition for maze feel
+    if(r.x1-r.x0>10&&gameRandom()<0.5){ // internal partition for maze feel
       // never let the partition land in a doorway (it would split the gap and seal the room)
       const zBack=r.z0>0?r.z1:r.z0;
       let px=null;
@@ -2412,13 +2448,13 @@ function buildFloor(f){
   let boardedN=0;
   for(const r of rooms){
     if(boardedN>=2)break;
-    if(r.door&&!r.door.boarded&&!questRoom(r)&&Math.random()<0.25&&f>0){r.door.boarded=true;
+    if(r.door&&!r.door.boarded&&!questRoom(r)&&gameRandom()<0.25&&f>0){r.door.boarded=true;
       const b=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.1),MAT.board);
       b.position.set(r.door.g.position.x+0.8,y+1.1,r.door.g.position.z+(r.z0>0?-0.1:0.1));
       b.rotation.y=r.z0>0?Math.PI:0;b.userData.ry=0;
       L.add(b);r.door.boardMesh=b;boardedN++;
       // guaranteed loot behind some boarded doors
-      if(Math.random()<0.6)spawnSupply(pick(['battery','flare']),f,r.x0+1,r.x1-1,Math.min(r.z0,r.z1)+1,Math.max(r.z0,r.z1)-1);
+      if(gameRandom()<0.6)spawnSupply(pick(['battery','flare']),f,r.x0+1,r.x1-1,Math.min(r.z0,r.z1)+1,Math.max(r.z0,r.z1)-1);
     }
   }
   // ---- regular pickups (more supplies in lite) · resting on open floor
@@ -2426,9 +2462,16 @@ function buildFloor(f){
   const nB=Math.max(2,Math.round(irand(2,4)*MD.loot));
   for(let i=0;i<nB;i++)spawnSupply('battery',f,X0,X1,Z0,Z1);
   spawnSupply('medkit',f,X0,X1,Z0,Z1);
-  if(Math.random()<MD.loot-0.9)spawnSupply('medkit',f,X0,X1,Z0,Z1);
+  if(gameRandom()<MD.loot-0.9)spawnSupply('medkit',f,X0,X1,Z0,Z1);
   if(f>=3)for(let i=0;i<Math.round(irand(1,2)*MD.loot);i++)spawnSupply('flare',f,X0,X1,Z0,Z1);
   if(f>=2)for(let i=0;i<irand(1,2);i++)spawnSupply('ammo',f,X0,X1,Z0,Z1);
+  // The concrete slabs occlude adjacent interiors away from the stairwell.
+  // Keep slabs, stairs, all lights and mobile actors on the default layer.
+  for(let i=interiorStart;i<L.children.length;i++){
+    const root=L.children[i];
+    if(root.position.x>=CFG.TOWER.x0)continue;
+    root.traverse(o=>{if(o.isMesh||o.isSprite)o.layers.set(f+1);});
+  }
   // ---- zombies · encounter escalation: floors 1-2 keep a lone drifter each (plus the
   // scripted first contact), then density climbs with height. Ji-eun's room stays empty.
   let zCount;
@@ -2442,7 +2485,7 @@ function buildFloor(f){
   for(let i=0;i<zCount;i++){
     const r=pick(zRooms);
     let type='shambler';
-    const roll=Math.random();
+    const roll=gameRandom();
     if(f>=2&&roll<0.22)type='runner';
     else if(f>=5&&roll<0.38)type='brute';
     else if(f>=4&&roll<0.54)type='crawler';
@@ -2790,7 +2833,7 @@ function navMask(f){
   const m=new Uint8Array(NAV.w*NAV.h),y=f*CFG.FH,pad=0.18;   // a body needs 1.16 m; a 1.6 m doorway keeps ~1.1 m of grid
   for(const c of world.cols[f]||[]){
     if(c.off)continue;
-    if(c.isDoor&&!(c.doorOf&&c.doorOf.open))continue;   // shut: they shoulder it open. open: the leaf itself is solid
+    if(c.isDoor&&!c.doorOf?.open&&!c.doorOf?.boarded&&!c.doorOf?.safe)continue; // only pass doors the AI can force open
     if(c.y1<y+0.35||c.y0>y+1.7)continue;               // low enough to step over / high enough to duck
     const i0=Math.max(0,Math.floor((c.x0-pad-NAV.x0)/NAV.c)),i1=Math.min(NAV.w-1,Math.floor((c.x1+pad-NAV.x0)/NAV.c));
     const j0=Math.max(0,Math.floor((c.z0-pad-NAV.z0)/NAV.c)),j1=Math.min(NAV.h-1,Math.floor((c.z1+pad-NAV.z0)/NAV.c));
@@ -3112,7 +3155,7 @@ function buildHumanoid(opts={}){
     parts._woundKinds=pool.slice(0,nW);
     parts._needLimbWounds=[];
     for(const k of parts._woundKinds){
-      if(k==='neck'){wound(T0,rand(0.03,0.05)*(Math.random()<0.5?1:-1),0.68,0.05,0.03,0.18);}   // THE bite
+      if(k==='neck'){wound(T0,rand(0.03,0.05)*(gameRandom()<0.5?1:-1),0.68,0.05,0.03,0.18);}   // THE bite
       else if(k==='chest')wound(T0,rand(-0.1,0.1),rand(0.3,0.45),0.113*(brute?1.23:1),0.035,rand(0.1,0.2));
       else if(k==='side')wound(T0,0.09*(brute?1.3:1),rand(0.12,0.25),0.105*(brute?1.23:1),0.03,0.12);
       else if(k==='scalp')wound(H,rand(-0.03,0.03),0.06,0.108,0.018,0.06);   // forehead gash
@@ -3186,10 +3229,10 @@ function buildHumanoid(opts={}){
   }
   if(parts._needLimbWounds){
     for(const k of parts._needLimbWounds){
-      if(k==='shoulder')parts._wound(Math.random()<0.5?parts.armL:parts.armR,0,-0.02,0.058,0.028,0.1);
-      else if(k==='arm'){const el=Math.random()<0.5?parts.elbowL:parts.elbowR;parts._wound(el,0,-0.12,0.04,0.024,0.1);
-        if(Math.random()<0.5)put(box(0.012,0.09,0.012),parts._woundMats.bone,0.01,-0.13,0.045,el);}  // bone showing
-      else if(k==='thigh')parts._wound(Math.random()<0.5?parts.legL:parts.legR,0,-0.22,-0.066,0.028,0.25,-1);
+      if(k==='shoulder')parts._wound(gameRandom()<0.5?parts.armL:parts.armR,0,-0.02,0.058,0.028,0.1);
+      else if(k==='arm'){const el=gameRandom()<0.5?parts.elbowL:parts.elbowR;parts._wound(el,0,-0.12,0.04,0.024,0.1);
+        if(gameRandom()<0.5)put(box(0.012,0.09,0.012),parts._woundMats.bone,0.01,-0.13,0.045,el);}  // bone showing
+      else if(k==='thigh')parts._wound(gameRandom()<0.5?parts.legL:parts.legR,0,-0.22,-0.066,0.028,0.25,-1);
     }
     delete parts._needLimbWounds;delete parts._wound;delete parts._woundMats;
   }
@@ -3234,7 +3277,7 @@ function updateDrips(dt){
     d.vy-=9.8*dt;d.sp.position.y+=d.vy*dt;
     if(d.sp.position.y<=d.floorY){
       scene.remove(d.sp);drips.splice(i,1);
-      if(Math.random()<0.35&&world.levels[d.f]){ // a small spot stays behind
+      if(gameRandom()<0.35&&world.levels[d.f]){ // a small spot stays behind
         const m=decal(d.f,d.sp.position.x,d.sp.position.z,rand(0.03,0.07),pick(MAT.blood));
         if(m){dripDecals.push(m);if(dripDecals.length>80){const o=dripDecals.shift();if(o.parent)o.parent.remove(o);}}
       }
@@ -3522,7 +3565,7 @@ class Zombie{
     this.cfg={...ZTYPES[type],speed:ZTYPES[type].speed*MD.zSpeed,chase:ZTYPES[type].chase*MD.zSpeed};
     // no two move alike: most drag themselves along, some keep pace, a few are fast
     this.pace=1;
-    if(!['watcher','park','jieun','brute','turned','boss'].includes(type)){const r=Math.random();this.pace=r<0.4?0.8:(r<0.83?1:1.18);}
+    if(!['watcher','park','jieun','brute','turned','boss'].includes(type)){const r=gameRandom();this.pace=r<0.4?0.8:(r<0.83?1:1.18);}
     this.cfg.speed*=this.pace;this.cfg.chase*=this.pace;
     if(type!=='boss')this.cfg.hp=Math.max(1,Math.round(this.cfg.hp*(MD.zHp??1)));   // the boss is the boss in both modes
     this.hp=this.cfg.hp;this.dead=false;this.state='idle';
@@ -3531,7 +3574,7 @@ class Zombie{
       const tint=tints[this.id%tints.length];
       this.body=buildHumanoid({robot:true,skin:tint.skin,cloth:tint.cloth});
     }else{
-      this.body=buildHumanoid({zombie:true,ztype:type,skin:this.cfg.skin,cloth:this.cfg.cloth,variant:irand(0,2),girl:Math.random()<0.35});
+      this.body=buildHumanoid({zombie:true,ztype:type,skin:this.cfg.skin,cloth:this.cfg.cloth,variant:irand(0,2),girl:gameRandom()<0.35});
     }
     // clone torso/head materials so hit-flash is per-zombie (V2 rigged GLBs already clone per-instance in spawnCharacter)
     if(!this.body.isV2Rig){
@@ -3564,8 +3607,8 @@ class Zombie{
     this.hurtT=0;this.corpseT=0;this.doorT=0;this.trailAcc=0;this.hpMax=this.cfg.hp;
     this.headTilt=rand(-0.3,0.3);this.twitchT=0;this.screamed=false;
     // a ruined body: every one limps on a different side, some have an arm that no longer works
-    this.gait={limp:type==='watcher'?0:rand(0.35,0.85),side:Math.random()<0.5?1:-1,
-      deadArm:(type!=='watcher'&&Math.random()<0.55)?(Math.random()<0.5?'L':'R'):null,
+    this.gait={limp:type==='watcher'?0:rand(0.35,0.85),side:gameRandom()<0.5?1:-1,
+      deadArm:(type!=='watcher'&&gameRandom()<0.55)?(gameRandom()<0.5?'L':'R'):null,
       loll:type==='watcher'?0.35:rand(0.12,0.5),twist:rand(-0.28,0.28),lean:rand(-0.14,0.14),
       armOff:{L:rand(-0.3,0.2),R:rand(-0.3,0.2)},jerkT:rand(1,4),jd:0,jx:0,jz:0,jy:0};
     this.dripT=rand(0.5,2);
@@ -5800,7 +5843,8 @@ function interactTargets(){
       continue;
     }
     const tq={park:['q_park','q_parktalk'],jieun:['q_jieun','q_jtalk']}[npc.key]||[];
-    add('enter',c.x,c.z,npc.f,{label:T('l_talk',{n:npc.name}),fn:()=>npc.talk()},true,tq.some(k=>qi===QI[k])?0.15:1);   // talking is the objective: it beats a battery at your feet
+    const objective=tq.some(k=>qi===QI[k]);
+    add('enter',c.x,c.z,npc.f,{objective,label:T('l_talk',{n:npc.name}),fn:()=>npc.talk()},true,objective?0.15:1);   // talking is the objective: it beats a battery at your feet
   }
   if(world.terminal&&pf===world.terminal.f){
     add('e',world.terminal.x,world.terminal.z+0.9,pf,{label:T(G.flags.power?'l_cctv':'l_cctv_bak'),fn:()=>{
@@ -5863,7 +5907,7 @@ function updateInteract(dt){
     }
   }
   // [E] does both "use" and "talk": the target you look at (or the one the objective needs) wins
-  const eT=(tg.e&&tg.enter)?(tg.enter.score<=tg.e.score?tg.enter:tg.e):(tg.e||tg.enter);
+  const eT=(tg.e&&tg.enter)?(tg.enter.objective||tg.enter.score<=tg.e.score?tg.enter:tg.e):(tg.e||tg.enter);
   if(eT){rows.push({key:'e',label:eT.label});if(eDown)eT.fn();}
   if(!rows.length&&tg.info){rows.push({key:null,label:tg.info.label});if(eDown||spDown)toast(T('t_need_crowbar2'));}
   showPrompt(rows);setBar(bar);
@@ -7837,8 +7881,31 @@ function makeLightBudget(Type, limit, candidates) {
   });
   return {limit, candidates, padding, ranked:[]};
 }
+// A corridor camera can only see room furniture through the doorways in its front wall.
+// Use full visual bounds (including chair backs) and allow for the gaps around door leaves.
+function updateFurnitureVisibility(floor){
+  const {x,z}=camera.position;
+  const corridor=Math.abs(z)<1.4&&x<15.5;
+  for(const b of world.furn||[]){
+    const {mesh,wall,bounds}=b;
+    if(!corridor||!wall||wall.f!==floor){mesh.visible=true;continue;}
+    // The extremes of the projected interval occur at corners of the bounding box.
+    const a=(wall.z-z)/(bounds.min.z-z),d=(wall.z-z)/(bounds.max.z-z);
+    const left=x+Math.min(a*(bounds.min.x-x),d*(bounds.min.x-x));
+    const right=x+Math.max(a*(bounds.max.x-x),d*(bounds.max.x-x));
+    mesh.visible=wall.doors.some(dx=>left<=dx+0.9&&right>=dx-0.9);
+  }
+}
 function updateLightBudget() {
   if (!world.lightBudgets) return;
+  const floor=Math.floor(camera.position.y/CFG.FH);
+  if(world.built)updateFurnitureVisibility(floor);
+  if(!world.built||floor<0||floor>=CFG.FLOORS||camera.position.x>=CFG.TOWER.x0-3){
+    camera.layers.enableAll(); // shader warm-up, tower, rooftop and ending
+  }else{
+    camera.layers.set(0);
+    camera.layers.enable(floor+1);
+  }
   for (const {limit,candidates,padding,ranked} of world.lightBudgets) {
     ranked.length = 0;
     for (const light of candidates) {
@@ -7865,9 +7932,10 @@ function startWorld(mode){
   scene.fog=new THREE.FogExp2(MD.fog,MD.fogD);
   world.hemi=MD.hemi?new THREE.HemisphereLight(0xcfe0ff,0x9a9080,0.78):new THREE.HemisphereLight(0x2c3b52,0x141822,0.30);
   scene.add(world.hemi);
-  const rnd=Math.random;
-  if(G.mp&&G.seed)Math.random=seededRandom(G.seed);
-  try{buildTextures();buildWorld();}finally{Math.random=rnd;}
+  // Only gameplay code draws from this stream. Three.js UUIDs use their own randomness.
+  const previousRandom=gameRandom;
+  if(G.mp&&G.seed)gameRandom=seededRandom(G.seed);
+  try{buildTextures();buildWorld();}finally{gameRandom=previousRandom;}
   G.revUsed=0;player.spec=false;G.turned=false;
   setupViewModel();
   setupDust();
@@ -7914,6 +7982,14 @@ function startWorld(mode){
     renderer.compile(scene,camera);
   }
   world.levels.forEach((l,i)=>l.visible=_vis[i]);
+  for(const b of world.furn||[]){
+    const bounds=new THREE.Box3().setFromObject(b.mesh);
+    b.bounds=bounds;
+    b.wall=world.frontWalls.find(w=>w.f===b.f&&w.x0<=bounds.min.x&&w.x1>=bounds.max.x&&
+      (w.z>0?bounds.min.z>w.z:bounds.max.z<w.z));
+  }
+  world.resources=new Set();
+  for(const level of world.levels)collectResources(level,world.resources);
   world.built=true;
   for(const g of world.gates)g.refreshLamp();
 }
@@ -7927,7 +8003,10 @@ function beginGame(cont){
   $('hintKey').innerHTML=T('hint')+(G.mp?T('hint_mp'):'');
   if(cont||(G.mp&&!G.host))player.pos.set(14.5,CHECK.floor*CFG.FH+0.1,0);
   else player.pos.set(-21.5,0.1,0);
-  if(playerBody.name){playerBody.g.remove(playerBody.name);}
+  if(playerBody.name){
+    playerBody.g.remove(playerBody.name);
+    playerBody.name.material.map?.dispose();playerBody.name.material.dispose();
+  }
   playerBody.name=nameSprite(G.myName||'You');
   playerBody.name.position.y=2.2;
   playerBody.g.add(playerBody.name);
@@ -8039,7 +8118,41 @@ function setSelMode(m){
 $('modeScary').onclick=()=>setSelMode('scary');
 $('modeLite').onclick=()=>setSelMode('lite');
 setSelMode(G.selMode);
+// Collect by identity because GLTF clones share geometry, textures and sometimes materials.
+function collectResources(root,resources){
+  root?.traverse(o=>{
+    if(o.geometry&&!o.isSprite)resources.add(o.geometry); // Three shares its sprite quad
+    if(o.skeleton)resources.add(o.skeleton);
+    if(o.userData.cctv?.feed)resources.add(o.userData.cctv.feed);
+    for(const m of [].concat(o.material||[])){
+      if(resources.has(m))continue;
+      resources.add(m);
+      for(const value of Object.values(m))if(value?.isTexture)resources.add(value);
+    }
+  });
+}
+function disposeWorldResources(){
+  const shared=new Set([haloTexture,haloPlane,_dotTex,_dripMat,V2.flashlightCookie,
+    ...Object.values(_HGEO),...Object.values(_HMAT)]);
+  for(const registry of [V2.charGltf,V2.propGltf,V2.vmGltf]){
+    for(const asset of Object.values(registry))collectResources(asset.scene,shared);
+  }
+  for(const maps of [...Object.values(V2.pbrRaw),...V2._pbrCache?.values()||[]]){
+    for(const map of Object.values(maps))shared.add(map);
+  }
+  for(const mat of V2._propMatCache?.values()||[])shared.add(mat);
+  // Include both the original build (even removed planks) and later effects or spawns.
+  const owned=world.resources||new Set();
+  for(const root of [...world.levels,vm,dust,...flares.map(f=>f.g),
+    ...bursts.map(b=>b.sp),...pings.map(p=>p.m)])collectResources(root,owned);
+  if(vm){camera.remove(vm);vm=null;}
+  for(const p of pings)scene.remove(p.m);
+  pings.length=0;
+  for(const resource of owned)if(!shared.has(resource))resource.dispose();
+  world.resources=null;
+}
 function resetWorld(){
+  disposeWorldResources();
   player.medkitT=0;
   archiveRunning=false;choiceSt=null;jieunResolved=false;
   {const c=$('choice');if(c)c.style.display='none';}
@@ -8052,12 +8165,6 @@ function resetWorld(){
   world.cols=Array.from({length:CFG.FLOORS+1},()=>[]);
   world.levels=[];world.layout=[];world.items=[];world.doors=[];world.gates=[];world.zombies=[];world.npcs=[];
   navReset();
-  for(const monitor of world.termMons||[]){
-    if(!monitor.userData.cctv)continue;
-    monitor.userData.cctv.feed.dispose();
-    monitor.material.dispose();
-    monitor.geometry.dispose();
-  }
   world.furn=[];world.keep=[];world.zmap=new Map();world.flicker=[];world.termMons=[];world.trails=[];
   world.roomDoor={};world.frontWalls=[];world.breakers={};world.terminal=null;world.roofGroup=null;world.heli=null;
   ending=null;G.jTension=0;
