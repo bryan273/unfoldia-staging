@@ -1859,8 +1859,8 @@ class DoorC{
       play('creak',{pos:this.g.position,vol:.8,ref:14});
       const lx=this.g.position.x,lz=this.g.position.z;
       emitNoise(lx,lz,this.f,this.creaky?9:5);
-      if(G.host&&G.mp)netBroadcast({t:'ev',k:'door',id:this.id,open:o});
     }
+    if(G.host&&G.mp&&!RESTORING)netBroadcast({t:'ev',k:'door',id:this.id,open:o});
   }
   update(dt){
     if(this.pendingClose)this.setOpen(false,this.closeSound);
@@ -2090,6 +2090,9 @@ function updatePickupLights(t){
     light.intensity=strength*clamp((9.5-d)/3.5,0,1);
   });
 }
+// Co-op trays already contain four separate copies. The host awards each slot once.
+function traySupply(it){return it.onTray&&(it.type==='pistol'||it.type==='ammo');}
+function sharedPickup(it){return it.type.startsWith('card')||traySupply(it);}
 class Pickup{
   constructor(type,f,x,y,z,opts={}){
     this.id=opts.id||('it'+(ITEM_N++));
@@ -2265,9 +2268,7 @@ class Pickup{
     this.taken=true;this.g.visible=false;
     G.taken.add(this.id);
     play('pickup',{vol:.7});
-    // co-op: only keycards are shared (the mission moves on for everyone). Crowbars, guns, ammo,
-    // medkits, batteries… stay in the world for each friend to take their own.
-    if(!this.type.startsWith('card'))return;
+    if(!sharedPickup(this))return;
     if(G.mp&&!G.host)netSend({t:'ev',k:'take',id:this.id});
     if(G.host&&G.mp)netBroadcast({t:'ev',k:'take',id:this.id});
   }
@@ -4785,12 +4786,15 @@ class Zombie{
     g.position.x=lerp(g.position.x,this.netX,Math.min(1,dt*10));
     g.position.y=lerp(g.position.y,this.netY,Math.min(1,dt*10));
     g.position.z=lerp(g.position.z,this.netZ,Math.min(1,dt*10));
-    if(this.netYaw!==undefined)g.rotation.y=this.netYaw;
+    if(this.netYaw!==undefined)g.rotation.y=this.yaw+=angDiff(this.yaw,this.netYaw)*Math.min(1,dt*18);
     this.f=this.netF??this.f;
     if(this.netDead&&!this.dead){this.die(true);return;}
     const chase=this.netState===2;
     this.stepFx(Math.hypot(g.position.x-ox,g.position.z-oz),this.f===player.floor?Math.hypot(g.position.x-player.pos.x,g.position.z-player.pos.z):1e9);
-    this.animateBody(dt,true,chase,false);
+    this.state=chase?'chase':this.netState===1?'investigate':'idle';
+    const travel=Math.hypot(g.position.x-ox,g.position.z-oz);
+    this.phase+=travel*4;
+    this.animateBody(dt,travel>.001,chase,false);
   }
   /* ---- how a ruined body moves: uneven stride, a dragging pigeon-toed leg, a dead arm,
      a lolling head, and sudden snaps of the spine and neck ---- */
@@ -4967,13 +4971,13 @@ class SurvivorNPC{
         const q=this.netTarget,p=g.position;
         let spd=0;
         if(q){
-          const d=Math.hypot(q[0]-p.x,q[1]-p.y,q[2]-p.z),k=Math.min(1,dt*15,dt*5.5/(d||1));
+          const d=Math.hypot(q[0]-p.x,q[1]-p.y,q[2]-p.z),k=Math.min(1,dt*18);
           p.x+=k*(q[0]-p.x);p.y+=k*(q[1]-p.y);p.z+=k*(q[2]-p.z);
           this.setFloor(clamp(Math.round(p.y/CFG.FH),0,CFG.FLOORS));
           this.yaw+=angDiff(this.yaw,q[3])*Math.min(1,dt*15);g.rotation.y=this.yaw;
           spd=dt>0?d*k/dt:0;
         }
-        const fired=!!q?.[7]&&q[7]!==this.shotSeq&&!!q[8];
+        const fired=!!this.pendingShot;this.pendingShot=0;
         if(q)this.shotSeq=q[7]||0;
         const shooting=!!q?.[6]||fired;
         if(fired)g.rotation.y=this.yaw=q[3];
@@ -6640,7 +6644,12 @@ function itemQuest(it){ // story items belong to one mission step
   if(it.id.startsWith('story-card-'))return 'q_'+it.id.slice(11);
   return null;
 }
-function takeItem(it){
+function takeItem(it,granted=false){
+  if(it.taken)return;
+  if(G.mp&&!G.host&&traySupply(it)&&!granted){
+    netSend({t:'ev',k:'claim',id:it.id});
+    return;
+  }
   const q=itemQuest(it);
   if(q&&!questAt(q)){notYet();return;}
   it.take();
@@ -6914,9 +6923,10 @@ function lightRoofFlare(quiet){
   if(first)ex.burn=0;
   updateRoofFlood(ex,0);
   ex.ring.material.emissive.setHex(0xff5533);
-  if(quiet||!first)return;
+  if(!first)return;
+  G.flareT=0;G.waveT=ROOF.FIRST_WAVE;extractProg=0;
+  if(quiet)return;
   netFlag('flareLit');
-  G.flareT=0;G.waveT=ROOF.FIRST_WAVE;extractProg=0;   // roofSpawned keeps counting from the arrival (cap = ROOF.TOTAL)
   toast(T('t_flarelit'));
   play('flare',{vol:1});play('alarm',{vol:.55,force:true});
   setLoop('chopper',0.7);
@@ -7043,6 +7053,11 @@ function updateRoof(dt){
   }
   const vx=g.position.x-ox,vz=g.position.z-oz;
   if(vx*vx+vz*vz>1e-6)g.rotation.y+=angDiff(g.rotation.y,Math.atan2(-vz,vx))*Math.min(1,dt*1.5);
+  if(G.mp&&!G.host&&h.target&&!G.flags.victory){
+    const [x,y,z,yaw]=h.target,a=1-Math.exp(-dt*18);
+    g.position.lerp({x,y,z},a);
+    g.rotation.y+=angDiff(g.rotation.y,yaw)*a;
+  }
   if(h.rotor)h.rotor.rotation.y+=dt*24;
   if(h.tailRotor)h.tailRotor.rotateY(dt*34);
   if(world.roofGroup.visible)aimRoofSpot(h,ex,dt);
@@ -7120,7 +7135,7 @@ function runCctvArchive(){
       // Commit on the last advance even if the player exits during the final note.
       toast(T('t_objdone'));
       questCheck();cctvAftermath();
-      if(G.host&&G.mp)netBroadcast({t:'ev',k:'cctv'});
+      netTell({t:'ev',k:'cctv'});
       return;
     }
     txt.textContent+=lines[i]+'\n';i++;
@@ -7835,7 +7850,6 @@ function doVictory(){
   setLoop('dread',0);
   clearSave();
   document.exitPointerLock&&document.exitPointerLock();
-  if(G.mp&&!G.host)netSend({t:'ev',k:'vic'});
   if(G.host&&G.mp)netBroadcast({t:'ev',k:'vic'});
   startEnding();
 }
@@ -7979,14 +7993,28 @@ function netEv(fn){NETAPPLY=true;try{fn();}finally{NETAPPLY=false;}}
 function netSend(msg){if(NETAPPLY)return;if(net.con&&net.con.open)net.con.send(msg);}
 function netBroadcast(msg){if(NETAPPLY)return;for(const c of net.conns)if(c.open)c.send(msg);}
 const net={peer:null,con:null,conns:[],remotes:new Map(),code:null,ready:false,posT:0,snapT:0,cid:1};
-// STUN servers reachable both inside and outside China (Google's alone is blocked there, so peers
-// on different networks never found a route and the join just hung). PeerJS's TURN kept as a last resort.
+// PeerJS is bundled in play.html. Only the WebSocket fallback needs a CDN.
 const PEER_OPTS={debug:0,config:{iceServers:[
-  {urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']},
-  {urls:['stun:stun.miwifi.com:3478','stun:stun.chat.bilibili.com:3478']},
-  {urls:'turn:eu-0.turn.peerjs.com:3478',username:'peerjs',credential:'peerjsp'},
+  {urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302','stun:stun.miwifi.com:3478']}
 ]}};
-const RELAY_AFTER_MS=6000;   // no direct route by then: switch to the relay
+const RELAY_AFTER_MS=3500,CONNECT_LIMIT_MS=12000;
+let mqttLoader;
+function loadRelay(){
+  if(typeof mqtt!=='undefined')return Promise.resolve();
+  return mqttLoader??=new Promise((resolve,reject)=>{
+    const urls=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
+    function next(){
+      if(!urls.length){mqttLoader=null;reject(new Error('MQTT unavailable'));return;}
+      const script=document.createElement('script');
+      const timer=setTimeout(fail,2500);
+      function fail(){clearTimeout(timer);script.onload=script.onerror=null;script.remove();next();}
+      script.src=urls.shift();script.onerror=fail;
+      script.onload=()=>{clearTimeout(timer);resolve();};
+      document.head.appendChild(script);
+    }
+    next();
+  });
+}
 
 /* ---- RELAY: when two computers can't talk directly (VPN / proxy apps in TUN mode, campus Wi-Fi that
    isolates devices, strict NAT), all co-op traffic goes through a free public MQTT broker over secure
@@ -7996,16 +8024,17 @@ const RELAY_AFTER_MS=6000;   // no direct route by then: switch to the relay
 const RELAY_BROKERS=['wss://broker-cn.emqx.io:8084/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const RELAY_ROOT='rooftop-escape/v1/';
 const relayClients=[];
-function relayConnect(url){
+async function relayConnect(url){
+  await loadRelay();
   return new Promise((res,rej)=>{
     if(typeof mqtt==='undefined'){rej(new Error('no mqtt'));return;}
     let done=false,c;
-    try{c=mqtt.connect(url,{connectTimeout:7000,reconnectPeriod:2000,keepalive:20,clean:true,clientId:'re_'+Math.random().toString(16).slice(2,12)});}
+    try{c=mqtt.connect(url,{connectTimeout:2800,reconnectPeriod:2000,keepalive:20,clean:true,clientId:'re_'+Math.random().toString(16).slice(2,12)});}
     catch(e){rej(e);return;}
     const fin=(ok,v)=>{if(done)return;done=true;if(ok)res(c);else{try{c.end(true);}catch(_){}rej(v);}};
     c.once('connect',()=>fin(true));
     c.once('error',e=>fin(false,e));
-    setTimeout(()=>fin(false,new Error('timeout')),8000);
+    setTimeout(()=>fin(false,new Error('timeout')),3100);
   });
 }
 /* looks like a PeerJS DataConnection (open · send · on('data'|'close')), so the game code doesn't care */
@@ -8056,12 +8085,15 @@ class RelayConn{
 /* host: listen on every broker we can reach, so a guest on any of them finds the room */
 function relayHost(code){
   const inTopic=RELAY_ROOT+code+'/h';
+  // Regional endpoints may share a broker cluster and deliver the same hello.
+  const guests=new Map();
   for(const url of RELAY_BROKERS){
     relayConnect(url).then(c=>{
       if(!G.host||net.hostCode!==code){try{c.end(true);}catch(_){}return;}
       relayClients.push(c);
-      const guests=new Map();
-      c.subscribe(inTopic,{qos:1});
+      c.subscribe(inTopic,{qos:1},(err,granted)=>{
+        if(!err&&granted?.[0]?.qos<128)hostReady(code);
+      });
       c.on('message',(topic,buf)=>{
         let m;try{m=JSON.parse(buf.toString());}catch(_){return;}
         if(!m||!m.f||!m.d)return;
@@ -8069,34 +8101,36 @@ function relayHost(code){
         if(!con||!con.open){
           if(m.d.t!=='hello')return;
           con=new RelayConn(c,RELAY_ROOT+code+'/g/'+m.f,'H');guests.set(m.f,con);
+          con.on('close',()=>guests.delete(m.f));
           acceptConn(con);
         }
         if(!con.seen(m.s))con.recv(m.d);
       });
-      hostReady(code);   // the lobby opens even if the direct-connection server is unreachable
     }).catch(()=>{});
   }
 }
 /* guest: try each broker in turn · say hello, wait for the host's welcome */
 async function relayJoin(code,tok,onUp){
-  const gid=Math.random().toString(36).slice(2,10);
   for(const url of RELAY_BROKERS){
+    const gid=Math.random().toString(36).slice(2,10);
     if(net.joinTok!==tok||net.ready)return;
     let c;try{c=await relayConnect(url);}catch(_){continue;}
     if(net.joinTok!==tok||net.ready){try{c.end(true);}catch(_){}return;}
     const con=new RelayConn(c,RELAY_ROOT+code+'/h',gid);
     const welcomed=await new Promise(res=>{
-      c.subscribe(RELAY_ROOT+code+'/g/'+gid,{qos:1},()=>{
+      const timer=setTimeout(()=>res(false),2200);
+      c.subscribe(RELAY_ROOT+code+'/g/'+gid,{qos:1},err=>{
+        if(err||!con.open||net.joinTok!==tok){res(false);return;}
         c.on('message',(topic,buf)=>{let m;try{m=JSON.parse(buf.toString());}catch(_){return;}if(m&&m.d&&!con.seen(m.s))con.recv(m.d);});
-        con.on('data',d=>{if(d&&d.t==='welcome'){con.welcome=d;res(true);}});
+        con.on('data',d=>{if(d&&d.t==='welcome'){clearTimeout(timer);con.welcome=d;res(true);}});
         con.send({t:'hello',name:G.myName});
-        setTimeout(()=>res(false),6000);
+
       });
     });
-    if(welcomed&&net.joinTok===tok){relayClients.push(c);onUp(con);return;}
-    con.open=false;clearInterval(con.pingT);try{c.end(true);}catch(_){}
+    if(welcomed&&net.joinTok===tok&&!net.ready){relayClients.push(c);onUp(con);return;}
+    con.close();try{c.end(false);}catch(_){}
   }
-  if(net.joinTok===tok&&!net.ready)menuMsg(T('msg_p2pfail'));
+  if(net.joinTok===tok&&!net.ready&&!net.peer)failRoom(T('msg_p2pfail'));
 }
 addEventListener('pagehide',()=>{   // tell the other side at once instead of letting it time out
   for(const c of net.conns)if(c.relay)c.close(true);
@@ -8108,10 +8142,11 @@ function menuMsg(t){$('menuMsg').textContent=t;}
 
 function hostReady(code){
   if(net.ready||net.hostCode!==code)return;
-  net.ready=true;net.code=code;$('lobbyCode').textContent=code;showLobby();
+  clearTimeout(net.deadline);net.ready=true;net.code=code;$('lobbyCode').textContent=code;showLobby();
 }
 function acceptConn(con){
   net.conns.push(con);
+  con.on('error',()=>con.close());
   con.on('data',d=>onData(d,con));
   con.on('close',()=>{
     net.conns=net.conns.filter(c=>c!==con);
@@ -8119,56 +8154,112 @@ function acceptConn(con){
     refreshLobby();netBroadcast({t:'lobby',names:lobbyNames()});
   });
 }
+function resetRoom(){
+  clearTimeout(net.deadline);
+  net.hostCode=net.joinTok=null;
+  const old=net.peer;
+  net.peer=net.con=null;
+  net.ready=net.viaRelay=net.launched=false;net.lever=0;
+  net.start=null;
+  old?.destroy();
+  for(const c of relayClients.splice(0))c.end(true);
+}
+function failRoom(message){
+  resetRoom();
+  G.mp=false;
+  $('lobby').style.display='none';$('menu').style.display='flex';
+  menuMsg(message);
+}
 function hostRoom(){
+  resetRoom();
   const code=genCode();
   G.mp=true;G.host=true;G.myId='H';G.myName=getName();
   net.hostCode=code;
   menuMsg(T('msg_creating'));
-  let peer=null;
-  try{peer=net.peer=new Peer('zfesc-'+code,PEER_OPTS);}catch(_){peer=null;}   // direct connections
-  relayHost(code);                                                               // + the relay, in parallel
-  if(!peer)return;
-  peer.on('open',()=>hostReady(code));
-  peer.on('error',e=>{
-    if(e.type==='unavailable-id'&&!net.ready){try{peer.destroy();}catch(_){ } hostRoom();}
-    else if(!net.ready&&G.mode!=='playing'&&e.type!=='unavailable-id')menuMsg(T('msg_neterr',{e:e.type}));
-  });
-  peer.on('connection',acceptConn);
+  const live=()=>net.hostCode===code;
+  net.deadline=setTimeout(()=>{if(live()&&!net.ready)failRoom(T('msg_neterr',{e:'timeout'}));},CONNECT_LIMIT_MS);
+  function listen(attempt){
+    if(!live())return;
+    let peer;
+    try{peer=net.peer=new Peer('zfesc-'+code,PEER_OPTS);}catch{return;}
+    const active=()=>live()&&net.peer===peer;
+    const retry=()=>{
+      if(!active()||peer.open||net.conns.some(c=>!c.relay))return;
+      net.peer=null;peer.destroy();
+      if(!attempt)setTimeout(()=>listen(1),200);
+    };
+    setTimeout(retry,RELAY_AFTER_MS);
+    peer.on('open',()=>{if(active())hostReady(code);});
+    peer.on('error',e=>{
+      if(!active())return;
+      if(e.type==='unavailable-id'&&!net.ready){hostRoom();return;}
+      retry();
+    });
+    // Losing signaling does not invalidate already open data channels.
+    peer.on('disconnected',()=>{
+      if(!active()||peer.destroyed)return;
+      setTimeout(()=>{if(active()&&peer.disconnected&&!peer.destroyed)peer.reconnect();},800);
+    });
+    peer.on('connection',con=>{if(active())acceptConn(con);});
+  }
+  listen(0);
+  relayHost(code);
 }
 function joinRoom(code){
-  if(net.peer){try{net.peer.destroy();}catch(_){}}
-  net.peer=null;net.ready=false;net.con=null;
+  resetRoom();
   const tok=net.joinTok={};
   const live=()=>net.joinTok===tok;
   menuMsg(T('msg_connecting',{c:code}));
-  const hostGone=()=>{if(G.mode!=='playing'){menuMsg(T('msg_hostclosed'));}else{toast(T('t_disc'));location.reload();}};
-  let relayOn=false;
-  const goRelay=()=>{   // the direct route failed or is too slow: use the relay instead
-    if(relayOn||!live()||net.ready)return;relayOn=true;
-    if(net.peer){try{net.peer.destroy();}catch(_){}net.peer=null;}
+  net.deadline=setTimeout(()=>{if(live()&&!net.ready)failRoom(T('msg_p2pfail'));},CONNECT_LIMIT_MS);
+  const hostGone=()=>{
+    if(!live())return;
+    if(!G.started){
+      if(film)finishFilm(film,null,true);
+      bootToken=null;$('fade').style.opacity='0';$('v2Load')?.classList.add('hidden');
+      failRoom(T('msg_hostclosed'));return;
+    }
+    toast(T('t_disc'));location.reload();
+  };
+  const goRelay=()=>{
+    if(!live()||net.ready||tok.relay)return;
+    tok.relay=true;
+    // Keep an in-flight ICE negotiation alive until a broker actually answers.
     menuMsg(T('msg_relay'));
     relayJoin(code,tok,con=>{
       if(!live())return;
+      const old=net.peer;net.peer=null;old?.destroy();
       net.con=con;net.viaRelay=true;
-      con.on('data',d=>{if(d&&d.t!=='welcome')onData(d,con);});
-      con.on('close',()=>{if(live())hostGone();});
+      con.on('data',d=>{if(live()&&d&&d.t!=='welcome')onData(d,con);});
+      con.on('close',hostGone);
       onData(con.welcome,con);
-      menuMsg(T('msg_connected'));
     });
   };
   setTimeout(goRelay,RELAY_AFTER_MS);
-  let peer;
-  try{peer=net.peer=new Peer(PEER_OPTS);}catch(_){goRelay();return;}
-  const direct=()=>live()&&!relayOn&&net.peer===peer;
-  peer.on('open',()=>{
-    if(!direct())return;
-    const con=peer.connect('zfesc-'+code,{reliable:true});
-    net.con=con;
-    con.on('open',()=>{if(!direct())return;con.send({t:'hello',name:G.myName});});
-    con.on('data',d=>{if(live()&&net.con===con)onData(d,con);});
-    con.on('close',()=>{if(live()&&net.con===con)hostGone();});
-  });
-  peer.on('error',()=>goRelay());   // blocked, unreachable, or the room lives on the relay only
+  function connect(attempt){
+    if(!live()||net.ready)return;
+    let peer;
+    // Supply our own random ID to avoid a separate HTTP round trip to /id.
+    try{peer=net.peer=new Peer('zfguest-'+genCode()+genCode(),PEER_OPTS);}catch{goRelay();return;}
+    const direct=()=>live()&&net.peer===peer;
+    const retry=()=>{
+      if(!direct()||net.ready)return;
+      net.peer=net.con=null;peer.destroy();
+      if(attempt){goRelay();return;}
+      menuMsg(T('msg_retry'));setTimeout(()=>connect(1),350);
+    };
+    peer.on('open',()=>{
+      if(!direct()||net.con)return;
+      const con=net.con=peer.connect('zfesc-'+code,{reliable:true});
+      if(!con){retry();return;}
+      con.on('open',()=>{if(direct())con.send({t:'hello',name:G.myName});});
+      con.on('data',d=>{if(direct())onData(d,con);});
+      const lost=()=>{if(direct())net.ready?hostGone():retry();};
+      con.on('close',lost);con.on('error',lost);
+    });
+    peer.on('error',retry);
+    if(!attempt)setTimeout(()=>{if(!peer.open)retry();},2800);
+  }
+  connect(0);
 }
 function lobbyNames(){return [G.myName,...[...net.remotes.values()].map(r=>r.name)];}
 function sendPosition(override){
@@ -8182,12 +8273,16 @@ function observeOverride(r,phase){
   if(!overrideReady()||r.dead||r.down||r.spec||!atOverride(r,r.f,r.yaw)){
     r.override=null;return;
   }
-  if(phase==='start'){r.override={start:now,last:now};return;}
+  if(phase==='start'){r.override={start:now,last:now,observed:0};return;}
   const h=r.override;
   if(!h||h.finished)return;
-  if(now-h.last>550||!['held','finish'].includes(phase)){r.override=null;return;}
+  // Ignore long frame stalls when crediting hold time. Require fresh, in-range
+  // samples throughout and reject releases or a finish without a sustained hold.
+  if(!['held','finish'].includes(phase)){r.override=null;return;}
+  h.observed+=Math.min(250,now-h.last);
   h.last=now;
   if(phase!=='finish')return;
+  if(h.observed<OVERRIDE_SECONDS*1000-200){r.override=null;return;}
   h.finished=true;
   const remaining=h.start+OVERRIDE_SECONDS*1000-now;
   const finish=()=>{
@@ -8201,18 +8296,18 @@ function observeOverride(r,phase){
   else r.override=null;
 }
 function onData(d,con){
-  if(d.t==='hello'){
+  if(!d||typeof d.t!=='string')return;
+  if(G.host&&!con.meta&&d.t!=='hello')return;
+  if(d.t==='hello'&&G.host){
     if(con.meta)return;   // already joined on this connection
     const cid='C'+(net.cid++);
     con.meta={id:cid};
     const rec={id:cid,name:d.name||'Friend',x:15,y:CHECK.floor*CFG.FH,z:0,yaw:0,f:CHECK.floor,fl:0,down:false,dead:false};
+    rec.relay=!!con.relay;
     rec.vis=new RemotePlayer(cid,rec.name);
     net.remotes.set(cid,rec);
-    const snap={flags:{...G.flags,victory:false,finale:false},cards:G.cards,gates:[...G.gatesOpen],taken:[...G.taken].filter(id=>id.startsWith('story-card')),
-      boards:[...G.boardsBroken],checkpoint:CHECK.floor,qi,parkTime:npcByKey('park')?.turn?.elapsed};
-    con.send({t:'welcome',id:cid,snap,names:lobbyNames()});
-    // if the escape is already running, drop the newcomer straight into it
-    if(G.started&&G.mode==='playing')con.send({t:'start',mode:MD.id,mid:true,seed:G.seed});
+    con.send({t:'welcome',id:cid,names:lobbyNames(),code:net.code});
+    if(net.start)con.send({...net.start,mid:G.started,skip:net.launched});
     refreshLobby();netBroadcast({t:'lobby',names:lobbyNames()});
     toast(T('t_joined',{n:d.name||'Friend'}));
     return;
@@ -8220,43 +8315,33 @@ function onData(d,con){
   if(d.t==='welcome'&&!G.host){
     G.myId=d.id;
     refreshLobbyFrom(d.names);
-    net.pendingSnap=d.snap;          // applied once the world exists (it is built on 'start')
-    if(world.built)applySnapState(d.snap);
-    net.ready=true;
-    showLobby();                 // guest sees the survivor list too
+    clearTimeout(net.deadline);
+    net.ready=true;net.code=d.code;$('lobbyCode').textContent=d.code;
+    showLobby();
     return;
   }
-  if(d.t==='lobby'){ // client rebuilds host entry
-    refreshLobbyFrom(d.names);return;
+  if(d.t==='lobby'&&!G.host){refreshLobbyFrom(d.names);return;}
+  if(d.t==='start'&&!G.host&&!net.start){
+    net.start=d;G.seed=d.seed;G.gameMode=d.mode||'scary';
+    if(d.skip||d.mid)bootRun(G.gameMode,false);
+    else showPrologue();
+    return;
   }
-  if(d.t==='start'){
-    if(d.seed)G.seed=d.seed;
-    if(d.mid){
-      // joined an escape already in progress: skip the prologue
-      $('menu').style.display='none';$('lobby').style.display='none';
-      $('fade').style.opacity='1';
-      setTimeout(()=>{
-        startWorld(d.mode||'scary');
-        if(net.pendingSnap){applySnapState(net.pendingSnap);net.pendingSnap=null;}
-        ensureAudio();
-        beginGame(false);
-        // starter kit: a late joiner has no chance without light or a weapon
-        INV.flashlight=true;player.on=true;
-        INV.crowbar=true;
-        INV.battery=Math.max(INV.battery,65);
-        INV.ammo=Math.max(INV.ammo,6);
-        player.weapon=INV.pistol?'pistol':'melee';
-        hudInv();hudStats();
-        $('fade').style.opacity='0';
-        toast(T('t_midjoin'));
-        setTimeout(()=>toast(T('t_midkit')),1400);
-      },80);
-      return;
-    }
-    if(!world.built){
-      $('fade').style.opacity='1';
-      setTimeout(()=>{startWorld(d.mode||'scary');if(net.pendingSnap){applySnapState(net.pendingSnap);net.pendingSnap=null;}$('fade').style.opacity='0';showPrologue();},80);
-    }else showPrologue();
+  if(d.t==='launch'&&!G.host&&net.start&&!net.launched){
+    net.launched=true;
+    if(film)finishFilm(film);
+    else if(!bootToken&&!G.started)bootRun(G.gameMode,false);
+    return;
+  }
+  if(d.t==='world'&&G.host){
+    con.meta.loaded=true;
+    if(G.started)sendWorld(con);
+    return;
+  }
+  if(d.t==='state'&&!G.host){
+    applySnapState(d.state);
+    applySnap(d.snap);
+    sendPosition();
     return;
   }
   if(d.t==='pos'){
@@ -8278,7 +8363,7 @@ function onData(d,con){
     if(d.id!==G.myId)playVoice(d.id,d.d);
     return;
   }
-  if(d.t==='ev'){onEv(d,con);return;}
+  if(d.t==='ev'&&world.built){onEv(d,con);return;}
 }
 function flagsBits(){
   return (player.on?1:0)|(player.crouch?2:0)|(player.down?4:0)|(player.dead?8:0)|(player.spec?16:0);
@@ -8287,21 +8372,55 @@ function flagsBits(){
    friend a little in the past, interpolating between two real positions · no snapping, no jitter */
 function remoteSample(r){
   const now=performance.now();
-  (r.buf=r.buf||[]).push({t:now,x:r.x,y:r.y||0,z:r.z,yaw:r.yaw||0});
+  const last=r.buf?.at(-1);
+  if(last&&Math.hypot(last.x-r.x,last.y-r.y,last.z-r.z)>4)r.buf=[];
+  (r.buf=r.buf||[]).push({t:now,x:r.x,y:r.y||0,z:r.z,yaw:r.yaw||0,p:r.p||0});
   if(r.buf.length>40)r.buf.shift();
-  if(r.lastT)r.gap=lerp(r.gap||100,Math.min(700,now-r.lastT),0.15);
+  if(r.lastT)r.gap=lerp(r.gap||50,Math.min(300,now-r.lastT),0.15);
   r.lastT=now;
 }
 function remoteAt(r){
-  const b=r.buf;if(!b||!b.length)return {x:r.x,y:r.y||0,z:r.z,yaw:r.yaw||0};
-  const rt=performance.now()-clamp((r.gap||100)*1.8,60,500);
+  const b=r.buf;if(!b||!b.length)return {x:r.x,y:r.y||0,z:r.z,yaw:r.yaw||0,p:r.p||0};
+  // Rendering already costs a frame. Do not add a second frame of delay on slower clients.
+  const lag=clamp((r.gap||50)*1.15,35,net.viaRelay||r.relay?165:70);
+  const rt=performance.now()-Math.max(0,lag-(G.dt||0)*650);
   if(rt<=b[0].t)return b[0];
   for(let i=b.length-1;i>0;i--){
     const a=b[i-1],c=b[i];
     if(a.t<=rt){if(rt>=c.t)return c;const k=(rt-a.t)/Math.max(1,c.t-a.t);
-      return {x:lerp(a.x,c.x,k),y:lerp(a.y,c.y,k),z:lerp(a.z,c.z,k),yaw:a.yaw+angDiff(a.yaw,c.yaw)*k};}
+      return {x:lerp(a.x,c.x,k),y:lerp(a.y,c.y,k),z:lerp(a.z,c.z,k),yaw:a.yaw+angDiff(a.yaw,c.yaw)*k,p:lerp(a.p,c.p,k)};}
   }
   return b[b.length-1];
+}
+function makeSnapshot(){
+  const ps=[['H',+player.pos.x.toFixed(2),+player.pos.z.toFixed(2),+player.pos.y.toFixed(2),+player.yaw.toFixed(2),player.floor,flagsBits(),G.myName,+player.pitch.toFixed(2)]];
+  for(const r of net.remotes.values())ps.push([r.id,+r.x.toFixed(2),+r.z.toFixed(2),+ (r.y||0).toFixed(2),+r.yaw.toFixed(2),r.f||0,r.fl||0,r.name,r.p||0]);
+  const zb=world.zombies.map(z=>[z.id,+z.g.position.x.toFixed(1),+z.g.position.y.toFixed(1),+z.g.position.z.toFixed(1),+z.yaw.toFixed(1),z.state==='chase'?2:(z.state==='investigate'?1:0),z.dead?1:0,Math.max(0,ZTYPE_LIST.indexOf(z.type)),z.hp,z.f]);
+  const je=world.npcs&&npcByKey('jieun');
+  // Append aim, shot sequence and freshness. Guests skip old shots on late join.
+  const jp=je&&je.follow?[+je.parts.g.position.x.toFixed(2),+je.parts.g.position.y.toFixed(2),+je.parts.g.position.z.toFixed(2),+je.yaw.toFixed(2),je.f,Math.round(je.hp),
+    je.aiming,je.shotSeq,G.time-je.lastShot<.25]:null;
+  const snap={t:'snap',ps,zb,jp};
+  if(!G.flags.shutter){
+    let progress=holdAct?.quest==='q_shutter'?holdAct.t/OVERRIDE_SECONDS:0;
+    for(const r of net.remotes.values())if(r.override&&performance.now()-r.override.last<550)
+      progress=Math.max(progress,r.override.observed/(OVERRIDE_SECONDS*1000));
+    net.lever=snap.lever=Math.min(progress,.99);
+  }
+  const turn=npcByKey('park')?.turn;
+  if(turn)snap.parkTime=turn.elapsed;
+  if(G.flags.flareLit){
+    snap.xp=+extractProg.toFixed(3);
+    const h=world.heli.g;
+    snap.heli=[...h.position.toArray(),h.rotation.y];
+  }
+  return snap;
+}
+function sendWorld(con){
+  const state={flags:{...G.flags,victory:false,finale:false},cards:G.cards,gates:[...G.gatesOpen],
+    doors:world.doors.filter(d=>d.open).map(d=>d.id),taken:world.items.filter(i=>i.taken&&sharedPickup(i)).map(i=>i.id),
+    boards:[...G.boardsBroken],checkpoint:CHECK.floor,qi,parkTime:npcByKey('park')?.turn?.elapsed};
+  con.send({t:'state',state,snap:makeSnapshot()});
 }
 function applySnapState(s){
   if(!s||!world.built)return;
@@ -8310,6 +8429,11 @@ function applySnapState(s){
     for(const k in s.flags||{})if(s.flags[k]===true)G.flags[k]=true;
     Object.assign(G.cards,s.cards);
     CHECK.floor=s.checkpoint||0;
+    if(s.doors){
+      const open=new Set(s.doors);
+      for(const d of world.doors)if(d.open!==open.has(d.id))d.setOpen(open.has(d.id),false);
+      if(net.start?.mid)player.pos.set(14.5,CHECK.floor*CFG.FH+.1,0);
+    }
     for(const f of s.gates||[]){const g=world.gates.find(g=>g.f===f);if(g&&!g.open)g.openQuiet();}
     for(const b of s.boards||[])breakBoardQuiet(b);
     for(const id of s.taken||[]){G.taken.add(id);const it=world.items.find(i=>i.id===id);if(it&&!it.taken){it.taken=true;it.g.visible=false;}}
@@ -8344,10 +8468,12 @@ function applySnap(s){
     if(!npc.turn)beginParkTurn(s.parkTime,true);
     if(npc.turn)npc.turn.hostTime=Math.max(npc.turn.hostTime,s.parkTime);
   }
+  if(!G.flags.shutter&&typeof s.lever==='number')net.lever=s.lever;
   if(s.jp&&!G.flags.jieunDead){
     const je=npcByKey('jieun');
     if(je){
       if(!je.follow)je.startFollow();
+      if(s.jp[7]&&s.jp[7]!==je.shotSeq&&s.jp[8])je.pendingShot=s.jp[7];
       je.netTarget=s.jp;
       if(typeof s.jp[5]==='number'&&Math.abs(s.jp[5]-je.hp)>=1&&!(je.medAt&&performance.now()-je.medAt<1500)){
         je.hp=s.jp[5];je.drawBar();
@@ -8383,7 +8509,8 @@ function applySnap(s){
       z.g.position.set(a[1],a[2],a[3]);
     }
     z.miss=0;zseen.add(z);
-    z.netX=a[1];z.netY=a[2];z.netZ=a[3];z.netYaw=a[4];z.netState=a[5];z.netF=Math.round(a[2]/CFG.FH);z.netDead=!!a[6];
+    z.netX=a[1];z.netY=a[2];z.netZ=a[3];z.netYaw=a[4];z.netState=a[5];z.netF=a[9]??Math.round(a[2]/CFG.FH);z.netDead=!!a[6];
+    if(typeof a[8]==='number')z.hp=a[8];
     if(G.ztags&&G.ztags[z.id]&&!z.tagged)tagTurned(z,G.ztags[z.id]);
   }
   // anything the host does not have is not real: drop it (after a few snapshots, never on a single hiccup)
@@ -8396,7 +8523,11 @@ function applySnap(s){
     if(world.zmap&&world.zmap.get(z.id)===z)world.zmap.delete(z.id);
   }
   // the helicopter clock is the host's: everybody sees the same seconds
-  if(typeof s.xp==='number')extractProg=s.xp;
+  if(typeof s.xp==='number'){
+    if(!G.flags.flareLit)lightRoofFlare(true);
+    extractProg=s.xp;
+    if(s.heli)world.heli.target=s.heli;
+  }
 }
 function onEv(d,from){
   // Never relay a legacy terminal action or let generic progress events bypass the panel.
@@ -8407,12 +8538,26 @@ function onEv(d,from){
   }
   if(d.k==='qi'&&!G.flags.shutter&&d.v>QI.q_shutter)return;
   switch(d.k){
-    case 'door':{const dd=world.doors.find(x=>x.id===d.id);if(dd){dd.setOpen(d.open,false);play('creak',{pos:dd.g.position,vol:.7,ref:14});}break;}
-    case 'boards':{const dd=world.doors.find(x=>x.id===d.id);if(dd&&dd.boarded)dd.breakBoards();break;}
+    case 'door':{
+      const dd=world.doors.find(x=>x.id===d.id);
+      if(dd&&dd.open!==d.open){dd.setOpen(d.open,false);play('creak',{pos:dd.g.position,vol:.7,ref:14});}
+      return;}
+    case 'boards':{const dd=world.doors.find(x=>x.id===d.id);if(dd&&dd.boarded)netEv(()=>dd.breakBoards());break;}
     case 'gate':{const g=world.gates.find(x=>x.f===d.f);if(g&&!g.open){
       if(g.type==='board'&&g.mesh){plankBurst(g.f,g.mesh.getWorldPosition(new THREE.Vector3()),g.mesh.userData.ry||0);g.g.remove(g.mesh);g.mesh=null;}
       g.locked=false;g.setOpen(true);G.gatesOpen.add(d.f);questCheck();}break;}
-    case 'take':{const it=world.items.find(x=>x.id===d.id);if(it&&!it.taken)netEv(()=>it.take());break;}
+    case 'claim':{
+      if(!G.host||!from)return;
+      const it=world.items.find(i=>i.id===d.id&&traySupply(i));
+      if(!it||it.taken)return;
+      netEv(()=>it.take());
+      netBroadcast({t:'ev',k:'take',id:d.id,to:from.meta.id});
+      return;}
+    case 'take':{
+      const it=world.items.find(i=>i.id===d.id);
+      if(!it||!sharedPickup(it)||(G.host&&traySupply(it)))return;
+      if(!it.taken)netEv(()=>traySupply(it)&&d.to===G.myId?takeItem(it,true):it.take());
+      break;}
     case 'card':{
       const had=G.cards[d.c];G.cards[d.c]=true;hudInv();
       if(!had){toast(T('t_cardtaken',{n:esc(d.n||'?'),c:colName(d.c)}));play('pickup',{vol:.6});}
@@ -8426,7 +8571,11 @@ function onEv(d,from){
       play('clunk',{vol:.8});questCheck();break;}
     case 'qi':if(d.v>qi){qi=d.v;questCheck();}break;
     case 'flag':if(G.host&&d.n==='parkTurned')return;
-      if(!G.flags[d.n]){G.flags[d.n]=true;applyFlag(d.n);questCheck();}break;
+      if(!G.flags[d.n]){
+        if(d.n==='flareLit')netEv(()=>lightRoofFlare(false));
+        else{G.flags[d.n]=true;applyFlag(d.n);}
+        questCheck();
+      }break;
     case 'jmed':{const je=companion();if(je){
       if(G.host){je.hp=Math.min(je.hpMax,je.hp+80);je.drawBar();}
       if(d.n)toast(T('t_jmed_by',{n:esc(d.n)}));}break;}
@@ -8463,7 +8612,7 @@ function onEv(d,from){
       pistolHit(o,dir,d.f);
       play('shot',{pos:o,vol:.8,ref:30});
       break;}
-    case 'vic':doVictory(true);break;
+    case 'vic':if(!G.host){extractProg=1;doVictory();}return;
     case 'cctv':if(!G.flags.cctvSeen){G.flags.cctvSeen=true;questCheck();}break;
   }
   if(G.host&&from){for(const c of net.conns)if(c!==from&&c.open)c.send(d);}
@@ -8485,13 +8634,14 @@ class RemotePlayer{
     const g=this.parts.g;
     g.visible=!r.spec&&!(player.spec&&G.specId===r.id);   // a turned friend is a zombie now; hide the one you watch through
     const s=remoteAt(r);
-    g.position.set(lerp(g.position.x,s.x,Math.min(1,dt*18)),lerp(g.position.y,s.y,Math.min(1,dt*18)),lerp(g.position.z,s.z,Math.min(1,dt*18)));
+    g.position.set(s.x,s.y,s.z);
+    this.parts.head.rotation.x=s.p;
     g.rotation.y=s.yaw;
     if(r.dead){g.rotation.x=-Math.PI/2;return;}
     if(r.down){g.scale.y=0.55;return;}
-    g.scale.y=1;g.rotation.x=0;
+    g.scale.y=(r.fl&2)?.72:1;g.rotation.x=0;
     const moved=Math.hypot(g.position.x-this.lx||0,g.position.z-this.lz||0);
-    this.phase+=dt*moved*20;
+    this.phase+=moved*3.6;
     const sw=Math.sin(this.phase)*(moved>0.001?0.6:0);
     this.parts.legL.rotation.x=sw;this.parts.legR.rotation.x=-sw;
     this.parts.armL.rotation.x=-sw*0.7;
@@ -8513,12 +8663,12 @@ function sendChat(){
   toggleChat(false);
   if(!v)return;
   addChat(G.myName,v);
-  netBroadcast({t:'ev',k:'chat',name:G.myName,msg:v});
+  netTell({t:'ev',k:'chat',name:G.myName,msg:v});
 }
 function addChat(name,msg){
   const feed=$('chatFeed');
   const d=document.createElement('div');
-  d.innerHTML='<b>'+(name||'??')+':</b> '+msg.replace(/</g,'&lt;');
+  d.innerHTML='<b>'+esc(name||'??')+':</b> '+esc(msg);
   feed.appendChild(d);
   while(feed.children.length>6)feed.firstChild.remove();
   setTimeout(()=>{d.style.opacity='0';d.style.transition='opacity 1s';},7000);
@@ -8587,7 +8737,7 @@ function onKey(code){
       const fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw);
       const px=player.pos.x+fx*4,pz=player.pos.z+fz*4;
       addPing(px,pz,player.floor,G.myName);
-      netBroadcast({t:'ev',k:'ping',x:px,z:pz,f:player.floor,name:G.myName});
+      netTell({t:'ev',k:'ping',x:px,z:pz,f:player.floor,name:G.myName});
       break;}
     case 'KeyT':if(G.mp)toggleChat(true);break;
   }
@@ -8660,7 +8810,11 @@ function finishFilm(run,event,cancel=false){
   if(cancel)return;
   if(event?.isTrusted&&event.code!=='Escape'&&!NOLOCK)lockPointer();
   if(run.chapter)saveGame();
-  else bootRun(G.gameMode,false);
+  else{
+    if(G.mp&&G.host){net.launched=true;netBroadcast({t:'launch'});}
+    if(G.mp&&!G.host&&!net.launched){showLobby();return;}
+    bootRun(G.gameMode,false);
+  }
 }
 function showPrologue(){
   if(film||bootToken)return;
@@ -8745,6 +8899,21 @@ function bootRun(mode,cont){
     ensureRunAudio();
     if(cont)applySave(loadSave());
     beginGame(!!cont);
+    if(G.mp){
+      if(G.host){
+        for(const c of net.conns)if(c.open&&c.meta?.loaded)sendWorld(c);
+      }else{
+        if(net.start?.mid){
+          INV.flashlight=player.on=INV.crowbar=true;
+          INV.battery=Math.max(INV.battery,65);INV.ammo=Math.max(INV.ammo,6);
+          player.weapon=INV.pistol?'pistol':'melee';
+          hudInv();hudStats();toast(T('t_midjoin'));
+          setTimeout(()=>toast(T('t_midkit')),1400);
+        }
+        netSend({t:'world'});
+        sendPosition();
+      }
+    }
     $('fade').style.opacity='0';
   };
   if(!IS_BROWSER||V2.ready){
@@ -9169,25 +9338,26 @@ applyLang();
   }
   b.onclick=()=>{
     const sv=loadSave();if(!sv)return;
-    G.mp=false;G.host=true;G.myName=getName();
+    resetRoom();G.mp=false;G.host=true;G.myName=getName();
     if(!NOLOCK)lockPointer();
     bootRun(sv.mode||'scary',true);
   };
   if(window.matchMedia&&!window.matchMedia('(pointer:fine)').matches)menuMsg(T('msg_kbm'));
 })();
-$('btnSolo').onclick=()=>{G.mp=false;G.host=true;G.gameMode=G.selMode;G.myName=getName();showPrologue();};
+$('btnSolo').onclick=()=>{resetRoom();G.mp=false;G.host=true;G.gameMode=G.selMode;G.myName=getName();showPrologue();};
 $('btnHost').onclick=()=>{G.myName=getName();G.gameMode=G.selMode;hostRoom();};
 $('btnJoin').onclick=()=>$('joinRow').classList.toggle('hidden');
 $('btnConnect').onclick=()=>{
   const c=$('codeIn').value.trim().toUpperCase();
-  if(c.length<3){menuMsg(T('msg_entercode'));return;}
+  if(!/^[A-HJ-NP-Z2-9]{5}$/.test(c)){menuMsg(T('msg_entercode'));return;}
   G.myName=getName();G.mp=true;G.host=false;joinRoom(c);
 };
 $('btnStart').onclick=()=>{
   if(!G.host)return;
   refreshLobby();
   G.seed=G.seed||(1+Math.floor(Math.random()*2e9));
-  netBroadcast({t:'start',mode:G.gameMode||G.selMode,seed:G.seed});
+  net.start={t:'start',mode:G.gameMode||G.selMode,seed:G.seed};
+  netBroadcast(net.start);
   showPrologue();
 };
 $('btnLobbyLeave').onclick=()=>location.reload();
@@ -9261,25 +9431,23 @@ function loop(){
     for(const gt of world.gates)gt.update(dt);
     for(const npc of world.npcs)npc.update(dt,G.time);
     if(G.mp){
-      net.posT+=dt;net.snapT+=dt;
-      if(!G.host&&net.posT>1/12){
-        net.posT=0;
+      if(!G.host&&now>=net.posT){
+        net.posT=now+1000/30-1;
         sendPosition(holdAct?.quest==='q_shutter'?'held':undefined);
       }
-      if(G.host&&net.snapT>1/8){
-        net.snapT=0;
-        const ps=[['H',+player.pos.x.toFixed(2),+player.pos.z.toFixed(2),+player.pos.y.toFixed(2),+player.yaw.toFixed(2),player.floor,flagsBits(),G.myName,+player.pitch.toFixed(2)]];
-        for(const r of net.remotes.values())ps.push([r.id,+r.x.toFixed(2),+r.z.toFixed(2),+ (r.y||0).toFixed(2),+r.yaw.toFixed(2),r.f||0,r.fl||0,r.name,r.p||0]);
-        const zb=world.zombies.map(z=>[z.id,+z.g.position.x.toFixed(1),+z.g.position.y.toFixed(1),+z.g.position.z.toFixed(1),+z.yaw.toFixed(1),z.state==='chase'?2:(z.state==='investigate'?1:0),z.dead?1:0,Math.max(0,ZTYPE_LIST.indexOf(z.type))]);
-        const je=world.npcs&&npcByKey('jieun');
-        // Append aim, shot sequence and freshness. Guests skip old shots on late join.
-        const jp=je&&je.follow?[+je.parts.g.position.x.toFixed(2),+je.parts.g.position.y.toFixed(2),+je.parts.g.position.z.toFixed(2),+je.yaw.toFixed(2),je.f,Math.round(je.hp),
-          je.aiming,je.shotSeq,G.time-je.lastShot<.25]:null;
-        const snap={t:'snap',ps,zb,jp};
-        const turn=npcByKey('park')?.turn;
-        if(turn)snap.parkTime=turn.elapsed;
-        if(G.flags.flareLit)snap.xp=+extractProg.toFixed(3);
-        netBroadcast(snap);
+      if(G.host&&now>=net.snapT){
+        net.snapT=now+49;
+        if(net.conns.some(c=>c.open&&c.meta?.loaded)){
+          const snap=makeSnapshot();
+          for(const c of net.conns){
+            if(c.open&&c.meta?.loaded&&(c.dataChannel?.bufferedAmount||0)<65536)c.send(snap);
+          }
+        }
+      }
+      if(!G.flags.shutter&&holdAct?.quest!=='q_shutter'){
+        const m=world.override.mesh;
+        const progress=net.lever;
+        m.rotation.x=lerp(m.userData.off,m.userData.on,progress||0);
       }
       for(const r of net.remotes.values())if(r.vis)r.vis.update(dt,r);
     }
@@ -9308,7 +9476,7 @@ function loop(){
 }
 init();
 /* test hook (harmless in-browser; powers the headless simulation harness) */
-window.__game={V2,G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,net,scene,renderer,
+window.__game={V2,G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,pings,net,scene,renderer,
   getMD:()=>MD,NAV,navIndex,navPortal,navIdx,navMask,navField,getXP:()=>extractProg,setXP:v=>{extractProg=v;},drawCCTV,openCCTV,giveJieunMedkit,onKey,questTarget,waypointDir,getQuest:()=>qi,setQuest:v=>{qi=v;},startWorld,beginGame,saveGame,loadSave,applySave,questCheck,resetWorld,addKeepClear,boxHitsKeepClear,
   QUEST,QI,questAt,npcByKey,startJieunChoice,resolveJieun,companion,doVictory,getEnding:()=>ending,takeItem,giveItem,openGive,micToggle,VOICE,damagePlayer,reviveLocal,playerTurns,onPlayerDown,GUN,MELEE,interactTargets,freeSpot,inSafeRoom,lightRoofFlare,parkTurn,debris,ROOF,T,getExtract:()=>extractProg,getHold:()=>holdAct,workProg,
   spawnZombie,applySnap,applySnapState,collideCircle,groundAt,losClear,doorPoint,noting:null,getAUD:()=>AUD,ensureAudio,
