@@ -24,6 +24,19 @@ if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
   Element.prototype.requestPointerLock = function() { return Promise.resolve(); };
 }
 </script>
+<style>
+#btnPause{pointer-events:auto;cursor:pointer;border:1px solid #59534b;color:var(--bone);background:rgba(4,5,7,.72);font:600 12px monospace;padding:3px 9px}
+#btnPause:hover{border-color:var(--amber)}
+#pause .panel{width:min(640px,94vw);padding:24px clamp(14px,4vw,40px)}
+#pause #ctrlList{column-gap:28px}
+#pause #ctrlList div{display:flex;break-inside:avoid;line-height:1.55;padding:3px 0}
+#pause #ctrlList b{min-width:76px}
+@media(max-width:540px){#pause #ctrlList{columns:1}}
+#pause .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#pause .actions button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1 0 auto;margin:0;padding:11px 14px;font-size:14px;letter-spacing:1px}
+#pause kbd{font:700 15px monospace;color:var(--amber);background:#09090b;border:1px solid #584e40;border-radius:4px;padding:3px 6px}
+#btnQuit kbd{color:#ff8982;border-color:#653631}
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -46,6 +59,7 @@ if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
     <div id="missionTag"></div>
     <div id="obj"></div>
     <div id="helpBtn"></div>
+    <button id="btnPause" aria-label="Pause" aria-keyshortcuts="Escape">Ⅱ Esc</button>
     <div id="missionWindow">
       <span class="x" id="missionX">✕</span>
       <div class="t" id="mwTag"></div>
@@ -167,7 +181,7 @@ if(isMobileDevice()){
         <b>Two modes:</b> 🧟 <b>NIGHTMARE</b>: dark halls, zombies, blood, jump scares. 🤖 <b>DAYLIGHT DRILL</b>: bright, friendly robots, paint splats, zero scares (great for kids or warm-ups). The host's choice applies to the whole co-op squad.<br>
         <b>Goal:</b> climb from the entrance hall to the <b>rooftop</b> (6 floors) and board the rescue helicopter / drone.<br>
         <b>Stairwell gates</b> are locked: find <span style="color:#ff8080">keycards</span>, restore <b>power</b>,
-        hack the <b>CCTV terminal</b> (Floor 2) and pry <b>boarded doors</b> with the <b>crowbar</b>. You will have to go back down.<br>
+        and pry <b>boarded doors</b> with the <b>crowbar</b>. Use CCTV for cameras and the evacuation record. Hold [Q] at the wall panel beside the Floor 2 security desk to raise the Floor 3 shutter.<br>
         <b>Listen.</b> The ring around your crosshair lights up when enemies walk or run nearby (PUBG-style).<br>
         <b>Look.</b> <span style="color:#ff8080">Bloodstains</span> (or paint splats!) around a door mean something inside. Flashlight [F] uses battery; grab batteries everywhere.<br>
         <b>Flares [G]</b> pull enemies away. <b>Medkits [H]</b> heal. <b>Crouch [C]</b> to sneak. <b>Sprint [Shift]</b> is loud.<br>
@@ -191,20 +205,15 @@ if(isMobileDevice()){
   <button class="btn small" id="btnLobbyLeave">Leave</button>
 </div>
 
-<!-- PROLOGUE / INTRO COMIC -->
-<div id="prologue" class="layer">
-  <div id="introWrap">
-    <button class="btn small" id="introSkip">SKIP ▶</button>
+<div id="prologue" class="layer film">
+  <div id="introWrap" class="filmWrap">
+    <header><strong id="introTitle"></strong>
+      <button type="button" id="introSkip" aria-keyshortcuts="Space Escape">SKIP · Space / Esc</button>
+    </header>
     <canvas id="introCv" width="960" height="540"></canvas>
-    <div id="introCap"></div>
-    <div id="introDots"></div>
+    <div id="introDots" class="filmTrack" aria-hidden="true"></div>
+    <div id="introCap" class="filmCap" aria-live="polite"></div>
   </div>
-  <div id="missionBrief">
-    <h3 id="briefH"></h3>
-    <div id="briefTxt"></div>
-    <p class="main" id="briefM"></p>
-  </div>
-  <div class="go hidden" id="prologueGo">[ CLICK TO WAKE UP ]</div>
 </div>
 
 <!-- GOALS OVERLAY -->
@@ -224,9 +233,9 @@ if(isMobileDevice()){
       <div><b>LMB</b> attack / shove</div><div><b>V</b> 1st/3rd person</div><div><b>Q</b> ping marker</div>
       <div><b>Tab</b> objectives</div><div><b>T</b> chat</div><div><b>Esc</b> pause</div>
     </div>
-    <div style="margin-top:20px;text-align:center">
-      <button class="btn" id="btnResume">Resume</button>
-      <button class="btn" id="btnQuit">Quit to menu</button>
+    <div class="actions">
+      <button class="btn" id="btnResume" aria-keyshortcuts="E Escape"><kbd>[E]</kbd> Resume</button>
+      <button class="btn" id="btnQuit" aria-keyshortcuts="X"><kbd>[X]</kbd> Quit to menu</button>
     </div>
   </div>
 </div>
@@ -234,13 +243,18 @@ if(isMobileDevice()){
 <!-- CCTV -->
 <div id="cctv" class="layer">
   <div id="cctvTop">
-    <button class="btn small" id="camPrev">◀</button>
-    <div id="cctvLbl">CAM 01 · FLOOR 1</div>
-    <button class="btn small" id="camNext">▶</button>
+    <span id="ccPower"></span>
+    <button id="camPrev">◀</button>
+    <strong id="cctvLbl"></strong>
+    <button id="camNext">▶</button>
+    <button id="ccExit"></button>
   </div>
-  <canvas id="cctvC" width="880" height="495"></canvas>
-  <div id="cctvHint">◀ ▶ / A D: switch camera · [E] or [Esc]: leave terminal</div>
-  <button class="btn hidden release" id="shutterBtn">RELEASE FLOOR 3 SHUTTER</button>
+  <div id="cctvC">
+    <span id="ccLive"></span><time id="ccClock"></time>
+    <strong id="ccSignal"></strong>
+    <div id="ccChannels"></div>
+  </div>
+  <div id="cctvHint"></div>
   <div id="cctvLog"><div class="t" id="cctvLogTxt"></div><div id="cctvLogNext"></div></div>
 </div>
 
@@ -291,15 +305,16 @@ if(isMobileDevice()){
 <!-- THE ENDING -->
 <div id="cine"><div class="lb top"></div><div class="lb bot"></div><div id="lidT"></div><div id="lidB"></div><div id="cineFade"></div><div id="cineSkip"></div></div>
 
-<!-- CHAPTER COMICS -->
-<div id="chapter" class="layer">
-  <div class="wrap" id="chWrap">
-    <button class="btn small" id="chSkip">SKIP ▶</button>
+<!-- CHAPTER FILMS -->
+<div id="chapter" class="layer film">
+  <div id="chWrap" class="filmWrap">
+    <header><strong id="chTitle"></strong>
+      <button type="button" id="chSkip" aria-keyshortcuts="Space Escape">SKIP · Space / Esc</button>
+    </header>
     <canvas id="chCv" width="960" height="540"></canvas>
+    <div id="chDots" class="filmTrack" aria-hidden="true"></div>
+    <div id="chCap" class="filmCap" aria-live="polite"></div>
   </div>
-  <div id="chTitle"></div>
-  <div id="chCap"></div>
-  <div id="chDots"></div>
 </div>
 
 <!-- DEATH -->

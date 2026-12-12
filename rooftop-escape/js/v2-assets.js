@@ -15,6 +15,10 @@ export const IS_BROWSER =
 const ASSET_ROOT = 'assets/v2';
 
 const PBR_SETS = {
+  ...Object.fromEntries(['', '_b', '_c', '_drill', '_drill_b', '_drill_c'].map(suffix => {
+    const key = 'door_outbreak' + suffix;
+    return [key, key];
+  })),
   wall: 'corridor_wall_grime',
   floor: 'classroom_tile_stained',
   ceil: 'acoustic_ceiling_dirty',
@@ -25,6 +29,11 @@ const PBR_SETS = {
 };
 
 const CHAR_FILES = {
+  prefect: 'models/characters/infected_prefect.glb',
+  guard: 'models/characters/infected_guard.glb',
+  janitor: 'models/characters/infected_janitor.glb',
+  nurse: 'models/characters/infected_nurse.glb',
+  park_infected: 'models/characters/mr_park_infected.glb',
   student_m: 'models/characters/infected_student_m.glb',
   student_f: 'models/characters/infected_student_f.glb',
   crawler: 'models/characters/infected_crawler.glb',
@@ -38,6 +47,10 @@ const CHAR_FILES = {
 };
 
 const PROP_FILES = {
+  security_kit: 'models/props/security_kit.glb',
+  school_kit: 'models/props/school_kit.glb',
+  door_kit: 'models/props/door_kit.glb',
+  keycard: 'models/props/keycard.glb',
   battery_pack: 'models/props/battery_pack.glb',
   ammo_crate: 'models/props/ammo_crate.glb',
   cctv_console: 'models/props/cctv_console.glb',
@@ -67,14 +80,6 @@ const VM_FILES = {
 };
 
 const WEBTOON_FILES = {
-  prologue_1: 'webtoon/prologue_1.jpg',
-  prologue_2: 'webtoon/prologue_2.jpg',
-  prologue_3: 'webtoon/prologue_3.jpg',
-  prologue_4: 'webtoon/prologue_4.jpg',
-  ch_f2_cctv: 'webtoon/ch_f2_cctv.jpg',
-  ch_f3_labs: 'webtoon/ch_f3_labs.jpg',
-  ch_f5_quarantine: 'webtoon/ch_f5_quarantine.jpg',
-  ch_f7_rooftop: 'webtoon/ch_f7_rooftop.jpg',
   jieun_clue_1: 'webtoon/jieun_clue_1.jpg',
   jieun_clue_2: 'webtoon/jieun_clue_2.jpg',
   jieun_clue_3: 'webtoon/jieun_clue_3.jpg',
@@ -82,17 +87,6 @@ const WEBTOON_FILES = {
   ending_duo: 'webtoon/ending_duo.jpg',
   ending_solo: 'webtoon/ending_solo.jpg',
   ending_liftoff: 'webtoon/ending_liftoff.jpg',
-};
-
-const CCTV_FILES = {
-  0: 'cctv/cam1.webp',
-  1: 'cctv/cam1.webp',
-  2: 'cctv/cam3.webp',
-  3: 'cctv/cam3.webp',
-  4: 'cctv/cam5.webp',
-  5: 'cctv/cam5.webp',
-  6: 'cctv/cam7.webp',
-  7: 'cctv/cam7.webp',
 };
 
 let _GLTFLoader = null;
@@ -106,7 +100,6 @@ export const V2 = {
   propGltf: {},
   vmGltf: {},
   webtoons: {},
-  cctvImgs: {},
   sfx: { tile: [], metal: [] },
   flashlightCookie: null,
 
@@ -138,7 +131,27 @@ export const V2 = {
     }
   },
 
-  /* Preload images early (non-blocking) for cutscenes & CCTV */
+  // Keep only the current reel's plates and rig sheets. Never block input on decode.
+  loadFilm(plates, cast, signal) {
+    const images = {};
+    if (!IS_BROWSER) return images;
+    const load = (key, path) => {
+      const image = new Image();
+      image.decoding = 'async';
+      const ready = () => {
+        if (!signal.aborted) images[key] = image;
+      };
+      if (!image.decode) image.onload = ready;
+      image.src = ASSET_ROOT + '/' + path;
+      image.decode?.().then(ready).catch(() => {}); // Keep the procedural fallback on decode failure.
+      signal.addEventListener('abort', () => image.removeAttribute('src'), { once: true });
+    };
+    for (const key of plates) load(key, 'webtoon/' + key + '.jpg');
+    for (const key of cast) load(key, 'cinema/' + key + '.webp');
+    return images;
+  },
+
+  /* Preload images early (non-blocking) for clues and endings */
   preloadImages() {
     if (!IS_BROWSER) return;
     for (const [k, rel] of Object.entries(WEBTOON_FILES)) {
@@ -148,21 +161,9 @@ export const V2 = {
       img.src = `${ASSET_ROOT}/${rel}`;
       this.webtoons[k] = img;
     }
-    const seenCctv = new Map();
-    for (const [fl, rel] of Object.entries(CCTV_FILES)) {
-      if (seenCctv.has(rel)) {
-        this.cctvImgs[fl] = seenCctv.get(rel);
-        continue;
-      }
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = `${ASSET_ROOT}/${rel}`;
-      seenCctv.set(rel, img);
-      this.cctvImgs[fl] = img;
-    }
   },
 
-  /* Preload all 21 PBR textures + 33 GLBs with progress callback */
+  /* Preload PBR sets and GLBs with progress callback */
   async preloadAll(onProgress) {
     if (!IS_BROWSER) {
       this.ready = false;
@@ -192,7 +193,7 @@ export const V2 = {
           if (onProgress) onProgress(done, tasks.length, label);
         };
 
-        // 1. 7 PBR texture triplets (21 textures)
+        // 1. PBR texture triplets
         for (const [key, base] of Object.entries(PBR_SETS)) {
           for (const ch of ['albedo', 'normal', 'roughness']) {
             tasks.push(
@@ -201,6 +202,7 @@ export const V2 = {
                 texLoader.load(
                   url,
                   (tex) => {
+                    if (key.startsWith('door_outbreak')) tex.flipY = false;
                     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
                     tex.colorSpace = ch === 'albedo' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
                     tex.anisotropy = 4;
@@ -240,11 +242,11 @@ export const V2 = {
             );
           });
 
-        // 2. 10 Rigged character GLBs
+        // 2. Rigged character GLBs
         for (const [k, rel] of Object.entries(CHAR_FILES)) {
           tasks.push(loadGlb(this.charGltf, k, rel, true, false));
         }
-        // 3. 12 School props + 1 UH-60 Helicopter
+        // 3. Props, kits and helicopter
         for (const [k, rel] of Object.entries(PROP_FILES)) {
           tasks.push(loadGlb(this.propGltf, k, rel, false, k !== 'helicopter_uh60'));
         }
@@ -370,6 +372,16 @@ export const V2 = {
     return t;
   },
 
+  // Kit roots are laid out for inspection. Keep child transforms, including joints
+  // and sockets, but place each extracted root at its own mounting origin.
+  kitPart(key, name) {
+    const source = this.propGltf[key]?.scene.getObjectByName(name);
+    if (!source) return null;
+    const part = source.clone(true);
+    part.position.set(0, 0, 0);
+    return part;
+  },
+
   /* Clone a 3D static prop, resting its bottom cleanly at local y = 0 */
   cloneProp(key, opts = {}) {
     const gltf = this.propGltf[key];
@@ -432,13 +444,18 @@ export const V2 = {
 
     let mainRotor = null;
     let tailRotor = null;
-    let searchLens = null;
     const airframe = model.getObjectByName('helicopter_uh60');
     model.traverse((o) => {
       if (o.name === 'MainRotor') mainRotor = o;
       else if (o.name === 'TailRotor') tailRotor = o;
-      else if (o.name === 'Searchlight lens') searchLens = o;
       if (o.isMesh && o.material) {
+        // The textured export shares one dark material between the hull and rotor.
+        if (o === airframe && o.material.map) {
+          const hull = o.material = o.material.clone();
+          hull.emissiveMap = hull.map;
+          hull.emissive.setHex(0x839fc8);
+          hull.emissiveIntensity = 1.25;
+        }
         const ms = Array.isArray(o.material) ? o.material : [o.material];
         for (const m of ms) {
           if (m.name === 'Airframe enamel') {
@@ -479,22 +496,36 @@ export const V2 = {
         mainRotor.add(blade);
       }
     }
+    // Put the main rotor pivot on the landing axis, independent of the tail length.
+    if (mainRotor) {
+      model.position.x = -mainRotor.position.x * model.scale.x;
+      model.position.z = -mainRotor.position.z * model.scale.z;
+    }
     root.add(model);
-    // Volumetric searchlight cone under the UH-60 belly so it reads dramatically over the stormy rooftop
-    const beamCone = new THREE.Mesh(
-      new THREE.ConeGeometry(3.2, 10.5, 24, 1, true),
-      new THREE.MeshBasicMaterial({
-        color: 0xfff0cc,
-        transparent: true,
-        opacity: 0.11,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        side: THREE.DoubleSide,
-      })
+    return { root, model, mainRotor, tailRotor };
+  },
+
+  attachSearchlight(heli, loaded) {
+    const searchLens = new THREE.Mesh(
+      new THREE.SphereGeometry(.145, 12, 8),
+      new THREE.MeshBasicMaterial({color:0xe6f6ff, toneMapped:false})
     );
-    beamCone.position.set(1.6, -6.1, 0);
-    root.add(beamCone);
-    return { root, model, mainRotor, tailRotor, searchLens, beamCone };
+    searchLens.position.set(1.65, loaded ? -.6 : -2.55, 0);
+    // Unit cone starts at the lens and extends along local -Y. Its base scales to the footprint.
+    const geometry = new THREE.ConeGeometry(1, 1, 32, 1, true).translate(0, -.5, 0);
+    const colors = [];
+    for (let i=0; i<geometry.attributes.position.count; i++) {
+      const v = geometry.attributes.position.getY(i) < -.5 ? .06 : 1;
+      colors.push(v,v,v);
+    }
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors,3));
+    const beamCone = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+      color:0xb9dfff, vertexColors:true, transparent:true, opacity:.1, depthWrite:false,
+      blending:THREE.AdditiveBlending, side:THREE.DoubleSide
+    }));
+    searchLens.add(beamCone);
+    heli.add(searchLens);
+    return { searchLens, beamCone };
   },
 
   /* Build a Slim Bottom-Right FPS Viewmodel from the 5 *_fp.glb assets + Seowon blazer forearm */
@@ -529,6 +560,19 @@ export const V2 = {
         materials.set(hand.material, mat);
       }
       hand.material = materials.get(hand.material);
+      if (slot === 'handFistR') {
+        // Extend only the blazer sleeve beyond the lower screen edge at full reach.
+        hand.geometry = source.geometry.clone();
+        const pos = hand.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const extra = Math.max(0, pos.getZ(i) - .14) * 1.65;
+          pos.setZ(i, pos.getZ(i) + extra);
+          pos.setY(i, pos.getY(i) - extra * .32);
+        }
+        hand.geometry.computeVertexNormals();
+        hand.geometry.computeBoundingSphere();
+      }
+      hand.visible = false;
       vm[slot] = hand;
       vm.add(hand);
     }
@@ -616,13 +660,14 @@ export const V2 = {
     } else if (look === 'jieun' || ztype === 'jieun') {
       charKey = 'jieun';
     } else if (look === 'park' || ztype === 'park') {
-      charKey = 'park';
+      charKey = Z && this.charGltf.park_infected ? 'park_infected' : 'park';
     } else if (Z) {
       if (ztype === 'boss') charKey = 'boss';
       else if (ztype === 'brute') charKey = 'brute';
       else if (ztype === 'crawler') charKey = 'crawler';
       else if (ztype === 'screamer') charKey = 'screamer';
       else if (ztype === 'watcher') charKey = 'watcher';
+      else if (opts.appearance && this.charGltf[opts.appearance]) charKey = opts.appearance;
       else charKey = opts.girl ? 'student_f' : 'student_m';
     } else {
       // Player 3rd-person / Co-op remote survivor: use student/jieun clean humanoid fallback or V1 humanoid
@@ -637,7 +682,7 @@ export const V2 = {
     // GLB faces +Z; V1 character root faces -Z -> rotate PI around Y!
     model.rotation.y = Math.PI;
     const bbox = gltf.userData.bbox;
-    if (bbox && bbox.min.y < -0.02 && charKey !== 'boss' && charKey !== 'bot') {
+    if (bbox && !gltf.scene.getObjectByName('Sole_L0') && bbox.min.y < -0.02 && charKey !== 'boss' && charKey !== 'bot') {
       model.position.y = -bbox.min.y;
     }
     if (charKey === 'boss') {
@@ -672,7 +717,9 @@ export const V2 = {
         const cloneMat = (m) => {
           const cm = m.clone();
           // Subtle per-zombie uniform/skin variation &Helper-Bot color variety
-          if (RB && opts.cloth && cm.name === 'Turnaround PBR') {
+          if (Z && charKey === 'park') {
+            cm.color.setHex(0x91a499);
+          } else if (RB && opts.cloth && cm.name === 'Turnaround PBR') {
             cm.color.lerp(new THREE.Color(opts.cloth), 0.38);
           } else if (Z && (charKey === 'student_m' || charKey === 'student_f')) {
             const v = opts.variant ?? 0;
@@ -705,7 +752,7 @@ export const V2 = {
       }
     }
 
-    // Hide Ji-eun's pistol mesh until she actually joins & fights (`startFollow` / `follow === true`)
+    // The original skinned pieces point into the wrist. Keep them hidden on every clip.
     const weaponNodes = [];
     if (charKey === 'jieun') {
       model.traverse((o) => {
@@ -720,8 +767,36 @@ export const V2 = {
     const mixer = new THREE.AnimationMixer(model);
     const actions = {};
     for (const clip of gltf.animations || []) {
-      const act = mixer.clipAction(clip);
+      // Bring the wide, parallel arms together in the companion pose. Edit a
+      // private clip so the authored motion still blends with run and crouch.
+      let motion = clip;
+      if (charKey === 'jieun' && !Z && clip.name === 'shoot') {
+        motion = clip.clone();
+        const corrections = {
+          UpperArm_R: [0, 0, -.32], Hand_R: [0, 0, .28],
+          UpperArm_L: [0, -.08, .33], ForeArm_L: [0, 0, .22],
+        };
+        const q = new THREE.Quaternion();
+        for (const track of motion.tracks) {
+          const [bone, property] = track.name.split('.');
+          if (property !== 'quaternion' || !corrections[bone]) continue;
+          const delta = new THREE.Quaternion().setFromEuler(new THREE.Euler(...corrections[bone], 'ZYX'));
+          for (let i = 0; i < track.values.length; i += 4) {
+            q.fromArray(track.values, i).multiply(delta).normalize().toArray(track.values, i);
+          }
+        }
+      }
+      const act = mixer.clipAction(motion);
       actions[clip.name] = act;
+    }
+
+    // The human and infected exports share a skeleton. Only the infected mesh has sole helpers.
+    if (charKey === 'park' && !Z) {
+      const turn = this.charGltf.park_infected?.animations.find(c => c.name === 'turn');
+      if (turn) {
+        const tracks = turn.tracks.filter(track => !track.name.startsWith('Sole_'));
+        actions.turn = mixer.clipAction(new THREE.AnimationClip('turn', turn.duration, tracks));
+      }
     }
 
     let curClip = null;
@@ -764,8 +839,21 @@ export const V2 = {
       }
       target.play();
       if (prev && prev !== target) {
-        prev.crossFadeTo(target, fade, false);
+        if (fade > 0) prev.crossFadeTo(target, fade, false);
+        else prev.stop();
       }
+    };
+
+    // Absolute sampling keeps the two one-shots aligned with simulation and network time.
+    const samplePose = (name, seconds) => {
+      if (curClip !== name) {
+        mixer.stopAllAction();
+        playClip(name, 0, 1, true);
+      }
+      const action = actions[name];
+      action.paused = true;
+      action.time = Math.min(seconds, action.getClip().duration);
+      mixer.update(0);
     };
 
     // Start in default idle clip
@@ -798,7 +886,7 @@ export const V2 = {
       bones,
       mixer,
       actions,
-      playClip,
+      playClip, samplePose,
       getCurClip: () => curClip,
       weaponNodes,
       flashMats,
@@ -848,7 +936,7 @@ export const V2 = {
     } else if (z.type === 'crawler') {
       b.playClip(moving ? 'crawl' : 'idle', 0.2, moving ? (chase ? 1.45 : 0.95) : 0.8, false);
     } else if (moving) {
-      const useRun = chase && (z.type === 'runner' || z.type === 'watcher' || z.type === 'screamer');
+      const useRun = chase && (z.type === 'runner' || z.type === 'park' || z.type === 'watcher' || z.type === 'screamer');
       // Warped stride speed from V1's `gt.limp`: surges on good leg, stalls on bad leg!
       const limpWarp = z.robot ? 1.0 : 1.0 + gt.limp * 0.42 * Math.sin(z.phase);
       const baseRate = useRun ? (z.type === 'runner' ? 1.32 : 1.08) : (chase ? 1.18 : 0.88);
@@ -860,6 +948,11 @@ export const V2 = {
     // Advance skeletal animation
     b.mixer.update(dt);
 
+    // If the infected file failed, retain Park's face and bend his human posture.
+    if (z.type === 'park' && b.charKey === 'park' && b.bones.Chest) {
+      b.bones.Chest.rotation.x += 0.24;
+      b.bones.Head.rotation.z += 0.16;
+    }
     // The authored horror clips include body offsets and per-frame floor contact.
     if (z.robot && b.bones.Antenna) b.bones.Antenna.rotation.y += dt * 4;
   },
@@ -869,14 +962,6 @@ export const V2 = {
     const b = npc.parts;
     if (!b || !b.isV2Rig) return;
 
-    // Show Ji-eun's pistol meshes when she is actively following/fighting
-    if (b.charKey === 'jieun' && b.weaponNodes.length) {
-      const showGun = !!npc.follow;
-      if (b.weaponNodes[0].visible !== showGun) {
-        for (const wn of b.weaponNodes) wn.visible = showGun;
-      }
-    }
-
     if (npc.corpse) {
       b.playClip('death', 0.1, 1.0, true);
       b.mixer.update(dt);
@@ -884,22 +969,9 @@ export const V2 = {
     }
 
     if (b.charKey === 'park') {
-      // Note: V1 rotates g.rotation.x = Math.PI/2 for procedural capsule lying pose;
-      // Since mr_park.glb HAS dedicated `wounded_floor`, `wounded_talk`, and `convulse_rise` animations,
-      // keep g.rotation.x = 0 and drive him via his real bespoke animations!
       b.g.rotation.x = 0;
-      if (npc.convulse) {
-        b.playClip('convulse_rise', 0.15, 0.75, false);
-      } else if (state.talking) {
-        b.playClip('wounded_talk', 0.2, 1.0, false);
-      } else {
-        b.playClip('wounded_floor', 0.2, 0.85, false);
-      }
+      b.playClip(state.talking ? 'wounded_talk' : 'wounded_floor', 0.2, state.talking ? 1 : 0.85);
       b.mixer.update(dt);
-      if (npc.convulse && b.bones.Head) {
-        b.bones.Head.rotation.z += Math.sin(t * 34) * 0.28;
-        b.bones.Head.rotation.x += Math.cos(t * 29) * 0.22;
-      }
       return;
     }
 
@@ -913,7 +985,7 @@ export const V2 = {
       }
       // Companion combat & movement
       if (state.shooting) {
-        b.playClip('shoot', 0.08, 1.15, false);
+        b.playClip('shoot', state.fired ? 0 : 0.08, 1.15, false);
       } else if (state.moving) {
         b.playClip('run', 0.16, state.spd > 3 ? 1.12 : 0.76, false);
       } else if (state.weak) {
