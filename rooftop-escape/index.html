@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://unfoldialab.com/rooftop-escape" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,7 +55,7 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
     <a href="#story">Story</a>
     <a href="#features">Features</a>
     <a href="#preview">Preview</a>
-    <a class="navPlay" href="play.html">PLAY NOW</a>
+    <a class="navPlay" href="./play">PLAY NOW</a>
     <div class="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
       <button type="button" data-lang="zh" lang="zh" aria-label="中文" aria-pressed="false">中文</button>
@@ -79,7 +79,7 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
       <p class="heroLead">Six locked floors. One rescue chopper. Zero room for noise.</p>
 
       <div class="heroCtas">
-        <a class="btnPrimary" href="play.html">PLAY IN BROWSER</a>
+        <a class="btnPrimary" href="./play">PLAY IN BROWSER</a>
         <a class="btnGhost" href="#story">THE STORY</a>
       </div>
 
@@ -178,7 +178,7 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
           <div class="kicker">NO DOWNLOAD REQUIRED</div>
           <h3>The chopper will not wait forever.</h3>
         </div>
-        <a class="btnPrimary" href="play.html">ENTER SEOWON HIGH</a>
+        <a class="btnPrimary" href="./play">ENTER SEOWON HIGH</a>
       </div>
     </div>
   </section>
@@ -204,7 +204,7 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
         <div class="footerSub"><span>Contact:</span> <a href="mailto:rooftop@unfoldialab.com">rooftop@unfoldialab.com</a> · &copy; 2026 Unfoldia Lab</div>
       </div>
     </div>
-    <a class="footerPlay" href="play.html">Play Rooftop Escape &rarr;</a>
+    <a class="footerPlay" href="./play">Play Rooftop Escape &rarr;</a>
   </div>
 </footer>
 
@@ -305,7 +305,7 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
     });
   });
 
-  // The base resolves assets and play.html; section links stay on the current document.
+  // The base resolves assets and the play route; section links stay on the current document.
   document.querySelectorAll('a[href^="#"]').forEach(function(link) {
     link.setAttribute('href', location.pathname + location.search + link.hash);
   });

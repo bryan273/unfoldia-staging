@@ -24,7 +24,7 @@ const PBR_SETS = {
   ceil: 'acoustic_ceiling_dirty',
   stair: 'rusted_stairwell_metal',
   board: 'barricade_wood_planks',
-  blood: 'blood_decal_alpha',
+  blood: 'blood_organic_v4',
   roof: 'rooftop_wet_asphalt',
 };
 
@@ -42,6 +42,7 @@ const CHAR_FILES = {
   watcher: 'models/characters/the_watcher.glb',
   boss: 'models/characters/boss_butcher.glb',
   jieun: 'models/characters/jieun.glb',
+  jieun_infected: 'models/characters/jieun_infected.glb',
   park: 'models/characters/mr_park.glb',
   bot: 'models/characters/helper_bot.glb',
 };
@@ -49,6 +50,8 @@ const CHAR_FILES = {
 const PROP_FILES = {
   security_kit: 'models/props/security_kit.glb',
   school_kit: 'models/props/school_kit.glb',
+  fallen_student: 'models/props/fallen_student.glb',
+  safe_room_padlock: 'models/props/safe_room_padlock.glb',
   door_kit: 'models/props/door_kit.glb',
   keycard: 'models/props/keycard.glb',
   battery_pack: 'models/props/battery_pack.glb',
@@ -658,7 +661,7 @@ export const V2 = {
     if (RB) {
       charKey = 'bot';
     } else if (look === 'jieun' || ztype === 'jieun') {
-      charKey = 'jieun';
+      charKey = Z ? 'jieun_infected' : 'jieun';
     } else if (look === 'park' || ztype === 'park') {
       charKey = Z && this.charGltf.park_infected ? 'park_infected' : 'park';
     } else if (Z) {
@@ -726,9 +729,6 @@ export const V2 = {
             if (v === 1) cm.color.setHex(0x989c90);
             else if (v === 2) cm.color.setHex(0xa89490);
           }
-          cm.userData = cm.userData || {};
-          cm.userData.baseEmissiveHex = cm.emissive ? cm.emissive.getHex() : 0x000000;
-          cm.userData.baseEmissiveInt = typeof cm.emissiveIntensity === 'number' ? cm.emissiveIntensity : 0;
           flashMats.push(cm);
           return cm;
         };
@@ -736,8 +736,8 @@ export const V2 = {
       }
     });
 
-    // If Mr. Park or Ji-eun has turned into a zombie, attach pale dead cataract eyes (no red glow)
-    if (Z && (charKey === 'park' || charKey === 'jieun') && bones.Head) {
+    // Pale cataracts for the Park fallback only.
+    if (Z && charKey === 'park' && bones.Head) {
       const eyeMat = new THREE.MeshStandardMaterial({
         color: 0xd0d8e0,
         emissive: 0xc8d4e0,
@@ -909,6 +909,87 @@ export const V2 = {
     return parts;
   },
 
+  // Start with the T-117 crawler frame, tuck the knees and fold the spine over the victim.
+  // Cache joint rotations in the parent frame so repeated bites never accumulate drift.
+  feedPose(b, seconds, lift, release = 0) {
+    if (b.charKey !== 'crawler' || !b.actions.idle) return;
+    if (!b.feed) {
+      b.playClip('idle', 0, 0);
+      b.actions.idle.time = b.actions.idle.getClip().duration * .16;
+      b.mixer.update(0);
+      const joints = ['Spine','UpperArm_L','UpperArm_R','ForeArm_L','ForeArm_R','Neck','Head',
+        'Thigh_L','Thigh_R','Shin_L','Shin_R','Shoulder_L','Shoulder_R'];
+      const rotation = new THREE.Quaternion();
+      const pose = joints.map(name => {
+        const joint = b.bones[name];
+        const parent = joint.parent.getWorldQuaternion(rotation).invert();
+        return {joint, rest:joint.quaternion.clone(),
+          forward:new THREE.Vector3(1,0,0).applyQuaternion(parent),
+          up:new THREE.Vector3(0,1,0).applyQuaternion(parent),
+          side:new THREE.Vector3(0,0,1).applyQuaternion(parent)};
+      });
+      b.feed = {pose, rotation, y:b.model.position.y};
+    }
+    const {pose,rotation} = b.feed;
+    const bite = .6 + .6 * Math.sin(5*seconds + .7*Math.sin(3*seconds));
+    // Blender world Z and Y correspond to +Y and -Z here. The actor faces +X.
+    b.model.position.y = -.009 + .296 * (1-release);
+    // Thighs descend from Spine on this rig. Counter its pitch to plant the knees.
+    const pitch = -27+lift*16;
+    const angles = [pitch,67,-70,35,-35,-17+bite+lift*27,-16+bite+lift*21,
+      66-pitch,66-pitch,-37,-39,-27,30];
+    pose.forEach(({joint,rest,up,side,forward},i) => {
+      rotation.setFromAxisAngle(i>10 ? forward : i>0 && i<5 ? up : side, angles[i]*(1-release)*Math.PI/180);
+      joint.quaternion.copy(rest).premultiply(rotation);
+    });
+  },
+  clearFeed(b) {
+    if (!b.feed) return;
+    for (const {joint,rest} of b.feed.pose) joint.quaternion.copy(rest);
+    b.model.position.y = b.feed.y;
+    b.actions.idle.timeScale = 1;
+    b.feed = null;
+  },
+
+  // T-117. Seek directly on late joins, then advance the actual mixer through
+  // the last 200 ms so the first running stride starts at exactly 3.05 s.
+  jieunRise(b, age) {
+    if (!b.actions?.turn) return;
+    if (age < 3.05) {
+      b.samplePose('turn', age);
+      return;
+    }
+    if (b.getCurClip() !== 'run') {
+      b.samplePose('turn', 3.05);
+      b.actions.turn.paused = false;
+      b.playClip('run', .2, 1.08);
+      b.blendAge = 3.05;
+    }
+    b.mixer.update(Math.max(0, age - b.blendAge));
+    b.blendAge = age;
+  },
+
+  // Unscheduled hits and opposite-stride blends can dip below both source
+  // poses. Correct only the visual mesh during those fades, never the AI root.
+  groundJieun(b, dt) {
+    if (b.charKey !== 'jieun_infected') return;
+    b.model.position.y = 0;
+    if (b.lastMotion !== b.getCurClip()) {
+      b.lastMotion = b.getCurClip();
+      b.groundTime = .25;
+    }
+    if (b.groundTime <= 0) return;
+    b.groundTime -= dt;
+    b.g.updateMatrixWorld(true);
+    let min = b.g.position.y;
+    b.model.traverse(mesh => {
+      if (!mesh.isSkinnedMesh) return;
+      mesh.computeBoundingBox();
+      min = Math.min(min, mesh.boundingBox.min.y * mesh.matrixWorld.elements[5] + mesh.matrixWorld.elements[13]);
+    });
+    if (min < b.g.position.y) b.model.position.y = b.g.position.y - min + .0001;
+  },
+
   /* Play the rig's grounded locomotion and attack clips. */
   animateRiggedZombie(z, dt, moving, chase, reach) {
     const b = z.body;
@@ -918,6 +999,7 @@ export const V2 = {
     if (z.dead) {
       b.playClip('death', 0.12, 1.0, true);
       b.mixer.update(dt);
+      this.groundJieun(b, dt);
       return;
     }
     if (z.hurtT > 0.14 && b.actions.hit) {
@@ -936,9 +1018,9 @@ export const V2 = {
     } else if (z.type === 'crawler') {
       b.playClip(moving ? 'crawl' : 'idle', 0.2, moving ? (chase ? 1.45 : 0.95) : 0.8, false);
     } else if (moving) {
-      const useRun = chase && (z.type === 'runner' || z.type === 'park' || z.type === 'watcher' || z.type === 'screamer');
+      const useRun = chase && (z.type === 'jieun' || z.type === 'runner' || z.type === 'park' || z.type === 'watcher' || z.type === 'screamer');
       // Warped stride speed from V1's `gt.limp`: surges on good leg, stalls on bad leg!
-      const limpWarp = z.robot ? 1.0 : 1.0 + gt.limp * 0.42 * Math.sin(z.phase);
+      const limpWarp = z.robot || z.type === 'jieun' ? 1.0 : 1.0 + gt.limp * 0.42 * Math.sin(z.phase);
       const baseRate = useRun ? (z.type === 'runner' ? 1.32 : 1.08) : (chase ? 1.18 : 0.88);
       b.playClip(useRun ? 'run' : 'walk', 0.2, Math.max(0.35, baseRate * limpWarp), false);
     } else {
@@ -947,6 +1029,7 @@ export const V2 = {
 
     // Advance skeletal animation
     b.mixer.update(dt);
+    this.groundJieun(b, dt);
 
     // If the infected file failed, retain Park's face and bend his human posture.
     if (z.type === 'park' && b.charKey === 'park' && b.bones.Chest) {
@@ -983,8 +1066,10 @@ export const V2 = {
         b.mixer.update(dt);
         return;
       }
-      // Companion combat & movement
-      if (state.shooting) {
+      // Use the two-handed stance for the reload, with the socket tilted inward.
+      if (npc.reloadT > 0) {
+        b.playClip('shoot', .15, 0);
+      } else if (state.shooting) {
         b.playClip('shoot', state.fired ? 0 : 0.08, 1.15, false);
       } else if (state.moving) {
         b.playClip('run', 0.16, state.spd > 3 ? 1.12 : 0.76, false);
@@ -994,6 +1079,11 @@ export const V2 = {
         b.playClip('idle', 0.25, 0.95, false);
       }
       b.mixer.update(dt);
+      if (npc.reloadT > 0) {
+        const lift = Math.sin(Math.PI * state.reloadProgress);
+        b.bones.ForeArm_L.rotation.x += .35 * lift;
+        b.bones.Head.rotation.x += .25 * lift;
+      }
     }
   },
 };
