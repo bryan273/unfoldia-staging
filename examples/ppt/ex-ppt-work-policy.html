@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Clear Framework for Hybrid Work</title>
+<style>
+:root{--bg:#F7F4EB;--ink:#191B1C;--primary:#2049EF;--surface:#F0EBDD;--accent:#B3311F;--heading-font:Georgia,serif;--heading-weight:700;--radius:2px}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;background:#111824;color:var(--ink);font-family:system-ui,sans-serif;min-height:100dvh}
+main{container-type:inline-size;background:var(--bg);width:min(100vw,142.222dvh);aspect-ratio:64/45;display:flex;flex-direction:column;overflow-wrap:anywhere}
+header,nav,div,strong{display:flex;align-items:center;gap:1cqw}
+header,nav{padding:1.6cqw 5cqw;min-height:8cqw}
+strong{background:white;color:#102C4E;padding:.4em .7em;border-radius:8px;font-size:max(14px,1.45cqw)}
+img{width:2em}section{padding:1cqw 6cqw;flex:1;font-size:max(16px,2cqw)}
+h1{font:var(--heading-weight) 4.2cqw/1.08 var(--heading-font);margin:.25em 0;letter-spacing:-.025em}
+small{font-size:max(13px,1.3cqw);letter-spacing:.04em;color:var(--primary)}
+p{line-height:1.35;margin:.8em 0}div{margin:2cqw 0}
+button{cursor:pointer;font:bold max(15px,1.6cqw) system-ui;color:var(--primary);background:var(--surface);border:2px solid transparent;border-radius:var(--radius);padding:.65em 1em;min-height:44px}
+div button{flex:1;min-width:0;min-height:7cqw}
+button[aria-pressed=true],button:hover{border-color:var(--primary)}
+output{display:block;margin:1em 0;border-left:4px solid var(--accent);padding-left:1em;font-size:.88em}
+input{width:65%;accent-color:var(--primary)}nav{border-top:1px solid var(--surface)}
+#count{margin-right:auto}button:disabled{opacity:.55;cursor:default}
+@media(max-width:850px),(max-height:600px){
+ main{width:100%;min-height:100dvh;aspect-ratio:auto}h1{font-size:clamp(28px,6vw,48px)}
+ header,nav{padding:14px 4vw}nav{flex-wrap:wrap}div{flex-direction:column;gap:8px}
+ div button{width:100%}div span{transform:rotate(90deg)}
+}
+</style>
+<main><header><strong><img src="data:image/png;base64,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" alt="">Got !T · unfoldialab.com</strong></header>
+        <section >
+          <small>01 / 6 · HERO</small>
+          <h1 tabindex="-1">Set clear rules for where and how work happens</h1>
+          <p>This sample policy balances flexible work with reachability, team coordination and data safety.</p>
+          <div role="group" aria-label="Policy overview: flexibility, coordination and safe work."><button data-detail="Define when staff may work from home and what is expected." aria-pressed="true">01 · Decision</button><button data-detail="Hybrid work policy, organized around clear expectations." aria-pressed="false">Figure 1</button><button data-detail="A sample policy for trying Smart Notes." aria-pressed="false">Caption</button></div>
+          <output aria-live="polite">Define when staff may work from home and what is expected.</output>
+          <small>p1.0 · p7.0</small>
+        </section>
+        <section hidden inert>
+          <small>02 / 6 · CONTEXT</small>
+          <h1 tabindex="-1">Eligibility starts after three months</h1>
+          <p>The policy covers permanent and fixed-term employees after their first three months. Travel-desk staff agree a schedule with their team lead so desks remain staffed.</p>
+          <div role="group" aria-label="Eligibility follows three months; travel-desk schedules need team agreement."><button data-detail="The policy does not yet cover an employee&#x27;s first three months." aria-pressed="true">01 · First months</button><button data-detail="Permanent and fixed-term employees are covered after that." aria-pressed="false">02 · Eligible</button><button data-detail="Agree a schedule with the team lead to keep desks staffed." aria-pressed="false">03 · Travel desks</button></div>
+          <output aria-live="polite">The policy does not yet cover an employee&#x27;s first three months.</output>
+          <small>p10.0</small>
+        </section>
+        <section hidden inert>
+          <small>03 / 6 · DIAGRAM</small>
+          <h1 tabindex="-1">Two anchor days coordinate the team</h1>
+          <p>Teams attend the office together on two days each week. The team lead chooses those days and shares them at least two weeks before a change.</p>
+          <div role="group" aria-label="Team lead sets two office days, gives notice of changes, then staff choose where to work on other days."><button data-detail="The team lead chooses two weekly office anchor days." aria-pressed="true">01 · Set days</button><span aria-hidden="true">→</span><button data-detail="Share changed anchor days at least two weeks ahead." aria-pressed="false">02 · Give notice</button><span aria-hidden="true">→</span><button data-detail="On the other three days, work from home or the office." aria-pressed="false">03 · Other days</button></div>
+          <output aria-live="polite">The team lead chooses two weekly office anchor days.</output>
+          <small>p13.0</small>
+        </section>
+        <section hidden inert>
+          <small>04 / 6 · EXAMPLE</small>
+          <h1 tabindex="-1">Remote work still requires secure connections</h1>
+          <p>Use company devices and the company VPN for every connection outside the office. Lock your screen when stepping away and report a lost or stolen device to IT within two hours.</p>
+          <div role="group" aria-label="Secure remote work with company devices, VPN use and prompt incident reporting."><button data-detail="Use company devices for company work." aria-pressed="true">01 · Device</button><button data-detail="Use the company VPN outside the office." aria-pressed="false">02 · Connection</button><button data-detail="Report a lost or stolen device to IT within two hours." aria-pressed="false">03 · Incident</button></div>
+          <output aria-live="polite">Use company devices for company work.</output>
+          <small>p22.0</small>
+        </section>
+        <section hidden inert>
+          <small>05 / 6 · LAB</small>
+          <h1 tabindex="-1">The allowance changes at two home-work days</h1>
+          <p>Illustrative comparison: change only the number of home-work days per week. The policy sets a €30 monthly allowance at two or more days; internet and electricity are included.</p>
+          <div role="group" aria-label="Illustrative comparison: one home day is below the threshold; two or three qualify for €30 monthly."><button data-detail="Below the two-day threshold; no allowance is specified." aria-pressed="true">01 · One day</button><button data-detail="Threshold met; €30 per month with salary." aria-pressed="false">02 · Two days</button><button data-detail="Threshold met; still €30 per month." aria-pressed="false">03 · Three days</button></div>
+          <input type="range" aria-label="Compare states" min="0" max="2" value="0"><button class="reset">Reset</button><output aria-live="polite">Below the two-day threshold; no allowance is specified.</output>
+          <small>p19.0</small>
+        </section>
+        <section hidden inert>
+          <small>06 / 6 · MASTERY</small>
+          <h1 tabindex="-1">Predict who qualifies for the allowance</h1>
+          <p>An employee works from home two days a week. What monthly home-office allowance does the policy specify?</p>
+          <div role="group" aria-label="Choose the allowance for two home-work days; the policy answer is €30 monthly."><button data-detail="Not correct: two home-work days meet the policy threshold." aria-pressed="false">A · €0</button><button data-detail="Correct: at least two home-work days qualify for €30 a month with salary." aria-pressed="false">B · €30</button><button data-detail="Not correct: the stated allowance is €30 per month, not per home-work day." aria-pressed="false">C · €60</button></div>
+          <output aria-live="polite"></output>
+          <small>p19.0</small>
+        </section>
+<nav><span id="count" aria-live="polite"></span><button id="back">Back</button><button id="next">Next</button><button id="full">Fullscreen</button></nav></main>
+<script>
+const slides=[...document.querySelectorAll('section')], $=s=>document.querySelector(s);
+let index=0;
+function go(i){
+ index=Math.max(0,Math.min(i,slides.length-1));
+ slides.forEach((s,j)=>{s.hidden=s.inert=j!==index});
+ $('#back').disabled=!index;$('#next').disabled=index===slides.length-1;
+ $('#count').textContent='Slide '+(index+1)+' / '+slides.length;
+ slides[index].querySelector('h1').focus({preventScroll:true});
+ scrollTo(0,0);
+}
+slides.forEach(s=>{
+ const nodes=[...s.querySelectorAll('[data-detail]')], range=s.querySelector('input');
+ function select(i){
+   nodes.forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));
+   s.querySelector('output').textContent=nodes[i].dataset.detail;
+   if(range)range.value=i;
+ }
+ nodes.forEach((n,i)=>n.onclick=()=>select(i));
+ if(range){range.oninput=()=>select(+range.value);s.querySelector('.reset').onclick=()=>select(0)}
+});
+$('#back').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+function ignore(e){
+ return e.target.closest('button,input,output,a,select,textarea,[contenteditable]')||
+   e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!getSelection().isCollapsed;
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.fullscreenElement){document.exitFullscreen();return}
+ if(ignore(e))return;
+ const positions={ArrowRight:index+1,PageDown:index+1,' ':index+1,ArrowLeft:index-1,PageUp:index-1,Home:0,End:slides.length-1};
+ if(Object.hasOwn(positions,e.key)){e.preventDefault();go(positions[e.key])}
+});
+$('main').onclick=e=>{
+ if(!ignore(e)&&!e.target.closest('nav,header,h1,p,small,div'))go(index+(e.clientX<innerWidth/2?-1:1));
+};
+go(0);
+</script></html>
