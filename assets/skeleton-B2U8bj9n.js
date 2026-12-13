@@ -1,0 +1,1 @@
+import{j as m}from"./radix-CiW8imXp.js";import{a as o}from"./index-C7wNK_5l.js";function a({className:e,...t}){return m.jsx("div",{className:o("animate-pulse rounded-md bg-muted",e),...t})}export{a as S};
