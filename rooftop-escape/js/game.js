@@ -1221,17 +1221,16 @@ function buildTextures(){
 
 /* ================= AUDIO ================= */
 const HEART_ONLY=new URLSearchParams(location.search).has('heartonly'); // debug: mute everything except the heartbeat
-/* AUD.B = synthesized buffers (always there) · AUD.V = zombie voice recordings (js/vox.js)
+/* AUD.B = synthesized effects · AUD.V = zombie voice recordings (js/vox.js)
    AUD.R = decoded samples. The V3 cues each have one owner, even during cold startup. */
 const AUD={ctx:null,master:null,loops:{},B:{},V:{},R:{},ready:false,heartT:0,breathT:0.9,threat:0,
   radioAt:0,stingAt:0,park:new Set()};
 const V4_AUDIO=['breath_quiet','breath_sprint','gunshot_upstairs_a','gunshot_upstairs_b',
   'victim_echo_a','victim_echo_b','door_pound_a','door_pound_b','wood_crack',
-  'z_idle','z_alert','z_chase','z_death','siren_far'];
+  'siren_far'];
 const V3_AUDIO={radio:'radio_v3.wav',dread:'dread_v3.wav',sting:'sting_v3.wav',turn:'turn_v3.wav'};
-const SFX_FILES=['alarm','breath','buzz','clang','click','clunk','creak','eat','flare','growl1','growl2','growl3','heart','hurt',
-  'paper','pickup','pstepRun','pstepSneak','pstepWalk','rumble','scream','shot','snarl','swing','win',
-  'zbreath','zmouth','zroar','zstep'];
+const SFX_FILES=['alarm','breath','buzz','clang','click','clunk','creak','flare','heart',
+  'paper','pickup','pstepRun','pstepSneak','pstepWalk','rumble','scream','shot','swing','win','zstep'];
 function loadSample(url,cb){
   if(typeof fetch!=='function')return;
   try{
@@ -1274,17 +1273,8 @@ function ensureAudio(){
   const noiseBuf=mk(2,()=>Math.random()*2-1);
   const ND=noiseBuf.getChannelData(0);
   const R=Math.random;
-  function growl(dur,f0,f1){let ph=0,ph2=0,ph3=0;return mk(dur,(t,p)=>{
-    const vib=Math.sin(t*2*Math.PI*(5.5+R()*2))*7;
-    const f=lerp(f0,f1,p)+vib;ph+=f/SR;ph2+=f*1.98/SR;ph3+=f*2.98/SR;
-    const n=ND[Math.floor((t*SR*0.5)%ND.length)]*0.22; // less hiss, more throat
-    const wob=0.6+0.4*Math.sin(p*Math.PI*(2+R()*0.5));
-    const env=Math.min(1,p*10)*(1-p)*(1-p*0.3);
-    return (Math.sin(ph*Math.PI*2)*0.5+Math.sin(ph2*Math.PI*2)*0.28+Math.sin(ph3*Math.PI*2)*0.12+n)*env*1.25;
-  });}
   const air=seededRandom(104);
-  const B=AUD.B={
-    growl1:growl(1.0,85,55), growl2:growl(0.8,120,70), growl3:growl(1.3,65,40),
+  AUD.B={
     scream:mk(1.1,(t,p)=>{const f=lerp(900,1400,p)+(R()*80);return (Math.sin(t*f*Math.PI*2)*0.5+Math.sin(t*f*1.5*Math.PI*2)*0.3)*(1-p)*0.8+ (R()*2-1)*0.25*(1-p);}),
     /* player footsteps: heel-then-toe double transient, weight matches the gait */
     pstepRun:mk(0.2,(t,p)=>{const heel=p<0.3?Math.sin(t*88*Math.PI*2)*Math.pow(1-p/0.3,2)*0.8:0;
@@ -1325,7 +1315,6 @@ function ensureAudio(){
       return (Math.sin(t*f*Math.PI*2)*0.4+Math.sin(t*f*1.5*Math.PI*2)*0.18)*w*0.7;}),
     thunder:mk(2.8,(t,p)=>{const n=ND[Math.floor((t*0.6)*SR)%noiseBuf.length];return n*Math.pow(1-p,1.6)*0.8;}),
     flare:mk(1.2,(t,p)=>(R()*2-1)*Math.pow(1-p,1.5)*0.35),
-    hurt:mk(0.35,(t,p)=>{return (Math.sin(t*lerp(150,85,p)*Math.PI*2)*0.5+(R()*2-1)*0.3)*Math.pow(1-p,1.2);}),
     swing:mk(0.18,(t,p)=>(R()*2-1)*Math.sin(p*Math.PI)*0.3),
     /* short warning alert: two sharp tones, ~0.35 s · for "RUN" / ⚠ moments, never a long siren */
     alert:mk(0.36,(t,p)=>{
@@ -1357,48 +1346,19 @@ function ensureAudio(){
     happyAlarm:mk(1.8,(t,p)=>{const notes=[523,659,784];const n=notes[Math.floor(t*3)%3];const on=(t*3%1)<0.55;return Math.sin(t*n*Math.PI*2)*on*0.28*Math.min(1,p*8)*(1-Math.pow(p,6)*0.7);}),
     ding:mk(0.9,(t,p)=>(Math.sin(t*1318*Math.PI*2)*0.4+Math.sin(t*2637*Math.PI*2)*0.15)*Math.pow(1-p,2.2)*0.5),
     shot:mk(0.3,(t,p)=>{const n=ND[Math.floor(t*SR*4)%ND.length];return (n*0.85+Math.sin(t*120*Math.PI*2)*0.5)*Math.pow(1-p,3)*0.9;}),
-    /* --- horror extras: zombie snarl, zombie breath, player breath --- */
-    snarl:mk(0.5,(t,p)=>{const f=lerp(190,80,p);const s=Math.sin(t*f*Math.PI*2)*0.5+Math.sin(t*f*2.7*Math.PI*2)*0.3+(R()*2-1)*0.3;
-      return s*Math.pow(1-p,1.4)*(0.3+0.7*Math.min(1,p*12));}),
-    zbreath:mk(1.1,(t,p)=>{const n=ND[Math.floor(t*SR*0.7)%ND.length];
-      return n*Math.sin(p*Math.PI)*0.22*(0.6+0.4*Math.sin(t*31*TAU));}),
-    breath:mk(1.5,(t,p)=>{const n=ND[Math.floor(t*SR*0.5)%ND.length];
-      const inh=p<0.42?Math.sin(p/0.42*Math.PI):0;
-      const exh=p>=0.5?Math.sin((p-0.5)/0.5*Math.PI):0;
-      const rasp=1+0.3*Math.sin(t*92)*Math.sin(t*37); // throat rasp
-      return n*0.34*(inh*0.75+exh)*rasp*(1+0.2*Math.sin(t*26*TAU));}),
-    /* close-range zombie roar: sub-bass + raspy harmonics + breath · INTENSE (near only) */
-    zroar:(()=>{let ph=0,ph2=0,ph3=0;return mk(1.8,(t,p)=>{
-      const f=lerp(58,34,p)+Math.sin(t*11)*4;
-      ph+=f/SR;ph2+=f*1.5/SR;ph3+=f*2.94/SR;
-      const n=ND[Math.floor(t*SR*0.7)%ND.length]*0.4;
-      const am=0.55+0.45*Math.sin(t*20.5+Math.sin(t*3.1)*2); // irregular roar pulse
-      const env=Math.min(1,p*6)*(1-p*p);
-      return (Math.sin(ph*TAU)*0.55+Math.sin(ph2*TAU)*0.3+Math.sin(ph3*TAU)*0.18+n*0.5)*am*env*1.3;
-    });})(),
-    /* wet feeding: irregular smacks + squelch (heard when they hunch over a body) */
-    eat:mk(1.6,(t,p)=>{let out=0;
-      const smacks=[[0.08,0.1],[0.24,0.08],[0.45,0.12],[0.62,0.07],[0.85,0.1],[1.1,0.09],[1.32,0.13]];
-      for(const[st,d]of smacks){
-        if(t>=st&&t<st+d){const q=(t-st)/d;
-          out+=(ND[Math.floor(t*SR*2)%ND.length]*0.5+Math.sin(t*lerp(220,90,q)*TAU)*0.3)*Math.sin(q*Math.PI)*0.5;}
-      }
-      return out;}),
-    /* mouth: dry clicks and lip smacks · they are always working their jaws */
-    zmouth:mk(1.3,(t,p)=>{let out=0;
-      const clicks=[[0.05,0.04],[0.3,0.05],[0.55,0.04],[0.8,0.06],[1.05,0.04]];
-      for(const[st,d]of clicks){
-        if(t>=st&&t<st+d){const q=(t-st)/d;
-          out+=(Math.sin(t*lerp(700,300,q)*TAU)*0.2+ND[Math.floor(t*SR*3)%ND.length]*0.25)*Math.sin(q*Math.PI);}
-      }
-      return out;}),
   };
   AUD.noise=noiseBuf;
-  /* === real zombie voice recordings (CC0, OpenGameArt) · embedded, decoded async, replaces synth === */
+  // A hit during cold startup waits for the first real decode, with no synthetic substitute.
+  function flushHurt(){
+    const hit=AUD.pendingHurt;
+    AUD.pendingHurt=null;
+    if(hit&&ctx.currentTime-hit.time<.5&&!G.paused&&MD.id!=='lite')play('hurt',hit.opts);
+  }
+  /* === real voice recordings (CC0, OpenGameArt) === */
   const VOX_B64=window.VOX_B64||{};
   for(const k in VOX_B64){const bin=atob(VOX_B64[k].split(',')[1]),u=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-    ctx.decodeAudioData(u.buffer).then(ab=>{AUD.V[k]=ab;(window.__voxOk=window.__voxOk||[]).push(k);})
+    ctx.decodeAudioData(u.buffer).then(ab=>{AUD.V[k]=ab;if(k==='hurt')flushHurt();(window.__voxOk=window.__voxOk||[]).push(k);})
       .catch(e=>{console.warn('vox decode failed:',k,e);(window.__voxFail=window.__voxFail||[]).push(String(e&&e.message||e));});}
   /* === end voice recordings === */
   // The menu can unlock audio before startWorld selects the mode.
@@ -1429,6 +1389,8 @@ function ensureAudio(){
     loadSample('assets/v2/sfx/'+key+'.wav',b=>{AUD.R[key]=b;});
   }
   // recorded SFX + the real helicopter / thunder (assets/): swapped in as soon as they decode
+  // The WAV is a PCM copy of hurt.mp3 for startup or an unavailable MP3 decoder.
+  loadSample('assets/sfx/hurt.wav',b=>{AUD.hurtFallback=b;flushHurt();});
   for(const n of SFX_FILES)loadSample('assets/sfx/'+n+'.wav',b=>{AUD.R[n]=b;});
   loadSample('assets/chopper.wav',b=>{AUD.R.chopper=b;if(!HEART_ONLY)startLoop('chopper',b);});
   loadSample('assets/thunder.wav',b=>{AUD.R.thunder=b;});
@@ -1447,7 +1409,7 @@ function startLoop(name,buf){
 }
 // Local sound state belongs to the listener, never to a network snapshot.
 const spatial={
-  pending:[],active:new Set(),last:new Map(),next:0,events:new Set(),
+  pending:new Map(),active:new Set(),last:new Map(),next:0,events:new Set(),
   shots:new Set(),floor:-1,settle:0,quiet:0,echo:null,poundSide:0
 };
 const voiceKeys={
@@ -1456,16 +1418,16 @@ const voiceKeys={
   scream:'z_alert',screech:'z_alert',zdeath:'z_death',eat:'eat',zmouth:'zmouth',zbreath:'zbreath'
 };
 const ZVOX=new Set(Object.keys(voiceKeys));
-const VOICE_GAP=1.25,ACTOR_GAP=4,MAX_VOICES=2;
+const VOICE_GAP=.35,ACTOR_GAP=1.8,MAX_VOICES=4;
 const voiceRight=new THREE.Vector3();
-function spatialLevel(pos,cutoff,height=0,occlude=true){
+function spatialLevel(pos,cutoff,height=0,occlude=true,wallGain=.42){
   const ear=camera.position,y=pos.y+height;
   _sv.set(pos.x-ear.x,y-ear.y,pos.z-ear.z);
   const distance=_sv.length();
   if(distance>=cutoff)return null;
   const f=clamp(Math.floor(ear.y/CFG.FH),0,CFG.FLOORS);
   const floors=Math.abs(Math.floor(y/CFG.FH)-f);
-  const loss=!occlude?1:floors?Math.pow(.32,floors):losClear(ear.x,ear.z,pos.x,pos.z,f,ear.y,y)?1:.42;
+  const loss=!occlude?1:floors?Math.pow(.32,floors):losClear(ear.x,ear.z,pos.x,pos.z,f,ear.y,y)?1:wallGain;
   const pan=_sv.normalize().dot(voiceRight.set(1,0,0).applyQuaternion(camera.quaternion))*.88;
   const gain=loss*(1-smooth01((distance-1.5)/(cutoff-1.5)));
   return {distance,pan,gain};
@@ -1476,16 +1438,21 @@ function queueVoice(name,opts){
   if(!pos||G.paused||film||G.flags.victory||player.dead&&!player.spec||G.uiLock==='pause')return;
   const id=actor?.id??opts.id??'ambient';
   const height=actor?(actor.type==='crawler'?.4:1.4*(actor.cfg?.scale||1)):0;
-  const cutoff=name==='zbreath'?8:name==='eat'||name==='zmouth'?5:18;
+  const cutoff=name==='zbreath'?10:name==='eat'||name==='zmouth'?6:24;
   const key=opts.voice||voiceKeys[name];
   const priority=key==='z_death'?4:key==='z_alert'?3:key==='z_chase'?2:key==='z_idle'?1:0;
-  spatial.pending.push({id,name,key,actor,pos,height,cutoff,priority,vol:clamp(opts.vol??1,0,1),rate:opts.rate||1});
+  // Keep one short-lived request per actor. A breath must never displace an alert.
+  const now=AUD.ctx.currentTime,prev=spatial.pending.get(id);
+  if(prev&&prev.expires>now&&prev.priority>priority)return;
+  const expires=now+(priority?ACTOR_GAP+VOICE_GAP:.5);
+  spatial.pending.set(id,{id,name,key,actor,pos,height,cutoff,priority,expires,
+    vol:clamp(opts.vol??1,0,1),rate:opts.rate||1});
 }
 function updateVoices(){
   if(!AUD.ready)return;
   const ctx=AUD.ctx,now=ctx.currentTime;
   for(const v of spatial.active){
-    const level=spatialLevel(v.pos,v.cutoff,v.height);
+    const level=spatialLevel(v.pos,v.cutoff,v.height,true,.58);
     if(!level||now>=v.end){
       v.g.gain.cancelScheduledValues?.(now);
       v.g.gain.value=0;v.src.stop?.();spatial.active.delete(v);
@@ -1494,24 +1461,28 @@ function updateVoices(){
       v.pan?.pan.setTargetAtTime?.(level.pan,now,.026);
     }
   }
-  if(!spatial.pending.length)return;
+  if(!spatial.pending.size||now<spatial.next||spatial.active.size>=MAX_VOICES)return;
+  const lite=MD.id==='lite';
   let best=null;
-  for(const v of spatial.pending){
-    if(now<spatial.next||spatial.active.size>=MAX_VOICES||now-(spatial.last.get(v.id)??-Infinity)<ACTOR_GAP)continue;
-    if(v.actor?.dead&&v.key!=='z_death')continue;
-    const level=spatialLevel(v.pos,v.cutoff,v.height);
-    if(!level)continue;
-    // Prefer nearby, unobstructed voices. Urgent cues win at similar distances.
-    const score=level.gain*(1+.12*v.priority)/(1+.05*level.distance);
-    if(!best||score>best.score)best=Object.assign(v,{score,level});
+  for(const v of spatial.pending.values()){
+    if(now>=v.expires||(v.actor?.dead&&v.key!=='z_death')){
+      spatial.pending.delete(v.id);continue;
+    }
+    if(now-(spatial.last.get(v.id)??-Infinity)<ACTOR_GAP)continue;
+    const level=spatialLevel(v.pos,v.cutoff,v.height,true,.58);
+    if(!level){spatial.pending.delete(v.id);continue;}
+    const buffer=pickBuffer(lite?LMAP[v.name]||'servo':v.name);
+    if(!buffer)continue; // Embedded recordings are decoded asynchronously.
+    const score=level.gain*(1+.5*v.priority)/(1+.05*level.distance);
+    if(!best||score>best.score)best=Object.assign(v,{score,level,buffer});
   }
-  spatial.pending.length=0;
   if(!best)return;
-  const v=best,lite=MD.id==='lite';
+  const v=best;
+  spatial.pending.delete(v.id);
   const src=ctx.createBufferSource(),g=ctx.createGain(),pan=ctx.createStereoPanner?.();
-  src.buffer=lite?pickBuffer(LMAP[v.name]||'servo'):pickBuffer(v.key+'_v4',v.name);
-  src.playbackRate.value=clamp(v.rate*rand(.96,1.04),.72,1.2);
-  v.vol*=lite ? .42 : v.priority ? .48 : .26;
+  src.buffer=v.buffer;
+  src.playbackRate.value=clamp(v.rate*rand(.96,1.04),.72,1.2)*(lite?1:.84);
+  v.vol*=lite ? .42 : v.priority>=2 ? .88 : .68;
   g.gain.value=v.vol*v.level.gain;
   src.connect(g);
   if(pan){g.connect(pan);pan.pan.value=v.level.pan;}
@@ -1531,7 +1502,7 @@ function worldCue(key,pos,volume,range,occlude=true){
   return play(key,{vol:volume*level.gain,pan:level.pan,group:spatial.events});
 }
 const spatialAudio={
-  feeding:actor=>play('eat',{actor,vol:.75}),
+  feeding:actor=>play('eat',{actor}),
   pound:pos=>worldCue(spatial.poundSide++%2?'door_pound_b_v4':'door_pound_a_v4',pos,.85,22),
   crack:pos=>worldCue('wood_crack_v4',pos,.95,26),
   siren:pos=>worldCue('siren_far_v4',pos,.85,160,false)
@@ -1566,8 +1537,8 @@ function updateDread(chase,dt=0){
     if(loop)loop.gain.setTargetAtTime(alive?target:0,now,!alive?.04:fade);
   }
   bed('dread',(.10+.30*AUD.threat+.22*chase+.04*quiet)*duck,speech?.06:.4);
-  bed('breath_quiet_v4',.44*quiet,player.running?.12:.55);
-  bed('breath_sprint_v4',player.running?.63:0,player.running?.18:.42);
+  bed('breath_quiet_v4',.24*quiet,player.running?.12:.55);
+  bed('breath_sprint_v4',player.running?.36:0,player.running?.18:.42);
   if(!alive||!dt||G.uiLock)return;
   const f=player.floor;
   if(spatial.floor!==f){spatial.floor=f;spatial.settle=0;}
@@ -1592,7 +1563,8 @@ function updateDread(chase,dt=0){
   }
 }
 function hushSpatial(){
-  spatial.pending.length=0;
+  AUD.pendingHurt=null;
+  spatial.pending.clear();
   for(const v of spatial.active)v.src.stop?.();
   spatial.active.clear();
   stopCues(spatial.events);
@@ -1607,8 +1579,6 @@ function hushSpatial(){
   }
   AUD.body.gain.setTargetAtTime(0,AUD.ctx.currentTime,.04);
 }
-/* zombie voices exist twice (recordings + samples): alternate for variety */
-const VOICES=new Set(['growl1','growl2','growl3','scream','snarl','zbreath','zmouth','eat','zroar','hurt']);
 let lastFootstep=null;
 function onStairTread({x,y,z}){
   if(!inLane(x,z))return false;
@@ -1616,8 +1586,15 @@ function onStairTread({x,y,z}){
   const flight=Math.round((y-stairH(x,z,0))/CFG.FH);
   return flight>=0&&flight<CFG.FLOORS&&Math.abs(y-stairH(x,z,flight))<0.06;
 }
-function pickBuffer(key,fallback){
-  if(fallback)return AUD.R[key]||pickBuffer(fallback==='zdeath'?'growl3':fallback);
+function pickBuffer(key){
+  const vox=AUD.V;
+  if(key==='hurt')return vox.hurt||AUD.hurtFallback;
+  if(key==='breath')return AUD.R.breath;
+  if(key==='zdeath'||key==='z_death_v4')return vox.growl3||vox.snarl;
+  if(key==='scream'||key==='screech'||key==='z_alert_v4')return vox.scream||vox.screech;
+  if(key==='z_idle_v4')return vox.growl1||vox.growl2;
+  if(key==='z_chase_v4')return vox.zroar||vox.snarl;
+  if(ZVOX.has(key))return vox[key];
   if(key==='pstepWalk'||key==='pstepRun'||key==='pstepSneak'){
     const onStair=player&&onStairTread(player.pos);
     const pool=onStair?V2.sfx?.metal:V2.sfx?.tile;
@@ -1630,12 +1607,9 @@ function pickBuffer(key,fallback){
     }
   }
   if(key==='pscream')return AUD.R.scream||AUD.V.scream||AUD.B.scream||AUD.noise;
-  if(key==='turn')return AUD.R.turn||AUD.R.breath||AUD.B.breath;
+  if(key==='turn')return AUD.R.turn||AUD.R.breath;
   if(key==='radio')return AUD.R.radio||AUD.B.radio;
-  if(key==='scream')return AUD.V.scream||AUD.V.screech||AUD.B.scream||AUD.noise; // the zombie pack's scream, never the human one
-  const r=AUD.R[key],v=AUD.V[key];
-  if(r&&v&&VOICES.has(key))return Math.random()<0.5?r:v;
-  return r||v||AUD.B[key]||AUD.noise;
+  return AUD.R[key]||vox[key]||AUD.B[key]||AUD.noise;
 }
 function setVolume(v){SET.vol=v;saveSet();if(AUD.master)AUD.master.gain.value=v;}
 function stopCues(group){
@@ -1676,13 +1650,19 @@ function play(name,opts={}){
   }
   if(vol<0.015)return;
   const key=(MD.id==='lite'&&LMAP[name]&&AUD.B[LMAP[name]])?LMAP[name]:name;
+  const buffer=pickBuffer(key);
+  if(!buffer){
+    if(key==='hurt')AUD.pendingHurt={time:now,opts};
+    return;
+  }
   const src=ctx.createBufferSource();
-  src.buffer=pickBuffer(key);
+  src.buffer=buffer;
   // Some close positional effects have reference multipliers above 30.
   if(opts.pos)vol=Math.min(vol,1.25);
   if(key==='radio')AUD.radioAt=now+0.75;
   if(key==='sting')AUD.stingAt=now+16;
-  src.playbackRate.value=key==='radio'||key==='turn'?1:(opts.rate||1)*rand(0.94,1.06);
+  src.playbackRate.value=key==='breath'?clamp(opts.rate??1,1,1.08):
+    key==='radio'||key==='turn'?1:(opts.rate||1)*rand(0.94,1.06);
   const g=ctx.createGain();g.gain.value=vol;
   if(key==='radio'&&g.gain.linearRampToValueAtTime){
     const end=now+src.buffer.duration;
@@ -5079,7 +5059,7 @@ class Zombie{
     this.g.position.set(x,f*CFG.FH,z);
     this.patrolIndex=this.id;this.waitT=rand(0,1.25);
     this.yaw=rand(0,TAU);this.phase=rand(0,TAU);
-    this.growlT=rand(3,10);this.stepT=0;this.attackCd=0;this.windup=-1;
+    this.growlT=rand(3.5,9);this.stepT=0;this.attackCd=0;this.windup=-1;
     this.invest=null;this.investT=0;this.loseT=0;this.staggerT=0;this.stuckT=0;
     this.hurtT=0;this.corpseT=0;this.doorT=0;this.trailAcc=0;this.hpMax=this.cfg.hp;
     this.headTilt=rand(-0.3,0.3);this.twitchT=0;this.screamed=false;
@@ -5225,7 +5205,7 @@ class Zombie{
   }
   hear(x,z){if(this.dead||this.portal)return;if(this.state!=='chase'){
     this.interruptPatrol();this.state='investigate';this.invest={x,z};this.investT=8;
-    if(Math.random()<0.5)play('snarl',{actor:this,vol:.6,voice:'z_alert'});}}
+    if(Math.random()<0.5)play('snarl',{actor:this,voice:'z_alert'});}}
   hit(dmg,byRemote,kind='melee'){
     if(this.dead)return;
     this.interruptPatrol();this.endFeed();
@@ -5252,7 +5232,7 @@ class Zombie{
     releasePortal(this);
     if(this.bar){this.bar.visible=false;this.barAlways=false;}
     if(this.type==='boss')showSub(T('boss_down'),3.5,true);
-    play('zdeath',{actor:this,vol:.9,rate:this.type==='boss'?.75:1});
+    play('zdeath',{actor:this,rate:this.type==='boss'?.75:1});
     const p=this.g.position;
     burst(p.clone().add(new THREE.Vector3(0,1.3*this.cfg.scale,0)),this.robot?0x59d7ff:0x8a0a0f,this.robot?18:14,3.2,0.08);
     decal(this.f,p.x,p.z,rand(0.6,1.0),pick(MAT.blood));
@@ -5381,7 +5361,7 @@ class Zombie{
       if(this.aggroCd<=0){ // aggro shriek when it first locks on
         this.aggroCd=5;
         const sc=this.type==='screamer';
-        play(Math.random()<0.65?'scream':'screech',{actor:this,vol:sc?1:.78,rate:sc?1.2:0.82});
+        play(Math.random()<0.65?'scream':'screech',{actor:this,rate:sc?1.2:1});
       }
       if(this.type==='screamer'&&!this.screamed){ // the screamer summons the whole floor
         this.screamed=true;this.screamAnimT=1.5;
@@ -5404,32 +5384,8 @@ class Zombie{
       }
     }
     if(this.patrol&&this.state!=='idle')this.interruptPatrol();
-    // ---- growls, wet breathing & twitches (audible even when it hasn't seen you)
     if(active){
-      this.growlT-=dt;
-      if(this.growlT<=0){
-        const voiceRate=this.type==='brute'?0.75:(this.type==='runner'?1.15:1);
-        if(this.state==='chase'){
-          this.growlT=rand(1.3,2.8);
-          if(d<7&&Math.random()<0.6)play('zroar',{actor:this,rate:voiceRate}); // close: full roar
-          else play(pick(['growl3','snarl','screech']),{actor:this,voice:'z_chase',rate:voiceRate});
-        }else{
-          // idle: RARE and deliberate · one call in the dark, then nothing. Where is it?
-          this.growlT=rand(9,19);
-          if(d<18&&Math.random()<0.7)play(pick(['growl1','growl2','growl3']),{actor:this,vol:.55,rate:voiceRate});
-        }
-      }
-      // wet jaw-work: clicks, smacks, feeding · only when it is RIGHT there
-      this.mouthT=(this.mouthT??rand(3,8))-dt;
-      if(this.mouthT<=0){
-        this.mouthT=rand(6,13);
-        if(d<4.5)play(Math.random()<0.5?'zmouth':'eat',{actor:this,vol:.72,rate:this.type==='brute'?0.8:1});
-      }
-      this.breathT-=dt;
-      if(this.breathT<=0){
-        this.breathT=rand(1.4,2.6);
-        if(sameFloor&&d<8)play('zbreath',{actor:this,vol:.72,rate:this.type==='brute'?0.7:1});
-      }
+      this.tickVocals(dt,this.state==='chase');
       if(Math.random()<dt*0.3)this.twitchT=0.16;
     }
     this.twitchT=Math.max(0,this.twitchT-dt);
@@ -5515,6 +5471,34 @@ class Zombie{
         rate:(crawl?0.62:(this.type==='runner'?1.2:(this.type==='brute'?0.7:0.9)))*rand(0.94,1.06)});
     }
   }
+  // Local listener proximity is independent of AI visibility and the host's target.
+  tickVocals(dt,chase,alert=false){
+    const g=this.g;
+    const earFloor=player.spec?clamp(Math.floor((camera.position.y-.2)/CFG.FH),0,CFG.FLOORS):player.floor;
+    if(Math.abs(this.f-earFloor)>1)return;
+    const earSameFloor=this.f===earFloor;
+    const earDist=Math.hypot(g.position.x-camera.position.x,g.position.z-camera.position.z);
+    this.growlT-=dt;
+    if(alert||this.growlT<=0){
+      const rate=this.type==='brute'?.75:this.type==='runner'?1.15:1;
+      this.growlT=chase?rand(1.3,2.8):rand(3.5,9);
+      if(alert)play('scream',{actor:this,rate});
+      else if(chase&&earDist<24){
+        const name=earDist<7&&Math.random()<.6?'zroar':pick(['growl3','snarl','screech']);
+        play(name,{actor:this,voice:'z_chase',rate});
+      }else if(!chase&&earDist<22)play(pick(['growl1','growl2','growl3']),{actor:this,rate});
+    }
+    this.mouthT=(this.mouthT??rand(3,8))-dt;
+    if(this.mouthT<=0){
+      this.mouthT=rand(6,13);
+      if(earDist<4.5)play(Math.random()<.5?'zmouth':'eat',{actor:this,rate:this.type==='brute'?.8:1});
+    }
+    this.breathT-=dt;
+    if(this.breathT<=0){
+      this.breathT=rand(1.4,2.6);
+      if(earSameFloor&&earDist<8)play('zbreath',{actor:this,rate:this.type==='brute'?.7:1});
+    }
+  }
   applyNet(dt){
     if(this.netX===undefined)return;
     const g=this.g;
@@ -5527,11 +5511,7 @@ class Zombie{
     if(this.netDead&&!this.dead){this.die(true);return;}
     if(this.tickFeed())return;
     const chase=this.netState===2;
-    this.growlT-=dt;
-    if(chase&&this.state!=='chase'||this.growlT<=0){
-      play(chase?(this.state==='chase'?'zroar':'scream'):'growl1',{actor:this,vol:chase?.85:.55});
-      this.growlT=chase?rand(4,7):rand(9,19);
-    }
+    this.tickVocals(dt,chase,chase&&this.state!=='chase');
     this.stepFx(Math.hypot(g.position.x-ox,g.position.z-oz),this.f===player.floor?Math.hypot(g.position.x-player.pos.x,g.position.z-player.pos.z):1e9);
     this.state=chase?'chase':this.netState===1?'investigate':'idle';
     const travel=Math.hypot(g.position.x-ox,g.position.z-oz);
@@ -6108,7 +6088,7 @@ function updateChoice(dt){
   const sec=Math.ceil(choiceSt.t);
   if(sec!==choiceSt.tick){choiceSt.tick=sec;play('alert',{vol:sec<=3?.6:.35,rate:sec<=3?1.15:1,force:true});}
   choiceSt.breath-=dt;
-  if(choiceSt.breath<=0){choiceSt.breath=0.75;play('breath',{vol:.55,rate:1.35,force:true});}
+  if(choiceSt.breath<=0){choiceSt.breath=0.75;play('breath',{vol:.36,rate:1.08,force:true});}
   choiceSt.heart=(choiceSt.heart||0)-dt;   // the heartbeat speeds up as the clock runs out
   if(choiceSt.heart<=0){choiceSt.heart=lerp(0.3,0.58,choiceSt.t/CHOICE_TIME);play('heart',{vol:1,rate:1.3,force:true});AUD.heartT=1;}
   AUD.threat=Math.max(AUD.threat||0,1);
@@ -7155,7 +7135,7 @@ function updatePlayer(dt,t){
     if(AUD.breathT<=0&&(!AUD.R.breath_sprint_v4||!player.running)&&(!AUD.R.breath_quiet_v4||spatial.quiet<1.5)&&th>.15){
       const f=clamp(th+(player.running?0.3:0)+(player.st<25?0.2:0),0,1);
       AUD.breathT=lerp(1.1,2.9,1-f)*rand(0.85,1.15);
-      play('breath',{vol:0.08+f*0.36,rate:lerp(1.3,0.82,f)});
+      play('breath',{vol:.08+f*.28,rate:1+.08*f});
     }
   }else{
     const threat=nearestThreatDist();
