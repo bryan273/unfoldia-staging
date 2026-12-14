@@ -160,9 +160,11 @@ section[id] { scroll-margin-top: 64px; }
 .heroBg {
   position: absolute;
   inset: 0;
-  background: url('../assets/promo/hero.jpg') center 38% / cover no-repeat;
-  transform: scale(1.03);
-  filter: brightness(0.46) contrast(1.12) saturate(0.88);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 42%;
+  filter: saturate(0.88);
 }
 .heroPulse {
   position: absolute;
@@ -173,7 +175,9 @@ section[id] { scroll-margin-top: 64px; }
 .heroVignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 8, 10, 0.52) 0%, rgba(7, 8, 10, 0.24) 45%, rgba(7, 8, 10, 0.96) 100%);
+  background:
+    radial-gradient(ellipse 35% 40% at 50% 50%, rgba(7, 8, 10, 0.55), transparent),
+    linear-gradient(180deg, rgba(7, 8, 10, 0.52) 0%, rgba(7, 8, 10, 0.24) 45%, rgba(7, 8, 10, 0.96) 100%);
   pointer-events: none;
 }
 .heroInner {
@@ -258,27 +262,6 @@ section[id] { scroll-margin-top: 64px; }
   color: var(--accent-bright);
 }
 
-.scrollHint {
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  color: var(--muted);
-}
-.scrollHint i {
-  width: 1px;
-  height: 20px;
-  background: linear-gradient(180deg, var(--accent-bright), transparent);
-}
-
 /* Section 2: Exact 1-Screen Story Hook */
 .storySection {
   min-height: 100svh;
@@ -341,7 +324,8 @@ section[id] { scroll-margin-top: 64px; }
 }
 .storyVisual img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: auto;
+  aspect-ratio: 16 / 9;
   max-height: 54svh;
   object-fit: cover;
 }
@@ -418,6 +402,7 @@ section[id] { scroll-margin-top: 64px; }
 }
 .shot img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
@@ -523,6 +508,7 @@ section[id] { scroll-margin-top: 64px; }
 .mnBtns #mnCopy { background: var(--accent); border-color: var(--accent); }
 
 @media (max-width: 960px) {
+  .heroBg { object-position: 76% center; }
   .storyGrid { grid-template-columns: 1fr; }
   .featGrid { grid-template-columns: repeat(2, 1fr); }
   .previewGrid { grid-template-columns: 1fr; }
