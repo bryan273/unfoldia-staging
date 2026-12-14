@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { resolveMapId } from './campaigns.js';
 
 /* =====================================================================
    ROOFTOP ESCAPE V2 - PBR, GLTF PROP, RIGGED CHARACTER & VIEWMODEL ENGINE
@@ -11,6 +12,16 @@ export const IS_BROWSER =
   typeof document !== 'undefined' &&
   typeof Image !== 'undefined' &&
   !globalThis.__el;
+
+// Camera lights sit centimeters from the viewmodel. Scale all channels
+// together before Three evaluates the BRDF, preserving hue and shadowing.
+function limitViewLight(shader) {
+  const lights = THREE.ShaderChunk.lights_fragment_begin.replaceAll(
+    /(?:if \(directLight\.visible\) )?RE_Direct\( directLight,/g,
+    'directLight.color /= max(1.0, max(max(directLight.color.r, directLight.color.g), directLight.color.b) / 5.0); $&'
+  );
+  shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_begin>', lights);
+}
 
 const ASSET_ROOT = 'assets/v2';
 
@@ -29,6 +40,8 @@ const PBR_SETS = {
 };
 
 const CHAR_FILES = {
+  survivor_m: 'models/characters/survivor_seowon_m.glb',
+  survivor_f: 'models/characters/survivor_seowon_f.glb',
   prefect: 'models/characters/infected_prefect.glb',
   guard: 'models/characters/infected_guard.glb',
   janitor: 'models/characters/infected_janitor.glb',
@@ -92,10 +105,30 @@ const WEBTOON_FILES = {
   ending_liftoff: 'webtoon/ending_liftoff.jpg',
 };
 
-let _GLTFLoader = null;
+const mingRoot = ASSET_ROOT + '/jiangshi_pack/';
+const files = (folder, names) => Object.fromEntries(names.split(' ').map(name =>
+  [name, 'jiangshi_pack/models/' + folder + '/' + name + '.glb']));
+const mingCharacters = files('characters','nightwatch_ming_m nightwatch_ming_f jiangshi_guard jiangshi_crawler jiangshi_bride jiangshi_brute boss_corpse_general taoist_lin taoist_lin_jiangshi spirit_lantern_bot');
+const mingProps = files('props','coffin_black_lacquer lattice_door_kit incense_brazier yinyang_astrolabe_lock purification_bell folding_screen_bamboo ancestral_altar_kit weapon_rack_ancient pagoda_pillar_eave_kit dragon_beacon_cauldron sky_winch_gondola ancient_pickups_kit stone_guardian_lion fallen_nightwatch');
+const mingGear = {dao:'dao_sword_fp',crossbow:'zhuge_crossbow_fp',huochong:'huochong_cannon_fp',flare:'firecracker_ward_fp',medkit:'ginseng_salve_fp'};
+const mingVM = files('viewmodel','fp_hands_ming lantern_bamboo_fp '+Object.values(mingGear).join(' '));
+const mingPBR = Object.fromEntries('ancient_brick_moss red_lacquer_timber courtyard_wet_flagstone wood_plank_aged curved_clay_tile paper_lattice_aged coffin_lacquer_scratched bronze_patina_verdigris'.split(' ').map(n=>[n,n]));
+const mingSounds = 'erhu_dread_loop bangzi_nightwatch jiangshi_hop_01 jiangshi_hop_02 jiangshi_hop_03 jiangshi_hiss_01 jiangshi_hiss_02 bride_weep bride_shriek chain_drag coffin_rattle talisman_seal dao_slash dao_hit_flesh crossbow_shot huochong_blast firecracker_burst bell_toll_giant'.split(' ');
+const streamed = new Set(['taoist_lin','taoist_lin_jiangshi','boss_corpse_general','jiangshi_brute','jiangshi_bride','jiangshi_crawler']);
 let _SkeletonUtils = null;
 
+const bootKeys = new Set([
+  'wall','floor','ceil','stair','board','blood','door_outbreak','door_outbreak_drill',
+  'survivor_m','survivor_f','student_m','student_f','crawler',
+  'door_kit','school_kit','locker_bank','desk_chair_kr','flashlight_pickup',
+  'crowbar_pickup','battery_pack','medkit_box','safe_room_padlock', ...Object.keys(VM_FILES),
+]);
+
 export const V2 = {
+  bootReady: false,
+  maxConcurrent: 6,
+  _pending: new Map(),
+  _progress: new Set(),
   ready: false,
   loadingPromise: null,
   pbrRaw: {},
@@ -166,109 +199,164 @@ export const V2 = {
     }
   },
 
-  /* Preload PBR sets and GLBs with progress callback */
-  async preloadAll(onProgress) {
-    if (!IS_BROWSER) {
-      this.ready = false;
-      return false;
+  setVideoPriority(active) {
+    if (!IS_BROWSER || !!active === !!this._buffering) return;
+    this._buffering = !!active;
+    if (active) {
+      this._videoWait = new Promise(resolve => {
+        this._resume = resolve;
+        this._timer = setTimeout(resolve, 3000);
+      });
+    } else {
+      clearTimeout(this._timer);
+      this._resume?.();
+      this._videoWait = null;
     }
-    if (this.ready) return true;
-    if (this.loadingPromise) return this.loadingPromise;
+  },
 
-    this.preloadImages();
+  // Listeners are scoped to one world. Never retain scene nodes across reset.
+  defer(key, fn) {
+    if (!IS_BROWSER || !key || this.propGltf[key] || this.charGltf[key]) return;
+    if (!this._pending.has(key)) this._pending.set(key, []);
+    this._pending.get(key).push(fn);
+  },
 
-    this.loadingPromise = (async () => {
+  _notify(key) {
+    const callbacks = this._pending.get(key);
+    this._pending.delete(key);
+    for (const fn of callbacks || []) {
+      try { fn(); } catch (e) { console.warn('Deferred model', key, e); }
+    }
+  },
+
+  async loadMingSounds(ctx, buffers) {
+    if (!IS_BROWSER || !ctx?.decodeAudioData || this.decoding || this.mingAudioReady) return;
+    this.decoding = true;
+    await Promise.all(mingSounds.map(async name => {
+      if (buffers[name]) return;
       try {
-        const [{ GLTFLoader }, SkeletonUtils] = await Promise.all([
-          import('three/addons/loaders/GLTFLoader.js'),
-          import('three/addons/utils/SkeletonUtils.js'),
-        ]);
-        _GLTFLoader = GLTFLoader;
-        _SkeletonUtils = SkeletonUtils;
+        const response = await fetch(mingRoot+'sfx/'+name+'.wav');
+        if (response.ok) buffers[name] = await ctx.decodeAudioData(await response.arrayBuffer());
+      } catch {} // Keep the synthesized cue until the next retry.
+    }));
+    this.decoding = false;
+    this.mingAudioReady=mingSounds.every(name=>buffers[name]);
+  },
 
-        const gltfLoader = new _GLTFLoader();
-        const texLoader = new THREE.TextureLoader();
+  mingRig(opts) {
+    if (opts.look==='lin') return 'taoist_lin';
+    if (opts.ztype==='lin') return 'taoist_lin_jiangshi';
+    if (opts.robot) return 'spirit_lantern_bot';
+    if (!opts.zombie) return opts.girl?'nightwatch_ming_f':'nightwatch_ming_m';
+    return ({boss:'boss_corpse_general',brute:'jiangshi_brute',screamer:'jiangshi_bride',crawler:'jiangshi_crawler'})[opts.ztype] || 'jiangshi_guard';
+  },
 
-        const tasks = [];
-        let done = 0;
-        const bump = (label) => {
-          done++;
-          if (onProgress) onProgress(done, tasks.length, label);
-        };
-
-        // 1. PBR texture triplets
-        for (const [key, base] of Object.entries(PBR_SETS)) {
-          for (const ch of ['albedo', 'normal', 'roughness']) {
-            tasks.push(
-              new Promise((resolve) => {
-                const url = `${ASSET_ROOT}/textures/${base}_${ch}.png`;
-                texLoader.load(
-                  url,
-                  (tex) => {
-                    if (key.startsWith('door_outbreak')) tex.flipY = false;
-                    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-                    tex.colorSpace = ch === 'albedo' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-                    tex.anisotropy = 4;
-                    this.pbrRaw[key] = this.pbrRaw[key] || {};
-                    this.pbrRaw[key][ch] = tex;
-                    bump(base);
-                    resolve();
-                  },
-                  undefined,
-                  () => {
-                    bump(base);
-                    resolve();
-                  }
-                );
-              })
-            );
-          }
-        }
-
-        // Helper to normalize & sanitize loaded GLTF materials for dark interior horror
-        const loadGlb = (bucket, key, rel, isChar = false, isInteriorProp = false) =>
-          new Promise((resolve) => {
-            gltfLoader.load(
-              `${ASSET_ROOT}/${rel}`,
-              (gltf) => {
-                this._sanitizeGltf(gltf, key, isChar, isInteriorProp);
-                bucket[key] = gltf;
-                bump(key);
-                resolve();
-              },
-              undefined,
-              (err) => {
-                console.warn('[V2 GLB load warning]', rel, err);
-                bump(key);
-                resolve();
-              }
-            );
-          });
-
-        // 2. Rigged character GLBs
-        for (const [k, rel] of Object.entries(CHAR_FILES)) {
-          tasks.push(loadGlb(this.charGltf, k, rel, true, false));
-        }
-        // 3. Props, kits and helicopter
-        for (const [k, rel] of Object.entries(PROP_FILES)) {
-          tasks.push(loadGlb(this.propGltf, k, rel, false, k !== 'helicopter_uh60'));
-        }
-        // 4. 5 Slim FPS Weapon/Tool GLBs
-        for (const [k, rel] of Object.entries(VM_FILES)) {
-          tasks.push(loadGlb(this.vmGltf, k, rel, false, true));
-        }
-
-        await Promise.all(tasks);
-        this.ready = true;
-        return true;
-      } catch (err) {
-        console.warn('[V2 preload fallback]', err);
-        this.ready = false;
-        return false;
+  async _loadTier(background, mapId=this.mapId) {
+    const ming=mapId==='jiangshi';
+    const [{ GLTFLoader }, skeleton] = await Promise.all([
+      import('three/addons/loaders/GLTFLoader.js'), import('three/addons/utils/SkeletonUtils.js'),
+    ]);
+    _SkeletonUtils = skeleton;
+    const loader = new GLTFLoader(), textures = new THREE.TextureLoader();
+    const tasks = [];
+    const include = key => ming ? (background || !streamed.has(key)) : (bootKeys.has(key) || (key === 'bot' && this.lite)) !== background;
+    for (const [bucket, files] of [[this.charGltf, ming?mingCharacters:CHAR_FILES], [this.vmGltf, ming?mingVM:VM_FILES], [this.propGltf, ming?mingProps:PROP_FILES]]) {
+      for (const [key, path] of Object.entries(files)) {
+        if (!include(key) || bucket[key]) continue;
+        tasks.push([key, async () => {
+          const gltf = await loader.loadAsync(ASSET_ROOT + '/' + path);
+          const character = bucket === this.charGltf;
+          this._sanitizeGltf(gltf, key, character, !character && key !== 'helicopter_uh60');
+          bucket[key] = gltf;
+          this._notify(key);
+        }]);
       }
-    })();
+    }
+    for (const [key, base] of Object.entries(ming?mingPBR:PBR_SETS)) {
+      if (!include(key)) continue;
+      let remaining = 3;
+      for (const channel of ['albedo', 'normal', 'roughness']) {
+        tasks.push([key, async () => {
+          try {
+            if(this.pbrRaw[key]?.[channel])return;
+            const tex = await textures.loadAsync((ming?mingRoot:ASSET_ROOT+'/') + 'textures/' + base + '_' + channel + '.png');
+            if (key.startsWith('door_outbreak')) tex.flipY = false;
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.colorSpace = channel === 'albedo' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+            tex.anisotropy = 4;
+            (this.pbrRaw[key] ??= {})[channel] = tex;
+            if(ming&&this._pbrCache)for(const cached of this._pbrCache.keys()){
+              if(cached.startsWith(key+'|'))this._pbrCache.delete(cached);
+            }
+          } finally {
+            if (!--remaining && (!ming||Object.keys(this.pbrRaw[key]||{}).length===3)) this._notify(key);
+          }
+        }]);
+      }
+    }
+    if (background && !ming) for (const [key, path] of Object.entries(WEBTOON_FILES)) {
+      if (!this.webtoons[key]) tasks.push([key, async () => {
+        const img = this.webtoons[key] = new Image();
+        img.src = ASSET_ROOT + '/' + path;
+        await img.decode();
+      }]);
+    }
+    let cursor = 0, done = 0;
+    const worker = async () => {
+      while (cursor < tasks.length) {
+        const [key, load] = tasks[cursor++];
+        if (this._videoWait) await this._videoWait;
+        try { await load(); }
+        catch (err) { console.warn('Optional asset unavailable', key, err); }
+        done++;
+        if (!background) for (const fn of this._progress) fn(done, tasks.length, key);
+      }
+    };
+    await Promise.all(Array.from({length: background ? 3 : this.maxConcurrent}, worker));
+    return true;
+  },
 
+  async preloadBoot(mapId, onProgress, mode = 'scary') {
+    if (!IS_BROWSER) return false;
+    const id = resolveMapId(mapId);
+    if (this.mapId !== id) {
+      this.mapId=id;
+      this.bootReady=this.ready=false;
+      this.loadingPromise=this._stream=null;
+    }
+    if (this.bootReady) return true;
+    if (onProgress) this._progress.add(onProgress);
+    if (!this.loadingPromise) {
+      this.lite = mode === 'lite';
+      this.loadingPromise = this._loadTier(false,id).then(() => this.mapId===id && (this.bootReady = this.ready = true))
+        .catch(error => {
+          console.warn('Using procedural assets', error);
+          this.loadingPromise = null;
+          return false;
+        }).finally(() => this._progress.clear());
+    }
     return this.loadingPromise;
+  },
+
+  async streamRemaining(mapId) {
+    if (!await this.preloadBoot(mapId)) return false;
+    if(this.mapId==='jiangshi'){
+      const complete = [[mingCharacters,this.charGltf],[mingProps,this.propGltf],[mingVM,this.vmGltf]]
+        .every(([files,bucket])=>Object.keys(files).every(key=>bucket[key])) &&
+        Object.keys(mingPBR).every(key=>Object.keys(this.pbrRaw[key]||{}).length===3);
+      if(complete)return true;
+      if(!this._stream)this._stream=this._loadTier(true).catch(()=>false).finally(()=>this._stream=null);
+      return this._stream;
+    }
+    return this._stream ??= this._loadTier(true).catch(error => {
+      console.warn('Background assets unavailable', error);
+      return false;
+    });
+  },
+
+  async preloadAll(onProgress) {
+    const id = this.mapId || resolveMapId();
+    return await this.preloadBoot(id, onProgress) && this.streamRemaining(id);
   },
 
   _sanitizeGltf(gltf, key, isChar, isInteriorProp) {
@@ -305,8 +393,14 @@ export const V2 = {
           } else {
             m.color.setHex(0xc2bcb2);
           }
+          // A little fabric bounce keeps squad members legible against unlit walls.
+          if (key.startsWith('survivor_')) {
+            m.emissiveMap = m.map;
+            m.emissive.setHex(0x878ba1);
+            m.emissiveIntensity = .52;
+          }
           // Keep dead milky-pale eyes on infected/bosses (zero red eyes); keep cyan visor on helper_bot
-          if (m.emissiveMap && key !== 'bot') {
+          if (m.emissiveMap && key !== 'bot' && !key.startsWith('survivor_')) {
             m.emissive.setHex(0xdde6f0);
             m.emissiveIntensity = 0.45;
           } else if (m.emissiveMap && key === 'bot') {
@@ -531,6 +625,29 @@ export const V2 = {
     return { searchLens, beamCone };
   },
 
+  // Only the first-person clone is lit this close. The pickup and third-person
+  // rigs still use the original PBR materials.
+  prepareMingView(object, hand = false) {
+    const cache = new Map();
+    function tune(source) {
+      if (!cache.has(source)) {
+        const m = source.clone();
+        m.onBeforeCompile = limitViewLight;
+        m.color.multiplyScalar(hand ? .32 : .34);
+        // Counter the combined orange cast of the lamp and camera fill.
+        if (!hand) m.color.multiply(new THREE.Color(.52, .94, 1.28));
+        m.roughness = Math.max(m.roughness, hand ? .90 : .72);
+        m.metalness = Math.min(m.metalness, hand ? 0 : .35);
+        cache.set(source, m);
+      }
+      return cache.get(source);
+    }
+    object.traverse(o => {
+      if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(tune) : tune(o.material);
+    });
+    return object;
+  },
+
   /* Build a Slim Bottom-Right FPS Viewmodel from the 5 *_fp.glb assets + Seowon blazer forearm */
   buildSlimViewModel() {
     if (!this.ready) return null;
@@ -546,15 +663,7 @@ export const V2 = {
       if (!materials.has(hand.material)) {
         const mat = hand.material.clone();
         mat.normalMap = null;
-        // The camera lights are centimeters from these meshes. Limit their
-        // incident radiance while preserving hue, shadow, and beam response.
-        mat.onBeforeCompile = shader => {
-          const lights = THREE.ShaderChunk.lights_fragment_begin.replaceAll(
-            'if (directLight.visible) RE_Direct(',
-            'directLight.color /= max(1.0, max(max(directLight.color.r, directLight.color.g), directLight.color.b) / 5.0); if (directLight.visible) RE_Direct('
-          );
-          shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_begin>', lights);
-        };
+        mat.onBeforeCompile = limitViewLight;
         mat.roughness = 0.90;
         mat.metalness = 0;
         mat.color.multiplyScalar(0.30);
@@ -650,15 +759,82 @@ export const V2 = {
   },
 
   /* Spawn a Rigged Character GLB wrapped to be 100% API-compatible with V1's `parts` & `animateBody` */
+  attachSurvivorGear(parts, { weapon, flashOn, muzzle, mapId }) {
+    if (!IS_BROWSER) return;
+    if (!parts.gear) {
+      const left = parts.bones?.Hand_L || parts.handL || parts.armL;
+      const right = parts.bones?.Hand_R || parts.handR || parts.armR;
+      const lamp = new THREE.Group(), grip = new THREE.Group();
+      left.add(lamp);
+      right.add(grip);
+      // The exported models face +Z before the character root's half turn.
+      if (parts.isV2Rig) lamp.rotation.y = grip.rotation.y = Math.PI;
+      const glow = (geometry, color, opacity, z) => {
+        const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+          color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending,
+        }));
+        mesh.position.z = z;
+        return mesh;
+      };
+      const beam = glow(new THREE.ConeGeometry(.46, 2.8, 12).rotateX(Math.PI/2), 0xffe6bd, .055, -1.58);
+      const lens = glow(new THREE.SphereGeometry(.047, 8, 6), 0xffedbf, .92, -.19);
+      const spark = glow(new THREE.OctahedronGeometry(.125), 0xffb43a, 1, -.52);
+      lamp.add(beam, lens);
+      grip.add(spark);
+      parts.gear = { lamp, grip, beam, lens, spark, facing: new THREE.Quaternion() };
+    }
+    const gear = parts.gear;
+    // Pin the grip to the hand but stabilize the aimed axis through wrist rolls.
+    if (parts.isV2Rig) {
+      parts.g.getWorldQuaternion(gear.facing);
+      const align = socket => {
+        socket.parent.getWorldQuaternion(socket.quaternion);
+        socket.quaternion.invert().multiply(gear.facing);
+      };
+      if (flashOn) align(gear.lamp);
+      else gear.lamp.rotation.set(0, Math.PI, 0);
+      if (['pistol','crossbow','huochong'].includes(weapon)) align(gear.grip);
+      else gear.grip.rotation.set(0, Math.PI, 0);
+    }
+    const torch=this.vmGltf[mapId==='jiangshi'?'lantern_bamboo_fp':'flashlight_fp'];
+    if (!gear.torch && torch) {
+      gear.torch = torch.scene.clone();
+      gear.torch.rotation.y = Math.PI;
+      gear.torch.position.z = -.055;
+      gear.lamp.add(gear.torch);
+    }
+    gear.beam.visible = gear.lens.visible = !!flashOn;
+    gear.spark.visible = !!muzzle;
+    const key = weapon === 'fists' ? '' : mapId === 'jiangshi' ? mingGear[weapon] :
+      weapon === 'melee' ? 'crowbar_fp' : weapon === 'pistol' ? 'smg_fp' : weapon + '_fp';
+    if (gear.key !== key || key && !gear.item && this.vmGltf[key]) {
+      if (gear.item) gear.grip.remove(gear.item);
+      gear.item = null;
+      gear.key = key;
+      const source = this.vmGltf[key] || this.propGltf[weapon];
+      if (key && weapon !== 'fists' && source) {
+        const item = gear.item = source.scene.clone();
+        item.rotation.y = Math.PI;
+        if (weapon === 'pistol') item.position.set(0,.09,-.2);
+        if (weapon === 'melee') {
+          item.rotation.x = -.55;
+          item.position.set(.06,.16,-.21);
+        }
+        gear.grip.add(item);
+      } else if (key && weapon !== 'fists') gear.key = null;
+    }
+  },
+
   spawnCharacter(opts = {}) {
-    if (!this.ready || !_SkeletonUtils) return null;
+    if (!_SkeletonUtils) return null;
     const Z = !!opts.zombie;
     const RB = !!opts.robot;
     const ztype = opts.ztype || 'shambler';
     const look = opts.look || (Z ? ztype : RB ? 'robot' : 'player');
 
     let charKey = null;
-    if (RB) {
+    if (this.mapId==='jiangshi') charKey=this.mingRig(opts);
+    else if (RB) {
       charKey = 'bot';
     } else if (look === 'jieun' || ztype === 'jieun') {
       charKey = Z ? 'jieun_infected' : 'jieun';
@@ -672,10 +848,10 @@ export const V2 = {
       else if (ztype === 'watcher') charKey = 'watcher';
       else if (opts.appearance && this.charGltf[opts.appearance]) charKey = opts.appearance;
       else charKey = opts.girl ? 'student_f' : 'student_m';
-    } else {
-      // Player 3rd-person / Co-op remote survivor: use student/jieun clean humanoid fallback or V1 humanoid
-      return null;
-    }
+    } else if (look === 'player' || look === 'survivor') {
+      const preferred = opts.girl ? 'survivor_f' : 'survivor_m';
+      charKey = this.charGltf[preferred] ? preferred : opts.girl ? 'survivor_m' : 'survivor_f';
+    } else return null;
 
     const gltf = this.charGltf[charKey];
     if (!gltf || !gltf.scene) return null;
@@ -688,7 +864,7 @@ export const V2 = {
     if (bbox && !gltf.scene.getObjectByName('Sole_L0') && bbox.min.y < -0.02 && charKey !== 'boss' && charKey !== 'bot') {
       model.position.y = -bbox.min.y;
     }
-    if (charKey === 'boss') {
+    if (charKey === 'boss' || charKey === 'boss_corpse_general') {
       // The Zombie root applies another 1.75x scale.
       const scale = 2.45 / (1.75 * (bbox.max.y - bbox.min.y));
       model.scale.setScalar(scale);
@@ -787,7 +963,7 @@ export const V2 = {
         }
       }
       const act = mixer.clipAction(motion);
-      actions[clip.name] = act;
+      actions[clip.name.replace(/_CharacterRig$/,'')] = act;
     }
 
     // The human and infected exports share a skeleton. Only the infected mesh has sole helpers.
@@ -805,6 +981,13 @@ export const V2 = {
       if (!target) {
         // Fallback mapping across diverse character rigs
         const fallbacks = {
+          death: ['fall', 'downed_crawl'],
+          crouch_idle: ['cower_sit', 'idle'],
+          crouch_walk: ['crawl', 'walk', 'idle'],
+          aim_smg: ['aim', 'shoot', 'idle'],
+          melee_swing: ['attack', 'punch', 'idle'],
+          downed_crawl: ['crawl', 'wounded_floor', 'cower_sit', 'idle'],
+          revive_kneel: ['kneel', 'crouch_idle', 'cower_sit', 'idle'],
           run: ['walk', 'idle'],
           walk: ['run', 'crawl', 'idle'],
           crawl: ['walk', 'idle'],
@@ -906,12 +1089,18 @@ export const V2 = {
       dummyMat,
     };
 
+    parts.v2 = { bones, mixer, playClip, actions };
     return parts;
   },
 
   // Start with the T-117 crawler frame, tuck the knees and fold the spine over the victim.
   // Cache joint rotations in the parent frame so repeated bites never accumulate drift.
   feedPose(b, seconds, lift, release = 0) {
+    if(b.charKey==='jiangshi_crawler'){
+      b.playClip('idle',.1);b.mixer.update(.016);
+      if(b.bones.Head)b.bones.Head.rotation.x+=.28+.13*Math.sin(seconds*5);
+      return;
+    }
     if (b.charKey !== 'crawler' || !b.actions.idle) return;
     if (!b.feed) {
       b.playClip('idle', 0, 0);
@@ -1018,7 +1207,7 @@ export const V2 = {
     } else if (z.type === 'crawler') {
       b.playClip(moving ? 'crawl' : 'idle', 0.2, moving ? (chase ? 1.45 : 0.95) : 0.8, false);
     } else if (moving) {
-      const useRun = chase && (z.type === 'jieun' || z.type === 'runner' || z.type === 'park' || z.type === 'watcher' || z.type === 'screamer');
+      const useRun = chase && (b.charKey==='jiangshi_guard'||z.type === 'jieun' || z.type === 'runner' || z.type === 'park' || z.type === 'watcher' || z.type === 'screamer');
       // Warped stride speed from V1's `gt.limp`: surges on good leg, stalls on bad leg!
       const limpWarp = z.robot || z.type === 'jieun' ? 1.0 : 1.0 + gt.limp * 0.42 * Math.sin(z.phase);
       const baseRate = useRun ? (z.type === 'runner' ? 1.32 : 1.08) : (chase ? 1.18 : 0.88);

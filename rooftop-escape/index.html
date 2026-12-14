@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow" />
 <link rel="canonical" href="https://unfoldialab.com/rooftop-escape" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,313 +15,83 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
   }
 }
 </script>
-<title>Rooftop Escape · Outbreak at Seowon High</title>
-<meta name="description" content="A free first-person 3D Korean survival-horror escape game in your browser. Six locked floors. One rescue helicopter. Play solo or 2 to 4 player co-op with voice chat.">
-<meta property="og:title" content="Rooftop Escape · Outbreak at Seowon High">
-<meta property="og:description" content="Six locked floors. One rescue helicopter. Climb a darkened Korean high school in your browser, solo or in 2 to 4 player co-op.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://unfoldialab.com/rooftop-escape">
-<meta property="og:image" content="https://unfoldialab.com/rooftop-escape/assets/promo/hero_v3.jpg">
-<meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1080">
-<meta name="theme-color" content="#07080a">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<title>NIGHTFALL: ESCAPE</title>
+<meta name="description" content="Co-op Survival Horror Anthology. Escape Seowon High or the Forsaken Yamen with up to four players in your browser.">
+<link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-
-<div id="mobileNote" hidden>
-  <div class="mnHead">
-    <span class="mnTag">DESKTOP PLAY</span>
-    <b>Best played on a laptop or desktop browser</b>
-  </div>
-  <span>Rooftop Escape uses first-person keyboard and mouse controls. Copy this link to launch on your computer:</span>
-  <code>unfoldialab.com/rooftop-escape</code>
-  <div class="mnBtns">
-    <button type="button" id="mnCopy">Copy game link</button>
-    <button type="button" id="mnClose">Browse anyway</button>
-  </div>
+<header id="hero">
+<nav>
+<a class="brand" href="#hero"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="23" stroke="#ec3935" stroke-width="5" fill="none"/><path fill="#ec3935" d="M4 54 32 17 25 37 56 5 29 48 34 32Z"/><path stroke="white" stroke-width="3" d="M17 28h26M24 28l-4 17M36 28l4 17"/></svg>NIGHTFALL</a>
+<a href="#campaigns" data-t="2"></a><a href="#mechanics" data-t="3"></a><a href="#coop" data-t="4"></a>
+<div id="languages"><button lang="en">EN</button><button lang="zh">中文</button><button lang="id">ID</button><button lang="vi">VI</button></div>
+<a class="cta" data-t="5"></a>
+</nav>
+<div class="intro">
+<strong data-t="1"></strong>
+<h1></h1>
+<p id="hook"></p>
+<div id="switch"><button></button><button></button></div>
+<div class="action"><a class="cta"></a><small></small></div>
 </div>
-
-<header class="nav" id="siteNav">
-  <a class="brand" href="#top">
-    <img src="assets/logo-emblem.png" alt="Rooftop Escape emblem" class="brandLogo">
-    <span>ROOFTOP ESCAPE</span>
-  </a>
-  <nav aria-label="Primary sections">
-    <a href="#story">Story</a>
-    <a href="#features">Features</a>
-    <a href="#preview">Preview</a>
-    <a class="navPlay" href="./play">PLAY NOW</a>
-    <div class="langSwitch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-      <button type="button" data-lang="zh" lang="zh" aria-label="中文" aria-pressed="false">中文</button>
-      <button type="button" data-lang="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="false">ID</button>
-      <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button>
-    </div>
-  </nav>
 </header>
-
 <main>
-  <!-- Section 1: Exact 1-Screen Hero -->
-  <section class="hero" id="top">
-    <img class="heroBg" src="assets/promo/hero_v3.jpg" alt="" width="1920" height="1080" fetchpriority="high">
-    <div class="heroPulse" aria-hidden="true"></div>
-    <div class="heroVignette" aria-hidden="true"></div>
-
-    <div class="heroInner">
-      <img src="assets/logo-emblem.png" alt="Rooftop Escape logo" class="heroEmblem">
-      <div class="kicker"><i class="dot" aria-hidden="true"></i><span>SEOWON HIGH SCHOOL · 02:14 AM</span></div>
-      <h1>ROOFTOP ESCAPE</h1>
-      <p class="heroLead">Six locked floors. One rescue chopper. Zero room for noise.</p>
-
-      <div class="heroCtas">
-        <a class="btnPrimary" href="./play">PLAY IN BROWSER</a>
-        <a class="btnGhost" href="#story">THE STORY</a>
-      </div>
-
-      <ul class="heroMeta" aria-label="Game highlights">
-        <li>Free 3D Browser FPS</li>
-        <li>Solo &amp; 2 to 4 Co-op</li>
-        <li>Built-in Voice Chat</li>
-        <li>EN · ZH · VI · ID</li>
-      </ul>
-    </div>
-
-  </section>
-
-  <!-- Section 2: Exact 1-Screen Story Hook -->
-  <section class="storySection" id="story">
-    <div class="wrap storyGrid">
-      <div class="storyCopy">
-        <div class="kicker">THE PREMISE</div>
-        <h2>The Last Night of Study Camp</h2>
-        <p>Late-night exam camp at Seowon High was supposed to end before dawn. Then the hallway lights died, the stairwell gates sealed shut, and something started moving behind the classroom doors.</p>
-        <p>With a single emergency helicopter circling above the storm, your only chance is to climb from the ground entrance to the rooftop. Conserve your flashlight, keep your footsteps quiet, and decide who you can still trust in the dark.</p>
-        <div class="storyStats">
-          <div class="stat">
-            <b>6 FLOORS</b>
-            <span>Vertical Ascent</span>
-          </div>
-          <div class="stat">
-            <b>1 TO 4</b>
-            <span>Solo or Co-op</span>
-          </div>
-          <div class="stat">
-            <b>15 TO 25 MIN</b>
-            <span>Complete Run</span>
-          </div>
-        </div>
-      </div>
-
-      <figure class="storyVisual">
-        <img src="assets/promo/security_v3.jpg" alt="Four green night-vision feeds above a red access card on the security desk" width="1600" height="900" loading="lazy">
-        <figcaption>Floor 2 · Live night-vision CCTV</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Section 3: Spoiler-Free Features & Preview -->
-  <section class="featuresSection" id="features">
-    <div class="wrap">
-      <div class="secHead">
-        <div class="kicker">WHAT AWAITS UPSTAIRS</div>
-        <h2>Built for Tension, Made to Play Instantly</h2>
-        <p class="secLead">No downloads, no installs. Step straight into the dark solo or share a room code with friends.</p>
-      </div>
-
-      <div class="featGrid">
-        <article class="featCard">
-          <span class="featNum">01</span>
-          <h3>Solo or 2 to 4 Player Co-op</h3>
-          <p>Share a four-letter code. Call out footsteps over voice chat and pull fallen friends back up.</p>
-        </article>
-        <article class="featCard">
-          <span class="featNum">02</span>
-          <h3>Eyes on the Hall</h3>
-          <p>Check the live night-vision feeds. When the hall clears, pull the wall lever to raise the shutter upstairs.</p>
-        </article>
-        <article class="featCard">
-          <span class="featNum">03</span>
-          <h3>Familiar Faces</h3>
-          <p>The prefect. The nurse. The night guard. Even the people who kept you safe can turn.</p>
-        </article>
-        <article class="featCard">
-          <span class="featNum">04</span>
-          <h3>Nightmare &amp; Daylight Drill</h3>
-          <p>Five animated films unfold as you climb solo in Nightmare. Learn the route by day with a Helper-Bot.</p>
-        </article>
-      </div>
-
-      <div class="previewWrap" id="preview">
-        <div class="previewGrid">
-          <figure class="shot">
-            <img src="assets/promo/corridor_v3.jpg" alt="A flashlight catches an infected student and guard in the dorm hallway" width="1280" height="720" loading="lazy">
-            <figcaption>Two sets of footsteps</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="assets/promo/roof_v3.jpg" alt="A rescue helicopter hovers over the flare on the wet helipad" width="1600" height="900" loading="lazy">
-            <figcaption>Light the flare. Hold the helipad.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="assets/promo/daylight_v3.jpg" alt="A smiling Helper-Bot between desks in a sunlit classroom" width="1280" height="720" loading="lazy">
-            <figcaption>Daylight Drill with Helper-Bot</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="closingCta">
-        <div>
-          <div class="kicker">NO DOWNLOAD REQUIRED</div>
-          <h3>The chopper will not wait forever.</h3>
-        </div>
-        <a class="btnPrimary" href="./play">ENTER SEOWON HIGH</a>
-      </div>
-    </div>
-  </section>
+<section id="campaigns"><h2 data-t="7"></h2><div class="grid"></div></section>
+<section id="mechanics"><h2 data-t="3"></h2><div id="coop"></div></section>
 </main>
-
-<!-- Section 4: Clean Unfoldia Lab Footer -->
-<footer class="siteFooter">
-  <div class="wrap footerInner">
-    <div class="footerBrand">
-      <svg class="unfoldiaMark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
-        <defs>
-          <linearGradient id="uPrism" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#34f5c5"/>
-            <stop offset="52%" stop-color="#c89bff"/>
-            <stop offset="100%" stop-color="#ff4f9a"/>
-          </linearGradient>
-        </defs>
-        <path d="M16 14v22c0 9.4 7.2 16 16 16s16-6.6 16-16V14" fill="none" stroke="url(#uPrism)" stroke-width="7" stroke-linecap="round"/>
-        <path d="M23 14v20c0 5.5 4 9.5 9 9.5s9-4 9-9.5V14" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-      <div>
-        <div class="footerTitle">Rooftop Escape by Unfoldia Lab · <a href="https://unfoldialab.com" target="_blank" rel="noopener">unfoldialab.com</a></div>
-        <div class="footerSub"><span>Contact:</span> <a href="mailto:rooftop@unfoldialab.com">rooftop@unfoldialab.com</a> · &copy; 2026 Unfoldia Lab</div>
-      </div>
-    </div>
-    <a class="footerPlay" href="./play">Play Rooftop Escape &rarr;</a>
-  </div>
-</footer>
-
-<script>
-(function() {
-  var nav = document.getElementById('siteNav');
-  window.addEventListener('scroll', function() {
-    nav.classList.toggle('scrolled', window.scrollY > 36);
-  }, { passive: true });
-
-  var languages = ['en', 'zh', 'id', 'vi'];
-  var copy = [
-    ["title", "Rooftop Escape · 书园高中疫情", "Rooftop Escape · Wabah di SMA Seowon", "Rooftop Escape · Dịch bệnh tại trường Seowon"],
-    ["meta[name=description]@content", "免费的韩式第一人称 3D 生存恐怖逃脱游戏。六层封锁，一架救援直升机。可单人游玩，也可用语音与 2 至 4 人合作。", "Game horor bertahan hidup FPS 3D Korea gratis di browser. Enam lantai terkunci. Satu helikopter penyelamat. Main solo atau kooperatif 2–4 pemain dengan obrolan suara.", "Game kinh dị sinh tồn 3D góc nhìn thứ nhất miễn phí trên trình duyệt. Sáu tầng bị khóa. Một trực thăng cứu hộ. Chơi một mình hoặc hợp tác 2–4 người với trò chuyện thoại."],
-    ["meta[property=\"og:title\"]@content", "Rooftop Escape · 书园高中疫情", "Rooftop Escape · Wabah di SMA Seowon", "Rooftop Escape · Dịch bệnh tại trường Seowon"],
-    ["meta[property=\"og:description\"]@content", "六层封锁，一架救援直升机。在浏览器里独自或与 2 至 4 人合作，登上漆黑的韩国高中楼顶。", "Enam lantai terkunci. Satu helikopter penyelamat. Naiki SMA Korea yang gelap di browser, sendiri atau bersama 2–4 pemain.", "Sáu tầng bị khóa. Một trực thăng cứu hộ. Leo lên mái trường trung học Hàn Quốc chìm trong bóng tối, một mình hoặc cùng 2–4 người."],
-    [".mnTag", "电脑游玩", "MAIN DI KOMPUTER", "CHƠI TRÊN MÁY TÍNH"],
-    [".mnHead b", "推荐使用笔记本或台式电脑游玩", "Paling nyaman dimainkan di laptop atau komputer", "Chơi tốt nhất trên máy tính xách tay hoặc máy bàn"],
-    ["#mobileNote > span", "Rooftop Escape 使用键盘和鼠标进行第一人称操作。复制链接，在电脑上打开：", "Rooftop Escape memakai keyboard dan mouse untuk kontrol orang pertama. Salin tautan ini untuk membuka game di komputer:", "Rooftop Escape dùng bàn phím và chuột để điều khiển góc nhìn thứ nhất. Sao chép liên kết để mở trên máy tính:"],
-    ["#mnCopy", "复制游戏链接", "Salin tautan game", "Sao chép liên kết"],
-    ["#mnClose", "继续浏览", "Lanjut menjelajah", "Tiếp tục xem"],
-    [".brandLogo@alt", "Rooftop Escape 徽章", "Lambang Rooftop Escape", "Biểu tượng Rooftop Escape"],
-    [".nav nav@aria-label", "主要栏目", "Bagian utama", "Các mục chính"],
-    [".nav [href=\"#story\"]", "剧情", "Cerita", "Cốt truyện"],
-    [".nav [href=\"#features\"]", "特色", "Fitur", "Tính năng"],
-    [".nav [href=\"#preview\"]", "预览", "Pratinjau", "Xem trước"],
-    [".navPlay", "立即游玩", "MAIN SEKARANG", "CHƠI NGAY"],
-    [".langSwitch@aria-label", "语言", "Bahasa", "Ngôn ngữ"],
-    [".heroEmblem@alt", "Rooftop Escape 标志", "Logo Rooftop Escape", "Logo Rooftop Escape"],
-    [".hero .kicker span", "书园高中 · 凌晨 02:14", "SMA SEOWON · 02.14 DINI HARI", "TRƯỜNG SEOWON · 02:14 SÁNG"],
-    [".heroLead", "六层封锁。一架救援直升机。别发出一点声音。", "Enam lantai terkunci. Satu helikopter penyelamat. Jangan bersuara.", "Sáu tầng bị khóa. Một trực thăng cứu hộ. Im lặng để sống sót."],
-    [".hero .btnPrimary", "在浏览器中游玩", "MAIN DI BROWSER", "CHƠI TRÊN TRÌNH DUYỆT"],
-    [".hero .btnGhost", "了解剧情", "BACA CERITA", "XEM CỐT TRUYỆN"],
-    [".heroMeta@aria-label", "游戏亮点", "Sorotan game", "Điểm nổi bật"],
-    [".heroMeta li:nth-child(1)", "免费 3D 网页 FPS", "FPS 3D Gratis di Browser", "FPS 3D miễn phí trên trình duyệt"],
-    [".heroMeta li:nth-child(2)", "单人及 2 至 4 人合作", "Solo & Kooperatif 2–4 Pemain", "Chơi đơn & hợp tác 2–4 người"],
-    [".heroMeta li:nth-child(3)", "内置语音聊天", "Obrolan Suara Bawaan", "Tích hợp trò chuyện thoại"],
-    [".storyCopy .kicker", "故事背景", "PREMIS", "BỐI CẢNH"],
-    [".storyCopy h2", "晚自习集训的最后一夜", "Malam Terakhir Kamp Belajar", "Đêm cuối của đợt ôn thi"],
-    [".storyCopy p:nth-of-type(1)", "书园高中的考前集训本该在天亮前结束。走廊灯突然熄灭，楼梯门被封死，教室门后传来了动静。", "Kamp persiapan ujian di SMA Seowon seharusnya selesai sebelum fajar. Lalu lampu koridor padam, gerbang tangga terkunci, dan sesuatu bergerak di balik pintu kelas.", "Đợt ôn thi khuya ở trường Seowon lẽ ra kết thúc trước bình minh. Rồi đèn hành lang tắt, cổng cầu thang khóa chặt và có thứ gì đó chuyển động sau cửa lớp."],
-    [".storyCopy p:nth-of-type(2)", "暴风雨上空只有一架救援直升机。你唯一的机会是从底层入口一路爬上楼顶。省着用手电，放轻脚步，在黑暗中判断谁还值得信任。", "Satu helikopter darurat berputar di atas badai. Satu-satunya peluangmu adalah naik dari pintu masuk lantai dasar ke atap. Hemat baterai senter, langkahkan kaki pelan, dan putuskan siapa yang masih bisa dipercaya dalam gelap.", "Chỉ có một trực thăng cứu hộ lượn trên cơn bão. Cơ hội duy nhất là leo từ lối vào tầng trệt lên sân thượng. Tiết kiệm pin đèn, bước thật khẽ và quyết định còn có thể tin ai trong bóng tối."],
-    [".stat:nth-child(1) b", "6 层楼", "6 LANTAI", "6 TẦNG"],
-    [".stat:nth-child(1) span", "逐层向上", "Pendakian ke Atap", "Đường lên sân thượng"],
-    [".stat:nth-child(2) b", "1 至 4 人", "1–4 PEMAIN", "1–4 NGƯỜI"],
-    [".stat:nth-child(2) span", "单人或合作", "Solo atau Kooperatif", "Chơi đơn hoặc hợp tác"],
-    [".stat:nth-child(3) b", "15 至 25 分钟", "15–25 MENIT", "15–25 PHÚT"],
-    [".stat:nth-child(3) span", "完整一局", "Satu Sesi Penuh", "Một lượt chơi trọn vẹn"],
-    [".storyVisual img@alt", "安保台上方的四路绿色夜视画面，桌上放着一张红色门卡", "Empat tayangan CCTV hijau di atas kartu akses merah di meja keamanan", "Bốn góc quay hồng ngoại màu xanh phía trên thẻ ra vào màu đỏ trên bàn bảo vệ"],
-    [".storyVisual figcaption", "2 层 · 实时夜视监控", "Lantai 2 · Siaran langsung CCTV inframerah", "Tầng 2 · Camera hồng ngoại trực tiếp"],
-    [".secHead .kicker", "楼上有什么", "APA YANG MENANTI DI ATAS", "ĐIỀU CHỜ ĐỢI TRÊN TẦNG CAO"],
-    [".secHead h2", "紧张刺激，即开即玩", "Tegang Sejak Awal, Langsung Bisa Dimainkan", "Căng thẳng từ đầu, vào chơi ngay"],
-    [".secLead", "无需下载或安装。独自走进黑暗，或把房间代码分享给朋友。", "Tanpa unduhan atau instalasi. Masuki kegelapan sendiri atau bagikan kode ruangan kepada teman.", "Không cần tải hay cài đặt. Bước vào bóng tối một mình hoặc chia sẻ mã phòng với bạn bè."],
-    [".featCard:nth-child(1) h3", "单人或 2 至 4 人合作", "Solo atau Kooperatif 2–4 Pemain", "Chơi đơn hoặc hợp tác 2–4 người"],
-    [".featCard:nth-child(1) p", "分享四个字母的房间码。听到脚步就用语音提醒同伴，别忘了扶起倒地的队友。", "Bagikan kode empat huruf. Beri tahu tim lewat obrolan suara saat terdengar langkah kaki. Bantu teman yang tumbang.", "Chia sẻ mã phòng gồm bốn chữ cái. Báo cho đồng đội qua thoại khi nghe tiếng chân và đỡ bạn dậy khi họ gục ngã."],
-    [".featCard:nth-child(2) h3", "盯紧走廊", "Awasi Koridor", "Canh chừng hành lang"],
-    [".featCard:nth-child(2) p", "看好实时夜视监控。等走廊里没了人影，拉下墙上的拉杆，升起楼上的卷帘门。", "Pantau koridor lewat CCTV berfitur penglihatan malam. Saat sepi, tarik tuas di dinding untuk membuka pintu gulung di lantai atas.", "Theo dõi hành lang qua camera hồng ngoại trực tiếp. Khi vắng bóng người, kéo cần gạt trên tường để mở cửa cuốn tầng trên."],
-    [".featCard:nth-child(3) h3", "熟悉的面孔", "Wajah yang Dikenal", "Những gương mặt quen"],
-    [".featCard:nth-child(3) p", "风纪委员、校医、夜班保安。曾经保护你的人，也可能变成感染者。", "Pengurus OSIS. Perawat sekolah. Satpam malam. Mereka yang dulu menjagamu pun bisa terinfeksi.", "Sao đỏ. Y tá trường. Bảo vệ ca đêm. Ngay cả những người từng bảo vệ bạn cũng có thể bị nhiễm."],
-    [".featCard:nth-child(4) h3", "噩梦与日间演练", "Nightmare & Latihan Siang Hari", "Ác mộng & Diễn tập ban ngày"],
-    [".featCard:nth-child(4) p", "单人噩梦模式中，五段动画随你上楼逐一展开。也可以趁白天跟着辅助机器人熟悉路线。", "Lima film animasi mengiringi pendakian solo di mode Nightmare. Hafalkan rute bersama Helper-Bot saat siang.", "Năm đoạn phim hoạt hình mở ra khi bạn chơi một mình ở chế độ Ác mộng. Ban ngày, hãy cùng robot hỗ trợ làm quen với lối đi."],
-    [".shot:nth-child(1) img@alt", "手电照出宿舍走廊里被感染的学生和保安", "Sorot senter menerangi siswi dan satpam yang terinfeksi di koridor asrama", "Ánh đèn pin rọi vào nữ sinh và bảo vệ bị nhiễm trong hành lang ký túc xá"],
-    [".shot:nth-child(1) figcaption", "两个人的脚步声", "Langkah kaki dua orang", "Tiếng chân của hai người"],
-    [".shot:nth-child(2) img@alt", "救援直升机悬停在湿漉漉的停机坪上，地面燃着信号火光", "Helikopter penyelamat melayang di atas suar di helipad yang basah", "Trực thăng cứu hộ lơ lửng trên ngọn pháo hiệu giữa bãi đáp ướt mưa"],
-    [".shot:nth-child(2) figcaption", "点燃信号棒，守住停机坪。", "Nyalakan suar. Pertahankan helipad.", "Đốt pháo hiệu. Giữ vững bãi đáp."],
-    [".shot:nth-child(3) img@alt", "阳光照进教室，辅助机器人站在课桌间微笑", "Helper-Bot tersenyum di antara meja kelas yang terang oleh sinar matahari", "Robot hỗ trợ mỉm cười giữa những dãy bàn trong lớp học ngập nắng"],
-    [".shot:nth-child(3) figcaption", "和辅助机器人一起日间演练", "Latihan Siang Hari bersama Helper-Bot", "Diễn tập ban ngày cùng robot hỗ trợ"],
-    [".closingCta .kicker", "无需下载", "TANPA UNDUHAN", "KHÔNG CẦN TẢI"],
-    [".closingCta h3", "直升机不会一直等下去。", "Helikopter tak akan menunggu selamanya.", "Trực thăng sẽ không đợi mãi."],
-    [".closingCta .btnPrimary", "进入书园高中", "MASUK KE SMA SEOWON", "VÀO TRƯỜNG SEOWON"],
-    [".footerSub span", "联系：", "Kontak:", "Liên hệ:"],
-    [".footerPlay", "游玩 Rooftop Escape →", "Main Rooftop Escape →", "Chơi Rooftop Escape →"]
-  ].map(function(row) {
-    var target = row[0].split('@');
-    var el = document.querySelector(target[0]);
-    var attr = target[1];
-    return { el: el, attr: attr, text: [attr ? el.getAttribute(attr) : el.textContent].concat(row.slice(1)) };
+<footer>Nightfall: Escape by Unfoldia Lab · <a href="https://unfoldialab.com">unfoldialab.com</a></footer>
+<script type="module">
+import { editions, campaignsCopy } from './js/i18n-extra.js';
+import { COMING_SOON_CAMPAIGNS } from './js/campaigns.js';
+const $ = s => document.querySelector(s);
+const maps = ['seowon','jiangshi'];
+for(const link of document.querySelectorAll('nav a[href^="#"]')) link.href=location.pathname+location.search+link.hash;
+let selected = 0;
+function select(i){
+  selected = i;
+  const lang = document.documentElement.lang;
+  const t = editions[lang], c = campaignsCopy[lang];
+  $('#hero').dataset.map = maps[i];
+  $('#hook').textContent = c[4+i];
+  document.querySelectorAll('#switch button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('.action small').textContent = i ? t[12]+' · '+t[14]+' · 25m' : t[11]+' · 15m';
+  $('.action a').textContent = t[6]+' 0'+(i+1);
+  document.querySelectorAll('.cta').forEach(a=>a.setAttribute('href','./play?map='+maps[i]));
+}
+function render(lang){
+  document.documentElement.lang = lang;
+  const t = editions[lang], c = campaignsCopy[lang];
+  document.title = t[0]+' · '+t[1];
+  $('h1').innerHTML = t[0].replace(/(:| ·) /,'$1 <span>')+'</span>';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+  document.querySelectorAll('#languages button').forEach(b=>{
+    b.setAttribute('aria-pressed',b.lang===lang);
+    b.onclick=()=>{render(b.lang);try{localStorage.setItem('zf_lang',b.lang)}catch{}};
   });
-  var buttons = document.querySelectorAll('.langSwitch button');
-  function setLanguage(lang) {
-    var index = languages.indexOf(lang);
-    if (index < 0) return;
-    document.documentElement.lang = lang;
-    copy.forEach(function(item) {
-      if (item.attr) item.el.setAttribute(item.attr, item.text[index]);
-      else item.el.textContent = item.text[index];
-    });
-    buttons.forEach(function(button) {
-      button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
-    });
-  }
-  var preferred = (navigator.language || 'en').split('-')[0];
-  try { preferred = localStorage.getItem('zf_lang') || localStorage.getItem('suite-lang') || preferred; } catch (e) { /* Storage is optional. */ }
-  setLanguage(languages.includes(preferred) ? preferred : 'en');
-  buttons.forEach(function(button) {
-    button.addEventListener('click', function() {
-      setLanguage(button.dataset.lang);
-      try { localStorage.setItem('zf_lang', button.dataset.lang); } catch (e) { /* Storage is optional. */ }
-    });
+  document.querySelectorAll('#switch button').forEach((b,i)=>{
+    b.innerHTML = '0'+(i+1)+' · '+c[i]+'<small>'+t[16+i]+(i?' · <b>'+t[9]+'</b>':'')+'</small>';
+    b.onclick=()=>select(i);
   });
-
-  // The base resolves assets and the play route; section links stay on the current document.
-  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
-    link.setAttribute('href', location.pathname + location.search + link.hash);
-  });
-
-  var isTouch = matchMedia('(pointer: coarse)').matches && window.innerWidth < 900;
-  var note = document.getElementById('mobileNote');
-  if (isTouch && note) note.hidden = false;
-  var closeBtn = document.getElementById('mnClose');
-  if (closeBtn) closeBtn.addEventListener('click', function() { note.hidden = true; });
-  var copyBtn = document.getElementById('mnCopy');
-  if (copyBtn) copyBtn.addEventListener('click', function() {
-    var u = 'https://unfoldialab.com/rooftop-escape';
-    if (navigator.clipboard) navigator.clipboard.writeText(u);
-    copyBtn.textContent = { en: 'Link copied', zh: '链接已复制', id: 'Tautan disalin', vi: 'Đã sao chép liên kết' }[document.documentElement.lang];
-  });
-})();
+  select(selected);
+  $('.grid').innerHTML = maps.map((map,i)=>`
+    <article class="${map}">
+      <strong>0${i+1} / ${i?t[9]+' · ':''}${t[8]} · ${t[11+i]}</strong>
+      <h3>${c[i]}</h3><small>${c[i+2]} · ${t[16+i]}</small>
+      <p>${c[i+6]}</p><div class="tags">${c[i+8]}</div>
+      <a href="./play?map=${map}">${t[15]} ↗</a>
+    </article>`).join('')+COMING_SOON_CAMPAIGNS.map((item,i)=>`
+    <article class="locked">
+      <strong>0${i+3} / ${t[10]}</strong>
+      <h3>${item.title[lang].split(' · ')[0]}</h3>
+      <small>${c[10+i]} · ${t[[12,13,11][i]]}</small>
+      <p>${item.hook[lang]}</p>
+    </article>`).join('');
+  $('#coop').innerHTML = [13,15,17].map((j,i)=>`<article><strong>0${i+1}</strong><h3>${c[j]}</h3><p>${c[j+1]}</p></article>`).join('');
+}
+let lang=navigator.language.split('-')[0];
+try{lang=localStorage.getItem('zf_lang')||localStorage.getItem('suite-lang')||lang}catch{}
+render(Object.hasOwn(editions,lang)?lang:'en');
 </script>
 </body>
 </html>

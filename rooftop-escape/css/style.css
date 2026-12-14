@@ -451,3 +451,54 @@ body:has(#suspect.big) #subtitle{bottom:5vh;width:90vw;background:rgba(6,4,5,.86
 #integrity>div{background:#57433d;height:4px;margin-top:6px}
 #integrityFill{height:100%;background:currentColor;transition:width .18s}
 @media(prefers-reduced-motion:reduce){#stealth,#integrityFill{transition:none}}
+
+/* Nightfall campaign selection */
+body[data-map=seowon]{--signal:#ff5a54;--trim:#d4dce1}
+body[data-map=jiangshi]{--signal:#ff5539;--trim:#eac083;--red:#c83821;--amber:#edbc72;--edge:#b88952aa}
+body[data-map=jiangshi] #menuBg,body[data-map=jiangshi] #lobby::before{
+  background:linear-gradient(90deg,#090506fa,#100609b0 38%,transparent 73%),linear-gradient(#05020588,transparent 35%,#07020588),url(../assets/promo/campaign_jiangshi.jpg) center/cover}
+body[data-map=jiangshi] #menuCard{border-color:var(--edge);background:linear-gradient(125deg,#301717ce,#0e0709e8);box-shadow:0 0 62px #99150944}
+body[data-map=jiangshi] #hud :is(#floorLbl,#stealth,#integrity,.slot){border-color:var(--edge);color:var(--trim)}
+#hud #breathBar{accent-color:var(--trim);border:1px solid var(--trim);background:#120e10}
+#hud #breathBar .fill{background:var(--trim)}
+#menu h1{font-size:min(60px,10vw)}
+#menu h1 span{color:var(--signal)}
+#menu:is(:lang(vi),:lang(zh)) h1{font:bold min(34px,6.4vw)/1.25 Arial,sans-serif}
+#menu .sub{color:var(--trim);letter-spacing:.13em;margin:6px 0 14px}
+#campaignPicker{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#campaignPicker button{border:1px solid #ffffff47;border-radius:4px;text-align:left;cursor:pointer;padding:13px 10px;background:linear-gradient(90deg,#07080cef,#07080c60),var(--art) center/cover;text-shadow:0 1px 4px black;font:bold 14px Arial}
+[data-map-card=seowon]{--art:url(../assets/v2/webtoon/ch_f7_rooftop.jpg)}
+[data-map-card=jiangshi]{--art:url(../assets/promo/campaign_jiangshi.jpg)}
+#campaignPicker button:hover,#campaignPicker [aria-pressed=true]{border-color:var(--signal);box-shadow:inset 3px 0 var(--signal)}
+#campaignPicker small{display:block;color:#eee2cf;margin-top:5px;font-size:11px}
+#campaignPicker p{grid-column:1/-1;font:12px/1.35 Arial;color:#c3bcbb}
+#campaignPicker b{color:var(--trim);text-transform:uppercase;font-size:11px}
+#menuCard #panePlay .row:nth-child(2){margin:12px 0 0}
+#menuCard #panePlay .row:nth-child(3){flex-direction:row;align-items:center}
+#menuCard .row:nth-child(3) label{margin-right:10px}
+#menu .menuTabs{margin-bottom:12px}
+@media(max-height:900px){
+ #menu{gap:10px;padding-block:12px}
+ #menu h1{font-size:min(48px,10vw)}
+ #menu .sub{margin:3px 0 9px}
+ #menuCard{padding:0 18px 14px}
+ #menu .menuTabs .btn{padding:10px 0}
+ #menu .btn,#menu input,.modeCard{padding:9px}
+ #menuCard #panePlay .row{margin:8px 0 0}
+ #menu .modeCard svg{width:24px;height:22px;margin:0}
+ #menu .modeCard{gap:4px}
+ #menu .modeCard span{font-size:12px;line-height:1.25}
+}
+#lobby #lobbyCode{position:relative;user-select:all;-webkit-user-select:all;cursor:pointer;padding-right:52px}
+#lobby #lobbyCode::after{content:'';position:absolute;right:18px;top:40%;width:12px;height:15px;border:2px solid currentColor;border-radius:2px;box-shadow:-4px -4px #241316,-6px -6px currentColor;pointer-events:none}
+#lobby #lobbyCode[data-copied="1"]::after{content:'✓ ' attr(data-success);right:0;top:-14px;width:auto;height:auto;border:0;box-shadow:none;background:#a7f4b4;color:#102d18;font:bold 11px Arial;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:15px}
+
+#slotCannon,body[data-map=jiangshi] #slotCards{display:none}
+body[data-map=jiangshi] #slotCannon{display:block;order:3}
+body[data-map=jiangshi] #slotAmmo{order:2}
+body[data-map=jiangshi] :is(#slotFlare,#slotMed){order:4}
+body[data-map=jiangshi] #invRow{gap:5px;flex-wrap:wrap;max-width:65vw;justify-content:flex-end}
+body[data-map=jiangshi] #invRow .slot{font-size:10px;letter-spacing:.04em;background:#1a0b0bd9}
+body[data-map=jiangshi] #invRow .off{opacity:.62}
+#breathWrap{position:fixed;top:65%;left:50%;transform:translateX(-50%);padding:6px 12px;color:#ffe2a1;background:#160907de;font-size:13px;white-space:nowrap}
+#breathFill{height:3px;margin-top:5px;background:#efb959}
