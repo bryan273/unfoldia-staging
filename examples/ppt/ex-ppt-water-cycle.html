@@ -2,116 +2,224 @@
 <html lang="en"><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Where does a raindrop go?</title>
+<title>How the Water Cycle Works</title>
 <style>
 :root{--bg:#F7FCFA;--ink:#112E27;--primary:#00674C;--surface:#DEF4EA;--accent:#663AA0;--heading-font:system-ui,sans-serif;--heading-weight:700;--radius:20px}
 *{box-sizing:border-box}
-body{margin:0;display:grid;place-items:center;background:#111824;color:var(--ink);font-family:system-ui,sans-serif;min-height:100dvh}
-main{container-type:inline-size;background:var(--bg);width:min(100vw,142.222dvh);aspect-ratio:64/45;display:flex;flex-direction:column;overflow-wrap:anywhere}
-header,nav,div,strong{display:flex;align-items:center;gap:1cqw}
-header,nav{padding:1.6cqw 5cqw;min-height:8cqw}
-strong{background:white;color:#102C4E;padding:.4em .7em;border-radius:8px;font-size:max(14px,1.45cqw)}
-img{width:2em}section{padding:1cqw 6cqw;flex:1;font-size:max(16px,2cqw)}
-h1{font:var(--heading-weight) 4.2cqw/1.08 var(--heading-font);margin:.25em 0;letter-spacing:-.025em}
-small{font-size:max(13px,1.3cqw);letter-spacing:.04em;color:var(--primary)}
-p{line-height:1.35;margin:.8em 0}div{margin:2cqw 0}
-button{cursor:pointer;font:bold max(15px,1.6cqw) system-ui;color:var(--primary);background:var(--surface);border:2px solid transparent;border-radius:var(--radius);padding:.65em 1em;min-height:44px}
-div button{flex:1;min-width:0;min-height:7cqw}
-button[aria-pressed=true],button:hover{border-color:var(--primary)}
-output{display:block;margin:1em 0;border-left:4px solid var(--accent);padding-left:1em;font-size:.88em}
-input{width:65%;accent-color:var(--primary)}nav{border-top:1px solid var(--surface)}
-#count{margin-right:auto}button:disabled{opacity:.55;cursor:default}
-@media(max-width:850px),(max-height:600px){
- main{width:100%;min-height:100dvh;aspect-ratio:auto}h1{font-size:clamp(28px,6vw,48px)}
- header,nav{padding:14px 4vw}nav{flex-wrap:wrap}div{flex-direction:column;gap:8px}
- div button{width:100%}div span{transform:rotate(90deg)}
+body{margin:0;display:grid;place-items:center;background:#0b1322;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100dvh;padding:0}
+main{container-type:inline-size;background:var(--bg);width:min(100vw,177.78dvh);max-height:100dvh;aspect-ratio:16/9;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+header,nav{display:flex;align-items:center;gap:1.2cqw;padding:1.1cqw 3.4cqw;flex:0 0 auto}
+header{border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);min-height:4.4cqw}
+strong.brand{display:inline-flex;align-items:center;gap:.55em;background:white;color:#102C4E;padding:.34em .72em;border-radius:8px;font-size:max(12px,1.15cqw);border:1px solid #d7e3f4;white-space:nowrap}
+strong.brand img{width:1.65em;height:auto;display:block}
+.deck-title{margin-left:auto;font-size:max(12px,1.15cqw);font-weight:600;color:color-mix(in srgb,var(--ink) 72%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52cqw}
+.dots{display:flex;align-items:center;gap:.38cqw;margin-left:.6cqw}
+.dots i{display:block;width:.6cqw;height:.6cqw;border-radius:99px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:width .2s ease,background .2s ease}
+.dots i.on{width:1.7cqw;background:var(--primary)}
+section{flex:1 1 auto;min-height:0;padding:1.8cqw 3.4cqw 1.4cqw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.4cqw;align-items:center;overflow:hidden}
+section[hidden]{display:none}
+.slide-copy{display:flex;flex-direction:column;gap:.85cqw;min-width:0;max-height:100%;overflow-y:auto}
+.kicker{font-size:max(11px,1.02cqw);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);display:flex;align-items:center;gap:.6em}
+.kicker .tag{background:var(--surface);padding:.22em .62em;border-radius:99px;border:1px solid color-mix(in srgb,var(--primary) 28%,transparent)}
+h1{font:var(--heading-weight) clamp(22px,2.75cqw,40px)/1.12 var(--heading-font);margin:0;letter-spacing:-.025em;color:var(--ink)}
+h1:focus{outline:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+p.lead{font-size:max(14px,1.34cqw);line-height:1.42;margin:0;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+div.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65cqw;margin:.2cqw 0}
+div.states.flow{display:flex;align-items:center;gap:.45cqw}
+div.states.flow button{flex:1;min-width:0}
+div.states.flow span.sep{color:var(--primary);font-weight:700;font-size:1.2cqw;flex:0 0 auto}
+button{cursor:pointer;font:600 max(13px,1.15cqw) system-ui,sans-serif;color:var(--primary);background:var(--surface);border:2px solid color-mix(in srgb,var(--primary) 16%,transparent);border-radius:var(--radius);padding:.55em .8em;min-height:40px;text-align:center;transition:border-color .15s ease,transform .1s ease}
+button[aria-pressed=true],button:hover:not(:disabled){border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface))}
+button[aria-pressed=true]{color:var(--ink);box-shadow:0 2px 10px color-mix(in srgb,var(--primary) 18%,transparent)}
+output.detail{display:block;margin:.1cqw 0;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--surface) 60%,transparent);padding:.65cqw .95cqw;border-radius:0 var(--radius) var(--radius) 0;font-size:max(13px,1.16cqw);line-height:1.38;color:var(--ink);min-height:2.8em}
+.lab-bar{display:flex;align-items:center;gap:.8cqw;margin-top:.2cqw}
+.lab-bar input[type=range]{flex:1;accent-color:var(--primary);cursor:pointer}
+.cite{font-size:max(11px,.96cqw);color:color-mix(in srgb,var(--ink) 56%,transparent);margin-top:.2cqw}
+.slide-visual{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--primary) 22%,transparent);border-radius:calc(var(--radius) + 4px);padding:1.1cqw;display:flex;flex-direction:column;justify-content:center;align-items:stretch;height:100%;max-height:100%;min-width:0;overflow:hidden;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--bg) 50%,transparent)}
+.slide-visual svg{width:100%;height:auto;max-height:100%;display:block;border-radius:calc(var(--radius) - 2px)}
+.slide-widget{display:flex;flex-direction:column;gap:.65cqw;width:100%;height:100%;justify-content:center}
+.slide-widget canvas{width:100%;height:auto;max-height:66%;display:block;border-radius:var(--radius);background:#0f172a}
+.slide-widget .w-ctl,.slide-widget>div{display:flex;flex-wrap:wrap;align-items:center;gap:.55cqw;font-size:max(12px,1.05cqw)}
+.slide-widget input[type=range]{accent-color:var(--primary);min-width:110px}
+.slide-widget output{font-weight:600;color:var(--primary)}
+.slide-widget button{padding:.38em .72em;min-height:34px;font-size:max(12px,1.02cqw)}
+nav{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);min-height:4.2cqw}
+#count{margin-right:auto;font-size:max(12px,1.12cqw);font-weight:600;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+button:disabled{opacity:.48;cursor:default}
+@media(max-width:850px),(max-height:540px){
+  body{padding:0;display:block}
+  main{width:100%;min-height:100dvh;max-height:none;aspect-ratio:auto;overflow:visible}
+  header,nav{padding:12px 4vw}
+  section{grid-template-columns:1fr;gap:14px;padding:14px 4vw;overflow:visible}
+  h1{font-size:clamp(22px,6vw,34px)}
+  div.states,div.states.flow{display:flex;flex-direction:column;gap:8px}
+  div.states.flow span.sep{transform:rotate(90deg)}
+  .deck-title,.dots{display:none}
+  nav{flex-wrap:wrap;gap:8px}
 }
 </style>
-<main><header><strong><img src="data:image/png;base64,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" alt="">Got !T · unfoldialab.com</strong></header>
-        <section >
-          <small>01 / 6 · HERO</small>
-          <h1 tabindex="-1">Where does a raindrop go?</h1>
-          <p>A drop can travel from sea to sky, land, and back again. What keeps it moving?</p>
-          <div role="group" aria-label="A raindrop travels from ocean to cloud to land in a looping scene."><button data-detail="A rounded ocean holds the drop before its journey." aria-pressed="true">Sea</button><button data-detail="A curious drop rises toward a cloud." aria-pressed="false">Sky</button><button data-detail="The drop returns as rain and starts another trip." aria-pressed="false">Land</button></div>
-          <output aria-live="polite">A rounded ocean holds the drop before its journey.</output>
-          <small>p1.0 · p1.1</small>
+<main>
+  <header><strong class="brand"><img src="data:image/png;base64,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" alt="">Got !T · unfoldialab.com</strong><span class="deck-title">How the Water Cycle Works</span><span class="dots" aria-hidden="true"></span></header>
+  
+        <section  data-refs="p1.0,p2.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>01 / 10</span><span class="tag">HERO</span></small>
+            <h1 tabindex="-1">Was the water in your glass once snow?</h1>
+            <p class="lead">It might have been. The same water moves again and again among land, air and ocean. Sunlight and gravity keep it moving.</p>
+            <div class="states" role="group" aria-label="A mountain, a winding river and a glass illustrate possible stops in water’s journey."><button type="button" data-detail="Water can spend part of its journey frozen on a mountain." aria-pressed="true">Mountain snow</button><button type="button" data-detail="Meltwater can flow downhill through rivers to the sea." aria-pressed="false">River to ocean</button><button type="button" data-detail="The water you drink may have passed through many places before reaching you." aria-pressed="false">Your glass</button></div>
+            <output class="detail" aria-live="polite">Water can spend part of its journey frozen on a mountain.</output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Possible stops in the journey of water</title><rect width="640" height="380" rx="22" fill="var(--bg)" /><text x="320" y="63" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">Where has this water been?</text><polygon points="39,226 126,110 207,226" fill="var(--surface)" stroke="var(--primary)" stroke-width="3" /><polygon points="98,147 126,110 153,149 139,143 126,156 114,143" fill="var(--bg)" stroke="var(--primary)" /><path d="M223 214 C249 173 271 230 302 186 C321 161 342 171 365 181 L365 203 C340 193 332 189 319 208 C279 258 249 208 223 237 Z" fill="var(--primary)" /><path d="M471 135 L568 135 L554 225 Q552 235 542 235 L494 235 Q484 235 482 225 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="3" /><path d="M482 177 Q520 168 557 177 L549 220 Q548 227 540 227 L497 227 Q490 227 489 220 Z" fill="var(--primary)" /><line x1="378" y1="186" x2="450" y2="186" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5" /><polygon points="450,186 440,180 440,192" fill="var(--accent)" /><g text-anchor="middle" font-size="16" fill="var(--ink)"><text x="125" y="271">Mountain snow</text><text x="293" y="271">River to ocean</text><text x="520" y="271">Your glass</text><text x="416" y="316">Many stops in between</text></g></svg></div>
         </section>
-        <section hidden inert>
-          <small>02 / 6 · CONTEXT</small>
-          <h1 tabindex="-1">Earth reuses the same water</h1>
-          <p>Water moves between oceans, air, and land. Sunlight provides heat, and gravity pulls water downhill.</p>
-          <div role="group" aria-label="Ocean, air, and land are connected stores of Earth&#x27;s water."><button data-detail="Most of Earth&#x27;s water is salty sea water." aria-pressed="true">Ocean</button><button data-detail="A small share of water is in the air." aria-pressed="false">Air</button><button data-detail="Water gathers in rivers, soil, and groundwater." aria-pressed="false">Land</button></div>
-          <output aria-live="polite">Most of Earth&#x27;s water is salty sea water.</output>
-          <small>p1.0 · p1.1 · p2.0</small>
+        <section hidden inert data-refs="p1.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>02 / 10</span><span class="tag">CONTEXT</span></small>
+            <h1 tabindex="-1">Most of Earth’s water is salty</h1>
+            <p class="lead">About 97 out of every 100 litres of water on Earth are salty seawater. Most of the remaining fresh water is frozen in ice caps and glaciers.</p>
+            <div class="states" role="group" aria-label="A 100-litre bar shows about 97 litres of salty seawater and about 3 litres of fresh water."><button type="button" data-detail="Use 100 litres to picture the share of all water on Earth." aria-pressed="true">100 litres</button><button type="button" data-detail="About 97 of those 100 litres are salty seawater." aria-pressed="false">About 97 litres</button><button type="button" data-detail="The rest is fresh water, most of it frozen." aria-pressed="false">About 3 litres</button></div>
+            <output class="detail" aria-live="polite">Use 100 litres to picture the share of all water on Earth.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Salt and fresh water shares</title><rect width="640" height="380" rx="22" fill="var(--bg)" /><text x="320" y="79" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">For every 100 litres on Earth</text><rect x="70" y="145" width="500" height="42" rx="10" fill="var(--accent)" /><path d="M555 145 H80 Q70 145 70 155 V177 Q70 187 80 187 H555 Z" fill="var(--primary)" /><line x1="555" y1="145" x2="555" y2="187" stroke="var(--bg)" stroke-width="2" /><line x1="235" y1="188" x2="235" y2="219" stroke="var(--primary)" stroke-width="2" /><line x1="563" y1="188" x2="563" y2="219" stroke="var(--accent)" stroke-width="2" /><g fill="var(--ink)" font-size="18" text-anchor="middle"><text x="235" y="248">About 97 litres: seawater</text><text x="483" y="248">About 3 litres: fresh water</text><text x="483" y="279" font-size="15">Most fresh water is frozen</text></g></svg></div>
         </section>
-        <section hidden inert>
-          <small>03 / 6 · DIAGRAM</small>
-          <h1 tabindex="-1">Sunlight lifts water; gravity brings it down</h1>
-          <p>Evaporation sends vapour upward. It cools into cloud droplets, falls as precipitation, and flows or seeps back toward the sea.</p>
-          <div role="group" aria-label="A causal loop: evaporation, cloud formation, precipitation, and return flow."><button data-detail="Sun warms ocean water; vapour rises." aria-pressed="true">Evaporation</button><span aria-hidden="true">→</span><button data-detail="Rising air cools; vapour forms cloud droplets." aria-pressed="false">Condensation</button><span aria-hidden="true">→</span><button data-detail="Rain falls; run-off and groundwater move toward the sea." aria-pressed="false">Return</button></div>
-          <output aria-live="polite">Sun warms ocean water; vapour rises.</output>
-          <small>p1.1 · p1.2 · p2.0</small>
+        <section hidden inert data-refs="p1.0,p1.1,p1.2">
+          <div class="slide-copy">
+            <small class="kicker"><span>03 / 10</span><span class="tag">DIAGRAM</span></small>
+            <h1 tabindex="-1">How does water get back to the sea?</h1>
+            <p class="lead">Sunlight warms the ocean and some water evaporates. Vapour cools into cloud droplets. Water falls onto land, and gravity sends some of it downhill to the sea.</p>
+            <div class="states flow" role="group" aria-label="Arrows trace water from ocean to clouds, clouds to land, and land back to ocean."><button type="button" data-detail="Sunlight warms surface water. Some liquid becomes water vapour." aria-pressed="true">Ocean to air</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="As vapour cools, droplets form in clouds. Water falls as precipitation." aria-pressed="false">Air to land</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="Gravity pulls run-off downhill into streams and rivers that can reach the sea." aria-pressed="false">Land to ocean</button></div>
+            <output class="detail" aria-live="polite">Sunlight warms surface water. Some liquid becomes water vapour.</output>
+            <small class="cite">Grounded in source (3 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>One route through the water cycle</title><defs><marker id="loop-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="var(--primary)" /></marker></defs><rect width="640" height="380" rx="22" fill="var(--bg)" /><g fill="var(--surface)" stroke="var(--primary)" stroke-width="2"><rect x="247" y="54" width="146" height="62" rx="30" /><rect x="48" y="250" width="150" height="62" rx="22" /><rect x="442" y="250" width="150" height="62" rx="22" /></g><g stroke="var(--primary)" stroke-width="3" marker-end="url(#loop-tip)"><line x1="139" y1="240" x2="246" y2="117" /><line x1="394" y1="117" x2="501" y2="240" /><line x1="429" y1="282" x2="212" y2="282" /></g><g text-anchor="middle" fill="var(--ink)" font-size="17"><text x="320" y="92">Cloud droplets</text><text x="123" y="288">Ocean</text><text x="517" y="288">Land</text><text x="136" y="162">Evaporation</text><text x="494" y="162">Precipitation</text><text x="320" y="320">Downhill run-off</text></g><circle cx="93" cy="107" r="20" fill="var(--surface)" stroke="var(--primary)" stroke-width="2" /><text x="123" y="112" font-size="14" fill="var(--ink)">Sunlight</text></svg></div>
         </section>
-        <section hidden inert>
-          <small>04 / 6 · EXAMPLE</small>
-          <h1 tabindex="-1">A cold glass shows condensation</h1>
-          <p>On a warm day, droplets appear outside a cold glass. They form when water vapour in the air cools, not from water leaking through the glass.</p>
-          <div role="group" aria-label="A glass with outside droplets shows vapour cooling into liquid."><button data-detail="Invisible water vapour surrounds the glass." aria-pressed="true">Warm air</button><button data-detail="Air cools beside the glass; show the active surface in emerald." aria-pressed="false">Cold surface</button><button data-detail="Vapour becomes liquid drops on the outside." aria-pressed="false">Droplets</button></div>
-          <output aria-live="polite">Invisible water vapour surrounds the glass.</output>
-          <small>p1.2</small>
+        <section hidden inert data-refs="p1.1,p2.1">
+          <div class="slide-copy">
+            <small class="kicker"><span>04 / 10</span><span class="tag">EXAMPLE</span></small>
+            <h1 tabindex="-1">Where does a shrinking puddle go?</h1>
+            <p class="lead">Some liquid water escapes into the air as invisible water vapour. That change is evaporation. Warm, dry and windy conditions speed it up.</p>
+            <div class="states" role="group" aria-label="A puddle is smaller later. Upward arrows represent invisible water vapour leaving its surface."><button type="button" data-detail="A puddle makes it easy to see liquid water at the surface." aria-pressed="true">Liquid puddle</button><button type="button" data-detail="Water molecules can escape into the air as an invisible gas." aria-pressed="false">Water vapour</button><button type="button" data-detail="As water evaporates, less liquid remains in the puddle." aria-pressed="false">Smaller puddle</button></div>
+            <output class="detail" aria-live="polite">A puddle makes it easy to see liquid water at the surface.</output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Evaporation from a puddle</title><rect width="640" height="380" rx="22" fill="var(--bg)" /><rect x="55" y="78" width="225" height="230" rx="24" fill="var(--surface)" /><rect x="360" y="78" width="225" height="230" rx="24" fill="var(--surface)" /><ellipse cx="168" cy="228" rx="80" ry="23" fill="var(--primary)" /><ellipse cx="473" cy="228" rx="43" ry="14" fill="var(--primary)" /><g stroke="var(--primary)" stroke-width="3" stroke-dasharray="5 5"><line x1="451" y1="203" x2="451" y2="163" /><line x1="494" y1="201" x2="494" y2="150" /></g><g fill="var(--primary)"><polygon points="451,151 445,163 457,163" /><polygon points="494,138 488,150 500,150" /></g><line x1="295" y1="228" x2="335" y2="228" stroke="var(--accent)" stroke-width="3" /><polygon points="345,228 334,222 334,234" fill="var(--accent)" /><g fill="var(--ink)" text-anchor="middle" font-size="17"><text x="168" y="278">Earlier</text><text x="473" y="278">Later</text><text x="473" y="117">Invisible water vapour</text></g></svg></div>
         </section>
-        <section hidden inert>
-          <small>05 / 6 · LAB</small>
-          <h1 tabindex="-1">Change the ground, change the soak-in</h1>
-          <p>Compare where rain goes when the ground changes. Keep the rain the same; compare forest soil with a concrete-covered surface.</p>
-          <div role="group" aria-label="Same rain falls on forest soil and concrete for a surface comparison."><button data-detail="Reference in violet: some rain soaks into soil." aria-pressed="true">Forest soil</button><button data-detail="Active input in emerald: less water can soak into covered soil." aria-pressed="false">Concrete</button><button data-detail="Watch how much water flows over the surface in each case." aria-pressed="false">Compare</button></div>
-          <input type="range" aria-label="Compare states" min="0" max="2" value="0"><button class="reset">Reset</button><output aria-live="polite">Reference in violet: some rain soaks into soil.</output>
-          <small>p2.0</small>
+        <section hidden inert data-refs="p1.2,p2.1">
+          <div class="slide-copy">
+            <small class="kicker"><span>05 / 10</span><span class="tag">DIAGRAM</span></small>
+            <h1 tabindex="-1">Cooling helps clouds form</h1>
+            <p class="lead">As warm air rises and cools, some of its water vapour condenses. Tiny droplets form around specks such as dust or salt. Many droplets together make a visible cloud.</p>
+            <div class="states flow" role="group" aria-label="Three panels show rising air, droplets forming around specks, and a visible cloud."><button type="button" data-detail="Warm air carrying invisible water vapour rises." aria-pressed="true">Air rises</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="As the air cools, some vapour condenses into liquid droplets around tiny specks." aria-pressed="false">Air cools</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="Many tiny droplets together are visible as a cloud." aria-pressed="false">Cloud becomes visible</button></div>
+            <output class="detail" aria-live="polite">Warm air carrying invisible water vapour rises.</output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>From rising air to visible cloud</title><rect width="640" height="380" rx="22" fill="var(--bg)" /><g fill="var(--surface)"><rect x="36" y="102" width="164" height="177" rx="20" /><rect x="238" y="102" width="164" height="177" rx="20" /><rect x="440" y="102" width="164" height="177" rx="20" /></g><g stroke="var(--primary)" stroke-width="3"><line x1="118" y1="213" x2="118" y2="153" /><line x1="208" y1="185" x2="223" y2="185" /><line x1="410" y1="185" x2="425" y2="185" /></g><g fill="var(--primary)"><polygon points="118,140 111,154 125,154" /><polygon points="231,185 222,179 222,191" /><polygon points="433,185 424,179 424,191" /></g><g fill="var(--bg)" stroke="var(--primary)" stroke-width="2"><circle cx="300" cy="176" r="17" /><circle cx="340" cy="195" r="22" /><path d="M474 205 C457 205 456 178 477 176 C478 153 510 145 526 162 C542 151 568 165 568 180 C589 182 588 205 569 205 Z" /></g><g fill="var(--accent)"><circle cx="300" cy="176" r="4" /><circle cx="340" cy="195" r="4" /></g><g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="118" y="251">Warm air rises</text><text x="320" y="251">Droplets form</text><text x="522" y="251">A cloud is visible</text><text x="320" y="320">Dots inside droplets represent tiny specks</text></g></svg></div>
         </section>
-        <section hidden inert>
-          <small>06 / 6 · MASTERY</small>
-          <h1 tabindex="-1">Predict what happens as rising air cools</h1>
-          <p>Choose the likely result. Feedback: cooling air cannot hold as much vapour, so vapour turns into droplets that form clouds.</p>
-          <div role="group" aria-label="Choose what cooling does to vapour: more vapour, cloud droplets, or run-off."><button data-detail="Not quite: cooling air holds less water vapour." aria-pressed="false">A. More vapour</button><button data-detail="Correct: vapour condenses into tiny liquid droplets." aria-pressed="false">B. Cloud droplets</button><button data-detail="Not yet: run-off flows over land after water reaches the ground." aria-pressed="false">C. Run-off</button></div>
-          <output aria-live="polite"></output>
-          <small>p1.2 · p2.1</small>
+        <section hidden inert data-refs="p1.2,p2.1">
+          <div class="slide-copy">
+            <small class="kicker"><span>06 / 10</span><span class="tag">EXAMPLE</span></small>
+            <h1 tabindex="-1">Why does a cold glass get wet outside?</h1>
+            <p class="lead">Air next to the cold glass cools. Some water vapour in that air condenses into liquid droplets on the outside. The water did not leak through the glass.</p>
+            <div class="states" role="group" aria-label="Air points toward a cold glass, where droplets are shown on the outer wall."><button type="button" data-detail="The air around the glass contains invisible water vapour." aria-pressed="true">Nearby air</button><button type="button" data-detail="Air next to the cold glass cools." aria-pressed="false">Cold glass wall</button><button type="button" data-detail="Vapour from the air condenses into liquid on the outside of the glass." aria-pressed="false">Outside droplets</button></div>
+            <output class="detail" aria-live="polite">The air around the glass contains invisible water vapour.</output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Condensation on the outside of a cold glass</title><rect width="640" height="380" rx="22" fill="var(--bg)" /><path d="M236 96 H386 L367 285 Q366 298 353 298 H269 Q256 298 255 285 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="3" /><path d="M249 190 Q311 178 373 190 L364 280 Q363 289 353 289 H269 Q259 289 258 280 Z" fill="var(--accent)" /><line x1="116" y1="178" x2="218" y2="178" stroke="var(--primary)" stroke-width="3" stroke-dasharray="6 5" /><polygon points="229,178 215,172 215,184" fill="var(--primary)" /><g fill="var(--primary)"><ellipse cx="396" cy="155" rx="6" ry="10" /><ellipse cx="390" cy="196" rx="7" ry="12" /><ellipse cx="382" cy="241" rx="6" ry="10" /></g><line x1="402" y1="196" x2="448" y2="196" stroke="var(--primary)" stroke-width="2" /><g fill="var(--ink)" font-size="16"><text x="57" y="133">Water vapour</text><text x="57" y="155">in nearby air</text><text x="456" y="190">Droplets on</text><text x="456" y="212">the outside</text><text x="311" y="333" text-anchor="middle">Cold glass</text></g></svg></div>
         </section>
-<nav><span id="count" aria-live="polite"></span><button id="back">Back</button><button id="next">Next</button><button id="full">Fullscreen</button></nav></main>
+        <section hidden inert data-refs="p1.2">
+          <div class="slide-copy">
+            <small class="kicker"><span>07 / 10</span><span class="tag">DIAGRAM</span></small>
+            <h1 tabindex="-1">How do cloud droplets become rain?</h1>
+            <p class="lead">Cloud droplets bump into one another and join. As they grow, they can fall as rain. A single raindrop holds about a million cloud droplets.</p>
+            <div class="states flow" role="group" aria-label="Small droplets collide, join into a bigger drop, and fall. The drawing is not to scale."><button type="button" data-detail="Tiny liquid droplets bump into one another inside a cloud." aria-pressed="true">Droplets collide</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="When droplets merge, they form bigger drops." aria-pressed="false">Droplets join</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="When drops grow heavy enough, they fall as rain." aria-pressed="false">Drops fall</button></div>
+            <output class="detail" aria-live="polite">Tiny liquid droplets bump into one another inside a cloud.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>How droplets grow into falling rain</title><rect width="640" height="380" rx="22" fill="var(--bg)" /><rect x="53" y="84" width="534" height="135" rx="55" fill="var(--surface)" /><g fill="var(--primary)"><circle cx="127" cy="153" r="8" /><circle cx="145" cy="157" r="8" /><circle cx="161" cy="146" r="6" /><circle cx="320" cy="153" r="19" /><path d="M520 221 Q538 245 538 256 A18 18 0 0 1 502 256 Q502 245 520 221 Z" /><polygon points="255,153 243,147 243,159" /><polygon points="473,153 461,147 461,159" /><polygon points="520,213 514,201 526,201" /></g><g stroke="var(--primary)" stroke-width="3"><line x1="197" y1="153" x2="245" y2="153" /><line x1="369" y1="153" x2="464" y2="153" /><line x1="520" y1="159" x2="520" y2="203" /></g><g fill="var(--ink)" text-anchor="middle" font-size="16"><text x="144" y="300">Droplets collide</text><text x="320" y="300">Droplets join</text><text x="520" y="300">A drop falls</text><text x="320" y="338" font-size="14">Droplet sizes not to scale</text></g></svg></div>
+        </section>
+        <section hidden inert data-refs="p2.0,p1.2">
+          <div class="slide-copy">
+            <small class="kicker"><span>08 / 10</span><span class="tag">EXAMPLE</span></small>
+            <h1 tabindex="-1">Mountain snow stores water until it melts</h1>
+            <p class="lead">Mountain snow acts like a bank for water. It stores water in winter and releases it as meltwater in spring. Some meltwater flows downhill into streams.</p>
+            <div class="states" role="group" aria-label="Two mountains compare snow stored in winter with meltwater flowing into a stream in spring."><button type="button" data-detail="Snow can collect on mountains instead of flowing straight downhill." aria-pressed="true">Winter snowfall</button><button type="button" data-detail="Think of the snowpack as a bank: it holds water for later." aria-pressed="false">Stored as snow</button><button type="button" data-detail="When snow melts, liquid water can flow downhill into streams." aria-pressed="false">Spring meltwater</button></div>
+            <output class="detail" aria-live="polite">Snow can collect on mountains instead of flowing straight downhill.</output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Mountain snow stores water across seasons</title><rect width="640" height="380" rx="22" fill="var(--bg)" /><g fill="var(--surface)"><rect x="42" y="73" width="247" height="240" rx="24" /><rect x="351" y="73" width="247" height="240" rx="24" /></g><g fill="var(--bg)" stroke="var(--accent)" stroke-width="2"><polygon points="77,243 163,130 253,243" /><polygon points="120,186 163,130 207,186 187,178 168,193 148,179" /></g><g fill="var(--bg)" stroke="var(--primary)" stroke-width="2"><polygon points="384,243 470,130 557,243" /><polygon points="450,156 470,130 491,158 476,153 466,164" /></g><path d="M473 170 Q506 184 493 200 Q479 217 524 239 L555 254 L549 264 L519 251 Q462 226 482 194 Q488 185 473 181 Z" fill="var(--primary)" /><line x1="301" y1="211" x2="329" y2="211" stroke="var(--ink)" stroke-width="2" /><polygon points="339,211 328,205 328,217" fill="var(--ink)" /><g fill="var(--ink)" font-size="17" text-anchor="middle"><text x="165" y="108">Winter</text><text x="475" y="108">Spring</text><text x="165" y="288">Water stored as snow</text><text x="475" y="288">Meltwater flows downhill</text></g></svg></div>
+        </section>
+        <section hidden inert data-refs="p1.1">
+          <div class="slide-copy">
+            <small class="kicker"><span>09 / 10</span><span class="tag">LAB</span></small>
+            <h1 tabindex="-1">What changes when the air gets warmer?</h1>
+            <p class="lead">Change the temperature and compare evaporation with a fixed reference. Wind and air dryness stay the same. Bar lengths show an illustrative comparison, not measured rates.</p>
+            <div class="states" role="group" aria-label="A temperature control compares illustrative evaporation rates with a fixed reference."><button type="button" data-detail="The selected condition shows slower evaporation than the fixed reference." aria-pressed="true">Cool</button><button type="button" data-detail="The two bars match because both temperatures are the same." aria-pressed="false">Reference temperature</button><button type="button" data-detail="The selected condition shows faster evaporation than the fixed reference." aria-pressed="false">Warm</button></div>
+            <div class="lab-bar"><input type="range" aria-label="Compare states" min="0" max="2" value="0"><button class="reset" type="button">Reset</button></div><output class="detail" aria-live="polite">The selected condition shows slower evaporation than the fixed reference.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><div class="slide-widget"><div><canvas width='640' height='360' role='img' aria-label='Illustrative comparison of evaporation at two temperatures'></canvas><label>Temperature <input type='range' min='0' max='2' step='1' value='1' aria-valuetext='Reference temperature'></label> <output aria-live='polite'>Reference temperature: same rate</output> <button type='button'>Reset</button></div><script>(() => { const root = document.currentScript.parentElement; const canvas = root.querySelector('canvas'); const input = root.querySelector('input'); const output = root.querySelector('output'); const ctx = canvas.getContext('2d'); const names = ['Cool', 'Reference temperature', 'Warm']; const comparisons = ['slower than reference', 'same rate', 'faster than reference']; function draw() { const w = canvas.width, h = canvas.height, i = Number(input.value); const style = getComputedStyle(root); const bg = style.getPropertyValue('--bg').trim() || '#F7FCFA'; const ink = style.getPropertyValue('--ink').trim() || '#112E27'; const primary = style.getPropertyValue('--primary').trim() || '#00674C'; const accent = style.getPropertyValue('--accent').trim() || '#663AA0'; const surface = style.getPropertyValue('--surface').trim() || '#DEF4EA'; function bar(x, y, width, height, color) { ctx.beginPath(); ctx.roundRect(x, y, width, height, 10); ctx.fillStyle = color; ctx.fill(); } ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h); ctx.fillStyle = ink; ctx.font = '700 20px sans-serif'; ctx.fillText('Evaporation rate: illustrative comparison', 40, h * 0.16); ctx.font = '17px sans-serif'; ctx.fillText('Selected: ' + names[i], 40, h * 0.32); ctx.fillText('Fixed reference', 40, h * 0.58); const track = w - 80; bar(40, h * 0.36, track, 30, surface); bar(40, h * 0.62, track, 30, surface); bar(40, h * 0.36, track * [0.28, 0.53, 0.78][i], 30, primary); bar(40, h * 0.62, track * 0.53, 30, accent); ctx.fillStyle = ink; ctx.fillText('Longer bar means faster evaporation', 40, h * 0.86); output.value = names[i] + ': ' + comparisons[i]; input.setAttribute('aria-valuetext', names[i]); canvas.setAttribute('aria-label', 'Illustrative evaporation rate. ' + output.value); } input.addEventListener('input', draw); root.querySelector('button').addEventListener('click', () => { input.value = '1'; draw(); }); window.addEventListener('ppt:slidechange', draw); draw(); })();</script></div></div>
+        </section>
+        <section hidden inert data-refs="p1.1,p2.1">
+          <div class="slide-copy">
+            <small class="kicker"><span>10 / 10</span><span class="tag">MASTERY</span></small>
+            <h1 tabindex="-1">Predict: Where does the dissolved salt go?</h1>
+            <p class="lead">The Sun warms seawater, and some of the water evaporates. What happens to the salt that was dissolved in that water? Make a prediction before reading the feedback.</p>
+            <div class="states" role="group" aria-label="Seawater warms and water vapour rises. Three choices ask what happens to the dissolved salt."><button type="button" data-detail="Not quite. The water becomes vapour, but the dissolved salt does not evaporate with it." aria-pressed="false">A. Into the vapour</button><button type="button" data-detail="Correct. Water leaves as vapour and the dissolved salt stays behind." aria-pressed="false">B. Stays in the sea</button><button type="button" data-detail="Not quite. Evaporation changes liquid water into gas. It does not make the salt disappear." aria-pressed="false">C. It disappears</button></div>
+            <output class="detail" aria-live="polite"></output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Prediction about salt during evaporation</title><rect width="640" height="380" rx="22" fill="var(--bg)" /><circle cx="177" cy="88" r="26" fill="var(--surface)" stroke="var(--primary)" stroke-width="2" /><g stroke="var(--primary)" stroke-width="2"><line x1="177" y1="48" x2="177" y2="36" /><line x1="137" y1="88" x2="125" y2="88" /><line x1="217" y1="88" x2="229" y2="88" /><line x1="177" y1="128" x2="177" y2="140" /></g><path d="M70 181 Q123 166 177 181 T286 181 L281 230 Q280 240 269 240 H87 Q76 240 75 230 Z" fill="var(--surface)" stroke="var(--primary)" stroke-width="2" /><line x1="267" y1="158" x2="267" y2="105" stroke="var(--primary)" stroke-width="3" stroke-dasharray="5 4" /><polygon points="267,93 261,105 273,105" fill="var(--primary)" /><g fill="var(--ink)" font-size="17"><text x="292" y="112">Water vapour rises</text><text x="177" y="217" text-anchor="middle">Seawater</text><text x="375" y="208" font-weight="700">Where does the salt go?</text></g><g fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><rect x="39" y="280" width="177" height="53" rx="15" /><rect x="231" y="280" width="177" height="53" rx="15" /><rect x="423" y="280" width="177" height="53" rx="15" /></g><g fill="var(--ink)" text-anchor="middle" font-size="16"><text x="127" y="313">A. Into the vapour</text><text x="319" y="313">B. Stays in the sea</text><text x="511" y="313">C. It disappears</text></g></svg></div>
+        </section>
+  <nav><span id="count" aria-live="polite"></span><button id="back" type="button">Back</button><button id="next" type="button">Next</button><button id="full" type="button">Fullscreen</button></nav>
+</main>
 <script>
-const slides=[...document.querySelectorAll('section')], $=s=>document.querySelector(s);
+const slides=[...document.querySelectorAll('main > section')], $=s=>document.querySelector(s);
+const dots=$('.dots');
+slides.forEach((_,i)=>{const el=document.createElement('i');dots.appendChild(el)});
+const dotEls=[...dots.children];
 let index=0;
 function go(i){
- index=Math.max(0,Math.min(i,slides.length-1));
- slides.forEach((s,j)=>{s.hidden=s.inert=j!==index});
- $('#back').disabled=!index;$('#next').disabled=index===slides.length-1;
- $('#count').textContent='Slide '+(index+1)+' / '+slides.length;
- slides[index].querySelector('h1').focus({preventScroll:true});
- scrollTo(0,0);
+  index=Math.max(0,Math.min(i,slides.length-1));
+  slides.forEach((s,j)=>{s.hidden=s.inert=j!==index});
+  dotEls.forEach((d,j)=>d.classList.toggle('on',j===index));
+  $('#back').disabled=!index;$('#next').disabled=index===slides.length-1;
+  $('#count').textContent='Slide '+(index+1)+' / '+slides.length;
+  slides[index].querySelector('h1').focus({preventScroll:true});
+  window.dispatchEvent(new CustomEvent('ppt:slidechange',{detail:{index}}));
+  scrollTo(0,0);
 }
 slides.forEach(s=>{
- const nodes=[...s.querySelectorAll('[data-detail]')], range=s.querySelector('input');
- function select(i){
-   nodes.forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));
-   s.querySelector('output').textContent=nodes[i].dataset.detail;
-   if(range)range.value=i;
- }
- nodes.forEach((n,i)=>n.onclick=()=>select(i));
- if(range){range.oninput=()=>select(+range.value);s.querySelector('.reset').onclick=()=>select(0)}
+  const nodes=[...s.querySelectorAll('div.states [data-detail]')], range=s.querySelector('.lab-bar input[type="range"]');
+  const out=s.querySelector('output.detail');
+  function select(i){
+    if(!nodes[i])return;
+    nodes.forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));
+    if(out)out.textContent=nodes[i].dataset.detail;
+    if(range)range.value=i;
+  }
+  nodes.forEach((n,i)=>n.onclick=()=>select(i));
+  if(range){
+    range.oninput=()=>select(+range.value);
+    const rst=s.querySelector('.lab-bar .reset');
+    if(rst)rst.onclick=()=>select(0);
+  }
 });
 $('#back').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 function ignore(e){
- return e.target.closest('button,input,output,a,select,textarea,[contenteditable]')||
-   e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!getSelection().isCollapsed;
+  return e.target.closest('button,input,output,a,select,textarea,[contenteditable],.slide-widget')||
+    e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!getSelection().isCollapsed;
 }
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&document.fullscreenElement){document.exitFullscreen();return}
- if(ignore(e))return;
- const positions={ArrowRight:index+1,PageDown:index+1,' ':index+1,ArrowLeft:index-1,PageUp:index-1,Home:0,End:slides.length-1};
- if(Object.hasOwn(positions,e.key)){e.preventDefault();go(positions[e.key])}
+  if(e.key==='Escape'&&document.fullscreenElement){document.exitFullscreen();return}
+  if(ignore(e))return;
+  const positions={ArrowRight:index+1,PageDown:index+1,' ':index+1,ArrowLeft:index-1,PageUp:index-1,Home:0,End:slides.length-1};
+  if(Object.hasOwn(positions,e.key)){e.preventDefault();go(positions[e.key])}
 });
 $('main').onclick=e=>{
- if(!ignore(e)&&!e.target.closest('nav,header,h1,p,small,div'))go(index+(e.clientX<innerWidth/2?-1:1));
+  if(!ignore(e)&&!e.target.closest('nav,header,h1,p,div.states,.slide-copy,.slide-visual'))go(index+(e.clientX<innerWidth/2?-1:1));
 };
 go(0);
 </script></html>

@@ -2,116 +2,224 @@
 <html lang="en"><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Clear Framework for Hybrid Work</title>
+<title>Hybrid Work Policy: Plan Your Week</title>
 <style>
 :root{--bg:#F7F4EB;--ink:#191B1C;--primary:#2049EF;--surface:#F0EBDD;--accent:#B3311F;--heading-font:Georgia,serif;--heading-weight:700;--radius:2px}
 *{box-sizing:border-box}
-body{margin:0;display:grid;place-items:center;background:#111824;color:var(--ink);font-family:system-ui,sans-serif;min-height:100dvh}
-main{container-type:inline-size;background:var(--bg);width:min(100vw,142.222dvh);aspect-ratio:64/45;display:flex;flex-direction:column;overflow-wrap:anywhere}
-header,nav,div,strong{display:flex;align-items:center;gap:1cqw}
-header,nav{padding:1.6cqw 5cqw;min-height:8cqw}
-strong{background:white;color:#102C4E;padding:.4em .7em;border-radius:8px;font-size:max(14px,1.45cqw)}
-img{width:2em}section{padding:1cqw 6cqw;flex:1;font-size:max(16px,2cqw)}
-h1{font:var(--heading-weight) 4.2cqw/1.08 var(--heading-font);margin:.25em 0;letter-spacing:-.025em}
-small{font-size:max(13px,1.3cqw);letter-spacing:.04em;color:var(--primary)}
-p{line-height:1.35;margin:.8em 0}div{margin:2cqw 0}
-button{cursor:pointer;font:bold max(15px,1.6cqw) system-ui;color:var(--primary);background:var(--surface);border:2px solid transparent;border-radius:var(--radius);padding:.65em 1em;min-height:44px}
-div button{flex:1;min-width:0;min-height:7cqw}
-button[aria-pressed=true],button:hover{border-color:var(--primary)}
-output{display:block;margin:1em 0;border-left:4px solid var(--accent);padding-left:1em;font-size:.88em}
-input{width:65%;accent-color:var(--primary)}nav{border-top:1px solid var(--surface)}
-#count{margin-right:auto}button:disabled{opacity:.55;cursor:default}
-@media(max-width:850px),(max-height:600px){
- main{width:100%;min-height:100dvh;aspect-ratio:auto}h1{font-size:clamp(28px,6vw,48px)}
- header,nav{padding:14px 4vw}nav{flex-wrap:wrap}div{flex-direction:column;gap:8px}
- div button{width:100%}div span{transform:rotate(90deg)}
+body{margin:0;display:grid;place-items:center;background:#0b1322;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100dvh;padding:0}
+main{container-type:inline-size;background:var(--bg);width:min(100vw,177.78dvh);max-height:100dvh;aspect-ratio:16/9;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+header,nav{display:flex;align-items:center;gap:1.2cqw;padding:1.1cqw 3.4cqw;flex:0 0 auto}
+header{border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);min-height:4.4cqw}
+strong.brand{display:inline-flex;align-items:center;gap:.55em;background:white;color:#102C4E;padding:.34em .72em;border-radius:8px;font-size:max(12px,1.15cqw);border:1px solid #d7e3f4;white-space:nowrap}
+strong.brand img{width:1.65em;height:auto;display:block}
+.deck-title{margin-left:auto;font-size:max(12px,1.15cqw);font-weight:600;color:color-mix(in srgb,var(--ink) 72%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52cqw}
+.dots{display:flex;align-items:center;gap:.38cqw;margin-left:.6cqw}
+.dots i{display:block;width:.6cqw;height:.6cqw;border-radius:99px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:width .2s ease,background .2s ease}
+.dots i.on{width:1.7cqw;background:var(--primary)}
+section{flex:1 1 auto;min-height:0;padding:1.8cqw 3.4cqw 1.4cqw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.4cqw;align-items:center;overflow:hidden}
+section[hidden]{display:none}
+.slide-copy{display:flex;flex-direction:column;gap:.85cqw;min-width:0;max-height:100%;overflow-y:auto}
+.kicker{font-size:max(11px,1.02cqw);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);display:flex;align-items:center;gap:.6em}
+.kicker .tag{background:var(--surface);padding:.22em .62em;border-radius:99px;border:1px solid color-mix(in srgb,var(--primary) 28%,transparent)}
+h1{font:var(--heading-weight) clamp(22px,2.75cqw,40px)/1.12 var(--heading-font);margin:0;letter-spacing:-.025em;color:var(--ink)}
+h1:focus{outline:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+p.lead{font-size:max(14px,1.34cqw);line-height:1.42;margin:0;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+div.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65cqw;margin:.2cqw 0}
+div.states.flow{display:flex;align-items:center;gap:.45cqw}
+div.states.flow button{flex:1;min-width:0}
+div.states.flow span.sep{color:var(--primary);font-weight:700;font-size:1.2cqw;flex:0 0 auto}
+button{cursor:pointer;font:600 max(13px,1.15cqw) system-ui,sans-serif;color:var(--primary);background:var(--surface);border:2px solid color-mix(in srgb,var(--primary) 16%,transparent);border-radius:var(--radius);padding:.55em .8em;min-height:40px;text-align:center;transition:border-color .15s ease,transform .1s ease}
+button[aria-pressed=true],button:hover:not(:disabled){border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface))}
+button[aria-pressed=true]{color:var(--ink);box-shadow:0 2px 10px color-mix(in srgb,var(--primary) 18%,transparent)}
+output.detail{display:block;margin:.1cqw 0;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--surface) 60%,transparent);padding:.65cqw .95cqw;border-radius:0 var(--radius) var(--radius) 0;font-size:max(13px,1.16cqw);line-height:1.38;color:var(--ink);min-height:2.8em}
+.lab-bar{display:flex;align-items:center;gap:.8cqw;margin-top:.2cqw}
+.lab-bar input[type=range]{flex:1;accent-color:var(--primary);cursor:pointer}
+.cite{font-size:max(11px,.96cqw);color:color-mix(in srgb,var(--ink) 56%,transparent);margin-top:.2cqw}
+.slide-visual{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--primary) 22%,transparent);border-radius:calc(var(--radius) + 4px);padding:1.1cqw;display:flex;flex-direction:column;justify-content:center;align-items:stretch;height:100%;max-height:100%;min-width:0;overflow:hidden;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--bg) 50%,transparent)}
+.slide-visual svg{width:100%;height:auto;max-height:100%;display:block;border-radius:calc(var(--radius) - 2px)}
+.slide-widget{display:flex;flex-direction:column;gap:.65cqw;width:100%;height:100%;justify-content:center}
+.slide-widget canvas{width:100%;height:auto;max-height:66%;display:block;border-radius:var(--radius);background:#0f172a}
+.slide-widget .w-ctl,.slide-widget>div{display:flex;flex-wrap:wrap;align-items:center;gap:.55cqw;font-size:max(12px,1.05cqw)}
+.slide-widget input[type=range]{accent-color:var(--primary);min-width:110px}
+.slide-widget output{font-weight:600;color:var(--primary)}
+.slide-widget button{padding:.38em .72em;min-height:34px;font-size:max(12px,1.02cqw)}
+nav{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);min-height:4.2cqw}
+#count{margin-right:auto;font-size:max(12px,1.12cqw);font-weight:600;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+button:disabled{opacity:.48;cursor:default}
+@media(max-width:850px),(max-height:540px){
+  body{padding:0;display:block}
+  main{width:100%;min-height:100dvh;max-height:none;aspect-ratio:auto;overflow:visible}
+  header,nav{padding:12px 4vw}
+  section{grid-template-columns:1fr;gap:14px;padding:14px 4vw;overflow:visible}
+  h1{font-size:clamp(22px,6vw,34px)}
+  div.states,div.states.flow{display:flex;flex-direction:column;gap:8px}
+  div.states.flow span.sep{transform:rotate(90deg)}
+  .deck-title,.dots{display:none}
+  nav{flex-wrap:wrap;gap:8px}
 }
 </style>
-<main><header><strong><img src="data:image/png;base64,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" alt="">Got !T · unfoldialab.com</strong></header>
-        <section >
-          <small>01 / 6 · HERO</small>
-          <h1 tabindex="-1">Set clear rules for where and how work happens</h1>
-          <p>This sample policy balances flexible work with reachability, team coordination and data safety.</p>
-          <div role="group" aria-label="Policy overview: flexibility, coordination and safe work."><button data-detail="Define when staff may work from home and what is expected." aria-pressed="true">01 · Decision</button><button data-detail="Hybrid work policy, organized around clear expectations." aria-pressed="false">Figure 1</button><button data-detail="A sample policy for trying Smart Notes." aria-pressed="false">Caption</button></div>
-          <output aria-live="polite">Define when staff may work from home and what is expected.</output>
-          <small>p1.0 · p7.0</small>
+<main>
+  <header><strong class="brand"><img src="data:image/png;base64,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" alt="">Got !T · unfoldialab.com</strong><span class="deck-title">Hybrid Work Policy: Plan Your Week</span><span class="dots" aria-hidden="true"></span></header>
+  
+        <section  data-refs="p3.0,p13.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>01 / 10</span><span class="tag">HERO</span></small>
+            <h1 tabindex="-1">Plan your week around two office anchor days</h1>
+            <p class="lead">Your team lead sets two office days each week. On the other three days, you can work from home or from the office. Check your team’s anchor days before making plans.</p>
+            <div class="states" role="group" aria-label="Five tiles group the week into two required office days and three days with a choice of workplace."><button type="button" data-detail="Everyone on the team comes to the office on these days." aria-pressed="true">2 anchor days</button><button type="button" data-detail="Choose home or office on the other three days." aria-pressed="false">3 flexible days</button><button type="button" data-detail="Check the team calendar or ask your team lead which days are fixed." aria-pressed="false">Start with your team</button></div>
+            <output class="detail" aria-live="polite">Everyone on the team comes to the office on these days.</output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 1. The weekly split</title><rect width="640" height="380" fill="var(--bg)" /><g fill="var(--ink)" font-size="18"><text x="40" y="52">01  /  The weekly split</text><text x="46" y="121">2 office anchor days</text><text x="310" y="121">3 home or office days</text></g><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><g fill="var(--surface)" stroke-width="3"><rect x="46" y="153" width="75" height="96" rx="8" stroke="var(--primary)" /><rect x="137" y="153" width="75" height="96" rx="8" stroke="var(--primary)" /><rect x="310" y="153" width="75" height="96" rx="8" stroke="var(--accent)" /><rect x="401" y="153" width="75" height="96" rx="8" stroke="var(--accent)" /><rect x="492" y="153" width="75" height="96" rx="8" stroke="var(--accent)" /></g><path d="M230 201H287 M279 194L287 201L279 208" stroke="var(--primary)" fill="var(--bg)" stroke-width="2" /><text x="40" y="327" font-size="16" fill="var(--ink)">Day counts only. Your team lead chooses the actual anchor days.</text></svg></div>
         </section>
-        <section hidden inert>
-          <small>02 / 6 · CONTEXT</small>
-          <h1 tabindex="-1">Eligibility starts after three months</h1>
-          <p>The policy covers permanent and fixed-term employees after their first three months. Travel-desk staff agree a schedule with their team lead so desks remain staffed.</p>
-          <div role="group" aria-label="Eligibility follows three months; travel-desk schedules need team agreement."><button data-detail="The policy does not yet cover an employee&#x27;s first three months." aria-pressed="true">01 · First months</button><button data-detail="Permanent and fixed-term employees are covered after that." aria-pressed="false">02 · Eligible</button><button data-detail="Agree a schedule with the team lead to keep desks staffed." aria-pressed="false">03 · Travel desks</button></div>
-          <output aria-live="polite">The policy does not yet cover an employee&#x27;s first three months.</output>
-          <small>p10.0</small>
+        <section hidden inert data-refs="p10.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>02 / 10</span><span class="tag">CONTEXT</span></small>
+            <h1 tabindex="-1">Check whether the standard schedule applies to you</h1>
+            <p class="lead">The policy covers permanent and fixed-term employees after their first three months. Customer-facing travel desk staff agree a schedule with their team lead to keep desks staffed during opening hours.</p>
+            <div class="states" role="group" aria-label="A coverage timeline leads to a scheduling check for customer-facing travel desk roles."><button type="button" data-detail="The policy covers both permanent and fixed-term employees." aria-pressed="true">Employment type</button><button type="button" data-detail="Coverage starts after the first three months." aria-pressed="false">First 3 months</button><button type="button" data-detail="If you serve customers at a travel desk, agree a schedule that keeps it staffed during opening hours." aria-pressed="false">Travel desk schedule</button></div>
+            <output class="detail" aria-live="polite">The policy covers both permanent and fixed-term employees.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 2. Coverage and desk staffing</title><rect width="640" height="380" fill="var(--bg)" /><text x="40" y="52" fill="var(--ink)" font-size="18">02  /  Coverage and desk staffing</text><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><rect x="40" y="111" width="222" height="90" rx="8" fill="var(--surface)" /><rect x="378" y="111" width="222" height="90" rx="8" fill="var(--surface)" /><path d="M277 155H362 M353 147L362 155L353 163" fill="var(--bg)" stroke="var(--primary)" stroke-width="3" /><rect x="40" y="248" width="560" height="54" rx="8" fill="var(--surface)" stroke="var(--accent)" /><g fill="var(--ink)" font-size="16"><text x="58" y="146">First 3 months</text><text x="58" y="173">Coverage has not started</text><text x="397" y="146">After 3 months</text><text x="397" y="173">Policy applies</text><text x="58" y="281">Customer-facing travel desk? Agree a schedule with your lead.</text><text x="40" y="338">Keep travel desks staffed throughout opening hours.</text></g></svg></div>
         </section>
-        <section hidden inert>
-          <small>03 / 6 · DIAGRAM</small>
-          <h1 tabindex="-1">Two anchor days coordinate the team</h1>
-          <p>Teams attend the office together on two days each week. The team lead chooses those days and shares them at least two weeks before a change.</p>
-          <div role="group" aria-label="Team lead sets two office days, gives notice of changes, then staff choose where to work on other days."><button data-detail="The team lead chooses two weekly office anchor days." aria-pressed="true">01 · Set days</button><span aria-hidden="true">→</span><button data-detail="Share changed anchor days at least two weeks ahead." aria-pressed="false">02 · Give notice</button><span aria-hidden="true">→</span><button data-detail="On the other three days, work from home or the office." aria-pressed="false">03 · Other days</button></div>
-          <output aria-live="polite">The team lead chooses two weekly office anchor days.</output>
-          <small>p13.0</small>
+        <section hidden inert data-refs="p13.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>03 / 10</span><span class="tag">DIAGRAM</span></small>
+            <h1 tabindex="-1">Anchor-day changes come with at least two weeks’ notice</h1>
+            <p class="lead">Your team lead chooses the anchor days and shares changes at least two weeks before they take effect. When the new pattern starts, choose home or office on the remaining three days.</p>
+            <div class="states flow" role="group" aria-label="Three connected boxes show the lead choosing days, giving at least two weeks’ notice, and starting the new pattern."><button type="button" data-detail="The team lead selects the two days when everyone comes to the office." aria-pressed="true">Lead chooses days</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="The lead tells the team at least two weeks before the new anchor days take effect." aria-pressed="false">Lead shares the change</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="Come in on the new anchor days; pick home or office on the other three." aria-pressed="false">Team follows new days</button></div>
+            <output class="detail" aria-live="polite">The team lead selects the two days when everyone comes to the office.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 3. How anchor days change</title><rect width="640" height="380" fill="var(--bg)" /><text x="40" y="52" fill="var(--ink)" font-size="18">03  /  How anchor days change</text><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><g fill="var(--surface)" stroke="var(--primary)"><rect x="32" y="135" width="158" height="91" rx="8" /><rect x="241" y="135" width="158" height="91" rx="8" /><rect x="450" y="135" width="158" height="91" rx="8" /></g><path d="M199 180H231 M223 173L231 180L223 187 M408 180H440 M432 173L440 180L432 187" fill="var(--bg)" stroke="var(--primary)" stroke-width="2" /><g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="111" y="172">Lead chooses</text><text x="111" y="199">2 anchor days</text><text x="320" y="172">Lead gives notice</text><text x="320" y="199">At least 2 weeks</text><text x="529" y="172">Team switches</text><text x="529" y="199">New days begin</text></g><text x="40" y="310" fill="var(--ink)" font-size="16">The other 3 days still offer a choice of workplace.</text></svg></div>
         </section>
-        <section hidden inert>
-          <small>04 / 6 · EXAMPLE</small>
-          <h1 tabindex="-1">Remote work still requires secure connections</h1>
-          <p>Use company devices and the company VPN for every connection outside the office. Lock your screen when stepping away and report a lost or stolen device to IT within two hours.</p>
-          <div role="group" aria-label="Secure remote work with company devices, VPN use and prompt incident reporting."><button data-detail="Use company devices for company work." aria-pressed="true">01 · Device</button><button data-detail="Use the company VPN outside the office." aria-pressed="false">02 · Connection</button><button data-detail="Report a lost or stolen device to IT within two hours." aria-pressed="false">03 · Incident</button></div>
-          <output aria-live="polite">Use company devices for company work.</output>
-          <small>p22.0</small>
+        <section hidden inert data-refs="p16.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>04 / 10</span><span class="tag">EXAMPLE</span></small>
+            <h1 tabindex="-1">Be reachable from 10:00 to 15:00</h1>
+            <p class="lead">During core hours every working day, stay reachable by chat and phone and reply within one hour. Outside core hours, plan around your contracted hours. Show your status accurately, including breaks longer than 30 minutes.</p>
+            <div class="states" role="group" aria-label="A timeline highlights the core window from 10:00 to 15:00 between flexible scheduling periods."><button type="button" data-detail="The same core hours apply on every working day." aria-pressed="true">10:00 to 15:00</button><button type="button" data-detail="Stay reachable by both chat and phone during core hours." aria-pressed="false">Reply within 1 hour</button><button type="button" data-detail="Keep your status accurate and show breaks longer than 30 minutes." aria-pressed="false">Calendar status</button></div>
+            <output class="detail" aria-live="polite">The same core hours apply on every working day.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 4. Daily availability</title><rect width="640" height="380" fill="var(--bg)" /><text x="40" y="52" fill="var(--ink)" font-size="18">04  /  Daily availability</text><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><rect x="64" y="155" width="510" height="38" rx="6" fill="var(--surface)" stroke="var(--accent)" /><rect x="179" y="155" width="277" height="38" fill="var(--primary)" /><path d="M179 148V124 M456 148V124 M320 202V230 M313 222L320 230L327 222" fill="var(--bg)" stroke="var(--primary)" stroke-width="2" /><g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="179" y="111">10:00</text><text x="456" y="111">15:00</text><text x="320" y="259">Chat and phone: reply within 1 hour</text><text x="320" y="326">Outside the window, work your contracted hours.</text></g></svg></div>
         </section>
-        <section hidden inert>
-          <small>05 / 6 · LAB</small>
-          <h1 tabindex="-1">The allowance changes at two home-work days</h1>
-          <p>Illustrative comparison: change only the number of home-work days per week. The policy sets a €30 monthly allowance at two or more days; internet and electricity are included.</p>
-          <div role="group" aria-label="Illustrative comparison: one home day is below the threshold; two or three qualify for €30 monthly."><button data-detail="Below the two-day threshold; no allowance is specified." aria-pressed="true">01 · One day</button><button data-detail="Threshold met; €30 per month with salary." aria-pressed="false">02 · Two days</button><button data-detail="Threshold met; still €30 per month." aria-pressed="false">03 · Three days</button></div>
-          <input type="range" aria-label="Compare states" min="0" max="2" value="0"><button class="reset">Reset</button><output aria-live="polite">Below the two-day threshold; no allowance is specified.</output>
-          <small>p19.0</small>
+        <section hidden inert data-refs="p13.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>05 / 10</span><span class="tag">DIAGRAM</span></small>
+            <h1 tabindex="-1">Get written HR approval before working abroad</h1>
+            <p class="lead">Every trip needs advance written HR approval for tax and insurance reasons. Working abroad is capped at 10 working days per year, even if the planned days fall on flexible workdays.</p>
+            <div class="states flow" role="group" aria-label="The travel check goes from counting working days to getting written HR approval before working abroad."><button type="button" data-detail="Check whether the trip would take you over 10 working days abroad this year." aria-pressed="true">Count working days</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="Get written approval from HR before every trip, even if you are below the cap." aria-pressed="false">Request approval</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="Work abroad only with approval and without exceeding 10 working days per year." aria-pressed="false">Work within the cap</button></div>
+            <output class="detail" aria-live="polite">Check whether the trip would take you over 10 working days abroad this year.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 5. Before working abroad</title><rect width="640" height="380" fill="var(--bg)" /><text x="40" y="52" fill="var(--ink)" font-size="18">05  /  Before working abroad</text><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><g fill="var(--surface)" stroke-width="2"><rect x="32" y="135" width="158" height="95" rx="8" stroke="var(--accent)" /><rect x="241" y="135" width="158" height="95" rx="8" stroke="var(--primary)" /><rect x="450" y="135" width="158" height="95" rx="8" stroke="var(--primary)" /></g><path d="M199 182H231 M223 175L231 182L223 189 M408 182H440 M432 175L440 182L432 189" fill="var(--bg)" stroke="var(--primary)" stroke-width="2" /><g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="111" y="172">Count days</text><text x="111" y="201">10 workdays/year max</text><text x="320" y="172">Ask HR</text><text x="320" y="201">Written approval</text><text x="529" y="172">Work abroad</text><text x="529" y="201">Within the cap</text></g><text x="40" y="311" fill="var(--ink)" font-size="16">The cap and advance approval both apply.</text></svg></div>
         </section>
-        <section hidden inert>
-          <small>06 / 6 · MASTERY</small>
-          <h1 tabindex="-1">Predict who qualifies for the allowance</h1>
-          <p>An employee works from home two days a week. What monthly home-office allowance does the policy specify?</p>
-          <div role="group" aria-label="Choose the allowance for two home-work days; the policy answer is €30 monthly."><button data-detail="Not correct: two home-work days meet the policy threshold." aria-pressed="false">A · €0</button><button data-detail="Correct: at least two home-work days qualify for €30 a month with salary." aria-pressed="false">B · €30</button><button data-detail="Not correct: the stated allowance is €30 per month, not per home-work day." aria-pressed="false">C · €60</button></div>
-          <output aria-live="polite"></output>
-          <small>p19.0</small>
+        <section hidden inert data-refs="p19.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>06 / 10</span><span class="tag">EXAMPLE</span></small>
+            <h1 tabindex="-1">The company provides basic home-office equipment</h1>
+            <p class="lead">Use the company laptop and headset. If you need a larger display at home, you can request one external monitor.</p>
+            <div class="states" role="group" aria-label="A laptop and headset are shown as provided, with one external monitor available on request."><button type="button" data-detail="The company provides a laptop." aria-pressed="true">Laptop</button><button type="button" data-detail="The company provides a headset." aria-pressed="false">Headset</button><button type="button" data-detail="Request one external monitor if you need it for home use." aria-pressed="false">1 external monitor</button></div>
+            <output class="detail" aria-live="polite">The company provides a laptop.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 6. Home-office equipment</title><rect width="640" height="380" fill="var(--bg)" /><text x="40" y="52" fill="var(--ink)" font-size="18">06  /  Home-office equipment</text><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><rect x="40" y="101" width="348" height="181" rx="8" fill="var(--surface)" /><rect x="420" y="101" width="180" height="181" rx="8" fill="var(--surface)" stroke="var(--accent)" /><g fill="var(--bg)" stroke="var(--primary)" stroke-width="3"><rect x="79" y="156" width="95" height="52" rx="4" /><path d="M79 208L68 220H185L174 208" /><path d="M255 197V181A31 31 0 0 1 317 181V197" /><rect x="251" y="184" width="13" height="26" rx="4" /><rect x="308" y="184" width="13" height="26" rx="4" /><rect x="465" y="151" width="90" height="58" rx="4" /><path d="M510 210V226 M489 226H531" /></g><g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="214" y="131">Provided</text><text x="510" y="131">On request</text><text x="126" y="253">Laptop</text><text x="286" y="253">Headset</text><text x="510" y="253">1 external monitor</text><text x="320" y="330">Request a monitor if you need one for home use.</text></g></svg></div>
         </section>
-<nav><span id="count" aria-live="polite"></span><button id="back">Back</button><button id="next">Next</button><button id="full">Fullscreen</button></nav></main>
+        <section hidden inert data-refs="p7.0,p22.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>07 / 10</span><span class="tag">EXAMPLE</span></small>
+            <h1 tabindex="-1">Protect company and customer data wherever you work</h1>
+            <p class="lead">Use only company devices for work and lock your screen when you step away. Use the company VPN for every connection outside the office. Report a lost or stolen device to IT within two hours.</p>
+            <div class="states" role="group" aria-label="Device, connection and incident cards highlight screen locking, offsite VPN use and the two-hour reporting limit."><button type="button" data-detail="Use company devices only. Lock your screen whenever you step away." aria-pressed="true">Device and screen</button><button type="button" data-detail="Use the company VPN outside the office. Never work on customer data in public where others can see your screen." aria-pressed="false">Connection and privacy</button><button type="button" data-detail="Report a lost or stolen device to IT within two hours." aria-pressed="false">Loss or theft</button></div>
+            <output class="detail" aria-live="polite">Use company devices only. Lock your screen whenever you step away.</output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 7. Data protection away from your desk</title><rect width="640" height="380" fill="var(--bg)" /><text x="40" y="52" fill="var(--ink)" font-size="18">07  /  Data protection away from your desk</text><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><g fill="var(--surface)"><rect x="34" y="110" width="173" height="165" rx="8" /><rect x="233" y="110" width="173" height="165" rx="8" /><rect x="432" y="110" width="173" height="165" rx="8" stroke="var(--accent)" /></g><g fill="var(--bg)" stroke="var(--primary)" stroke-width="3"><path d="M109 165V153A12 12 0 0 1 133 153V165" /><rect x="101" y="165" width="40" height="25" rx="4" /><path d="M290 167H347 M338 160L347 167L338 174" /><circle cx="519" cy="166" r="24" /><path d="M519 151V166L531 175" /></g><g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="121" y="224">Lock your screen</text><text x="320" y="224">Use VPN offsite</text><text x="519" y="224">Report loss or theft</text><text x="519" y="248">To IT within 2 hours</text><text x="320" y="326">Keep customer data out of public view.</text></g></svg></div>
+        </section>
+        <section hidden inert data-refs="p25.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>08 / 10</span><span class="tag">DIAGRAM</span></small>
+            <h1 tabindex="-1">If hybrid work isn’t working, talk to your team lead</h1>
+            <p class="lead">Your lead may ask you to spend more days in the office for up to three months, for example during training or after repeated missed deadlines. The lead must explain the change in writing.</p>
+            <div class="states flow" role="group" aria-label="A conversation can lead to a written request for extra office days lasting up to three months."><button type="button" data-detail="Raise problems with your hybrid schedule with your team lead first." aria-pressed="true">Talk to your lead</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="Your lead may ask for extra office days, for example during training or after repeated missed deadlines." aria-pressed="false">Lead considers a change</button><span class="sep" aria-hidden="true">&#8594;</span><button type="button" data-detail="Any request for extra office days must be explained in writing and can last up to three months." aria-pressed="false">Get it in writing</button></div>
+            <output class="detail" aria-live="polite">Raise problems with your hybrid schedule with your team lead first.</output>
+            <small class="cite">Grounded in source (1 passage)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 8. When the usual pattern is not working</title><rect width="640" height="380" fill="var(--bg)" /><text x="40" y="52" fill="var(--ink)" font-size="18">08  /  When the usual pattern is not working</text><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><g fill="var(--surface)" stroke-width="2"><rect x="32" y="135" width="158" height="92" rx="8" stroke="var(--primary)" /><rect x="241" y="135" width="158" height="92" rx="8" stroke="var(--primary)" /><rect x="450" y="135" width="158" height="92" rx="8" stroke="var(--accent)" /></g><path d="M199 181H231 M223 174L231 181L223 188 M408 181H440 M432 174L440 181L432 188" stroke="var(--primary)" stroke-width="2" fill="var(--bg)" /><g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="111" y="173">Talk to your lead</text><text x="111" y="200">Raise the issue</text><text x="320" y="173">Possible change</text><text x="320" y="200">Extra office days</text><text x="529" y="173">Written explanation</text><text x="529" y="200">Up to 3 months</text><text x="320" y="312">Extra office days are possible, not automatic.</text></g></svg></div>
+        </section>
+        <section hidden inert data-refs="p13.0,p19.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>09 / 10</span><span class="tag">LAB</span></small>
+            <h1 tabindex="-1">The home-office allowance starts at two days a week</h1>
+            <p class="lead">Change the number of days worked at home in this illustrative week. Staff who work from home at least two days a week receive €30 a month with salary. Home internet and electricity are not paid separately.</p>
+            <div class="states" role="group" aria-label="A slider compares one, two and three home days per week; the allowance is €30 per month from two days onward."><button type="button" data-detail="Illustrative: below the threshold, so no monthly home-office allowance." aria-pressed="true">1 home day/week</button><button type="button" data-detail="Illustrative: meets the threshold, so €30/month with salary." aria-pressed="false">2 home days/week</button><button type="button" data-detail="Illustrative: still €30/month. Home internet and electricity are covered by the same allowance." aria-pressed="false">3 home days/week</button></div>
+            <div class="lab-bar"><input type="range" aria-label="Compare states" min="0" max="2" value="0"><button class="reset" type="button">Reset</button></div><output class="detail" aria-live="polite">Illustrative: below the threshold, so no monthly home-office allowance.</output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><div class="slide-widget"><div><canvas width='640' height='360' aria-label='Figure 9. Monthly allowance by weekly home days'>Monthly allowance is €30 when you work from home at least twice a week.</canvas><label>Illustrative home days per week <input type='range' min='1' max='3' value='1' step='1'></label> <output aria-live='polite'></output> <button type='button'>Reset</button></div><script>(() => { const root = document.currentScript.parentElement; const canvas = root.querySelector('canvas'); const slider = root.querySelector('input'); const out = root.querySelector('output'); const ctx = canvas.getContext('2d'); function draw() { const w = canvas.width, h = canvas.height; const n = Number(slider.value); const theme = getComputedStyle(root); const color = name => theme.getPropertyValue('--' + name).trim(); const txt = (s,x,y,size=16) => {ctx.fillStyle=color('ink');ctx.font=size+'px sans-serif';ctx.fillText(s,x,y);}; ctx.fillStyle=color('bg'); ctx.fillRect(0,0,w,h); txt('09  /  Monthly allowance by weekly home days',40,48,18); ctx.strokeStyle=color('ink'); ctx.beginPath();ctx.moveTo(40,68);ctx.lineTo(w-40,68);ctx.stroke(); const cards = [1,2,3]; cards.forEach((d,i)=>{const x=40+i*190; ctx.fillStyle=color('surface');ctx.fillRect(x,115,180,140);ctx.strokeStyle=color(d===1?'accent':'primary');ctx.lineWidth=d===n?4:1;ctx.strokeRect(x,115,180,140);txt(d+' home '+(d===1?'day':'days')+'/week',x+12,148);txt(d===1?'No allowance':'€30 per month',x+12,193,20);if(d===n)txt('Selected',x+12,233);}); txt('Illustrative week. The allowance is paid monthly with salary.',40,h-38); out.textContent=n+' home '+(n===1?'day: no allowance':'days: €30 per month'); } slider.addEventListener('input',draw); root.querySelector('button').addEventListener('click',()=>{slider.value='1';draw();}); window.addEventListener('ppt:slidechange',draw); draw(); })();</script></div></div>
+        </section>
+        <section hidden inert data-refs="p13.0,p28.0">
+          <div class="slide-copy">
+            <small class="kicker"><span>10 / 10</span><span class="tag">MASTERY</span></small>
+            <h1 tabindex="-1">Check your plan before you work abroad</h1>
+            <p class="lead">You’ve worked abroad for 8 working days this year. You want to work abroad for 2 more on flexible days, but don’t yet have written HR approval. What should you do before the trip?</p>
+            <div class="states" role="group" aria-label="An illustrative trip reaches 10 working days abroad; a second check shows that written HR approval is still needed."><button type="button" data-detail="Not quite. Flexible days let you choose home or office, but working abroad still requires advance written HR approval." aria-pressed="false">A. Go without asking</button><button type="button" data-detail="Correct. The trip would reach 10 working days, not exceed the cap. Get advance written HR approval before working abroad." aria-pressed="false">B. Get HR approval first</button><button type="button" data-detail="Not quite. The cap is 10 working days per year, so the trip is within it if HR approves it in writing beforehand." aria-pressed="false">C. Rule out the trip</button></div>
+            <output class="detail" aria-live="polite"></output>
+            <small class="cite">Grounded in source (2 passages)</small>
+          </div>
+          <div class="slide-visual"><svg viewBox="0 0 640 380" role="img"><title>Figure 10. Two checks before an international trip</title><rect width="640" height="380" fill="var(--bg)" /><text x="40" y="52" fill="var(--ink)" font-size="18">10  /  Illustrative trip: two checks</text><line x1="40" y1="71" x2="600" y2="71" stroke="var(--ink)" /><rect x="40" y="110" width="560" height="122" rx="8" fill="var(--surface)" /><rect x="66" y="149" width="400" height="27" fill="var(--primary)" /><rect x="466" y="149" width="100" height="27" fill="var(--accent)" /><g fill="var(--ink)" font-size="16"><text x="66" y="203">8 working days used</text><text x="467" y="203">2 planned</text><text x="66" y="136">Annual cap: 10 working days</text></g><path d="M320 242V271 M313 263L320 271L327 263" stroke="var(--primary)" stroke-width="2" fill="var(--bg)" /><text x="320" y="302" text-anchor="middle" fill="var(--ink)" font-size="17">What approval do you need before you go?</text><text x="40" y="347" fill="var(--ink)" font-size="15">Policy questions? Contact hr@northwind.example.</text></svg></div>
+        </section>
+  <nav><span id="count" aria-live="polite"></span><button id="back" type="button">Back</button><button id="next" type="button">Next</button><button id="full" type="button">Fullscreen</button></nav>
+</main>
 <script>
-const slides=[...document.querySelectorAll('section')], $=s=>document.querySelector(s);
+const slides=[...document.querySelectorAll('main > section')], $=s=>document.querySelector(s);
+const dots=$('.dots');
+slides.forEach((_,i)=>{const el=document.createElement('i');dots.appendChild(el)});
+const dotEls=[...dots.children];
 let index=0;
 function go(i){
- index=Math.max(0,Math.min(i,slides.length-1));
- slides.forEach((s,j)=>{s.hidden=s.inert=j!==index});
- $('#back').disabled=!index;$('#next').disabled=index===slides.length-1;
- $('#count').textContent='Slide '+(index+1)+' / '+slides.length;
- slides[index].querySelector('h1').focus({preventScroll:true});
- scrollTo(0,0);
+  index=Math.max(0,Math.min(i,slides.length-1));
+  slides.forEach((s,j)=>{s.hidden=s.inert=j!==index});
+  dotEls.forEach((d,j)=>d.classList.toggle('on',j===index));
+  $('#back').disabled=!index;$('#next').disabled=index===slides.length-1;
+  $('#count').textContent='Slide '+(index+1)+' / '+slides.length;
+  slides[index].querySelector('h1').focus({preventScroll:true});
+  window.dispatchEvent(new CustomEvent('ppt:slidechange',{detail:{index}}));
+  scrollTo(0,0);
 }
 slides.forEach(s=>{
- const nodes=[...s.querySelectorAll('[data-detail]')], range=s.querySelector('input');
- function select(i){
-   nodes.forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));
-   s.querySelector('output').textContent=nodes[i].dataset.detail;
-   if(range)range.value=i;
- }
- nodes.forEach((n,i)=>n.onclick=()=>select(i));
- if(range){range.oninput=()=>select(+range.value);s.querySelector('.reset').onclick=()=>select(0)}
+  const nodes=[...s.querySelectorAll('div.states [data-detail]')], range=s.querySelector('.lab-bar input[type="range"]');
+  const out=s.querySelector('output.detail');
+  function select(i){
+    if(!nodes[i])return;
+    nodes.forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));
+    if(out)out.textContent=nodes[i].dataset.detail;
+    if(range)range.value=i;
+  }
+  nodes.forEach((n,i)=>n.onclick=()=>select(i));
+  if(range){
+    range.oninput=()=>select(+range.value);
+    const rst=s.querySelector('.lab-bar .reset');
+    if(rst)rst.onclick=()=>select(0);
+  }
 });
 $('#back').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 function ignore(e){
- return e.target.closest('button,input,output,a,select,textarea,[contenteditable]')||
-   e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!getSelection().isCollapsed;
+  return e.target.closest('button,input,output,a,select,textarea,[contenteditable],.slide-widget')||
+    e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!getSelection().isCollapsed;
 }
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&document.fullscreenElement){document.exitFullscreen();return}
- if(ignore(e))return;
- const positions={ArrowRight:index+1,PageDown:index+1,' ':index+1,ArrowLeft:index-1,PageUp:index-1,Home:0,End:slides.length-1};
- if(Object.hasOwn(positions,e.key)){e.preventDefault();go(positions[e.key])}
+  if(e.key==='Escape'&&document.fullscreenElement){document.exitFullscreen();return}
+  if(ignore(e))return;
+  const positions={ArrowRight:index+1,PageDown:index+1,' ':index+1,ArrowLeft:index-1,PageUp:index-1,Home:0,End:slides.length-1};
+  if(Object.hasOwn(positions,e.key)){e.preventDefault();go(positions[e.key])}
 });
 $('main').onclick=e=>{
- if(!ignore(e)&&!e.target.closest('nav,header,h1,p,small,div'))go(index+(e.clientX<innerWidth/2?-1:1));
+  if(!ignore(e)&&!e.target.closest('nav,header,h1,p,div.states,.slide-copy,.slide-visual'))go(index+(e.clientX<innerWidth/2?-1:1));
 };
 go(0);
 </script></html>
