@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="robots" content="noindex, nofollow" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -21,7 +20,7 @@
   }
 }
 </script>
-<title>ROOFTOP ESCAPE · Outbreak at Seowon High</title>
+<title>NIGHTFALL: ESCAPE · Co-op Survival Horror</title>
 <meta name="description" content="Co-op survival horror anthology. Runs in the browser.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <script type="importmap">
@@ -49,6 +48,13 @@ if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
 #pause .actions button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1 0 auto;margin:0;padding:11px 14px;font-size:14px;letter-spacing:1px}
 #pause kbd{font:700 15px monospace;color:var(--amber);background:#09090b;border:1px solid #584e40;border-radius:4px;padding:3px 6px}
 #btnQuit kbd{color:#ff8982;border-color:#653631}
+</style>
+<style>
+body[data-map="jiangshi"] #goals{width:min(820px,94vw);min-width:0;padding:20px;max-height:86vh}
+body[data-map="jiangshi"] #goals .q{font-size:14px;line-height:1.45;margin-bottom:12px}
+body[data-map="jiangshi"] #prompt .pr{white-space:normal;text-align:center;max-width:72vw}
+body[data-map="jiangshi"] #hintKey{max-width:44vw;color:#d2b792}
+body[data-map="jiangshi"] #breathWrap{top:33%}
 </style>
 </head>
 <body>
@@ -444,15 +450,24 @@ function refreshMenu(){
   document.body.dataset.map = selected;
   document.title = t[0]+' · '+c[i];
   menu.querySelector('h1').innerHTML = t[0].replace(/(:| ·) /,'$1 <span>')+'</span>';
-  const sub = '0'+(i+1)+' · '+c[i]+' ('+c[i+2]+')';
+  const sub = '0'+(i+1)+' · '+c[i]+' · '+c[i+2]+(i?' · '+t[17]:'');
   if(subtitle.textContent!==sub) subtitle.textContent=sub;
+  const tr=window.__game?.T;
+  if(tr){
+    menu.querySelector('#menuHow').innerHTML=i ? [
+      '<b>'+c[1]+'</b> · '+c[7],tr('ming_duty'),tr('ming_controls'),
+      '[F] '+tr('ming_kit'),tr('ming_quiet'),'[Tab] '+tr('ming_ledger')+' · '+tr('ming_roam'),tr('ming_vote')
+    ].join('<br>') : tr('howto');
+    menu.querySelector('#modeDescScary').textContent=i?c[5]:tr('mode_scary_d');
+    menu.querySelector('#modeDescLite').textContent=i?c[9]:tr('mode_lite_d');
+  }
   const credit = 'Nightfall: Escape by Unfoldia Lab · unfoldialab.com';
   if(footer.textContent!==credit) footer.textContent=credit;
   document.querySelector('#lobbyCode').dataset.success=t[19];
   picker.querySelectorAll('button').forEach((button,j)=>{
     button.setAttribute('aria-pressed',i===j);
     button.classList.toggle('active',i===j);
-    const detail = j ? t[18]+' · '+t[12]+' · '+t[9].toUpperCase() : t[16].replace(' 2026','')+' · '+t[11];
+    const detail = j ? t[18]+' · '+t[12]+' · 32-40m' : t[16].replace(' 2026','')+' · '+t[11];
     button.innerHTML='0'+(j+1)+' · '+c[j]+'<small>'+detail+'</small>';
   });
   picker.querySelector('p').innerHTML='<b>'+t[10]+'</b> · '+COMING_SOON_CAMPAIGNS.map((item,j)=>

@@ -6,10 +6,11 @@ export const CAMPAIGNS = {
     holdSeconds: 15, weapons: ['fists', 'melee', 'pistol'], tools: ['flashlight', 'flare', 'medkit'],
   },
   jiangshi: {
-    id: 'jiangshi', number: 2, title: 'Crimson Talisman · 古镇镇魂司',
-    setting: 'Ancient China · Ming Dynasty', difficulty: 'hard', zones: 5,
-    layout: 'Courtyards and pagodas', destination: 'Watchtower Summit', holdSeconds: 25,
-    weapons: ['fists', 'dao', 'crossbow', 'huochong'], tools: ['lantern', 'firecracker', 'salve'],
+    id: 'jiangshi', number: 2, title: 'Ghost Wedding at Paper Sedan Ferry · 湘西夜渡 · 纸轿冥婚',
+    setting: 'Western Hunan · Ghost Festival', difficulty: 'hard', zones: 5,
+    topology: 'open-village', logicalFloors: 1, districts: 5, saveVersion: 2,
+    destination: 'Ancestral River Ferry', victoryMode: 'ritual-crossing',
+    weapons: ['fists', 'dao', 'crossbow', 'huochong', 'luopan', 'bell', 'rice'], tools: ['lantern', 'firecracker', 'salve'],
     breathHoldHiding: true, customBuilderHook: true,
   },
 };

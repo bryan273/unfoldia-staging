@@ -5,9 +5,13 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { V2, IS_BROWSER } from './v2-assets.js';
 
+import { createVillageTerrain } from '../js/village-terrain.js';
+import * as villageGrounding from '../js/village-grounding.js';
+
 const REELS={...baseReels,...mingReels};
 let ming=null;
 const ancient=()=>G.mapId==='jiangshi';
+const openVillage=()=>CAMPAIGNS[G.mapId]?.topology==='open-village';
 
 /* =====================================================================
    SECTION A · CONFIG · STATE · UTILS · DOM · INPUT
@@ -812,7 +816,7 @@ function T(k,vars){
   return d;
 }
 function hasT(k){return I18N[LANG]&&I18N[LANG][k]!==undefined||I18N.en[k]!==undefined;}
-function floorName(f){if(ming)return ming.text('zone'+f);return f>=CFG.FLOORS?T('fl_roof'):(f===0?T('fl_ground'):T('floor',{n:f}));}
+function floorName(f){if(openVillage())return world.district||CAMPAIGNS[G.mapId].title;if(ming)return ming.text('zone'+f);return f>=CFG.FLOORS?T('fl_roof'):(f===0?T('fl_ground'):T('floor',{n:f}));}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
 function applyLang(){
   const set=(id,v)=>{const e=$(id);if(e&&v!==undefined&&v!==null)e.textContent=v;};
@@ -885,7 +889,7 @@ const G={
 };
 function switchMap(id){
   G.mapId=resolveMapId(id);
-  ROOF.HOLD=CAMPAIGNS[G.mapId].holdSeconds;
+  if(!openVillage())ROOF.HOLD=CAMPAIGNS[G.mapId].holdSeconds;
   if(IS_BROWSER){
     document.body.dataset.map=G.mapId;
     if($('lobby').style.display==='flex')primeLobbyFilm();
@@ -1288,6 +1292,12 @@ function loadSample(url,cb){
 async function mingAudio(){
   if(!IS_BROWSER||!AUD.ready)return;
   await V2.loadMingSounds(AUD.ctx,AUD.R);
+  if(openVillage()){
+    if(ming&&!HEART_ONLY)for(const key of ['suona_wedding_drone','river_current_loop']){
+      if(AUD.R[key]&&!AUD.loops[key])startLoop(key,AUD.R[key]);
+    }
+    return;
+  }
   if(!ming||HEART_ONLY||!AUD.R.erhu_dread_loop)return;
   if(!AUD.loops.erhu)startLoop('erhu',AUD.R.erhu_dread_loop);
   setLoop('erhu',.27);
@@ -1776,7 +1786,8 @@ function occupied(d,except=null){
 }
 function sightLine(a,b,f,crouch=false){
   const y=f*CFG.FH;
-  if(!losClear(a.x,a.z,b.x,b.z,f,y+1.35,y+(crouch?.85:1.35)))return false;
+  const y0=world.terrain?(a.y??groundAt(a.x,a.z)):y,y1=world.terrain?(b.y??groundAt(b.x,b.z)):y;
+  if(!losClear(a.x,a.z,b.x,b.z,f,y0+1.35,y1+(crouch?.85:1.35)))return false;
   // The collider moves to its resting position immediately. Test the swinging skin too.
   for(const d of NAV.floors[f]?.doors||[]){
     if(!d.open)continue;
@@ -1788,6 +1799,10 @@ function sightLine(a,b,f,crouch=false){
     if(Math.abs(cross)<1e-8)continue;
     const t=((h.x-a.x)*uz-(h.z-a.z)*ux)/cross;
     const along=((h.x-a.x)*dz-(h.z-a.z)*dx)/cross;
+    if(world.terrain){
+      const hitY=lerp(y0+1.35,y1+(crouch?.85:1.35),t);
+      if(hitY<d.col.y0||hitY>d.col.y1)continue;
+    }
     if(t>=0&&t<=1&&along>=0&&along<=d.len)return false;
   }
   return true;
@@ -2138,15 +2153,18 @@ class DoorC{
     this.integrity=100;this.broken=false;this.rev=0;this.strikeT=0;this.shake=0;
     this.padlocked=false;
     this.id=opts.id||('d'+world.doors.length);
-    const y=f*CFG.FH;
-    this.g=new THREE.Group();this.g.position.set(hx,y,hz);this.g.userData.noMerge=true;
+    const y=world.terrain?groundAt(hx,hz):f*CFG.FH;
+    this.g=new THREE.Group();this.g.position.set(hx,y,hz);
+    const registerDoor=o=>world.supportRegistry?.register(o,{type:'ground',role:'door',subtree:true,
+      measure:()=>o.getWorldPosition(new THREE.Vector3()).distanceTo(new THREE.Vector3(hx,groundAt(hx,hz),hz))});
+    registerDoor(this.g);this.g.userData.noMerge=true;
     this.len=len;
     const yaw=axis==='x'?0:-Math.PI/2;
     const kit=ancient()?'lattice_door_kit':'door_kit';
     const frame=V2.kitPart(kit,'DoorFrame');
     if(frame){
       frame.position.copy(this.g.position);frame.rotation.y=yaw;
-      frame.scale.x=len/1.6;world.levels[f].add(frame);
+      frame.scale.x=len/1.6;world.levels[f].add(frame);registerDoor(frame);
     }
     const pivot=V2.kitPart(kit,'DoorPivot')||new THREE.Group();
     pivot.rotation.y=yaw;pivot.scale.x=(len-.06)/1.54;
@@ -2170,7 +2188,7 @@ class DoorC{
       next.getObjectByName('Barricade')?.removeFromParent();
       next.scale.copy(pivot.scale);next.rotation.copy(pivot.rotation);next.position.copy(pivot.position);
       jamb.position.copy(this.g.position);jamb.rotation.y=yaw;jamb.scale.x=len/1.6;
-      this.g.parent.add(jamb);this.g.remove(pivot);this.g.add(next);
+      this.g.parent.add(jamb);registerDoor(jamb);this.g.remove(pivot);this.g.add(next);
       this.leaf=next.getObjectByName('DoorSkin')||next;
     });
     if(this.boarded)this.attachBoards(opts.boardSide??1);
@@ -3224,7 +3242,9 @@ function buildFloor(f){
   for(const r of rooms){
     // front wall with 1-2 doors
     const frontZ=r.z0>0?r.z0:r.z1;
-    const dx1=rand(r.x0+2.5,r.x1-2.5);
+    // Keep the security room's first entrance aligned with the CCTV approach.
+    // An open leaf across the tray can otherwise isolate the terminal.
+    const dx1=f===2&&r.key==='S2'?rand(-5.8,-4.8):rand(r.x0+2.5,r.x1-2.5);
     const doorXs=[dx1];
     if(r.x1-r.x0>11&&gameRandom()<0.7){
       const dx2=dx1>=(r.x0+r.x1)/2?rand(r.x0+2,r.x0+4.5):rand(r.x1-4.5,r.x1-2);
@@ -4193,13 +4213,14 @@ function* buildSchoolSteps(){
 }
 
 /* ---------- physics queries ---------- */
-function inLane(x,z){const LA=CFG.LANE;return x>LA.x0&&x<LA.x1&&z>LA.z0&&z<LA.z1;}
+function inLane(x,z){if(openVillage())return false;const LA=CFG.LANE;return x>LA.x0&&x<LA.x1&&z>LA.z0&&z<LA.z1;}
 /* Floor fields use the same body radius as the movement sweep. Door planes
    separate grid components. Only a validated portal can connect the two. */
 const ZR=.46;
 const NAV={c:.5,x0:-25,z0:-11,w:100,h:44,floors:[],fields:new Map(),pool:[],stats:{hits:0,builds:0,replans:0,fallbacks:0}};
 const laneBox=CFG.LANE;
-let cells=NAV.w*NAV.h,navQueue=new Int16Array(cells);
+const binKey=(i,j)=>`${i},${j}`;
+let cells=NAV.w*NAV.h,navQueue=new Int32Array(cells);
 function navReset(){
   NAV.floors=[];NAV.fields.clear();NAV.frame=null;
   for(const a of [...world.zombies,...world.npcs]){
@@ -4213,13 +4234,18 @@ function navIndex(){
     const floor=NAV.floors[f]={rev:0,bins:new Map(),base:new Map(),graphs:new Map(),
       doors:world.doors.filter(d=>d.f===f),solids:[],gate:world.gates.find(g=>g.f===f)};
     const y=f*CFG.FH;
+    floor.gates=world.gates.filter(g=>g.f===f);
     for(const c of world.cols[f]){
-      if(c.y1<y+.35||c.y0>y+1.5||c.off&&c!==floor.gate?.col)continue;
-      if(!c.isDoor&&c!==floor.gate?.col)floor.solids.push(c);
+      if(world.terrain){
+        if(!c.isDoor&&!floor.gates.some(g=>g.col===c))floor.solids.push(c);
+      }else{
+        if(c.y1<y+.35||c.y0>y+1.5||c.off&&c!==floor.gate?.col)continue;
+        if(!c.isDoor&&c!==floor.gate?.col)floor.solids.push(c);
+      }
       const b=c.isDoor?c.doorOf.colOpen:c;
       for(let j=Math.floor(Math.min(b.z0,c.z0)/4);j<=Math.floor(Math.max(b.z1,c.z1)/4);j++)
         for(let i=Math.floor(Math.min(b.x0,c.x0)/4);i<=Math.floor(Math.max(b.x1,c.x1)/4);i++){
-          const k=j*32+i;
+          const k=binKey(i,j);
           if(!floor.bins.has(k))floor.bins.set(k,[]);
           floor.bins.get(k).push(c);
         }
@@ -4229,6 +4255,7 @@ function navIndex(){
 function navInvalidate(f){
   const floor=NAV.floors[f];if(!floor)return;
   floor.rev++;floor.graphs.clear();
+  if(world.terrain)floor.base.clear();
   for(const [key,fl] of NAV.fields)if(fl.f===f){NAV.fields.delete(key);NAV.pool.push(fl);}
 }
 function navIdx(x,z){
@@ -4238,14 +4265,20 @@ function navIdx(x,z){
 function navCellPos(id){return {x:NAV.x0+(id%NAV.w+.5)*NAV.c,z:NAV.z0+(Math.floor(id/NAV.w)+.5)*NAV.c};}
 let gridPoints=Array.from({length:cells},(_,i)=>navCellPos(i));
 const schoolPad=ROOF.PAD;
-function configurePlate(){
-  const m=ancient();
-  CFG.FLOORS=m?5:7;CFG.FH=m?5.5:3.4;CFG.ROOF_Y=CFG.FLOORS*CFG.FH;
-  Object.assign(CFG.PLATE,m?{x0:-32,x1:30,z0:-16,z1:16}:{x0:-24,x1:24,z0:-11,z1:11});
+function configurePlate(mapId=G.mapId){
+  const m=mapId==='jiangshi',v=mapId===G.mapId&&openVillage();
+  world.terrain=v?createVillageTerrain(THREE):null;
+  world.supportRegistry=world.terrain?.registry;
+  if(v){
+    world.terrain.onChange=()=>navInvalidate(0);
+    world.terrain.sweep=villageSweep;
+  }
+  CFG.FLOORS=v?0:m?5:7;CFG.FH=m?5.5:3.4;CFG.ROOF_Y=CFG.FLOORS*CFG.FH;
+  Object.assign(CFG.PLATE,v?{x0:-64,x1:64,z0:-64,z1:64}:m?{x0:-32,x1:30,z0:-16,z1:16}:{x0:-24,x1:24,z0:-11,z1:11});
   Object.assign(CFG.LANE,m?{z0:.2,z1:2.2}:{z0:.6,z1:1.8});
-  ROOF.PAD=m?{x:2,z:0,f:5}:schoolPad;ROOF.RADIUS=m?4:2;
-  Object.assign(NAV,m?{x0:-32,z0:-16,w:124,h:64}:{x0:-25,z0:-11,w:100,h:44});
-  cells=NAV.w*NAV.h;navQueue=new Int16Array(cells);NAV.pool.length=0;
+  ROOF.PAD=v?{x:0,z:0,f:0}:m?{x:2,z:0,f:5}:schoolPad;ROOF.RADIUS=m?4:2;
+  Object.assign(NAV,v?{c:.5,x0:-64,z0:-64,w:256,h:256}:m?{x0:-32,z0:-16,w:124,h:64}:{x0:-25,z0:-11,w:100,h:44});
+  cells=NAV.w*NAV.h;navQueue=new Int32Array(cells);NAV.pool.length=0;
   offsets[2]=NAV.w;offsets[3]=-NAV.w;
   gridPoints=Array.from({length:cells},(_,i)=>navCellPos(i));
   world.cols=Array.from({length:CFG.FLOORS+1},()=>[]);
@@ -4275,12 +4308,204 @@ function sweptBox(x,z,u,v,b,r){
   }
   return false;
 }
-function clearPath(f,p,q,r,through=null,stairs=false,contact=false){
+// Village colliders carry world-space height limits. The broad phase stores
+// world AABBs, while diagonal walls and capsules have an extra local frame.
+function villageCollider({x,z,width,depth,y0,y1,yaw=0,segment,radius=0,los=true}){
+  if(segment){
+    const [a,b]=segment;
+    x=(a.x+b.x)/2;z=(a.z+b.z)/2;
+    width=Math.hypot(b.x-a.x,b.z-a.z);depth=0;
+    yaw=Math.atan2(a.z-b.z,b.x-a.x);
+  }
+  const c=Math.cos(yaw),s=Math.sin(yaw);
+  const hx=(Math.abs(c)*width+Math.abs(s)*depth)/2+radius;
+  const hz=(Math.abs(s)*width+Math.abs(c)*depth)/2+radius;
+  const frame={x,z,c,s,radius,x0:-width/2,x1:width/2,z0:-depth/2,z1:depth/2};
+  return {x0:x-hx,x1:x+hx,z0:z-hz,z1:z+hz,y0,y1,los,frame};
+}
+function villageLocal(p,b){
+  if(!b.frame)return p;
+  const {x,z,c,s}=b.frame;
+  return {x:(p.x-x)*c-(p.z-z)*s,z:(p.x-x)*s+(p.z-z)*c};
+}
+function villageHit(b,p,q,r){
+  const a=villageLocal(p,b),d=villageLocal(q,b);
+  return sweptBox(a.x,a.z,d.x,d.z,b.frame||b,r+(b.frame?.radius||0));
+}
+function villageBins(p,q,r){
+  const bins=NAV.floors[0]?.bins;
+  if(!bins||!world.built)return world.cols[0];
+  const hits=new Set();
+  for(let j=Math.floor((Math.min(p.z,q.z)-r)/4);j<=Math.floor((Math.max(p.z,q.z)+r)/4);j++)
+    for(let i=Math.floor((Math.min(p.x,q.x)-r)/4);i<=Math.floor((Math.max(p.x,q.x)+r)/4);i++){
+      const list=bins.get(binKey(i,j));
+      if(list)for(const c of list)hits.add(c);
+    }
+  return hits;
+}
+const bodyOverlap=(c,y)=>c.y1>y+.18&&c.y0<y+1.8;
+function villageClear(p,q,r,options={}){
+  return world.terrain.canTraverse(p,q,r,options.actor,options);
+}
+function villageSweep(p,q,r,actor,{through,contact,portal}={}){
+  for(const c of villageBins(p,q,r)){
+    if(c.off)continue;
+    const door=c.doorOf;
+    const b=door&&door===through?door.colOpen:c;
+    const plane=portal&&door&&door!==through&&villageHit(door.colClosed,p,q,door.open?.002:r);
+    if(!plane&&!villageHit(b,p,q,r))continue;
+    if(contact&&boxDist(q.x,q.z,b)>boxDist(p.x,p.z,b))continue;
+    const n=Math.max(1,Math.ceil(Math.hypot(q.x-p.x,q.z-p.z)/.1));
+    let a=p;
+    for(let i=1;i<=n;i++){
+      const d={x:lerp(p.x,q.x,i/n),z:lerp(p.z,q.z,i/n)};
+      if((bodyOverlap(c,groundAt(a.x,a.z))||bodyOverlap(c,groundAt(d.x,d.z)))&&
+        (villageHit(b,a,d,r)||plane&&villageHit(door.colClosed,a,d,door.open?.002:r)))return false;
+      a=d;
+    }
+  }
+  return true;
+}
+function villageCorrect(x,z,y,r){
+  const p={x,z};
+  for(const c of villageBins(p,p,r)){
+    if(c.off||!bodyOverlap(c,y))continue;
+    const b=c.frame||c,a=villageLocal(p,c),limit=r+(c.frame?.radius||0);
+    const dx=a.x-clamp(a.x,b.x0,b.x1),dz=a.z-clamp(a.z,b.z0,b.z1),len=Math.hypot(dx,dz);
+    if(len>=limit)continue;
+    let u,v;
+    if(len>1e-8){u=dx*(limit/len-1);v=dz*(limit/len-1);}
+    else{
+      const sides=[a.x-b.x0,b.x1-a.x,a.z-b.z0,b.z1-a.z],min=Math.min(...sides),d=min+limit;
+      [u,v]=[[-d,0],[d,0],[0,-d],[0,d]][sides.indexOf(min)];
+    }
+    p.x+=c.frame?u*b.c+v*b.s:u;
+    p.z+=c.frame?v*b.c-u*b.s:v;
+  }
+  return [p.x,p.z];
+}
+function villageRay(x,z,u,v,y0,y1,reach){
+  const p={x,z},q={x:u,z:v},explicit=y0!==undefined;
+  y0??=groundAt(x,z)+1.35;y1??=groundAt(u,v)+1.35;
+  if(!Number.isFinite(y0+y1))return false;
+  const n=Math.ceil(Math.hypot(u-x,v-z)/.1);
+  for(let i=1;i<n;i++){
+    const t=i/n;
+    if(groundAt(lerp(x,u,t),lerp(z,v,t))>lerp(y0,y1,t))return false;
+  }
+  for(const c of villageBins(p,q,0)){
+    if(c.off||(!reach&&!c.los&&!(explicit&&(c.isDoor||c.blocksMarker))))continue;
+    // Clip to the collider's vertical interval before testing its horizontal footprint.
+    const dy=y1-y0;
+    if(Math.max(y0,y1)<c.y0||Math.min(y0,y1)>c.y1)continue;
+    const lo=dy?clamp(((dy>0?c.y0:c.y1)-y0)/dy,0,1):0;
+    const hi=dy?clamp(((dy>0?c.y1:c.y0)-y0)/dy,0,1):1;
+    const at=t=>({x:lerp(x,u,t),z:lerp(z,v,t)});
+    if(villageHit(c,at(lo),at(hi),.00001))return false;
+  }
+  return true;
+}
+function villageEdges(mask,r,friend){
+  const t=world.terrain,actor=friend?'friend':'walker',floor=NAV.floors[0];
+  // Doors and rituals change often. Raw terrain connections survive those revisions.
+  floor.terrainMasks??=new Map();
+  if(!floor.terrainMasks.has(r)){
+    const blocked=new Uint8Array(cells),edges=new Uint8Array(cells);
+    for(let i=0;i<cells;i++){
+      const p=gridPoints[i];
+      if(!t.surfaceClear(p,p,r))blocked[i]=1;
+    }
+    for(let i=0;i<cells;i++){
+      if(blocked[i])continue;
+      for(let dir=0;dir<4;dir++){
+        const k=i+offsets[dir];
+        if(k<0||k>=cells||blocked[k]||Math.abs(i%NAV.w-k%NAV.w)>1)continue;
+        if(t.surfaceClear(gridPoints[i],gridPoints[k],r))edges[i]|=1<<dir;
+      }
+    }
+    floor.terrainMasks.set(r,{blocked,edges});
+  }
+  const {blocked,edges}=floor.terrainMasks.get(r),bits=edges.slice();
+  for(let i=0;i<cells;i++){
+    const p=gridPoints[i];
+    if(blocked[i]||!t.barriersClear(p,p,r,actor))mask[i]=1;
+  }
+  for(let i=0;i<cells;i++){
+    if(mask[i])continue;
+    const p=gridPoints[i];
+    for(const dir of [0,2]){
+      const k=i+offsets[dir];
+      if(k>=cells||mask[k]||(!dir&&k%NAV.w===0))continue;
+      const q=gridPoints[k];
+      // Half-metre cells can straddle a narrow wall even if both centres are free.
+      if(!t.barriersClear(p,q,r,actor)||!villageSweep(p,q,r,actor)){
+        bits[i]&=~(1<<dir);
+        bits[k]&=~(1<<(dir+1));
+      }
+    }
+  }
+  return bits;
+}
+function plantVillage(a,p,q){
+  const s=world.terrain.resolveGround(q.x,q.z,p.y);
+  if(!s.valid||!s.walkable)return false;
+  p.x=q.x;p.z=q.z;p.y=s.y;
+  a.lastSafePosition={x:p.x,y:p.y,z:p.z};
+  a.lastSafeSurface=s.surfaceId;
+  return true;
+}
+function villageSpawn(origin,r,actor){
+  const ok=p=>(actor!=='player'||Math.max(Math.abs(p.x),Math.abs(p.z))<=63.5)
+    &&villageClear(p,p,r,{actor})&&ming?.allowSpawn?.(p,actor)!==false;
+  if(origin&&ok(origin))return origin;
+  const x=Number.isFinite(origin?.x)?clamp(origin.x,-63,63):0;
+  const z=Number.isFinite(origin?.z)?clamp(origin.z,-63,63):0;
+  for(let i=0;i<=32;i++)for(let j=0;j<16;j++){
+    const angle=j*Math.PI/8,q={x:x+i*.5*Math.cos(angle),z:z+i*.5*Math.sin(angle)};
+    if(ok(q))return q;
+  }
+  throw Error('NO_VALID_VILLAGE_SPAWN');
+}
+function recoverVillage(a,p,r){
+  const actor=a===player?'player':a.setFloor?'friend':'walker';
+  const t=world.terrain;
+  if(t.surfaceClear(p,p,r)&&t.barriersClear(p,p,r,actor)&&plantVillage(a,p,p))return;
+  plantVillage(a,p,villageSpawn(a.lastSafePosition||p,r,actor));
+}
+function villagePush(a,p,x,z,r){
+  const actor=a===player?'player':'walker';
+  recoverVillage(a,p,r);
+  if(!Number.isFinite(x+z))return;
+  x=clamp(x,-63.5,63.5);z=clamp(z,-63.5,63.5);
+  const n=Math.max(1,Math.ceil(Math.hypot(x-p.x,z-p.z)/.1));
+  const dx=(x-p.x)/n,dz=(z-p.z)/n;
+  for(let i=0;i<n;i++){
+    const u=clamp(p.x+dx,-63.5,63.5),v=clamp(p.z+dz,-63.5,63.5);
+    const [cx,cz]=villageCorrect(u,v,groundAt(u,v),r);
+    const q={x:clamp(cx,-63.5,63.5),z:clamp(cz,-63.5,63.5)};
+    if(villageClear(p,q,r,{actor,contact:true}))plantVillage(a,p,q);
+    else if(dx&&dz){
+      for(const side of [{x:u,z:p.z},{x:p.x,z:v}]){
+        if(villageClear(p,side,r,{actor})){plantVillage(a,p,side);break;}
+      }
+    }
+  }
+}
+function villageStart(resume){
+  const slot=net.mySlot||0;
+  const origin=ming.spawnPoint?.({resume,slot})||(resume&&ming.state?.checkpoint)||{x:slot*.8,z:0};
+  const q=villageSpawn(origin,CFG.R,'player');
+  plantVillage(player,player.pos,q);
+  player.floor=CHECK.floor=0;player.grounded=true;player.vy=0;
+  player.yaw=origin.yaw??0;player.pitch=0;
+}
+function clearPath(f,p,q,r,through=null,stairs=false,contact=false,actor='walker'){
+  if(world.terrain)return villageClear(p,q,r,{through,contact,portal:true,actor});
   if(!stairs&&sweptBox(p.x,p.z,q.x,q.z,laneBox,.001))return false;
   const bins=NAV.floors[f].bins;
   for(let j=Math.floor((Math.min(p.z,q.z)-r)/4);j<=Math.floor((Math.max(p.z,q.z)+r)/4);j++)
     for(let i=Math.floor((Math.min(p.x,q.x)-r)/4);i<=Math.floor((Math.max(p.x,q.x)+r)/4);i++){
-      const bin=bins.get(j*32+i);if(!bin)continue;
+      const bin=bins.get(binKey(i,j));if(!bin)continue;
       for(const c of bin){
         if(c.off)continue;
         const d=c.doorOf;
@@ -4305,6 +4530,7 @@ function navPortal(d,r,friend){
   const outsideDepth=Math.max(.65,r+.15),insideDepth=d.len+pad+.04;
   // Project nearby jambs and furniture onto the doorway tangent.
   for(const b of NAV.floors[d.f].solids){
+    if(world.terrain&&!bodyOverlap(b,h.y))continue;
     if(b.off||b[n+'0']>h[n]+(d.swing>0?insideDepth:outsideDepth)+pad||
        b[n+'1']<h[n]-(d.swing>0?outsideDepth:insideDepth)-pad)continue;
     if(b[t+'1']<=h[t]+d.len/2)lo=Math.max(lo,b[t+'1']+pad);
@@ -4323,6 +4549,7 @@ function stamp(m,b,r){
   for(let j=Math.max(0,Math.floor((b.z0-r-NAV.z0)/NAV.c));j<=end;j++)
     for(let i=first;i<=last;i++){
       const id=j*NAV.w+i,p=gridPoints[id];
+      if(world.terrain&&(!bodyOverlap(b,NAV.floors[0].heights[id])||!villageHit(b,p,p,r)))continue;
       if(boxDist(p.x,p.z,b)<r*r)m[id]=1;
     }
 }
@@ -4340,14 +4567,25 @@ function nearbyCell(f,p,r,m,dist,range=3){
 function navGraph(f,r,friend){
   const floor=NAV.floors[f],key=r+':'+friend;
   if(floor.graphs.has(key))return floor.graphs.get(key);
+  if(world.terrain&&!floor.heights){
+    floor.heights=new Float32Array(cells);
+    floor.surfaces=new Array(cells);
+    for(let i=0;i<cells;i++){
+      const p=gridPoints[i],s=world.terrain.sample(p.x,p.z);
+      floor.heights[i]=s.y;floor.surfaces[i]=s.surfaceId;
+    }
+  }
   let base=floor.base.get(r);
   if(!base){
     base=new Uint8Array(cells);
     for(const c of floor.solids)if(!c.off)stamp(base,c,r+.012);
-    stamp(base,laneBox,.01);floor.base.set(r,base);
+    if(!world.terrain)stamp(base,laneBox,.01);
+    floor.base.set(r,base);
   }
   const m=base.slice(),edges=new Map(),portals=[];
-  if(floor.gate&&!floor.gate.open)stamp(m,floor.gate.col,r);
+  if(world.terrain){
+    for(const g of floor.gates)if(!g.open)stamp(m,g.col,r);
+  }else if(floor.gate&&!floor.gate.open)stamp(m,floor.gate.col,r);
   for(const d of floor.doors){
     stamp(m,d.colClosed,r+.01);stamp(m,d.colOpen,r+.01);
   }
@@ -4363,7 +4601,8 @@ function navGraph(f,r,friend){
       edges.get(from).push({to,portal,entry,exit});
     }
   }
-  const graph={m,edges,portals,key};floor.graphs.set(key,graph);return graph;
+  const cardinal=world.terrain?villageEdges(m,r,friend):null;
+  const graph={m,edges,portals,key,cardinal};floor.graphs.set(key,graph);return graph;
 }
 function navMask(f){return navGraph(f,ZR,false).m;}
 const offsets=[1,-1,NAV.w,-NAV.w];
@@ -4384,7 +4623,7 @@ function navField(f,tx,tz,r=ZR,friend=false){
     const oldest=NAV.fields.keys().next().value;
     NAV.pool.push(NAV.fields.get(oldest));NAV.fields.delete(oldest);
   }
-  const fl=NAV.pool.pop()||{dist:new Int16Array(cells),next:new Int16Array(cells)};
+  const fl=NAV.pool.pop()||{dist:new Int32Array(cells),next:new Int32Array(cells)};
   const {dist,next}=fl;dist.fill(-1);fl.f=f;
   let head=0,tail=0;
   dist[start]=0;next[start]=-1;navQueue[tail++]=start;
@@ -4393,6 +4632,8 @@ function navField(f,tx,tz,r=ZR,friend=false){
     for(const step of offsets){
       const k=cur+step;
       if(k<0||k>=cells||m[k]||dist[k]>=0||Math.abs(k%NAV.w-cur%NAV.w)>1)continue;
+      // Reverse BFS: the walker moves from k to cur.
+      if(graph.cardinal&&!(graph.cardinal[k]&(1<<offsets.indexOf(-step))))continue;
       dist[k]=dist[cur]+1;next[k]=cur;navQueue[tail++]=k;
     }
     const links=edges.get(cur);
@@ -4535,6 +4776,7 @@ function navigate(a,p,goal,f,r,dt,friend=false){
     const [x,z]=collideCircle(p.x,p.z,p.y,a.f,r+.002);
     if(dist2(x,z,p.x,p.z)>.000001)return {x,z,contact:true};
   }
+  if(world.terrain)return routeStep(a,p,goal,r,dt,friend);
   if(!a.flight&&a.f!==f&&!a.portal){
     const up=f>a.f,entry=stairLanding(up),lower=up?a.f:a.f-1;
     if(dist2(p.x,p.z,entry.x,entry.z)>.0016)return routeStep(a,p,entry,r,dt,friend);
@@ -4551,13 +4793,19 @@ function navigate(a,p,goal,f,r,dt,friend=false){
   return routeStep(a,p,goal,r,dt,friend);
 }
 function moveActor(a,p,target,r,speed,dt,friend=false){
+  if(world.terrain)recoverVillage(a,p,r);
   const dx=target.x-p.x,dz=target.z-p.z,len=Math.hypot(dx,dz);
   const travel=Math.min(len,speed*dt),steps=Math.max(1,Math.ceil(travel/.1));
   let moved=0;
   for(let i=0;i<steps;i++){
     const k=travel/(len||1)/steps,q={x:p.x+dx*k,z:p.z+dz*k};
-    if(!clearPath(a.f,p,q,r,a.portal?.phase==='cross'?a.portal.d:null,!!a.flight,target.contact)||
+    if(!clearPath(a.f,p,q,r,a.portal?.phase==='cross'?a.portal.d:null,!!a.flight,target.contact,friend?'friend':'walker')||
        !friend&&inSafeRoom(a.f,q.x,q.z)&&!inSafeRoom(a.f,p.x,p.z))break;
+    if(world.terrain){
+      plantVillage(a,p,q);
+      moved+=travel/steps;
+      continue;
+    }
     const ref=a.flight&&inLane(q.x,q.z)?stairH(q.x,q.z,a.flight.lower):p.y;
     const ground=groundAt(q.x,q.z,ref);
     if(!Number.isFinite(ground)||Math.abs(ground-p.y)>.75)break;
@@ -4582,6 +4830,7 @@ function stairH(x,z,f){
   return f*CFG.FH+(Math.floor(step)+1)*CFG.FH/nSteps;
 }
 function groundAt(x,z,yRef){
+  if(world.terrain)return world.terrain.resolveGround(x,z,yRef).y;
   let g=-Infinity;
   const band=6;
   for(let f=Math.max(0,Math.floor(yRef/CFG.FH)-1);f<=Math.min(CFG.FLOORS,Math.ceil(yRef/CFG.FH)+1);f++){
@@ -4600,6 +4849,7 @@ function groundAt(x,z,yRef){
   return g;
 }
 function collideCircle(px,pz,py,f,r=CFG.R){
+  if(world.terrain)return villageCorrect(px,pz,py,r);
   for(let ff=Math.max(0,f-1);ff<=Math.min(CFG.FLOORS,f+1);ff++){
     const arr=world.cols[ff];
     for(let i=0;i<arr.length;i++){
@@ -4622,7 +4872,8 @@ function collideCircle(px,pz,py,f,r=CFG.R){
 }
 /* Can this thing physically touch that spot? Same slab test as losClear, but a SHUT DOOR counts:
    sight passes through a door gap (and through glass), an arm does not. Used for every attack. */
-function reachClear(x0,z0,x1,z1,f){
+function reachClear(x0,z0,x1,z1,f,y0,y1){
+  if(world.terrain)return villageRay(x0,z0,x1,z1,y0,y1,true);
   const dx=x1-x0,dz=z1-z0,ey=f*CFG.FH;
   const arr=world.cols[f]||[];
   for(let i=0;i<arr.length;i++){
@@ -4645,6 +4896,7 @@ function reachClear(x0,z0,x1,z1,f){
   return true;
 }
 function losClear(x0,z0,x1,z1,f,y0,y1){
+  if(world.terrain)return villageRay(x0,z0,x1,z1,y0,y1,false);
   const dx=x1-x0,dz=z1-z0,ey=f*CFG.FH;
   for(let ff=Math.max(0,f-1);ff<=Math.min(CFG.FLOORS,f+1);ff++){
     const arr=world.cols[ff];
@@ -5112,7 +5364,7 @@ function fallbackSMG(){
 }
 function setupViewModel(){
   if(vm)camera.remove(vm);
-  if(ming){vm=ming.view();return;}
+  if(ming){vm=ming.view?.()||new THREE.Group();return;}
   if(V2.ready){
     const v2vm=V2.buildSlimViewModel();
     if(v2vm){vm=v2vm;camera.add(vm);return;}
@@ -5176,7 +5428,7 @@ function setupViewModel(){
   camera.add(vm);
 }
 function updateViewModel(dt,t){
-  if(ming)return vm.update(dt,t);
+  if(ming)return vm.update?.(dt,t);
   if(!vm)return;
   const isV2=!!(vm.userData&&vm.userData.isV2);
   vm.visible=!player.third&&!player.dead&&!player.down;
@@ -5402,7 +5654,7 @@ class Zombie{
     if(type==='crawler'&&!this.robot&&!this.body.isV2Rig)for(const ch of this.g.children)ch.position.y-=0.6;
     this.g.rotation.order='YXZ';   // lie down / get up / fall along the facing direction
     // the tower gets meaner the higher you climb
-    const diff=1+Math.max(0,Math.min(f,CFG.FLOORS-1)-2)*0.05;
+    const diff=world.terrain?1:1+Math.max(0,Math.min(f,CFG.FLOORS-1)-2)*0.05;
     this.cfg.speed*=diff;this.cfg.chase*=Math.min(diff,1.05);   // meaner = more of them, not faster ones
     if(type==='park'&&!prepared){
       const tag=this.body.tag=nameSprite(T('park_tag'),'#ff6b6b');tag.position.y=2.2;this.g.add(tag);
@@ -5412,6 +5664,13 @@ class Zombie{
       this.barAlways=true;   // the boss wears its health where everyone can see it
     }
     this.g.position.set(x,f*CFG.FH,z);
+    if(world.terrain){
+      plantVillage(this,this.g.position,{x,z});
+      world.supportRegistry.register(this.g,{type:'animated',subtree:true,role:'actor',measure:()=>{
+        const p=this.g.position,s=world.terrain.sample(p.x,p.z);
+        return s.valid&&s.walkable?p.y-s.y-(this.lift||0):Infinity;
+      }});
+    }
     this.patrolIndex=this.id;this.waitT=rand(0,1.25);
     this.yaw=rand(0,TAU);this.phase=rand(0,TAU);
     this.growlT=rand(3.5,9);this.stepT=0;this.attackCd=0;this.windup=-1;
@@ -5499,6 +5758,13 @@ class Zombie{
   }
   patrolGoal(dt){
     const p=this.g.position,f=this.f,r=ZR*this.cfg.scale;
+    if(world.terrain){
+      const route=ming?.patrolRoute?.(this)||this.districtRoute;
+      if(!route?.length)return null;
+      const q=route[this.patrolIndex%route.length];
+      if(dist2(p.x,p.z,q.x,q.z)<.16){this.patrolIndex++;this.waitT=.6;return null;}
+      return q;
+    }
     const w=this.patrol;
     if(w){
       if(!this.portal&&dist2(p.x,p.z,w.x,w.z)<.04){
@@ -5690,7 +5956,7 @@ class Zombie{
       if(this.corpseT<1){
         this.corpseT+=dt*2.4;
         g.rotation.x=-Math.PI/2*Math.min(1,this.corpseT);
-        g.position.y=this.f*CFG.FH+Math.min(0.25,this.corpseT*0.3);
+        if(!world.terrain)g.position.y=this.f*CFG.FH+Math.min(0.25,this.corpseT*0.3);
       }
       return;
     }
@@ -5699,24 +5965,26 @@ class Zombie{
       this.riseT-=dt;
       const k=Math.max(0,this.riseT/this.riseDur);
       g.rotation.x=k*Math.PI/2;g.rotation.y=this.yaw;
-      g.position.y=this.f*CFG.FH+k*0.16;
+      if(!world.terrain)g.position.y=this.f*CFG.FH+k*0.16;
       this.body.armL.rotation.x=-1.4*(1-k)+Math.sin(G.time*30)*0.2*k;
       this.body.armR.rotation.x=-1.4*(1-k)-Math.sin(G.time*27)*0.2*k;
       if(this.riseT<=0){g.rotation.x=0;this.state='chase';this.loseT=0;}
       return;
     }
     const pf=player.floor;
-    const active=Math.abs(this.f-pf)<=1||watched||hostObserves(this.f)||
+    const active=world.terrain?(ming?.activeThreat?.(this)??(d2Cam<36*36||
+      [...net.remotes.values()].some(r=>!r.dead&&!r.spec&&dist2(r.x,r.z,g.position.x,g.position.z)<1296))):
+      Math.abs(this.f-pf)<=1||watched||hostObserves(this.f)||
       G.mp&&[...net.remotes.values()].some(r=>r.f===this.f&&!r.spec&&!r.dead);
-    const roof=this.f===CFG.FLOORS&&G.flags.finale&&this.type!=='watcher'; // rooftop rage
+    const roof=!world.terrain&&this.f===CFG.FLOORS&&G.flags.finale&&this.type!=='watcher'; // rooftop rage
     if(!active&&this.state!=='chase')return; // frozen offscreen
     this.staggerT=Math.max(0,this.staggerT-dt);
     this.attackCd=Math.max(0,this.attackCd-dt);
     this.aggroCd=Math.max(0,this.aggroCd-dt);
     this.lureT=Math.max(0,(this.lureT||0)-dt);
     const skipFarIdleLos=this.state==='idle'&&!roof&&fDist===0&&d2Cam>121&&((this.id+this.animFrame)&1)===1;
-    const ward=ming?.warded(this);
-    if(ward)ming.repel(this,ward);
+    const ward=ming?.warded?.(this);
+    if(ward)ming.repel?.(this,ward);
     const hum=ward||skipFarIdleLos?null:this.nearestHuman(roof&&this.lureT<=0);
     const sameFloor=!!hum,d=hum?Math.sqrt(hum.d2):Infinity;
     if(hum){
@@ -5748,7 +6016,7 @@ class Zombie{
           if(dist2(z2.g.position.x,z2.g.position.z,g.position.x,g.position.z)<30*30)z2.hear(hum.x,hum.z);
         }
         if(d<12)player.shakeT=Math.max(player.shakeT,0.4);
-        if(ming)ming.scream(this);else showSub(T(MD.jumpscares?'sub_scream':'sub_scream_l'),3);
+        if(ming)ming.scream?.(this);else showSub(T(MD.jumpscares?'sub_scream':'sub_scream_l'),3);
       }
     }
     // flare attraction · on the roof a FRESH flare even pulls a hunting zombie off you for a few seconds
@@ -5819,7 +6087,7 @@ class Zombie{
       const ox0=g.position.x,oz0=g.position.z;
       let dx=tx-g.position.x,dz=tz-g.position.z;
       const dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;
-      if(ming&&spd>0)spd*=ming.hop(this,dt);
+      if(ming&&spd>0)spd*=ming.hop?.(this,dt)??1;
       const moved=moveActor(this,g.position,{x:tx,z:tz,contact},ZR*this.cfg.scale,spd,dt);
       if(!moved)spd=0;
       // wounded enemies drip (blood / paint)
@@ -5886,6 +6154,9 @@ class Zombie{
     g.position.x=lerp(g.position.x,this.netX,Math.min(1,dt*10));
     g.position.y=lerp(g.position.y,this.netY,Math.min(1,dt*10));
     g.position.z=lerp(g.position.z,this.netZ,Math.min(1,dt*10));
+    if(world.terrain&&this.netGrounded){
+      if(!plantVillage(this,g.position,g.position))plantVillage(this,g.position,{x:this.netX,z:this.netZ});
+    }
     if(this.netYaw!==undefined)g.rotation.y=this.yaw+=angDiff(this.yaw,this.netYaw)*Math.min(1,dt*18);
     this.f=this.netF??this.f;
     if(this.netDead&&!this.dead){this.die(true);return;}
@@ -5993,15 +6264,19 @@ class Zombie{
 }
 let NET_SPAWN=false;   // true while a guest builds its (seeded) world or mirrors a host zombie
 function spawnZombie(f,x,zz,type,room,hostId,prepared){
+  if(world.terrain){
+    const q=villageSpawn({x,z:zz},ZR*ZTYPES[type].scale,'walker');
+    x=q.x;zz=q.z;f=0;
+  }
   if(G.mp&&!G.host&&!NET_SPAWN&&world.built){
     // a local-only zombie would be a statue nobody else sees: ask the host, who spawns the real one for everybody
-    const stub={g:{position:new THREE.Vector3(x,f*CFG.FH,zz),rotation:new THREE.Euler()},f,type,state:'idle',dead:false,hit(){},die(){}};
+    const stub={g:{position:new THREE.Vector3(x,world.terrain?groundAt(x,zz):f*CFG.FH,zz),rotation:new THREE.Euler()},f,type,state:'idle',dead:false,hit(){},die(){}};
     const r=room?{x0:room.x0,x1:room.x1,z0:room.z0,z1:room.z1}:null;
     setTimeout(()=>netSend({t:'ev',k:'zspawn',f,x:+x.toFixed(2),z:+zz.toFixed(2),ty:type,r,st:stub.state,
       ix:stub.invest?+stub.invest.x.toFixed(2):null,iz:stub.invest?+stub.invest.z.toFixed(2):null,iT:stub.investT||0}),0);
     return stub;
   }
-  if(type!=='jieun'&&(sealedRoom(f,x,zz)||inSafeRoom(f,x,zz))){x=clamp(x,-8,14);zz=rand(-1,1);room=null;} // nothing ever appears in Ji-eun's room
+  if(!world.terrain&&type!=='jieun'&&(sealedRoom(f,x,zz)||inSafeRoom(f,x,zz))){x=clamp(x,-8,14);zz=rand(-1,1);room=null;} // nothing ever appears in Ji-eun's room
   const z=new Zombie(f,x,zz,type,room||{x0:x-5,x1:x+5,z0:zz-5,z1:zz+5,door:null},hostId,prepared);
   world.zmap=world.zmap||new Map();
   world.zmap.set(z.id,z);
@@ -6862,7 +7137,8 @@ function damagePlayer(dmg,srcPos){
     let nx=bx+dx/dl*0.35,nz=bz+dz/dl*0.35;
     [nx,nz]=collideCircle(nx,nz,player.pos.y,player.floor); // knockback respects walls
     if(Math.hypot(nx-bx,nz-bz)>0.5){nx=bx;nz=bz;} // reject through-wall ejections outright
-    player.pos.x=nx;player.pos.z=nz;
+    if(world.terrain)villagePush(player,player.pos,nx,nz,CFG.R);
+    else{player.pos.x=nx;player.pos.z=nz;}
   }
   if(player.hp<=0){
     player.hp=0;
@@ -7144,11 +7420,13 @@ function respawnPlayer(){
   player.dead=false;player.hp=60;player.battery=Math.max(25,player.battery*0.7);
   player.invulnT=3;G.respawnPending=false;
   const f=CHECK.floor;
-  player.pos.set(15,f*CFG.FH+0.1,0);player.vy=0;
+  if(world.terrain)villageStart(true);
+  else player.pos.set(15,f*CFG.FH+0.1,0);
+  player.vy=0;
   $('death').style.display='none';
   const fd=$('fade');fd.style.opacity='1';setTimeout(()=>{fd.style.opacity='0';},200);
   toast(T('t_respawn'));
-  emitNoise(15,0,f,14,null);
+  emitNoise(player.pos.x,player.pos.z,f,14,null);
   lockPointer();
   hudStats();
 }
@@ -7247,7 +7525,8 @@ function meleeSwing(bar){
   const push=(bar?0.4:0.22)/Math.max(0.6,z.cfg.scale);
   let zx2=z.g.position.x+fx*push,zz2=z.g.position.z+fz*push;
   [zx2,zz2]=collideCircle(zx2,zz2,z.g.position.y,z.f,0.38*z.cfg.scale); // melee knockback respects walls
-  z.g.position.x=zx2;z.g.position.z=zz2;
+  if(world.terrain)villagePush(z,z.g.position,zx2,zz2,ZR*z.cfg.scale);
+  else{z.g.position.x=zx2;z.g.position.z=zz2;}
   return true;
 }
 const aimOrigin=new THREE.Vector3(); // Unbobbed eye. Roll leaves the view direction unchanged.
@@ -7338,7 +7617,8 @@ function pistolHit(origin,dir,f,cannon=false){
     if(cannon&&!best.dead){
       const pos=best.g.position;
       best.staggerT=1.2;best.windup=-1;
-      [pos.x,pos.z]=collideCircle(pos.x+dir.x*.21,pos.z+dir.z*.21,pos.y,fl,.4*best.cfg.scale);
+      if(world.terrain)villagePush(best,pos,pos.x+dir.x*.21,pos.z+dir.z*.21,ZR*best.cfg.scale);
+      else [pos.x,pos.z]=collideCircle(pos.x+dir.x*.21,pos.z+dir.z*.21,pos.y,fl,.4*best.cfg.scale);
     }
     _hitPos.copy(origin).addScaledVector(dir,bt);
     burst(_hitPos,MD.blood?0x8a0a0f:0xffd23f,head?16:10,3,0.06);
@@ -7349,8 +7629,35 @@ function pistolHit(origin,dir,f,cannon=false){
 const _pv=new THREE.Vector3();
 
 const lowMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+function updateTowerGround(startX,startZ,dt){
+  // resolve wall penetration even while standing still (a knockback may have pushed us in)
+  {
+    const rr=collideCircle(player.pos.x,player.pos.z,player.pos.y,player.floor);
+    player.pos.x=rr[0];player.pos.z=rr[1];
+  }
+  // vertical
+  player.vy+=CFG.GRAV*dt;
+  player.pos.y+=player.vy*dt;
+  const g=groundAt(player.pos.x,player.pos.z,player.pos.y+0.4);
+  // Stay planted over one or two descending treads, even at 20 fps.
+  const stepDown=player.grounded&&inLane(startX,startZ)&&player.pos.y-g<.31;
+  if(player.pos.y<=g||stepDown){
+    const hardLanding=player.vy<-9;
+    player.pos.y=g;player.vy=0;player.grounded=true;
+    if(hardLanding){play('pstepRun',{vol:.5,rate:0.85});player.stepAcc=0;}
+  }else player.grounded=false;
+  if(KEY.Space&&!(ming&&player.canHold)&&player.grounded&&!G.uiLock){player.vy=CFG.JUMP;player.grounded=false;play('pstepWalk',{vol:.4});}
+  // floor tracking
+  const nf=clamp(Math.round(player.pos.y/CFG.FH),0,CFG.FLOORS);
+  if(nf!==player.floor){player.floor=nf;onFloorChange(nf);}
+  // safety net: if we ever end up outside the building, snap back to the stairwell
+  if(!isFinite(player.pos.x)||!isFinite(player.pos.z)||(ming?player.pos.x< -32||player.pos.x>30||Math.abs(player.pos.z)>16:player.pos.x<-24.4||player.pos.x>24.4||player.pos.z<-10.4||player.pos.z>10.4)){
+    player.pos.set(14.5,player.floor*CFG.FH+0.1,0);
+    player.vy=0;
+  }
+}
 function updatePlayer(dt,t){
-  ming?.beforeMove(dt);
+  ming?.beforeMove?.(dt);
   // timers
   player.throwT=Math.max(0,(player.throwT||0)-dt);
   player.attackT=Math.max(0,player.attackT-dt);
@@ -7380,7 +7687,7 @@ function updatePlayer(dt,t){
   mouse.dx=pendingX*fraction;mouse.dy=pendingY*fraction;
   mouse.sx=pendingX-mouse.dx;mouse.sy=pendingY-mouse.dy;
   player.yaw-=mouse.dx*sens;player.pitch-=mouse.dy*sens;
-  if(!G.uiLock&&!G.chatOpen){
+  if(!G.uiLock&&!G.chatOpen&&!ming?.tracing?.()){
     const turn=2.6*dt*SET.sens;
     if(KEY.ArrowLeft)player.yaw+=turn;
     if(KEY.ArrowRight)player.yaw-=turn;
@@ -7411,34 +7718,18 @@ function updatePlayer(dt,t){
     const vx=(ix*c + iz*s)*spd, vz=(iz*c - ix*s)*spd;
     player.speed=Math.hypot(vx,vz);
     let nx=player.pos.x+vx*dt,nz=player.pos.z+vz*dt;
-    [nx,nz]=collideCircle(nx,nz,player.pos.y,player.floor);
-    player.pos.x=nx;player.pos.z=nz;
+    if(world.terrain)villagePush(player,player.pos,nx,nz,CFG.R);
+    else{
+      [nx,nz]=collideCircle(nx,nz,player.pos.y,player.floor);
+      player.pos.x=nx;player.pos.z=nz;
+    }
   }else player.speed=0;
-  // resolve wall penetration even while standing still (a knockback may have pushed us in)
-  {
-    const rr=collideCircle(player.pos.x,player.pos.z,player.pos.y,player.floor);
-    player.pos.x=rr[0];player.pos.z=rr[1];
-  }
-  // vertical
-  player.vy+=CFG.GRAV*dt;
-  player.pos.y+=player.vy*dt;
-  const g=groundAt(player.pos.x,player.pos.z,player.pos.y+0.4);
-  // Stay planted over one or two descending treads, even at 20 fps.
-  const stepDown=player.grounded&&inLane(startX,startZ)&&player.pos.y-g<.31;
-  if(player.pos.y<=g||stepDown){
-    const hardLanding=player.vy<-9;
-    player.pos.y=g;player.vy=0;player.grounded=true;
-    if(hardLanding){play('pstepRun',{vol:.5,rate:0.85});player.stepAcc=0;}
-  }else player.grounded=false;
-  if(KEY.Space&&!(ming&&player.canHold)&&player.grounded&&!G.uiLock){player.vy=CFG.JUMP;player.grounded=false;play('pstepWalk',{vol:.4});}
-  // floor tracking
-  const nf=clamp(Math.round(player.pos.y/CFG.FH),0,CFG.FLOORS);
-  if(nf!==player.floor){player.floor=nf;onFloorChange(nf);}
-  // safety net: if we ever end up outside the building, snap back to the stairwell
-  if(!isFinite(player.pos.x)||!isFinite(player.pos.z)||(ming?player.pos.x< -32||player.pos.x>30||Math.abs(player.pos.z)>16:player.pos.x<-24.4||player.pos.x>24.4||player.pos.z<-10.4||player.pos.z>10.4)){
-    player.pos.set(14.5,player.floor*CFG.FH+0.1,0);
-    player.vy=0;
-  }
+  if(world.terrain){
+    if(!moving)villagePush(player,player.pos,player.pos.x,player.pos.z,CFG.R);
+    // In the village Space belongs to breath control. The walk root stays on its support.
+    player.vy=0;player.grounded=true;player.floor=0;
+    updateVillageDistrict();
+  }else updateTowerGround(startX,startZ,dt);
   // steps + noise · each footfall is its own sound, weighted by gait, alternating L/R
   const travel=Math.min(player.speed*dt,Math.hypot(player.pos.x-startX,player.pos.z-startZ));
   const walking=player.grounded&&travel>dt*.5;
@@ -7471,7 +7762,7 @@ function updatePlayer(dt,t){
   if(player._lastSpotOn!==spotOn){player._lastSpotOn=spotOn;_forceShadow=true;}
   camFill.distance=player.on?9.5:3.8;
   camFill.intensity=player.on?(ming?2.5:.58)*dim*flick:0.16;
-  if(player.floor===CFG.FLOORS)camFill.intensity=Math.max(.52,camFill.intensity);
+  if(!world.terrain&&player.floor===CFG.FLOORS)camFill.intensity=Math.max(.52,camFill.intensity);
   muzzleT=Math.max(0,muzzleT-dt);
   if(muzzle)muzzle.intensity=muzzleT>0?(ming?16:50):0;
   // attack: pistol / crowbar / shove
@@ -7516,10 +7807,12 @@ function updatePlayer(dt,t){
       let px2=bx+ux*over*(1-give),pz2=bz+uz*over*(1-give);
       [px2,pz2]=collideCircle(px2,pz2,player.pos.y,player.floor); // push respects walls
       if(Math.hypot(px2-bx,pz2-bz)>0.4){px2=bx;pz2=bz;} // never eject through a wall
-      player.pos.x=px2;player.pos.z=pz2;
+      if(world.terrain)villagePush(player,player.pos,px2,pz2,CFG.R);
+      else{player.pos.x=px2;player.pos.z=pz2;}
       let zx=z.g.position.x-ux*over*give,zz=z.g.position.z-uz*over*give;
       [zx,zz]=collideCircle(zx,zz,z.g.position.y,z.f,ZR*z.cfg.scale);
-      if(!inSafeRoom(z.f,zx,zz)||inSafeRoom(z.f,z.g.position.x,z.g.position.z)){z.g.position.x=zx;z.g.position.z=zz;}
+      if(world.terrain)villagePush(z,z.g.position,zx,zz,ZR*z.cfg.scale);
+      else if(!inSafeRoom(z.f,zx,zz)||inSafeRoom(z.f,z.g.position.x,z.g.position.z)){z.g.position.x=zx;z.g.position.z=zz;}
     }
   }
   // camera
@@ -7716,7 +8009,7 @@ function hudStats(){
   }
 }
 function hudInv(){
-  if(ming)return ming.hud();
+  if(ming)return ming.hud?.();
   $('slotCrowbar').classList.toggle('off',false);
   $('slotCrowbar').querySelector('.n').textContent=INV.crowbar?'☰':'✊';
   $('slotCrowbarL').textContent=T(INV.crowbar?'hud_crowbar':'hud_fists');
@@ -7811,6 +8104,10 @@ function guide(dest){
 }
 function questTarget(){
   if(G.flags.victory)return null;
+  if(openVillage()){
+    const q=ming?.target?.();
+    return q?guide({...q,...q.approach,floor:0}):null;
+  }
   if(ming)return ming.target();
   const p=questPos(QUEST[clamp(qi,0,QUEST.length-1)]);
   if(!p||p.f===undefined)return null;
@@ -7833,6 +8130,10 @@ function waypointDir(){
 let RESTORING=false; // suppress radio beats while restoring a save / applying a net snapshot
 let bannerTO=null;
 function questCheck(){
+  if(openVillage()){
+    ming?.questCheck?.();
+    return renderObjective(false);
+  }
   let advanced=false;
   while(qi<QUEST.length-1&&QUEST[qi].done()){qi++;advanced=true;}
   if(advanced){
@@ -7846,6 +8147,7 @@ function questCheck(){
   renderObjective(advanced&&!RESTORING);
 }
 function renderObjective(banner){
+  if(openVillage())return ming?.renderObjective?.(banner);
   const cur=clamp(qi,0,QUEST.length-1);
   if(ming){
     const objective=T(questKey(cur));
@@ -7963,18 +8265,29 @@ function storyLine(f){
   if(hasT('s'+f))return T('s'+f);
   return null;
 }
+function updateVillageDistrict(){
+  const p=player.pos;
+  const id=ming?.districtAt?.(p)??world.terrain.districts.find(d=>
+    Math.abs(p.x-d.x)<=d.width/2&&Math.abs(p.z-d.z)<=d.depth/2)?.id??'village';
+  if(id!==world.district){
+    world.district=id;
+    ming?.onDistrictChange?.(id);
+  }
+}
 function setFloorVisibility(f){
+  if(openVillage()){for(const level of world.levels)level.visible=true;return;}
   world.levels.forEach((level,i)=>level.visible=Math.abs(i-f)<=2);
   if(world.roofGroup)world.roofGroup.visible=f>=CFG.FLOORS-1;
 }
 function onFloorChange(f){
+  if(world.terrain)return updateVillageDistrict();
   if(spot){spot.shadow.camera.far=f>=CFG.FLOORS?34:22;spot.shadow.camera.updateProjectionMatrix();_forceShadow=true;}
   playerMaxFloor=Math.max(playerMaxFloor,f);
   if(ming){CHECK.floor=Math.max(CHECK.floor,f);return ming.floor(f);}
   // "get there" steps only count while they are the current step
   if(f>=4&&qi===QI.q_gate3)G.flags.reach4=true;
   if(f>=CFG.FLOORS&&qi===QI.q_roof)G.flags.reachRoof=true;
-  CHECK.floor=Math.max(CHECK.floor,Math.min(f,CFG.FLOORS-1));
+  CHECK.floor=Math.max(CHECK.floor,Math.min(f,Math.max(0,CFG.FLOORS-1)));
   setFloorVisibility(f);
   $('floorLbl').textContent=f>=CFG.FLOORS?T('roof'):(f===0?T('floor0'):T('floor',{n:f}));
   if(!G.floorsSeen.has(f)){
@@ -8051,7 +8364,7 @@ function flipBreaker(isMain){
   questCheck();
 }
 function interactTargets(){
-  if(ming){const o=ming.nearest();return o?.dur?{hold:o}:{use:o};}
+  if(ming){const o=ming.nearest?.();return o?.dur?{hold:o}:{use:o};}
   const out={e:null,hold:null,enter:null,info:null};
   if(G.uiLock||player.dead||player.down||G.paused||!world.built)return out;
   const R2=2.3*2.3;
@@ -8168,7 +8481,7 @@ function updateInteract(dt){
       dist2(player.pos.x,player.pos.z,r.x,r.z)<2.3**2&&sightLine(player.pos,r,r.f);
     const friend=G.mp&&!player.down&&!player.dead&&!G.uiLock&&[...net.remotes.values()].find(reachable);
     if(holdAct&&(!friend||holdAct.id!=='rev'+friend.id||!KEY.KeyQ))cancelHold();
-    if(!friend)return ming.interact(dt);
+    if(!friend)return ming.interact?.(dt);
     const label=T('l_revive',{n:friend.name||'friend'});
     if(KEY.KeyQ&&!holdAct)startHold({kind:'revive',id:'rev'+friend.id,dur:3,x:friend.x,z:friend.z});
     showPrompt([{key:'hold',label}]);
@@ -8963,7 +9276,7 @@ let jieunHintT=8;
 let ambT=rand(30,65);   // match the re-arm range below, so the first sound isn't front-loaded every run
 let scareT=rand(130,220);
 function updateEvents(dt){
-  if(ming)return ming.tick(dt);
+  if(ming)return ming.tick?.(dt);
   if(G.paused)return; // a chapter comic is up: the world holds its breath
   storyProximity();
   // blackouts (scary only · lite gets a harmless blink)
@@ -9296,7 +9609,9 @@ const _eA=new THREE.Vector3(),_eB=new THREE.Vector3();
 const smooth01=k=>{k=clamp(k,0,1);return k*k*(3-2*k);};
 function startEnding(){
   if(ming){
-    extractProg=1;ming.state.hold=ROOF.HOLD;
+    extractProg=1;
+    if(!openVillage())ming.state.hold=ROOF.HOLD;
+    if(!ming.board)return showVictory();
     G.uiLock='ending';document.body.classList.add('cine');
     $('subtitle').textContent='';
     ending=ming.board(playerBody,vm);
@@ -9500,8 +9815,8 @@ function updateEnding(dt){
   }
   if(t>22.2)showVictory();
 }
-function skipEnding(){if(ending&&ending.t>1)showVictory();}
-function showVictory(){
+function skipEnding(){if(ending&&ending.t>1){if(openVillage())ming.ending(ending,11);else showVictory();}}
+function showVictory(endingSummary){
   if(ending)hushSpatial();
   ending=null;
   G.uiLock=null;
@@ -9513,7 +9828,8 @@ function showVictory(){
   if($('vicH'))$('vicH').textContent=T('vic_h');
   if($('vicP'))$('vicP').textContent=T(lite?'vic_subl':'vic_sub');
   if(ming){
-    $('vicH').textContent=ming.text('end');$('vicP').textContent=ming.text('zone5');
+    $('vicH').textContent=ming.text?.('end')??CAMPAIGNS[G.mapId].title;
+    $('vicP').textContent=openVillage()?(endingSummary||ming.text('result'+ming.state.endingChoice)):ming.text('zone5');
     $('vicArt').style.display='none';
   }else if($('vicArt')){
     const jeSaved=!!(G.flags.jieunEscaped||companion());
@@ -9873,8 +10189,13 @@ function joinRoom(code){
   connect(0);
 }
 function lobbyNames(){return [G.myName,...[...net.remotes.values()].map(r=>r.name)];}
+function surfacePacket(p,grounded=true){
+  const s=world.terrain.sample(p.x,p.z);
+  return {x:p.x,z:p.z,y:grounded?s.y:p.y,surfaceId:s.surfaceId,grounded};
+}
 function sendPosition(override){
   netSend({t:'pos',fv:2,ammo:INV.ammo,x:+player.pos.x.toFixed(2),y:+player.pos.y.toFixed(2),z:+player.pos.z.toFixed(2),
+    ...(world.terrain?surfacePacket(player.pos,player.grounded):{}),
     p:+player.pitch.toFixed(2),yaw:+player.yaw.toFixed(2),f:player.floor,fl:flagsBits(),pry:holdAct?.lock&&override!=='cancel'?holdAct.id:null,hp:player.hp|0,override,cam:selectedCamera()});
 }
 // Track the guest's continuous hold against host time and the same reach test.
@@ -9964,6 +10285,13 @@ function onData(d,con){
     const r=net.remotes.get(con.meta&&con.meta.id);
     if(!r)return;
     if(![d.x,d.y,d.z,d.yaw??0].every(Number.isFinite)||!Number.isInteger(d.f)||d.f<0||d.f>CFG.FLOORS)return;
+    if(world.terrain){
+      const s=world.terrain.sample(d.x,d.z);
+      if(!s.valid||!s.walkable)return;
+      r.grounded=d.grounded!==false;
+      r.surfaceId=s.surfaceId;
+      if(r.grounded)d.y=s.y;
+    }
     d.fl=unpackFlags(d.fl,d.fv);
     const distance=Math.hypot(d.x-r.x,d.z-r.z);
     const elapsed=G.time-r.sampleTime;
@@ -10060,6 +10388,12 @@ function applyLeaf(packet,action){
 function makeSnapshot(){
   const ps=[['H',+player.pos.x.toFixed(2),+player.pos.z.toFixed(2),+player.pos.y.toFixed(2),+player.yaw.toFixed(2),player.floor,flagsBits(),G.myName,+player.pitch.toFixed(2)]];
   for(const r of net.remotes.values())ps.push([r.id,+r.x.toFixed(2),+r.z.toFixed(2),+ (r.y||0).toFixed(2),+r.yaw.toFixed(2),r.f||0,r.fl||0,r.name,r.p||0]);
+  if(world.terrain)for(const row of ps){
+    const actor=row[0]==='H'?player:net.remotes.get(row[0]);
+    const packet=surfacePacket(actor.pos||actor,actor.grounded!==false);
+    row[1]=packet.x;row[2]=packet.z;row[3]=packet.y;
+    row.push(packet.surfaceId,packet.grounded);
+  }
   const zb=world.zombies.map(z=>{
     const p=z.g.position,exact=z.type==='jieun';
     const row=[z.id,exact?p.x:+p.x.toFixed(1),exact?p.y:+p.y.toFixed(1),exact?p.z:+p.z.toFixed(1),
@@ -10067,6 +10401,11 @@ function makeSnapshot(){
       z.dead?1:0,Math.max(0,ZTYPE_LIST.indexOf(z.type)),z.hp,z.f];
     if(exact)row.push(null,null,z.turnAge??JE_RISE,z.windup,z.hurtT);
     else if(z.feedPhase!==undefined)row.push(z.feedPhase,z.feedStart);
+    if(world.terrain){
+      const packet=surfacePacket(p);
+      row[1]=packet.x;row[2]=packet.y;row[3]=packet.z;
+      row[15]=packet.surfaceId;row[16]=packet.grounded;
+    }
     return row;
   });
   const je=world.npcs&&npcByKey('jieun');
@@ -10104,6 +10443,7 @@ function sendWorld(con){
     locks:world.doors.filter(d=>d.padlocked).map(d=>d.id),boards:[...G.boardsBroken],checkpoint:CHECK.floor,qi,parkTime:npcByKey('park')?.turn?.elapsed};
   state.mapId=G.mapId;state.leavesV1=doorStates();state.run=G.seed;
   const snap=makeSnapshot();
+  if(world.terrain)state.ming=snap.ming;
   state.jieun=saveJieun();
   snap.awareness=net.remotes.get(con.meta.id)?.awareness||'';
   con.send({t:'state',mapId:G.mapId,state,snap});
@@ -10116,17 +10456,21 @@ function applySnapState(s){
   try{
     for(const k in s.flags||{})if(s.flags[k]===true)G.flags[k]=true;
     Object.assign(G.cards,s.cards);
-    CHECK.floor=s.checkpoint||0;
+    CHECK.floor=world.terrain?0:s.checkpoint||0;
     for(const b of s.boards||[])breakBoardQuiet(b);
     restoreLocks(s);
     if(s.leavesV1)for(const packet of s.leavesV1)applyLeaf(packet);
     if(s.doors){
       const open=new Set(s.doors);
       if(!s.leavesV1)for(const d of world.doors)if(d.open!==open.has(d.id))d.setOpen(open.has(d.id),false);
-      if(net.start?.mid||CHECK.floor>0)player.pos.set(14.5,CHECK.floor*CFG.FH+.1,0);
+      if(!world.terrain&&(net.start?.mid||CHECK.floor>0))player.pos.set(14.5,CHECK.floor*CFG.FH+.1,0);
     }
     for(const f of s.gates||[]){const g=world.gates.find(g=>g.f===f);if(g&&!g.open)g.openQuiet();}
     for(const id of s.taken||[]){G.taken.add(id);const it=world.items.find(i=>i.id===id);if(it&&!it.taken){it.taken=true;it.g.visible=false;}}
+    if(world.terrain){
+      if(s.ming)restoreCampaign(s.ming,true);
+      villageStart(true);
+    }
     if(ming)return;
     restoreBreakers();
     if(typeof s.qi==='number')qi=Math.max(qi,s.qi);
@@ -10156,6 +10500,10 @@ function restoreBreakers(){
     if(holdAct?.mesh!==bk.mesh)setSwitch(bk,on);
   }
 }
+function restoreCampaign(state,silent=false){
+  if(ming.restore)ming.restore(state,silent);
+  else Object.assign(ming.state,state);
+}
 function applySnap(s){
   if(!world.built||G.host||s.run!=null&&s.run!==G.seed||ming&&G.flags.victory)return;
   if(ming&&s.ming){
@@ -10163,7 +10511,7 @@ function applySnap(s){
     const last=s.ming.lastShot;
     if(last&&last.seq>ming.state.shot&&last.owner!=='r'+G.myId&&last.f===player.floor)
       mingShot(new THREE.Vector3().fromArray(last.origin),new THREE.Vector3().fromArray(last.dir),last.f,last.cannon,last.owner);
-    ming.restore(s.ming);
+    restoreCampaign(s.ming);
   }
   if(s.leavesV1&&s.simTime>=(net.lastLeafTime??-Infinity)){
     net.lastLeafTime=s.simTime;
@@ -10204,12 +10552,21 @@ function applySnap(s){
     let r=net.remotes.get(id);
     if(!r){r={id,name:p[7]||'Friend',x:p[1],y:p[3],z:p[2],yaw:p[4],f:p[5],fl:p[6],down:!!(p[6]&4),dead:!!(p[6]&8)};r.vis=new RemotePlayer(id,r.name);net.remotes.set(id,r);}
     r.x=p[1];r.z=p[2];r.y=p[3];r.yaw=p[4];r.f=p[5];r.fl=unpackFlags(p[6],s.fv);r.name=p[7]||r.name;r.p=p[8]||0;
+    if(world.terrain){
+      r.surfaceId=p[9];r.grounded=p[10]!==false;
+      if(r.grounded)r.y=groundAt(r.x,r.z);
+    }
     r.down=!!(p[6]&4);r.dead=!!(p[6]&8);r.spec=!!(r.fl&512);
     remoteSample(r);
   }
   for(const[id,r]of net.remotes){if(!seen.has(id)){if(r.vis)r.vis.remove();net.remotes.delete(id);}}
   const zseen=new Set();
   for(const a of s.zb){
+    if(world.terrain){
+      const s=world.terrain.sample(a[1],a[3]);
+      if(!s.valid||!s.walkable)continue;
+      if(a[16]!==false)a[2]=s.y;
+    }
     let z=world.zmap&&world.zmap.get(a[0]);
     if(!z){
       NET_SPAWN=true;
@@ -10228,6 +10585,7 @@ function applySnap(s){
       if(z.type!=='jieun')z.g.position.set(a[1],a[2],a[3]);
     }
     z.miss=0;zseen.add(z);
+    if(world.terrain){z.netSurface=a[15];z.netGrounded=a[16]!==false;}
     z.netX=a[1];z.netY=a[2];z.netZ=a[3];z.netYaw=a[4];z.netState=a[5];z.netF=a[9]??Math.round(a[2]/CFG.FH);z.netDead=!!a[6];
     if(typeof a[8]==='number')z.hp=a[8];
     if(z.type==='jieun'&&a[12]!=null){
@@ -10254,6 +10612,7 @@ function applySnap(s){
     if(zseen.has(z))continue;
     if((z.miss=(z.miss||0)+1)<3)continue;
     if(z.g.parent)z.g.parent.remove(z.g);
+    world.supportRegistry?.records.delete(z.g);
     world.zombies.splice(i,1);
     if(world.zmap&&world.zmap.get(z.id)===z)world.zmap.delete(z.id);
   }
@@ -10265,7 +10624,7 @@ function applySnap(s){
   }
 }
 function onEv(d,from){
-  if(d.k==='ming')return ming?.receive(d,from);
+  if(d.k==='ming')return ming?.receive?.(d,from);
   if(ancient()&&['flag','gate','qi','cctv','zspawn','jchoice'].includes(d.k))return;
   // Never relay a legacy terminal action or let generic progress events bypass the panel.
   if(d.k==='shutter'||(d.k==='flag'&&d.n==='shutter'))return;
@@ -10415,7 +10774,7 @@ function onEv(d,from){
            dist2(r.x,r.z,d.x,d.z)>1||Math.abs(d.y-r.y)>2.2||!sightLine(r,d,d.f))return;
         r.noiseAt=r.shotAt=G.time;
         if(ming){
-          if(ming.state.step<=(d.cannon?9:4))return;
+          if(ming.state.loot[d.cannon?'huochong':'crossbow']!==r.id)return;
           mingShot(new THREE.Vector3(d.x,d.y,d.z),new THREE.Vector3(d.dx,d.dy,d.dz).normalize(),d.f,!!d.cannon,'r'+r.id);
           return;
         }
@@ -10508,7 +10867,9 @@ class RemotePlayer{
     this.parts=refreshSurvivor(this.parts,r.id);
     const g=this.parts.g,s=remoteAt(r);
     g.visible=!ending?.boarded&&!r.spec&&!(player.spec&&G.specId===r.id);
-    g.position.set(s.x,s.y,s.z);
+    if(world.terrain&&r.grounded){
+      if(!plantVillage(r,g.position,s))plantVillage(r,g.position,r);
+    }else g.position.set(s.x,s.y,s.z);
     g.rotation.y=s.yaw;
     const moved=Math.hypot(s.x-this.lx||0,s.z-this.lz||0)>.001;
     animateSurvivor(this.parts,dt,r.fl|(r.down?4:0)|(r.dead?8:0),moved,s.p||0);
@@ -10566,10 +10927,10 @@ function onKey(code){
   }
   if(G.uiLock==='give'){
     const n=/^(Digit|Numpad)([1-5])$/.exec(code);
-    if(n)giveItem(+n[2]-1);else if(code==='Escape'||code==='KeyB')closeGive();
+    if(n)giveItem(+n[2]-1);else if(code==='Escape'||code===(openVillage()?'KeyY':'KeyB'))closeGive();
     return;
   }
-  if(G.mp&&code==='KeyB'&&!G.uiLock){openGive();return;}
+  if(G.mp&&code===(openVillage()?'KeyY':'KeyB')&&!G.uiLock){openGive();return;}
   if(code==='KeyI'&&!G.uiLock){showHelp(!G.helpOpen);return;}
   if(G.uiLock==='ending'){if(code==='Space'||code==='Enter'||code==='Escape')skipEnding();return;}
   if(G.uiLock==='note'&&(code==='KeyE'||code==='Escape'||code==='Enter')){closeNote();return;}
@@ -10589,7 +10950,7 @@ function onKey(code){
     if((code==='KeyE'||code==='Enter')&&G.respawnPending)respawnPlayer(); // [E] = confirm: respawn instantly
     return;
   }
-  if(ming?.key(code))return;
+  if(ming?.key?.(code))return;
   switch(code){
     case 'KeyF':
       if(!INV.flashlight){toast(T('t_notorch'));break;}
@@ -10727,7 +11088,7 @@ function updateChapters(){
   }
   if(film||!MD.jumpscares||G.paused||G.uiLock||player.dead||player.down||G.flags.victory)return;
   for(const ch of ming?mingChapters:CHAPTERS){
-    if(!G.chaptersSeen.has(ch.id)&&(ming?playerMaxFloor>=ch.f:ch.when())){
+    if(!G.chaptersSeen.has(ch.id)&&(openVillage()?(ming.chapterReady?.(ch)??ch.when?.()):ming?playerMaxFloor>=ch.f:ch.when())){
       showChapter(ch);
       if(G.mp)netBroadcast({t:'ev',k:'chapter',id:ch.id});
       break;
@@ -10987,9 +11348,9 @@ function updateFurnitureVisibility(floor,view=camera){
 function updateLightBudget(view=camera) {
   if (!world.lightBudgets) return;
   const floor=Math.floor(view.position.y/CFG.FH);
-  if(world.built)updateFurnitureVisibility(floor,view);
+  if(world.built&&!openVillage())updateFurnitureVisibility(floor,view);
   if(!ming&&MD.sky==='night')world.hemi.intensity=floor>=CFG.FLOORS?2.8:.30;
-  if(!world.built||floor<0||floor>=CFG.FLOORS||(view===camera&&view.position.x>=CFG.TOWER.x0-3)){
+  if(openVillage()||!world.built||floor<0||floor>=CFG.FLOORS||(view===camera&&view.position.x>=CFG.TOWER.x0-3)){
     view.layers.enableAll(); // shader warm-up, tower, rooftop and ending
   }else{
     view.layers.set(0);
@@ -11005,7 +11366,7 @@ function updateLightBudget(view=camera) {
       if (ancestor !== scene) continue;
       light.getWorldPosition(lightPosition);
       // The upper floor stays visible for its slab, but its lights cannot shine through it.
-      if(view!==camera&&(Math.floor(lightPosition.y/CFG.FH)!==floor||world.pickupLights.includes(light)))continue;
+      if(!openVillage()&&view!==camera&&(Math.floor(lightPosition.y/CFG.FH)!==floor||world.pickupLights.includes(light)))continue;
       const reserved=light===world.roofLight||light===world.heli?.spot;
       light.userData.budgetScore = reserved ? -Infinity : lightPosition.distanceTo(view===camera?player.pos:view.position) - light.intensity * 0.4;
       ranked.push(light);
@@ -11033,20 +11394,39 @@ function* worldSteps(mode){
   const layoutRandom=seededRandom(G.seed);
   gameRandom=layoutRandom;
   try{
-    ROOF.HOLD=CAMPAIGNS[G.mapId].holdSeconds;
+    if(!openVillage())ROOF.HOLD=CAMPAIGNS[G.mapId].holdSeconds;
     buildTextures();
     const build=campaignBuilder(G.mapId);
     configurePlate();
     if(build){
       buildMaterials();
+      if(world.terrain){
+        const level=world.terrain.buildTerrainMesh(THREE);
+        world.levels.push(level);scene.add(level);
+        world.layout[0]={rooms:[]};
+        for(const col of level.cover.columns){
+          const {x,z}=col.position;
+          world.cols[0].push(villageCollider({x,z,width:.56,depth:.56,y0:.1,y1:3,los:true}));
+        }
+      }
       Object.assign(INV,{dao:false,crossbow:false,huochong:false,powder:0,medkit:2,flare:3,barrels:3});
       Object.assign(player,{weapon:'fists',qi:6,snuff:0,holding:false});
       ming=world.ming=build({THREE,scene,world,CFG,G,ROOF,V2,player,INV,KEY,net,camera,DoorC,spawnZombie,
+        terrain:world.terrain,grounding:villageGrounding,villageGrounding,createVillageTerrain,
+        registry:world.supportRegistry,villageCollider,groundAt,reachClear,losClear,clearPath,navIndex,
         mergeStaticTree,random:layoutRandom,$,translate:T,showPrompt,setBar,showSub,play,burst,emitNoise,roomAt,
         remember,releasePortal,buildHumanoid,upgradeRig,navInvalidate,sightLine,netSend,netBroadcast,
         questCheck,doVictory,refreshHUD:hudInv,sendPosition,doorPoint,reviveLocal,collideCircle,moveActor,navigate,
-        showVictory,survivorBody,guide,audio:mingAudio,progress:(step,xp)=>{qi=step;extractProg=xp;}});
-      QUEST.splice(0,QUEST.length,...ming.quests);
+        showVictory,survivorBody,guide,audio:mingAudio,
+        villageMix:(strength,river)=>{
+          setLoop('suona_wedding_drone',.29*strength);
+          setLoop('river_current_loop',river*(.08+.32*strength));
+        },progress:(step,xp)=>{qi=step;extractProg=xp;}});
+      if(openVillage()){
+        ming=world.ming=ming||{};
+        ming.state??={};
+      }
+      QUEST.splice(0,QUEST.length,...(ming.quests||[]));
       qi=0;
     }
     else{
@@ -11085,7 +11465,7 @@ function* worldSteps(mode){
     if (light.isDirectionalLight) directions.push(light);
   });
   world.allDynPoints=points;
-  world.lightBudgets=[makeLightBudget(THREE.PointLight,8,points),
+  world.lightBudgets=[makeLightBudget(THREE.PointLight,openVillage()?6:8,points),
     makeLightBudget(THREE.SpotLight,1,spots),makeLightBudget(THREE.DirectionalLight,1,directions)];
   setFloorVisibility(0);
   updateLightBudget();
@@ -11109,7 +11489,7 @@ function* worldSteps(mode){
   const entry=scene.children.filter(o=>!levels.includes(o)||o===levels[0]);
   const groundPrograms=compile(entry,parallel);
   yield CFG.FLOORS+3;
-  const firstPrograms=compile([levels[1]],parallel);
+  const firstPrograms=levels[1]?compile([levels[1]],parallel):null;
   if(parallel){
     // Upload the entry view in short batches while the driver links programs.
     // A synchronous first draw otherwise waits for all pending links at once.
@@ -11176,14 +11556,15 @@ function beginGame(cont){
   $('menu').style.display='none';$('lobby').style.display='none';$('prologue').style.display='none';
   $('hud').style.display='block';
   $('hintKey').innerHTML=T('hint')+(G.mp?T('hint_mp'):'');
-  if(cont||(G.mp&&!G.host&&(net.start?.mid||CHECK.floor>0)))player.pos.set(14.5,CHECK.floor*CFG.FH+0.1,0);
+  if(world.terrain)villageStart(cont||!!net.start?.mid);
+  else if(cont||(G.mp&&!G.host&&(net.start?.mid||CHECK.floor>0)))player.pos.set(14.5,CHECK.floor*CFG.FH+0.1,0);
   else{
     const [x,z]=G.mp&&!G.host?receptionSpawn(net.mySlot,G.myId):[-21.5,0];
     player.pos.set(x,.1,z);
     player.yaw=Math.atan2(x+22.6,z-1.15);
     player.pitch=-.36;
   }
-  if(ming&&!cont&&!net.start?.mid){
+  if(ming&&!world.terrain&&!cont&&!net.start?.mid){
     player.pos.set(-28.2,G.mp?0.08:0,G.mp?(net.mySlot||0)*.55:0);
     player.yaw=-Math.PI/2;player.pitch=-.15;
   }
@@ -11197,7 +11578,7 @@ function beginGame(cont){
   aimOrigin.copy(player.pos);aimOrigin.y+=CFG.EYE;
   onFloorChange(clamp(Math.round(player.pos.y/CFG.FH),0,CFG.FLOORS));
   hudInv();hudStats();questCheck();
-  if(ming){player.floor=CHECK.floor;G.ringTipA=G.ringTipB=1;ming.restore(ming.state,true);return;}
+  if(ming){player.floor=CHECK.floor;G.ringTipA=G.ringTipB=1;ming.restore?.(ming.state,true);return;}
   if(cont){
     setTimeout(()=>radio(T(MD.id==='lite'?'radio_cont_l':'radio_cont')),1500);
   }else{
@@ -11251,7 +11632,8 @@ function saveGame(){
     localStorage.setItem('zf_save',JSON.stringify({
       ming:ming?{state:ming.state,inv:INV}:undefined,
       v:3,mapId:G.mapId,mode:MD.id,seed:G.seed,ts:Date.now(),leavesV1:doorStates(),
-      qk:QUEST[qi].k,cards:G.cards,flags,parkTime:npcByKey('park')?.turn?.elapsed,
+      villageVersion:openVillage()?CAMPAIGNS[G.mapId].saveVersion??2:undefined,
+      qk:QUEST[qi]?.k,cards:G.cards,flags,parkTime:npcByKey('park')?.turn?.elapsed,
       jieun:saveJieun(),
       inv:{crowbar:INV.crowbar,flare:INV.flare,medkit:INV.medkit,fl:INV.flashlight,pistol:INV.pistol,ammo:INV.ammo,weapon:player.weapon},
       battery:Math.round(player.battery),hp:Math.round(player.hp),
@@ -11265,6 +11647,8 @@ function saveGame(){
 function loadSave(){
   try{const s=JSON.parse(localStorage.getItem('zf_save')||'null');
     if(!s||s.v!==3)return null; // saves from before the mission-chain rewrite are incompatible
+    const campaign=CAMPAIGNS[s.mapId];
+    if(campaign?.topology==='open-village'&&s.villageVersion!==(campaign.saveVersion??2))return null;
     return s;}
   catch(e){return null;}
 }
@@ -11281,7 +11665,7 @@ function applySave(s){
     if(s.inv){INV.crowbar=!!s.inv.crowbar;INV.flare=s.inv.flare|0;INV.medkit=s.inv.medkit|0;INV.flashlight=!!s.inv.fl;
       INV.pistol=!!s.inv.pistol;INV.ammo=s.inv.ammo|0;player.weapon=s.inv.weapon==='pistol'&&INV.pistol?'pistol':'melee';}
     player.battery=s.battery??70;player.hp=clamp(s.hp??100,20,100);
-    CHECK.floor=clamp(s.checkpoint|0,0,CFG.FLOORS-1);
+    CHECK.floor=clamp(s.checkpoint|0,0,Math.max(0,CFG.FLOORS-1));
     playerMaxFloor=CHECK.floor;
     G.time=s.time||0;G.stats.kills=s.kills||0;G.stats.deaths=s.deaths||0;
     G.lives=(typeof s.lives==='number')?s.lives:3;
@@ -11297,7 +11681,8 @@ function applySave(s){
       if(s.ming){
         Object.assign(INV,s.ming.inv);
         player.weapon=s.inv.weapon;
-        ming.restore(s.ming.state,true);
+        restoreCampaign(s.ming.state,true);
+        if(world.terrain)villageStart(true);
       }
       return;
     }
@@ -11310,6 +11695,7 @@ setInterval(()=>{if(!film&&G.mode==='playing'&&!G.mp&&G.started&&!G.flags.victor
 
 /* ---------------- [Tab] goals overlay ---------------- */
 function toggleGoals(show){
+  if(openVillage())return ming?.toggleGoals?.(show);
   const el=$('goals');
   if(!show){el.style.display='none';return;}
   if(G.mode!=='playing')return;
@@ -11383,6 +11769,14 @@ function disposeWorldResources(){
   world.resources=null;
 }
 function resetWorld(){
+  if(world.terrain){
+    ming?.dispose?.();
+    world.terrain.onChange=world.terrain.sweep=null;
+    world.supportRegistry.records.clear();
+    world.terrain=world.supportRegistry=world.district=null;
+    player.lastSafePosition=player.lastSafeSurface=null;
+    configurePlate('seowon');
+  }
   if(ming){
     ming=world.ming=null;
     QUEST.splice(0,QUEST.length,...schoolQuests);
@@ -11456,7 +11850,10 @@ function setLang(l){
   LANG=l;
   try{localStorage.setItem('zf_lang',l);}catch(e){}
   if(ming&&G.mode==='playing'&&world.built){
-    applyLang();ming.floor(player.floor);ming.hud();return;
+    applyLang();
+    if(openVillage())ming.onDistrictChange?.(world.district);
+    else ming.floor(player.floor);
+    ming.hud?.();return;
   }
   if(G.mode==='playing'&&world.built){
     const y=player.pos.y;
@@ -11707,7 +12104,7 @@ init();
 window.__game={V2,G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,pings,net,scene,renderer,
   getMD:()=>MD,NAV,navIndex,navPortal,navIdx,navMask,navField,getXP:()=>extractProg,setXP:v=>{extractProg=v;},drawCCTV,openCCTV,giveJieunMedkit,onKey,questTarget,waypointDir,getQuest:()=>qi,setQuest:v=>{qi=v;},startWorld,beginGame,saveGame,loadSave,applySave,questCheck,resetWorld,addKeepClear,boxHitsKeepClear,
   QUEST,QI,questAt,npcByKey,startJieunChoice,resolveJieun,companion,doVictory,getEnding:()=>ending,takeItem,giveItem,openGive,micToggle,VOICE,damagePlayer,reviveLocal,playerTurns,onPlayerDown,GUN,MELEE,interactTargets,freeSpot,inSafeRoom,lightRoofFlare,parkTurn,debris,ROOF,T,getExtract:()=>extractProg,getHold:()=>holdAct,workProg,
-  spawnZombie,emitNoise,makeSnapshot,...(QA_HEADLESS||!IS_BROWSER?{onData,updateChapters,onFloorChange,updateEnding,flagsBits,getBody:()=>playerBody}:{}),applySnap,applySnapState,collideCircle,groundAt,losClear,doorPoint,noting:null,getAUD:()=>AUD,ensureAudio,spatialAudio,
+  spawnZombie,emitNoise,makeSnapshot,...(QA_HEADLESS||!IS_BROWSER?{onData,updateChapters,onFloorChange,updateEnding,flagsBits,moveActor,clearPath,reachClear,sightLine,villageCollider,getBody:()=>playerBody}:{}),applySnap,applySnapState,collideCircle,groundAt,losClear,doorPoint,noting:null,getAUD:()=>AUD,ensureAudio,spatialAudio,
   step:(n=1)=>{ // headless/suspended-tab testing: run the update pipeline without rAF
     const dt=1/60;
     for(let i=0;i<n;i++){

@@ -1,1011 +1,1068 @@
 import { registerCampaignBuilder } from './campaigns.js';
 
+// Keep the evidence index stable across languages, save files and peers.
 const copy = {
-  zone0:'Mortuary cellars|义庄地窖|Hầm nghĩa trang|Ruang jenazah',
-  zone1:'Yamen courtyard|衙门天井与药庐|Sân nha môn|Pelataran Yamen',
-  zone2:'Bell pavilion|钟楼机关阁|Lầu chuông|Paviliun lonceng',
-  zone3:'Blood shrine|封魔祠堂与火器库|Đền máu|Kuil darah',
-  zone4:'Pagoda gallery|镇魂阁廊|Hành lang trấn hồn|Galeri pagoda',
-  zone5:'Watchtower summit|烽火高阁|Đỉnh tháp canh|Puncak menara',
-  lantern:'Take the oil lantern [F]|取竹提灯 [F]|Lấy đèn dầu [F]|Ambil lentera [F]',
-  scroll:'Read the night watch order|阅读守夜令|Đọc lệnh tuần đêm|Baca perintah jaga',
-  dao:'Take the Bronze Dao [1]|取雁翎刀 [1]|Lấy đao đồng [1]|Ambil Dao [1]',
-  lock:'Pry the crypt lock with the Dao|用刀撬开地窖铜锁|Dùng đao cạy khóa hầm|Congkel gembok dengan Dao',
-  crossbow:'Take the crossbow at the guard post [2]|取岗亭诸葛连弩 [2]|Lấy nỏ ở trạm gác [2]|Ambil busur silang di pos [2]',
-  mirror:'Inspect the spirit mirror|查看照魂镜|Soi gương chiêu hồn|Periksa cermin roh',
-  bar:'Lift the dragon bar|抽出龙闩|Mở then rồng|Angkat palang naga',
-  astro:'Align the three bronze rings|校准三重阴阳环|Căn chỉnh ba vòng đồng|Sejajarkan tiga cincin',
-  bell:'Ring the purification bell|敲响净魂钟|Gióng chuông trừ tà|Bunyikan lonceng suci',
-  huochong:'Take the Huochong [3]|取三眼火铳 [3]|Lấy hỏa súng [3]|Ambil Huochong [3]',
-  lin:'Find Lin behind the screen|在屏风后找到小林|Tìm Lâm sau bình phong|Temukan Lin di balik sekat',
-  jade:'Claim the Summit Jade Seal|取登阁玉印|Lấy ngọc ấn|Ambil stempel giok',
-  breaker:'Ignite the ritual brazier|点燃镇魂炉|Châm lư hương|Nyalakan dupa ritual',
-  seal:'Open the spirit lock with jade|用玉印开镇魂锁|Dùng ngọc ấn mở khóa|Buka kunci dengan giok',
-  beacon:'Light the dragon beacon|点燃龙烽|Thắp lửa hiệu rồng|Nyalakan suar naga',
-  hold:'Defend the beacon circle|守住烽火圈|Giữ vòng lửa|Pertahankan lingkaran suar',
-  outside:'Return to the circle|返回烽火圈|Trở lại vòng lửa|Kembali ke lingkaran',
-  order:'Blood moon! Coffins are breaking. Reach the tower gondola.|血月破棺！速登高阁乘飞索。|Trăng máu phá quan tài! Lên tháp tìm cáp treo.|Bulan darah! Peti terbuka. Naik gondola di menara.',
-  toll:'The bell opens the shrine and calls the dead.|钟启祠门，也唤醒亡者。|Chuông mở đền và gọi xác sống.|Lonceng membuka kuil dan memanggil mayat.',
-  bite:'Lin hides a bite beneath his sleeve.|小林袖下藏着咬痕。|Lâm giấu vết cắn trong tay áo.|Lin menyembunyikan bekas gigitan.',
-  climb:'The bride weeps above the shrine.|阁上传来新娘哭声。|Cô dâu khóc trên lầu.|Pengantin menangis di atas kuil.',
-  general:'The Corpse General guards the sky cable.|尸将镇守天机飞索。|Tướng xác sống canh cáp treo.|Jenderal Mayat menjaga gondola.',
-  choice:'Lin · [1] Seal & share bolts  [2] Strike down|小林 · [1] 贴符护送  [2] 斩除夺印|Lâm · [1] Dán bùa, chia tên  [2] Hạ sát|Lin · [1] Segel dan bagi panah  [2] Habisi',
-  coffin:'Seal the coffin|贴符封棺|Dán bùa phong quan|Segel peti',
-  pry:'Pry off the coffin bar|撬开棺木横闩|Cạy then quan tài|Congkel palang peti',
-  ward:'Light ward incense|点燃镇魂香|Đốt hương trấn hồn|Nyalakan dupa penangkal',
-  oil:'Lamp oil|灯油|Dầu đèn|Minyak',
-  bolts:'Bolts|弩箭|Tên nỏ|Panah',
-  powder:'Powder|火药|Thuốc súng|Bubuk mesiu',
-  salve:'Ginseng salve|参药膏|Cao sâm|Salep ginseng',
-  cracker:'Firecrackers|驱邪鞭炮|Pháo trừ tà|Petasan',
-  door:'Lattice door|格扇门|Cửa lưới|Pintu kisi',
-  press:'Hold|按住|Giữ|Tahan',
-  breath:'Hold [Space] · HOLD BREATH|按住 [Space] · 屏息|Giữ [Space] · Nín thở|Tahan [Space] · Tahan napas',
-  hide:'[C] Crouch behind a screen · [F] Lantern off|[C] 蹲在屏风后 · [F] 熄灯|[C] Nấp sau bình phong · [F] Tắt đèn|[C] Jongkok di balik sekat · [F] Padamkan lentera',
-  stairs:'Tower stairs|阁楼梯|Cầu thang|Tangga menara',
-  end:'TO BE CONTINUED|未完待续|CÒN TIẾP|BERSAMBUNG',
-  bride:'The bride smothers your light|鬼新娘吹灭了灯火|Cô dâu dập tắt đèn|Pengantin memadamkan lentera',
-  drill:'Spirit Drill|镇魂演练|Tập trận trấn hồn|Latihan roh',
-  help:'Stuck? Show the way|迷路了？显示路线|Lạc đường? Chỉ lối|Tersesat? Tunjukkan jalan',
+  names0: 'Market|集市|Chợ|Pasar',
+  names1: 'Corpse Inn|赶尸客栈|Quán dẫn thi|Penginapan Mayat',
+  names2: 'Paper Workshop|纸扎铺|Xưởng giấy|Bengkel Kertas',
+  names3: 'Clan Hall|沈氏祠堂|Từ đường|Balai Leluhur',
+  names4: 'Ghost Opera|鬼戏台|Hí đài ma|Opera Hantu',
+  names5: 'Dragon-King Pier|龙王渡口|Bến Long Vương|Dermaga Naga',
+  names6: 'Ancestral Crypt|祖墓|Mộ tổ|Makam Leluhur',
+  acts0: 'The Ferry Refuses to Depart|渡口无归|Đò không rời bến|Perahu Tak Berangkat',
+  acts1: 'Five Households, Five Lies|五行锁魂|Năm nhà, năm lời dối|Lima Keluarga, Lima Dusta',
+  acts2: 'The Century-Old Red Sedan|百年红轿|Kiệu đỏ trăm năm|Tandu Merah Seabad',
+  acts3: 'Paper Sedan Crossing|纸轿渡|Kiệu giấy qua sông|Tandu Menyeberang',
+  proof1: 'The bell register lists six travelers. Only five bodies returned.|铃册记六人，只回五尸。|Sổ ghi sáu người, chỉ năm thi thể về.|Enam penumpang, hanya lima jasad kembali.',
+  proof2: 'Inside the sedan, Yuniang wrote “I choose the ferryman.”|轿内写着“我选船夫”。|Trong kiệu ghi “Ta chọn người lái đò”.|Di tandu tertulis “Kupilih tukang perahu”.',
+  proof3: 'The clan erased Shen Yuniang’s name after she drowned rescuing villagers.|沈玉娘救人溺亡，族长刮去了她的名字。|Ngọc Nương chết đuối khi cứu dân làng. Tộc trưởng xóa tên nàng.|Shen Yuniang tewas menolong warga. Klan menghapus namanya.',
+  proof4: 'The groom was dead before the wedding.|新郎婚前已死。|Chú rể đã chết trước lễ cưới.|Pengantin pria mati sebelum menikah.',
+  proof5: 'A stone tied to her veil bears Luo Sheng’s seal.|面纱坠石刻着罗生印。|Đá buộc khăn có dấu La Sinh.|Batu di kerudung bercap Luo Sheng.',
+  endNames0: '落叶归根 · Return Home|落叶归根|Lá rụng về cội|Pulang',
+  endNames1: '替嫁 · The Substitute|替嫁|Thế thân|Pengganti',
+  endNames2: '无名渡 · Nameless Crossing|无名渡|Bến vô danh|Penyeberangan Tanpa Nama',
+  duty:'You escort the dead home. Here, every house is dressed for the same wedding.|你送亡者归乡，家家却为同一场婚礼挂起红灯。|Bạn đưa người chết về quê. Cả làng treo đèn cho cùng một đám cưới.|Kau mengantar arwah pulang. Setiap rumah berhias untuk pesta nikah yang sama.',
+  absent:'The ferryman’s daughter saved them from the flood. Why is her seat empty?|船夫之女救了一村人。她的座位为何空着？|Con gái lái đò cứu cả làng khỏi lũ. Sao chỗ nàng lại trống?|Putri pendayung menyelamatkan desa dari banjir. Mengapa kursinya kosong?',
+  controls:'[WASD] Move · [Shift] Run · [E] Interact · [Q] Revive · [Y] Give|[WASD] 移动 · [Shift] 跑 · [E] 互动 · [Q] 救人 · [Y] 赠送|[WASD] Đi · [Shift] Chạy · [E] Tương tác · [Q] Cứu · [Y] Tặng|[WASD] Jalan · [Shift] Lari · [E] Interaksi · [Q] Tolong · [Y] Beri',
+  arrival:'Luo Sheng waits beside the covered bridge.|罗生在风雨桥边等你。|La Sinh chờ bên cầu mái.|Luo Sheng menunggu di jembatan beratap.',
+  intro:'One person still hasn’t returned.|还有一位没回来。|Còn một người chưa về.|Masih ada satu orang yang belum pulang.',
+  bowl:'Sixth bowl|第六只碗|Bát thứ sáu|Mangkuk keenam',
+  quiet:'[F] Lantern off · Hold [Space] still as they pass|[F] 熄灯 · 尸队经过时静立按住 [Space] 屏息|[F] Tắt đèn · Đứng yên giữ [Space] khi đoàn đi qua|[F] Padamkan lampu · Diam dan tahan [Space] saat arak-arakan lewat',
+  roam:'Break the seals in any order|任选一地破印|Phá ấn theo thứ tự tùy ý|Pecahkan segel dalam urutan bebas',
+  ledger:'Evidence ledger|证据簿|Sổ chứng cứ|Buku bukti',
+  village:'Xiangxi|湘西|Tương Tây|Xiangxi',
+  compass:'[R] Luopan · [Q/E] Align gold with red, stand still|[R] 罗盘 · [Q/E] 金针对准红针，站稳|[R] La bàn · [Q/E] Căn kim vàng với kim đỏ, đứng yên|[R] Luopan · [Q/E] Sejajarkan jarum emas dan merah, diam',
+  inn:'Hold [Space] · [B] on each ● · 80 BPM|按住 [Space] · 每逢 ● 按 [B] · 80 BPM|Giữ [Space] · [B] vào mỗi ● · 80 BPM|Tahan [Space] · [B] tiap ● · 80 BPM',
+  miss:'They heard you. Start again.|他们听见了，再来。|Chúng nghe thấy rồi. Thử lại.|Mereka mendengarmu. Ulangi.',
+  opera:'[Q/E] Slide the light · Bride beside boatman|[Q/E] 移灯 · 新娘靠船夫|[Q/E] Dời đèn · Cô dâu bên lái đò|[Q/E] Geser lampu · Pengantin di sisi pendayung',
+  verse:'Order the verses · [B] Drum ×3|依次选唱词 · [B] 击鼓三次|Xếp lời hát · [B] Đánh trống ×3|Susun bait · [B] Tabuh drum ×3',
+  v0:'Red veil turns|红盖转|Khăn đỏ xoay|Kerudung berputar',
+  v1:'Oar takes home|一桨归|Mái chèo đưa về|Dayung membawa pulang',
+  v2:'Groom cold|郎身冷|Chú rể lạnh|Mempelai pria membeku',
+  rotate:'[E] Turn bamboo screen|[E] 转动竹屏|[E] Xoay bình phong|[E] Putar sekat bambu',
+  paper:'Turn both screens. Let them walk in darkness, light them on the rings.|转两扇屏，熄灯引路，入圈点灯。|Xoay hai bình phong. Tắt đèn cho chúng đi, rọi khi vào vòng.|Putar kedua sekat. Biarkan mereka berjalan dalam gelap, sorot saat di lingkaran.',
+  ramp:'Take the east ramp to the crypt|沿东坡下祖墓|Xuống dốc phía đông đến mộ tổ|Turuni lereng timur ke makam',
+  cycle:'Which phase controls Earth?|何者克土？|Hành nào khắc Thổ?|Unsur apa mengendalikan Tanah?',
+  trace:'Trace each red stroke with the arrow keys|按方向键描红|Dùng phím mũi tên tô từng nét đỏ|Ikuti goresan merah dengan tombol panah',
+  scatter:'[E] Scatter rice between the two stones|[E] 在两石间撒糯米|[E] Rắc gạo nếp giữa hai đá|[E] Tabur ketan di antara dua batu',
+  provoke:'[B] Call the dead from behind the rice line|退至米线后按 [B] 唤尸|Lùi sau vạch gạo rồi nhấn [B] gọi xác|Di belakang garis beras tekan [B] untuk memanggil mayat',
+  luo:'[E] Luo Sheng|[E] 罗生|[E] La Sinh|[E] Luo Sheng',
+  lie:'They paid me to change her destination. She wanted to go home.|他们给我钱改了路。她只想回家。|Họ trả tiền để tôi đổi đường. Nàng chỉ muốn về nhà.|Mereka membayarku untuk mengubah tujuannya. Ia hanya ingin pulang.',
+  judge:'Meet Luo Sheng at Dragon-King Pier|龙王渡口见罗生|Gặp La Sinh ở bến Long Vương|Temui Luo Sheng di Dermaga Naga',
+  vote:'Choose together · Majority decides · Revote on a tie|共同投票 · 过半决定 · 平票重选|Bỏ phiếu · Quá nửa thắng · Hòa thì chọn lại|Pilih bersama · Mayoritas menang · Seri pilih ulang',
+  choice0:'Restore her name · Hear Luo Sheng confess|还玉娘真名，听罗生认罪|Trả tên nàng, nghe La Sinh thú tội|Pulihkan nama Yuniang, dengar pengakuan Luo Sheng',
+  choice1:'Transfer the contract to Luo Sheng|罗生替嫁|Chuyển hôn ước sang La Sinh|Alihkan janji nikah ke Luo Sheng',
+  choice2:'Burn the ledger|焚毁族谱|Đốt gia phả|Bakar silsilah',
+  escort:'Escort the sedan from the covered bridge to the pier|从风雨桥护送花轿至渡口|Hộ tống kiệu từ cầu mái đến bến|Kawal tandu dari jembatan beratap ke dermaga',
+  board:'[E] Board the ferry together|[E] 全员登上乌篷船|[E] Cùng lên đò|[E] Naik perahu bersama',
+  result0:'Luo Sheng confesses. Shen Yuniang returns home under her own name.|罗生认罪，沈玉娘以本名归乡。|La Sinh thú tội. Thẩm Ngọc Nương về quê với tên thật.|Luo Sheng mengaku. Shen Yuniang pulang dengan nama aslinya.',
+  result1:'Luo Sheng takes her place. The village awaits another wedding.|罗生替嫁。村里又在等下一场婚礼。|La Sinh thế thân. Làng chờ đám cưới kế tiếp.|Luo Sheng menggantikannya. Desa menunggu pernikahan berikutnya.',
+  result2:'The ledger burns. At dawn nobody remembers her name.|族谱成灰，天亮无人记得她的姓名。|Gia phả cháy. Bình minh không ai nhớ tên nàng.|Silsilah terbakar. Saat fajar tak seorang pun ingat namanya.',
+  kit:'Bamboo lantern · [B] Bell · [R] Luopan · [4] Rice|竹灯 · [B] 摄魂铃 · [R] 罗盘 · [4] 糯米|Đèn tre · [B] Chuông · [R] La bàn · [4] Gạo nếp|Lentera bambu · [B] Lonceng · [R] Luopan · [4] Ketan',
+  dao:'Dao|刀|Đao|Dao',crossbow:'Zhuge crossbow|诸葛连弩|Nỏ Gia Cát|Busur Zhuge',huochong:'Huochong|火铳|Hỏa đồng|Huochong',
+  cracker:'Firecracker|爆竹|Pháo|Petasan',salve:'Ginseng salve|参膏|Cao sâm|Salep ginseng',
+  powder:'Powder|火药|Thuốc súng|Mesiu',bolts:'Bolts|弩箭|Tên|Anak panah',oil:'Oil|灯油|Dầu|Minyak',
 };
-export const reels = {};
-export const chapters = [];
-for (const [i,key] of ['order','toll','bite','climb','general'].entries()) {
-  const id=i?'js_ch'+(i+1):'js_intro', frames=i?144:336;
-  reels[id]={base:'assets/v2/jiangshi_pack/cinema/'+id,frames,captions:[{start:0,end:frames,key:'ming_'+key}]};
-  if(i)chapters.push({id,f:i+1,title:'ming_zone'+(i+1)});
-}
+export const reels={js_intro:{base:'assets/v2/jiangshi_pack/cinema/js_intro',frames:264,
+  captions:[{start:0,end:101,key:'ming_duty'},{start:101,end:205,key:'ming_absent'},
+    {start:205,end:264,key:'ming_intro'}]}};
+export const chapters=[];
 export function installMingText(i18n){
   ['en','zh','vi','id'].forEach((lang,i)=>{
     const dict=i18n[lang]??={};
-    for(const [key,row] of Object.entries(copy))dict['ming_'+key]=row.split('|')[i];
-    dict.film_js_intro='Crimson Talisman · '+dict.ming_zone0;
+    for(const [k,row] of Object.entries(copy))dict['ming_'+k]=row.split('|')[i];
+    dict.film_js_intro=['Ghost Wedding at Paper Sedan Ferry','湘西夜渡 · 纸轿冥婚','Đêm Minh Hôn Bến Kiệu Giấy','Pernikahan Arwah di Dermaga Tandu Kertas'][i];
   });
 }
 
-const route=[
-  ['lantern',0,-26,1],['scroll',0,-25,-1],['dao',0,-13,-4],['lock',0,15.7,1.2,1],
-  ['crossbow',1,-20,-11],['mirror',1,-8.6,4],['bar',1,15.7,1.2,1],
-  ['astro',2,-12,-3,1.5],['bell',2,1,-2],
-  ['huochong',3,-20,-11],['lin',3,-6,5.2],['jade',3,-5,5.2],
-  ['breaker',4,-19,0,1.2],['seal',4,15.7,1.2,1],
-  ['beacon',5,2,0,1.8],['hold',5,2,0],
-];
-const gateKeys=['lock','bar','bell','jade','seal'];
-const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
-const pi=Math.PI;
+const pi=Math.PI, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const point=(x,z)=>({x,z}), dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+const districts=[point(0,0),point(-39,-20),point(39,-18),point(0,-38),point(-28,40),point(48,22),point(11,-49)];
+const elements=['','金','木','土','火','水'], shrines=[point(44,13),point(54,13)];
+const pattern=[1,1,0,1,0,0], strokes=['Right','Down','Left','Down'];
+const gear={lantern:'lantern_bamboo_fp',dao:'dao_sword_fp',crossbow:'zhuge_crossbow_fp',huochong:'huochong_cannon_fp',
+  salve:'ginseng_salve_fp',cracker:'firecracker_ward_fp',rice:'rice_pouch_fp',bell:'corpse_bell_fp',luopan:'luopan_compass_fp'};
+const rings=[-2,-1,1,2].map(x=>point(39+x*1.35,-18));
+const screens=[point(35,-15),point(43,-15)];
 
 registerCampaignBuilder('jiangshi',function build(api){
-  const {THREE:T,world:w,scene,CFG,ROOF,G,V2,player:p,INV:inv,KEY,net,camera,DoorC,spawnZombie,
-    mergeStaticTree,random,$,translate,showPrompt,setBar,showSub,play,burst,roomAt,
-    remember,releasePortal,buildHumanoid,upgradeRig,navInvalidate,sightLine,netSend,netBroadcast,
-    questCheck,doVictory,refreshHUD,sendPosition,doorPoint,reviveLocal,moveActor,navigate,guide}=api;
-  const text=k=>translate('ming_'+k);
-  const group=(parent,x=0,y=0,z=0)=>{
-    const o=new T.Group();parent.add(o);o.position.set(x,y,z);return o;
-  };
-  const mesh=(parent,geo,mat,x,y,z)=>{
-    const o=new T.Mesh(geo,mat);o.position.set(x,y,z);parent.add(o);return o;
-  };
-  const solid=(color,opts={})=>new T.MeshStandardMaterial({color,...opts});
+  const {THREE:T,world,terrain:t,registry,scene,V2,player:p,INV:inv,KEY,G,net,camera,$,play,showSub}=api;
+  const {SupportType:S,PlacementAnchor,buildSupportedStructure,attachHangingLantern,groundMultiPoint}=api.villageGrounding;
+  const level=world.levels[0], host=()=>!G.mp||G.host, me=()=>G.myId||'H';
+  const text=k=>api.translate('ming_'+(k==='end'?'endNames'+state.endingChoice:k));
+  const y=(x,z)=>t.sample(x,z).y, vec=(...a)=>new T.Vector3(...a);
+  const state={version:2,revision:0,act:1,seals:0,proofs:[],quiet:0,clock:0,shot:0,loot:{},checkpoint:null,
+    luopanLocks:[false,false],bellRedirect:false,beat:null,turn:null,operaSolved:false,slider:15,order:[],drums:0,crowd:0,
+    screens:[false,false],paperFixed:0,dolls:rings.map(r=>({...r,z:-23,dark:0})),cryptStage:0,stroke:0,lunge:0,
+    redSedanPos:point(0,6),waypoint:0,endingChoice:null,votes:{},boarded:[],passengers:[]};
+  const solved=i=>!!(state.seals&(1<<(i-1))), count=()=>state.proofs.length;
+  Object.assign(inv,{flashlight:true,lantern:true,bell:true,luopan:true,rice:true,battery:100,ammo:0,medkit:0,flare:0});
+  Object.assign(p,{on:true,battery:100,canHold:true,qi:10});
+  scene.background.setHex(0x293c43);
+  scene.fog.color.copy(scene.background);
+  scene.fog.density=.029;
+  world.hemi.color.setHex(0xc1d6ef);
+  world.hemi.groundColor.setHex(0x887679);
+  world.hemi.intensity=G.gameMode==='lite'?2.35:1.48;
+  const moon=new T.DirectionalLight(0xc0e1ff,1.35);
+  moon.position.set(-24,28,-13);
+  level.add(moon);
+  const material=(color,key)=>new T.MeshStandardMaterial({color,...(key?V2.pbrMaps(key):{})});
+  const wood=material(0xbc7356,'red_lacquer_timber'),stone=material(0xadaca2,'ancient_brick_moss');
+  const tiles=material(0x81969c,'curved_clay_tile'),gold=material(0xfcc477),ink=material(0x302220);
   const glow=color=>new T.MeshBasicMaterial({color});
-  // Use the same animated flame program on every pyre. The edge is translucent
-  // so individual tongues overlap into a bright core and a much softer corona.
-  const flame=new T.ShaderMaterial({
-    transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
-    uniforms:{clock:{value:0}},
-    vertexShader:`
-      varying vec2 v;
-      varying float phase;
-      void main(){
-        v=uv;
-        phase=dot(modelMatrix[3].xz,vec2(1.37,4.31));
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-      }`,
-    fragmentShader:`
-      uniform float clock;
-      varying vec2 v;
-      varying float phase;
-      void main(){
-        float t=clock*4.+phase, y=v.y;
-        float x=v.x-.5+y*.06*sin(9.*y-t)+.025*sin(15.*y-1.7*t);
-        float height=y*(1.+.17*sin(42.*x+t)+.1*sin(71.*x-2.*t));
-        float d=abs(x)*3.5+height;
-        float a=(1.-smoothstep(.5,1.,d))*smoothstep(0.,.15,y);
-        vec3 c=mix(vec3(1.,.08,.006),vec3(1.,.86,.26),1.-smoothstep(.2,.77,d));
-        float halo=exp(-12.*(x*x+(y-.34)*(y-.34)));
-        gl_FragColor=vec4(c,a+.18*halo);
-      }`
-  });
-  const flamePlane=new T.PlaneGeometry();
-  function pyre(parent,x,y,z,r,h,angle=0){
-    const o=mesh(parent,flamePlane,flame,x,y+h*.41,z);
-    o.userData.noMerge=true;o.scale.set(r,h,1);o.rotation.y=angle;
-    return o;
+  const amber=glow(0xffca76),red=glow(0xffffff);
+  const silk=document.createElement('canvas');silk.width=256;silk.height=128;
+  const brush=silk.getContext('2d'),gradient=brush.createLinearGradient(0,0,0,128);
+  for(const [at,color] of [[0,'#6b1611'],[.31,'#d53114'],[.5,'#ff8134'],[.69,'#d53114'],[1,'#6b1611']])gradient.addColorStop(at,color);
+  brush.fillStyle=gradient;brush.fillRect(0,0,256,128);
+  brush.fillStyle='#650d0b66';
+  for(let i=0;i<256;i+=16)brush.fillRect(i,0,1,128);
+  brush.fillStyle='#81100b';brush.textAlign='center';brush.font='bold 38px serif';
+  for(let i=32;i<256;i+=64)brush.fillText('囍',i,78);
+  red.map=new T.CanvasTexture(silk);red.map.colorSpace=T.SRGBColorSpace;
+  const land=level.getObjectByName('terrain'),water=level.getObjectByName('water');
+  const current=document.createElement('canvas');current.width=512;current.height=128;
+  const ctx=current.getContext('2d');
+  ctx.fillStyle='#a8bfcb';ctx.fillRect(0,0,512,128);
+  for(let i=0;i<370;i++){
+    ctx.fillStyle=i%3?'#55718166':'#e2fffdaa';
+    ctx.fillRect(api.random()*512,api.random()*128,4+api.random()*50,api.random()*1.6);
   }
-  const surface=(name,color,n=1)=>{
-    const maps=V2.pbrMaps(name,n,n);
-    const mat=solid(maps?0xffffff:color,maps||{});
-    if(!maps?.normalMap||!maps.roughnessMap)V2.defer(name,()=>{Object.assign(mat,V2.pbrMaps(name,n,n));mat.color.setHex(0xffffff);mat.needsUpdate=true;});
-    return mat;
-  };
-  const brick=surface('ancient_brick_moss',0x585052,4),wood=surface('red_lacquer_timber',0x902e1a),
-    stone=surface('courtyard_wet_flagstone',0x444657,12),planks=surface('wood_plank_aged',0x624532,10),
-    tiles=surface('curved_clay_tile',0x233044,3),paper=surface('paper_lattice_aged',0xcf9055,3),
-    black=surface('coffin_lacquer_scratched',0x191721),bronze=surface('bronze_patina_verdigris',0x60482c),
-    gold=glow(0xffbd46),red=glow(0xf12713),iron=solid(0x251c26),fire=glow(0xff590b);
-  paper.emissive.setHex(0x562511);
-  const cube=new T.BoxGeometry(),sphere=new T.SphereGeometry(1,12,8);
-  function box(parent,mat,x,y,z,a,b,c){
-    const o=mesh(parent,cube,mat,x,y,z);o.scale.set(a,b,c);o.receiveShadow=true;return o;
-  }
-  function slab(root,mat,x,z,width,depth){
-    const o=box(root,mat,x,-.12,z,width,.24,depth);
-    const geo=o.geometry=cube.clone(),uv=geo.attributes.uv;
-    const repeat=mat===brick?4:mat===stone?12:10;
-    for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*width/(3*repeat),uv.getY(i)*depth/(3*repeat));
-  }
-  function orb(parent,mat,x,y,z,r,h=r){
-    const o=mesh(parent,sphere,mat,x,y,z);o.scale.set(r,h,r);return o;
-  }
-  function light(parent,x,y,z,color,power,r=10){
-    const l=new T.PointLight(color,power,r,1.65);l.position.set(x,y,z);parent.add(l);return l;
-  }
-  function lantern(parent,x,y,z,lit=true){
-    orb(parent,red,x,y,z,.23,.32);
-    for(const sign of [-1,1])orb(parent,gold,x,y+sign*.28,z,.15,.05);
-    box(parent,gold,x,y-.47,z,.035,.31,.035);
-    box(parent,iron,x,y+.55,z,.024,.55,.024);
-    if(lit)light(parent,x,y-.25,z,0xff5421,19);
-  }
-  function prop(parent,key,x,y,z,part,vm=false,firstPerson=false){
-    const root=group(parent,x,y,z);
-    function add(){
-      const o=vm?V2.vmGltf[key]?.scene.clone():part?V2.kitPart(key,part):V2.cloneProp(key);
-      if(!o)return false;
-      if(firstPerson)V2.prepareMingView(o);
-      if(key==='sky_winch_gondola'&&root.userData.passengers){
-        const people=root.userData.passengers;
-        root.clear();root.add(o,people);
-      }else{root.clear();root.add(o);}
-      return true;
+  const ripple=new T.CanvasTexture(current);
+  ripple.wrapS=ripple.wrapT=T.RepeatWrapping;
+  ripple.repeat.set(.19,.6);
+  water.material.map=ripple;water.material.roughness=.34;
+  // Tint the existing half-metre mesh. Paths inherit exactly the same steps and slopes as NAV.
+  const paths=[[-42,-2,39,-2],[-42,-2,-42,-20],[39,-2,39,-18],[-39,-20,39,-20],
+    [0,-2,0,32],[0,-20,0,-38],[11,-20,11,-28],[-32,-2,-32,32],[32,-2,32,32],
+    [-32,32,48,32],[48,32,48,22],[32,9,54,9],[54,9,54,13],[44,9,44,13]];
+  const pos=land.geometry.attributes.position,colors=new Float32Array(pos.count*3);
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),z=pos.getZ(i);
+    let d=4;
+    for(const [a,b,u,v] of paths){
+      const dx=x-clamp(x,Math.min(a,u),Math.max(a,u)),dz=z-clamp(z,Math.min(b,v),Math.max(b,v));
+      d=Math.min(d,dx*dx+dz*dz);
     }
-    if(!add()){
-      root.userData.noMerge=true;
-      if(key.startsWith('coffin')){
-        box(root,black,0,.32,0,.94,.64,2.1);
-        const lid=group(root,0,.65,-1);lid.name='CoffinLid';
-        box(lid,bronze,0,0,1,1,.1,2.15);box(lid,gold,0,.06,1,.14,.01,.55);
-      }else if(key.startsWith('folding'))box(root,paper,0,1,0,2.2,2,.12);
-      else if(key.startsWith('sky_')){
-        box(root,wood,0,.1,0,2.6,.18,1.8);
-        for(const s of [-1,1])box(root,wood,0,.7,s*.88,2.6,.65,.09);
-      }else if(vm){
-        box(root,bronze,0,0,0,.06,.07,.45);
-        if(key.startsWith('zhuge'))box(root,wood,0,0,-.2,.5,.04,.05);
-        if(key.startsWith('dao'))box(root,bronze,0,.25,-.24,.035,.54,.09);
-      }else if(key.startsWith('pagoda'))box(root,wood,0,2,0,.46,4,.46);
-      else {box(root,bronze,0,.36,0,.55,.72,.55);orb(root,gold,0,.76,0,.14);}
-      V2.defer(key,add);
-    }
-    return root;
+    const road=clamp(2.8-d+api.random()*.35,0,1);
+    colors.set([.46+road*1.12,.62+road*.86,.62+road*.62],i*3);
   }
-  function roof(parent,x,y,z,r,h){
-    // Four sloping faces with ridge tips rising towards the corners.
-    const vertices=[],uv=[],indices=[];
-    for(let i=0;i<4;i++)for(let j=0;j<=12;j++){
-      const a=i*pi/2,t=j/6-1,ix=vertices.length/3;
-      for(const k of [1,.55,.08]){
-        vertices.push(x+r*k*(t*Math.cos(a)+Math.sin(a)),y+h*((1-k)**2+.24*k*t**4),z+r*k*(Math.cos(a)-t*Math.sin(a)));
-        uv.push(j/12,k);
-      }
-      if(j<12)indices.push(ix,ix+3,ix+1,ix+1,ix+3,ix+4,ix+1,ix+4,ix+2,ix+2,ix+4,ix+5);
-    }
-    const geo=new T.BufferGeometry();
-    geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-    geo.setIndex(indices);geo.computeVertexNormals();tiles.side=T.DoubleSide;mesh(parent,geo,tiles,0,0,0);
-    orb(parent,bronze,x,y+h,z,.16,.48);
+  land.geometry.setAttribute('color',new T.BufferAttribute(colors,3));
+  for(const mat of land.material)mat.vertexColors=true;
+  Object.assign(land.material[0],V2.pbrMaps('ancient_brick_moss'));
+  Object.assign(land.material[1],V2.pbrMaps('courtyard_wet_flagstone'));
+  const mesh=(geo,mat)=>new T.Mesh(geo,mat);
+  function box(w,h,d,m=wood){return mesh(new T.BoxGeometry(w,h,d),m);}
+  function solid(x,z,width,depth,height=3,yaw=0){
+    const y0=y(x,z), c=api.villageCollider({x,z,width,depth,y0,y1:y0+height,yaw});
+    world.cols[0].push(c);
+    return c;
   }
-  const H=CFG.FH,levels=[],screens=[],coffins=[],wards=[],stations=[],gates=[],crowd=[],bars=[],flights=[];
-  const state={step:0,loot:[],coffins:[],wards:[0,0],choice:0,lin:'wounded',turn:0,bolts:0,
-    hold:0,wave:0,gear:0,shriek:0,shot:0};
-  const host=()=>!G.mp||G.host;
-  const party=fn=>{
-    if(!p.dead&&!p.spec&&!p.down)fn(p.pos,p.floor,'local',p);
-    for(const r of net.remotes.values())if(!r.dead&&!r.spec&&!r.down)fn(r,r.f,'r'+r.id,r);
-  };
-  const at=(f,x,z,a,b,h=H,y=0)=>{
-    const c={x0:x-a/2,x1:x+a/2,z0:z-b/2,z1:z+b/2,y0:f*H+y,y1:f*H+y+h,los:true};
-    w.cols[f].push(c);return c;
-  };
-  function wall(f,mat,x,z,a,b,h=H){
-    box(levels[f],mat,x,h/2,z,a,h,b);return at(f,x,z,a,b,h);
-  }
-  function chamber(f,x,side){
-    const root=levels[f],z=side*8;
-    for(const s of [-1,1]){
-      wall(f,wood,x+5*s,side*12,.25,8,4);
-      wall(f,paper,x+2.9*s,z,4.2,.22,3.2);
-      for(let i=1;i<6;i++)box(root,wood,x+s*(.15+.8*i),1.6,z-side*.13,.08,3.2,.08);
-    }
-    box(root,wood,x,3.42,z,10,1.03,.3);
-    box(root,tiles,x,4,side*11.6,10,.25,9);
-    const door=new DoorC(f,x-.8,z,1.6,'x',{swing:side});
-    const key=door.room='room'+door.id;
-    w.layout[f].rooms.push({x0:x-5,x1:x+5,z0:Math.min(z,16*side),z1:Math.max(z,16*side),key,door,doors:[door]});
-    const decor=group(root,x,0,side*13);decor.userData.noMerge=true;
-    prop(decor,f===3?'weapon_rack_ancient':'ancestral_altar_kit',0,0,side);
-    door.decor=decor;
-    lantern(root,x+1.4,2.45,z-side*.55);
-    if(!f){door.attachLock();door.lockMesh.visible=true;}
-    return door;
-  }
-  let rain;
-  for(let f=0;f<=5;f++){
-    const level=group(scene);w.levels.push(level);w.layout.push({rooms:[]});
-    const root=levels[f]=group(level,0,f*H);
-    const mat=f===0?brick:f===1||f===5?stone:planks;
-    // Leave a continuous well through the stacked flights.
-    for(const [x,z,a,b] of [[-1,-7.9,62,16.2],[-1,9.1,62,13.8],[-7.5,1.2,49,2],[26.5,1.2,7,2]])
-      slab(root,mat,x,z,a,b);
-    const height=f===5?1:f===1?2.65:H;
-    for(const s of [-1,1]){
-      wall(f,brick,-1,s*16,62,.36,height);
-      wall(f,brick,-1+s*31,0,.36,32,height);
-      wall(f,wood,20,1.2+s*1.06,6,.12,H);
-      if(f!==5)for(let x=-28;x<30;x+=6){
-        const z=s*(f===1?7:f===4?3:6.6);
-        if(f===1||f===2)prop(root,'pagoda_pillar_eave_kit',x,0,z).rotation.y=s>0?pi:0;
-        else {
-          box(root,f?wood:brick,x,H/2,z,.56,H,.56);
-          for(const y of [.3,H-.44])box(root,bronze,x,y,z,.78,.27,.78);
-        }
-        at(f,x,z,.6,.6);
-        lantern(root,x+.55,2.85,z-s*.42);
-      }
-    }
-    if(f===0||f===3){
-      box(root,brick,-1,H-.17,0,62,.32,32);
-      for(let x=-29;x<16;x+=6)for(let i=-4;i<=4;i++){
-        const a=i*.29;
-        box(root,f?wood:brick,x,2.5+2.63*Math.cos(a),6.5*Math.sin(a),.58,.36,2.1).rotation.x=-a*.42;
-      }
-    }
-    if(f<5){
-      const steps=group(root);steps.userData.noMerge=true;flights.push(steps);
-      for(let i=0;i<24;i++)box(steps,brick,17.125+i/4,H*(i+1)/24-.15,1.2,.25,.3,2);
-      steps.userData.noMerge=false;mergeStaticTree(steps);steps.userData.noMerge=true;
-      const g=group(root,16.85,0,1.2);g.userData.noMerge=true;
-      box(g,f===2?brick:wood,0,1.7,0,.23,3.4,2);
-      for(const y of [.3,1.4,3.1])box(g,bronze,-.15,y,0,.1,.17,2);
-      prop(g,'ancient_pickups_kit',-.29,1.3,0,'AncientPadlock');
-      const gate={f,g,col:at(f,16.85,1.2,.28,2),open:false,refreshLamp(){},update(){},
-        openQuiet(){if(this.open)return;this.open=this.col.off=true;g.visible=false;G.gatesOpen.add(f);navInvalidate(f);}};
-      gates.push(gate);w.gates.push(gate);
-      for(const [x,side] of [[-20,-1],[8,1]])chamber(f,x,side);
-      for(const [x,z] of [[-17,2.7],[10,-2.6]]){
-        const g=prop(root,'coffin_black_lacquer',x,0,z);g.userData.noMerge=true;
-        const marker=light(g,0,1.15,0,0xffa621,0,4);
-        state.coffins.push(0);coffins.push({x,z,f,g,marker,i:coffins.length,key:'coffin',dur:1});
-        at(f,x,z,1,2.18,.82);
-      }
-      for(const [x,z] of [[-6,4],[6,-4]]){
-        prop(root,'folding_screen_bamboo',x,0,z);
-        at(f,x,z,2.2,.33,2);screens.push({x,z,f});
-      }
-    }else wall(f,wood,17,1.2,.2,2,1.4);
-    if(f===0){
-      for(let x=-28;x<=12;x+=3)for(const z of [-4.6,4.7]){
-        if(Math.abs(x+13)<2||Math.abs(x+6)<2||Math.abs(x-6)<2)continue;
-        const chest=prop(root,'coffin_black_lacquer',x,0,z);at(f,x,z,1,2.2,.85);
-        if(x===-10&&z<0){
-          chest.userData.noMerge=true;
-          const board=box(chest,wood,0,.91,0,1.23,.14,.24);
-          bars.push({x,z,f,key:'pry',i:0,dur:1,board,chest});
-        }
-      }
-      prop(root,'weapon_rack_ancient',-13,0,-5.3);
-      light(root,-25,1.8,0,0xffac55,24);
-    }
-    if(f===1){
-      for(const s of [-1,1]){
-        for(const x of [-24,-13,-2,9,20,27])roof(root,x,3.85,s*12,5.65,2.65);
-        prop(root,'stone_guardian_lion',s*5,0,-2.4);at(f,s*5,-2.4,1,1.3);
-        const x=s*11,z=3.2;
-        const g=prop(root,'incense_brazier',x,0,z);g.userData.noMerge=true;
-        const ring=mesh(g,new T.TorusGeometry(4.5,.025,6,72),gold,0,.04,0);ring.rotation.x=pi/2;
-        wards.push({f,x,z,key:'ward',g,ring,l:light(g,0,1.4,0,0xff9c32,0),i:wards.length});
-        wall(f,brick,0,s*1.65,7,.25,.63);
-        for(let i=-3;i<=3;i++)box(root,brick,i,.45,s*1.65,.28,1,.28);
-      }
-      box(root,brick,0,.02,0,7,.08,3.2);
-      for(let i=0;i<4;i++){
-        const r=6-i;
-        box(root,wood,-25,2+i*3,0,r*1.36,3.5,r*1.36);
-        roof(root,-25,3.4+i*3,0,r,2.45);
-        for(let j=-2;j<=2;j++)lantern(root,-25+r*.71,2.55+i*3,j*1.3,false);
-      }
-      at(f,-25,0,8.2,8.2);
-      const drops=[];
-      for(let i=0;i<2700;i++){
-        const x=random()*60-31,z=random()*30-15,y=random()*10;
-        drops.push(x,y,z,x+.05,y-.44,z);
-      }
-      rain=new T.LineSegments(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(drops,3)),
-        new T.LineBasicMaterial({color:0x98c0ee,transparent:true,opacity:.32,depthWrite:false}));
-      root.add(rain);
-    }
-    if(f===1||f===5){
-      const moon=glow(0xff633b);moon.fog=false;
-      orb(root,moon,-72,23,-23,7);
-    }
-    if(f===2){
-      roof(root,1,5,-2,7.5,4);
-      for(const s of [-1,1])box(root,wood,1+s*2,2.4,-2,.36,4.8,.4);
-      box(root,wood,1,4.5,-2,5,.5,.6);
-      prop(root,'ancestral_altar_kit',-12,0,-4.8);
-    }
-    if(f===3){
-      for(let x=-13;x<16;x+=7)prop(root,'ancestral_altar_kit',x,0,-5.2);
-      prop(root,'fallen_nightwatch',4,0,2);
-    }
-    if(f===4){
-      for(const side of [-1,1]){
-        for(const x of [-25,-13,-1,11,23]){
-          box(root,wood,x,3.85,side*5,12,.35,4);
-          box(root,bronze,x,4.79,side*3.15,12,.09,.09);
-          for(let j=-5;j<6;j++)box(root,wood,x+j,4.4,side*3.15,.07,.83,.07);
-          roof(root,x,6,side*8,6.2,3);
-        }
-        for(const x of [-14,4,13])wall(f,wood,x,side*4.65,4,3.2,3.8);
-      }
-      for(let i=-3;i<=3;i++)for(const s of [-1,1]){
-        const x=i*4;
-        if(i%2===s||i===0)wall(f,wood,x,s*3,3.6,.18,1.1);
-        if(i%2===0)prop(root,'pagoda_pillar_eave_kit',x,0,s*5);
-      }
-      for(const x of [-12,0,12]){
-        const z=x===0?-1.6:1.6;
-        prop(root,'folding_screen_bamboo',x,0,z);at(f,x,z,2.2,.35,2);screens.push({x,z,f});
-      }
-    }
-  }
-  const summit=levels[5],city=group(summit,0,-21,0);
-  const cityMoon=glow(0xff5c35);cityMoon.fog=false;
-  orb(city,cityMoon,-26,39,-140,10);
-  const silhouette=solid(0x210e1a);
-  for(let i=-14;i<=14;i++){
-    const h=7+random()*16;
-    box(city,silhouette,i*7,h/2,-99,7,h,9);
-    roof(city,i*7,h,-99,5,3);
-    if(i%4===0)for(let j=1;j<=3;j++){
-      box(city,silhouette,i*7,h+3*j,-99,6-j,3,6-j);
-      roof(city,i*7,h+3*j+1,-99,5-j,2);
-    }
-  }
-  for(const s of [-1,1]){
-    for(let x=-30;x<=30;x+=5){
-      box(summit,wood,x,.8,s*15.7,.32,1.6,.32);lantern(summit,x,1.8,s*15.7);
-    }
-    for(let z=-12;z<=12;z+=6)prop(summit,'pagoda_pillar_eave_kit',-1+s*28,0,z);
-    for(let i=0;i<3;i++)roof(summit,-16,3+i*3,s*10,6-i,3);
-    box(summit,wood,-16,4.4,s*10,6,8.8,6);at(5,-16,s*10,6,6,9);
-  }
-  for(let i=-6;i<=6;i++)for(let j=-9;j<=4;j++){
-    if(!i||Math.abs(i)<4&&Math.abs(j)<3)continue;
-    const x=i*10,z=j*10,h=3+random()*5;
-    box(city,wood,x,h/2,z,7.6,h,7);roof(city,x,h,z,4.8,3);
-    for(let k=-2;k<=2;k++){
-      orb(city,red,x+k*1.4,h-.95,z+3.65,.26,.37);
-      box(city,gold,x+k*1.4,h-2.25,z+3.57,.72,1,.08);
-      box(city,iron,x+k*1.4,h-2.25,z+3.63,.07,1,.05);
-      box(city,gold,x-Math.sign(i)*3.86,h-2.2,z+k*1.2,.05,.92,.65);
-    }
-    if(random()<.55){
-      for(let k=0;k<3;k++)pyre(city,x+random()*5-2.5,h+.5,z+random()*4-2,6,4+random()*6,k*.42);
-      pyre(city,x,.15,z+3.9,8,h+1);
-    }
-  }
-  box(city,brick,0,-.3,-22,160,.5,160);
-  for(const s of [-1,1]){
-    box(city,brick,s*37,4,-67,62,8,3);
-    for(const x of [9,30,60]){
-      box(city,wood,s*x,6,-67,6,12,6);roof(city,s*x,12,-67,5,3);
-      pyre(city,s*x,12,-67,9,12);
-    }
-  }
-  for(let i=0;i<88;i++){
-    const g=group(city,random()*9-4.5,0,-20-random()*69);g.userData.noMerge=true;
-    box(g,iron,0,.78,0,.5,1.56,.4);orb(g,iron,0,1.64,0,.24);
-    for(const s of [-1,1])box(g,iron,s*.22,1.23,.4,.13,.14,.8);
-    crowd.push(g);
-  }
-  const gondola=prop(summit,'sky_winch_gondola',2,17,-3);
-  const hoist=group(summit,2,0,-3);hoist.userData.noMerge=true;
-  for(const s of [-1,1])box(hoist,iron,s*.12,.5,0,.052,1,.052);
-  function winch(y){
-    gondola.position.y=y;
-    hoist.position.y=y+3.3;hoist.scale.y=Math.max(.001,20.5-hoist.position.y);
-  }
-  winch(17);
-  gondola.userData.noMerge=true;
-  for(const s of [-1,1]){
-    const cable=box(summit,iron,2+s*.037,25.88,-42,.068,.068,145);
-    cable.rotation.x=.137;
-  }
-  const ring=mesh(summit,new T.TorusGeometry(ROOF.RADIUS,.055,8,96),gold,2,.09,0);ring.rotation.x=pi/2;
-  const beacon=group(summit,2,1.1,0);beacon.userData.noMerge=true;
-  for(let i=0;i<6;i++)pyre(beacon,random()-.5,0,random()-.5,2.6,3+random()*2,i*pi/6);
-  const blaze=light(summit,2,3,0,0xff6821,0,18);
-  w.extract={x:2,y:H*5,z:0,ring};w.heli={g:gondola};
-  const loot=[['oil',0,-20,-10],['salve',1,8,12],['bolts',1,-18,-11],['oil',1,-2,5],
-    ['bolts',2,-7,-3],['cracker',2,8,10],['powder',3,-18,-11],['salve',3,8,10],
-    ['powder',4,5,2],['powder',4,-15,-2],['powder',5,8,2],['salve',5,5,1]];
-  const props={bell:'purification_bell',astro:'yinyang_astrolabe_lock',mirror:'yinyang_astrolabe_lock',
-    beacon:'dragon_beacon_cauldron',breaker:'incense_brazier'};
-  const parts={oil:'LampOilFlask',powder:'PowderHorn',bolts:'BoltQuiver',jade:'JadeSealToken'};
-  const weapons={lantern:'lantern_bamboo_fp',dao:'dao_sword_fp',crossbow:'zhuge_crossbow_fp',
-    huochong:'huochong_cannon_fp',salve:'ginseng_salve_fp',cracker:'firecracker_ward_fp'};
-  for(const [i,[key,f,x,z,dur]] of [...route,...loot].entries()){
-    const g=group(levels[f],x,0,z);g.userData.noMerge=true;
-    const obj={key,f,x,z,dur,i,g};
-    stations.push(obj);
-    if(key==='hold'||key==='lin')continue;
-    if(weapons[key]){
-      box(g,wood,0,.43,0,1.25,.86,.7);
-      obj.item=prop(g,weapons[key],0,1.18,0,null,true);obj.item.scale.setScalar(1.42);
-      if(key!=='lantern')obj.item.rotation.y=pi/2;
-    }else if(props[key])prop(g,props[key],0,['astro','mirror'].includes(key)?.78:0,0);
-    else if(parts[key])obj.item=prop(g,'ancient_pickups_kit',0,.8,0,parts[key]);
-    else if(key==='scroll'){
-      box(g,wood,0,.38,0,1,.76,.7);obj.item=box(g,paper,0,.82,0,.53,.05,.63);
-      for(let i=-2;i<=2;i++)box(obj.item,iron,i*.16,.6,0,.04,.1,.68);
-    }
-    obj.mark=mesh(g,new T.OctahedronGeometry(.105),gold,0,1.78,0);
-    obj.l=light(g,0,1.72,.49,0xffaa43,7,5);
-  }
-  for(const root of levels)mergeStaticTree(root);
-  // Drill mode has a friendly guide alongside its clockwork opponents.
-  const guideBot=G.gameMode==='lite'?buildHumanoid({robot:true,cloth:0x60cecc}):null;
-  if(guideBot){
-    w.levels[0].add(guideBot.g);
-    guideBot.g.scale.setScalar(.5);
-    upgradeRig(guideBot,{robot:true});
-    orb(guideBot.g,gold,0,2.25,0,.14);
-  }
-  const lin=buildHumanoid({look:'lin',cloth:0x8f6022});levels[3].add(lin.g);
-  lin.g.position.set(-6,0,5.2);lin.g.rotation.y=pi;
-  upgradeRig(lin,{look:'lin'});
-  const spawn=(f,x,z,type,angry=false)=>{
-    const a=spawnZombie(f,x,z,type);
-    if(angry){
-      let target=p.pos;
-      party((b,n)=>{if(n===f)target=b;});
-      a.state='chase';a.lastPX=target.x;a.lastPZ=target.z;
-    }
+  // The slot owns only the replaceable GLB. Independent fixtures keep their contracts.
+  function anchor(role,x,z,model,sample=t.sample,type=S.GROUND,yaw=0){
+    const a=new PlacementAnchor(T,{role,type,sample},registry);
+    a.name=role;a.visualSlot.name=role+' visual';
+    const base=sample(x,z);
+    a.position.set(x,base.y??base,z);
+    a.rotation.y=yaw;
+    level.add(a);
+    a.replaceVisual(model);
     return a;
-  };
-  for(const [f,x,z,type] of [[0,-3,0,'shambler'],[0,9,3,'crawler'],[1,12,-3,'runner'],[1,-8,0,'shambler'],
-    [1,-18,5,'crawler'],[2,10,2,'shambler'],[3,4,2,'crawler'],[3,-13,0,'runner'],[3,10,-2,'shambler'],
-    [4,8,0,'screamer'],[4,-9,-1,'brute'],[4,-17,2,'runner'],[4,13,-2,'crawler']]){
-    const a=spawn(f,x,z,type);
-    if(f===3&&type==='crawler'){a.feedPhase=1;a.feedStart=0;}
   }
-  const owned=new Set();
-  function award(key){
-    if(key==='lantern'){inv.flashlight=p.on=true;p.battery=inv.battery=100;}
-    if(key==='dao'){inv.crowbar=inv.dao=true;p.weapon='dao';}
-    if(key==='crossbow'){inv.pistol=inv.crossbow=true;inv.ammo+=30;p.weapon=key;}
-    if(key==='huochong'){inv.huochong=true;inv.powder+=12;p.weapon=key;}
-    if(key==='coffin'||key==='bolts')inv.ammo+=key==='bolts'?12:4;
-    if(key==='coffin'||key==='oil')inv.battery=p.battery=Math.min(100,p.battery+(key==='oil'?45:15));
-    if(key==='powder')inv.powder+=6;
-    if(key==='salve')inv.medkit++;
-    if(key==='cracker')inv.flare++;
-    if(key==='lin')inv.ammo=Math.max(0,inv.ammo-4);
-    refreshHUD();
+  function prop(key,x,z,yaw=0,sample=t.sample,type=S.GROUND,scale=1){
+    const get=()=>gear[key]?V2.vmGltf[gear[key]]?.scene.clone():V2.cloneProp(key);
+    const model=get(), a=anchor(key,x,z,model||box(.45,.65,.45,gold),sample,type,yaw);
+    function fit(o){a.replaceVisual(o,m=>m.scale.setScalar(scale));}
+    if(model&&scale!==1)fit(model);
+    if(!model)V2.defer(gear[key]||key,()=>fit(get()));
+    return a;
   }
-  function reconcile(silent=false){
-    const once=(id,key)=>{
-      if(owned.has(id))return;
-      owned.add(id);if(!silent)award(key);
+  function place(a,q){a.position.set(q.x,y(q.x,q.z),q.z);}
+  function lettering(label,width,height,color='#ffdd99'){
+    const c=document.createElement('canvas');c.width=512;c.height=128;
+    const ctx=c.getContext('2d');ctx.fillStyle='#411811';ctx.fillRect(0,0,512,128);
+    ctx.fillStyle=color;ctx.font='bold 82px serif';ctx.textAlign='center';ctx.fillText(label,256,94,490);
+    const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
+    return mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map,side:T.DoubleSide}));
+  }
+  const lanterns=[],distantDetails=[];
+  // Use world distances in the fixed village fog. Keep structural joints intact.
+  function detail(node,x,z,range){
+    distantDetails.push({node,x,z,limit:range*range});
+  }
+  // Batch the fixed trim once. Each lantern keeps its own suspension and lit color.
+  const lampTemplate=mesh(new T.SphereGeometry(.24,12,8).scale(1,1.32,1),red);
+  const cap=new T.Object3D();cap.name='SuspensionTop';cap.position.y=.317;lampTemplate.add(cap);
+  for(const s of [-1,1]){
+    const band=mesh(new T.CylinderGeometry(.145,.145,.055,12),gold);
+    band.position.y=.29*s;lampTemplate.add(band);
+  }
+  const tail=mesh(new T.CylinderGeometry(.025,.064,.24,8),gold);
+  tail.position.y=-.425;lampTemplate.add(tail);
+  api.mergeStaticTree(lampTemplate);
+  function lightHouse(house){
+    for(const hook of house.hooks)for(const side of [-1,1]){
+      const socket=side===1?hook:hook.clone();
+      if(side===-1){socket.position.x*=-1;hook.parent.add(socket);}
+      const lamp=lampTemplate.clone();
+      lamp.material=red.clone();
+      attachHangingLantern(socket,.41,lamp,T,registry);
+      const at=lamp.getWorldPosition(vec());
+      detail(lamp.children.find(child=>child.isMesh),at.x,at.z,33);
+      lanterns.push(lamp);
+    }
+  }
+  lightHouse(level.cover);
+  function house(name,x,z,width,depth,bays=2,back=0,h=3.2){
+    const g=buildSupportedStructure({name,x,z,width,depth,bays,columnHeight:h},t,T,{timber:wood,stone,tile:tiles},registry);
+    level.add(g);lightHouse(g);
+    detail(g,x,z,72+Math.hypot(width,depth)/2);
+    for(const col of g.columns)solid(col.position.x,col.position.z,.56,.56,h+.5);
+    if(back){
+      const wallZ=z+back*depth/2;
+      anchor('Wall',x,wallZ,box(width,h+.47,.17,ink));
+      solid(x,wallZ,width,.17,h+.47);
+      for(let i=0;i<width-1;i++){
+        const px=x-width/2+i+1;
+        detail(anchor('Lattice',px,wallZ-.11*back,box(.065,h+.47,.06)),px,wallZ,44);
+      }
+    }
+    return g;
+  }
+  house('Market',0,0,8,7,1);
+  house('Apothecary',-1,-7,11,4,1,-1);
+  house('Corpse Inn',-39,-20,14,14,3,-1);
+  house('Paper Workshop',39,-18,15,15,3,-1);
+  house('Clan Hall',-4,-38,13,14,3,-1,4);
+  house('Ancestral Crypt',11,-49,10,8,2,-1,2.35);
+  house('Ghost Opera',-28,40,14,12,3,1,4);
+  house('Dragon King',48,22,6,2,1,0,2.6);
+  for(const x of [-20,20])for(const z of (x<0?[-10,7]:[-10,7,39]))house('Riverside',x,z,7,4,1,-1);
+  for(const x of [-32,32])house('Tea house',x,5,6,4,1,-1);
+  for(const x of [-11,11])house('Shrine',x,6,4,5,1,-1);
+  for(const q of shrines){
+    house('Water shrine',q.x,q.z-1.5,3,2,1,0,2.25);
+    prop('incense_brazier',q.x,q.z-1.5);solid(q.x,q.z-1.5,.75,.75,1);
+  }
+  for(const [x,z] of [[0,0],[-39,-20],[39,-18],[-28,40],[11,-49],[48,22],[0,20]]){
+    const light=new T.PointLight(0xff7939,10,9,1.7);
+    light.position.set(x,y(x,z)+2.4,z);level.add(light);
+  }
+
+  const offering=prop('offering_table_6bowls',0,0,-pi/2);
+  solid(0,0,.88,1.83,1);
+  const nameTag=lettering((G.myName||'客').slice(0,16),.31,.095);
+  anchor('Sixth bowl',-.428,.72,nameTag,()=>.709,S.SURFACE,-pi/2);
+  const rack=['dao','crossbow','huochong','cracker','salve'].map((key,i)=>({key,x:-5+i*2,z:-6}));
+  for(const it of rack){
+    const table=new T.Group(),feet=[];
+    for(const x of [-.75,.75])for(const z of [-.36,.36]){
+      const leg=box(.09,.8,.09);leg.position.set(x,.4,z);table.add(leg);feet.push(vec(x,0,z));
+    }
+    const board=box(1.96,.08,1);
+    board.position.y=.84;table.add(board);
+    table.position.set(it.x,0,it.z);level.add(table);
+    groundMultiPoint(table,feet,t.sample,T);
+    registry.register(table,{type:S.GROUND,role:'table',subtree:true,points:feet,sample:t.sample});
+    solid(it.x,it.z,1.96,1,.88);
+    const top=(x,z)=>{
+      const b=new T.Box3().setFromObject(board,true);
+      return x>=b.min.x&&x<=b.max.x&&z>=b.min.z&&z<=b.max.z?b.max.y:NaN;
     };
-    for(const obj of stations){
-      const done=obj.i<state.step||state.loot.includes(obj.i);
-      if(done&&obj.key!=='lin')once(obj.i,obj.key);
-      if(obj.item)obj.item.visible=!done&&(obj.key!=='jade'||obj.i===state.step);
-      if(obj.mark){
-        obj.mark.visible=!done&&(obj.i===state.step||obj.i>=route.length);
-        obj.l.intensity=obj.mark.visible?8:0;
-      }
-    }
-    if(state.lin==='ally'||state.lin==='turn'||state.lin==='lost')once('share','lin');
-    state.coffins.forEach((v,i)=>{if(v===-1)once('coffin'+i,'coffin');});
-    gateKeys.forEach((key,i)=>{
-      if(state.step>route.findIndex(r=>r[0]===key))gates[i].openQuiet();
-    });
-    if(gates[0].open)for(const d of w.doors)if(!d.f)d.releaseLock(true);
-    if(state.pried){
-      once('barred','bolts');
-      for(const b of bars){
-        b.board.visible=false;
-        const lid=b.chest.getObjectByName('CoffinLid');if(lid)lid.rotation.x=-1.12;
-      }
-    }
-    G.flags.flareLit=state.step===route.length-1;
-    G.flags.finale=G.flags.flareLit;
-    api.progress(state.step,state.hold/ROOF.HOLD);
-    questCheck();
+    it.model=prop(it.key,it.x,it.z,pi/2,top,S.SURFACE);
   }
-  const guestEvent=(kind,data={})=>{sendPosition();netSend({t:'ev',k:'ming',kind,run:G.seed,...data});};
-  const wave=(f,types,x,z)=>{
-    types.forEach((type,i)=>spawn(f,x-i*1.3,z+(i%2)*1.6,type,true));
-  };
-  function effect(key){
-    if(key==='bell'){play('bell_toll_giant');p.shakeT=.58;}
-    else if(key==='scroll')showSub(text('order'),5);
-    else if(key==='kill')play('bride_shriek');
-    else if(key==='coffin'||key==='trust'||key==='astro')play('talisman_seal');
-    else play('pickup');
+  for(const x of [-44,-34,8]){
+    const z=x===8?-50:-23;
+    prop('coffin_black_lacquer',x,z);solid(x,z,1.1,2.3,1.2);
   }
-  function commit(o,choice){
-    if(o.key==='pry'){
-      if(state.pried||state.step<3)return;
-      state.pried=true;
-    }else if(o.key==='ward'){
-      if(state.wards[o.i]>0)return;
-      state.wards[o.i]=35;
-    }else if(o.key==='coffin'){
-      if(state.coffins[o.i]<=0)return;
-      state.coffins[o.i]=-1;
-    }else if(o.i>=route.length){
-      if(state.loot.includes(o.i))return;
-      state.loot.push(o.i);
-    }else{
-      if(o.i!==state.step||o.key==='hold')return;
-      if(o.key==='lin'){
-        if(!state.choice){state.choice=7;return;}
-        if(!['trust','kill'].includes(choice))return;
-        state.choice=0;
-        state.lin=choice==='trust'?'ally':'dead';
-        if(choice==='kill')wave(3,['screamer','runner','shambler','crawler'],1,3);
-        else state.bolts=12;
-      }
-      if(o.key==='bell'){
-        // The pack crests the flight on the upper landing.
-        for(const [i,kind] of ['shambler','screamer','runner','shambler'].entries())
-          spawn(2,23.65+i*.66,1.2+(i%2)*1.1,kind,true);
-      }
-      if(o.key==='astro'){
-        burst(new T.Vector3(o.x,2*H+1.4,o.z),0xffbb33,28,2,.09);
-      }
-      if(o.key==='beacon')wave(5,['shambler','crawler','screamer'],13,-4);
-      state.gear=0;state.step++;
+  prop('purification_bell',-39,-23);solid(-39,-23,1.35,1.35);
+  prop('fallen_nightwatch',-9,-5);
+  for(const x of [-6,1]){
+    prop('stone_guardian_lion',x,-30);solid(x,-30,1.32,1.42,2);
+  }
+  const altar=prop('ancestral_tablet_altar',11,-52);
+  solid(11,-52,2.42,.96,2);
+  const names=['沈','玉','娘','罗','生'].map((s,i)=>
+    anchor('Inscription',11+(i-2)*.437,-51.523,lettering(s,.24,.24),()=>y(11,-52)+.37,S.SURFACE));
+  const stage=prop('opera_shadow_stage',-28,38);
+  solid(-28,38,4.45,2.18,3.15);
+  const audience=Array.from({length:6},(_,i)=>{
+    const x=-33+2*i;
+    anchor('Audience bench',x,44,box(1.65,.43,.65,ink));solid(x,44,1.65,.65,.43);
+    return prop('paper_attendant',x,43.25,pi);
+  });
+  const panels=screens.map(({x,z})=>({model:prop('folding_screen_bamboo',x,z),
+    across:solid(x,z,2.25,.2,2),along:solid(x,z,.2,2.25,2)}));
+  const dolls=rings.map(({x,z},i)=>{
+    const ring=mesh(new T.RingGeometry(.49,.56,40),amber.clone());
+    ring.rotation.x=-pi/2;
+    ring.material.polygonOffset=true;ring.material.polygonOffsetFactor=-2;
+    anchor('Ring',x,z,ring);
+    const glyph=lettering(i<2?'囍':'祖',.59,.59);glyph.rotation.x=-pi/2;
+    glyph.material.polygonOffset=true;glyph.material.polygonOffsetFactor=-2;
+    anchor('Vow',x,z,glyph);
+    return {ring,model:prop('paper_attendant',x,-23)};
+  });
+  for(const x of [9.5,12.5]){
+    anchor('Threshold',x,-47,box(.28,.55,.28,stone));solid(x,-47,.28,.28,.55);
+  }
+  const grains=new T.InstancedMesh(new T.SphereGeometry(.021,5,4),glow(0xfff2d6),154);
+  for(let i=0;i<grains.count;i++)
+    grains.setMatrixAt(i,new T.Matrix4().makeTranslation(3*i/grains.count-1.5,0,.12*Math.sin(i*7)));
+  grains.computeBoundingBox();
+  const rice=anchor('Rice line',11,-47,grains);
+  const seal=anchor('Water seal',49,18,lettering('水',.8,.65),()=>t.waterY,S.BUOYANT,pi);
+  const boatScale=1.9,deck=t.waterY+.32*boatScale;
+  const ferry=prop('wu_peng_ferry',48,t.riverCenterZ(48),pi/2,()=>t.waterY,S.BUOYANT,boatScale);
+  const cabinLight=new T.PointLight(0xffb05c,0,7,1.6);
+  cabinLight.position.set(0,2.4,1.8);ferry.add(cabinLight);
+  let aboard=false;
+  const sedan=prop('red_bridal_sedan',0,6,0,(x,z)=>aboard?deck:t.sample(x,z),S.ANIMATED);
+  function actor(opts,q){
+    const body=api.buildHumanoid(opts),a=new T.Group();
+    a.position.set(q.x,y(q.x,q.z),q.z);
+    a.name=opts.look||'Processional Jiangshi';
+    level.add(a);a.add(body.g);api.upgradeRig(body,opts);
+    registry.register(a,{type:S.ANIMATED,role:'spirit',subtree:true,
+      measure:()=>a.position.y-y(a.position.x,a.position.z)});
+    return a;
+  }
+  const luo=actor({look:'lin'},point(2,8));
+  const coffinSpirit=actor({zombie:true},point(8,-48.6));
+  const train=Array.from({length:6},(_,i)=>actor(i?{zombie:true,ztype:'shambler'}:{look:'survivor'},point(-3,2)));
+  const bearer=mesh(new T.CylinderGeometry(.11,.13,.31,10),amber);
+  bearer.position.set(.33,.85,.27);train[0].children[0].add(bearer);
+  const handle=box(.025,.49,.025);handle.position.y=.24;bearer.add(handle);
+  // Stalks and leaves share a single draw per material. Each culm follows the actual hillside.
+  const bamboo=new T.InstancedMesh(new T.CylinderGeometry(.04,.093,1,6),material(0x405f43),620);
+  const leaves=new T.InstancedMesh(new T.ConeGeometry(.76,2.6,6),material(0x203d36),bamboo.count);
+  const roots=[];
+  for(let i=0;i<bamboo.count;i++){
+    const x=api.random()*124-62,z=api.random()*124-62;
+    const q=Math.abs(x)>55||z< -55||z>53||x< -19&&z< -34?point(x,z):point(x,55+api.random()*7);
+    if(!t.sample(q.x,q.z).walkable||t.riverDistance(q.x,q.z)<8)q.z=-59;
+    const h=3+api.random()*6,base=y(q.x,q.z);
+    roots.push(q);
+    bamboo.setMatrixAt(i,new T.Matrix4().makeScale(1,h,1).setPosition(q.x,base+h/2,q.z));
+    leaves.setMatrixAt(i,new T.Matrix4().makeTranslation(q.x,base+h,q.z));
+  }
+  const grove=new T.Group();grove.add(bamboo,leaves);level.add(grove);
+  registry.register(grove,{type:S.GROUND,role:'bamboo',subtree:true,measure:()=>roots.map((q,i)=>{
+    const m=new T.Matrix4();bamboo.getMatrixAt(i,m);
+    const v=vec(0,-.5,0).applyMatrix4(m).applyMatrix4(bamboo.matrixWorld);
+    return v.y-y(v.x,v.z);
+  })});
+  const lectern=anchor('Ferry register stand',46.35,21.75,box(.82,.84,.6,ink));
+  solid(46.35,21.75,.82,.6,.84);
+  const register=anchor('Passenger register',46.35,21.75,box(.6,.065,.42,material(0xf2d693)),
+    ()=>new T.Box3().setFromObject(lectern,true).max.y,S.SURFACE);
+  const gate=anchor('Spirit gate',-39,-25,box(6,2.6,.16,wood));
+  const gateRect={x0:-42,x1:-36,z0:-25.08,z1:-24.92};
+  function barrier(id,rect,closed){
+    if(t.barriers.has(id)!==closed)t.setBarrier(id,closed?rect:null);
+  }
+  function boundaries(){
+    for(const s of [-1,1]){
+      barrier('mistX'+s,{x0:s*12-.1,x1:s*12+.1,z0:-10,z1:10},state.act===1);
+      barrier('mistZ'+s,{x0:-12,x1:12,z0:s*10-.1,z1:s*10+.1},state.act===1);
     }
-    effect(choice||o.key);reconcile();
+    gate.visible=!state.bellRedirect;
+    barrier('spirit',gateRect,gate.visible);
   }
-  function use(o,choice){
-    if(host())commit(o,choice);
-    else guestEvent('use',{key:o.key,i:o.i,choice});
+  boundaries();
+  for(const [x,z] of [[-47,1],[23,-34],[12,43],[-49,37]])api.spawnZombie(0,x,z,'shambler');
+  const roster=()=>[
+    {id:me(),...point(p.pos.x,p.pos.z),yaw:p.yaw,on:p.on,holding:p.holding,running:p.running,moving:p.speed>.15,dead:p.dead,down:p.down,spec:p.spec},
+    ...[...net.remotes.values()].map(r=>({...point(r.x,r.z),id:r.id,yaw:r.yaw,on:!!(r.fl&1),holding:!!(r.fl&2048),
+      running:!!(r.fl&256),down:r.down,dead:r.dead,spec:r.spec}))
+  ].filter(a=>!a.dead&&!a.spec&&Number.isFinite(a.x+a.z));
+  const near=(a,b,r)=>dist(a,b)<=r&&Math.abs(y(a.x,a.z)-y(b.x,b.z))<.8;
+  const reach=(a,b,r)=>near(a,b,r)&&api.losClear(a.x,a.z,b.x,b.z,0);
+  const inInn=a=>near(a,districts[1],5);
+  const inOpera=a=>near(a,point(-28,41),3.65)&&a.z>39;
+  const inCrypt=a=>near(a,districts[6],4.65)&&y(a.x,a.z)<-3;
+  const onPier=a=>near(a,districts[5],3.3)&&t.sample(a.x,a.z).kind==='pier';
+  const shrineAt=a=>shrines.findIndex(q=>near(a,q,1.65));
+  const actions=new Map(),seq=new Map();
+  let serial=0,dialSent=-1,dial=0,raised=false,ringTime=0,traceDir=null,traceProgress=0,dirty=true;
+  const active=()=>roster().filter(a=>!a.down);
+  function reveal(i){
+    if(state.act<2||solved(i))return;
+    state.seals|=1<<(i-1);state.proofs.push(i);
+    state.act=count()===5?4:count()>=3?3:2;
+    state.revision++;
+    dirty=true;
   }
-  const canReach=(a,f,b)=>b&&b.f===f&&distance(a,b)<2.35&&sightLine(a,b,f);
-  function nearest(){
-    const q=stations[state.step];
-    if(canReach(p.pos,p.floor,q)&&q.key!=='hold')return q;
-    for(const d of w.doors){
-      if(d.f===p.floor&&!d.broken&&!d.padlocked&&distance(p.pos,doorPoint(d))<1.85)return {key:'door',d};
-    }
-    return [...(inv.dao&&!state.pried?bars:[]),...coffins.filter(o=>state.coffins[o.i]>0),...wards.filter(o=>state.wards[o.i]<=0),
-      ...stations.slice(route.length).filter(o=>!state.loot.includes(o.i))].find(o=>canReach(p.pos,p.floor,o));
+  function miss(a){
+    state.beat=null;state.turn={...point(a.x,a.z),until:state.clock+3};
+    play('jiangshi_hiss_01');showSub(text('miss'),1.8);
   }
-  let previousE=false,working=null,time=0;
-  function interact(dt){
-    const pressed=KEY.KeyE&&!previousE;previousE=!!KEY.KeyE;
-    if(p.dead||p.down||G.uiLock||G.chatOpen){showPrompt([]);setBar(-1);working=null;return;}
-    const o=nearest();
-    let label='',bar=-1;
-    if(state.choice>0)label=text('choice')+' · '+Math.ceil(state.choice);
-    else if(o){
-      label=(o.dur?text('press')+' [Q] '+o.dur.toFixed(1)+'s · ':'[E] ')+text(o.key);
-      if(pressed&&!o.dur){if(o.d)o.d.use();else use(o);}
-    }else if(G.flags.flareLit&&p.floor===5){
-      label=text(distance(p.pos,w.extract)<=ROOF.RADIUS?'hold':'outside')+' · '+Math.ceil(ROOF.HOLD-state.hold)+'s';
-      bar=state.hold/ROOF.HOLD;
-    }
-    if(o?.dur&&KEY.KeyQ&&!state.choice){
-      if(working!==o){working=o;time=0;}
-      time+=dt;bar=Math.min(1,time/o.dur);
-      if(o.key==='astro'){
-        if(host())state.gear=bar;
-        else if(Math.floor(time*10)!==Math.floor((time-dt)*10))guestEvent('gear',{value:bar});
-      }
-      if(time+1e-7>=o.dur){use(o);working=null;}
-    }else{
-      if(working?.key==='astro'){if(host())state.gear=0;else guestEvent('gear',{value:0});}
-      working=null;
-    }
-    showPrompt(label?[{label}]:[]);setBar(bar);
+  function strike(a){
+    if(state.beat&&state.beat.owner!==a.id)return;
+    if(!a.holding)return miss(a);
+    const beat=state.beat??={owner:a.id,start:state.clock,hits:0};
+    const n=Math.round((state.clock-beat.start)/.75);
+    if(n<0||n>=12||!pattern[n%6]||beat.hits&(1<<n)||Math.abs(state.clock-beat.start-n*.75)>.25)return miss(a);
+    beat.hits|=1<<n;
+    state.turn=null;
   }
-  function heal(id){
-    if(id===G.myId||host()&&id==='H'){
-      if(p.down)reviveLocal();
-      p.hp=Math.min(100,p.hp+60);p.medkitT=.85;
-    }
-  }
-  function key(code){
-    if(p.down||p.dead||G.uiLock)return false;
-    const num=Number(code.replace(/^(Digit|Numpad)/,''));
-    if(state.choice&&[1,2].includes(num)){
-      if(canReach(p.pos,p.floor,stations[state.step]))use(stations[state.step],num===1?'trust':'kill');
-      return true;
-    }
-    if([0,1,2,3].includes(num)){
-      const weapon=['fists','dao','crossbow','huochong'][num];
-      if(!num||inv[weapon])p.weapon=weapon;
-      refreshHUD();return true;
-    }
-    if(code==='KeyH'){
-      const r=[...net.remotes.values()].find(r=>!r.dead&&!r.spec&&(r.down||r.hp<100)&&canReach(p.pos,p.floor,r));
-      if(inv.medkit>0&&(r||p.hp<100)){
-        inv.medkit--;p.medkitT=.85;
-        if(r){
-          if(host())netBroadcast({t:'ev',k:'ming',kind:'heal',id:r.id,run:G.seed});
-          else guestEvent('heal',{id:r.id});
-        }else heal(G.myId);
-        play('paper');refreshHUD();
-      }
-      return true;
-    }
-    if(code==='KeyC'){p.crouch=!p.crouch;return true;}
-    if(code==='KeyF'&&(!inv.flashlight||p.snuff>0||p.battery<=0))return true;
-    return false;
-  }
-  function shriek(){
-    const s=state.shriek;
-    if(s.f!==p.floor||distance(s,p.pos)>12)return;
-    play('bride_shriek');p.shakeT=.36;
-    p.relight=p.on;p.snuff=2.2;p.on=false;showSub(text('bride'),2.2);
-  }
-  function scream(a){
-    state.shriek={x:a.g.position.x,z:a.g.position.z,f:a.f,t:G.time};
-    shriek();
-  }
-  const hidden=(a,f,flags)=>{
-    if(flags&1)return false;
-    const room=roomAt(f,a);
-    return room&&!room.door.open||!!(flags&2)&&screens.some(b=>b.f===f&&distance(a,b)<1.72);
-  };
-  function repel(a,source){
-    releasePortal(a);a.evidence=null;a.windup=-1;a.state='investigate';a.investT=3;
-    const pos=a.g.position,d=distance(pos,source)||1;
-    a.invest={x:pos.x+5*(pos.x-source.x)/d,z:pos.z+5*(pos.z-source.z)/d};
-  }
-  function breathe(a,f,id,owner,holding,dt){
-    const flags=id==='local'?(p.on?1:0)|(p.crouch?2:0):owner.fl;
-    const near=w.zombies.filter(z=>z.f===f&&!z.dead&&distance(z.g.position,a)<7);
-    const ready=near.length&&hidden(a,f,flags);
-    const prev=owner.holding;
-    owner.qi??=6;
-    if(!holding)owner.gasp=false;
-    owner.holding=!!(ready&&holding&&!owner.gasp&&owner.qi>dt);
-    owner.qi=clamp(owner.qi+(owner.holding?-dt:dt*.72),0,6);
-    if(prev&&!owner.holding&&near.length){
-      owner.gasp=true;
-      if(id==='local')play('breath');
-      if(host())for(const z of near)remember(z,id,a,'entry',roomAt(f,a)?.door);
-    }else if(owner.holding&&host()){
-      for(const z of near)if(!z.evidence||z.evidence.target===id)repel(z,a);
-    }
-    if(id==='local'){
-      const el=$('breathWrap');
-      el.hidden=!near.length||!ready&&!screens.some(b=>b.f===f&&distance(a,b)<3)&&!roomAt(f,a);
-      if(near.length){
-        $('breathLabel').textContent=text(ready?'breath':'hide');
-        $('breathFill').style.width=owner.qi/6*100+'%';
-        if(owner.holding&&(p.beat??0)<G.time){play('heart');p.beat=G.time+.68;}
-      }
-    }
-    return !!ready||owner.gasp&&holding;
-  }
-  function beforeMove(dt){
-    if(p.snuff>0&&(p.snuff-=dt)<=0)p.on=p.relight&&p.battery>0;
-    p.canHold=breathe(p.pos,p.floor,'local',p,KEY.Space&&!p.dead&&!p.down&&!G.uiLock,dt);
-    if(host())for(const r of net.remotes.values())breathe(r,r.f,'r'+r.id,r,!!(r.fl&2048),dt);
-  }
-  function warded(a){
-    return wards.find(o=>o.f===a.f&&state.wards[o.i]>0&&distance(o,a.g.position)<4.55);
-  }
-  function hop(a,dt){
-    if(!['runner','shambler','lin'].includes(a.type))return 1;
-    const last=a.hopPhase||0;
-    a.hopPhase=(last+dt*(a.state==='chase'?6.8:4.3))%pi;
-    if(last>a.hopPhase&&a.f===p.floor)play('jiangshi_hop_0'+(1+a.id%3),{pos:a.g.position,ref:1});
-    a.lift=.22*Math.abs(Math.sin(a.hopPhase));
-    return a.lift<.05?0:a.lift*7.35;
-  }
-  function animateLin(dt){
-    const pos=lin.g.position;
-    if(state.lin==='dead'||state.lin==='lost'){lin.g.visible=false;return;}
-    if(state.lin==='wounded'){
-      lin.playClip?.(state.choice?'wounded_talk':'wounded_floor',.2);lin.mixer?.update(dt);return;
-    }
-    if(!lin.agent){
-      lin.agent={f:3,parts:lin,setFloor(f){this.f=f;}};
-      w.levels[3].attach(lin.g);
-      V2.attachSurvivorGear(lin,{weapon:'crossbow',mapId:'jiangshi'});
-      lin.g.visible=true;
-    }
-    if(!lin.brand){
-      const brand=lin.brand=box(lin.g,gold,-.25,1.24,-.22,.11,.24,.013);
-      brand.rotation.z=.33;
-    }
-    lin.brand.material=state.lin==='turn'?black:gold;
-    const a=lin.agent;
-    if(host()&&state.lin==='ally'){
-      let lead=p.pos,f=p.floor;
-      party((b,n)=>{if(n>f){lead=b;f=n;}});
-      if(f===5){
-        releasePortal(a);state.lin='turn';a.f=5;pos.set(21.5,5*H,-1.3);play('talisman_seal');
-      }else{
-        let foe=null;
-        for(const z of w.zombies)if(!z.dead&&z.f===a.f&&distance(z.g.position,pos)<12&&sightLine(pos,z.g.position,a.f)){foe=z;break;}
-        if(foe&&state.bolts>0&&G.time>=(a.reload||0)){
-          foe.hit(5);state.bolts--;a.reload=G.time+1.45;
-          play('crossbow_shot',{pos,ref:1});burst(pos.clone().add(new T.Vector3(0,1.4,0)),0xffbd46,6,2,.05);
-        }
-        if(distance(pos,lead)>2.2||a.f!==f){
-          const step=navigate(a,pos,lead,f,.3,dt,true);
-          if(step)moveActor(a,pos,step,.3,4.9,dt,true);
-        }
-        const goal=foe?.g.position||lead;lin.g.rotation.y=Math.atan2(pos.x-goal.x,pos.z-goal.z);
-      }
-      state.pose=[...pos.toArray(),lin.g.rotation.y,a.f];
-    }else if(state.pose){pos.fromArray(state.pose);lin.g.rotation.y=state.pose[3];a.f=state.pose[4];}
-    if(lin.g.parent!==w.levels[a.f])w.levels[a.f].add(lin.g);
-    lin.g.visible=true;
-    if(state.lin==='turn'){
-      if(host())state.turn+=dt;
-      // Sample both exported rigs at the same absolute time. Swap inside
-      // the turn clip so joining late or dropping a frame cannot restart it.
-      if(state.turn>=1.6&&lin.charKey==='taoist_lin'){
-        const changed=V2.spawnCharacter({zombie:true,ztype:'lin'});
-        if(changed?.actions.turn){
-          const g=lin.g;
-          g.remove(lin.model);g.add(changed.model);
-          Object.assign(lin,changed,{g});
-        }
-      }
-      if(lin.actions?.turn)lin.samplePose('turn',state.turn);
-      if(!lin.burn){lin.burn=true;burst(pos.clone().add(new T.Vector3(0,1.25,0)),0xff7226,22,2,.07);}
-      if(lin.gear)lin.gear.grip.visible=false;
-      if(host()&&state.turn>=3.2){
-        const z=spawn(5,pos.x,pos.z,'lin',true);z.yaw=z.g.rotation.y=lin.g.rotation.y;
-        state.lin='lost';lin.g.visible=false;
+  function judge(){
+    const group=roster(),ids=group.map(a=>a.id);
+    if(!ids.length)return;
+    for(const id of Object.keys(state.votes))if(!ids.includes(id))delete state.votes[id];
+    if(state.endingChoice===null){
+      for(let i=0;i<3;i++)if(ids.filter(id=>state.votes[id]===i).length>ids.length/2){
+        state.endingChoice=i;state.revision++;dirty=true;break;
       }
     }else{
-      lin.playClip?.(state.bolts?'aim_smg':'walk',.15);lin.mixer?.update(dt);
-    }
-  }
-  function tick(dt){
-    const t=G.time;
-    if(guideBot){
-      const g=guideBot.g;
-      if(g.parent!==w.levels[p.floor])w.levels[p.floor].add(g);
-      const aim=target(),d=Math.max(1,distance(aim,p.pos));
-      const x=p.pos.x+(aim.x-p.pos.x)*1.9/d,z=p.pos.z+(aim.z-p.pos.z)*1.9/d;
-      g.visible=G.helpOpen&&d>2.4&&sightLine(p.pos,{x,z},p.floor);
-      g.position.set(x,p.pos.y+.68+.09*Math.sin(t*3),z);
-      g.rotation.y=Math.atan2(x-p.pos.x,z-p.pos.z);
-      guideBot.mixer?.update(dt);
-    }
-    for(const d of w.doors)d.decor.visible=d.open||d.f===p.floor&&roomAt(p.floor,p.pos)?.door===d;
-    if(t>=(w.retryAt??4)){
-      w.retryAt=t+5;V2.streamRemaining('jiangshi');api.audio();
-    }
-    if(host()){
-      if(state.choice>0&&(state.choice-=dt)<=0){
-        state.choice=.01;commit(stations[state.step],'kill');
-      }
-      for(const c of coffins){
-        let v=state.coffins[c.i];
-        if(v<0)continue;
-        party((a,f,id,owner)=>{
-          if(f!==c.f)return;
-          const d=distance(c,a);
-          if(!v&&d<5.2)v=5.2;
-          if(v&&d<3.6&&(owner.running||owner.fl&256||G.time-owner.loudAt<.28))v=.01;
-        });
-        if(v&&(v-=dt)<=0){v=-2;spawn(c.f,c.x,c.z+1.72,c.i%2?'crawler':'shambler',true);}
-        state.coffins[c.i]=v;
-      }
-      for(const b of wards)state.wards[b.i]=Math.max(0,state.wards[b.i]-dt);
-      if(G.flags.flareLit){
-        let inside=false;
-        party((a,f)=>{if(f===5&&distance(a,w.extract)<=ROOF.RADIUS)inside=true;});
-        if(inside)state.hold=Math.min(ROOF.HOLD,state.hold+dt);
-        if(state.wave<5&&state.hold>=3+state.wave*4.5){
-          const n=state.wave++;
-          wave(5,n===1?['boss','shambler']:n===2?['brute','crawler']:['runner',n%2?'screamer':'shambler'],n%2?-11:14,n%2?-3:4);
-        }
-        api.progress(state.step,state.hold/ROOF.HOLD);
-        if(state.hold>=ROOF.HOLD-1e-6){state.hold=ROOF.HOLD;doVictory();return;}
+      state.boarded=state.boarded.filter(id=>group.some(a=>a.id===id&&onPier(a)));
+      if(group.every(a=>state.boarded.includes(a.id))){
+        state.passengers=ids;api.doVictory();
       }
     }
-    animateLin(dt);
-    for(const c of coffins){
-      const v=state.coffins[c.i],lid=c.g.getObjectByName('CoffinLid');
-      if(v>0&&!(c.last>0)&&p.floor===c.f)play('coffin_rattle');
-      const talisman=c.g.getObjectByName('YellowTalisman');
-      if(talisman)talisman.visible=v===-1;
-      c.last=v;
-      if(lid)lid.rotation.x=v>0?-.065*(1+Math.sin(t*49)):v===-2?-1.94:0;
-      c.marker.intensity=v>0?5+Math.sin(t*25)*3:v===-1?1.2:0;
-    }
-    for(const b of wards){
-      b.ring.visible=state.wards[b.i]>0;b.l.intensity=b.ring.visible?32+Math.sin(t*20)*3:0;
-    }
-    const astro=stations.find(o=>o.key==='astro');
-    for(const [i,name] of ['RingInner','RingMid','RingOuter'].entries()){
-      const gear=astro.g.getObjectByName(name);
-      if(gear)gear.rotation.z=state.step>astro.i?0:(1-state.gear)*(i===1?-8:5+i);
-    }
-    if(state.step>astro.i)astro.l.intensity=16;
-    for(const o of stations)if(o.mark?.visible){o.mark.rotation.y=t*2;o.mark.position.y=1.8+.1*Math.sin(t*3);}
-    if(p.floor===1){
-      const a=rain.geometry.attributes.position;
-      for(let i=0;i<a.count;i+=2){const y=(a.getY(i)+10-dt*13)%10;a.setY(i,y);a.setY(i+1,y-.44);}
-      a.needsUpdate=true;
-    }
-    if(p.floor===5||G.flags.flareLit){
-      cityTick(t);
-      beacon.visible=G.flags.flareLit;blaze.intensity=beacon.visible?98+Math.sin(t*18)*8:0;
-      beacon.rotation.y=t*.6;
-      winch(17*(1-state.hold/ROOF.HOLD));
-    }
-    if(t>=(w.ambience??0)){
-      w.ambience=t+11;
-      play(p.floor===4?(Math.floor(t/11)%2?'chain_drag':'bride_weep'):p.floor===0?'bangzi_nightwatch':'jiangshi_hiss_0'+(1+Math.floor(t/11)%2),{vol:.4});
-    }
   }
-  function cityTick(t){
-    flame.uniforms.clock.value=t;
-    crowd.forEach((o,i)=>{o.position.y=Math.abs(Math.sin(t*5+i))*.36;o.position.z=-19-(i*7.3+t*2)%70;});
+  const ready=()=>state.endingChoice!==null&&(state.endingChoice!==0||state.waypoint===3);
+  function apply(a,kind,v){
+    if(!a||a.down||G.flags.victory||typeof kind!=='string')return;
+    if(kind==='take'){
+      if(!Number.isInteger(v))return;
+      const it=rack[v];
+      if(!it||!near(a,it,2.3)||state.loot[it.key])return;
+      state.loot[it.key]=a.id;
+    }else if(state.act===1){
+      if(kind==='divert'&&state.loot.cracker===a.id&&near(a,districts[0],9)&&state.clock>=1){
+        state.turn={x:a.x,z:a.z,until:state.clock+2};
+        state.diversion??=state.clock+2;
+      }else return;
+    }else if(kind==='dial'&&!solved(5)){
+      if(v===null)actions.delete(a.id);
+      else if(shrineAt(a)>=0&&Number.isFinite(v))actions.set(a.id,{dial:v,stable:0,...point(a.x,a.z)});
+      return;
+    }else if(kind==='bell'&&inInn(a)&&!solved(1))strike(a);
+    else if(kind==='screen'&&[0,1].includes(v)&&near(a,screens[v],2.6)&&!solved(2)){
+      if(active().some(b=>Math.abs(b.x-screens[v].x)<.55&&Math.abs(b.z+15)<1.6))return;
+      state.screens[v]=!state.screens[v];
+    }else if(inOpera(a)&&!solved(4)){
+      if(kind==='slide'&&Math.abs(v)===1)state.slider=clamp(state.slider+v,0,100);
+      else if(kind==='verse'&&[0,1,2].includes(v)&&!state.order.includes(v))state.order.push(v);
+      else if(kind==='drum'){
+        if(Math.abs(state.slider-72)>4||state.order.join('')!=='201'){
+          state.crowd=Math.min(6,state.crowd+1);state.order=[];state.drums=0;
+        }else if(++state.drums===3){state.operaSolved=true;reveal(4);}
+      }else return;
+    }else if(inCrypt(a)&&!solved(3)){
+      if(kind==='phase'&&!state.cryptStage){
+        if(v===2)state.cryptStage=1;
+        else play('coffin_rattle');
+      }else if(kind==='trace'&&state.cryptStage===1&&v===strokes[state.stroke]){
+        if(++state.stroke===4)state.cryptStage=2;
+      }else if(kind==='rice'&&state.cryptStage===2&&near(a,point(11,-47),2.3))state.cryptStage=3;
+      else if(kind==='provoke'&&state.cryptStage===3&&a.z> -47){state.cryptStage=4;state.lunge=0;}
+      else return;
+    }else if(state.act===4&&onPier(a)){
+      if(kind==='vote'&&state.endingChoice===null&&[0,1,2].includes(v))state.votes[a.id]=v;
+      else if(kind==='board'&&ready()&&!state.boarded.includes(a.id))state.boarded.push(a.id);
+      else return;
+    }else return;
+    state.revision++;dirty=true;
   }
-  function floor(f){
-    // The bottom half of the flight stays underfoot after crossing the floor midpoint.
-    for(const [i,flight] of flights.entries()){
-      const parent=levels[i===f-1?f:i];
-      if(flight.parent!==parent)parent.attach(flight);
+  function intent(kind,value){
+    if(host())apply(active().find(a=>a.id===me()),kind,value);
+    else{
+      api.sendPosition();
+      api.netSend({t:'ev',k:'ming',kind,value,run:G.seed,version:2,seq:++serial});
     }
-    w.levels.forEach((g,i)=>g.visible=i===f);
-    $('floorLbl').textContent='0'+f+' · '+text('zone'+f);
-    scene.background.setHex(f===1?0x2e2036:f===5?0x551d22:0x130f18);
-    scene.fog.color.copy(scene.background);
-    scene.fog.density=f===5?.011:f===1?.021:.036;
-    w.hemi.color.setHex(0xffe5d0);w.hemi.groundColor.setHex(0x787599);
-    w.hemi.intensity=G.gameMode==='lite'?2.25:[.78,1.48,1.15,.58,1.04,1.78][f];
-    if(!G.floorsSeen.has(f)){
-      G.floorsSeen.add(f);
-      if(f===2){play('crossbow_shot');burst(new T.Vector3(15,H*2+1,0),0xffbd46,24,4,.08);}
-      if(f===4)play('bride_weep');
-    }
-    questCheck();
-  }
-  function target(){
-    const q=stations[state.step];
-    if(q.f!==p.floor)return guide({x:q.f>p.floor?16.6:23.2,z:1.2,up:true,down:q.f<p.floor,floor:q.f});
-    const room=roomAt(q.f,q),here=roomAt(q.f,p.pos);
-    if(room!==here&&(room||here)){
-      const d=(here||room).door;
-      if(!d.open||Math.abs(p.pos.x-doorPoint(d).x)>1.2)return guide({...doorPoint(d),floor:q.f});
-    }
-    return guide({x:q.x,z:q.z,floor:q.f});
-  }
-  function hud(){
-    for(const [id,k,label,n] of [['Crowbar','dao','[1] DAO',inv.dao?'刀':'✊'],['Ammo','crossbow','[2] CROSSBOW',inv.ammo],
-      ['Cannon','huochong','[3] HUOCHONG',inv.powder],['Flare','flare','[G] '+text('cracker'),inv.flare],['Med','medkit','[H] '+text('salve'),inv.medkit]]){
-      const el=$('slot'+id);el.classList.toggle('off',!inv[k]);
-      el.style.borderColor=p.weapon===k?'#ffbd46':'#754531';
-      el.querySelector('.n').textContent=n;$('slot'+id+'L').textContent=label;
-    }
-    $('missionTag').textContent=G.gameMode==='lite'?text('drill'):'Crimson Talisman';
-    $('icoBt').textContent=text('oil');
-    $('hintKey').textContent='[F] '+text('oil')+' · '+text('bolts')+' '+inv.ammo+' · '+text('powder')+' '+inv.powder;
   }
   function receive(d,from){
-    if(d.run!==G.seed)return;
-    if(!host()){if(d.kind==='heal')heal(d.id);return;}
-    const r=net.remotes.get(from?.meta?.id);
-    if(!r||r.down||r.dead||r.spec)return;
-    if(d.kind==='heal'){
-      const target=d.id==='H'?{...p.pos,f:p.floor}:net.remotes.get(d.id);
-      if(canReach(r,r.f,target)){heal(d.id);netBroadcast(d);}
+    if(!host()||d.version!==2||d.run!==G.seed||!Number.isSafeInteger(d.seq))return;
+    const id=from?.meta?.id,a=active().find(b=>b.id===id);
+    if(!a||d.seq<=(seq.get(id)||0))return;
+    seq.set(id,d.seq);apply(a,d.kind,d.value);
+  }
+
+  function bearing(a){return (Math.atan2(49-a.x,a.z-18)*180/pi+360)%360;}
+  function error(a,v){return Math.abs((v-bearing(a)+540)%360-180);}
+  const lit=(a,b)=>{
+    const d=dist(a,b);
+    return a.on&&d<=11&&(-Math.sin(a.yaw)*(b.x-a.x)-Math.cos(a.yaw)*(b.z-a.z))>Math.cos(pi/7.5)*d&&reach(a,b,11);
+  };
+  function advance(q,to,speed){
+    const d=dist(q,to),u=d?Math.min(1,speed/d):1;
+    q.x+=(to.x-q.x)*u;q.z+=(to.z-q.z)*u;
+    return u===1;
+  }
+  const road=[point(0,32),point(48,32),point(48,21)];
+  function simulate(dt){
+    const people=active();
+    state.clock+=dt;
+    if(state.turn?.until<state.clock)state.turn=null;
+    if(state.act===1){
+      const heard=people.find(a=>!a.holding||a.on||a.running||a.moving);
+      if(heard&&!state.diversion)state.turn={...point(heard.x,heard.z),until:state.clock+.4};
+      const silent=people.length&&!heard&&people.every(a=>near(a,districts[0],10));
+      state.quiet=silent?state.quiet+dt:0;
+      if(state.quiet>=2||state.diversion&&state.clock>=state.diversion){
+        state.leaveMarket=junction(market,travel());
+        state.act=2;state.revision++;dirty=true;
+      }
       return;
     }
-    if(d.kind==='gear'&&stations[state.step].key==='astro'&&canReach(r,r.f,stations[state.step])){
-      state.gear=clamp(+d.value||0,0,1);return;
+    if(!solved(5))for(const [id,b] of actions){
+      const a=people.find(o=>o.id===id),i=a?shrineAt(a):-1;
+      if(i<0||state.luopanLocks[i]){actions.delete(id);continue;}
+      if(dist(a,b)>.065||a.moving||error(a,b.dial)>6)b.stable=0;
+      else b.stable+=dt;
+      if(!b.stable){b.x=a.x;b.z=a.z;}
+      const other=state.luopanLocks[1-i];
+      if(b.stable>=1.15&&(!other||dist(other,a)>=8)){
+        state.luopanLocks[i]=point(a.x,a.z);state.revision++;dirty=true;
+        if(other)reveal(5);
+      }
     }
-    if(d.kind!=='use')return;
-    const o=(d.key==='ward'?wards:d.key==='pry'?bars:d.key==='coffin'?coffins:stations)[d.i];
-    if(o?.key===d.key&&canReach(r,r.f,o))commit(o,o.key==='lin'?d.choice:undefined);
+    if(state.beat){
+      const b=state.beat,a=people.find(o=>o.id===b.owner);
+      const u=state.clock-b.start;
+      if(!a||!inInn(a)||!a.holding||Array.from({length:12},(_,i)=>i).some(i=>
+        pattern[i%6]&&u>i*.75+.25&&!(b.hits&(1<<i))))miss(a||districts[1]);
+      else if(u>=8.75){
+        state.leaveInn=junction(inn,Math.max(0,travel()-state.leaveMarket-lane.length/2));
+        state.bellRedirect=true;state.beat=null;reveal(1);
+      }
+    }
+    if(!solved(2)&&people.some(a=>near(a,districts[2],11))){
+      for(const [i,d] of state.dolls.entries()){
+        if(state.paperFixed&(1<<i))continue;
+        if(people.some(a=>lit(a,d))){
+          d.dark=0;
+          if(dist(d,rings[i])<.43)state.paperFixed|=1<<i;
+          continue;
+        }
+        d.dark+=dt;
+        if(d.dark<.35)continue;
+        // Screens funnel the two lanes on each side toward their matching rings.
+        const side=i<2?0:1,goal=state.screens[side]?rings[i]:point(d.x,-20);
+        if(dist(d,goal)>.01&&t.canTraverse(d,goal,.21,'paper'))advance(d,goal,dt*.86);
+      }
+      if(state.paperFixed===15)reveal(2);
+    }
+    if(state.cryptStage===4){
+      state.lunge+=dt;
+      if(state.lunge>=1.65){state.cryptStage=5;reveal(3);}
+    }
+    if(count()>=2&&state.waypoint<3){
+      const q=state.redSedanPos;
+      if(state.waypoint===0||state.endingChoice===0&&people.some(a=>dist(a,q)<6)){
+        if(advance(q,road[state.waypoint],dt*2.6)){state.waypoint++;dirty=true;}
+      }
+    }
+    if(state.act===4)judge();
+  }
+
+  // The tail still follows the previous leg when the bearer turns at a junction.
+  function path(coords){
+    const pts=coords.map(([x,z])=>point(x,z));
+    const lengths=pts.slice(1).map((q,i)=>dist(q,pts[i]));
+    const length=lengths.reduce((a,b)=>a+b,0);
+    return {length,at(u,out){
+      u=(u%length+length)%length;
+      let i=0;
+      while(u>lengths[i])u-=lengths[i++];
+      out.q.x=pts[i].x;out.q.z=pts[i].z;out.next=pts[i+1];
+      advance(out.q,out.next,u);
+      return out;
+    }};
+  }
+  const market=path([[-3,-2],[-8,-2],[-8,5],[-3,5],[-3,-2]]);
+  const lane=path([[-3,-2],[-42,-2],[-42,-16]]);
+  const inn=path([[-42,-16],[-42,-24],[-36,-24],[-36,-16],[-42,-16]]);
+  const ford=path([[-42,-16],[-42,0],[-37,0],[-37,9],[-32,9],[-32,28],[-32,9],[-37,9],[-37,0],[-42,0],[-42,-16]]);
+  const travel=()=>{
+    const beat=state.clock/.75;
+    return market.length-5+(Math.floor(beat)+Math.min(1,(beat%1)*1.6))*1.55;
+  };
+  const junction=(path,u)=>Math.ceil(u/path.length)*path.length;
+  const marchStep={q:point(0,0),next:null};
+  function march(u){
+    if(state.leaveMarket==null||u<state.leaveMarket)return market.at(u,marchStep);
+    u-=state.leaveMarket;
+    // The procession quickens on the long road out of the market.
+    if(u<lane.length/2)return lane.at(2*u,marchStep);
+    u-=lane.length/2;
+    return state.leaveInn==null||u<state.leaveInn?inn.at(u,marchStep):ford.at(u-state.leaveInn,marchStep);
+  }
+  function parade(){
+    const phase=(state.clock/.75)%1;
+    const distance=travel();
+    train.forEach((a,i)=>{
+      const {q,next}=march(distance-i*1.28);
+      place(a,q);
+      a.visible=dist(q,p.pos)<60;
+      const to=state.turn||next;
+      a.rotation.y=Math.atan2(to.x-q.x,to.z-q.z);
+      a.children[0].position.y=i?.26*Math.sin(pi*Math.min(1,phase*1.6)):0;
+    });
+  }
+  const awards=new Set();
+  let lastSeals=0,lastAct=1,lastChoice=null;
+  function sync(silent=false){
+    boundaries();
+    panels.forEach(({model,across,along},i)=>{
+      const open=state.screens[i];
+      if(across.off!==open){
+        across.off=open;along.off=!open;model.rotation.y=open?pi/2:0;api.navInvalidate(0);
+      }
+    });
+    for(const it of rack){
+      const owner=state.loot[it.key];it.model.visible=!owner;
+      if(owner===me()&&!awards.has(it.key)){
+        awards.add(it.key);
+        if(!silent){
+          if(it.key==='salve')inv.medkit+=2;
+          else if(it.key==='cracker')inv.flare+=3;
+          else{
+            inv[it.key]=true;p.weapon=it.key;
+            if(it.key==='dao')inv.crowbar=true;
+            if(it.key==='crossbow')inv.ammo+=18;
+            if(it.key==='huochong')inv.powder+=9;
+          }
+          play('pickup');
+        }
+      }
+    }
+    if(!silent){
+      if(lastAct===1&&state.act>1)showSub(text('roam'));
+      for(let i=1;i<=5;i++)if(solved(i)&&!(lastSeals&(1<<(i-1)))){
+        play('talisman_seal');showSub(text('proof'+i));
+      }
+      if(count()===2&&lastSeals!==state.seals)showSub(text('arrival'));
+      if(lastChoice!==state.endingChoice&&state.endingChoice===0)showSub(text('lie'));
+    }
+    lastAct=state.act;lastSeals=state.seals;lastChoice=state.endingChoice;
+    rice.visible=state.cryptStage>=3;seal.visible=solved(5);
+    if(state.endingChoice===2){
+      const paper=register.visualSlot.children[0].material;
+      paper.color.setHex(0x22150f);paper.emissive.setHex(0xf04609);
+    }
+    names.forEach((o,i)=>o.visible=i<count());
+    audience.forEach((o,i)=>o.visible=i<state.crowd);
+    luo.visible=count()>=2&&state.endingChoice!==1;
+    place(luo,state.act===4?point(49.5,21.75):point(2,8));
+    sedan.visible=count()>=2;
+    dolls.forEach(({ring},i)=>ring.material.color.setHex(state.paperFixed&(1<<i)?0x66d49b:0xffca76));
+    api.progress(count(),count()/5);
+    hud();renderObjective();
+    if(ledgerOpen)toggleGoals(true);
+    dirty=false;
   }
   function restore(next,silent=false){
-    if(!next)return;
-    const previous=state.step,shout=state.shriek?.t;
-    const dirty=silent||previous!==next.step||state.loot.length!==next.loot.length||state.pried!==next.pried||
-      state.coffins.some((v,i)=>v!==-1&&next.coffins[i]===-1);
-    if(!silent&&next.step>previous)effect(stations[previous].key==='lin'?(next.lin==='dead'?'kill':'trust'):stations[previous].key);
-    Object.assign(state,next,{loot:[...next.loot],wards:[...next.wards],coffins:[...next.coffins]});
-    if(!silent&&state.shriek&&state.shriek.t!==shout)shriek();
-    if(dirty)reconcile(silent);
-    else api.progress(state.step,state.hold/ROOF.HOLD);
+    if(!next||next.version!==2||!silent&&next.revision<state.revision)return;
+    if(next!==state){
+      dirty||=next.revision!==state.revision||next.paperFixed!==state.paperFixed||next.waypoint!==state.waypoint;
+      Object.assign(state,structuredClone(next));
+    }
+    if(silent&&host()){
+      state.beat=null;state.boarded=[];
+      if(state.checkpoint)p.on=state.checkpoint.on;
+    }
+    if(silent||dirty)sync(silent);
+    visuals();
   }
-  function board(body,model){
-    floor(5);winch(0);body.g.visible=false;model.visible=false;lin.g.visible=false;
-    if(guideBot)guideBot.g.visible=false;
-    for(const r of net.remotes.values())if(r.vis)r.vis.parts.g.visible=false;
-    const people=[...(!p.dead&&!p.spec?[G.myId]:[]),...[...net.remotes.values()].filter(r=>!r.dead&&!r.spec).map(r=>r.id)].sort();
-    const passengers=gondola.userData.passengers=group(gondola);
-    passengers.name='Rescued survivors';
-    people.forEach((id,i)=>{
-      const b=api.survivorBody(id);
-      passengers.add(b.g);b.g.position.set((i-(people.length-1)/2)*.56,.2,0);b.g.rotation.y=pi;
-      for(const m of b.flashMats||[]){
-        m.emissiveMap=m.map;
-        m.emissive?.setHex(0xffb66a);m.emissiveIntensity=.56;
+  let played=false,rustle=0,ambient=0,lastHop=-1;
+  // Intersect the light ray through the bride with the rice paper at local z=0.
+  function projection(){
+    const light=(50-state.slider)*.032;
+    const ratio=.633/(.633-.28);
+    const shadow=light+(-.04-light)*ratio;
+    return {light,shadow:clamp(shadow,-1.23,1.23)};
+  }
+  function visuals(){
+    for(let i=0;i<distantDetails.length;i++){
+      const item=distantDetails[i],dx=p.pos.x-item.x,dz=p.pos.z-item.z;
+      item.node.visible=dx*dx+dz*dz<item.limit;
+    }
+    parade();
+    if(!aboard){
+      place(sedan,state.redSedanPos);
+      sedan.rotation.y=[0,pi/2,pi,pi][state.waypoint];
+    }
+    dolls.forEach(({model},i)=>place(model,state.dolls[i]));
+    for(const o of audience)if(o.visible)o.rotation.y=Math.atan2(p.pos.x-o.position.x,p.pos.z-o.position.z);
+    coffinSpirit.visible=state.cryptStage===4;
+    const recoil=Math.sin(pi*Math.min(1,state.lunge/1.65));
+    place(coffinSpirit,point(8+recoil*3,-48.55+recoil*1.25));
+    coffinSpirit.children[0].position.y=.37*Math.abs(Math.sin(2*pi*state.lunge/1.65));
+    const track=stage.getObjectByName('TrackLantern'),bride=stage.getObjectByName('Puppet_Bride');
+    if(track&&bride){
+      track.matrixAutoUpdate=bride.matrixAutoUpdate=true;
+      const {light,shadow}=projection();
+      track.position.x=light;
+      bride.position.x=shadow;
+      bride.rotation.y=state.slider>50?.5:-.5;
+    }
+    const flow=1-count()/5;
+    water.material.color.setRGB(.033,.105+.012*flow*Math.sin(3*state.clock),.125);
+    ripple.offset.x=state.clock*.13*(.08+flow);
+  }
+  function tick(dt){
+    if(host()){
+      if(!G.mp&&!p.dead&&!p.down)state.checkpoint={...point(p.pos.x,p.pos.z),yaw:p.yaw,on:p.on};
+      simulate(dt);
+    }
+    if(G.flags.victory)return;
+    if(dirty)sync();
+    visuals();
+    if(!played){played=true;play('boatman_call');showSub(text('intro'),3);}
+    if((ambient-=dt)<=0){
+      ambient=.3;
+      api.villageMix(1-count()/5,Math.max(0,1-t.riverDistance(p.pos.x,p.pos.z)/24));
+    }
+    const step=Math.floor(state.clock/.75);
+    if(lastHop!==step){
+      lastHop=step;
+      if(train.some(a=>dist(a.position,p.pos)<14))play('jiangshi_hop_01',{pos:train[2].position,ref:3});
+    }
+    if((rustle-=dt)<=0&&state.dolls.some((d,i)=>d.dark>.35&&!(state.paperFixed&(1<<i))&&dist(d,p.pos)<9)){
+      rustle=1.2;play('paper_rustle');
+    }
+    if(ledgerOpen)drawLedger();
+    if(raised&&(shrineAt(p.pos)<0||state.luopanLocks[shrineAt(p.pos)])){
+      raised=false;play('talisman_seal');intent('dial',null);
+    }
+  }
+  function beforeMove(dt){
+    p.canHold=true;
+    const holding=KEY.Space&&!p.dead&&!p.down&&!G.uiLock&&!G.chatOpen;
+    if(!holding)p.gasp=false;
+    p.holding=!!holding&&!p.gasp;
+    p.qi=clamp(p.qi+dt*(p.holding?-1:2.25),0,10);
+    if(!p.qi){p.holding=false;p.gasp=true;}
+    if(!p.on)p.battery=Math.min(100,p.battery+dt*4);
+    $('breathWrap').hidden=!p.holding&&p.qi>=10;
+    $('breathLabel').textContent='[Space] · '+p.qi.toFixed(1)+'s';
+    $('breathFill').style.width=p.qi*10+'%';
+    ringTime=Math.max(0,ringTime-dt);
+    if(!G.uiLock&&!G.chatOpen&&!p.dead&&!p.down&&inCrypt(p.pos)&&state.cryptStage===1){
+      const dir=strokes[state.stroke];
+      if(KEY['Arrow'+dir]){
+        traceDir=dir;traceProgress+=dt*2.7;
+        if(traceProgress>=1){traceProgress=0;play('cinnabar_brush');intent('trace',dir);}
+      }else traceProgress=0;
+    }else{traceDir=null;traceProgress=0;}
+    if(G.uiLock||G.chatOpen||p.dead||p.down)return;
+    const delta=Number(!!KEY.KeyE)-Number(!!KEY.KeyQ);
+    if(raised&&delta){
+      dial=(dial+delta*dt*84+360)%360;
+      if(state.clock-dialSent>=.08){intent('dial',dial);dialSent=state.clock;}
+    }
+    if(raised&&!delta&&dialSent>=0){intent('dial',dial);dialSent=-1;}
+    if(inOpera(p.pos)&&!solved(4)&&delta){
+      slideTime-=dt;
+      if(slideTime<=0){slideTime=.035;intent('slide',delta);}
+    }else slideTime=0;
+  }
+  function key(code){
+    if(p.dead||p.down||G.uiLock)return false;
+    const n=Number(code.replace(/^(Digit|Numpad)/,''));
+    if(n>=0&&n<=5){
+      if(state.act===4&&onPier(p.pos)&&state.endingChoice===null&&n>=1&&n<=3)intent('vote',n-1);
+      else if(inOpera(p.pos)&&!solved(4)&&n>=1&&n<=3)intent('verse',n-1);
+      else if(inCrypt(p.pos)&&!state.cryptStage&&n)intent('phase',n);
+      else{
+        const item=['fists','dao','crossbow','huochong','rice','bell'][n];
+        if(!n||inv[item])p.weapon=item;
       }
-      b.playClip?.('crouch_idle',0);b.mixer?.update(.2);
-    });
-    showPrompt([]);setBar(-1);$('breathWrap').hidden=true;
-    return {boarded:true,t:0,from:camera.position.clone(),fog:scene.fog.density};
+      hud();return true;
+    }
+    if(code==='KeyR'){
+      p.weapon='luopan';raised=!raised&&shrineAt(p.pos)>=0&&state.act>1&&!solved(5);
+      intent('dial',raised?dial:null);hud();return true;
+    }
+    if(code==='KeyB'){
+      if(inOpera(p.pos)&&!solved(4)){play('opera_drum_hit');intent('drum');}
+      else{
+        p.weapon='bell';ringTime=.45;play('bell_cadence_80bpm');
+        if(inInn(p.pos))intent('bell');
+        else if(inCrypt(p.pos))intent('provoke');
+        else api.emitNoise(p.pos.x,p.pos.z,0,12);
+      }
+      return true;
+    }
+    if(code==='KeyG'&&state.act===1&&inv.flare)intent('divert');
+    return false;
   }
-  function ending(e,dt){
-    const t=e.t+=dt,k=Math.min(1,t/11),u=k*k*(3-2*k);
-    cityTick(G.time+t);
-    scene.fog.density=e.fog+(.0055-e.fog)*Math.min(1,t/3);
-    const y=7*Math.min(1,t/2)+8*u;
-    gondola.position.set(2,y,-3-58*u);
-    hoist.position.set(2,y+3.3,gondola.position.z);
-    hoist.scale.y=17.2-7*Math.min(1,t/2);
-    const pos=gondola.getWorldPosition(new T.Vector3());
-    camera.position.copy(e.from).lerp(pos.clone().add(new T.Vector3(3,1.8+u*3,5)),Math.min(1,t/1.6));
-    camera.lookAt(pos.x,pos.y+.9-u*2,pos.z-1.5);
-    if(t>7){$('subtitle').style.opacity='1';$('subtitle').textContent=text('end');}
-    if(t>=11)api.showVictory();
+
+  let previousE=false,slideTime=0,ledgerOpen=false;
+  const canvas=document.createElement('canvas');
+  canvas.width=720;canvas.height=264;
+  canvas.style.cssText='display:none;position:fixed;pointer-events:none;left:50%;bottom:19%;transform:translateX(-50%);width:min(600px,76vw,94vh);background:#120f0bec;border:1px solid #b78547;box-shadow:0 8px 40px #0009';
+  $('hud').appendChild(canvas);
+  const c=canvas.getContext('2d');
+  function label(s,x,z,size=21,color='#f4dfb7',w=680){
+    c.fillStyle=color;c.textAlign='center';c.font=size+'px Georgia,serif';c.fillText(s,x,z,w);
+  }
+  function line(x,z,u,v,color,width=4){
+    c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,z);c.lineTo(u,v);c.stroke();
+  }
+  function ritual(){
+    if(state.act===1)return '';
+    if(onPier(p.pos)&&state.act===4&&state.endingChoice===null)return 'vote';
+    if(shrineAt(p.pos)>=0&&!solved(5))return 'compass';
+    if(inInn(p.pos)&&!solved(1))return 'inn';
+    if(inOpera(p.pos)&&!solved(4))return 'opera';
+    if(inCrypt(p.pos)&&!solved(3))return ['cycle','trace','scatter','provoke'][state.cryptStage]||'';
+    if(near(p.pos,districts[2],10)&&!solved(2))return 'paper';
+    return '';
+  }
+  function draw(k){
+    c.clearRect(0,0,720,264);
+    const gold='#ffca66',red='#f04b3c';
+    if(k==='compass'){
+      const target=bearing(p.pos),err=error(p.pos,dial);
+      const needle=(a,r,color,w)=>{
+        const angle=a*pi/180;line(360,127,360+Math.sin(angle)*r,127-Math.cos(angle)*r,color,w);
+      };
+      c.strokeStyle='#9f6b30';c.lineWidth=2;c.beginPath();c.arc(360,127,92,0,2*pi);c.stroke();
+      [...'壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥'].forEach((s,i)=>{
+        const a=(i-1)*pi/12;label(s,360+Math.sin(a)*109,132-Math.cos(a)*109,16);
+      });
+      needle(dial,88,gold,6);needle(target+Math.sin(G.time*23)*Math.min(11,err*.29),77,red,3);
+      label(Math.round(dial)+'°',124,136,32,gold);
+      label(state.luopanLocks.filter(Boolean).length+' / 2',588,136,30);
+    }else if(k==='inn'){
+      const b=state.beat,u=b?(state.clock-b.start)/.75:0;
+      for(let i=0;i<12;i++){
+        const x=85+50*(i%6),z=97+76*Math.floor(i/6);
+        label(pattern[i%6]?'●':'·',x,z,35,b?.hits&(1<<i)?gold:'#e3d5c1');
+        if(Math.round(u)===i)line(x-17,z+15,x+17,z+15,red);
+      }
+      label('80 BPM',535,129,42,gold);
+      line(60,225,60+Math.min(600,u*50),225,red);
+      label(text('inn'),360,38);
+    }else if(k==='opera'){
+      const {slider,order,drums}=state,ok=Math.abs(slider-72)<=4;
+      label(text('opera'),360,31);
+      line(90,58,630,58,'#a98657');
+      label('●',630-5.4*slider,66,26,red);
+      label('亡',178,126,45);label('舟',543,126,45);
+      label('囍'+(slider>=50?' ›':' ‹'),360+projection().shadow*175,126,42,ok?gold:red);
+      label([2,0,1].map(i=>'['+(i+1)+'] '+text('v'+i)).join('    '),360,166,21);
+      label(order.map(i=>text('v'+i)).join('   ›   ')+'     '+'●'.repeat(drums),360,203,19,gold);
+      label(text('verse'),360,242,18);
+    }else if(k==='trace'){
+      label(text(k),360,32);
+      const pts=[[253,61],[464,61],[464,134],[360,134],[360,220]];
+      strokes.forEach((s,i)=>{
+        const [x,z]=pts[i],[u,v]=pts[i+1],f=i<state.stroke?1:i===state.stroke&&traceDir===s?traceProgress:0;
+        line(x,z,u,v,i===state.stroke?'#ac4937':'#614939',9);
+        if(f)line(x,z,x+(u-x)*f,z+(v-z)*f,red,10);
+      });
+      label(['→','↓','←','↓'][state.stroke],123,155,62,gold);
+      label((state.stroke+1)+' / 4',592,151,26);
+    }else if(k==='cycle'){
+      label(text(k),360,67,28);
+      label('木 → 土 → 水 → 火 → 金 → 木',360,133,30,gold);
+      label(elements.slice(1).map((s,i)=>'['+(i+1)+'] '+s).join('     '),360,204,24);
+    }else if(k==='vote'){
+      label(text('vote'),360,40,21,gold);
+      for(let i=0;i<3;i++){
+        const n=Object.values(state.votes).filter(v=>v===i).length;
+        label('['+(i+1)+'] '+text('choice'+i)+'   '+(n?'●'.repeat(n):''),360,96+58*i,23,state.votes[me()]===i?gold:'#ffefdc');
+      }
+    }
+  }
+  function nearest(){
+    return rack.filter(o=>o.model.visible&&near(p.pos,o,2.3)).sort((a,b)=>dist(p.pos,a)-dist(p.pos,b))[0];
+  }
+  function interact(){
+    const hit=KEY.KeyE&&!previousE;previousE=!!KEY.KeyE;
+    const k=ritual(),it=nearest(),screen=screens.findIndex(s=>near(p.pos,s,2.6));
+    const hidden=p.dead||p.down||G.uiLock||G.chatOpen||ledgerOpen;
+    const panel=!hidden&&(['inn','opera','trace','cycle','vote'].includes(k)||raised&&k==='compass');
+    if(panel)draw(k);
+    canvas.style.display=panel?'block':'none';
+    let msg='',bar=-1;
+    if(!hidden){
+      if(it){
+        msg='[E] '+text(it.key);
+        if(hit)intent('take',rack.indexOf(it));
+      }else if(state.act===1){
+        msg=text('bowl')+' · '+(G.myName||'客');bar=state.quiet/2;
+      }else if(k==='paper'&&screen>=0){
+        msg=text('rotate');if(hit)intent('screen',screen);
+      }else if(k==='scatter'){
+        msg=text(k);
+        if(hit&&near(p.pos,point(11,-47),2.3)){p.weapon='rice';play('rice_scatter');intent('rice');}
+      }else if(k==='compass'||k==='paper'||k==='provoke')msg=text(k);
+      else if(state.act===4&&onPier(p.pos)&&ready()){
+        msg=text('board')+' · '+state.boarded.length+'/'+roster().length;
+        if(hit)intent('board');
+      }else if(luo.visible&&near(p.pos,luo.position,2.6)&&!k){
+        msg=text('luo');if(hit)showSub(text('lie'));
+      }else if(!k&&near(p.pos,districts[3],13))msg=text('ramp');
+      else if(near(p.pos,districts[0],3))msg=text('bowl')+' · '+G.myName;
+    }
+    api.showPrompt(msg?[{label:msg}]:[]);api.setBar(bar);
+  }
+  function objective(){
+    return state.act===1?'quiet':state.act<4?'roam':state.endingChoice===null?'judge':ready()?'board':'escort';
+  }
+  function renderObjective(){
+    const title=text('acts'+(state.act-1)),task=text(objective());
+    $('missionTag').textContent=title;
+    $('obj').textContent=task+' · '+elements.slice(1).map((s,i)=>s+(solved(i+1)?'✓':'')).join(' ');
+    $('mwTag').textContent=title;
+    $('mwTxt').textContent=task+' · [Tab] '+text('ledger');
+  }
+  function hud(){
+    for(const [id,k,hot,n] of [['Crowbar','dao','1',inv.dao?'刀':'✊'],['Ammo','crossbow','2',inv.ammo],
+      ['Cannon','huochong','3',inv.powder],['Flare','cracker','G',inv.flare],['Med','salve','H',inv.medkit]]){
+      const el=$('slot'+id);
+      el.classList.toggle('off',!(k==='cracker'||k==='salve'?n:inv[k]));
+      el.style.borderColor=p.weapon===k?'#ffbd46':'#754531';
+      el.querySelector('.n').textContent=n;$('slot'+id+'L').textContent='['+hot+'] '+text(k);
+    }
+    $('icoBt').textContent=text('oil');
+    $('ctrlList').textContent=[text('controls'),'[F] '+text('kit'),text('quiet'),'[Tab] '+text('ledger'),
+      '[1] '+text('dao')+' · [2] '+text('crossbow')+' · [3] '+text('huochong'),
+      '[G] '+text('cracker')+' · [H] '+text('salve')].join(' · ');
+    $('hintKey').textContent='[F] '+text('kit')+' · [Tab] '+text('ledger')+(G.mp?' · [Y] ⇄':'');
+  }
+  const chart=document.createElement('canvas');
+  chart.width=chart.height=344;
+  chart.style.cssText='float:left;width:min(30vw,34vh);margin:0 20px 10px 0';
+  const map=chart.getContext('2d');
+  function drawLedger(){
+    map.fillStyle='#201d19';map.fillRect(0,0,344,344);
+    map.save();map.translate(172,172);map.scale(2.6,2.6);
+    map.beginPath();
+    for(let x=-66;x<=66;x++)map.lineTo(x,t.riverCenterZ(x));
+    map.strokeStyle='#245059';map.lineWidth=10;map.stroke();
+    map.strokeStyle='#8e7452';map.lineWidth=1;
+    for(const [x,z,u,v] of paths){
+      map.beginPath();map.moveTo(x,z);map.lineTo(u,v);map.stroke();
+    }
+    map.textAlign='center';map.font='bold 8px serif';
+    districts.forEach(({x,z},i)=>{
+      map.fillStyle=i===0||i===6?'#e1bf86':solved(i)?'#8acca2':'#ff7354';
+      map.fillText(elements[i]||(!i?'市':'墓'),x,z+2);
+    });
+    shrines.forEach(({x,z},i)=>{
+      map.fillStyle=state.luopanLocks[i]?'#8acca2':'#ffdf86';map.fillRect(x-1,z-1,2,2);
+    });
+    if(sedan.visible){map.fillStyle='#ff311d';map.fillRect(state.redSedanPos.x-1,state.redSedanPos.z-1,2,2);}
+    for(const a of roster()){
+      map.save();map.translate(a.x,a.z);map.rotate(-a.yaw);
+      map.fillStyle=a.id===me()?'#fff':'#80caff';map.beginPath();
+      map.moveTo(0,-4);map.lineTo(2,2);map.lineTo(-2,2);map.fill();map.restore();
+    }
+    map.restore();
+  }
+  function toggleGoals(show){
+    ledgerOpen=show;
+    $('goals').style.display=show?'block':'none';
+    if(!show)return;
+    $('goalsTitle').textContent=text('ledger')+' · '+count()+'/5';
+    const items=$('goalsList');items.replaceChildren(chart);drawLedger();
+    for(const i of [1,2,3,4,5]){
+      const el=document.createElement('div'),q=districts[i];
+      el.className='q';el.style.color=solved(i)?'#96c5a0':'#f4dfb7';
+      el.textContent=elements[i]+' · '+text('names'+i)+'  ('+q.x+', '+q.z+')  '+(solved(i)?'✓ '+text('proof'+i):
+        text(['','inn','paper','ramp','opera','compass'][i])+(i===5?' (44, 13) · (54, 13)':i===3?' (11, -28)':''));
+      items.appendChild(el);
+    }
+    const coords=document.createElement('div');
+    coords.className='q';coords.style.color='#ffc069';coords.textContent=text(objective());
+    items.appendChild(coords);
+  }
+  function onDistrictChange(id){
+    const i=['market','inn','workshop','hall','opera','pier','crypt'].indexOf(id);
+    $('floorLbl').textContent=i<0?text('village'):text('names'+i);
+    renderObjective();
   }
   function view(){
-    const root=group(camera);
-    const models={};
-    for(const [key,name] of Object.entries(weapons))models[key]=prop(root,name,0,0,0,null,true,true);
-    for(const name of ['RightHandGrip','RightHandFist','LeftHandFist']){
-      const hand=group(root);models[name]=hand;
-      const add=()=>{const node=V2.vmGltf.fp_hands_ming?.scene.getObjectByName(name);
-        if(node){hand.clear();hand.add(V2.prepareMingView(node.clone(),true));return true;}};
-      if(!add()){orb(hand,bronze,0,0,0,.066);V2.defer('fp_hands_ming',add);}
+    const root=new T.Group(),models={};camera.add(root);
+    for(const [key,name] of Object.entries({...gear,RightHandGrip:'fp_hands_ming',RightHandFist:'fp_hands_ming',LeftHandFist:'fp_hands_ming'})){
+      const g=models[key]=new T.Group();root.add(g);
+      const load=()=>{
+        const model=V2.vmGltf[name]?.scene,hand=name==='fp_hands_ming';
+        const node=hand?model?.getObjectByName(key):model;
+        if(node)g.clear().add(V2.prepareMingView(node.clone(),hand));
+        return !!node;
+      };
+      if(!load())V2.defer(name,load);
     }
-    root.update=(dt,t)=>{
+    root.update=dt=>{
       root.visible=!p.third&&!p.dead&&!p.down;
-      p.medkitT=Math.max(0,p.medkitT-dt);p.punchT=Math.max(0,(p.punchT||0)-dt);
-      const active=p.medkitT?'salve':p.throwT?'cracker':p.weapon;
-      for(const [key,o] of Object.entries(models))o.visible=key===active;
-      const reload=clamp(((p.reloadUntil||0)-G.time)/1.95,0,1);
-      const armed=active!=='fists',swing=Math.sin(pi*p.swingT/.3);
-      const punch=Math.sin(pi*p.punchT/.24);
-      models.RightHandGrip.visible=armed;
-      models.RightHandGrip.position.set(active==='dao'?-.19:0,-.07,.14);
-      models.RightHandFist.visible=!armed;
-      models.LeftHandFist.visible=!armed||p.on;
+      p.medkitT=Math.max(0,(p.medkitT||0)-dt);p.punchT=Math.max(0,(p.punchT||0)-dt);
+      const active=p.medkitT?'salve':p.throwT?'cracker':raised?'luopan':p.weapon;
+      for(const [k,o] of Object.entries(models))o.visible=k===active;
+      const swing=Math.sin(pi*p.swingT/.3),punch=Math.sin(pi*p.punchT/.24);
+      models.RightHandGrip.visible=active!=='fists';
+      models.RightHandGrip.position.set(active==='dao'?-.19:0,active==='luopan'?-.049:-.07,.14);
+      models.RightHandFist.visible=active==='fists';
+      models.LeftHandFist.visible=active==='fists'||p.on;
       models.LeftHandFist.position.set(-.49,0,.02);
       models.lantern.visible=p.on;models.lantern.position.set(-.49,-.1,-.04);
-
       root.position.set(.24-.26*swing,-.21+.009*Math.sin(p.bobT)+.09*punch,-.49-.24*punch+.085*(p.fireKick||0));
-      root.rotation.set(.09+.13*(p.fireKick||0),-.06+1.32*swing,.05-.42*swing-.85*Math.sin(pi*reload));
+      root.rotation.set(.09+.13*(p.fireKick||0)+.53*Math.sin(pi*ringTime/.45),-.06+1.32*swing,.05-.42*swing);
       p.fireKick=(p.fireKick||0)*Math.exp(-dt*10);
     };
     return root;
   }
-  return {state,coffins,wards,stations,screens,lin,gondola,tick,floor,key,interact,nearest,beforeMove,
-    warded,repel,hop,scream,view,target,text,hud,receive,restore,board,ending,
-    quests:stations.slice(0,route.length).map(o=>({k:'ming_'+o.key,at:o,done:()=>state.step>o.i}))};
+  function board(body,vm){
+    vm.visible=body.g.visible=false;
+    canvas.style.display='none';toggleGoals(false);api.showPrompt([]);
+    api.villageMix(0,.6);
+    for(const a of net.remotes.values())if(a.vis)a.vis.parts.g.visible=false;
+    const passengers=state.passengers.length?state.passengers:[me()];
+    passengers.forEach((id,i)=>{
+      const model=api.survivorBody(id).g;
+      model.position.set(i%2?.42:-.42,deck-t.waterY,-1.4+1.43*Math.floor(i/2));
+      ferry.add(model);
+      registry.register(model,{type:S.ANIMATED,role:'passenger',subtree:true,
+        measure:()=>model.getWorldPosition(vec()).y-deck});
+    });
+    if(state.endingChoice===0){
+      aboard=true;ferry.add(sedan);sedan.position.set(0,deck-t.waterY,3.25);sedan.rotation.y=0;
+    }
+    if(state.endingChoice===1){
+      place(luo,state.redSedanPos);luo.visible=true;
+    }
+    play('boatman_call',{force:true});
+    cabinLight.intensity=8;
+    // The last network interpolation tick must keep the shore avatars hidden.
+    return {t:0,fog:scene.fog.density,boarded:true};
+  }
+  function ending(e,dt){
+    e.t+=dt;
+    const u=Math.min(1,e.t/11),x=48+11.8*u*u,z=t.riverCenterZ(x);
+    ferry.position.set(x,t.waterY,z);ferry.rotation.y=pi/2-Math.atan(3*pi/32*Math.cos(pi*x/32));
+    if(state.endingChoice===2){
+      register.visualSlot.children[0].material.emissiveIntensity=Math.max(0,2-e.t);
+      register.visible=e.t<2;
+    }
+    // Look back upriver from beyond the bow. Stay clear of both shrine roofs.
+    const pull=1-Math.exp(-e.t*.42);
+    camera.position.set(x+6.4+3.6*pull,1.5+2.2*pull,z+2.4+1.6*pull);
+    camera.lookAt(x+.6,.67,z);
+    scene.fog.density=e.fog+.043*u*u;
+    while(lanterns.length&&lanterns.length>Math.round((1-u)*lampCount))lanterns.pop().material.color.setHex(0x201715);
+    if(u>=1){api.villageMix(0,0);api.showVictory(text('result'+state.endingChoice));}
+  }
+  const lampCount=lanterns.length;
+  function dispose(){api.villageMix(0,0);canvas.remove();$('goals').style.display='none';}
+  function spawnPoint({resume,slot}){
+    return resume&&state.checkpoint||{x:-6,z:slot*.85,yaw:-pi/2};
+  }
+  function hop(a,dt){
+    a.hopPhase=((a.hopPhase||0)+dt*5)%pi;
+    a.lift=.2*Math.sin(a.hopPhase);return a.lift*7.85;
+  }
+  return {state,key,interact,nearest,beforeMove,tick,restore,receive,renderObjective,view,board,ending,hud,
+    onDistrictChange,spawnPoint,toggleGoals,dispose,text,hop,tracing:()=>state.cryptStage===1&&inCrypt(p.pos),
+    target:()=>state.act===4?(objective()==='escort'?state.redSedanPos:districts[5]):null,
+    activeThreat:a=>state.act>1&&state.act<4&&active().some(b=>dist(a.g.position,b)<19),
+    patrolRoute:a=>a.districtRoute??=[point(a.g.position.x-3,a.g.position.z),point(a.g.position.x+3,a.g.position.z)],
+    debug:{districts,shrines,screens,rings,ritual,ferry,sedan,train,altar,offering,lanterns}};
 });

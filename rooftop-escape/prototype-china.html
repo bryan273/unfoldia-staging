@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ghost Wedding at Paper Sedan Ferry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101716;color:#e8dcbd;font:15px/1.45 Georgia,'Times New Roman',serif;height:100vh;height:100dvh;display:flex;flex-direction:column;--gold:#d6b47a;--line:#a893663d;--red:#b63726}header,footer,.row,nav{display:flex;align-items:center;gap:10px}header,footer{padding:10px 2vw;background:#0e1414;border-bottom:1px solid var(--line)}header{flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(17px,2vw,30px);font-weight:400}h2{font-weight:400;font-size:clamp(23px,2vw,34px);line-height:1.14}h3{color:var(--gold);font-size:18px}small,.cap,footer,button,select{font:11px/1.4 Arial,sans-serif;letter-spacing:.07em}small,.cap{color:var(--gold);text-transform:uppercase;letter-spacing:.16em}.stamp{background:#ad3022;border:3px double #ed8a60;padding:3px;color:#ffdfac;font:bold 17px/1 serif;width:46px;text-align:center}button,select{color:#e5d5b6;background:#202725;border:1px solid #89755688;padding:9px 11px;cursor:pointer;border-radius:3px;touch-action:none}button:hover,select:hover,.active{border-color:#edb977;color:#ffe3aa;background:#443529}button:disabled{opacity:.45;cursor:default}.primary{background:#9e3021;border-color:#cf6040;color:#fff1d3;font-weight:bold}.push{margin-left:auto}main{flex:1;min-height:0;display:grid;grid-template-columns:57% 43%}section,aside{min-height:0;display:flex;flex-direction:column}section{background:radial-gradient(ellipse,#3d4c44,#101918 79%);position:relative}section>.row{padding:9px 18px;flex-wrap:wrap;justify-content:center;background:#0f1716aa}#field{min-height:0;flex:1;display:grid;place-items:center;overflow:hidden}canvas{display:block;max-width:100%;touch-action:none}#map{cursor:crosshair}aside,dialog{background:radial-gradient(at top right,#38292355,transparent 70%),repeating-linear-gradient(113deg,#ffffff02 0 1px,transparent 1px 4px),#191b19;border:1px solid var(--line);color:inherit}aside{padding:0 clamp(14px,2vw,36px)}nav{padding:16px 0;gap:5px}nav button{flex:1;border:0;border-bottom:3px solid #615843;background:none;border-radius:0}nav .active{border-color:#e34e32;background:linear-gradient(transparent,#85291b55)}article{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#77664b transparent;padding:3px 3px 15px}article>*+*,dialog>*+*{margin-top:13px}p{color:#cfc4ae}.box{padding:14px;background:#10161599;border:1px solid var(--line);border-left:3px solid #b83c29}.row{flex-wrap:wrap}.box>*+*{margin-top:10px}#ledger{border-top:1px solid var(--line);padding:12px 0}#ledger .row{gap:6px;margin-top:8px}#ledger button{flex:1;padding:6px 1px}b{color:#edb969}#ledger b{display:block;font:22px Georgia}footer{color:#aaa58f;justify-content:center;text-align:center;border-top:1px solid var(--line);padding:6px}meter{width:88px;accent-color:#95b8a4}dialog{width:min(580px,94vw);padding:25px;max-height:86dvh}dialog::backdrop{background:#020909ce}input{width:100%;accent-color:#c44b32}.beat{font-size:22px;display:inline-block;padding:4px 9px;border:1px solid transparent}.lit{border-color:orange;background:#873124}#game{width:100%;background:#101716}.warning{color:#ff8969}#status{font:12px Arial;color:#dfbb82}#hero{width:100%;border:1px solid var(--line)}@media(max-width:800px){body{height:auto;min-height:100dvh}main{display:block}section{height:max(465px,76vw);max-height:90vh}article{overflow:visible}header{gap:5px}header button,select{padding:6px}header h1{flex:1;min-width:70%}section>.row{padding:6px;gap:5px}aside{min-height:500px}}@media(min-width:801px) and (max-height:680px){nav,#ledger,header{padding-block:5px}aside{overflow:auto}article{min-height:180px}}
+@media(max-width:800px) and (min-height:720px){
+body{height:100dvh;min-height:0}header{padding:5px 10px}header h1{font-size:16px}.stamp{font-size:13px;width:37px}main{display:grid;grid-template-columns:100%;grid-template-rows:50% 50%}section{height:auto;min-height:0}aside{min-height:0;overflow:auto}article{overflow:auto;min-height:108px}nav,#ledger{padding:4px 0}#ledger .row{margin-top:2px}#ledger b{display:inline;font-size:15px;margin-right:3px}#ledger button,nav button,section button{padding:4px;font-size:10px}footer{font-size:9px;padding:3px}section>.row{padding:4px;font-size:10px}.row small{font-size:9px}meter{width:60px}#move{display:none}h2{font-size:20px}article>*+*{margin-top:8px}#hero{max-height:110px}#game{max-width:350px;margin-inline:auto}#ledger .row:last-child button{letter-spacing:0}#status{font-size:10px}
+}
+</style>
+<header><div class="stamp">纸轿<br>阴渡</div><h1 id="title"></h1><button class="push" id="sound"></button><button id="overview"></button><select id="language"><option>EN</option><option>中文</option><option>Tiếng Việt</option><option>Indonesia</option></select></header>
+<main><section><div class="row"><small id="atlas"></small><span id="status"></span></div><div id="field"><canvas width="960" height="960" id="map"></canvas></div><div class="row"><button id="lamp"></button><button id="hold"></button><small>Qi</small><meter id="qi" min="0" max="100" value="100"></meter><small id="move"></small></div></section>
+<aside><nav></nav><article></article><div id="ledger"></div></aside></main>
+<footer>Ghost Wedding at Paper Sedan Ferry · Prototype by Unfoldia Lab · unfoldialab.com</footer>
+<dialog><button style="float:right" onclick="this.parentNode.close()">×</button><div id="drawer"></div></dialog>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),id=s=>$('#'+s),ctx=s=>id(s).getContext('2d'),pi=Math.PI,tau=2*pi,{sin,cos,hypot,atan2}=Math
+let lang=0,T=s=>s.split('|')[lang]||s.split('|')[0],names=['Market|集市|Chợ|Pasar','Corpse Inn|赶尸客栈|Quán dẫn thi|Penginapan Mayat','Paper Workshop|纸扎铺|Xưởng giấy|Bengkel Kertas','Clan Hall|沈氏祠堂|Từ đường|Balai Leluhur','Ghost Opera|鬼戏台|Hí đài ma|Opera Hantu','Dragon-King Pier|龙王渡口|Bến Long Vương|Dermaga Naga','Ancestral Crypt|祖墓|Mộ tổ|Makam Leluhur'],elements=['','金','木','土','火','水'],acts=['The Ferry Refuses to Depart|渡船不行|Đò không rời bến|Perahu Tak Berangkat','Five Households, Five Lies|五户五谎|Năm nhà, năm lời dối|Lima Keluarga, Lima Dusta','The Century-Old Red Sedan|百年红轿|Kiệu đỏ trăm năm|Tandu Merah Seabad','Paper Sedan Crossing|纸轿渡河|Kiệu giấy qua sông|Tandu Menyeberang'],proof=['','The bell register lists six travelers. Only five bodies returned.|铃册记六人，只回五尸。|Sổ ghi sáu người, chỉ năm thi thể về.|Enam penumpang, hanya lima jasad kembali.','Inside the sedan, Yuniang wrote “I choose the ferryman.”|轿内写着“我选船夫”。|Trong kiệu ghi “Ta chọn người lái đò”.|Di tandu tertulis “Kupilih tukang perahu”.','The Shen clan traded a living bride for flood protection.|沈家以活新娘换平安。|Họ Thẩm hiến cô dâu sống để ngăn lũ.|Klan Shen menukar pengantin hidup demi mencegah banjir.','The groom was dead before the wedding.|新郎婚前已死。|Chú rể đã chết trước lễ cưới.|Pengantin pria mati sebelum menikah.','A stone tied to her veil bears Luo Sheng’s seal.|面纱坠石刻着罗生印。|Đá buộc khăn có dấu La Sinh.|Batu di kerudung bercap Luo Sheng.']
+let ac,enabled=true
+function audio(){if(!enabled)return;if(!ac)ac=new AudioContext();if(ac.state==='suspended')ac.resume()}
+function tone(f,d=.5,v=.06,type='sine',end=f){if(!ac||!enabled)return;let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}
+function noise(water=false){if(!ac||!enabled)return;let n=ac.createBufferSource(),d=water?4:.32,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()-.5)*sin(pi*i/a.length)*(water?.08:.19);n.buffer=b;let f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=water?420:4500;n.connect(f).connect(ac.destination);n.start()}
+function bell(){[438,891,1204,1853].forEach((f,i)=>tone(f,2-i*.36,.075/(1+i)))}
+function drum(){tone(155,.55,.35,'sine',38)}
+document.addEventListener('pointerdown',audio,true)
+const nodes=[[0,0],[-39,-20],[39,-18],[0,-38],[-28,40],[48,22],[11,-49],[-32,13],[-32,27],[0,13],[0,27],[32,13],[32,27],[-32,0],[32,0],[0,-20],[32,40],[0,40],[-48,-39],[-33,-51],[44,13],[54,13],[-32,20],[0,20],[32,20]]
+const edges=[[0,13],[0,14],[0,15],[15,1],[15,2],[15,3],[3,6],[1,18],[18,19],[19,3],[1,13],[2,14],[13,7],[14,11],[0,9],[7,22],[22,8],[9,23],[23,10],[11,24],[24,12],[8,4],[4,17],[10,17],[17,16],[16,12],[12,5],[20,21],[8,10],[10,12],[7,9],[9,11],[11,20]]
+let pos=[0,0],at=0,route=[],dest=0,light=true,holding=false,qi=100,time=0,act=0,seals=new Set(),ending=-1,depart=0,passing=0,face=0,turn=0,redirect=false,angle=0,keys={},nextStep=0
+const dist=(a,b)=>hypot(a[0]-b[0],a[1]-b[1]),river=x=>20+3*sin(pi*x/32),adj=i=>edges.filter(e=>e.includes(i)).map(e=>e[0]===i?e[1]:e[0])
+function walk(n){if(ending>=0)return;let start=route[0]??at,d=nodes.map(()=>Infinity),prev=[],q=nodes.map((_,i)=>i);d[start]=0
+while(q.length){q.sort((a,b)=>d[a]-d[b]);let a=q.shift();for(let b of adj(a)){let v=d[a]+dist(nodes[a],nodes[b]);if(v<d[b]){d[b]=v;prev[b]=a}}}
+let r=[];for(let i=n;i!==start;i=prev[i])r.unshift(i);if(route.length)r.unshift(start);route=r;dest=n;if(route.length){resetLocal();render()}else render()}
+function teleport(n){at=dest=n;pos=nodes[n].slice();route=[];resetLocal();render()}
+function line(c,pts,color,w=1,fill=false){c.beginPath();for(let p of pts)c.lineTo(...p);c.strokeStyle=color;c.lineWidth=w;if(fill){c.fillStyle=color;c.fill()}else c.stroke()}
+function dot(c,x,y,r,col,ry=r){c.fillStyle=col;c.beginPath();c.ellipse(x,y,r,ry,0,0,tau);c.fill()}
+function label(c,s,x,y,size=18,color='#f4e3bb'){c.font=size+'px Georgia,serif';c.textAlign='center';c.fillStyle=color;c.fillText(s,x,y)}
+let seed=73,rnd=()=> (seed=seed*16807%2147483647)/2147483647
+const bg=document.createElement('canvas');bg.width=bg.height=960
+function tree(c,x,y,h){line(c,[[x,y],[x,y-h]],'#141e1b',1.6);for(let i=1;i<=6;i++){let a=y-h+i*h*.135,w=i*h*.052;line(c,[[x-w,a],[x,a-h*.33],[x+w,a+2]],rnd()<.5?'#172823bb':'#091c19aa',1,true)}}
+function grain(c,w,h){for(let i=0;i<w*h/11;i++)c.fillStyle=rnd()<.5?'#efd8a51a':'#00000025',c.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1.5)}
+const xy=([x,y])=>[480+7*x,480+7*y]
+function terrain(){let c=bg.getContext('2d');c.fillStyle='#343f35';c.fillRect(0,0,960,960)
+for(let i=0;i<1400;i++)dot(c,rnd()*960,rnd()*960,rnd()*90,rnd()<.5?'#acac7110':'#071d1b16',rnd()*50)
+for(let [x,y] of [[90,180],[480,65],[875,125],[110,935],[720,890],[915,425],[0,480]])for(let j=1;j<26;j++){let pts=[];for(let a=0;a<6.32;a+=.04){let r=j*10*(1+.08*sin(5*a+j*.11)+.04*cos(9*a));pts.push([x+r*cos(a),y+.76*r*sin(a)])}line(c,pts,'#c5bb8135',1.2)}
+for(let i=0;i<1600;i++){let x=rnd()*960,y=rnd()*960;if(y<210||x<145||x>823||y>815||rnd()<.13)tree(c,x,y,12+rnd()*43)}
+let pts=[];for(let x=-70;x<70;x+=.4)pts.push(xy([x,river(x)]))
+for(let [w,col] of [[86,'#192b25'],[77,'#988c63'],[72,'#203936'],[62,'#345956'],[47,'#416461']])line(c,pts,col,w)
+for(let i=0;i<900;i++){let [x,y]=pts[Math.floor(rnd()*pts.length)];c.fillStyle='#d5e2c234';c.fillRect(x,y+rnd()*58-29,rnd()*16,1)}
+for(let [a,b] of edges){let p=[xy(nodes[a]),xy(nodes[b])];for(let [w,col] of [[15,'#19211cd9'],[10,'#82704e'],[6,'#a58c60']])line(c,p,col,w)}
+for(let i of [22,23,24]){let [x,y]=xy(nodes[i]);for(let j=-5;j<=5;j++){c.fillStyle=i===22?'#b4ad94':i===23?'#994335':'#7e5434';c.fillRect(x-15,y+j*8,30,7)}for(let k of [-14,14])line(c,[[x+k,y-44],[x+k,y+44]],'#d8b77c',3)}
+for(let p of nodes)dot(c,...xy(p),5,'#f0ce91')
+grain(c,960,960);c.strokeStyle='#b8a47488';for(let m of [10,16])c.strokeRect(m,m,960-2*m,960-2*m)
+}
+terrain()
+function boat(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);line(c,[[-44,-8],[-27,6],[31,6],[46,-10],[25,-4],[-27,-4]],'#100f0b',1,true);dot(c,-4,-5,25,'#151b19',18);for(let i=-19;i<19;i+=9)line(c,[[i,-6],[i,-19]],'#63523b',2);line(c,[[28,-6],[28,-28]],'#211810',2);dot(c,28,-24,4,'#ff5325',6);c.restore()}
+function tag(c,s,x,y,size=19){c.font=size+'px Georgia,serif';let w=c.measureText(s).width+20;x=Math.max(w/2+17,Math.min(943-w/2,x));c.fillStyle='#0e1917ed';c.fillRect(x-w/2,y-size,w,size+9);label(c,s,x,y,size)}
+function patrol(t){if(!redirect&&act===1&&at===1&&!route.length){let u=1-Math.abs((t%16+16)%16-8)/8;return [-39+7*u,-20+20*u]}let seq=redirect?[13,7,22,8,4,17,10,23,9,0]:[13,0,14,2,15,1],len=seq.reduce((s,i,k)=>s+dist(nodes[i],nodes[seq[(k+1)%seq.length]]),0),u=((t*6+12)%len+len)%len
+for(let k=0;k<seq.length;k++){let a=nodes[seq[k]],b=nodes[seq[(k+1)%seq.length]],l=dist(a,b);if(u<=l)return a.map((x,i)=>x+(b[i]-x)*u/l);u-=l}return nodes[13]}
+function lantern(c,x,y,r){let g=c.createRadialGradient(x,y,0,x,y,r*4);g.addColorStop(0,'#ff5329aa');g.addColorStop(1,'#ff310000');dot(c,x,y,4*r,g);dot(c,x,y,r,'#d33218',1.28*r);dot(c,x,y,r*.42,'#ffad45',r);line(c,[[x,y+r],[x,y+2*r]],'#de602e',r*.15)}
+function cone(c,x,y,a,r){c.beginPath();c.moveTo(x,y);c.arc(x,y,r,a-pi*2/15,a+pi*2/15);let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#ffcf64ba');g.addColorStop(1,'#ffe48b18');c.fillStyle=g;c.fill()}
+let clock=0,locks=[],dial=0,stable=0,needle=0,bar=-1,beat=-1,hits=[],rounds=0,wrong=false,slider=15,order=[],strikes=0,crowd=0,phase=0,stroke=0,trace=[],rice=[],lung=0,aim=0,screens=[0,0],dolls=[],lost=0,selected=0
+const shrines=[20,21],target=[49,18],bearing=i=>atan2(target[1]-13,49-nodes[i][0])*180/pi
+function draw(){let c=ctx('map'),age=ending<0?0:time-depart;c.drawImage(bg,0,0);if(at===1&&!redirect&&turn>time)tag(c,"!",206,279,28)
+for(let i=0;i<5;i++){let x=(time*6+i*221)%1000-20,y=480+7*river((x-480)/7)+12*sin(i*5);line(c,[[x-11,y],[x+11,y],[x+5,y+6],[x-6,y+6]],'#eee0bc',1,true);line(c,[[x-4,y],[x+1,y-8],[x+7,y]],'#d6b986',1,true)}
+for(let i=0;i<28;i++){let x=(i*173+time*9)%1220-130,y=480+7*river((x-480)/7)+sin(i)*32;c.save();c.translate(x,y);c.scale(1,.22);let g=c.createRadialGradient(0,0,0,0,0,135);g.addColorStop(0,'#d9ebdf35');g.addColorStop(1,'#bfded900');dot(c,0,0,135,g);c.restore()}
+let bx=48-age*10;boat(c,...xy([bx,river(bx)]),.88)
+for(let [s,x,y] of [['Bamboo Ridge|竹岭|Đồi trúc|Bukit Bambu',155,117],['Burial Hill|葬山|Đồi mộ|Bukit Makam',458,65],['Stone Ford|石滩|Bãi đá|Arungan Batu',256,687],['风雨桥',480,687],['Timber Bridge|木桥|Cầu gỗ|Jembatan Kayu',675,687],['乌篷船',887,568]])tag(c,T(s),x,y,17)
+label(c,'N',892,61,22);line(c,[[878,110],[892,70],[906,110],[892,100]],'#dfcb96',1,true)
+label(c,'0     8     16 m',100,920);line(c,[[44,898],[156,898]],'#e9ce99',4)
+if(route.length){c.setLineDash([8,6]);line(c,[pos,...route.map(i=>nodes[i])].map(xy),'#fff2ac',4);c.setLineDash([])}
+for(let i=0;i<=6;i++){let [x,y]=xy(nodes[i]),r=i===6?13:26
+dot(c,x,y,r+5,'#151c17');dot(c,x,y,r+2,'#d7ae77');dot(c,x,y,r,seals.has(i)?'#336058':i?'#942b1f':'#524026');label(c,elements[i]||(i?'墓':'市'),x,y+9,i===6?18:30)
+tag(c,T(names[i])+(i===6?' -3.2m':''),x,i===5?y+97:i===6?y-39:i===0?y-45:y+58,21)
+if(age<(i+1)*.84)lantern(c,x+r+6,y-19,7)}
+for(let i of shrines){let [x,y]=xy(nodes[i]);dot(c,x,y,15,'#15211b');label(c,i===20?'A':'B',x,y+6,19)}
+for(let i of locks)line(c,[xy(nodes[i]),xy(target)],'#80ffff',3)
+if(locks.length===2)dot(c,...xy(target),8,'#abffff')
+for(let i=5;i>=0;i--){let [x,y]=xy(patrol(clock-i*.61)),jump=i?Math.abs(sin(clock*5+i)) *7:0;y-=jump
+if(!i){let r=clock%2/2;c.beginPath();c.arc(x,y,r*115,0,tau);c.strokeStyle='rgba(255,190,94,'+(1-r)+')';c.lineWidth=3;c.stroke()}
+dot(c,x,y,9,'#080e11',13);c.fillStyle=i?'#adb6a6':'#ffaf49';c.fillRect(x-5,y-8,10,7);c.fillStyle=turn>time?'red':'#d7a146';c.fillRect(x-2,y-11,4,13);line(c,[[x-10,y-9],[x+10,y-9]],'#14121b',4);if(turn>time)line(c,[[x,y],xy(pos)],'#ff443977',2)}
+let [x,y]=xy(pos);if(ending<0){if(light)cone(c,x,y,angle,158);dot(c,x,y,14,'#fff6ce');dot(c,x,y,10,holding?'#3f988a':'#161f1d');dot(c,x,y,4,'#fff')}
+if(at===1||redirect)tag(c,T('Spirit Gate|鬼门|Quỷ môn|Gerbang Roh'),253,436,17);if(!act)for(let i=0;i<6;i++)dot(c,455+i*10,509,4,'#ffe3b1')
+}
+function hero(){let c=ctx('hero');let g=c.createLinearGradient(0,0,0,240);g.addColorStop(0,'#303b38');g.addColorStop(.75,'#b89d74');g.addColorStop(1,'#364944');c.fillStyle=g;c.fillRect(0,0,900,240);dot(c,630,91,63,'#e9c38a')
+for(let k=0;k<4;k++){let p=[[0,240]];for(let x=0;x<905;x+=3)p.push([x,84+k*29+sin(x*.017+k*4)*34+cos(x*.034)*10+rnd()*7]);p.push([900,240]);line(c,p,['#48524b88','#38473faa','#212f2bee','#121f1c'][k],1,true)}
+for(let i=0;i<60;i++)tree(c,rnd()*300,202,rnd()*180)
+for(let x of [110,218,789,840]){line(c,[[x,0],[x,x%83]],'#161815',3);lantern(c,x,x%83+25,18)}
+line(c,[[241,188],[680,188]],'#100f0e',9);c.fillStyle='#711e16';c.fillRect(383,89,140,116);c.fillStyle='#300f0c';c.fillRect(403,101,100,96)
+line(c,[[359,99],[428,62],[452,42],[480,63],[547,99]],'#9c2b17',1,true)
+for(let x of [385,518])lantern(c,x,110,10);label(c,'囍',453,168,53,'#eead5c');for(let x of [310,610]){dot(c,x,141,13,'#101513');line(c,[[x-25,222],[x-12,154],[x+12,154],[x+24,222]],'#101513',1,true)}
+grain(c,900,240)}
+const btn=(s,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+T(s)+'</button>',p=s=>'<p>'+T(s)+'</p>',box=s=>'<div class="box">'+s+'</div>',head=s=>'<h2>'+T(s)+'</h2>',game='<canvas id="game" width="520" height="240"></canvas>',demo='Quick demo · Unlock all seals|演示 · 解锁全部印|Thử · Mở mọi ấn|Demo · Buka semua segel',go='Walk here|前往|Đi tới|Pergi',back='Restart|重来|Chơi lại|Ulang',endNames=['落叶归根 · Return Home|落叶归根|Lá rụng về cội|Pulang','替嫁 · The Substitute|替嫁|Thế thân|Pengganti','无名渡 · Nameless Crossing|无名渡|Bến vô danh|Penyeberangan Tanpa Nama'],outcomes=['You read Yuniang’s name aloud. Her bones return to the hill. The village faces the next flood alone.|念出玉娘真名，归骨山中。村人独自面对洪水。|Bạn gọi tên Ngọc Nương. Xương về đồi, làng tự chống lũ.|Kau sebut nama Yuniang. Tulangnya pulang, desa menghadapi banjir sendiri.','You take her seat. She steps ashore. Next spring the bell will call your name.|你替她入轿。她上岸了。明春铃声将唤你。|Bạn ngồi thay nàng. Xuân sau chuông gọi bạn.|Kau menggantikannya. Ia turun. Musim semi nanti lonceng memanggilmu.','You burn the ledger. Two shadows cross together. By dawn nobody remembers either name.|焚册，双影同渡。天亮无人记得他们。|Bạn đốt sổ. Hai bóng cùng qua, sáng ra không ai nhớ tên.|Buku dibakar. Dua bayang menyeberang, nama mereka terlupakan.']
+function district(){return shrines.includes(at)?5:at===6?3:at}
+function controls(){id('lamp').textContent='[F] '+T('Lantern|灯笼|Đèn|Lentera')+' '+(light?'◉':'○');id('lamp').className=light?'active':'';id('hold').className=holding?'active':'';id('sound').textContent=(enabled?'♫ ':'× ')+T('Sound|声音|Âm thanh|Suara')}
+function render(){
+document.documentElement.lang=['en','zh','vi','id'][lang]
+id('title').textContent=T('Ghost Wedding at Paper Sedan Ferry|纸轿渡口冥婚|Minh hôn ở bến kiệu giấy|Pernikahan Arwah di Dermaga Tandu Kertas')
+id('overview').textContent=T('Story & 3D spec|故事与3D规范|Truyện & 3D|Cerita & 3D')
+id('move').textContent=T('Click · WASD|点击 · WASD|Chọn · WASD|Klik · WASD')
+id('hold').textContent='[Space] '+T('Hold breath|屏息|Nín thở|Tahan napas')
+id('atlas').textContent=T('Village|村图|Làng|Desa')+' · 128 × 128 m · f=0';controls()
+$('nav').innerHTML=acts.map((a,i)=>btn(T('Act|幕|Hồi|Bab')+' '+['I','II','III','IV'][i],'jump('+i+')',i===act?'active':'')).join('')
+id('ledger').innerHTML='<div class="row"><small>'+T('Evidence ledger|证据簿|Chứng cứ|Bukti')+' · '+seals.size+'/5</small>'+btn(demo,'unlock()','push')+'</div><div class="row">'+elements.slice(1).map((e,i)=>btn('<b>'+e+(seals.has(i+1)?' ✓':'')+'</b>'+T(['Metal|金|Kim|Logam','Wood|木|Mộc|Kayu','Earth|土|Thổ|Tanah','Fire|火|Hỏa|Api','Water|水|Thủy|Air'][i]),'inspect('+(i+1)+')',district()===i+1?'active':'')).join('')+'</div>'
+let d=district(),a=$('article'),s=head(acts[act])
+if(route.length)s+=p('Following the road…|沿路前进…|Đang đi…|Berjalan…')
+else if(!act)s+='<canvas id="hero" width="900" height="240"></canvas>'+p('Six bowls wait at the market. Five corpses hop behind a blind driver. The sixth bowl bears your name.|集市六碗，盲人领五尸。第六碗写着你的名字。|Sáu bát, năm xác theo người mù. Bát cuối mang tên bạn.|Enam mangkuk, lima jasad mengikuti si buta. Mangkuk terakhir bertuliskan namamu.')+box('<h3>'+T('Pass unseen|避开尸队|Lẩn tránh|Jangan terlihat')+'</h3>'+p('At Market, switch off [F]. Hold [Space] while the procession passes the bowls.|在集市按 F 熄灯，尸队经过时按住空格。|Tại chợ tắt đèn F, giữ Space khi đoàn đi qua.|Di pasar matikan F, tahan Space saat iring-iringan lewat.')+'<div id="pass"></div>'+(at?btn(names[0],'walk(0)'):btn('Call procession|召来尸队|Gọi đoàn|Panggil arak-arakan','clock=1;passing=0;bell()')))
+else if(act===2)s+='<canvas id="hero" width="900" height="240"></canvas>'+p('Five seals open the red sedan. A century ago, Luo Sheng signed away Shen Yuniang to the river. Her lover still waits at the oar.|五印开轿。百年前罗生将沈玉娘献河，爱人仍在船边等她。|Năm ấn mở kiệu. Trăm năm trước La Sinh hiến Ngọc Nương cho sông. Người yêu vẫn đợi.|Lima segel membuka tandu. Seabad lalu Luo Sheng menyerahkan Yuniang ke sungai. Kekasihnya masih menunggu.')+proof.slice(1).map(p).join('')+btn('Take the flood contract to Luo Sheng|带契约找罗生|Mang khế ước gặp La Sinh|Bawa kontrak ke Luo Sheng','act=3;walk(5)','primary')
+else if(act===3)s+=ending>=0?game+head(endNames[ending])+p(outcomes[ending])+btn('Choose again|重选|Chọn lại|Pilih lagi','jump(3)')+btn(back,'restart()'):at!==5?btn(names[5],'walk(5)'):p('Luo Sheng 罗生 · “One bride for a hundred dry years. Whose name will you write now?”|罗生：“一嫁换百年安宁。如今写谁的名字？”|La Sinh: “Một cô dâu đổi trăm năm bình yên. Giờ ghi tên ai?”|Luo Sheng: “Satu pengantin untuk seratus tahun aman. Nama siapa sekarang?”')+box(p('Flood contract · Release her, take her place, or erase both names.|防洪契 · 放她走，替嫁，或抹去两人姓名。|Khế ước · Thả nàng, thay nàng hoặc xóa cả hai tên.|Kontrak · Bebaskan dia, gantikan dia, atau hapus kedua nama.')+endNames.map((e,i)=>'<div>'+btn('ABC'[i]+' · '+T(e),'finish('+i+')','primary')+'</div>').join(''))
+else if(d>=1&&d<=5)s='<small>'+elements[d]+' · '+T(names[d])+'</small>'+head(['','Xiangxi · Bronze bell|湘西赶尸铃|Chuông Tương Tây|Lonceng Xiangxi','Red bridal sedan|红花轿|Kiệu hoa|Tandu pengantin','Wu Xing · Cinnabar|五行朱砂|Ngũ hành|Lima unsur','Shadow theatre|皮影戏|Bóng rối|Wayang bayang','Luopan · 24 mountains|罗盘二十四山|La bàn 24 sơn|Luopan 24 gunung'][d])+(seals.has(d)?box(p(proof[d])+btn('Replay|重玩|Chơi lại|Ulang','replay('+d+')'))+(seals.size===5?btn(acts[2],'jump(2)','primary'):''):puzzle(d))
+else s+=p('Follow the roads to any red seal. Read clues in the ledger. All 120 orders are possible.|沿路任选红印，证据簿查看线索。共120种顺序。|Theo đường tới ấn đỏ. Xem sổ, có 120 thứ tự.|Ikuti jalan ke segel merah. Lihat bukti, ada 120 urutan.')+names.slice(1,6).map((n,i)=>'<div>'+btn(elements[i+1]+' · '+T(n)+(seals.has(i+1)?' ✓':''),'walk('+(i+1)+')')+'</div>').join('')+(seals.size===5?btn(acts[2],'jump(2)','primary'):'')
+a.innerHTML=s;a.scrollTop=0;if(id('hero'))hero();if(id('game'))bindGame()
+}
+function show(s){id('drawer').innerHTML=s;$('dialog').showModal()}
+function inspect(i){selected=i;show(head(names[i])+p(seals.has(i)?proof[i]:'Seal missing|未得印|Chưa có ấn|Segel hilang')+btn(go,"document.querySelector('dialog').close();walk("+i+")"))}
+function overview(){selected=0;show(head('Story overview|故事概览|Cốt truyện|Ringkasan')+p('You escort a paper bride to the last ferry. Five households have hidden the cost of surviving the flood.|你护送纸新娘登船，五户隐瞒了洪灾的代价。|Bạn hộ tống cô dâu giấy. Năm nhà giấu cái giá tránh lũ.|Kau mengantar pengantin kertas. Lima keluarga menyembunyikan harga keselamatan.')+acts.map((s,i)=>'<div>'+btn(T(s),"document.querySelector('dialog').close();jump("+i+")")+'</div>').join('')+head('3D · Zero-floating spec|3D · 零悬浮|3D · Không lơ lửng|3D · Tanpa melayang')+p('One continuous terrain, f=0. X/Z ±64 m. Sample ground under each foot and prop base. Align to surface normals. No rooftop paths or stairs.|连续地形，脚底与道具贴地并对齐法线。无屋顶路线或楼梯。|Địa hình liền. Chân và vật bám mặt đất theo pháp tuyến. Không mái hay thang.|Medan kontinu. Kaki dan benda mengikuti permukaan. Tanpa jalur atap atau tangga.')+p('Ramp to crypt at -3.2 m. Snap bridge decks to both banks, embed piers in bed, mask water from navigation. Ferry hull follows waterline. Check contacts along every route.|墓坡降至-3.2米。桥面接岸，桥柱入河床，水面禁行，船随水位。逐路检查接触。|Dốc mộ -3.2 m. Cầu nối bờ, trụ chạm đáy. Cấm đi trên nước. Thuyền theo mực nước. Kiểm tra từng tuyến.|Lereng makam -3.2 m. Jembatan menempel tepi, tiang tertanam. Blokir air. Perahu mengikuti air. Periksa setiap rute.')+'<div>z = 20 + 3 sin(πx/32)</div>'+btn(back,"document.querySelector('dialog').close();restart()"))}
+function jump(i){if(i>=2&&seals.size<5){show(p('Five seals required|需要五印|Cần năm ấn|Perlu lima segel')+btn(demo,"document.querySelector('dialog').close();unlock("+i+")"));return}ending=-1;act=i;clock=passing=0;teleport(i===3?5:0)}
+function unlock(i=2){seals=new Set([1,2,3,4,5]);jump(i)}
+function restart(){seals.clear();locks=[];redirect=false;light=true;qi=100;phase=stroke=rounds=strikes=crowd=0;order=[];slider=15;jump(0)}
+function finish(i){ending=i;depart=time;bell();tone(220,6,.04,'sawtooth',165);render()}
+function win(i){seals.add(i);bell();render()}
+function replay(i){seals.delete(i);if(i===5)locks=[];if(i===1)redirect=false;phase=stroke=rounds=strikes=crowd=0;order=[];slider=15;resetLocal();render()}
+function resetLocal(){bar=-1;stable=0;trace=[];rice=[];lung=0;screens=[0,0];lost=0;dolls=[0,1,2,3].map(i=>({x:i<2?22:498,y:i%2?158:82,fixed:false}))}
+let verses=['The red veil turns away|红盖头转身|Khăn đỏ quay đi|Kerudung berpaling','The oar takes her home|桨送归人|Mái chèo đưa về|Dayung mengantar pulang','The groom lies cold|新郎已冷|Chú rể lạnh ngắt|Mempelai kaku'],pattern=[1,1,0,1,0,0],paths=[[[203,38],[313,38]],[[260,20],[260,141]],[[202,85],[315,85],[211,170]],[[255,132],[303,197],[330,166]]]
+function puzzle(d){
+if(d===1)return p('Divert five corpses from Spirit Gate. Hold breath. Tap B on each ● for two cycles. Rest on · . A miss turns all five toward you.|屏息，按 B 敲响实点，空点静默，重复两轮。失误五尸回头。|Nín thở. Gõ B theo ● hai vòng, nghỉ ở · . Sai thì cả năm quay lại.|Tahan napas. Ketuk B pada ● dua putaran, diam pada · . Salah, lima jasad menoleh.')+box('<small>80 BPM · 2 × 6</small><div id="beats"></div><div id="feedback"></div>'+btn('▶','startBell()')+btn('[B] '+T('Strike|敲铃|Gõ|Ketuk'),'tap()','primary'))
+if(d===2)return p('Rotate both screens to guide bearers left to 囍 and mourners right to 祖. Keep them dark to move. Aim the 48° beam to bind each on its ring.|旋屏引左轿夫至囍，右哭丧人至祖。暗处移动，入圈照灯定身。|Xoay bình phong dẫn trái đến 囍, phải đến 祖. Để tối cho đi, chiếu đèn khi vào vòng.|Putar sekat kiri ke 囍, kanan ke 祖. Gelap untuk bergerak, sorot saat di lingkaran.')+game+btn('↻ 囍','screens[0]^=1')+btn('↻ 祖','screens[1]^=1')+btn(back,'resetLocal()')+'<p id="feedback"></p>'
+if(d===3)return phase===0?p('What controls Earth? Roots split the burial mound.|何克土？树根破坟。|Gì khắc Thổ? Rễ phá mộ.|Apa mengalahkan Tanah? Akar membelah makam.')+box('<div>金 → 木 → 土 → 水 → 火 → 金</div>'+elements.slice(1).map((e,i)=>btn(e,'counter('+(i+1)+')')).join('')+'<p id="feedback"></p>'):phase===1?p('Trace four strokes from each bright dot. Follow the bends.|从亮点起笔，沿折线画四笔。|Tô bốn nét từ chấm sáng.|Jiplak empat goresan dari titik terang.')+game+'<p id="feedback"></p>':p('Glutinous rice 糯米 · Draw across the doorway between both marks, then provoke the corpse.|糯米连两点封门，再引尸。|Rải nếp nối hai dấu rồi dụ xác.|Tarik garis beras ketan di antara tanda lalu pancing jasad.')+game+btn('Lunge|引尸|Dụ xác|Pancing','lung=time;drum()')+'<p id="feedback"></p>'
+if(d===4)return game+'<input aria-label="Light" type="range" value="'+slider+'" oninput="slider=+this.value;noise();shadow()"><p id="truth"></p>'+p('Place the bride beside the ferryman, back to the groom. Order the slips by the shadows from left to right, then hit the drum three times.|新娘背对新郎靠船夫。按影子从左至右排词，再击鼓三次。|Cô dâu quay lưng chú rể, cạnh lái đò. Xếp lời theo bóng từ trái qua phải rồi đánh ba tiếng.|Pengantin membelakangi pria di sisi pendayung. Urutkan syair dari kiri lalu pukul tiga kali.')+'<div class="row">'+verses.map((s,i)=>btn((order.includes(i)?order.indexOf(i)+1+' · ':'')+T(s),'slip('+i+')')).join('')+'</div>'+btn('↺','order=[];strikes=0;render()')+btn(T('Drum|鼓|Trống|Gendang')+' '+strikes+'/3','strike()','primary')
+return p('Shrines A and B · 10 m apart. Match the gold pointer to the trembling red needle. Stay aligned, then lock [R].|两龛相隔10米。金针对齐颤动红针，稳定后按 R。|Hai miếu cách 10 m. Căn kim vàng theo kim đỏ, giữ ổn rồi ấn R.|Dua altar berjarak 10 m. Sejajarkan emas dengan jarum merah lalu kunci R.')+btn('A '+(locks.includes(20)?'✓':''),'walk(20)',at===20?'active':'')+btn('B '+(locks.includes(21)?'✓':''),'walk(21)',at===21?'active':'')+game+'<input aria-label="Luopan" type="range" min="0" max="359" value="'+dial+'" oninput="dial=+this.value">'+btn('[R] '+T('Lock|锁定|Khóa|Kunci'),'lock()','primary')+'<span id="feedback"></span>'
+}
+function feedback(s){if(id('feedback'))id('feedback').textContent=T(s)}
+function lock(){if(at===dest&&shrines.includes(at)&&stable>=1&&!locks.includes(at)){locks.push(at);bell();if(locks.length===2)win(5);else render()}}
+function startBell(){bar=time+1.5;beat=-1;hits=[];wrong=false;rounds=0}
+function fail(){turn=time+3;wrong=true;bar=-1;rounds=0;drum()}
+function tap(){if(bar<0){startBell();return}let i=Math.round((time-bar)/.75);if(i<0||i>11||!pattern[i%6]||hits[i]||!holding||Math.abs(time-bar-i*.75)>.32)fail();else{hits[i]=true;bell()}}
+function rhythm(){let u=(time-bar)/.75,n=Math.floor(u)
+if(bar>=0){if(n>=0&&n!==beat){beat=n;if(n<12){if(pattern[n%6])bell();else tone(230,.1)}}
+for(let j=0;j<12;j++)if(pattern[j%6]&&u>j+.43&&!hits[j])return fail()
+rounds=Math.floor(Math.max(0,u)/6);if(u>=12){redirect=true;bar=-1;return win(1)}}
+id('beats').innerHTML=pattern.map((p,i)=>'<span class="beat '+(bar>=0&&beat%6===i?'lit':'')+'">'+(hits[rounds*6+i]?'✓':p?'●':'·')+'</span>').join('')
+feedback(wrong?'Five faces turn. ▶|五尸回首。▶|Năm xác quay lại. ▶|Lima menoleh. ▶':bar<0?'▶':u<0?Math.ceil(-u)+'…':rounds+'/2')}
+function counter(i){if(i===2){phase=1;render()}else{drum();feedback('×')}}
+function shadow(){id('truth').textContent=(Math.abs(slider-72)<=4?'✓ ':'')+T('Dead groom · Shen Yuniang · Ferryman|亡夫 · 沈玉娘 · 船夫|Chú rể · Ngọc Nương · Lái đò|Pria mati · Shen Yuniang · Pendayung')}
+function slip(i){if(!order.includes(i)){order.push(i);noise();render()}}
+function strike(){drum();if(Math.abs(slider-72)>4||order.join('')!=='201'){crowd++;order=[];strikes=0}else if(++strikes===3)return win(4);render()}
+function point(e){let c=e.currentTarget,r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+let drawing=false,progress=0
+function bindGame(){let c=id('game');if(at===4)shadow()
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drawing=true;progress=0;trace=[];if(at===3||at===6){if(!lung)rice=[]}c.onpointermove(e)}
+c.onpointermove=e=>{let p=point(e);if(at===2)aim=atan2(p[1]-120,p[0]-260)
+if(!drawing||district()!==3||lung)return
+if(phase===1){let path=paths[stroke];if(progress===path.length&&dist(path[path.length-1],p)>20)progress=0;if(progress<path.length&&dist(path[progress],p)<19)progress++
+if(progress&&progress<path.length){let a=path[progress-1],b=path[progress];if(dist(a,p)+dist(b,p)>dist(a,b)+10)progress=0}trace.push(p)}
+else if(phase===2)rice.push(p)}
+c.onpointerup=c.onpointercancel=()=>{drawing=false;if(district()===3&&phase===1){if(progress===paths[stroke].length){noise();if(++stroke===4){phase=2;render()}}trace=[]}}}
+function figure(c,x,y,s,col){dot(c,x,y-s*.75,s*.23,col);line(c,[[x-s*.38,y],[x-s*.17,y-s*.55],[x+s*.17,y-s*.55],[x+s*.38,y]],col,1,true)}
+function animateGame(dt){let c=ctx('game');c.clearRect(0,0,520,240)
+if(ending>=0){let a=time-depart;c.fillStyle='#324947';c.fillRect(0,0,520,240);dot(c,380,65,42,'#d6c296');for(let i=0;i<30;i++)tree(c,i*19,125,60+40*sin(i*3));for(let i=0;i<7;i++)if(a<.84*(i+1))lantern(c,40+i*72,105,7)
+for(let i=0;i<60;i++){c.fillStyle='#bad8ca55';c.fillRect((i*131+a*15)%540-30,130+i*17%110,33,1)}boat(c,440-350*(1-Math.exp(-a/5)),184+sin(a*3)*3,1.65);return}
+if(district()===5){let ok=shrines.includes(at),error=ok?Math.abs(atan2(sin((dial-bearing(at))*pi/180),cos((dial-bearing(at))*pi/180)))*180/pi:999
+stable=error<6?Math.min(1,stable+dt):0;needle=(ok?bearing(at):time*50)+sin(time*21)*11*(1-stable)
+for(let r of [115,110,85,80,36])dot(c,260,120,r,({115:'#af864c',110:'#291c15',85:'#af864c',80:'#3b2c20',36:'#171713'})[r])
+for(let i=0;i<24;i++){let a=i*pi/12-pi/2;label(c,'壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥'[i],260+97*cos(a),125+97*sin(a),15);line(c,[[260+38*cos(a),120+38*sin(a)],[260+80*cos(a),120+80*sin(a)]],'#af864c88')}
+for(let [v,col,r] of [[needle,'#ff4833',78],[dial,'#ffd263',61]])line(c,[[260,120],[260+r*cos(v*pi/180),120+r*sin(v*pi/180)]],col,5)
+feedback(' '+dial+'° · '+Math.round(stable*100)+'%');return}
+if(at===4){let err=slider-72;dot(c,260,102,225,'#b49366',97);let x=274+err*2
+figure(c,130,170,109,'#241e18');figure(c,357,170,105,'#241e18');line(c,[[341,88],[406,165]],'#241e18',6);figure(c,x,170,115,'#74281c');dot(c,x+(Math.abs(err)<=4?26:-26),86,6,'#74281c')
+label(c,'亡',130,144);label(c,'囍',x,144);label(c,'舟',357,144);for(let i=0;i<10;i++){c.fillStyle='#60452d';c.fillRect(20+50*i,211,34,24);if(i<crowd)figure(c,37+i*50,233,49,'#eee0bd')}lantern(c,20+slider*4.8,32,12);return}
+if(at===2){if(light)cone(c,260,120,aim,280);dot(c,260,120,8,'#ffcc70')
+for(let i=0;i<4;i++){let d=dolls[i],side=i<2?1:-1,u=i%2?1:-1,x=260-side*85,y=120+u*75
+dot(c,x,y,21,i<2?'#92271b':'#735c36');label(c,i<2?'囍':'祖',x,y+6)
+let sx=260-side*128;line(c,[[sx-20,y-u*41-20*screens[+(i>1)]],[sx+20,y-u*41+20*screens[+(i>1)]]],'#b09156',6)
+let lit=light&&cos(aim-atan2(d.y-120,d.x-260))>cos(pi*2/15)
+if(!d.fixed&&!lost){if(lit&&dist([x,y],[d.x,d.y])<21){d.fixed=true;noise()}else if(!lit){let divert=screens[+(i>1)]&&Math.abs(d.x-260)<151,dx=(divert?x:260)-d.x,dy=(divert?y:120)-d.y,k=Math.min(1,dt*27/Math.max(.1,hypot(dx,dy)));d.x+=dx*k;d.y+=dy*k;if(hypot(d.x-260,d.y-120)<16){lost=1;drum()}}}
+figure(c,d.x,d.y+13,29,d.fixed?'#70d6ab':lit?'#ffd566':'#e0d9bd')}
+let n=dolls.filter(d=>d.fixed).length;if(n===4)return win(2);feedback(lost?'Caught · ↻|被抓 · ↻|Bị bắt · ↻|Tertangkap · ↻':n+'/4');return}
+if(phase===1){c.fillStyle='#cea953';c.fillRect(170,6,180,226);paths.forEach((p,i)=>line(c,p,i<stroke?'#ad2918':'#926d39',7));line(c,trace,'#b72a12',6);dot(c,...paths[stroke][0],8,'#fffac1');feedback((stroke+1)+'/4')}
+else{for(let x of [138,382])dot(c,x,151,9,'#f3e4b6');line(c,rice,'#fffadc',6)
+let valid=rice.length>1&&Math.min(...rice.map(p=>p[0]))<150&&Math.max(...rice.map(p=>p[0]))>370&&rice.every(p=>Math.abs(p[1]-151)<25),u=lung?time-lung:0
+figure(c,260,57+(valid?Math.min(u,1-u):u)*170,58,'#b6c3a8');if(u>=1){lung=0;if(valid)win(3);else{drum();feedback('×')}}}}
+function lamp(){light=!light;controls();noise()}
+function breath(v){holding=v&&qi>0;controls()}
+id('lamp').onclick=lamp;id('hold').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);breath(true)}
+id('hold').onpointerup=id('hold').onpointercancel=()=>breath(false)
+id('sound').onclick=()=>{enabled=!enabled;controls();if(enabled){audio();bell()}else if(ac)ac.suspend()}
+id('overview').onclick=overview
+id('language').onchange=e=>{lang=e.target.selectedIndex;e.target.blur();render();if($('dialog').open)selected?inspect(selected):overview()}
+window.onkeydown=e=>{if($('dialog').open||e.target.tagName==='SELECT'&&e.key.startsWith('Arrow'))return;let k=e.key.toLowerCase();if(k===' ')e.preventDefault();if(e.repeat)return;audio();keys[k]=true;if(k==='f')lamp();if(k===' ')breath(true);if(k==='r'&&id('game'))lock();if(k==='b'&&id('beats'))tap()}
+window.onkeyup=e=>{keys[e.key.toLowerCase()]=false;if(e.key===' ')breath(false)}
+window.onblur=()=>{keys={};breath(false)}
+id('map').onpointermove=e=>{let [x,y]=point(e),p=xy(pos);face=atan2(y-p[1],x-p[0])}
+id('map').onclick=e=>{let p=point(e),a=nodes.map((n,i)=>{let q=xy(n);return Math.min(dist(q,p),i<=6?dist([q[0],q[1]+(i===0?-50:i===6?-45:i===5?90:50)],p)*.68:Infinity)});walk(a.indexOf(Math.min(...a)))}
+new ResizeObserver(([e])=>{let s=Math.min(e.contentRect.width,e.contentRect.height);id('map').style.width=s+'px';id('map').style.height=s+'px'}).observe(id('field'))
+let last=0,amb=0
+function frame(ms){let dt=Math.min(.08,(ms-last)/1000);last=ms;if(!$('dialog').open){
+time+=dt;angle=face+.21*sin(time*1.7);qi=Math.max(0,Math.min(100,qi+dt*(holding?-7:12)));if(!qi)breath(false);id('qi').value=qi
+if(time>amb){amb=time+4;noise(true);if(enabled&&Math.floor(time/4)%3===0){tone(293,3,.014,'sawtooth',277);tone(296,3,.009,'square',277)}}
+if(time>turn){let old=clock;clock+=dt;if(!act&&clock>12)clock=0;if(Math.floor(old/2)!==Math.floor(clock/2)&&!id('beats'))bell()}
+if(!route.length&&ending<0){let x=+!!keys.d-!!keys.a,y=+!!keys.s-!!keys.w;if(x||y){let score=.35,b;for(let i of adj(at)){let q=nodes[i],v=((q[0]-pos[0])*x+(q[1]-pos[1])*y)/dist(q,pos);if(v>score){score=v;b=i}}if(b!=null)walk(b)}}
+if(route.length){let q=nodes[route[0]],l=dist(q,pos),step=dt*19;face=atan2(q[1]-pos[1],q[0]-pos[0]);if(l<=step){pos=q.slice();at=route.shift();if(!route.length){resetLocal();render()}}else pos=pos.map((x,i)=>x+(q[i]-x)*step/l)}
+id('status').textContent='X '+pos[0].toFixed(1)+'   Z '+pos[1].toFixed(1)+' · '+(T(names[dest]||'')|| (shrines.includes(dest)?dest===20?'A':'B':'◇'))
+if(id('pass')){passing=at===0&&clock>2&&clock<7.6&&holding&&!light?passing+dt:0;id('pass').textContent=(clock<2||clock>7.6?'◷ '+Math.ceil(clock<2?2-clock:14-clock)+' s':'● ● ● ● ●')+' · '+Math.min(100,Math.round(passing*50))+'%';if(passing>=2){act=1;bell();render()}}
+if(id('beats'))rhythm();if(id('game'))animateGame(dt);draw()}
+requestAnimationFrame(frame)}
+resetLocal();render();requestAnimationFrame(frame)
+</script></html>

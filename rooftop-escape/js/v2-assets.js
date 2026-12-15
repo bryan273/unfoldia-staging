@@ -109,11 +109,11 @@ const mingRoot = ASSET_ROOT + '/jiangshi_pack/';
 const files = (folder, names) => Object.fromEntries(names.split(' ').map(name =>
   [name, 'jiangshi_pack/models/' + folder + '/' + name + '.glb']));
 const mingCharacters = files('characters','nightwatch_ming_m nightwatch_ming_f jiangshi_guard jiangshi_crawler jiangshi_bride jiangshi_brute boss_corpse_general taoist_lin taoist_lin_jiangshi spirit_lantern_bot');
-const mingProps = files('props','coffin_black_lacquer lattice_door_kit incense_brazier yinyang_astrolabe_lock purification_bell folding_screen_bamboo ancestral_altar_kit weapon_rack_ancient pagoda_pillar_eave_kit dragon_beacon_cauldron sky_winch_gondola ancient_pickups_kit stone_guardian_lion fallen_nightwatch');
+const mingProps = files('props','coffin_black_lacquer lattice_door_kit incense_brazier yinyang_astrolabe_lock purification_bell folding_screen_bamboo ancestral_altar_kit weapon_rack_ancient pagoda_pillar_eave_kit dragon_beacon_cauldron sky_winch_gondola ancient_pickups_kit stone_guardian_lion fallen_nightwatch wu_peng_ferry red_bridal_sedan paper_attendant opera_shadow_stage wind_rain_bridge_kit offering_table_6bowls ancestral_tablet_altar');
 const mingGear = {dao:'dao_sword_fp',crossbow:'zhuge_crossbow_fp',huochong:'huochong_cannon_fp',flare:'firecracker_ward_fp',medkit:'ginseng_salve_fp'};
-const mingVM = files('viewmodel','fp_hands_ming lantern_bamboo_fp '+Object.values(mingGear).join(' '));
+const mingVM = files('viewmodel','fp_hands_ming lantern_bamboo_fp luopan_compass_fp corpse_bell_fp rice_pouch_fp '+Object.values(mingGear).join(' '));
 const mingPBR = Object.fromEntries('ancient_brick_moss red_lacquer_timber courtyard_wet_flagstone wood_plank_aged curved_clay_tile paper_lattice_aged coffin_lacquer_scratched bronze_patina_verdigris'.split(' ').map(n=>[n,n]));
-const mingSounds = 'erhu_dread_loop bangzi_nightwatch jiangshi_hop_01 jiangshi_hop_02 jiangshi_hop_03 jiangshi_hiss_01 jiangshi_hiss_02 bride_weep bride_shriek chain_drag coffin_rattle talisman_seal dao_slash dao_hit_flesh crossbow_shot huochong_blast firecracker_burst bell_toll_giant'.split(' ');
+const mingSounds = 'erhu_dread_loop bangzi_nightwatch jiangshi_hop_01 jiangshi_hop_02 jiangshi_hop_03 jiangshi_hiss_01 jiangshi_hiss_02 bride_weep bride_shriek chain_drag coffin_rattle talisman_seal dao_slash dao_hit_flesh crossbow_shot huochong_blast firecracker_burst bell_toll_giant bell_cadence_80bpm suona_wedding_drone opera_drum_hit paper_rustle river_current_loop boatman_call rice_scatter cinnabar_brush'.split(' ');
 const streamed = new Set(['taoist_lin','taoist_lin_jiangshi','boss_corpse_general','jiangshi_brute','jiangshi_bride','jiangshi_crawler']);
 let _SkeletonUtils = null;
 
