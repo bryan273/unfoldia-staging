@@ -1,0 +1,168 @@
+// CG Gallery (CG_S03_01..08) plus the Story 03 stage FX: winter snowfall for
+// winterExterior scenes, background and sprite cross-fades, screen shake and
+// flash on dramatic SFX, and a next-scene asset preloader.
+import { el, button, art, openModal, ensureCss } from "./base.js";
+
+export const CG_IDS = Object.freeze(
+  Array.from({ length: 8 }, (_, i) => "CG_S03_0" + (i + 1)),
+);
+
+export function CgGallery(root, { unlocked, L, cgArt }) {
+  return openModal(root, { kind: "cg-gallery", label: L.t("Gallery") }, (d, done) => {
+    const title = el("h2"),
+      count = el("p", null, "count"),
+      grid = el("ul", null, "cg-grid"),
+      view = el("figure", null, "cg-view"),
+      close = button("", () => done(null), "s03-btn ghost close");
+    view.hidden = true;
+    const have = new Set(unlocked);
+    const tiles = CG_IDS.map((id, i) => {
+      const li = el("li", null, "cg");
+      const open = have.has(id);
+      li.dataset.cg = id;
+      li.dataset.locked = String(!open);
+      const b = button("", () => open && show(id), "cg-tile");
+      b.disabled = !open;
+      b.append(open ? art(cgArt(id), "", "s03-art") : el("span", null, "veil"));
+      b.append(el("span", String(i + 1).padStart(2, "0"), "no"), el("span", null, "state"));
+      li.append(b);
+      grid.append(li);
+      return { li, b, open };
+    });
+    function show(id) {
+      view.replaceChildren(art(cgArt(id), id), button("×", () => (view.hidden = true), "s03-btn ghost"));
+      view.hidden = false;
+    }
+    d.append(title, close, count, grid, view);
+    function paint(Lx) {
+      title.textContent = Lx.t("Gallery");
+      close.textContent = Lx.t("Close");
+      count.textContent = Lx.t("{n} of {m} unlocked", { n: tiles.filter((x) => x.open).length, m: CG_IDS.length });
+      for (const x of tiles) x.b.lastChild.textContent = x.open ? "" : Lx.t("Locked");
+    }
+    paint(L);
+    // The gallery is not a decision, so Escape closes it.
+    d.oncancel = (e) => {
+      e.preventDefault();
+      done(null);
+    };
+    return { paint };
+  });
+}
+
+// Gentle falling snow. Canvas when motion is allowed, nothing otherwise.
+export function snow(host, { reduced = () => false } = {}) {
+  ensureCss();
+  const canvas = el("canvas", null, "s03-snow");
+  canvas.setAttribute("aria-hidden", "true");
+  host.append(canvas);
+  if (reduced()) {
+    canvas.dataset.still = "true";
+    return { remove: () => canvas.remove(), canvas };
+  }
+  const ctx = canvas.getContext?.("2d");
+  let raf,
+    flakes = [];
+  function size() {
+    const d = Math.min(1.5, devicePixelRatio || 1);
+    canvas.width = Math.max(1, canvas.clientWidth * d);
+    canvas.height = Math.max(1, canvas.clientHeight * d);
+    const n = canvas.clientWidth < 600 ? 40 : 90;
+    flakes = Array.from({ length: n }, (_, i) => ({
+      x: (i * 97.13) % 1,
+      y: (i * 53.71) % 1,
+      r: 0.6 + ((i * 7) % 5) * 0.45,
+      v: 0.00025 + ((i * 13) % 7) * 0.00006,
+      w: (i % 9) / 9,
+    }));
+  }
+  function paint(now) {
+    if (!ctx) return;
+    const { width: W, height: H } = canvas;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(244,246,248,.78)";
+    for (const f of flakes) {
+      f.y = (f.y + f.v * 16) % 1;
+      const x = (f.x + 0.012 * Math.sin(now / 1800 + f.w * 6)) * W;
+      ctx.beginPath();
+      ctx.arc(x, f.y * H, f.r * (W / canvas.clientWidth || 1), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(paint);
+  }
+  size();
+  addEventListener("resize", size);
+  raf = requestAnimationFrame(paint);
+  return {
+    canvas,
+    remove() {
+      cancelAnimationFrame(raf);
+      removeEventListener("resize", size);
+      canvas.remove();
+    },
+  };
+}
+
+// Two stacked layers; the incoming one fades in over the outgoing one.
+export function crossfade(host, src, { cls = "layer", reduced = false } = {}) {
+  const prev = host.querySelector("." + cls + "[data-live=true]");
+  if (prev?.dataset.src === (src || "")) return prev;
+  const next = el("div", null, cls);
+  next.dataset.src = src || "";
+  next.dataset.live = "true";
+  if (src) {
+    const img = el("img");
+    img.alt = "";
+    img.decoding = "async";
+    img.src = src;
+    img.onerror = () => {
+      img.remove();
+      next.dataset.fallback = "true";
+    };
+    next.append(img);
+  } else next.dataset.fallback = "true";
+  host.append(next);
+  if (prev) {
+    prev.dataset.live = "false";
+    const drop = () => prev.remove();
+    if (reduced) drop();
+    else setTimeout(drop, 650);
+  }
+  if (!reduced) requestAnimationFrame(() => requestAnimationFrame(() => (next.dataset.shown = "true")));
+  else next.dataset.shown = "true";
+  return next;
+}
+
+const DRAMATIC = /thunder|crash|slam|strike|gong|shatter|scream|clash|impact|drum|explo|blade|sword|arrow|poison/i;
+export const isDramatic = (sfxId) => !!sfxId && DRAMATIC.test(sfxId);
+export function shake(stage, { reduced = false } = {}) {
+  if (reduced || !stage.animate) return;
+  stage.animate(
+    [
+      { transform: "translate(0,0)" },
+      { transform: "translate(-6px,2px)" },
+      { transform: "translate(5px,-3px)" },
+      { transform: "translate(-3px,1px)" },
+      { transform: "translate(0,0)" },
+    ],
+    { duration: 360, easing: "ease-out" },
+  );
+}
+export function flash(stage, { reduced = false } = {}) {
+  const f = el("div", null, "s03-flash");
+  f.setAttribute("aria-hidden", "true");
+  stage.append(f);
+  setTimeout(() => f.remove(), reduced ? 120 : 520);
+}
+// Warms the browser cache for the scene that comes next.
+const warmed = new Set();
+export function preload(urls) {
+  for (const url of urls) {
+    if (!url || warmed.has(url)) continue;
+    warmed.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+  }
+  return warmed.size;
+}

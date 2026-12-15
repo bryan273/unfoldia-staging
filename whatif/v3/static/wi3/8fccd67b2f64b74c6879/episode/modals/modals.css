@@ -1,0 +1,186 @@
+/* Story 03 gameplay modals, CG Gallery and stage FX.
+   Imperial Vermilion, Midnight Ink Blue, Palace Gold, Winter Snow Ivory, Obsidian. */
+:root{
+  --s03-vermilion: #A4243B;
+  --s03-ink: #1D3557;
+  --s03-gold: #D4AF37;
+  --s03-snow: #F4F6F8;
+  --s03-obsidian: #12161F;
+  --s03-font: "Inter", "Be Vietnam Pro", system-ui, sans-serif;
+  --s03-font-zh: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Inter", sans-serif;
+}
+.wi3 .s03-modal{
+  font-family: var(--s03-font);
+  color: var(--s03-snow);
+  background:
+    linear-gradient(160deg, rgba(29, 53, 87, .97), rgba(18, 22, 31, .98) 70%),
+    var(--s03-obsidian);
+  border: 1px solid rgba(212, 175, 55, .55);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(18, 22, 31, .8), 0 28px 80px rgba(0, 0, 0, .55),
+    inset 0 1px 0 rgba(244, 246, 248, .08);
+  padding: clamp(16px, 2.4vw, 28px);
+  width: min(960px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.wi3 :lang(zh) .s03-modal, .wi3 .s03-modal:lang(zh){ font-family: var(--s03-font-zh); }
+.wi3 .s03-modal::backdrop{ background: rgba(18, 22, 31, .72); backdrop-filter: blur(3px); }
+.wi3 .s03-modal h2{
+  margin: 0; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.2;
+  color: var(--s03-gold); letter-spacing: .01em;
+}
+.wi3 .s03-modal h3{ margin: 0; font-size: 17px; color: var(--s03-gold); }
+.wi3 .s03-modal .prompt{ margin: 0; line-height: 1.5; color: rgba(244, 246, 248, .88); }
+.wi3 .s03-btn{
+  font: inherit; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, .6); color: var(--s03-snow);
+  background: rgba(29, 53, 87, .7); cursor: pointer;
+}
+.wi3 .s03-btn:hover:not(:disabled){ border-color: var(--s03-gold); background: rgba(29, 53, 87, .95); }
+.wi3 .s03-btn:focus-visible, .wi3 .s03-modal button:focus-visible{ outline: 3px solid var(--s03-gold); outline-offset: 2px; }
+.wi3 .s03-btn.primary{
+  background: linear-gradient(180deg, #b52b44, var(--s03-vermilion)); border-color: var(--s03-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 18px rgba(164, 36, 59, .35);
+}
+.wi3 .s03-btn.ghost{ background: transparent; }
+.wi3 .s03-btn:disabled{ opacity: .45; cursor: not-allowed; }
+.wi3 .s03-art{
+  position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(212, 175, 55, .22), transparent 60%),
+    linear-gradient(150deg, var(--s03-ink), var(--s03-obsidian));
+  border: 1px solid rgba(212, 175, 55, .35);
+}
+.wi3 .s03-art > img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.wi3 .s03-art[data-fallback=true]::after{
+  content: ""; position: absolute; inset: 12%;
+  border: 1px solid rgba(212, 175, 55, .35); border-radius: 50% 50% 8px 8px; pointer-events: none;
+}
+
+/* Timed hotspot */
+.wi3 .timed-hotspot .countdown{
+  height: 10px; border-radius: 99px; overflow: hidden;
+  background: rgba(244, 246, 248, .12); border: 1px solid rgba(212, 175, 55, .4);
+}
+.wi3 .timed-hotspot .countdown .bar{
+  display: block; height: 100%; transform-origin: left center;
+  background: linear-gradient(90deg, var(--s03-vermilion), #c8364f);
+  box-shadow: 0 0 14px rgba(164, 36, 59, .8);
+}
+.wi3 .timed-hotspot[data-urgent=true] .countdown .bar{ animation: s03-pulse .5s ease-in-out infinite alternate; }
+.wi3 .timed-hotspot .clock{ font-variant-numeric: tabular-nums; color: var(--s03-gold); justify-self: end; margin-top: -6px; }
+.wi3 .s03-art .zones{ position: absolute; inset: 0; z-index: 1; }
+.wi3 .hotspot{
+  position: absolute; width: clamp(56px, 9vw, 88px); aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; border: 2px solid rgba(212, 175, 55, .9); cursor: pointer;
+  background: radial-gradient(circle, rgba(212, 175, 55, .28), rgba(212, 175, 55, .05) 70%);
+  box-shadow: 0 0 22px rgba(212, 175, 55, .55);
+}
+.wi3 .hotspot .ring{ position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, .55); animation: s03-ring 1.6s ease-out infinite; }
+.wi3 .hotspot .label{
+  position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 0; white-space: normal;
+  width: max-content; max-width: min(220px, 34vw); text-align: center; line-height: 1.25;
+  font-size: 12px; padding: 4px 8px; border-radius: 8px;
+  background: rgba(18, 22, 31, .88); border: 1px solid rgba(212, 175, 55, .35); color: var(--s03-snow);
+}
+.wi3 .hotspot:hover, .wi3 .hotspot:focus-visible{ background: radial-gradient(circle, rgba(212, 175, 55, .5), rgba(164, 36, 59, .2) 70%); }
+
+/* Tactical map */
+.wi3 .tactical-map{ grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); align-items: start; }
+.wi3 .tactical-map > :is(h2, .wi3 .prompt){ grid-column: 1 / -1; }
+.wi3 .tactical-map .map{ aspect-ratio: 4 / 3; }
+.wi3 .tactical-map .map[data-fallback=true]{
+  background:
+    repeating-linear-gradient(0deg, rgba(212, 175, 55, .07) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(212, 175, 55, .07) 0 1px, transparent 1px 32px),
+    linear-gradient(150deg, #22406a, var(--s03-obsidian));
+}
+.wi3 .tactical-map .routes{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wi3 .tactical-map .routes path{ fill: none; stroke: rgba(244, 246, 248, .55); stroke-width: 2; stroke-dasharray: 6 6; }
+.wi3 .tactical-map .routes path[data-active=true]{ stroke: var(--s03-vermilion); stroke-width: 3; stroke-dasharray: none; }
+.wi3 .pin{
+  position: absolute; z-index: 1; translate: -50% -100%; display: grid; justify-items: center; gap: 4px;
+  background: none; border: 0; color: var(--s03-snow); cursor: pointer; min-width: 44px; min-height: 44px; font: inherit;
+}
+.wi3 .pin .dot{
+  width: 34px; height: 34px; border-radius: 50% 50% 50% 0; rotate: -45deg; display: grid; place-items: center;
+  background: var(--s03-ink); border: 2px solid var(--s03-gold); font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+}
+.wi3 .pin .dot{ font-variant-numeric: tabular-nums; }
+.wi3 .pin[aria-pressed=true] .dot{ background: var(--s03-vermilion); }
+.wi3 .pin .label{ font-size: 12px; padding: 2px 6px; border-radius: 6px; background: rgba(18, 22, 31, .85); max-width: 160px; text-align: center; }
+.wi3 .tactical-map .brief{ display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: rgba(18, 22, 31, .6); border: 1px solid rgba(212, 175, 55, .3); }
+.wi3 .tactical-map .brief p{ margin: 0; line-height: 1.5; }
+
+/* Evidence board */
+.wi3 .evidence-board .board{
+  list-style: none; margin: 0; padding: 14px; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-radius: 14px;
+  background: linear-gradient(160deg, rgba(212, 175, 55, .1), rgba(164, 36, 59, .08)), rgba(18, 22, 31, .6);
+  border: 1px solid rgba(212, 175, 55, .3);
+}
+.wi3 .evidence-board .prop{
+  display: grid; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(29, 53, 87, .55);
+  border: 1px solid rgba(244, 246, 248, .14); transition: border-color .2s, transform .2s;
+}
+.wi3 .evidence-board .prop[data-selected=true]{ border-color: var(--s03-vermilion); box-shadow: 0 0 0 2px rgba(164, 36, 59, .6); }
+.wi3 .evidence-board .prop[data-inspected=true]{ border-color: var(--s03-gold); }
+.wi3 .evidence-board .prop-art{ aspect-ratio: 1; }
+.wi3 .evidence-board .prop strong{ font-size: 14px; line-height: 1.3; }
+.wi3 .evidence-board .prop .s03-btn{ min-height: 40px; padding: 6px 10px; }
+.wi3 .evidence-board .detail{ padding: 12px 14px; border-left: 3px solid var(--s03-gold); background: rgba(18, 22, 31, .55); border-radius: 0 12px 12px 0; }
+.wi3 .evidence-board .detail p{ margin: 6px 0 0; line-height: 1.5; }
+.wi3 .evidence-board .count{ color: var(--s03-gold); font-variant-numeric: tabular-nums; }
+
+/* CG gallery */
+.wi3 .cg-gallery{ grid-template-columns: 1fr auto; align-items: center; }
+.wi3 .cg-gallery > :is(.count, .wi3 .cg-grid, .wi3 .cg-view){ grid-column: 1 / -1; }
+.wi3 .cg-gallery .count{ margin: 0; color: rgba(244, 246, 248, .8); }
+.wi3 .cg-grid{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.wi3 .cg-tile{
+  position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in;
+  border: 1px solid rgba(212, 175, 55, .5); background: var(--s03-obsidian); color: var(--s03-snow); font: inherit;
+}
+.wi3 .cg-tile .s03-art{ position: absolute; inset: 0; aspect-ratio: auto; border: 0; border-radius: 0; }
+.wi3 .cg-tile:disabled{ cursor: default; }
+.wi3 .cg-tile .veil{
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(212, 175, 55, .06) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--s03-ink), var(--s03-obsidian));
+}
+.wi3 .cg-tile .no{ position: absolute; left: 10px; top: 8px; font-variant-numeric: tabular-nums; color: var(--s03-gold); font-weight: 700; }
+.wi3 .cg-tile .state{ position: absolute; right: 10px; bottom: 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.wi3 .cg-view{ margin: 0; position: relative; }
+.wi3 .cg-view > button{ position: absolute; top: 8px; right: 8px; }
+
+/* Stage FX */
+.wi3 .s03-snow{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.wi3 .s03-snow[data-still=true]{
+  background-image: radial-gradient(2px 2px at 20% 30%, #f4f6f8cc 50%, transparent 51%),
+    radial-gradient(2px 2px at 70% 60%, #f4f6f8aa 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 45% 80%, #f4f6f899 50%, transparent 51%);
+  background-size: 180px 180px;
+}
+.wi3 .s03-flash{
+  position: absolute; inset: 0; z-index: 9; pointer-events: none;
+  background: radial-gradient(circle, rgba(244, 246, 248, .85), rgba(164, 36, 59, .35));
+  animation: s03-flash .5s ease-out forwards;
+}
+@keyframes s03-flash { from { opacity: 1 } to { opacity: 0 } }
+@keyframes s03-pulse { from { opacity: 1 } to { opacity: .55 } }
+@keyframes s03-ring { from { transform: scale(.85); opacity: .9 } to { transform: scale(1.35); opacity: 0 } }
+
+@media (max-width: 759px) {
+  .wi3 .s03-modal{ width: calc(100vw - 16px); padding: 14px; border-radius: 14px; }
+  .wi3 .tactical-map{ grid-template-columns: 1fr; }
+  .wi3 .evidence-board .board{ grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; gap: 8px; }
+  .wi3 .cg-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wi3 .hotspot .label{ font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wi3 .hotspot .ring, .wi3 .timed-hotspot[data-urgent=true] .countdown .bar, .wi3 .s03-flash{ animation: none; }
+}
+html[data-motion=off] .wi3 :is(.hotspot .ring, .timed-hotspot .countdown .bar, .s03-flash) { animation: none; }
