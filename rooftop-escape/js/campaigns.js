@@ -6,12 +6,10 @@ export const CAMPAIGNS = {
     holdSeconds: 15, weapons: ['fists', 'melee', 'pistol'], tools: ['flashlight', 'flare', 'medkit'],
   },
   jiangshi: {
-    id: 'jiangshi', number: 2, title: 'Ghost Wedding at Paper Sedan Ferry · 湘西夜渡 · 纸轿冥婚',
-    setting: 'Western Hunan · Ghost Festival', difficulty: 'hard', zones: 5,
-    topology: 'open-village', logicalFloors: 1, districts: 5, saveVersion: 2,
-    destination: 'Ancestral River Ferry', victoryMode: 'ritual-crossing',
-    weapons: ['fists', 'dao', 'crossbow', 'huochong', 'luopan', 'bell', 'rice'], tools: ['lantern', 'firecracker', 'salve'],
-    breathHoldHiding: true, customBuilderHook: true,
+    id: 'jiangshi', number: 2, title: 'The Sixth Passenger · 纸轿渡 · 第六位渡客',
+    setting: 'Western Hunan · 1934', difficulty: 'hard', topology: 'ferry-house',
+    saveVersion: 3, destination: 'River gate', victoryMode: 'boarding',
+    weapons: [], tools: ['lantern'], customBuilderHook: true,
   },
 };
 

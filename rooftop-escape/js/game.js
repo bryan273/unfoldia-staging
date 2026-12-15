@@ -9,7 +9,7 @@ import { createVillageTerrain } from '../js/village-terrain.js';
 import * as villageGrounding from '../js/village-grounding.js';
 
 const REELS={...baseReels,...mingReels};
-let ming=null;
+let ming=null, ferry=null;
 const ancient=()=>G.mapId==='jiangshi';
 const openVillage=()=>CAMPAIGNS[G.mapId]?.topology==='open-village';
 
@@ -888,8 +888,9 @@ const G={
   holdNear:false,                // a HOLD-[Q] job is in reach (Space always jumps)
 };
 function switchMap(id){
+  if(ferry&&resolveMapId(id)!=='jiangshi')stopFerry();
   G.mapId=resolveMapId(id);
-  if(!openVillage())ROOF.HOLD=CAMPAIGNS[G.mapId].holdSeconds;
+  if(!ancient())ROOF.HOLD=CAMPAIGNS[G.mapId].holdSeconds;
   if(IS_BROWSER){
     document.body.dataset.map=G.mapId;
     if($('lobby').style.display==='flex')primeLobbyFilm();
@@ -897,7 +898,7 @@ function switchMap(id){
   }
 }
 window.addEventListener('nightfall:mapchange',e=>{
-  if(G.started)return;
+  if(G.started&&!ferry)return;
   switchMap(e.detail?.mapId);
   if(G.host&&G.mp)netBroadcast({t:'lobby',mapId:G.mapId,names:lobbyNames()});
 });
@@ -926,6 +927,14 @@ const mouse={dx:0,dy:0,lmb:false};
 let pointerLocked=false;
 addEventListener('keydown',e=>{
   if(filmKey(e)||film)return;
+  if(ferry&&!G.uiLock){
+    if(ferry.inCinema&&['Tab','Enter','NumpadEnter','Space'].includes(e.code))return;
+    if(e.code==='Escape'&&ferry.inCinema)return;
+    if(e.code==='Escape'){if(!e.repeat)showPause(true);return;}
+    e.preventDefault();
+    ferry.key(e.code,e.repeat,e.isTrusted);
+    return;
+  }
   if(G.mode!=='playing')return;
   if(G.uiLock==='pause'){
     if(['Escape','KeyE','KeyX'].includes(e.code)){
@@ -946,15 +955,15 @@ addEventListener('keydown',e=>{
   if(!e.repeat)onKey(code);   // held keys must not re-toggle the flashlight, crouch, camera…
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyZ','Enter'].includes(code))e.preventDefault();
 },true);
-addEventListener('blur',()=>{if(holdAct?.quest==='q_shutter')cancelHold();filmHeld.clear();if(film)clearFilmInput();});
-addEventListener('keyup',e=>{filmHeld.delete(e.code);const code=e.code==='NumpadEnter'?'Enter':e.code;KEY[code]=false;if(code==='KeyQ'&&holdAct?.quest==='q_shutter')cancelHold();if(code==='Tab')toggleGoals(false);});
+addEventListener('blur',()=>{ferry?.release();if(holdAct?.quest==='q_shutter')cancelHold();filmHeld.clear();if(film)clearFilmInput();});
+addEventListener('keyup',e=>{filmHeld.delete(e.code);if(ferry){KEY[e.code]=false;ferry.up(e.code);return;}const code=e.code==='NumpadEnter'?'Enter':e.code;KEY[code]=false;if(code==='KeyQ'&&holdAct?.quest==='q_shutter')cancelHold();if(code==='Tab')toggleGoals(false);});
 addEventListener('mousemove',e=>{
   // Pointer lock is preferred but never required: if the browser refused it we still rotate
   // from raw mouse deltas, so a player can never be stuck unable to look around.
   if(G.mode!=='playing'||G.paused||G.uiLock||G.chatOpen)return;
   mouse.dx+=clamp(e.movementX||0,-135,135);mouse.dy+=clamp(e.movementY||0,-135,135);
 });
-addEventListener('mousedown',e=>{if(e.button===0&&!film&&!G.paused&&!G.uiLock&&e.target!==$('btnPause')&&performance.now()>=filmInputUntil)mouse.lmb=true;});
+addEventListener('mousedown',e=>{if(e.isTrusted&&e.button===0)ferry?.activate();if(e.button===0&&!film&&!G.paused&&!G.uiLock&&e.target!==$('btnPause')&&performance.now()>=filmInputUntil)mouse.lmb=true;});
 addEventListener('mouseup',e=>{if(e.button===0)mouse.lmb=false;});
 addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('pointerlockchange',()=>{
@@ -965,7 +974,8 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&G.mp&&G.mode==='playing')toast(T('t_hostfocus'));
 });
 function lockPointer(){
-  if (!navigator.webdriver && !new URLSearchParams(location.search).has('qa') && !NOLOCK) {
+  if (navigator.webdriver || /[?&]qa=1/.test(location.search) || NOLOCK || ferry?.inCinema) return;
+  {
     const el=$('c');
     const fallback=()=>{try{el?.requestPointerLock?.()?.catch?.(()=>{});}catch{}};
     try{el?.requestPointerLock?.({unadjustedMovement:true})?.catch?.(fallback);}catch{fallback();}
@@ -7127,6 +7137,7 @@ function dealZombieDamage(z,hum){
   play('snarl',{actor:z});
 }
 function damagePlayer(dmg,srcPos){
+  if(ferry)return; // Safe opening route.
   if(player.dead||player.down||player.invulnT>0||film?.chapter)return;
   player.hp-=dmg;player.dmgFlash=1;player.shakeT=0.35;
   player.invulnT=0.8;   // brief safety window after every hit
@@ -7349,6 +7360,7 @@ function downText(){
   return base+' ('+Math.ceil(player.bleedT)+'s)'+(G.mp?' · '+T('down_revleft',{n:REVIVES_MAX-(G.revUsed||0)}):'');
 }
 function onPlayerDown(){
+  if(ferry)return startFerry(G.gameMode);
   hushSpatial();
   if(G.mp&&(G.revUsed||0)>=REVIVES_MAX){playerTurns();return;}   // no one can bring you back a 4th time
   player.down=true;player.bleedT=60;
@@ -7371,6 +7383,7 @@ function reviveLocal(){
   if(G.host&&G.mp)netBroadcast({t:'ev',k:'revive',id:G.myId});
 }
 function onPlayerDeath(){
+  if(ferry)return startFerry(G.gameMode);
   hushSpatial();
   player.down=false;
   $('downedOv').style.display='none';
@@ -10077,7 +10090,7 @@ function acceptConn(con){
   con.on('data',d=>onData(d,con));
   con.on('close',()=>{
     net.conns=net.conns.filter(c=>c!==con);
-    if(con.meta){const r=net.remotes.get(con.meta.id);if(r&&r.vis)r.vis.remove();net.remotes.delete(con.meta.id);}
+    if(con.meta){const r=net.remotes.get(con.meta.id);if(r&&r.vis)r.vis.remove();net.remotes.delete(con.meta.id);ferry?.disconnect(con.meta.id);}
     refreshLobby();netBroadcast({t:'lobby',mapId:G.mapId,names:lobbyNames()});
   });
 }
@@ -10231,6 +10244,7 @@ function onData(d,con){
   if(!d||typeof d.t!=='string')return;
   if(G.host&&!con.meta&&d.t!=='hello')return;
   if(d.t==='hello'&&G.host){
+    if(ancient()&&net.remotes.size>=3&&!con.meta){con.close();return;}
     if(con.meta)return;   // already joined on this connection
     const cid='C'+(net.cid++);
     con.meta={id:cid};
@@ -10270,6 +10284,8 @@ function onData(d,con){
     else if(!bootToken&&!G.started)bootRun(G.gameMode,false);
     return;
   }
+  if(d.t==='ferry'){ferry?.receive(d,con);return;}
+  if(ferry)return;
   if(d.t==='world'&&G.host){
     con.meta.loaded=true;
     if(G.started)sendWorld(con);
@@ -10910,6 +10926,7 @@ function hintHiding(){
   return true;
 }
 function onKey(code){
+  if(ferry&&!G.uiLock&&code!=='Escape')return ferry.key(code,false,false);
   if(film)return;
   if(G.mode!=='playing')return;
   if(G.uiLock==='pause'){
@@ -11047,7 +11064,7 @@ function filmKey(e){
     return true;
   }
   if(film?.state==='blocked'&&e.target===film.play&&['Enter','NumpadEnter'].includes(code))return false;
-  const skip=['Space','Escape','Enter','NumpadEnter'].includes(code);
+  const skip=(ancient()&&code==='KeyE')||['Space','Escape','Enter','NumpadEnter'].includes(code);
   if(!film&&!filmHeld.has(code)&&!(skip&&performance.now()<filmInputUntil))return false;
   e.preventDefault();e.stopImmediatePropagation?.();
   filmHeld.add(code);
@@ -11075,9 +11092,10 @@ function finishFilm(run,event,cancel=false){
   }
 }
 function showPrologue(){
+  if(ancient())return startFerry(G.gameMode);
   if(film||bootToken)return;
   $('menu').style.display=$('lobby').style.display='none';
-  startFilm(ancient()?'js_intro':G.gameMode==='lite'?'day':'night');
+  startFilm(G.gameMode==='lite'?'day':'night');
 }
 function updateChapters(){
   if(G.mp&&!G.host){
@@ -11125,7 +11143,7 @@ function startFilm(id,chapter=null){
   run.button.focus({preventScroll:true});
   // Reserve user activation now, but don't synthesize or download audio
   // until the first second of the opening has played.
-  if(!chapter&&IS_BROWSER&&!AUD.ctx){
+  if(!chapter&&IS_BROWSER&&!ancient()&&!AUD.ctx){
     try{AUD.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch{}
   }
   if(!run.reel){
@@ -11148,13 +11166,14 @@ function startFilm(id,chapter=null){
     // Give the first decoded frame priority over geometry and texture uploads.
     // Early skips still call preloadBoot through bootRun.
     if(!chapter)video.addEventListener('playing',()=>{
-      if(film===run)V2.preloadBoot(G.mapId,null,G.gameMode);
+      if(film===run&&!ancient())V2.preloadBoot(G.mapId,null,G.gameMode);
     },{once:true,signal:run.controller.signal});
     loadFilmSource(run);
   }
   tickFilm(run,performance.now());
 }
 function ensureRunAudio(){
+  if(ancient())return;
   // Browsers can refuse audio contexts. A silent movie must still boot the school.
   try{ensureAudio();}catch(error){console.warn('Audio unavailable',error);}
 }
@@ -11248,7 +11267,33 @@ function tickFilm(run,now){
 }
 
 /* build the world for the chosen mode behind a fade, then start (idempotent) */
+function stopFerry(){
+  if(!ferry)return;
+  ferry.dispose();
+  ferry=world.ming=null;
+  G.started=G.paused=world.built=false;
+  G.mode='menu';G.uiLock=null;
+  $('pause').style.display='none';
+  $('menu').style.display='flex';
+  if(document.pointerLockElement)document.exitPointerLock?.();
+}
+function startFerry(mode){
+  stopFerry();
+  MD=MODES[mode]||MODES.scary;
+  G.gameMode=MD.id;G.time=0;
+  ferry=world.ming=campaignBuilder('jiangshi')({THREE,renderer,player,KEY,mouse,G,SET,net,
+    netSend,netBroadcast,T,mergeGeometries,menu:()=>{stopFerry();resetRoom();G.mp=false;G.host=true;}});
+  G.mode='playing';G.started=world.built=true;
+  for(const id of ['menu','lobby','prologue','hud'])$(id).style.display='none';
+  $('fade').style.opacity='0';
+  const run=ferry;
+  run.ready.catch(error=>{
+    if(ferry===run){stopFerry();menuMsg(T('ming_loadFailed'));console.error(error);}
+  });
+  if(navigator.userActivation?.hasBeenActive)ferry.activate();
+}
 function bootRun(mode,cont){
+  if(ancient())return startFerry(mode);
   const token=bootToken={};
   $('menu').style.display='none';$('lobby').style.display='none';$('prologue').style.display='none';
   $('fade').style.opacity='1';
@@ -11381,6 +11426,7 @@ function startWorld(mode){
   for(const _ of worldSteps(mode)){}
 }
 function* worldSteps(mode){
+  if(ancient()){startFerry(mode);return;}
   if(world.built)return;
   MD=MODES[mode]||MODES.scary;
   G.gameMode=MD.id;
@@ -11548,6 +11594,7 @@ function receptionSpawn(slot,id){
   return [[-20.8,.78],[-20.8,-.78],[-20.1,0]][offset%3];
 }
 function beginGame(cont){
+  if(ferry)return;
   G.mode='playing';G.started=true;
   setReverb(MD.reverb);
   if(!ming)updateDread(0);else mingAudio();
@@ -11626,6 +11673,7 @@ function saveJieun(){
     rise:z?.turnAge!=null?[z.turnAge,z.f,p.x,p.z,z.yaw]:null};
 }
 function saveGame(){
+  if(ferry)return;
   if(G.mp||!G.started||G.flags.victory)return;
   try{
     const flags={};for(const k of SAVE_FLAGS)flags[k]=!!G.flags[k];
@@ -11648,6 +11696,7 @@ function loadSave(){
   try{const s=JSON.parse(localStorage.getItem('zf_save')||'null');
     if(!s||s.v!==3)return null; // saves from before the mission-chain rewrite are incompatible
     const campaign=CAMPAIGNS[s.mapId];
+    if(s.mapId==='jiangshi')return null; // Pre-remaster saves remain untouched.
     if(campaign?.topology==='open-village'&&s.villageVersion!==(campaign.saveVersion??2))return null;
     return s;}
   catch(e){return null;}
@@ -11769,6 +11818,7 @@ function disposeWorldResources(){
   world.resources=null;
 }
 function resetWorld(){
+  if(ferry)return stopFerry();
   if(world.terrain){
     ming?.dispose?.();
     world.terrain.onChange=world.terrain.sweep=null;
@@ -11849,6 +11899,7 @@ function resetWorld(){
 function setLang(l){
   LANG=l;
   try{localStorage.setItem('zf_lang',l);}catch(e){}
+  if(ferry){applyLang();$('ctrlList').textContent=T('ming_controls');return;}
   if(ming&&G.mode==='playing'&&world.built){
     applyLang();
     if(openVillage())ming.onDistrictChange?.(world.district);
@@ -12027,6 +12078,11 @@ function loop(){
   lastT=now;
   if(film){tickFilm(film,now);if(!G.mp||!film?.chapter)return;}
   if(bootToken)return;
+  if(ferry){
+    if(player.dead)return startFerry(G.gameMode);
+    ferry.frame(Math.min(.25,rawMs/1000));
+    return;
+  }
   if(G.mode==='playing'&&G.started&&!G.paused)updatePerfGovernor(rawMs);
   if(G.mp&&$('pause').style.display==='flex'&&(G.uiLock!=='pause'||player.dead||player.down||G.flags.victory))showPause(false);
   if(G.hitStopT>0){
@@ -12100,12 +12156,17 @@ function loop(){
   renderer.render(scene,camera);
 }
 init();
+if(IS_BROWSER&&ancient()&&new URLSearchParams(location.search).get('qa')==='1'){
+  G.mp=false;G.host=true;startFerry(G.selMode);
+}
+addEventListener('pagehide',e=>{if(!e.persisted&&ferry)stopFerry();});
 /* test hook (harmless in-browser; powers the headless simulation harness) */
-window.__game={V2,G,INV,player,world,camera,KEY,mouse,CHECK,CFG,flares,pings,net,scene,renderer,
+window.__game={V2,G,INV,player,world,get camera(){return ferry?.camera||camera;},KEY,mouse,CHECK,CFG,flares,pings,net,get scene(){return ferry?.scene||scene;},renderer,
   getMD:()=>MD,NAV,navIndex,navPortal,navIdx,navMask,navField,getXP:()=>extractProg,setXP:v=>{extractProg=v;},drawCCTV,openCCTV,giveJieunMedkit,onKey,questTarget,waypointDir,getQuest:()=>qi,setQuest:v=>{qi=v;},startWorld,beginGame,saveGame,loadSave,applySave,questCheck,resetWorld,addKeepClear,boxHitsKeepClear,
   QUEST,QI,questAt,npcByKey,startJieunChoice,resolveJieun,companion,doVictory,getEnding:()=>ending,takeItem,giveItem,openGive,micToggle,VOICE,damagePlayer,reviveLocal,playerTurns,onPlayerDown,GUN,MELEE,interactTargets,freeSpot,inSafeRoom,lightRoofFlare,parkTurn,debris,ROOF,T,getExtract:()=>extractProg,getHold:()=>holdAct,workProg,
-  spawnZombie,emitNoise,makeSnapshot,...(QA_HEADLESS||!IS_BROWSER?{onData,updateChapters,onFloorChange,updateEnding,flagsBits,moveActor,clearPath,reachClear,sightLine,villageCollider,getBody:()=>playerBody}:{}),applySnap,applySnapState,collideCircle,groundAt,losClear,doorPoint,noting:null,getAUD:()=>AUD,ensureAudio,spatialAudio,
+  spawnZombie,emitNoise,makeSnapshot,...(QA_HEADLESS||!IS_BROWSER?{onData,acceptConn,startFerry,switchMap,setLang,SET,updateChapters,onFloorChange,updateEnding,flagsBits,moveActor,clearPath,reachClear,sightLine,villageCollider,getBody:()=>playerBody}:{}),applySnap,applySnapState,collideCircle,groundAt,losClear,doorPoint,noting:null,getAUD:()=>AUD,ensureAudio,spatialAudio,
   step:(n=1)=>{ // headless/suspended-tab testing: run the update pipeline without rAF
+    if(ferry){ferry.advance(n/60);return G.time;}
     const dt=1/60;
     for(let i=0;i<n;i++){
       if(ming&&G.flags.victory)break;

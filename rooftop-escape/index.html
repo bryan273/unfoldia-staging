@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="robots" content="noindex, nofollow" />
 <link rel="canonical" href="https://unfoldialab.com/rooftop-escape" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,7 +55,7 @@ function select(i){
   $('#hero').dataset.map = maps[i];
   $('#hook').textContent = c[4+i];
   document.querySelectorAll('#switch button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  $('.action small').textContent = i ? t[12]+' · '+t[14]+' · 32-40m' : t[11]+' · 15m';
+  $('.action small').textContent = i ? t[12]+' · '+t[14] : t[11]+' · 15m';
   $('.action a').textContent = t[6]+' 0'+(i+1);
   document.querySelectorAll('.cta').forEach(a=>a.setAttribute('href','./play?map='+maps[i]));
 }
@@ -76,7 +77,7 @@ function render(lang){
   $('.grid').innerHTML = maps.map((map,i)=>`
     <article class="${map}">
       <strong>0${i+1} / ${i?t[9]+' · ':''}${t[8]} · ${t[11+i]}</strong>
-      <h3>${c[i]}</h3><small>${c[i+2]} · ${t[16+i]}${i?' · 32-40m':''}</small>
+      <h3>${c[i]}</h3><small>${c[i+2]} · ${t[16+i]}</small>
       <p>${c[i+6]}</p><div class="tags">${c[i+8]}</div>
       <a href="./play?map=${map}">${t[15]} ↗</a>
     </article>`).join('')+COMING_SOON_CAMPAIGNS.map((item,i)=>`

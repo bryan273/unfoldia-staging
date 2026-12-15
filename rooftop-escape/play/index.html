@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="robots" content="noindex, nofollow" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -454,10 +455,7 @@ function refreshMenu(){
   if(subtitle.textContent!==sub) subtitle.textContent=sub;
   const tr=window.__game?.T;
   if(tr){
-    menu.querySelector('#menuHow').innerHTML=i ? [
-      '<b>'+c[1]+'</b> · '+c[7],tr('ming_duty'),tr('ming_controls'),
-      '[F] '+tr('ming_kit'),tr('ming_quiet'),'[Tab] '+tr('ming_ledger')+' · '+tr('ming_roam'),tr('ming_vote')
-    ].join('<br>') : tr('howto');
+    menu.querySelector('#menuHow').innerHTML=i ? c[7]+'<br>'+tr('ming_controls') : tr('howto');
     menu.querySelector('#modeDescScary').textContent=i?c[5]:tr('mode_scary_d');
     menu.querySelector('#modeDescLite').textContent=i?c[9]:tr('mode_lite_d');
   }
@@ -467,7 +465,7 @@ function refreshMenu(){
   picker.querySelectorAll('button').forEach((button,j)=>{
     button.setAttribute('aria-pressed',i===j);
     button.classList.toggle('active',i===j);
-    const detail = j ? t[18]+' · '+t[12]+' · 32-40m' : t[16].replace(' 2026','')+' · '+t[11];
+    const detail = j ? t[18]+' · '+t[12] : t[16].replace(' 2026','')+' · '+t[11];
     button.innerHTML='0'+(j+1)+' · '+c[j]+'<small>'+detail+'</small>';
   });
   picker.querySelector('p').innerHTML='<b>'+t[10]+'</b> · '+COMING_SOON_CAMPAIGNS.map((item,j)=>
