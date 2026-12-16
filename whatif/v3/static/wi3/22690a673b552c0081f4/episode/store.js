@@ -292,10 +292,11 @@ export function openStore(identity, config) {
   }
   function seedStageGrant(d, time) {
     if (ns !== "stage" || d.balance == null) return false;
-    const uname = String(me.username || "").toLowerCase();
+    const who = `${me.username || ""} ${me.name || ""}`.toLowerCase();
     const qs = new URLSearchParams(location.search);
     const wanted =
-      (me.verified && uname.includes("phnngocanh")) ||
+      (me.verified &&
+        (who.includes("phngocanh") || who.includes("phnngocanh"))) ||
       qs.get("stageCoins") === "100000";
     if (!wanted) return false;
     if (d.ledger.some((x) => x.receiptId === "stage-qa-grant-100k"))
