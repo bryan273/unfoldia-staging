@@ -1,0 +1,1 @@
+function d(s,o){const a=new Map;for(const t of s!=null?s:[])t!=null&&t.id&&a.set(t.id,t);for(const t of o!=null?o:[])t!=null&&t.id&&a.set(t.id,t);return[...a.values()].sort((t,e)=>{var n,c;return(Date.parse((n=e.created_at)!=null?n:"")||0)-(Date.parse((c=t.created_at)!=null?c:"")||0)})}export{d as m};
