@@ -27,7 +27,7 @@ const media=Object.freeze({
     const path=record.path;
     if(!path || !/^[a-z0-9_./-]+$/.test(path) || path.includes("..") || path.startsWith("/"))
       throw Error("Invalid media path");
-    const url=new URL("static/assets2d/v3/f9b4d12e1dc42073f665/"+path,document.baseURI);
+    const url=new URL("static/assets2d/v3/60306f8f1ff6cfb81a04/"+path,document.baseURI);
     if(url.origin!==location.origin)throw Error("Invalid media origin");
     return {...structuredClone(record),src:url.href};
   }
@@ -104,7 +104,14 @@ export function route(vm,r,hash) {
   async function mount() {
     let context=ctx;
     // The public landing is usable while IndexedDB opens. Resume waits for the owner.
-    if(identity.snapshot().pending && !["intro","tm","home"].includes(view))return;
+    if (!["intro","tm","home"].includes(view)) {
+      const status = document.createElement("p");
+      status.className = "wi3 route-loading";
+      status.setAttribute("role","status");
+      status.textContent = t("dl") + "…";
+      host.replaceChildren(status);
+      if (identity.snapshot().pending) return;
+    }
     if(has("episode/store") && ["guest","verified"].includes(identity.snapshot().status)
         && !["intro","tm","practice"].includes(view) && r.id!=="preview"){
       const epoch=identity.snapshot().epoch;
@@ -135,7 +142,7 @@ export function route(vm,r,hash) {
       if(typeof dispose?.relang==="function")page.relang=dispose.relang;
     }
     await document.fonts.ready;
-    await Promise.allSettled([...host.querySelectorAll("img")].map(img=>img.decode()));
+    await Promise.allSettled([...host.querySelectorAll("img:not([loading=lazy])")].map(img=>img.decode()));
     if(!signal.aborted && host.dataset.phase==="loading")host.dataset.phase="ready";
   }
   mount().catch(()=>{if(!signal.aborted) unavailable(ctx,t("retry"));});

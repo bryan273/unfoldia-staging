@@ -223,7 +223,7 @@ const BANNER = {
   meta: { en: "22 chapters · 3 endings", zh: "22 章 · 3 个结局", vi: "22 chương · 3 kết thúc", id: "22 bab · 3 akhir" },
   cta: { en: "Enter the palace", zh: "进入宫殿", vi: "Vào cung", id: "Masuk istana" },
 };
-export function s03Banner(lang) {
+export function s03Banner(lang, run) {
   if (!document.querySelector("link[data-s03-banner]")) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -242,7 +242,7 @@ export function s03Banner(lang) {
     ["strong", pick(META.title, l), "title"],
     ["span", pick(META.premise, l), "premise"],
     ["span", pick(BANNER.meta, l), "meta"],
-    ["span", pick(BANNER.cta, l), "cta"],
+    ["span", run ? pick({en:"Chapter",vi:"Chương",zh:"章节",id:"Bab"},l) + " " + run.chapter + " · " + pick(BANNER.cta,l) : pick(BANNER.cta, l), "cta"],
   ];
   for (const [tag, text, cls] of parts) {
     const n = document.createElement(tag);

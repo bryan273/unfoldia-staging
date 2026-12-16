@@ -488,6 +488,10 @@ export function mount(host, route, ctx) {
       ["My stories", "/collection"],
     ])
       dock.append(link(tr(label), base + suffix));
+    for (const a of dock.children) {
+      if (a.hash === path) a.setAttribute("aria-current", "page");
+    }
+    const palace = snap.s03?.runs?.[S03];
     const card = (s, rail = false) => {
       const li = el("li"),
         a = link("", base + "/story/" + s.id);
@@ -515,9 +519,14 @@ export function mount(host, route, ctx) {
       // The flagship story keeps its own Dossier with MC presets and CG Gallery.
       root.dataset.view = "story";
       const back = positions.get(ownerId + "|source") || base + "/library";
+      const loading = el("p", ctx.t("dl") + "…", "route-loading");
+      loading.setAttribute("role", "status");
+      root.append(loading);
       import("./stories/story03_hub.js")
         .then((m) => alive() && m.renderS03Hub(root, ctx, { back }))
-        .catch(() => root.replaceChildren(el("h1", tr("Story unavailable"))));
+        .catch(() => {
+          if (alive()) root.replaceChildren(el("h1", tr("Story unavailable")), btn(tr("Retry"), render), link(tr("Back to library"), base + "/library"));
+        });
       return;
     }
     if (path.includes("/story/")) {
@@ -721,7 +730,7 @@ export function mount(host, route, ctx) {
       };
       root.append(
         el("h1", tr("Library")),
-        s03Banner(docLang()),
+        s03Banner(docLang(), palace),
         btn(tr(sort === "recent" ? "Recent" : "Catalogue order"), () =>
           filter(g, sort === "recent" ? null : "recent"),
         ),
@@ -782,7 +791,8 @@ export function mount(host, route, ctx) {
       const subset = runs.filter((r) =>
         tab === "looks" ? r.portraitId : r.status === tab,
       );
-      if (!subset.length)
+      if (palace && tab === (palace.status === "completed" ? "completed" : "active")) root.append(s03Banner(docLang(), palace));
+      else if (!subset.length)
         root.append(
           el("p", tr("No saved {tab} yet.", { tab: tr(tab) })),
           link(tr("Browse library"), base + "/library"),
@@ -884,7 +894,7 @@ export function mount(host, route, ctx) {
         }
       else for (const row of rows) rail.append(card(row, true));
       root.append(
-        s03Banner(docLang()),
+        s03Banner(docLang(), palace),
         hero,
         el("h2", tr(active.length ? "Continue" : "Explore stories")),
         railControls(rail, "stories"),

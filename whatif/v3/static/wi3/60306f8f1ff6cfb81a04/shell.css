@@ -222,3 +222,112 @@ html[data-world=tm] .w1-dim.on .w1-dim-name::before {content:"✓ "}
 .wi3 .lang-quick button[aria-pressed=true] {background:#fff;color:#0b1626}
 .mast :is(#profile-panel,#mobile-nav) .lang-quick button {width:auto;padding:4px 10px;justify-content:center}
 .crossroads .promise .lang-quick {justify-content:center}
+
+/* Title screen, then the two illustrated worlds. */
+.wi3.route-loading, .w3-cat .route-loading {
+  padding: 35vh 16px; text-align: center; font: 600 22px var(--display); color: #303342; background: #f8f4ee;
+}
+.threshold .opening-logo {
+  position:absolute; z-index:2; inset: 4.5dvh 0 auto; color:#fff5de;
+  font: 700 clamp(48px,8dvh,108px)/1 var(--display); letter-spacing:-.035em; word-spacing:.06em;
+  text-align:center; text-shadow:0 3px 28px #301506;
+}
+.opening-logo span { color:#ffbb78; }
+.threshold #intent { top:14dvh; font:500 clamp(16px,2.4dvh,22px)/1.2 var(--ui); }
+.threshold .lang-quick { position:absolute; right:3vw; top:2dvh; z-index:4; }
+.threshold .plaque { color:#ffedc6; font-size:clamp(16px,1.6vw,23px); }
+.threshold .plaque small { color:white; opacity:.95; }
+.wi3 a.court-entry {
+  display:grid; grid-template-columns:62px minmax(0,1fr) auto; gap:2px 14px;
+  color:#303342; background:#fff9ee; padding:7px 18px 7px 7px; border-radius:13px;
+  text-align:left; line-height:1.15; box-shadow:0 6px 24px #25140026;
+}
+.court-entry::before {
+  content:""; grid-row:1/3; height:58px; border-radius:9px;
+  background:#665145 url("../../assets/story03/cgs/CG_S03_01.webp") 62% 28% / cover;
+}
+.court-entry::after {
+  content:""; grid-area:1/3/3; width:10px; height:10px; border:solid #a4243b;
+  border-width:2px 2px 0 0; rotate:45deg;
+}
+.wi3 .court-entry small { align-self:end; color:#9a3441; font-size:12px; font-weight:700; opacity:1; }
+.wi3 .court-entry strong { align-self:start; font:700 18px/1.12 var(--display); }
+.threshold .court-entry {
+  position:absolute; z-index:4; bottom:max(8dvh,56px); left:50%; transform:translateX(-50%); width:min(400px,92%);
+}
+.threshold .skip-intro { background:transparent; }
+.wi3 a.court-entry:hover { color:#842537; background:#fff; }
+html[data-world=landing] .mast {
+  background:#fffaf1; color:#303342; border-bottom:1px solid #503e211c;
+}
+html[data-world=landing] .mast :is(.burger,[data-profile-menu]) { background:#f1e7d8; color:#303342; }
+html[data-world=landing] .mast :is(#profile-panel,#mobile-nav) { color:#fff; }
+html[data-world=landing] .mast :is(a,button):hover { color:#2878e8; }
+.mast .wordmark, .w3-cat .game-bar > a:first-child {
+  font:700 25px/1 var(--display); letter-spacing:-.06em;
+}
+.wi3.crossroads {
+  display:flex; flex-direction:column; align-items:center; background:linear-gradient(125deg,#f3e9dc,#f8f4ee 52%,#e9dde4);
+  padding:calc(78px + var(--safe-t)) 4vw max(16px,var(--safe-b)); gap:16px;
+}
+.wi3.crossroads .promise {
+  position:relative; inset:auto; transform:none; width:100%; color:#303342; text-shadow:none;
+  padding:12px 0; pointer-events:auto;
+}
+.crossroads .promise h1 { font-size:clamp(32px,4vw,64px); }
+.crossroads .promise p { margin-top:6px; font-size:clamp(15px,1.3vw,19px); }
+.wi3.crossroads .promise::before, .wi3.crossroads article::before { content:none; }
+.crossroads .promise .lang-quick button { background:transparent; color:#303342; border:0; min-height:44px; }
+.crossroads .promise .lang-quick [aria-pressed=true] { background:#303342; color:white; box-shadow:none; }
+.wi3.crossroads .panorama { inset:var(--promise-bottom) 4vw auto; height:var(--landscape); border-radius:26px; }
+.wi3.crossroads .destinations {
+  width:100%; padding:0; gap:0; min-height:clamp(365px,50dvh,670px);
+  align-items:stretch; border-radius:26px; margin-top:2px;
+}
+.crossroads .destinations article {
+  display:flex; flex-direction:column; justify-content:end; padding:clamp(24px,3.6vw,60px);
+  background:linear-gradient(transparent 18%,#112032aa 57%,#121c30eb 100%);
+}
+.crossroads .destinations article p { margin:8px 0 0; font-size:17px; }
+.crossroads .destinations .action { color:#151c2a; background:#ffac93; }
+.crossroads .destinations [data-side=decision] .action { background:#ffe1a2; }
+.crossroads .destinations .actions { gap:10px; margin-top:18px; }
+.crossroads .court-entry { width:min(480px,100%); }
+.wi3.crossroads .resume { position:static; transform:none; margin:0; width:min(480px,100%); }
+.wi3.crossroads :focus-visible,.threshold :is(.skip-intro,.court-entry):focus-visible { outline:3px solid #2878e8; outline-offset:2px; }
+@media (max-width:850px) {
+  .threshold .lang-quick { top:var(--safe-t); left:0; right:auto; margin:0; }
+  .threshold .lang-quick button { border:0; background:transparent; }
+  .threshold .skip-intro { top:var(--safe-t); left:auto; right:3vw; bottom:auto; transform:none; }
+  .threshold .opening-logo { top:max(48px,6dvh); font-size:clamp(36px,7.2dvh,70px); }
+  .threshold #intent { top:max(88px,14.5dvh); }
+  .threshold .court-entry { bottom:max(4dvh,var(--safe-b)); }
+  .wi3.crossroads { padding-top:calc(62px + var(--safe-t)); gap:8px; }
+  .wi3.crossroads .promise { padding-block:6px 0; }
+  .crossroads .promise h1 { font-size:clamp(24px,6.8vw,38px); }
+  .crossroads .promise .lang-quick { margin-top:4px; }
+  .wi3.crossroads .panorama { border-radius:18px; }
+  .wi3.crossroads .destinations { margin-top:10px; border-radius:18px; }
+  .wi3.crossroads.stack .destinations { grid-template-rows:1fr 1fr; min-height:clamp(370px,54dvh,630px); }
+  .crossroads .destinations article { padding:16px; background:linear-gradient(100deg,#091629db,#09162999 44%,#09162908 84%); }
+  .crossroads .destinations article p { font-size:14px; max-width:24ch; }
+  .crossroads .destinations h2 { font-size:28px; }
+  .crossroads .destinations .actions { margin-top:12px; }
+  .crossroads .destinations .actions > * { font-size:14px; padding:10px 14px; min-height:44px; }
+}
+@media(max-height:650px) {
+  .threshold .opening-logo { font-size:32px; top:42px; }
+  .threshold #intent { top:78px; font-size:15px; }
+  .threshold .plaque { font-size:14px; }
+  .threshold .plaque small { display:none; }
+  .threshold .court-entry { bottom:6px; padding:4px 14px 4px 4px; grid-template-columns:44px minmax(0,1fr) auto; }
+  .threshold .court-entry::before { height:44px; }
+  .threshold .court-entry strong { font-size:15px; }
+}
+@media(max-height:480px) {
+  .threshold .opening-logo,.threshold .lang-quick { display:none; }
+  .threshold #intent { top:10px; }
+  .threshold .court-entry { left:8px; transform:none; width:fit-content; top:4px; bottom:auto; }
+  .threshold .court-entry small,.threshold .court-entry::before { display:none; }
+  .threshold .court-entry { display:flex!important; padding-inline:12px; }
+}

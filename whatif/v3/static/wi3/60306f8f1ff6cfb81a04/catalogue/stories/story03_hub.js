@@ -29,7 +29,10 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
     view = null;
   try {
     [graph, manifest] = await Promise.all([loadGraph(signal), loadManifest(signal)]);
-  } catch {}
+  } catch (error) {
+    if (signal?.aborted) return;
+    throw error;
+  }
   try {
     view = (await ctx.store?.s03Seed?.()) || (await ctx.store?.read?.()) || null;
   } catch {}
@@ -133,4 +136,9 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
     page.append(nav, hero, court, atlas);
   } else page.append(nav, hero, court);
   root.replaceChildren(page);
+  if (page.isConnected) {
+    const heading = page.querySelector("h1");
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
 }

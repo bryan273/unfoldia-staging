@@ -509,3 +509,44 @@ html:has(dialog.w3-prefs[open]) {
 .w3-cat .lang-switch { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .w3-cat .lang-switch button { min-width: 44px; }
 .w3-cat .lang-switch button[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor; font-weight: 700; }
+
+/* Shared sunlit library and feature navigation. */
+.w3-cat:is([data-view=lobby],[data-view=library],[data-view=collection]) {
+  background:linear-gradient(150deg,#f3e9dc,#f8f4ee 46%,#e9dde4);
+  color:#303342; padding-top:env(safe-area-inset-top);
+}
+.w3-cat .game-bar { justify-content:space-between; border-bottom:1px solid #c2aa8b66; margin-bottom:16px; }
+.w3-cat:is([data-view=lobby],[data-view=library],[data-view=collection]) :is(button,.saved-run a) {
+  color:#303342; background:#fffaf2; box-shadow:inset 0 0 0 1px #30334222; font-size:14px;
+}
+.w3-cat .game-bar > a:first-child { padding:0; color:inherit; background:none; }
+.w3-cat .game-bar > a:first-child:hover,.w3-cat :is(.posters,.rail) a:hover { color:#9e303d; }
+.w3-cat .game-bar .lang-switch { gap:0; }
+.w3-cat .game-bar .lang-switch button { color:inherit; padding-inline:8px; box-shadow:none; background:none; font-weight:600; }
+.w3-cat .game-bar .lang-switch [aria-pressed=true],.w3-cat .genres [aria-pressed=true],.w3-cat .game-dock a[aria-current] {
+  background:#303342; color:#fffaf2; box-shadow:none;
+}
+.w3-cat .game-dock { box-shadow:0 6px 32px #252a3826; border:1px solid #ddcbb7; border-radius:18px; background:#fffaf3; }
+.w3-cat .game-dock a { border-radius:12px; color:#303342; font-weight:600; font-size:14px; }
+.w3-cat .game-dock a:hover { color:#972234; background:#fae8da; }
+.w3-cat .spotlight { color:#fff; border-radius:20px; overflow:hidden; }
+.w3-cat .posters, .w3-cat .rail { padding-top:12px; }
+.w3-cat :is(.posters,.rail) h2 { font-size:20px; line-height:1.2; margin-block:6px; }
+.w3-cat :is(.posters,.rail) p { font-size:14px; }
+.w3-cat :is(.posters,.rail) .badge { color:#8b2a36; background:none; padding:0; }
+.w3-cat .posters a,.w3-cat .rail a { color:inherit; }
+.w3-cat[data-view=library] .s03-flagship { margin-bottom:24px; }
+.w3-cat[data-view=library] > button { margin:4px 4px 6px 0; }
+.w3-cat :focus-visible { outline:3px solid #2878e8; outline-offset:2px; }
+@media(max-width:759px) {
+  .w3-cat .game-bar { display:flex; flex-wrap:wrap; gap:5px; padding-block:6px; margin-bottom:10px; }
+  .w3-cat .game-bar > a:first-child { font-size:21px; }
+  .w3-cat .game-bar > button { font-size:12px; padding:6px 8px; }
+  .w3-cat .game-bar > button:nth-child(2) { order:1; margin-right:auto; }
+  .w3-cat .game-bar .lang-switch { order:2; }
+  .w3-cat .game-bar .lang-switch button { min-width:40px; }
+  .w3-cat .game-dock { width:calc(100% - 20px); bottom:calc(6px + env(safe-area-inset-bottom)); }
+  .w3-cat .game-dock a { font-size:12px; overflow-wrap:anywhere; }
+  .w3-cat .genres { gap:8px; }
+  .w3-cat .posters { gap:18px 12px; }
+}

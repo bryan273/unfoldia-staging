@@ -1,0 +1,72 @@
+
+/* A self-contained cover. Keep the following catalogue rail below its CTA. */
+.w3-cat a.s03-flagship {
+  position: relative; isolation: isolate; overflow: hidden;
+  justify-content: start; align-content: end; min-height: clamp(330px,38vh,450px);
+  padding: clamp(24px,3vw,48px); gap: 10px; background: #12161f;
+}
+.w3-cat a.s03-flagship::before {
+  position: absolute; inset: 0; z-index: -1; content: "";
+  background: linear-gradient(90deg,#12161ffa 5%,#12161fc4 37%,#12161f11 68%),
+    linear-gradient(0deg,#12161f8c,transparent 46%),
+    url("../../../../assets/story03/cgs/CG_S03_01.webp") center 28% / cover;
+}
+.w3-cat a.s03-flagship .premise { max-width: min(54ch,44vw); }
+.w3-cat a.s03-flagship .title { font-size: clamp(24px,3vw,46px); }
+.w3-cat a.s03-flagship .cta { font-weight: 600; }
+.w3-cat .s03-flagship + .spotlight { margin: 24px 0 0; border-radius: 18px; overflow: hidden; }
+@media(max-width:759px) {
+  .w3-cat:has(.s03-flagship) .game-bar { display:flex; flex-wrap:wrap; gap:6px; }
+  .w3-cat:has(.s03-flagship) .game-bar > a:first-child { white-space: nowrap; padding: 8px; font-size: 14px; }
+  .w3-cat:has(.s03-flagship) .game-bar > button { font-size: 12px; }
+  .w3-cat:has(.s03-flagship) .game-bar > button:nth-child(2) { order: 1; flex: 1 1 120px; }
+  .w3-cat:has(.s03-flagship) .game-bar .lang-switch { order: 2; }
+  .w3-cat:has(.s03-flagship) .game-bar .lang-switch button { min-width: 36px; }
+  .w3-cat a.s03-flagship { padding: 190px 18px 18px; gap: 8px; }
+  .w3-cat a.s03-flagship::before {
+    background: linear-gradient(0deg,#12161f calc(100% - 266px),transparent calc(100% - 140px)),
+      url("../../../../assets/story03/cgs/CG_S03_01.webp") 62% 0 / auto 272px no-repeat;
+  }
+  .w3-cat a.s03-flagship .premise { max-width: none; font-size: 14px; }
+}
+
+.w3-cat a.s03-flagship {
+  border:0; border-radius:20px; box-shadow:0 14px 28px #402c201c;
+  margin:0 0 20px; gap:14px; min-height:clamp(390px,54dvh,660px); padding:4vw;
+}
+.w3-cat a.s03-flagship .badge {
+  background:none; color:#ffe1ad; text-transform:uppercase; font:700 12px/1.2 var(--ui);
+  letter-spacing:.13em; padding:0; display:flex; gap:10px; align-items:center;
+}
+.w3-cat a.s03-flagship .badge::before { content:""; width:30px; height:1px; background:currentColor; }
+.w3-cat a.s03-flagship .title { font:700 clamp(38px,4.2vw,74px)/1.04 var(--display); letter-spacing:-.045em; max-width:13ch; text-wrap:balance; }
+.w3-cat a.s03-flagship .premise { opacity:1; max-width:min(48ch,41vw); }
+.w3-cat a.s03-flagship .meta { color:#ffdfa8; }
+.w3-cat a.s03-flagship .cta {
+  background:#ffcd9a; color:#342326; border:none; border-radius:10px; padding:12px 20px; min-height:46px;
+}
+.w3-cat a.s03-flagship .cta::after { content:" →"; padding-left:10px; }
+.w3-cat a.s03-flagship:hover .cta { background:#fff2d8; }
+.w3-cat a.s03-flagship:hover { color:white; }
+@media(max-width:759px) {
+  .w3-cat a.s03-flagship { min-height:0; padding:clamp(168px,48vw,278px) 18px 18px; gap:9px; }
+  .w3-cat a.s03-flagship::before {
+    background:linear-gradient(transparent 18%,#171c28 clamp(232px,64vw,360px)),
+      url("../../../../assets/story03/cgs/CG_S03_01.webp") 61% top / auto clamp(240px,69vw,370px) no-repeat;
+  }
+  .w3-cat a.s03-flagship .title { font-size:clamp(30px,8.6vw,44px); max-width:none; }
+  .w3-cat a.s03-flagship .premise { max-width:none; }
+  .w3-cat:has(.s03-flagship) .game-bar > a:first-child { font-size:21px; padding:0; }
+  .w3-cat:has(.s03-flagship) .game-bar > button:nth-child(2) { flex:0 1 auto; }
+  .w3-cat:has(.s03-flagship) .game-bar .lang-switch button { min-width:40px; }
+}
+
+@media(max-width:365px) {
+  .w3-cat:has(.s03-flagship) .game-bar > button { font-size:11px; padding-inline:6px; }
+  .w3-cat:has(.s03-flagship) .game-bar > a:first-child { font-size:18px; }
+  .w3-cat:has(.s03-flagship) .game-bar .lang-switch button { min-width:34px; }
+  .w3-cat a.s03-flagship { padding:145px 14px 14px; gap:7px; }
+  .w3-cat a.s03-flagship .premise { font-size:13px; line-height:1.34; }
+  .w3-cat a.s03-flagship .title { font-size:26px; }
+  .w3-cat a.s03-flagship::before { background-image:linear-gradient(transparent 14%,#171c28 192px),url("../../../../assets/story03/cgs/CG_S03_01.webp"); }
+}

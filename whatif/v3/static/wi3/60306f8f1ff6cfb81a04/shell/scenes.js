@@ -1,4 +1,19 @@
 import {langQuick} from "./locale.js";
+import {META, pick} from "../catalogue/stories/story03_loader.js";
+import {s03t} from "../episode/s03_copy.js";
+
+function featured(lang) {
+  const link = document.createElement("a");
+  link.className = "court-entry";
+  link.href = "#/dreamlife/story/story03";
+  const title = document.createElement("strong");
+  title.textContent = pick(META.title, lang);
+  const label = document.createElement("small");
+  label.textContent = s03t(lang)("Featured");
+  link.append(label, title);
+  return link;
+}
+
 export const template=name=>document.getElementById("wi3-"+name).content.firstElementChild.cloneNode(true);
 const px=x=>x+"px";
 const colors=["210,176,255","255,207,115","135,214,255"];
@@ -27,7 +42,7 @@ function fallback(root,boxes,retry,t) {
   btn.onclick=retry;
 }
 
-export function sanctuary(host,{t,media,signal,navigate,reduced}) {
+export function sanctuary(host,{t,media,signal,navigate,reduced,lang,setLang}) {
   const root=template("intro"), img=root.querySelector("img"), canvas=root.querySelector("canvas");
   const buttons=[...root.querySelectorAll("[data-intent]")];
   const skip=root.querySelector(".skip-intro");
@@ -35,6 +50,10 @@ export function sanctuary(host,{t,media,signal,navigate,reduced}) {
   root.querySelector("h1").textContent=t("intent");
   root.querySelector("nav").ariaLabel=t("intent");
   skip.textContent=t("skip");
+  const story = featured(lang);
+  story.onclick = () => window.wiGate.choose("fiction");
+  root.append(story);
+  if (setLang) root.append(langQuick(lang, setLang, t("language")));
   let ctx, boxes=[], active=-1, selected=false, src, raf, timeout, failed=false;
   try {ctx=canvas.getContext("2d");} catch {}
   const intensity=[0,0,0];
@@ -149,10 +168,17 @@ export function landing(host,intent,context,storePromise) {
     btn.onclick=()=>openDialog("practice",btn.dataset.try,btn);
   });
   if(context.setLang)find(".promise").append(langQuick(context.lang,context.setLang,t("language")));
+  const story = featured(context.lang);
+  root.append(story);
   const resume=find(".resume"); resume.remove();
   host.replaceChildren(root);
   storePromise?.then(store=>store?.read()).then(snap=>{
     if(signal.aborted || !snap)return;
+    const palace = snap.s03?.runs?.story03;
+    if (palace) {
+      story.href = "#/dreamlife/play/story03";
+      story.querySelector("small").textContent = s03t(context.lang)("Continue Chapter {n}", {n:palace.chapter});
+    }
     const run=snap.runs?.filter(r=>r.status==="active" && /^[a-z0-9_-]+$/i.test(r.storyId) &&
       (snap.active ? snap.active[r.storyId]===r.runId : r.checkpoint))
       .sort((a,b)=>(Date.parse(b.lastSaved)||b.updatedAt)-(Date.parse(a.lastSaved)||a.updatedAt))[0];
@@ -178,9 +204,12 @@ export function landing(host,intent,context,storePromise) {
   }
   resize();window.addEventListener("resize",resize,{signal});
   const promise=find(".promise");
+  const worlds=find(".destinations");
   const observer=new ResizeObserver(()=>{
-    root.style.setProperty("--promise-bottom",px(promise.offsetTop+promise.offsetHeight+18));
+    root.style.setProperty("--promise-bottom",px(worlds.offsetTop));
+    root.style.setProperty("--landscape",px(worlds.offsetHeight));
   });
   observer.observe(promise);
+  observer.observe(worlds);
   signal.addEventListener("abort",()=>observer.disconnect());
 }
