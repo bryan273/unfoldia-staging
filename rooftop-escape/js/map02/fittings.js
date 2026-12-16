@@ -202,17 +202,169 @@ export function furnishings(k,r,root,b,moving){
       }
     }
   }
-  function bed(o){
-    const m=o.dress==='wedding'?'silk':'indigo';
+  function bed(o,g){
+    const red=o.dress==='wedding',m=red?'damask':'shroud',trim=red?'gilt':'cord';
     board(o.width,.48,o.depth,'elm');
-    box('rice',0,.573,0,2.31,.197,1.45);
-    for(const s of duo)for(const t of duo)leg(s*1.15,t*.69,2.3,.087,'black');
+    // Padded seams return just below the quilt, with the first row hanging outside the rail.
+    box('ink',0,.547,0,2.283,.134,1.401);
+    box('cord',0,.637,0,2.267,.068,1.394,0,0,0,.714);
+    for(const s of duo)for(const t of duo){
+      leg(s*1.15,t*.69,2.3,.087,'black');
+      for(const y of [.497,1.877,2.135])column(trim,s*1.15,y,t*.69,.067,.044,10);
+    }
     box('elm',0,2.24,0,2.438,.117,1.504);
-    drape(m,0,2.201,-.638,2.34,1.58,63,.42);
-    for(const s of duo)drape(m,s*.913,2.179,.63,.56,1.93,42,s,.5);
-    drape(m,0,2.196,.706,2.42,.356,61);
-    cloth(m,34,24,(u,t)=>[-1.08+u*1.71,.714+.063*sin(17*u+t*4)*sin(t*6)+.033*sin(u*42+t),.666-1.29*t],1.8,1.2);
-    box('cord',.875,.762,0,.321,.211,.887,.087);
+    box('black',0,2.24,.761,2.48,.143,.118);
+    for(const s of duo)box('patina',0,2.24+s*.054,.825,2.449,.009,.01);
+    for(let i=-8;i<=8;i++)box(trim,i*.135,2.24,.825,.049,.049,.01,0,0,pi*.25,.53);
+    if(red)k.label(g,'囍',.132,.137,0,2.238,.84,0,'#eeb457','#5d0b04');
+    drape(m,0,2.193,-.63,2.29,1.56,46,.42);
+    for(const s of duo){
+      drape(m,s*1.012,2.179,.69,.411,1.927,27,s,.5);
+      for(const y of [1.164,1.203])box(trim,s*1.012,y,.796,.257,.019,.041,0,0,s*.097,.629);
+      const knot=[s*.916,1.18,.824];
+      beam(trim,[s*1.012,1.17,.79],knot,.034);
+      for(const d of duo){
+        beam(trim,knot,[s*(.916+d*.053),1.102,.86],.013);
+        column(m,s*(.916+d*.053),.956,.86,.029,.148,11,.014);
+      }
+    }
+    drape(m,0,2.196,.706,2.42,.356,55);
+    const fabric=k.group(g),p=k.batch(fabric);
+    function fold(u,t){
+      const top=Math.max(0,(t-.19)/.81),hem=Math.max(0,(.19-t)/.19);
+      const swell=sin(pi*u)*sin(pi*top);
+      const ripple=sin(21*u+4*top+.83*sin(10*top))+sin(43*u+top*.93)+.35*cos(81*u+top*9);
+      const roll=sin(pi*top)**2;
+      const y=.681+.023*sin(pi*u)+.058*roll+.028*swell*ripple+.019*swell*cos(33*top-u*6);
+      return [-1.085+u*1.737+.026*sin(9*top)*roll,
+        Math.max(.677,y)-.282*hem**2+.016*hem*cos(17*u),
+        .797-1.393*top+.036*hem+.011*hem*ripple];
+    }
+    p.cloth(m,58,52,fold,1.73,1.59,.673);
+    // Bind the right and left selvedges, then stitch along the hem, following the surface.
+    for(const q of [.011,.034,.961,.986]){
+      p.cloth(trim,1,52,(u,t)=>{
+        const a=fold(q+.005*u,t);a[1]+=.004;a[2]+=Math.max(0,.006-t*.03);return a;
+      },.011,1.59,.868);
+    }
+    for(const q of [.044,.082,.117]){
+      p.cloth(trim,58,1,(u,t)=>{
+        const a=fold(u,q+.004*t);a[2]+=.004;return a;
+      },1.73,.012,.704);
+    }
+    for(let i=0;i<25;i++){
+      const a=fold((i+.52)/25,0);
+      p.beam(m,a,[a[0]+.021*cos(i),a[1]-.066-.023*sin(i*7),a[2]+.013],.012);
+    }
+    p.end();
+    // The cover rises from below when warmed. Offset all three layers by the same distance.
+    const fibres=fabric.children.map(child=>{
+      const geometry=child.geometry,attr=geometry.attributes.position;
+      const base=attr.array.slice(),lift=new Float32Array(attr.count);
+      for(let i=0;i<attr.count;i++){
+        const u=(attr.getX(i)+.138)/.404,v=(attr.getZ(i)-.201)/.286;
+        lift[i]=Math.exp(-2.14*(u*u+v*v))*.182;
+      }
+      return {geometry,attr,base,lift};
+    });
+    moving.bedding.push({id:red?'trousseau':'nightdress',root,fibres,old:0});
+    for(let j=0;j<(red?2:1);j++){
+      const z=red?(j?-.268:.256):.051;
+      const cover=(u,t)=>{
+        const a=tau*u,edge=sin(t*pi)**.31;
+        return [.866+(.171+.034*edge)*cos(a),.773+(.083+.021*edge)*sin(a),z+(.5-t)*(red?.485:.875)];
+      };
+      cloth(red?'crimson':'ink',28,20,cover,.931,.48,.896);
+      for(const side of [0,1]){
+        cloth(trim,28,1,(u,t)=>{
+          const [x,y,z0]=cover(u,side);
+          return [.866+(x-.866)*t,.773+(y-.773)*t,z0];
+        },.822,.09,.74);
+        cloth(trim,28,1,(u,t)=>{
+          const [x,y,z0]=cover(u,(side?.917:.067)+t*.019);
+          return [.866+(x-.866)*1.019,.773+(y-.773)*1.023,z0];
+        },.824,.035,.677);
+      }
+    }
+  }
+  // Different working stations share the same obstacle envelope, with all feet on the local floor.
+  function haul(o,g){
+    if(o.room==='pit'||o.room==='cistern'){
+      const deep=o.room==='pit';
+      const height=deep?1.282:1.012,n=deep?23:32;
+      const radius=t=>deep?.444+.072*sin(t*pi)-.122*t:.525-.309*t+.067*sin(t*5.33);
+      const point=(a,t,bias=0)=>{
+        const r=radius(t)+bias;
+        return [sin(a)*r,.069+height*t,cos(a)*r];
+      };
+      // Split bamboo ribs, interlaced hoops, twine collar and a flooded catch.
+      lathe('black',0,0,0,[[0,0],[0,radius(0)],[.098,radius(0)+.016],[.112,0]],28);
+      for(let j=0;j<n;j++){
+        const a=tau*j/n,lean=(j%2?1:-1)*(deep?.06:.145);
+        for(let l=0;l<6;l++){
+          beam(j%3?'reed':'elm',point(a+lean*l/6,l/6),point(a+lean*(l+1)/6,(l+1)/6),deep?.029:.018);
+        }
+      }
+      for(const t of [0,.034,.083,.211,.452,.676,.822,.938,.967,1]){
+        const r=radius(t);
+        lathe(t>.9?'cord':'elm',0,.069+t*height,0,[[-.013,r-.021],[-.013,r+.014],[.007,r+.018],[.015,r-.021]],n);
+      }
+      for(let j=0;j<9;j++){
+        const a=2.14+j*.25;
+        beam('cord',point(a,.79),point(a+.181,.991),.018);
+      }
+      for(let j=-1;j<=1;j++){
+        const a=j*.291;
+        cloth(j?'joss':'silk',6,14,(u,t)=>{
+          const phase=a+(u-.5)*.209;
+          return point(phase,.941-(1-t)*(.311+.094*sin(2*j)),.039+.009*cos(12*u+7*t));
+        },.172,.586,.85);
+      }
+      for(const s of duo)beam('ink',point(pi/2*s,1),[0,.311+height,0],.039);
+      if(deep){
+        for(const s of duo)beam('silk',point(s*.76,.62),point(pi+s*1.104,.416),.042);
+        column('black',0,.083,0,.067,.508);
+        const face=mask(g,0,.694,0,1.317,false);
+        face.rotation.x=-.367;face.rotation.z=.318;
+        moving.basket={face,x:o.x,z:o.z};
+      }else{
+        for(const s of duo)jar(s*.152,.104,0,.406,s<0?'glaze':'ink');
+        for(let j=0;j<6;j++){
+          const a=tau*j/6;
+          beam('reed',[.084*sin(a),.103,.103*cos(a)],[.119*sin(a),1.172+.141*cos(11*a),.12*cos(a)],.017);
+        }
+      }
+      return;
+    }
+    if(o.room==='bindery'||o.room==='workshop'){
+      const bleached=o.room==='bindery';
+      const shade=bleached?'rice':'joss';
+      board(1.039,.563,.946,'black');
+      for(const s of duo){
+        box('elm',s*.427,.854,0,.091,.619,.128);
+        beam('black',[s*.426,.571,-.341],[s*.426,.912,-.041],.064);
+        box('gilt',s*.427,1.051,0,.116,.132,.164);
+      }
+      beam('black',[-.536,1.051,0],[.538,1.051,0],.064);
+      const width=bleached?.64:.573;
+      cloth(shade,48,8,(u,t)=>[(t-.5)*width,1.051+.174*sin(u*tau),.174*cos(u*tau)],1.072,width,.859);
+      for(const s of duo)cloth('reed',42,1,(u,t)=>[s*(width/2+.002),1.051+.175*sin(tau*u)*t,.175*cos(tau*u)*t],1.06,1,.843);
+      cloth(shade,22,32,(u,t)=>[(u-.5)*width,.58+.471*t,.419-.245*t+.046*(1-t)*sin(3*tau*u+t)],width,.51,.884);
+      for(let j=0;j<(bleached?4:2);j++)box(j%2?'ink':'silk',.1*j-.17,.627,.211,.081,.118,.121,.03,.06*j);
+      return;
+    }
+    if(o.room==='rigging'&&o.id!=='P165'){
+      const woven=o.id==='P166';
+      for(let i=0;i<(woven?2:3);i++){
+        parcel(0,i*.365,0,1.013,.365,.89);
+        for(const s of duo)box('patina',s*.463,.209+i*.365,.45,.078,.193,.018);
+      }
+      const cap=woven?.73:1.095;
+      if(woven)for(let j=0;j<3;j++)jar(-.322+j*.322,cap,.058*cos(j*14),.369,'glaze');
+      else k.label(g,'河运',.449,.216,0,.926,.46,0,'#342219');
+      return;
+    }
+    k.model('capstan',g,0,0,0,sin(o.x*1.92));
   }
   function well(){
     for(let j=0;j<4;j++)for(let i=0;i<16;i++){
@@ -385,6 +537,8 @@ export function furnishings(k,r,root,b,moving){
       case 'effigy':{
         const ret=k.model('retainer',g,0,0,0,.134*sin(o.x*13),.962+.07*cos(o.z*27));
         ret.scale.y*=1.012+.061*sin(o.x*15);
+        if(r.id==='drying'&&o.id!==stations.escort.prop)
+          moving.flanks.push({ret,start:ret.rotation.y,side:Math.sign(stations.escort.x-o.x)});
         if(r.id==='bindery'){
           const start=ret.rotation.y,end=Math.atan2(-31.43-o.x,-9.11-o.z);
           moving.retinue.push({ret,start,end});
@@ -393,7 +547,7 @@ export function furnishings(k,r,root,b,moving){
       }
       case 'well':well();break;
       case 'shrine':shrine();break;
-      case 'bed':bed(o);break;
+      case 'bed':bed(o,g);break;
       case 'altar':case 'trunk':case 'sedan':k.model(o.type,g);break;
       case 'barge':moving.boat=k.model('sampan',g,0,-.211);break;
       case 'plinth':box('rock',0,.29,0,.87,.58,.67);box('flag',0,.651,0,1.074,.141,.883);break;
@@ -417,7 +571,7 @@ export function furnishings(k,r,root,b,moving){
           parcel(.46,i*.324,-.038,.576,.321,.697);
         }break;
       }
-      case 'spool':k.model('capstan',g,0,0,0,sin(o.x*1.92));break;
+      case 'spool':haul(o,g);break;
       case 'post':{
         const cap=r.high-.116;
         column(r.surface==='water'?'black':'crimson',0,0,0,.159,cap+.107,14,.134);

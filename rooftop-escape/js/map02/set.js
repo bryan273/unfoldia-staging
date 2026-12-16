@@ -170,6 +170,24 @@ for(const [name,p] of Object.entries(bolts)){
   spots.push({id:name,x,y:1.24,z,room:p.from,turn:Math.atan2(-p.dx,-p.dz)*2/Math.PI,prop:name,bolt:true});
 }
 spots.push({id:'knock',room:'office',x:-4.197,y:1.582,z:12.1,turn:-1,prop:'boltOffice',bolt:true});
+// Folded name slips attach to existing furniture. Drop is measured from the actual lintel.
+export const slips=[
+  ['ledgerCopy','waiting',-8.18,23.49,1.53,2,.341,1.958,'免渡','贰'],
+  ['nightdress','loft',-27.17,6.19,1.389,0,.834,2.222,'夜差','壹'],
+  ['lampblack','dyes',-9.98,-10.52,.826,-1,.662,1.012,'留火','叁'],
+  ['escort','drying',-22.94,-12.36,1.137,0,.222,1.341,'勿言','肆'],
+  ['unmarked','annex',-5.56,-27.34,1.39,0,.213,1.926,'无名','伍'],
+  ['ashes','hall',-2,-12.7,.448,0,.464,.675,'沈氏','陆'],
+  ['trousseau','suite',18.19,-16.78,1.371,0,.849,2.218,'新嫁','柒'],
+  ['sisters','inner',6.68,-8.65,1.331,2,.22,1.926,'归妹','捌'],
+  ['unmoor','alley',13.74,3.54,1.44,1,.44,2.154,'离岸','玖'],
+  ['manifest','jetty',3.77,18.2,.766,-1,.393,.928,'归航','拾']
+].map(([key,room,cx,cz,level,turn,depth,hook,letter,serial])=>{
+  const parent=props.find(o=>o.room===room&&o.x===cx&&o.z===cz);
+  const x=cx+depth*parent.fx,z=cz+depth*parent.fz,y=parent.y+level;
+  const note={id:key,room,x,y,z,turn,prop:parent.id,wick:true,drop:hook-level,letter,serial};
+  spots.push(note);return note;
+});
 export const stations=Object.fromEntries(spots.map(o=>[o.id,o]));
 Object.assign(stations.mourn,{x:29.71,y:1.181,z:-10.073});
 Object.assign(stations.stele,{y:1.54,z:-26.38});

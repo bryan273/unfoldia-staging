@@ -209,9 +209,27 @@ export function voyage(api){
       Object.assign(p,{x:c.ex,z:c.ez,sprint:false,moving:false,focus:false});
       emit('in',c,id,key);return;
     }
-    if(!accessible(s,key))return;
+    if(!accessible(s,key)||stations[key]?.wick)return;
     if(shown(key,s)){s.reading[id]=key;s.rev++;return;}
     solved(id,key);
+  }
+  function kindle(people){
+    // The host integrates continuous focus. Aim can overlap, but a use packet cannot open a fold.
+    for(const key of order(s)){
+      const spot=stations[key];
+      if(!spot?.wick)continue;
+      const readers=people.filter(p=>p.focus&&!p.pause&&!s.down[p.id]&&!s.reading[p.id]&&!s.boarded.includes(p.id)
+        &&!hiding(s,p.id)&&cell(p.x,p.z)?.id===spot.room&&canReach(p,spot,s,2.28,.912));
+      if(!readers.length&&!s.trials[key])continue;
+      const fold=s.trials[key]??={charge:0,rev:0};
+      if(!readers.length){fold.charge=Math.max(0,fold.charge-1.35);continue;}
+      if(!fold.touched){
+        fold.touched=true;emit('kindle',spot,readers[0].id,key);
+        for(const p of readers)s.grace[p.id]=Math.max(s.grace[p.id]||0,s.tick+55);
+      }
+      fold.charge=Math.min(42,fold.charge+1+.55*(readers.length-1));
+      if(fold.charge===42)solved(readers[0].id,key);
+    }
   }
   function revive(){
     const used=new Set();
@@ -258,7 +276,7 @@ export function voyage(api){
       history.push({ch:5,ticks:s.age});film(secretEnding(s)?'release':'debt');return;
     }
     if(!people.some(p=>!s.down[p.id])){s.lost=82;emit('lost');return;}
-    revive();hunt.tick();
+    revive();kindle(people);hunt.tick();
     for(const p of people)if((s.damage[p.id]||0)>0&&!s.down[p.id]&&s.tick>(s.grace[p.id]||0)+728){
       s.damage[p.id]=0;s.grace[p.id]=s.tick;
     }

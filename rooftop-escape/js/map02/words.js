@@ -301,6 +301,75 @@ d_mourn The sound of brass draws her to the chair. I have a few seconds.|铜片�
 a_ribbon Tear the mourning ribbon|扯断红绳|Putuskan pita perkabungan|Giật đứt dải băng tang
 o_ribbon Break the red tie on the alley door in the dowry room.|到妆奁，扯开通往后巷的红绳。|Putuskan pita merah di pintu gang di ruang seserahan.|Giật dải băng đỏ trên cửa ra ngõ trong gian hồi môn.
 d_ribbon The knot comes apart like wet hair.|红结像湿发一样散开。|Simpulnya terurai seperti rambut basah.|Nút thắt bung ra như mớ tóc ướt.
+p_breath Click the key on the worker’s ticket.|点工牌上的钥匙。|Klik kunci di kartu pekerja.|Chạm vào chìa khóa trên thẻ người làm.
+p_breath1 Now examine the red seal beside the photograph.|再看照片旁的红印。|Sekarang periksa cap merah di samping foto.|Xem con dấu đỏ bên cạnh tấm ảnh.
+n_breath0 Five white tickets, each with a fare. A sixth slip, red, held down with brass.|白票五张，各收一船钱。第六张是红的，上面压着一把铜钥匙。|Lima tiket putih, semuanya bertarif. Kertas keenam merah, ditindih sebatang kunci kuningan.|Năm vé trắng, vé nào cũng ghi giá. Tờ thứ sáu màu đỏ, có chìa khóa đồng đè lên.
+n_breath1 “I leave my key with whoever takes the next watch. If Father comes, show him the seal.”|“接班的人收好钥匙。爹要是来了，让他认认印。”|“Kutitipkan kunci pada penjaga berikutnya. Kalau Ayah datang, tunjukkan capnya.”|“Tôi gửi chìa khóa cho người trực ca sau. Nếu cha đến, hãy cho ông xem con dấu.”
+p_pattern Find the only light still burning.|找出唯一亮着的灯。|Cari satu-satunya lampu yang masih menyala.|Tìm ngọn đèn duy nhất còn sáng.
+p_pattern1 Inspect the mouth of the shorter attendant.|看看矮个纸童的嘴。|Periksa mulut pengiring yang lebih pendek.|Xem miệng hình nhân thấp hơn.
+p_pattern2 Look between them. Who sits inside?|看他们中间。谁坐在轿里？|Lihat di antara mereka. Siapa di dalam tandu?|Nhìn giữa hai đứa. Ai đang ngồi trong kiệu?
+n_pattern0 “I was told to shut the workshop at sunset. When I came back the lamp was warm.”|“师父吩咐我天黑收铺。我回来时，那盏灯还烫着。”|“Guru menyuruhku menutup bengkel saat senja. Ketika aku kembali, lampunya masih hangat.”|“Thầy bảo tôi đóng xưởng lúc chạng vạng. Khi tôi về, đèn vẫn còn ấm.”
+n_pattern1 “We used to paint smiles. The little one asked for a needle.”|“从前都是画个笑脸。这回小的开口讨了根针。”|“Dulu kami melukis senyum. Si pendek malah meminta jarum.”|“Trước kia chúng tôi vẽ miệng cười. Lần này đứa nhỏ xin một cây kim.”
+n_pattern2 “I sewed his mouth shut. Someone behind the curtain kept answering me.”|“我把他的嘴缝住了。轿帘后头还是有人应我。”|“Kujahit mulutnya rapat. Dari balik tirai masih ada yang menjawabku.”|“Tôi khâu kín miệng nó. Sau rèm kiệu vẫn có người đáp lời tôi.”
+p_wages Inspect the empty scale pan.|看看空秤盘。|Periksa piring timbangan yang kosong.|Xem đĩa cân trống.
+p_wages1 Find where the money went.|找出收银的箱子。|Cari peti tempat uang itu disimpan.|Tìm chiếc rương đựng tiền.
+p_wages2 Check whose seal closed the account.|看看是谁盖印结账。|Periksa cap yang menutup pembukuan.|Xem ai đóng dấu tất toán.
+n_wages0 “My daughter has been paid in full.” The words are in her father’s hand.|“小女工银已清。”这行字是沈老爷写的。|“Upah putriku sudah lunas.” Tulisan tangan ayahnya.|“Con gái tôi đã nhận đủ tiền công.” Chính cha cô viết dòng này.
+n_wages1 The scale stood empty. Beside his elbow the clasp was still open.|秤盘空着。胳膊肘边的箱子还没上锁。|Timbangan itu kosong. Di dekat siku ayahnya, pengait peti masih terbuka.|Đĩa cân trống trơn. Chiếc rương bên khuỷu tay ông vẫn chưa cài khóa.
+n_wages2 The family kept the silver. The clerk left just enough space for one thumbprint.|银子留在沈家。账房只留了一个指印的位置。|Keluarga Shen menyimpan peraknya. Juru tulis menyisakan ruang untuk satu cap jempol.|Nhà họ Thẩm giữ bạc. Người ghi sổ chỉ chừa chỗ cho một dấu tay.
+p_rope Find the hand closest to the chest.|看看离箱子最近的手。|Cari tangan yang paling dekat dengan peti.|Tìm bàn tay gần chiếc rương nhất.
+p_rope1 Inspect the strip covering his face.|细看挡住脸的黄纸。|Periksa kertas yang menutupi wajahnya.|Xem lá bùa che mặt ông ta.
+n_rope0 “I saw him from a crack in the door. He counted the supper bowls twice.”|“我从门缝里看见他。他把饭碗数了两遍。”|“Aku melihatnya dari celah pintu. Dua kali ia menghitung mangkuk makan malam.”|“Tôi thấy ông ta qua khe cửa. Ông ta đếm bát cơm hai lần.”
+n_rope1 “His hand stopped on my hiding place. The paper turned towards the sound of my breath.”|“他的手停在我藏身的地方。那张纸顺着我的喘气声转过来了。”|“Tangannya berhenti di tempatku bersembunyi. Kertas itu berpaling ke arah napasku.”|“Ông ta dừng tay ngay chỗ tôi nấp. Lá bùa quay về phía hơi thở của tôi.”
+p_tow Find the loose brass pin below the wheel.|找轮子下面掉下的铜销。|Cari pasak kuningan yang lepas di bawah roda.|Tìm chốt đồng rơi bên dưới bánh xe.
+p_tow1 Where should the pin fit?|销子该插在哪儿？|Di mana pasak itu harus dipasang?|Phải cắm chốt vào đâu?
+p_tow2 What did the keeper hear after the water fell?|退水之后，守闸人听见什么？|Apa yang didengar penjaga setelah air surut?|Nước rút rồi, người gác nghe thấy gì?
+n_tow0 “She pulled the pin herself. The sixth rope was wrapped around her oar.”|“铜销是她自己拔的。第六根绳缠在她的桨上。”|“Ia sendiri yang mencabut pasaknya. Tali keenam melilit dayungnya.”|“Chính cô ấy rút chốt. Sợi dây thứ sáu quấn quanh mái chèo.”
+n_tow1 A streak of blue runs all the way to the axle.|一道蓝印直通轮轴。|Garis biru itu berakhir di poros roda.|Một vệt xanh kéo dài đến tận trục bánh xe.
+n_tow2 “When the wheel stopped, I heard the boarding call. There was no one left to ring it.”|“轮子停了，渡铃才响。那时岸上已经没人了。”|“Saat roda berhenti, terdengar panggilan naik perahu. Tak ada orang lagi yang bisa membunyikannya.”|“Bánh xe ngừng quay, chuông xuống đò vang lên. Trên bờ đâu còn ai để gióng chuông.”
+p_comb Look for the earring on her cheek.|看她脸侧的耳坠。|Periksa anting di sisi wajahnya.|Xem chiếc khuyên bên má cô.
+p_comb1 Where are the matching teeth?|找找同样花纹的梳齿。|Cari gigi sisir yang bercorak sama.|Tìm những răng lược cùng hoa văn.
+n_comb0 “I gave my sister one gold drop. She gave me one end of a thread.”|“我送姐姐一只金坠。她把一根线的一头交给我。”|“Kuberi Kakak sebelah anting emas. Ia memberiku ujung seutas benang.”|“Tôi tặng chị một chiếc khuyên vàng. Chị đưa tôi một đầu sợi chỉ.”
+n_comb1 “I was still holding it when they shut the doors. The other end was caught between the teeth.”|“他们关上门时我还攥着线。另一头卡在梳齿间。”|“Saat mereka menutup pintu aku masih menggenggamnya. Ujung satunya terjepit di gigi sisir.”|“Khi họ đóng cửa tôi vẫn nắm chặt. Đầu kia mắc giữa những răng lược.”
+p_badge Check the face on the work permit.|先看工牌上的人像。|Periksa wajah di kartu kerja.|Xem gương mặt trên thẻ người làm.
+p_badge1 Where was the cord attached to the badge?|找出工牌上穿绳的地方。|Di mana tali dikaitkan pada lencana?|Dây buộc vào chỗ nào trên tấm thẻ?
+p_badge2 Find the name below the portrait.|指出照片下的姓名。|Temukan nama di bawah foto.|Tìm tên bên dưới chân dung.
+n_badge0 The girl by the lantern. Here she is again, looking straight at the lens.|是灯边那个姑娘。这回她直望着镜头。|Gadis di dekat lentera itu. Kali ini ia menatap lurus ke lensa.|Cô gái bên đèn lồng. Lần này cô nhìn thẳng vào ống kính.
+n_badge1 The number is six. The registry lists only five passengers. Why did she have a number?|工牌第六号。乘客只录了五人。她为何有号？|Angkanya enam. Daftar penumpang hanya berisi lima orang. Mengapa ia punya nomor?|Thẻ số sáu. Sổ chỉ ghi năm hành khách. Sao cô lại có số?
+n_badge2 A knot hung from the loop. Beneath her portrait the ink has held, even under water.|铜环里还挂着绳结。泡了这么久，照片下的墨字还在。|Masih ada simpul di cincin lencana. Tulisan di bawah fotonya bertahan meski lama terendam.|Nút dây còn mắc trên khoen. Chữ dưới ảnh vẫn rõ dù đã ngâm nước bao lâu.
+lensMiss Move the lens over the detail, then click.|移到相应的细节上，再按一下。|Arahkan kaca pembesar ke detailnya, lalu klik.|Đưa kính tới chi tiết cần tìm rồi nhấn.
+lensTrail Developed|已显影|Terungkap|Đã hiện hình
+lensNext Follow the reflection.|循着反光找。|Ikuti pantulan cahaya.|Nhìn theo ánh phản chiếu.
+o_ledgerCopy Warm the seal on the waiting room shelf.|照热候船厅架上的封签。|Hangatkan segel rak ruang tunggu.|Hơ ấn trên kệ phòng chờ.
+d_ledgerCopy Six workers crossed free. One of them paid on the way back.|六名船工免渡。回来时有一人付了钱。|Enam awak menyeberang gratis. Saat pulang, satu orang membayar.|Sáu người làm công đi đò miễn phí. Lúc về có một người trả tiền.
+o_nightdress Warm the seal over the bed in the loft.|照热阁楼床头的封签。|Hangatkan segel ranjang di loteng.|Hơ ấn trên giường gác.
+d_nightdress The night shift is in her handwriting. She signed for me.|夜班是她填的。她替我签了名。|Tulisan di jadwal jaga malam itu miliknya. Dia menggantikan aku.|Ca đêm do chính tay chị ghi. Chị đã ký thay tôi.
+o_lampblack Warm the seal on the dye kiln.|照热染坊炉前的封签。|Hangatkan segel tungku pewarna.|Hơ ấn trước lò nhuộm.
+d_lampblack Lampblack for the pupils. Ash from her clothes for the whites.|灯烟点瞳，衣灰填白。烧的是她的衣裳。|Jelaga untuk pupil. Abu bajunya untuk bagian putih mata.|Bồ hóng làm con ngươi. Tro áo chị làm lòng trắng.
+o_escort Warm the seal on the middle figure in the drying room.|照热晾纸间正中纸人胸前的封签。|Hangatkan segel boneka tengah di ruang pengering.|Hơ ấn trên hình nhân giữa phòng phơi.
+d_escort They stitched our mouths shut before they gave us eyes.|还没点睛，他们先缝上了我们的嘴。|Mereka menjahit mulut kami sebelum memberi kami mata.|Họ khâu miệng chúng tôi trước khi vẽ mắt.
+o_unmarked Warm the right shrine seal in the incense room.|照热香房右边神龛的封签。|Hangatkan segel altar kanan di ruang dupa.|Hơ ấn ở khám bên phải phòng hương.
+d_unmarked The first tablet bore a name. Someone planed it smooth.|头一块牌位原有名字。有人用刨子刨平了。|Nama di papan pertama sudah diserut habis.|Bài vị đầu tiên từng mang tên người. Ai đó đã bào nhẵn.
+o_ashes Warm the brazier seal in the ancestral hall.|照热祠堂火盆上的封签。|Hangatkan segel anglo di aula leluhur.|Hơ ấn trên lò than trong từ đường.
+d_ashes Only the family name survived the fire. Shen.|火后只认得一个姓。沈。|Hanya nama keluarga yang selamat dari api. Shen.|Lửa chỉ chừa lại một chữ họ. Thẩm.
+o_trousseau Warm the seal over the red marriage bed.|照热喜床上的封签。|Hangatkan segel ranjang pengantin.|Hơ ấn trên giường cưới đỏ.
+d_trousseau Her wedding shoes still have the paper soles. She never walked in them.|绣鞋的纸底还在。她一步都没走过。|Sol kertas sepatu pengantinnya masih utuh. Tak pernah ia pakai.|Đế giấy của đôi hài cưới còn nguyên. Chị chưa đi bước nào.
+o_sisters Warm the seal at the inner passage shrine.|照热内廊神龛上的封签。|Hangatkan segel altar lorong dalam.|Hơ ấn ở khám thờ hành lang trong.
+d_sisters My sister could steer in fog by the sound of my bell.|起雾时，姐姐听着我的铃声也能掌舵。|Saat berkabut, kakakku bisa mengemudi hanya dengan mendengar loncengku.|Trời sương, chị tôi chỉ cần nghe chuông tôi là lái được đò.
+o_unmoor Warm the seal on the alley rack.|照热后巷竹架上的封签。|Hangatkan segel rak di gang.|Hơ ấn trên giá tre trong hẻm.
+d_unmoor I rang once to cast off. I should have rung twice to wait.|我只摇了一下，开船。我本该摇两下，等一等。|Kubunyikan sekali agar berangkat. Mestinya dua kali agar menunggu.|Tôi rung một tiếng cho đò đi. Lẽ ra phải rung hai tiếng để đợi.
+o_manifest Warm the seal on the jetty cargo.|照热码头货箱上的封签。|Hangatkan segel peti di dermaga.|Hơ ấn trên kiện hàng ở bến.
+d_manifest She paid for my passage home. The fare was her name.|她替我付了回程的船钱。用的是她的名字。|Dia membayar ongkos pulangku dengan namanya sendiri.|Chị trả tiền đò về cho tôi bằng chính tên chị.
+a_ledgerCopy Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_nightdress Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_lampblack Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_escort Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_unmarked Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_ashes Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_trousseau Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_sisters Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_unmoor Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
+a_manifest Hold LMB on the seal|按住鼠标左键照封签|Tahan klik kiri pada segel|Giữ chuột trái trên ấn
 nameAloud At the sound of her name, the bride stops. Burn the contract.|听见自己的名字，新娘停下了。快烧掉婚书。|Mendengar namanya, pengantin itu berhenti. Bakar suratnya.|Nghe thấy tên mình, cô dâu khựng lại. Đốt hôn thư đi.
 `;
 export const words=Object.fromEntries(rows.trim().split('\n').filter(Boolean).map(raw=>{

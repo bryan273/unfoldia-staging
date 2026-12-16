@@ -1,4 +1,14 @@
 import {jobs,pages} from './passages.js';
+// Contact-print coordinates, in percent. The original image remains visible around the glass.
+const proofs={
+  breath:[[44.8,66.1,7.9,6],[84.6,70.8,10,12]],
+  pattern:[[56,29.4,6.2,10],[24.4,56.1,6.4,10],[43.2,65.2,8.4,22]],
+  rope:[[28.1,59,8.2,8],[49.8,31.8,6.6,12.4]],
+  wages:[[30.7,68.2,9.8,6],[61.4,67.4,8.4,13.6],[82.6,76.5,8.6,11]],
+  comb:[[32.2,40.6,6,9],[74.1,56.7,16,11.8]],
+  badge:[[33.2,41.5,8.1,13.2],[70.5,29.4,8.5,6.4],[29.2,76.6,14.1,7]],
+  tow:[[25.6,70.9,10,5.7],[35.7,36.5,7,9.3],[81.8,61.4,9.1,12]]
+};
 const response={drawer:'drawerOpens',heat:'warmInk',stele:'smokeThree',binding:'freed',gather:'foundBadge',gatework:'mended',wheel:'clearWater',river:'d_river'};
 const reference={drawer:'warmed',mirror:'portrait',binding:'weft',stele:'oath',gather:'locker',gatework:'tow',wheel:'wheel',eyes:'pattern',restore:'badge',river:'handle'};
 const details={
@@ -34,6 +44,43 @@ export function casebook(text,send,release,sound){
     const rect=fig.getBoundingClientRect();
     return [(ev.clientX-rect.left)/rect.width,(ev.clientY-rect.top)/rect.height];
   }
+  let glass=null,focusAt=null,bandage=null;
+  function magnify(x,y){
+    if(!glass)return;
+    const u=Math.max(0,Math.min(100,x)),v=Math.max(0,Math.min(100,y));
+    focusAt=[u,v];
+    put(glass,u,v);
+    // Keep the detected point under the optical axis even next to a page edge.
+    glass.style.setProperty('--cx',u+'%');glass.style.setProperty('--cy',v+'%');
+    glass.firstChild.style.transform='translate('+(-u)+'%,'+(-v)+'%)';
+    glass.hidden=false;
+  }
+  function expose(x,y){
+    const coords=proofs[id],trace=state.trials[id]?.trace||[],seq=jobs[id][1].split(' ');
+    const i=coords.findIndex(([u,v,a,b])=>((x-u)/a)**2+((y-v)/b)**2<=1);
+    magnify(x,y);
+    if(i>=0&&trace.includes(seq[i])){sound.cue('fold',null,.069,1.04);return;}
+    move(seq[i]||'other');
+  }
+  function buildGlass(trace,plate){
+    const areas=proofs[id];
+    for(let i=0;i<trace.length;i++){
+      const [x,y,w,h]=areas[i],ring=put(add('i','graphite'),x,y);
+      ring.style.width=(w*1.56)+'%';ring.style.height=(h*1.61)+'%';
+      ring.style.setProperty('--lean',(i%2?8:-12)+'deg');
+    }
+    if(!live)return;
+    const n=trace.length,[x,y,w,h]=areas[n];
+    if(state.trials[id]?.misses>=2){
+      bandage=put(add('i','witnessGlint'),x,y);
+      bandage.style.width=(w*1.8)+'%';bandage.style.height=(h*1.8)+'%';
+    }
+    glass=add('span','loupe');glass.hidden=true;
+    const magnified=document.createElement('i');
+    magnified.style.backgroundImage=url(plate);glass.append(magnified);
+    if(focusAt)magnify(...focusAt);
+  }
+  fig.onpointerleave=()=>{if(glass)glass.hidden=true;focusAt=null;};
   function wipe(ev){
     if(!live||job!=='wipe')return;
     const [x,y]=region(ev),[left,top,width,height]=band();
@@ -45,6 +92,7 @@ export function casebook(text,send,release,sound){
   const band=()=>id==='heat'?[34,54,21,13]:id==='ledger'?[8,75,84,10.6]:[57,52,36,19];
   function action(ev){
     if(!live)return;
+    if(job==='expose'){const [x,y]=region(ev);expose(100*x,100*y);return;}
     if(job==='wipe'){wipe(ev);return;}
     if(job==='hold'){pressed=performance.now();sound.cue('burn',null,.283);return;}
     if(job==='pull'){
@@ -73,12 +121,15 @@ export function casebook(text,send,release,sound){
     if(['wipe','hold','pull'].includes(job))fig.setPointerCapture?.(e.pointerId);
     action(e);
   };
-  fig.onpointermove=e=>{if(down)wipe(e);};
+  fig.onpointermove=e=>{
+    if(glass&&live){const [x,y]=region(e);magnify(x*100,y*100);}
+    else if(down)wipe(e);
+  };
   fig.onpointerup=finishTouch;fig.onpointercancel=()=>{pressed=0;down=false;};
   close.onclick=quit;
   function wrong(){
     if(!id)return;
-    hint.textContent=text('try');hint.className='fail';advice=performance.now()+1090;
+    hint.textContent=text(job==='expose'?'lensMiss':'try');hint.className='fail';advice=performance.now()+1090;
     sound.cue('ink',null,.127,.67);
   }
   function base(){
@@ -87,9 +138,18 @@ export function casebook(text,send,release,sound){
     hint.className='';advice=0;
     const help=state.trials[id]?.misses>=2&&['pigment','eyes','offering','binding','stele','drawer','restore','gatework','gather'].includes(id);
     hint.textContent=live&&jobs[id]&&job!=='choice'?text((help?'h_':'p_')+id):live?'':text(response[id]||'correct');
+    if(job==='expose'&&live){
+      const n=state.trials[id]?.trace?.length||0;
+      story.textContent=text('n_'+id+n);hint.textContent=text('p_'+id+(n||''));
+      if(state.trials[id]?.misses>=2)hint.textContent+=' '+text('lensNext');
+      label.textContent+='   ·   '+(n+1)+' / '+proofs[id].length;
+    }else if(job==='expose'){
+      hint.textContent=text('lensTrail')+'   '+proofs[id].length+' / '+proofs[id].length;
+    }
     close.innerHTML='<kbd>E</kbd>';close.append(text(job==='choice'?'turnBack':'close'));
   }
   function paint(){
+    glass=null;bandage=null;
     fig.replaceChildren();fig.classList.remove('comparing');special.hidden=true;mask=null;
     special.onkeydown=special.onkeyup=special.onblur=null;
     special.onpointerdown=special.onpointerup=special.onpointercancel=special.onpointerleave=special.onclick=null;
@@ -98,6 +158,7 @@ export function casebook(text,send,release,sound){
     fig.style.cursor=live&&job!=='swap'?'crosshair':'auto';
     base();
     const trial=state.trials[id],trace=trial?.trace||[];
+    if(job==='expose'){buildGlass(trace,plate);return;}
     if(id==='rubbing')put(add('span','rubbing'),57.1,52.1).textContent='沈玉娘';
     if(id==='eyes')for(const eye of trace)put(add('span','drop'),eye==='left'?40.8:59.2,45.5);
     if(!live){
@@ -186,6 +247,7 @@ export function casebook(text,send,release,sound){
     }
   }
   function show(next){
+    glass=null;focusAt=null;bandage=null;
     release();id=next||'';cache='';pressed=0;attempted.clear();selected='';down=false;advice=0;
     root.hidden=!id;root.dataset.id=id;root.setAttribute('role','dialog');
     if(!id){fig.replaceChildren();fig.style.backgroundImage='';return;}

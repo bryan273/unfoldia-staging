@@ -10,6 +10,7 @@ const swatches={
   ballast:['ballast',0xb6b1a1,.928,0,3.24],rock:['flag',0xa4afb0,.93,0,1.82],flag:['flag',0xd0c9ba,.97,0,2.01],wet:['flag',0x748b91,.46,0,1.15],
   patina:['brass',0x948568,.96,.64,.65],gilt:['brass',0xffcf83,.86,.57,.68],
   crimson:['cinnabar',0xb48879,.9,.06,1.08],indigo:['indigo',0x96a5c7,.93,0,1.35],
+  damask:['cinnabar',0xb49786,1,.021,.89],shroud:['indigo',0xacb1c3,1,.013,1.07],
   silk:['cinnabar',0xbb7670,1,.08,1.04],ink:['mulberry',0x423224,1,0,.82],
   joss:['mulberry',0xffe19e,1,0,.59],cord:['mulberry',0x9b7e61,.97,0,.53],
   rice:['mulberry',0xd2ccb1,1,0,.64],shade:['mulberry',0xd9ad73,1,0,.69,0xff8c32,.79],
@@ -95,6 +96,10 @@ export function atelier(T,scene,renderer,quick=false){
     m.name=name;m.userData.size=size;
     if(emissive&&props.map)m.emissiveMap=props.map;
     if(name==='rafter'){m.roughnessMap=null;m.roughness=.956;}
+    if(name==='damask'||name==='shroud'){
+      // Preserve the brocade relief, but exclude the wet lacquer specular map.
+      m.roughnessMap=null;m.roughness=.795;
+    }
     mats.set(key,m);
     return m;
   }

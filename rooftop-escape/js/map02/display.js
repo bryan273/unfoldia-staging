@@ -47,7 +47,7 @@ export function display(api,sim,text){
     let next='';
     if(item&&view.travel<.02||item?.id==='leave'&&view.travel>.96){
       const rescue=item.id==='revive',by=s.reviving[item.who];
-      next=(item.id==='locked'?'':rescue?text('held')+'   ':'[E]   ')+text(item.text);
+      next=(item.id==='locked'||item.wick?'':rescue?text('held')+'   ':'[E]   ')+text(item.text);
       if(rescue&&by)next+='   '+Math.floor(by.frames*100/57)+'%';
     }
     if(prompt.textContent!==next)prompt.textContent=next;

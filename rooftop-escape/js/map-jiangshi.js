@@ -1,5 +1,5 @@
 import {registerCampaignBuilder} from './campaigns.js';
-import {estate} from './map02/estate.js';
+import {estate,firstLight} from './map02/estate.js';
 import {company} from './map02/cast.js';
 import {listening} from './map02/listening.js';
 import {voyage} from './map02/voyage.js';
@@ -32,7 +32,7 @@ registerCampaignBuilder('jiangshi',api=>{
   let dead=false,acc=0,seconds=0,readyFrame=false,warm=false;
   let foot=0,stamina=1,winded=false,noise=0,event=0,aim,lastRoom,guideTick=0,guide,round=-1,checkpoint=-1,corrected=0;
   let cover=null,leaving=false,hiddenYaw=0,turning=0,tip=0,hurtAt=-10,ready;
-  let sound,house,cast,ui,film,study,sim,s;
+  let sound,house,cast,ui,film,study,sim,s,preview,compiling=false,fullLight=false;
   const view={focus:0,walk:0,run:0,stride:0,stress:0,travel:0,cover:null,pace:0,near:false,hurt:0};
   const pending=new Set(),previews=new Map();
   const onGesture=()=>sound?.wake();
@@ -45,7 +45,7 @@ registerCampaignBuilder('jiangshi',api=>{
     dead=true;release();
     for(const timer of pending)clearTimeout(timer);
     pending.clear();previews.clear();
-    film?.dispose();study?.dispose();cast?.dispose();sound?.dispose();house?.dispose();ui?.remove();
+    preview?.dispose();film?.dispose();study?.dispose();cast?.dispose();sound?.dispose();house?.dispose();ui?.remove();
     renderer.renderLists.dispose();renderer.shadowMap.autoUpdate=auto;renderer.shadowMap.type=shadowType;
     if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr);
     renderer.toneMappingExposure=exposure;
@@ -162,11 +162,18 @@ registerCampaignBuilder('jiangshi',api=>{
       event=e.seq;
       if(qa)telemetry.events.push(e);
       const me=e.id===sim.me,local=me?null:e;
+      if(e.type==='kindle')sound.cue('fold',e,.182,.81);
       if(e.type==='take'){
         const id=e.detail;
         const cue={mourn:'bowl',knock:'bar',ribbon:'silk',heat:'fold',drawer:'iron',binding:'bamboo',stele:'gong',gather:'fold',gatework:'iron',tag:'bowl',portrait:'fold',key:'iron',cloak:'bar',eyes:'ear',offering:'bowl',rubbing:'gong',badge:'iron',
           mirror:'ear',contract:'breach',chain:'iron',wheel:'hull',river:'gong',burn:'burn'}[id]||((stations[id]?.bolt||s.noise?.at===e.at)?'bar':'ink');
         sound.cue(cue,local,.32);
+        if(stations[id]?.wick){
+          ui.say('d_'+id,4.75);
+          const reply={ledgerCopy:'bar',nightdress:'silk',lampblack:'bamboo',escort:'ear',unmarked:'bell',
+            ashes:'bowl',trousseau:'silk',sisters:'ear',unmoor:'bamboo',manifest:'hull'}[id];
+          later(()=>sound.cue(reply,e,.232,.85),487);
+        }
         if(['salt','rice','cups','pin','beam','chain','belongings'].includes(id))ui.say('d_'+id,4.1);
         if(id==='restore'||id==='stele'){
           later(()=>ui.say(id==='restore'?'nameAloud':'smokeThree',4.517),634);
@@ -185,6 +192,11 @@ registerCampaignBuilder('jiangshi',api=>{
           later(()=>sound.cue('fold',{x:e.x-.76,z:e.z},.21,1.09),370);
         }
         if(id==='gather')for(const i of [0,3,6])later(()=>sound.cue('wet'+(i/3),{x:40.34-i*.946,z:5.79,h:.79},.239,.842+.029*i),i*196);
+        if(id==='gather'){
+          const cage={x:37.63,z:1.9,h:.948};
+          later(()=>sound.cue('bamboo',cage,.254,.74),542);
+          later(()=>sound.cue('ear',cage,.216,.849),807);
+        }
         if(id==='mourn'){
           ui.say('d_mourn',4.26);
           later(()=>sound.cue('bowl',e,.371,.746),831);
@@ -324,17 +336,21 @@ registerCampaignBuilder('jiangshi',api=>{
     house=estate(T,scene,camera,renderer,true);cast=company(house);
     catchlight=new T.PointLight(0xffb562,0,2.23,1.78);scene.add(catchlight);
     advance(0);
-    const boot=renderer.compileAsync(scene,camera).then(()=>{telemetry.compiled=performance.now();});
+    preview=firstLight(T,scene,camera,renderer,house);
+    function develop(){
+      if(dead||compiling)return;
+      compiling=true;
+      renderer.compileAsync(scene,camera).then(()=>{
+        if(dead)return;
+        telemetry.compiled=performance.now();fullLight=true;warm=false;
+      });
+    }
     ready=house.ready().then(()=>{
       if(dead)return;
       readyFrame=true;telemetry.primed=performance.now();
       later(()=>{house.k.refine().then(()=>{telemetry.refined=performance.now();}).catch(err=>{if(!dead)console.error(err);});},1550);
-      // The first draw compiles the remaining skinned materials. Let the film decoder
-      // present its first frame before scheduling a second shader pass.
-      boot.then(()=>{if(!dead)later(()=>{
-        if(warm){telemetry.compiledAll=performance.now();return;}
-        renderer.compileAsync(scene,camera).then(()=>telemetry.compiledAll=performance.now());
-      },film.mode?1380:200);});
+      // Compile after the first interactive draw so an immediate skip remains responsive.
+      later(develop,1150);
       if(qa||navigator.userActivation?.hasBeenActive)sound.wake();
       sound.stage(s.chapter);
       prepare(s.chapter);
@@ -342,7 +358,7 @@ registerCampaignBuilder('jiangshi',api=>{
     return {scene,camera,spot:house.core,state:s,release,up(){},get inCinema(){return visibleLock();},activate,key,
       receive:sim.receive,disconnect:sim.disconnect,ready,advance,dispose,
       ...(qa?{sim,telemetry,cast,house,film,study,sound,view,
-        audit:{stations,fixtures,watches,order:()=>order(s),goal:()=>goal(s),target:()=>target(s,self()),
+        audit:{stations,fixtures,watches,lightPass:()=>preview.render(),order:()=>order(s),goal:()=>goal(s),target:()=>target(s,self()),
           route:to=>route(self(),to,s.flags,.324),cell:()=>cell(p.pos.x,p.pos.z)?.id,grade,
           inspect:on=>house.inspect(on),wake:()=>sound.wake()}}:{}),
       frame(dt){
@@ -351,7 +367,13 @@ registerCampaignBuilder('jiangshi',api=>{
         const filmFront=film.mode&&film.time<40.637;
         const show=!filmFront||!warm&&readyFrame&&(film.stats.first>0||film.time>.53);
         if(show&&!G.uiLock){
-          renderer.render(scene,camera);
+          if(!fullLight&&s.chapter===1){
+            preview.render();
+            if(readyFrame&&!compiling&&!warm)later(develop,46);
+          }else{
+            renderer.render(scene,camera);
+            if(!telemetry.compiledAll)telemetry.compiledAll=performance.now();
+          }
           if(readyFrame)warm=true;
           if(!telemetry.firstFrame)telemetry.firstFrame=performance.now();
           if(!film.mode&&!telemetry.firstLive)telemetry.firstLive=performance.now();

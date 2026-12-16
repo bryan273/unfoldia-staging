@@ -3,11 +3,11 @@ import {byRoom,dist,grade,cell,open,spawn} from './plan.js';
 import {visible,nearest,route} from './navigation.js';
 
 export const watches=[
- ['tag','breath','heat','portrait','key','drawer','ledger','knock','cloak'],
- ['invoice','weft','pattern','pigment','binding','eyes'],
- ['stone','rope','salt','rice','offering','wages','oath','stele','rubbing'],
- ['cups','comb','mirror','veil','thread','belongings','locker','gather','badge','contract','mourn','ribbon'],
- ['beam','pin','chain','tow','gatework','wheel','river','board']
+ ['tag','breath','heat','portrait','key','drawer','ledger','ledgerCopy','nightdress','knock','cloak'],
+ ['invoice','weft','pattern','pigment','lampblack','escort','binding','eyes'],
+ ['stone','rope','salt','rice','offering','wages','oath','unmarked','stele','ashes','rubbing'],
+ ['cups','comb','mirror','trousseau','veil','thread','belongings','locker','gather','badge','sisters','contract','mourn','ribbon'],
+ ['beam','unmoor','pin','chain','tow','gatework','wheel','river','manifest','board']
 ];
 export const movies=['opening','workshop','storm','silk','flood'];
 export const thresholds=['','workshop','porch','inner','alley'];
@@ -20,6 +20,9 @@ export const pages={
  restore:'ledger',burn:'contract',board:'contract'
 };
 export const jobs={
+ breath:['expose','key seal'],pattern:['expose','lamp mouth curtain'],rope:['expose','hand strip'],
+ wages:['expose','pan chest thumb'],comb:['expose','drop teeth'],badge:['expose','face loop name'],
+ tow:['expose','pin hub bell'],
  tag:['pick','6'],portrait:['pick','pilot'],ledger:['wipe','0123456789'],cloak:['pull','blue'],
  invoice:['swap','abcde'],pigment:['items','soot water oil','oil red soot water'],eyes:['dot','left right'],
  offering:['items','salt rice','rice salt'],rubbing:['wipe','0123456789'],
@@ -49,6 +52,11 @@ export function progress(s,id,move){
   }
   const sequence=answer.split(' ');
   if(move!==sequence[record.trace.length]){
+    if(method==='expose'){
+      // A second reader may have identified this detail in the same network frame.
+      if(record.trace.includes(move))return 'ignore';
+      record.misses=(record.misses||0)+1;record.rev++;return 'wrong';
+    }
     record.trace=[];record.misses=(record.misses||0)+1;record.rev++;return 'wrong';
   }
   record.trace.push(move);record.rev++;
@@ -57,6 +65,8 @@ export function progress(s,id,move){
 export function order(s){
   const ids=watches[s.chapter-1],f=s.flags;
   if(s.chapter===3&&f.rope&&(!f.salt||!f.rice))return ['salt','rice'].filter(id=>!f[id]);
+  if(s.chapter===1&&f.ledger&&(!f.ledgerCopy||!f.nightdress))return ['ledgerCopy','nightdress'].filter(k=>!f[k]);
+  if(s.chapter===2&&f.pigment&&(!f.lampblack||!f.escort))return ['lampblack','escort'].filter(k=>!f[k]);
   const next=ids.find(id=>!f[id]);
   if(s.chapter===5&&f.wheel){
     if(!f.river){
@@ -64,6 +74,7 @@ export function order(s){
       if(!f.restore)return [f.boltOffice?'restore':'boltOffice','river'];
       return ['river'];
     }
+    if(!f.manifest)return ['manifest',...(!f.restore?[f.boltOffice?'restore':'boltOffice']:!f.burn?['burn']:[])];
     if(!f.burn)return ['board',f.restore?'burn':f.boltOffice?'restore':'boltOffice'];
     return ['board'];
   }
@@ -114,7 +125,7 @@ export function target(s,p){
     const id=o.id;
     if(s.flags[id]||!accessible(s,id)||!canReach(p,o,s,id==='board'?2.79:2.28,.656))continue;
     const d=dist(o,p);
-    prefer({id,text:id.startsWith('bolt')?'bar':'a_'+id},d+(1-viewCone(p,o))*.93-(active.includes(id)?1.4:0));
+    prefer({id,wick:o.wick,text:id.startsWith('bolt')?'bar':'a_'+id},d+(1-viewCone(p,o))*.93-(active.includes(id)?1.4:0));
   }
   for(const c of room.hides){
     if(s.coverOwners[c.id])continue;

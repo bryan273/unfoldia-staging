@@ -2,12 +2,45 @@ import {floodedFloor} from './inundation.js';
 import {traces,squall} from './weather.js';
 import {riverNight} from './river-night.js';
 import {rooms,portals,byRoom,cell,grade,dist,open,clamp} from './plan.js';
-import {fixtures,stations} from './set.js';
+import {fixtures,stations,slips} from './set.js';
 import {atelier} from './atelier.js';
 import {shell} from './timber.js';
 import {furnishings} from './fittings.js';
 const {cos,sin,PI:pi}=Math,TAU=2*pi;
 const cold=['cistern','pit','court','jetty','alley','descent'];
+// A second layer of paper opens along two vertical creases. The pivot stays on the cord.
+function nameSlip(k,root,n,moving){
+  const g=k.group(root,n.x,n.y,n.z,n.turn*pi/2),b=k.batch(g);
+  b.beam('patina',[0,n.drop,-.244],[0,n.drop,.012],.026);
+  b.box('gilt',0,n.drop,.019,.042,.048,.025,0,0,.785);
+  for(const side of [-1,1]){
+    b.beam('silk',[0,n.drop,.013],[side*.098,.153,.013],.012);
+    b.beam('gilt',[side*.1,.139,.013],[side*.1,.161,.013],.017);
+  }
+  b.box('gilt',0,0,0,.226,.323,.019);
+  b.box('shade',0,0,.012,.213,.31,.008);
+  b.box('silk',0,-.191,.004,.039,.087,.014,0,0,.119);
+  b.box('gilt',0,-.179,.006,.048,.043,.023,0,0,.785);
+  k.label(g,n.letter,.131,.24,0,.009,.019,0,'#31100a');
+  k.label(g,n.serial,.045,.045,.071,-.125,.02,0,'#971c08');
+  b.end();
+  const leaves=[];
+  for(const side of [-1,1]){
+    const fold=k.group(g,.108*side,0,.027),leaf=k.batch(fold);
+    leaf.box('crimson',-.054*side,0,0,.108,.31,.007);
+    leaf.box('silk',-.054*side,0,-.005,.094,.291,.004);
+    leaf.box('gilt',-.015*side,0,.005,.005,.287,.004);
+    leaf.box('joss',-.091*side,0,.005,.012,.284,.004);
+    for(const m of [-1,1]){
+      leaf.box('gilt',-.054*side,m*.134,.005,.082,.006,.003);
+      leaf.box('gilt',-.054*side,m*.092,.006,.029,.029,.004,0,0,pi/4);
+    }
+    k.label(fold,side===1?'封':'存',.068,.077,-side*.054,0,.011,0,'#f4c770');
+    leaf.end();leaves.push({fold,side});
+  }
+  moving.seals.push({id:n.id,leaves});
+}
+
 function atmosphere(k,r,root,b,moving){
   const {box,frame,beam,column,cloth,lathe}=b;
   const outside=['court','jetty','alley'].includes(r.id);
@@ -209,7 +242,7 @@ function atmosphere(k,r,root,b,moving){
 
 export function estate(T,scene,camera,renderer,quick=false){
   const k=atelier(T,scene,renderer,quick),sectors=new Map(),doors=new Map(),diagnostics=new Map();
-  const moving={ford:[],faces:[],retinue:[],omens:[],waters:[],rain:[],notes:new Map(),cabinets:new Map()};
+  const moving={flanks:[],bedding:[],seals:[],ford:[],faces:[],retinue:[],omens:[],waters:[],rain:[],notes:new Map(),cabinets:new Map()};
   const color=new T.Color(0x111b23);
   scene.background=color;scene.fog=new T.FogExp2(color,.043);
   const mist=scene.fog,hemi=new T.HemisphereLight(0xb9d4f9,0xbc795e,.57);
@@ -232,6 +265,7 @@ export function estate(T,scene,camera,renderer,quick=false){
     k.zone(id);
     const b=k.batch(root);
     shell(k,r,root,b,doors);furnishings(k,r,root,b,moving);atmosphere(k,r,root,b,moving);b.end();traces(k,r,root,moving);
+    for(const n of slips)if(n.room===id)nameSlip(k,root,n,moving);
     sectors.set(id,root);
     return root;
   }
@@ -322,6 +356,39 @@ export function estate(T,scene,camera,renderer,quick=false){
       hood.rotation.z=.041*sin(time*2.86);
     }
     moving.votives?.(s,time);
+    for(const {id,leaves} of moving.seals){
+      const f=s.flags[id]?1:(s.trials?.[id]?.charge||0)/42;
+      for(const {fold,side} of leaves)fold.rotation.y=side*(.083+2.387*f*f*(3-2*f)+.029*sin(time*3+side+fold.position.x*26));
+    }
+    for(const q of moving.bedding){
+      if(!q.root.visible)continue;
+      const f=(s.trials?.[q.id]?.charge||0)/42;
+      const since=(s.tick||0)-(s.latches?.[q.id]??-200);
+      const lift=flags[q.id]?Math.exp(-.133*since):f*f*(3-2*f);
+      if(Math.abs(q.old-lift)<.001)continue;
+      q.old=lift;
+      for(const {geometry,attr,base,lift:delta} of q.fibres){
+        for(let i=0;i<attr.count;i++)attr.array[i*3+1]=base[i*3+1]+lift*delta[i];
+        attr.needsUpdate=true;
+        geometry.computeVertexNormals();
+      }
+    }
+    for(const neighbour of moving.flanks){
+      const {ret,start,side}=neighbour;
+      const charge=(s.trials?.escort?.charge||0)/42;
+      const elapsed=(s.tick||0)-(s.latches?.escort??-401)-(side<0?5:0);
+      const snap=flags.escort?clamp(1-elapsed*.176,0,1):clamp((charge-.13)*1.625,0,1);
+      const aim=flags.escort?side*.424:start;
+      ret.rotation.y=aim+(side*1.223-aim)*snap;
+    }
+    if(moving.basket){
+      const {face,x,z}=moving.basket;
+      const pressure=clamp((3.134-Math.hypot(pos.x-x,pos.z-z))*1.098,0,1);
+      const alarm=flags.gather?clamp(((s.tick||0)-(s.latches?.gather??-1e5))/5,0,1):0;
+      face.rotation.y=pressure*Math.atan2(pos.x-x,pos.z-z)+.31*(1-pressure);
+      face.rotation.z=.318-.594*alarm;
+      face.rotation.x=-.367-.37*pressure+.824*alarm;
+    }
     if(moving.wellFace){
       const head=moving.wellFace,dt=(s.tick||0)-(s.latches?.rope??-100);
       const peek=flags.stone&&!flags.rope&&dist(pos,stations.rope)<1.914;
@@ -341,6 +408,13 @@ export function estate(T,scene,camera,renderer,quick=false){
       const t=clamp(((s.tick||0)-(s.latches?.pattern??1e7)-Math.abs(j)*2.19)/4.37,0,1);
       face.rotation.y=yaw*(1-t)+t*clamp(Math.atan2(pos.x-x,pos.z-z),-1.24,1.24);
       face.rotation.x=tip*(1-t)-t*(.11+.077*sin(time*.73+j));
+      // First they watch the hot paper. The centre head snaps back before its neighbours.
+      const charge=(s.trials?.escort?.charge||0)/42;
+      const since=(s.tick||0)-(s.latches?.escort??-480)-Math.abs(j)*2.7;
+      const dip=flags.escort?clamp(1-since/3.3,0,1):clamp((charge-.19)*1.54,0,1);
+      face.rotation.x+=dip*.706;
+      face.rotation.y*=1-dip*.73;
+      face.rotation.z=dip*.13*sin(j*2.72)+.078*Math.sin(since*1.13)*Math.max(0,1-Math.abs(since-5)/4);
     }
     const tension=flags.binding?1:(s.trials?.binding?.trace?.length||0)/6;
     for(const {ret,start,end} of moving.retinue)ret.rotation.y=start+tension*(end-start);
@@ -407,3 +481,99 @@ export function estate(T,scene,camera,renderer,quick=false){
   return {k,core,doors,sectors,moving,lantern,swing,construct,update,inspect,dispose,ready:k.ready,
     get room(){return current?.id},get diagnostic(){return diagnostic}};
 }
+
+// Render the ticket office with a single lighting program while the shadow and PBR
+// variants compile. Positions, vertex occlusion, live lamps and the first-person rig
+// come from the actual scene. The expensive programs are never a dependency of this pass.
+export function firstLight(T,scene,camera,renderer,house){
+  const cache=new Map(),white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+  white.needsUpdate=true;
+  const lamps=scene.children.filter(o=>o.isPointLight).slice(0,7);
+  const points=Array.from({length:7},()=>new T.Vector4()),tints=points.map(()=>new T.Color(0));
+  const direction=new T.Vector3(),cone=new T.Vector2();
+  const vertexShader=`
+    varying vec2 vt;
+    varying vec3 wp, norm, tint;
+    uniform float hand;
+    void main(){
+      vt=uv;
+      vec4 world=modelMatrix*vec4(position,1.);
+      wp=world.xyz;
+      norm=normalize((vec4(normalMatrix*normal,0.)*viewMatrix).xyz);
+      tint=color;
+      gl_Position=projectionMatrix*viewMatrix*world;
+      if(hand>.5)gl_Position.z=gl_Position.z*.024-gl_Position.w*.967;
+    }`;
+  const fragmentShader=`
+    varying vec2 vt;
+    varying vec3 wp,norm,tint;
+    uniform vec4 source[7];
+    uniform vec3 shade[7],base,glow,front;
+    uniform vec2 beam;
+    uniform float metallic,alpha,cutoff,basic,hand;
+    uniform sampler2D paper;
+    void main(){
+      vec4 tex=texture2D(paper,vt);
+      if(tex.a*alpha<cutoff)discard;
+      vec3 rgb=tex.rgb*base*tint;
+      vec3 n=normalize(norm)*(gl_FrontFacing?1.:-1.);
+      vec3 v=normalize(cameraPosition-wp);
+      vec3 diff=mix(vec3(.073,.031,.024),vec3(.096,.137,.202),.5+.5*n.y);
+      vec3 spec=vec3(0.);
+      for(int j=0;j<7;++j){
+        vec3 d=source[j].xyz-wp;
+        float r2=max(dot(d,d),.09);
+        vec3 l=d*inversesqrt(r2);
+        float fall=clamp(1.-r2*r2/max(1.,source[j].w),0.,1.);
+        vec3 radiance=shade[j]*(fall*fall/(.091+r2));
+        diff+=max(dot(n,l),0.)*radiance;
+        spec+=pow(max(dot(normalize(l+v),n),0.),26.)*radiance;
+      }
+      vec3 q=cameraPosition-wp-vec3(0.,.125,0.);
+      float reach=max(dot(q,q),.26);
+      vec3 L=q*inversesqrt(reach);
+      float wick=smoothstep(beam.x,1.,dot(-L,front))*beam.y/(reach+.21);
+      diff+=vec3(1.,.616,.315)*max(dot(L,n),0.)*wick;
+      vec3 lit=rgb*(diff*.334)+spec*(.014+.048*metallic)+glow*tex.rgb;
+      lit=mix(lit,rgb,basic);
+      gl_FragColor=vec4(mix(lit,vec3(.006,.011,.017),1.-exp(-.00185*reach)),tex.a*alpha);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`;
+  function surface(mat,hand){
+    if(cache.has(mat))return cache.get(mat);
+    const light=mat.emissive?.clone().multiplyScalar(mat.emissiveIntensity||0)||new T.Color(0);
+    const substitute=new T.ShaderMaterial({vertexShader,fragmentShader,vertexColors:true,
+      uniforms:{base:{value:mat.color||new T.Color(0xffffff)},paper:{value:mat.map||white},
+        alpha:{value:mat.opacity??1},cutoff:{value:mat.alphaTest||0},glow:{value:light},
+        metallic:{value:mat.metalness||0},basic:{value:mat.isMeshBasicMaterial?1:0},hand:{value:hand?1:0},
+        source:{value:points},shade:{value:tints},front:{value:direction},beam:{value:cone}},
+      side:mat.side,transparent:mat.transparent,depthWrite:mat.depthWrite,depthTest:mat.depthTest,blending:mat.blending,
+      polygonOffset:mat.polygonOffset,polygonOffsetFactor:mat.polygonOffsetFactor,polygonOffsetUnits:mat.polygonOffsetUnits});
+    cache.set(mat,substitute);
+    return substitute;
+  }
+  function render(){
+    const changed=[],shadows=renderer.shadowMap.enabled;
+    const core=house.core;
+    direction.subVectors(core.target.position,core.position).normalize();
+    cone.set(Math.cos(core.angle),core.intensity);
+    for(let i=0;i<lamps.length;i++){
+      const l=lamps[i];points[i].set(l.position.x,l.position.y,l.position.z,l.distance**4);
+      tints[i].copy(l.color).multiplyScalar(l.intensity);
+    }
+    try{
+      renderer.shadowMap.enabled=false;
+      scene.traverseVisible(o=>{
+        if(!o.isMesh||o.isSkinnedMesh||Array.isArray(o.material)||!o.material.color)return;
+        changed.push([o,o.material]);o.material=surface(o.material,o.renderOrder===40);
+      });
+      renderer.render(scene,camera);
+    }finally{
+      renderer.shadowMap.enabled=shadows;
+      for(const [o,mat] of changed)o.material=mat;
+    }
+  }
+  return {render,dispose(){for(const m of cache.values())m.dispose();cache.clear();white.dispose();}};
+}
+
