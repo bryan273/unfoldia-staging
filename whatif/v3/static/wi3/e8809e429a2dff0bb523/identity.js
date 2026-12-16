@@ -24,7 +24,8 @@ export function createIdentity(vm) {
       if (stamp!==epoch) return;
       if (!result?.user?.id || token!==account.getToken()) throw Error();
       publish({status:"verified", id:result.user.id, owner:"u:"+result.user.id,
-        name:account.displayName(result.user)});
+        name:account.displayName(result.user),
+        username:String(result.user.username||"").trim().toLowerCase()});
     } catch {
       if (stamp===epoch) publish({status:"unavailable"});
     }

@@ -135,6 +135,7 @@ export function account(host,vm,r,ctx) {
         for(const x of [...(v.ledger||[])].reverse().slice(0,10)){
           const when=new Date(x.time);
           receipts.append(el("li",(x.amount>0?"+":"")+x.amount+" · "+(x.reason==="demo_starter"?"Starter demo coins":
+            x.reason==="stage_qa_grant"?"Staging tester coins":
             ({gala_outfit_tier5:"Evening look",gala_outfit_tier10:"Gilded look",gala_outfit_tier20:"Constellation look"})[x.sku]||"Wardrobe look")
             +" · "+x.after+" left"+(isNaN(when)?"":" · "+when.toLocaleString(document.documentElement.lang||"en"))));
         }
