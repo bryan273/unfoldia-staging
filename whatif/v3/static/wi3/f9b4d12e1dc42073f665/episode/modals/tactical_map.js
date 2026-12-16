@@ -16,6 +16,9 @@ export function TacticalMapOverlay(root, { gameplay: gp, L, image }) {
       briefTitle = el("h3"),
       briefText = el("p"),
       commit = button("", () => selected && done({ picks: deduce ? [...seen] : [selected.id] }), "s03-btn primary");
+    const details = el("div", null, "brief-details");
+    details.setAttribute("aria-live", "polite");
+    details.append(briefTitle, briefText);
     d.dataset.mapId = gp.mapId || "";
     board.classList.add("map");
     commit.disabled = true;
@@ -66,7 +69,7 @@ export function TacticalMapOverlay(root, { gameplay: gp, L, image }) {
       paint(current);
     }
     if (deduce) brief.append(progress);
-    brief.append(briefTitle, briefText, commit);
+    brief.append(details, commit);
     d.append(title, prompt, board, brief);
     let current = L;
     function paint(Lx) {
@@ -80,7 +83,7 @@ export function TacticalMapOverlay(root, { gameplay: gp, L, image }) {
         b.setAttribute("aria-label", Lx.text(item.labelKey));
       }
       briefTitle.textContent = selected ? Lx.text(selected.labelKey) : "";
-      briefText.textContent = selected?.detailKey ? Lx.text(selected.detailKey) : "";
+      briefText.textContent = selected?.detailKey ? Lx.text(selected.detailKey) : Lx.t("Choose a position on the map.");
       briefText.scrollTop = 0;
       briefText.hidden = !briefText.textContent;
       briefTitle.hidden = !selected;

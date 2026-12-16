@@ -57,6 +57,38 @@ export function activeLang(ctx) {
   return s03Lang(ctx?.lang || document.documentElement.lang || "en");
 }
 const htmlLang = (l) => (l === "zh" ? "zh-CN" : l);
+const playerSpeakers = new Set(["mc", "player", "MC", "you"]);
+// Camera cues for the opening only. A narrator may describe a subject without
+// becoming that speaker. Dialogue expressions still come from the script.
+const cup = { shot: "insert", prop: "PROP_S03_01" };
+const grief = { shot: "reaction", actor: "xiao_jingxuan", expression: "vulnerable", pose: "lower" };
+const openingShots = Object.freeze({
+  "ch01.s01.n001": { ...cup, pose: "reveal" },
+  "ch01.s01.n002": { shot: "medium", actor: "xiao_jingxuan", pose: "enter" },
+  "ch01.s01.n004": { shot: "close", pose: "inhale" },
+  "ch01.s01.n005": cup,
+  "ch01.s01.n006": cup,
+  "ch01.s01.n007": cup,
+  "ch01.s01.n008": { shot: "reaction", pose: "lower" },
+  "ch01.s01.n009": { shot: "reaction", pose: "reach" },
+  "ch01.s01.n010": grief,
+  "ch01.s01.n011": grief,
+});
+
+function toolButton(label, fn, cls, path) {
+  const b = btn("", fn, "s03-btn ghost " + cls);
+  b.title = label;
+  b.setAttribute("aria-label", label);
+  const ns = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(ns, "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  const stroke = document.createElementNS(ns, "path");
+  stroke.setAttribute("d", path);
+  icon.append(stroke);
+  b.append(icon, el("span", label));
+  return b;
+}
 
 // Localized lookup bundle passed to every surface and modal.
 export async function localize(lang, extra = {}) {
@@ -140,11 +172,21 @@ export async function mountS03(host, route, ctx) {
     toast = el("output", null, "s03-toast");
   stage.append(bgLayer, spriteLayer);
   stage.setAttribute("aria-hidden", "true");
+  const syncVisibility = () => { stage.dataset.paused = String(document.hidden); };
+  document.addEventListener("visibilitychange", syncVisibility, { signal });
+  syncVisibility();
   toast.setAttribute("aria-live", "polite");
+  const stageBounds = new ResizeObserver(() => {
+    root.style.setProperty("--s03-hud-height", hud.offsetHeight + "px");
+    root.style.setProperty("--s03-reader-height", reader.offsetHeight + parseFloat(getComputedStyle(reader).marginBottom) + "px");
+  });
+  stageBounds.observe(hud);
+  stageBounds.observe(reader);
 
   function dispose() {
     if (signal.aborted) return;
     lifetime.abort();
+    stageBounds.disconnect();
     clearTimeout(toastTimer);
     modal?.close();
     snowFx?.remove();
@@ -372,10 +414,13 @@ export async function mountS03(host, route, ctx) {
   function art(id, explicit) {
     return assetUrl(manifest, id, explicit);
   }
-  function spriteFor(node) {
-    const npc = graph.cast.find((c) => c.id === node.speakerId);
+  function spriteFor(id, expr = "neutral") {
+    if (playerSpeakers.has(id)) {
+      const preset = graph.mcPresets.find((m) => m.id === run.mcId);
+      return preset ? mcArt(graph, manifest, preset) : null;
+    }
+    const npc = graph.cast.find((c) => c.id === id);
     if (!npc) return null;
-    const expr = node.spriteExpression || "neutral";
     const ex = npc.expressions;
     if (ex && !Array.isArray(ex) && typeof ex === "object" && ex[expr])
       return art(ex[expr], /\.(webp|png|jpg)$/i.test(ex[expr]) ? ex[expr] : undefined);
@@ -405,19 +450,18 @@ export async function mountS03(host, route, ctx) {
     const tools = el("nav", null, "s03-tools");
     tools.setAttribute("aria-label", t("Settings"));
     tools.append(
-      btn(t("Bonds"), openBonds, "s03-btn ghost bonds"),
-      btn(t("Gallery"), openGallery, "s03-btn ghost gallery"),
-      btn(t("Log"), log, "s03-btn ghost log"),
+      toolButton(t("Bonds"), openBonds, "bonds", "M12 21 3.5 12.5C-2 6.5 6 .5 12 6.8 18 .5 26 6.5 20.5 12.5Z"),
+      toolButton(t("Gallery"), openGallery, "gallery", "M3 4H21V20H3ZM3 17 9 11 14 16 17 13 21 17M16 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0"),
+      toolButton(t("Log"), log, "log", "M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"),
       muteButton(L, audio, true),
-      btn("Ⅱ", openPause, "s03-btn ghost pause"),
+      toolButton(t("Pause"), openPause, "pause", "M8 5V19M16 5V19"),
     );
-    tools.lastChild.setAttribute("aria-label", t("Pause"));
     hud.append(title, stats, coins, tools);
   }
   function speakerName(node) {
     const id = node.speakerId;
     if (!id || id === "narrator" || id === "narration") return null;
-    if (["mc", "player", "MC", "you"].includes(id)) return L.vars.name;
+    if (playerSpeakers.has(id)) return L.vars.name;
     return L.name(id, graph);
   }
   let lastNodeId = null,
@@ -425,17 +469,31 @@ export async function mountS03(host, route, ctx) {
   function illustration(node) {
     return node.fullScene ? assetUrl(manifest, node.bgId, null, "sceneSrc") : art(node.cgId);
   }
+  function stageSubject(node) {
+    const cue = openingShots[node.nodeId];
+    const actor = cue?.actor || node.speakerId;
+    const expr = cue?.expression || node.spriteExpression || "neutral";
+    const src = cue?.prop ? art(cue.prop) : spriteFor(actor, expr);
+    const shot = cue?.shot || (playerSpeakers.has(actor) ? "close" : "medium");
+    const fallback = expr !== "neutral" ? spriteFor(actor) : null;
+    return { src, shot: src ? shot : "wide", pose: cue?.pose, fallback };
+  }
   function stageFor(cur, fresh) {
     const node = cur.node;
     const featured = node.cgId || node.stageCgId || node.gameplay?.cgId;
-    const bg = illustration(node) || art(featured) || art(node.bgId || cur.scene.defaultBgId);
-    const bgEl = crossfade(bgLayer, bg, { reduced: reduced() });
+    const fullArt = illustration(node) || art(featured);
+    const bg = fullArt || art(node.bgId || cur.scene.defaultBgId);
+    const still = reduced();
+    stage.dataset.still = String(still);
+    const bgEl = crossfade(bgLayer, bg, { reduced: still });
     bgEl.dataset.bgId = node.bgId || cur.scene.defaultBgId || "";
     bgEl.dataset.stageCg = featured || "";
-    const sprite = node.speakerId && graph.cast.some((c) => c.id === node.speakerId) ? spriteFor(node) : null;
-    const sp = crossfade(spriteLayer, sprite, { reduced: reduced() });
+    const subject = fullArt ? { src: null, shot: "wide" } : stageSubject(node);
+    stage.dataset.shot = subject.shot;
+    const sp = crossfade(spriteLayer, subject.src, { reduced: still, fallback: subject.fallback });
     sp.dataset.speaker = node.speakerId || "";
-    spriteLayer.hidden = !node.speakerId || !graph.cast.some((c) => c.id === node.speakerId);
+    sp.dataset.shot = subject.shot;
+    sp.dataset.pose = subject.pose || "";
     const winter = node.bgId === "BG_S03_09" ? "embers" : !!cur.scene.winterExterior;
     if (winter !== lastSnow) {
       snowFx?.remove();
@@ -460,7 +518,7 @@ export async function mountS03(host, route, ctx) {
       next
         .map((id) => map.get(id)?.node)
         .filter(Boolean)
-        .flatMap((n) => [art(n.bgId || map.get(n.nodeId).scene.defaultBgId), illustration(n), spriteFor(n), art(n.gameplay?.mapId), art(n.gameplay?.cgId),
+        .flatMap((n) => [art(n.bgId || map.get(n.nodeId).scene.defaultBgId), illustration(n), stageSubject(n).src, art(n.gameplay?.mapId), art(n.gameplay?.cgId),
           assetUrl(manifest, n.gameplay?.bgId, null, "hotspotSrc")]),
     );
   }
@@ -473,7 +531,8 @@ export async function mountS03(host, route, ctx) {
     reader.dataset.type = node.type;
     const speaker = el("h2", who || t("Narration"), "s03-speaker");
     speaker.id = "s03-speaker";
-    speaker.dataset.kind = who ? (["mc", "player", "MC", "you"].includes(node.speakerId) ? "player" : "npc") : "narration";
+    const playerSpeaking = playerSpeakers.has(node.speakerId);
+    speaker.dataset.kind = playerSpeaking ? "player" : who ? "npc" : "narration";
     const line = node.variant && run.flags[node.variant.flag] ? node.variant.textKey : node.textKey;
     const text = el("p", L.text(line), "s03-text");
     // Reveal narrative consequences after commitment, never in button text.
@@ -493,18 +552,35 @@ export async function mountS03(host, route, ctx) {
       }
     }
     text.id = "s03-line";
-    if (node.speakerId === "mc") {
-      const mc = graph.mcPresets.find((m) => m.id === run.mcId);
-      const src = mc && mcArt(graph, manifest, mc);
+    // Keep stage directions distinct from speech without changing the line or log.
+    const direction = node.type === "dialogue" && text.textContent.match(/^[（(][^）)]+[）)]\s*/);
+    if (direction) {
+      text.replaceChildren(el("span", direction[0], "s03-direction"), text.textContent.slice(direction[0].length));
+    }
+    if (playerSpeaking) {
+      const src = spriteFor(node.speakerId);
       if (src) {
         const portrait = el("img", null, "avatar");
         portrait.src = src;
         portrait.alt = "";
+        portrait.onerror = () => portrait.remove();
         speaker.prepend(portrait);
       }
     }
     const cgSource = illustration(node);
-    if (!cgSource && !cur.choices.length && !cur.gameplay) reader.append(speaker);
+    if (playerSpeaking || (!cgSource && !cur.choices.length && !cur.gameplay)) reader.append(speaker);
+    // Anchor the immediate relationship change to the speaking character. It
+    // remains readable through a reload and never covers the reaction shot.
+    if (openingShots[node.nodeId]?.shot === "reaction" && decision && who) {
+      const choice = s03Lookup(graph).nodes.get(decision.nodeId)?.node.choices.find(c => c.id === decision.choiceId);
+      const changes = choice?.outcomeNodeIds[0] === node.nodeId && choice.relDeltas?.[node.speakerId];
+      if (changes) {
+        const response = el("output", null, "s03-response");
+        for (const [axis, amount] of Object.entries(changes))
+          response.append(el("span", t(axis) + " " + (amount > 0 ? "+" : "") + amount));
+        reader.append(response);
+      }
+    }
     reader.append(text);
     if (cgSource) {
       // The art occupies the stage; only its caption and control live in the reader.
@@ -533,10 +609,12 @@ export async function mountS03(host, route, ctx) {
         reader.append(list);
         return;
       }
-      for (const c of cur.choices) {
+      for (const [index, c] of cur.choices.entries()) {
         const li = el("li");
         const b = btn("", () => choose(c), "s03-choice");
         b.dataset.choiceId = c.id;
+        b.dataset.key = String(index + 1);
+        b.setAttribute("aria-keyshortcuts", b.dataset.key);
         b.append(el("span", L.text(c.labelKey), "label"));
         if (c.coinCost > 0) {
           b.dataset.coin = String(c.coinCost);
@@ -642,6 +720,7 @@ export async function mountS03(host, route, ctx) {
     if (d) say(d);
   }
   async function choose(c) {
+    if (busy) return;
     audio.unlock();
     if (c.coinCost > 0) return confirmCoin(c);
     const result = await send("choose", { id: c.id });
@@ -649,7 +728,7 @@ export async function mountS03(host, route, ctx) {
     sound.sfx("choice");
     paint();
     const d = deltas(result.effects);
-    if (d) say(d);
+    if (d && !reader.querySelector(".s03-response")) say(d);
   }
   function confirmCoin(c) {
     const t = L.t;

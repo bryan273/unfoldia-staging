@@ -35,12 +35,29 @@ export function CgGallery(root, { unlocked, L, cgArt }) {
     function hide() {
       view.hidden = true;
       grid.inert = false;
+      close.inert = false;
       active?.focus();
     }
     function show(id) {
       active = tiles.find((x) => x.li.dataset.cg === id).b;
       grid.inert = true;
-      view.replaceChildren(art(cgArt(id), L.has?.(id + ".name") ? L.text(id + ".name") : id), button("×", hide, "s03-btn ghost"));
+      close.inert = true;
+      const pan = el("div", null, "zoom-pan");
+      const label = L.has?.(id + ".name") ? L.text(id + ".name") : active.getAttribute("aria-label");
+      const picture = art(cgArt(id), label);
+      const zoom = button("+", toggle, "s03-btn ghost magnify");
+      zoom.setAttribute("aria-label", L.t("Zoom"));
+      zoom.setAttribute("aria-pressed", "false");
+      function toggle() {
+        const enlarged = pan.classList.toggle("enlarged");
+        zoom.setAttribute("aria-pressed", String(enlarged));
+        zoom.textContent = enlarged ? "−" : "+";
+        pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+        pan.scrollTop = (pan.scrollHeight - pan.clientHeight) / 2;
+      }
+      picture.onclick = toggle;
+      pan.append(picture);
+      view.replaceChildren(pan, zoom, button("×", hide, "s03-btn ghost"));
       view.hidden = false;
       view.lastChild.setAttribute("aria-label", L.t("Close"));
       view.lastChild.focus();
@@ -50,7 +67,11 @@ export function CgGallery(root, { unlocked, L, cgArt }) {
       title.textContent = Lx.t("Gallery");
       close.textContent = Lx.t("Close");
       count.textContent = Lx.t("{n} of {m} unlocked", { n: tiles.filter((x) => x.open).length, m: CG_IDS.length });
-      for (const x of tiles) x.b.lastChild.textContent = x.open ? "" : Lx.t("Locked");
+      for (const x of tiles) {
+        x.b.lastChild.textContent = x.open ? "" : Lx.t("Locked");
+        x.b.setAttribute("aria-label", "CG " + x.b.querySelector(".no").textContent + " · " +
+          Lx.t(x.open ? "Zoom" : "Locked"));
+      }
     }
     paint(L);
     // The gallery is not a decision, so Escape closes it.
@@ -121,7 +142,7 @@ export function snow(host, { reduced = () => false, embers = false } = {}) {
 }
 
 // Two stacked layers; the incoming one fades in over the outgoing one.
-export function crossfade(host, src, { cls = "layer", reduced = false } = {}) {
+export function crossfade(host, src, { cls = "layer", reduced = false, fallback } = {}) {
   const prev = host.querySelector("." + cls + "[data-live=true]");
   if (prev?.dataset.src === (src || "")) return prev;
   const next = el("div", null, cls);
@@ -133,6 +154,11 @@ export function crossfade(host, src, { cls = "layer", reduced = false } = {}) {
     img.decoding = "async";
     img.src = src;
     img.onerror = () => {
+      if (fallback && fallback !== src && !next.dataset.neutral) {
+        next.dataset.neutral = "true";
+        img.src = fallback;
+        return;
+      }
       img.remove();
       next.dataset.fallback = "true";
     };
