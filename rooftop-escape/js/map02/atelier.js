@@ -40,9 +40,24 @@ export function atelier(T,scene,renderer,quick=false){
     let map;
     const small=quick&&/^surfaces\/[a-z-]+$/.test(name);
     const asset=small?name.replace('surfaces/','surfaces/first/'):name;
-    schedule(new Promise((res,rej)=>{
-      map=keep(tex.load('assets/map02/'+asset+'.webp',res,undefined,()=>rej(Error(name))));
-    }));
+    const path='assets/map02/'+asset+'.webp';
+    const pack=typeof window!=='undefined'&&window.ferryOffice;
+    if(pack&&(small||asset.startsWith('archive/mini/'))){
+      map=keep(new T.Texture());
+      schedule(pack.then(async contents=>{
+        if(dead)return;
+        const image=new T.ImageLoader();
+        const encoded=contents?.[asset];
+        const pixels=encoded
+          ?await image.loadAsync('data:image/webp;base64,'+encoded).catch(()=>image.loadAsync(path))
+          :await image.loadAsync(path);
+        if(!dead){map.image=pixels;map.needsUpdate=true;}
+      }));
+    }else{
+      schedule(new Promise((res,rej)=>{
+        map=keep(tex.load(path,res,undefined,()=>rej(Error(name))));
+      }));
+    }
     if(small)finer.push({map,name});
     if(srgb)map.colorSpace=T.SRGBColorSpace;
     if(repeat)map.wrapS=map.wrapT=T.RepeatWrapping;

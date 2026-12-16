@@ -52,7 +52,15 @@
     for(const name of ['vendor/addons/loaders/GLTFLoader','map02/estate','map02/voyage','map02/words','map02/fittings','map02/atelier']){
       preload('js/'+name+'.js');
     }
-    for(const id of ['lantern','grip','abacus'])preload('assets/map02/props/'+id+'.glb','preload');
+    // One office-only request supplies the low mips and the three visible desk papers.
+    window.ferryOffice=fetch('assets/map02/office-v1.json',{priority:'high'})
+      .then(r=>r.ok?r.json():null).catch(()=>null);
+    for(const id of ['lantern','grip','abacus','latch','scales','drawerbank','cabinet_key','trunk','freight']){
+      preload('assets/map02/props/'+id+'.glb','preload');
+    }
+    for(const name of ['plan','set','listening','passages','display','reel','casebook','hunt','weather','timber',
+      'navigation','inundation','river-night','cast','votives'])preload('js/map02/'+name+'.js');
+    for(const name of ['js/village-grounding.js','js/village-terrain.js','js/v2-assets.js','assets/v2/cinema/film.js'])preload(name);
   }
 }
 if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
