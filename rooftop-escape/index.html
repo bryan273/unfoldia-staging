@@ -31,8 +31,9 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
 <div class="intro">
 <strong data-t="1"></strong>
 <h1></h1>
+<div id="campaignLine"><span></span><i></i><span></span></div>
 <p id="hook"></p>
-<div id="switch"><button></button><button></button></div>
+<div id="switch" role="group"><button></button><button></button></div>
 <div class="action"><a class="cta"></a><small></small></div>
 </div>
 </header>
@@ -42,22 +43,27 @@ if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
 </main>
 <footer>Nightfall: Escape by Unfoldia Lab · <a href="https://unfoldialab.com">unfoldialab.com</a></footer>
 <script type="module">
-import { editions, campaignsCopy } from './js/i18n-extra.js';
+import { editions, campaignsCopy } from './js/anthology.js';
 import { COMING_SOON_CAMPAIGNS } from './js/campaigns.js';
 const $ = s => document.querySelector(s);
 const maps = ['seowon','jiangshi'];
 for(const link of document.querySelectorAll('nav a[href^="#"]')) link.href=location.pathname+location.search+link.hash;
-let selected = 0;
+const q = new URLSearchParams(location.search);
+const toPlay=map=>'./play?map='+map+(q.get('qa')==='1'?'&qa=1&menu=1':'');
+let selected = q.get('map')==='seowon'?0:1;
 function select(i){
   selected = i;
   const lang = document.documentElement.lang;
   const t = editions[lang], c = campaignsCopy[lang];
   $('#hero').dataset.map = maps[i];
   $('#hook').textContent = c[4+i];
+  $('#campaignLine span').textContent='0'+(i+1)+' / '+c[i];
+  $('#campaignLine span:last-child').textContent=t[16+i];
+  $('#switch').setAttribute('aria-label',t[24]);
   document.querySelectorAll('#switch button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  $('.action small').textContent = i ? t[12]+' · '+t[14] : t[11]+' · 15m';
+  $('.action small').textContent = (i ? t[12]+' · '+t[14] : t[11]+' · 15m')+'\n'+t[25];
   $('.action a').textContent = t[6]+' 0'+(i+1);
-  document.querySelectorAll('.cta').forEach(a=>a.setAttribute('href','./play?map='+maps[i]));
+  document.querySelectorAll('.cta').forEach(a=>a.setAttribute('href',toPlay(maps[i])));
 }
 function render(lang){
   document.documentElement.lang = lang;
@@ -70,16 +76,16 @@ function render(lang){
     b.onclick=()=>{render(b.lang);try{localStorage.setItem('zf_lang',b.lang)}catch{}};
   });
   document.querySelectorAll('#switch button').forEach((b,i)=>{
-    b.innerHTML = '0'+(i+1)+' · '+c[i]+'<small>'+t[16+i]+(i?' · <b>'+t[9]+'</b>':'')+'</small>';
+    b.innerHTML = '<span>0'+(i+1)+'</span><div>'+c[i]+'<small>'+c[i+2]+(i?' · <b>'+t[9]+'</b>':'')+'</small></div>';
     b.onclick=()=>select(i);
   });
   select(selected);
   $('.grid').innerHTML = maps.map((map,i)=>`
-    <article class="${map}">
+    <article class="${map}"><div class="cover" aria-hidden="true"></div>
       <strong>0${i+1} / ${i?t[9]+' · ':''}${t[8]} · ${t[11+i]}</strong>
       <h3>${c[i]}</h3><small>${c[i+2]} · ${t[16+i]}</small>
       <p>${c[i+6]}</p><div class="tags">${c[i+8]}</div>
-      <a href="./play?map=${map}">${t[15]} ↗</a>
+      <a href="${toPlay(map)}">${t[15]} ↗</a>
     </article>`).join('')+COMING_SOON_CAMPAIGNS.map((item,i)=>`
     <article class="locked">
       <strong>0${i+3} / ${t[10]}</strong>
@@ -87,7 +93,7 @@ function render(lang){
       <small>${c[10+i]} · ${t[[12,13,11][i]]}</small>
       <p>${item.hook[lang]}</p>
     </article>`).join('');
-  $('#coop').innerHTML = [13,15,17].map((j,i)=>`<article><strong>0${i+1}</strong><h3>${c[j]}</h3><p>${c[j+1]}</p></article>`).join('');
+  $('#coop').innerHTML = [13,15,17].map((j,i)=>`<article><div class="still"></div><strong>0${i+1}</strong><h3>${c[j]}</h3><p>${c[j+1]}</p></article>`).join('');
 }
 let lang=navigator.language.split('-')[0];
 try{lang=localStorage.getItem('zf_lang')||localStorage.getItem('suite-lang')||lang}catch{}

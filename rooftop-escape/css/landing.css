@@ -1,4 +1,4 @@
-:root{--roof:url(../assets/v2/webtoon/ch_f7_rooftop.jpg);--moon:url(../assets/promo/campaign_jiangshi.jpg);--red:#f14840;--edge:#ffffff30;color:#f7efe3;background:#090a0d;font:16px Arial,sans-serif}
+:root{--roof:url(../assets/v2/webtoon/ch_f7_rooftop.jpg);--moon:url(../assets/promo/sixth-night.webp);--red:#f14840;--edge:#ffffff30;color:#f7efe3;background:#090a0d;font:16px Arial,sans-serif}
 *{box-sizing:border-box}
 body,h1,h2,h3{margin:0}
 a,button,strong,small,.tags{text-transform:uppercase;letter-spacing:.08em;font:bold 12px Arial;letter-spacing:.08em}
@@ -74,3 +74,76 @@ nav .cta{padding:10px;font-size:10px}
 .locked:nth-child(4){background:linear-gradient(150deg,#352421,#110f11)}
 .locked:nth-child(5){background:linear-gradient(150deg,#283240,#10131b)}
 :lang(vi) h2,:lang(vi) h3,:lang(zh) h2,:lang(zh) h3{font-family:Arial,sans-serif;font-weight:900;line-height:1.15}
+
+/* Two watches, one title treatment. Keep the subject on the right at medium widths. */
+header{min-height:100svh;background:linear-gradient(90deg,#040609ed,#05060984 38%,transparent 71%),linear-gradient(0deg,#05070cce,transparent 32%,transparent 80%,#03060bbb),var(--art) center/cover}
+header[data-map=jiangshi]{--red:#ea493e;background-position:72% center}
+nav{min-height:68px;height:9.2vh;border-color:#ffe1aa24}
+.brand{letter-spacing:.075em;font-stretch:condensed}
+nav .cta{background:#0c1218a3;border:1px solid #e3c3988a;padding:12px 19px}
+#languages button{color:#d5d0c8}
+#languages [aria-pressed=true]{color:#ffefd6;background:none;box-shadow:inset 0 -1px #e4b571}
+header strong{color:#e5b980;letter-spacing:.23em;font-size:11px;line-height:1.5}
+.intro{margin:auto 7.3%;padding:24px 0}
+h1{font-size:clamp(72px,min(15.4vh,11.1vw),156px);margin:2.2vh 0 3.3vh;letter-spacing:.008em}
+h1 span{color:var(--red);text-shadow:0 3px 19px #39060388}
+#campaignLine{display:flex;align-items:center;gap:12px;font:bold 11px/1.5 Arial,sans-serif;text-transform:uppercase;color:#e2bf87;letter-spacing:.165em}
+#campaignLine i{width:32px;height:1px;background:#d0bb8b7a}
+#campaignLine span:last-child{color:#b5b8b8}
+#hook{max-width:30em;margin:.6vh 0 3.7vh;font:clamp(17px,min(3.25vh,2vw),32px)/1.38 Georgia,'SimSun',serif;color:#ffeed9;letter-spacing:.012em;text-wrap:balance;text-shadow:0 2px 5px black}
+#switch{gap:9px}
+#switch button{display:flex;align-items:center;gap:15px;background:linear-gradient(104deg,#090e12ee,#15171ab0);border:1px solid #efe3d735;padding:14px 18px 14px 14px;border-radius:1px;min-width:224px;color:#ded9cf;text-transform:none;letter-spacing:.025em;font-size:15px}
+#switch button span{font:24px/1 Georgia,serif;color:#999794}
+#switch button small{font:10px/1.3 Arial,sans-serif;letter-spacing:.09em;color:#babbba}
+#switch button[aria-pressed=true]{color:#fff4e7;background:linear-gradient(95deg,#421815d9,#1c0d0ce3);border-color:#e37556c2;box-shadow:inset 2px 0 #eb4d38}
+#switch button:hover{border-color:#f0b28c}
+#switch button[aria-pressed=true] span{color:#efb786}
+#switch button[aria-pressed=true] small{color:#f2d7bf}
+#switch b{color:#fa9f7b}
+.action{gap:20px;margin-top:2.25vh}
+.action small{white-space:pre-line;font-size:11px;line-height:1.68;color:#dbd0c4}
+.action .cta{border-radius:1px;background:#bc2c25;padding:17px 24px;box-shadow:0 10px 32px #3103056b}
+.action .cta:hover{background:#d23f30}
+a:focus-visible,button:focus-visible{outline:2px solid #efbd78;outline-offset:3px}
+main{background:linear-gradient(#07080c,#101419 50%,#080b0f)}
+article{overflow:hidden;position:relative;isolation:isolate;background:#11151a}
+.grid article .cover{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070909 3%,#07090cee 23%,#04081225 69%,#040612a0),var(--art) center 30%/cover;transition:transform .84s ease-out}
+article:hover .cover{transform:scale(1.028)}
+article h3{font-size:clamp(27px,4.1vh,48px)}
+article strong{color:#ffe1ab}
+article a{color:#fff7f1}
+article a:after{content:'';position:absolute;inset:0}
+.grid .locked{background:linear-gradient(147deg,#161a20,#0c1015);border-color:#dcb4922b}
+#coop article{padding:18px 22px 22px;border:0;border-left:1px solid #f0d0a144;background:none}
+#coop article strong{color:#dcb484}
+#coop .still{width:100%;aspect-ratio:2.3;background:var(--image) center/cover;margin-bottom:21px}
+#coop article:nth-child(1){--image:url(../assets/promo/corridor_v3.jpg)}
+#coop article:nth-child(2){--image:url(../assets/map02/film/workshop.jpg)}
+#coop article:nth-child(3){--image:url(../assets/map02/film/flood.jpg)}
+@media(prefers-reduced-motion:reduce){article:hover .cover{transform:none}}
+@media(max-width:978px){
+ nav{gap:13px;padding-inline:3.8%}
+ nav>a[data-t]:not(.cta){display:none}
+ .intro{margin-inline:5%}
+ #hook{max-width:26em}
+ #switch button{min-width:0;padding:12px;gap:9px}
+}
+@media(max-width:640px){
+ header{background:linear-gradient(0deg,#04060aff 2%,#06090ef4 26%,#07080b5e 65%,#080a0fc7),var(--art) 70% center/cover}
+ header[data-map=jiangshi]{background-position:77% 25%}
+ .intro{padding:60px 0 28px;margin-top:auto;margin-bottom:0}
+ .intro h1{font-size:17vw;line-height:1.03}
+ .intro:lang(zh) h1,.intro:lang(vi) h1{font-size:10vw}
+ .intro strong,#campaignLine{font-size:10px;letter-spacing:.12em}
+ #campaignLine{gap:8px;flex-wrap:wrap}
+ #campaignLine i{width:12px}
+ #switch button{padding:11px 9px;font-size:13px;display:block}
+ #switch button span{font-size:15px;display:block;margin-bottom:5px}
+ .action{gap:12px;align-items:center}
+ .action .cta{font-size:12px;padding:15px}
+ .action small{font-size:10px}
+ .action a:after{margin-left:8px}
+ #languages button{padding-inline:5px}
+ .brand{font-size:16px}
+}
+

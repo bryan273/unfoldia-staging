@@ -8,7 +8,7 @@ export const CAMPAIGNS = {
   jiangshi: {
     id: 'jiangshi', number: 2, title: 'The Sixth Passenger · 纸轿渡 · 第六位渡客',
     setting: 'Western Hunan · 1934', difficulty: 'hard', topology: 'ferry-house',
-    saveVersion: 3, destination: 'River gate', victoryMode: 'boarding',
+    saveVersion: 6, destination: 'River gate', victoryMode: 'boarding',
     weapons: [], tools: ['lantern'], customBuilderHook: true,
   },
 };

@@ -144,8 +144,8 @@ export const V2 = {
     if (!IS_BROWSER || !ctx || this._sfxLoading || this._sfxReady) return;
     this._sfxLoading = true;
     const groups = {
-      tile: ['step_tile_01.wav', 'step_tile_02.wav', 'step_tile_03.wav'],
-      metal: ['step_metal_01.wav', 'step_metal_02.wav', 'step_metal_03.wav'],
+      tile: ['step_tile_01.flac', 'step_tile_02.flac', 'step_tile_03.flac'],
+      metal: ['step_metal_01.flac', 'step_metal_02.flac', 'step_metal_03.flac'],
     };
     this._decodedSteps ??= new Set();
     try {
@@ -235,7 +235,7 @@ export const V2 = {
     await Promise.all(mingSounds.map(async name => {
       if (buffers[name]) return;
       try {
-        const response = await fetch(mingRoot+'sfx/'+name+'.wav');
+        const response = await fetch(mingRoot+'sfx/'+name+'.flac');
         if (response.ok) buffers[name] = await ctx.decodeAudioData(await response.arrayBuffer());
       } catch {} // Keep the synthesized cue until the next retry.
     }));
