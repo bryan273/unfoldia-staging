@@ -8,13 +8,14 @@ const num = (v, d) => (!Number.isFinite(v) ? d : v <= 1 ? v * 100 : v);
 
 export function TacticalMapOverlay(root, { gameplay: gp, L, image }) {
   return openModal(root, { kind: "tactical-map", label: L.text(gp.titleKey) }, (d, done) => {
+    const deduce = gp.selectionMode === "deduction";
     const title = el("h2"),
       prompt = el("p", null, "prompt"),
       board = art(image, ""),
       brief = el("aside", null, "brief"),
       briefTitle = el("h3"),
       briefText = el("p"),
-      commit = button("", () => selected && done({ picks: [selected.id] }), "s03-btn primary");
+      commit = button("", () => selected && done({ picks: deduce ? [...seen] : [selected.id] }), "s03-btn primary");
     d.dataset.mapId = gp.mapId || "";
     board.classList.add("map");
     commit.disabled = true;
@@ -39,9 +40,12 @@ export function TacticalMapOverlay(root, { gameplay: gp, L, image }) {
     }
     board.append(svg);
     let selected = null;
+    const seen = new Set();
+    const progress = el("output", null, "progress");
     const pins = items.map((item, i) => {
       const b = button("", () => select(item), "pin");
       b.dataset.item = item.id;
+      b.disabled = deduce && i === items.length - 1;
       b.style.left = pct(pts[i][0]);
       b.style.top = pct(pts[i][1]);
       b.setAttribute("aria-pressed", "false");
@@ -53,15 +57,22 @@ export function TacticalMapOverlay(root, { gameplay: gp, L, image }) {
       selected = item;
       for (const [b, x] of pins) b.setAttribute("aria-pressed", String(x === item));
       for (const l of lines) l.dataset.active = String(l.dataset.to === item.id);
-      commit.disabled = false;
+      if (deduce) {
+        seen.add(item.id);
+        pins.find(([, x]) => x === item)[0].dataset.seen = "true";
+        pins.at(-1)[0].disabled = seen.size < items.length - 1;
+      }
+      commit.disabled = deduce && item !== items.at(-1);
       paint(current);
     }
+    if (deduce) brief.append(progress);
     brief.append(briefTitle, briefText, commit);
     d.append(title, prompt, board, brief);
     let current = L;
     function paint(Lx) {
       current = Lx;
       title.textContent = Lx.text(gp.titleKey);
+      if (deduce) progress.textContent = Lx.t("Relics", { n: Math.min(seen.size, items.length - 1) });
       prompt.textContent = gp.promptKey ? Lx.text(gp.promptKey) : Lx.t("Choose a position on the map.");
       d.setAttribute("aria-label", title.textContent);
       for (const [b, item] of pins) {
@@ -69,8 +80,11 @@ export function TacticalMapOverlay(root, { gameplay: gp, L, image }) {
         b.setAttribute("aria-label", Lx.text(item.labelKey));
       }
       briefTitle.textContent = selected ? Lx.text(selected.labelKey) : "";
-      briefText.textContent = selected?.detailKey ? Lx.text(selected.detailKey) : prompt.textContent;
-      commit.textContent = Lx.t("Commit route");
+      briefText.textContent = selected?.detailKey ? Lx.text(selected.detailKey) : "";
+      briefText.scrollTop = 0;
+      briefText.hidden = !briefText.textContent;
+      briefTitle.hidden = !selected;
+      commit.textContent = deduce ? Lx.text("ui.confirm") : Lx.t("Commit route");
     }
     paint(L);
     return { paint };

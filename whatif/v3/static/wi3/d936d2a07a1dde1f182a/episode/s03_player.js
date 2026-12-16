@@ -13,11 +13,15 @@ import {
   textOf,
   assetUrl,
 } from "../catalogue/stories/story03_loader.js";
-import { s03Current, s03Lookup } from "./s03_engine.js";
+import { s03Current, s03History, s03Lookup, s03Test } from "./s03_engine.js";
 import { s03Allowance, s03Economy } from "./commands.js";
 import { s03Bonds } from "./journal.js";
 import { s03t, LANG_SHORT, LANG_NAMES, npcFallback } from "./s03_copy.js";
 import { sound } from "./audio.js";
+import { storySound, effectFor } from "./s03_audio.js";
+import {
+  confirmRestart, takeCasting, muteButton, storyLog, palaceMap, zoomArt, grandRoutes, finale,
+} from "./s03_surfaces.js";
 import { ensureCss } from "./modals/base.js";
 import { TimedHotspotModal } from "./modals/timed_hotspot.js";
 import { TacticalMapOverlay } from "./modals/tactical_map.js";
@@ -38,16 +42,15 @@ function btn(text, fn, cls = "s03-btn") {
 }
 let sheetCss;
 export function s03Css() {
-  ensureCss();
-  sheetCss ??= new Promise((ok) => {
-    const href = new URL("./s03.css", import.meta.url).href;
+  sheetCss ??= Promise.all([ensureCss(), ...["s03.css", "s03_polish.css"].map((name) => new Promise((ok) => {
+    const href = new URL(name, import.meta.url).href;
     if (document.querySelector('link[href="' + href + '"]')) return ok();
     const link = el("link");
     link.rel = "stylesheet";
     link.href = href;
     link.onload = link.onerror = () => ok();
     document.head.append(link);
-  });
+  }))]);
   return sheetCss;
 }
 export function activeLang(ctx) {
@@ -70,7 +73,8 @@ export async function localize(lang, extra = {}) {
     has: (key) => !!key && (typeof locale[key] === "string" || typeof en?.[key] === "string"),
     name(npcId, graph) {
       const npc = graph?.cast.find((c) => c.id === npcId);
-      return npc && L.has(npc.nameKey) ? L.text(npc.nameKey) : npcFallback(npcId, lang);
+      const key = npc?.nameKey || (npc ? `${npcId}.name` : `speaker.${npcId}.name`);
+      return L.has(key) ? L.text(key) : npcFallback(npcId, lang).replaceAll("_", " ");
     },
   };
   return L;
@@ -105,6 +109,8 @@ export async function mountS03(host, route, ctx) {
   const lifetime = new AbortController(),
     { signal } = lifetime;
   const store = ctx.store;
+  const audio = storySound(signal);
+  let recasting = false;
   const reduced = () => ctx.reduced?.() || matchMedia("(prefers-reduced-motion: reduce)").matches;
   let lang = activeLang(ctx);
   const root = el("section", null, "wi3 s03-episode");
@@ -119,6 +125,7 @@ export async function mountS03(host, route, ctx) {
   Object.defineProperty(root, "__s03", {
     value: Object.freeze({
       get run() { return run; },
+      get history() { return run ? s03History(run) : []; },
       get view() { return view; },
       get lang() { return lang; },
       get graph() { return graph; },
@@ -141,13 +148,14 @@ export async function mountS03(host, route, ctx) {
     clearTimeout(toastTimer);
     modal?.close();
     snowFx?.remove();
-    sound.stop();
+    root.removeAttribute("data-mood");
     root.remove();
   }
   ctx.signal?.addEventListener("abort", dispose, { once: true });
   const exit = () => ctx.navigate("#/dreamlife/story/" + STORY_ID);
 
   function say(text, kind = "info") {
+    root.style.setProperty("--s03-hud-height", hud.offsetHeight + "px");
     toast.textContent = text;
     toast.dataset.kind = kind;
     toast.hidden = false;
@@ -180,7 +188,7 @@ export async function mountS03(host, route, ctx) {
       run = view?.s03?.runs?.[STORY_ID] || null;
       L = await localize(lang, { vars: varsFor(run) });
       if (signal.aborted) return;
-      sound.setGenre("historical");
+      recasting = takeCasting(run);
       paint();
     } catch (e) {
       if (!signal.aborted) unavailable(e?.code === "contract" ? e.message : "");
@@ -200,7 +208,17 @@ export async function mountS03(host, route, ctx) {
       const result = await store.s03(graph, action, value);
       if (signal.aborted) return result;
       if (result?.ok) {
-        await refreshView();
+        // The committed checkpoint already contains the next line. Avoid a
+        // second read of the entire save journal on every tap. Re-read at
+        // chapter boundaries, wallet/collection changes and other-tab edits.
+        const next = result.checkpoint;
+        if (action === "advance" && next?.status === "active" &&
+            view.revision + 1 === result.revision && next.cgs.length === run.cgs.length) {
+          run = next;
+          const runs = { ...view.s03.runs, [STORY_ID]: run };
+          view = { ...view, revision: result.revision, cursor: result.revision,
+            balance: result.balance, s03: { ...view.s03, runs } };
+        } else await refreshView();
         L.vars = varsFor(run);
       }
       return result;
@@ -226,13 +244,21 @@ export async function mountS03(host, route, ctx) {
     toast.hidden = true;
     paint({ keepModal: true });
     modal?.relang(L);
-    if (store?.s03 && run) store.s03(graph, "setLang", { lang }).catch?.(() => {});
+    const header = modal?.dialog.querySelector(".s03-modal-head");
+    if (header) header.replaceWith(modalHeader(s03Current(graph, run).gameplay.modalType));
+    if (store?.s03 && run) {
+      const previous = run;
+      const saved = await store.s03(graph, "setLang", { lang: next });
+      if (saved?.checkpoint && !signal.aborted && lang === next && run === previous)
+        run = saved.checkpoint;
+    }
   }
   function chooseLang(l) {
-    relang(l);
+    const changed = relang(l);
     // Persists through the app profile (localStorage). The router sees an
     // unchanged route and forwards the new language back here, not a remount.
     try { ctx.setLang?.(l); } catch {}
+    return changed;
   }
 
   // ---------------- MC Starter Selection ----------------
@@ -247,6 +273,8 @@ export async function mountS03(host, route, ctx) {
     h.id = "s03-select-title";
     const lead = el("p", t("Choose your look. The six court figures keep their own routes."), "lead");
     const groups = el("div", null, "s03-mc-groups");
+    const description = el("p", null, "s03-profile");
+    description.setAttribute("aria-live", "polite");
     for (const gender of ["female", "male"]) {
       const fs = el("fieldset", null, "s03-mc-group");
       fs.dataset.gender = gender;
@@ -256,8 +284,11 @@ export async function mountS03(host, route, ctx) {
       list.setAttribute("aria-label", t(gender === "female" ? "Female" : "Male"));
       for (const mc of graph.mcPresets.filter((m) => m.gender === gender)) {
         const label = L.has(mc.nameKey) ? L.text(mc.nameKey) : mc.id;
+        const bio = mc.descKey && L.has(mc.descKey) ? L.text(mc.descKey) : "";
+        if (selectedMc === mc.id) description.textContent = bio;
         const card = btn("", () => {
           selectedMc = mc.id;
+          description.textContent = bio;
           for (const c of groups.querySelectorAll(".s03-mc"))
             c.setAttribute("aria-checked", String(c.dataset.mc === mc.id));
           begin.disabled = false;
@@ -284,7 +315,6 @@ export async function mountS03(host, route, ctx) {
           fig.append(mono, el("small", t("Portrait coming soon"), "soon"));
         }
         card.append(fig, el("strong", label));
-        if (mc.descKey && L.has(mc.descKey)) card.append(el("small", L.text(mc.descKey), "desc"));
         card.setAttribute("aria-label", label);
         list.append(card);
       }
@@ -306,9 +336,10 @@ export async function mountS03(host, route, ctx) {
         note.textContent = t("Choose a look to begin.");
         return;
       }
-      const result = await send("begin", { mcId: selectedMc, name: typedName.trim(), lang });
+      const result = await send(recasting ? "restart" : "begin", { mcId: selectedMc, name: typedName.trim(), lang });
       if (!result?.ok) return failure(result);
-      sound.unlock();
+      recasting = false;
+      audio.unlock();
       paint();
     }, "s03-btn primary begin");
     begin.disabled = !selectedMc;
@@ -317,11 +348,16 @@ export async function mountS03(host, route, ctx) {
       h,
       lead,
       groups,
+      description,
       nameLabel,
       allowanceLine(),
       note,
       begin,
-      btn(t("Back"), exit, "s03-btn ghost"),
+      btn(t("Back"), () => {
+        if (!recasting) return exit();
+        recasting = false;
+        paint();
+      }, "s03-btn ghost"),
     );
     root.replaceChildren(box, toast);
   }
@@ -371,6 +407,8 @@ export async function mountS03(host, route, ctx) {
     tools.append(
       btn(t("Bonds"), openBonds, "s03-btn ghost bonds"),
       btn(t("Gallery"), openGallery, "s03-btn ghost gallery"),
+      btn(t("Log"), log, "s03-btn ghost log"),
+      muteButton(L, audio, true),
       btn("Ⅱ", openPause, "s03-btn ghost pause"),
     );
     tools.lastChild.setAttribute("aria-label", t("Pause"));
@@ -384,22 +422,30 @@ export async function mountS03(host, route, ctx) {
   }
   let lastNodeId = null,
     lastSnow = null;
+  function illustration(node) {
+    return node.fullScene ? assetUrl(manifest, node.bgId, null, "sceneSrc") : art(node.cgId);
+  }
   function stageFor(cur, fresh) {
     const node = cur.node;
-    const bg = art(node.bgId || cur.scene.defaultBgId);
+    const featured = node.cgId || node.stageCgId || node.gameplay?.cgId;
+    const bg = illustration(node) || art(featured) || art(node.bgId || cur.scene.defaultBgId);
     const bgEl = crossfade(bgLayer, bg, { reduced: reduced() });
     bgEl.dataset.bgId = node.bgId || cur.scene.defaultBgId || "";
+    bgEl.dataset.stageCg = featured || "";
     const sprite = node.speakerId && graph.cast.some((c) => c.id === node.speakerId) ? spriteFor(node) : null;
     const sp = crossfade(spriteLayer, sprite, { reduced: reduced() });
     sp.dataset.speaker = node.speakerId || "";
     spriteLayer.hidden = !node.speakerId || !graph.cast.some((c) => c.id === node.speakerId);
-    const winter = !!cur.scene.winterExterior;
+    const winter = node.bgId === "BG_S03_09" ? "embers" : !!cur.scene.winterExterior;
     if (winter !== lastSnow) {
       snowFx?.remove();
-      snowFx = winter ? snow(stage, { reduced }) : null;
+      snowFx = winter ? snow(stage, { reduced, embers: winter === "embers" }) : null;
       lastSnow = winter;
     }
     root.dataset.winter = String(winter);
+    audio.scene(node.bgmId, fresh ? node.sfxId : null);
+    root.dataset.mood = audio.mood;
+    root.dataset.effect = node.sfxId ? effectFor(node.sfxId) : "";
     if (fresh && isDramatic(node.sfxId)) {
       shake(root, { reduced: reduced() });
       flash(stage, { reduced: reduced() });
@@ -414,31 +460,64 @@ export async function mountS03(host, route, ctx) {
       next
         .map((id) => map.get(id)?.node)
         .filter(Boolean)
-        .flatMap((n) => [art(n.bgId || map.get(n.nodeId).scene.defaultBgId), n.cgId && art(n.cgId)]),
+        .flatMap((n) => [art(n.bgId || map.get(n.nodeId).scene.defaultBgId), illustration(n), spriteFor(n), art(n.gameplay?.mapId), art(n.gameplay?.cgId),
+          assetUrl(manifest, n.gameplay?.bgId, null, "hotspotSrc")]),
     );
   }
   function reading(cur) {
     const t = L.t;
     const node = cur.node;
     reader.replaceChildren();
+    reader.scrollTop = 0;
     const who = speakerName(node);
+    reader.dataset.type = node.type;
     const speaker = el("h2", who || t("Narration"), "s03-speaker");
+    speaker.id = "s03-speaker";
     speaker.dataset.kind = who ? (["mc", "player", "MC", "you"].includes(node.speakerId) ? "player" : "npc") : "narration";
-    const text = el("p", L.text(node.textKey), "s03-text");
-    text.id = "s03-line";
-    reader.append(speaker, text);
-    if (node.cgId) {
-      const cg = el("figure", null, "s03-cg");
-      cg.dataset.cg = node.cgId;
-      const src = art(node.cgId);
-      if (src) {
-        const img = el("img");
-        img.alt = "";
-        img.src = src;
-        img.onerror = () => cg.remove();
-        cg.append(img);
-        reader.prepend(cg);
+    const line = node.variant && run.flags[node.variant.flag] ? node.variant.textKey : node.textKey;
+    const text = el("p", L.text(line), "s03-text");
+    // Reveal narrative consequences after commitment, never in button text.
+    // If the player already inspected this exact free path, show it only once.
+    const decision = run.decisions.at(-1);
+    if (decision && node.type !== "cg") {
+      const map = s03Lookup(graph).nodes;
+      const offer = map.get(decision.nodeId)?.node.choices.find((c) => c.id === decision.choiceId);
+      if (offer?.resultKey && offer.outcomeNodeIds.find((id) => {
+        const beat = map.get(id)?.node;
+        return beat && !beat.cgId && s03Test(beat.conditions, run);
+      }) === node.nodeId) {
+        const gp = cur.scene.nodes.find((n) => n.gameplay)?.gameplay;
+        const previewed = gp?.items.find((item) => item.detailKey === offer.resultKey);
+        if (!previewed || !run.gameplay[gp.id]?.picks.includes(previewed.id))
+          reader.append(el("p", L.text(offer.resultKey), "s03-bonus"));
       }
+    }
+    text.id = "s03-line";
+    if (node.speakerId === "mc") {
+      const mc = graph.mcPresets.find((m) => m.id === run.mcId);
+      const src = mc && mcArt(graph, manifest, mc);
+      if (src) {
+        const portrait = el("img", null, "avatar");
+        portrait.src = src;
+        portrait.alt = "";
+        speaker.prepend(portrait);
+      }
+    }
+    const cgSource = illustration(node);
+    if (!cgSource && !cur.choices.length && !cur.gameplay) reader.append(speaker);
+    reader.append(text);
+    if (cgSource) {
+      // The art occupies the stage; only its caption and control live in the reader.
+      if (node.fullScene) reader.dataset.type = "cg";
+      const cg = btn("", () => zoomArt(root, L, () => cgSource, node.cgId || node.bgId), "s03-cg");
+      if (node.fullScene) cg.dataset.scene = node.bgId;
+      else cg.dataset.cg = node.cgId;
+      cg.setAttribute("aria-label", t("Zoom"));
+      const img = el("img");
+      img.src = cgSource;
+      img.alt = L.text(node.textKey);
+      cg.append(img);
+      root.insertBefore(cg, reader);
     }
     if (cur.gameplay) {
       reader.append(
@@ -448,6 +527,12 @@ export async function mountS03(host, route, ctx) {
     }
     if (cur.choices.length) {
       const list = el("ul", null, "s03-choices");
+      if (node.type === "split" && graph.routeSplits?.ch22?.length) {
+        const mc = graph.mcPresets.find(m => m.id === run.mcId);
+        grandRoutes(list, cur.choices, { L, graph, run, art, mc: mcArt(graph, manifest, mc), choose });
+        reader.append(list);
+        return;
+      }
       for (const c of cur.choices) {
         const li = el("li");
         const b = btn("", () => choose(c), "s03-choice");
@@ -457,7 +542,7 @@ export async function mountS03(host, route, ctx) {
           b.dataset.coin = String(c.coinCost);
           const badge = el("span", null, "coin");
           badge.append(el("strong", t("{n} coins", { n: c.coinCost })));
-          if (c.unlockCgId) badge.append(el("small", t("Unlocks {cg}", { cg: c.unlockCgId })));
+          if (c.unlockCgId) badge.append(el("small", c.resultKey ? t("Scene art") : t("Unlocks {cg}", { cg: c.unlockCgId })));
           b.append(badge);
         } else b.dataset.free = "true";
         li.append(b);
@@ -471,16 +556,12 @@ export async function mountS03(host, route, ctx) {
   function chapterEnd() {
     const t = L.t;
     root.dataset.state = run.status;
+    reader.dataset.type = run.status;
     reader.replaceChildren();
+    reader.scrollTop = 0;
     const box = el("div", null, "s03-chapter-end");
     if (run.status === "completed") {
-      box.append(
-        el("h2", t("The end")),
-        el("p", t("Route locked", { route: t(run.routeLock || "") }), "route"),
-        btn(t("Gallery"), openGallery, "s03-btn"),
-        btn(t("Play again"), restart, "s03-btn primary"),
-        btn(t("Exit"), exit, "s03-btn ghost"),
-      );
+      finale(box, { L, graph, run, art, gallery: openGallery, restart, exit, unlocked: view.s03.cgs || run.cgs });
       reader.append(box);
       return;
     }
@@ -507,7 +588,8 @@ export async function mountS03(host, route, ctx) {
   }
   function paint({ keepModal = false } = {}) {
     if (signal.aborted) return;
-    if (!run) return selector();
+    if (!run || recasting) return selector();
+    root.querySelector(":scope > .s03-cg")?.remove();
     if (!keepModal && modal) {
       modal.close();
       modal = null;
@@ -519,7 +601,12 @@ export async function mountS03(host, route, ctx) {
     root.dataset.sceneId = run.sceneId;
     root.dataset.routeLock = run.routeLock || "";
     if (root.firstChild !== stage) root.replaceChildren(stage, hud, reader, toast);
+    root.style.setProperty("--s03-hud-height", hud.offsetHeight + "px");
     const fresh = lastNodeId !== run.nodeId;
+    if (fresh) {
+      toast.hidden = true;
+      root.dataset.cg = String(!!illustration(cur.node));
+    }
     lastNodeId = run.nodeId;
     stageFor(cur, fresh);
     if (run.status !== "active") return chapterEnd();
@@ -546,7 +633,7 @@ export async function mountS03(host, route, ctx) {
       : t("Could not save"), "warn");
   }
   async function advance() {
-    sound.unlock();
+    audio.unlock();
     const result = await send("advance");
     if (!result.ok) return failure(result);
     sound.sfx("page");
@@ -555,7 +642,7 @@ export async function mountS03(host, route, ctx) {
     if (d) say(d);
   }
   async function choose(c) {
-    sound.unlock();
+    audio.unlock();
     if (c.coinCost > 0) return confirmCoin(c);
     const result = await send("choose", { id: c.id });
     if (!result.ok) return failure(result);
@@ -583,8 +670,10 @@ export async function mountS03(host, route, ctx) {
     d.append(
       el("h2", t("Confirm coin choice")),
       el("p", L.text(c.labelKey), "label"),
-      el("p", t("Spend {n} coins on this choice? Balance after: {after}.", { n: c.coinCost, after: balance - c.coinCost })),
-      ...(c.unlockCgId ? [el("p", t("Unlocks {cg}", { cg: c.unlockCgId }), "cg")] : []),
+      el("p", enough
+        ? t("Spend {n} coins on this choice? Balance after: {after}.", { n: c.coinCost, after: balance - c.coinCost })
+        : t("Balance {n}", { n: balance })),
+      ...(c.unlockCgId ? [el("p", c.resultKey ? t("Scene art") : t("Unlocks {cg}", { cg: c.unlockCgId }), "cg")] : []),
       ...(enough ? [] : [el("p", t("Not enough coins."), "warn")]),
       el("small", t("The free paths stay open and lead to a full ending.")),
       el("small", t("Demo coins stay on this device.")),
@@ -598,29 +687,46 @@ export async function mountS03(host, route, ctx) {
   async function nextChapter(useCoins) {
     const result = await send("nextChapter", useCoins ? { useCoins: true } : {});
     if (!result.ok) return failure(result);
-    if (result.opened === "coins") say(L.t("Receipt saved", { n: s03Economy.chapterCoins }));
     lastNodeId = null;
     paint();
+    if (result.opened === "coins") say(L.t("Receipt saved", { n: s03Economy.chapterCoins }));
     const d = deltas(result.effects);
     if (d) say(d);
   }
-  async function restart() {
-    const result = await send("restart", { mcId: run.mcId, name: run.name, lang });
-    if (!result.ok) return failure(result);
-    paint();
+  function restart() {
+    confirmRestart(root, L, run, () => {
+      recasting = takeCasting(run);
+      selectedMc = null;
+      typedName = "";
+      lastNodeId = null;
+      toast.hidden = true;
+      selector();
+    });
+  }
+  const log = () => storyLog(root, L, graph, run, speakerName);
+  const overview = () => palaceMap(root, L, art, s03Current(graph, run));
+  function modalHeader(kind) {
+    const header = el("div", null, "s03-modal-head");
+    if (kind === "evidence_board" || kind === "tactical_map") {
+      header.append(btn(L.t("Log"), log, "s03-btn ghost log"));
+    }
+    header.append(langSwitch(lang, chooseLang, L.t("Language")));
+    return header;
   }
   function openGameplay(cur) {
     if (modal) return;
     const gp = cur.gameplay;
-    const image = art(gp.cgId) || art(gp.mapId) || art(cur.node.bgId || cur.scene.defaultBgId);
+    const image = art(gp.cgId) || art(gp.mapId) ||
+      assetUrl(manifest, gp.bgId || cur.node.bgId || cur.scene.defaultBgId, null, "hotspotSrc");
     const common = { gameplay: gp, chapter: run.chapter, L };
     modal =
       gp.modalType === "timed_hotspot"
         ? TimedHotspotModal(root, { ...common, image })
         : gp.modalType === "tactical_map"
           ? TacticalMapOverlay(root, { ...common, image: art(gp.mapId) })
-          : EvidenceBoardModal(root, { ...common, propArt: (id) => art(id) });
+          : EvidenceBoardModal(root, { ...common, image, zoom: (id) => zoomArt(root, L, art, id), propArt: art });
     const mine = modal;
+    mine.dialog.prepend(modalHeader(gp.modalType));
     mine.result.then(async (value) => {
       if (modal === mine) modal = null;
       if (!value || signal.aborted) return;
@@ -630,7 +736,9 @@ export async function mountS03(host, route, ctx) {
       sound.sfx(outcome === "success" ? "clue" : "page");
       paint();
       const d = deltas(result.effects);
-      say(L.t(outcome === "success" ? "Success" : outcome === "timeout" ? "The moment passes." : "Fail") + (d ? "  ·  " + d : ""), outcome);
+      if (outcome === "success" && !d && gp.selectionMode) return;
+      const message = { success: "Success", partial: "Partial", timeout: "The moment passes.", fail: "Fail" }[outcome];
+      say(L.t(message) + (d ? "  ·  " + d : ""), outcome);
     });
   }
   function openGallery() {
@@ -669,14 +777,12 @@ export async function mountS03(host, route, ctx) {
     const h = el("h2", t("Pause"));
     const saved = el("p", t("Saved"), "saved");
     const switcher = langSwitch(root.dataset.lang, (l) => {
-      chooseLang(l);
-      // Repaint the open menu in the new language once the copy is in.
-      setTimeout(() => {
+      chooseLang(l).then(() => {
         if (d.open) {
           d.close();
           openPause();
         }
-      }, 60);
+      });
     }, t("Language"));
     d.append(
       h,
@@ -684,14 +790,44 @@ export async function mountS03(host, route, ctx) {
       el("h3", t("Language")),
       switcher,
       btn(t("Resume"), () => d.close(), "s03-btn primary resume"),
+      muteButton(L, audio),
+      btn(t("Log"), () => (d.close(), log()), "s03-btn log"),
+      btn(t("Palace map"), () => (d.close(), overview()), "s03-btn map"),
       btn(t("Gallery"), () => (d.close(), openGallery()), "s03-btn gallery"),
       btn(t("Bonds"), () => (d.close(), openBonds()), "s03-btn bonds"),
+      btn(t("Restart"), () => (d.close(), restart()), "s03-btn ghost restart"),
       btn(t("Exit"), () => (d.close(), exit()), "s03-btn ghost exit"),
     );
     d.onclose = () => d.remove();
     root.append(d);
     d.showModal();
   }
+  const off = sound.subscribe(() => {
+    for (const b of root.querySelectorAll("button.sound")) {
+      const next = muteButton(L, audio, !!b.closest(".s03-tools"));
+      b.replaceWith(next);
+      next.focus({ preventScroll: true });
+    }
+  });
+  signal.addEventListener("abort", off, { once: true });
+  root.addEventListener("pointerdown", audio.unlock, { signal });
+  const canAct = () => run && !recasting && !busy && !root.querySelector("dialog[open]");
+  reader.addEventListener("click", (e) => {
+    if (e.target.closest("button,a,input,summary") || window.getSelection()?.toString()) return;
+    if (canAct() && root.dataset.state === "reading") advance();
+  }, { signal });
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || !canAct() ||
+        e.target.closest?.("input,textarea,select,[contenteditable]")) return;
+    if ((e.key === " " || e.key === "Enter") && root.dataset.state === "reading") {
+      if (e.target.closest?.("button,a") && !e.target.closest(".s03-continue")) return;
+      e.preventDefault();
+      advance();
+    } else if (/^[1-4]$/.test(e.key) && root.dataset.state === "decision") {
+      const action = reader.querySelectorAll(".s03-choice")[Number(e.key) - 1];
+      if (action) { e.preventDefault(); action.click(); }
+    }
+  }, { signal });
   await boot();
   const api = () => dispose();
   api.relang = relang;

@@ -24,14 +24,26 @@ export function CgGallery(root, { unlocked, L, cgArt }) {
       const b = button("", () => open && show(id), "cg-tile");
       b.disabled = !open;
       b.append(open ? art(cgArt(id), "", "s03-art") : el("span", null, "veil"));
+      const thumbnail = b.querySelector("img");
+      if (thumbnail) thumbnail.decoding = "sync";
       b.append(el("span", String(i + 1).padStart(2, "0"), "no"), el("span", null, "state"));
       li.append(b);
       grid.append(li);
       return { li, b, open };
     });
+    let active;
+    function hide() {
+      view.hidden = true;
+      grid.inert = false;
+      active?.focus();
+    }
     function show(id) {
-      view.replaceChildren(art(cgArt(id), id), button("×", () => (view.hidden = true), "s03-btn ghost"));
+      active = tiles.find((x) => x.li.dataset.cg === id).b;
+      grid.inert = true;
+      view.replaceChildren(art(cgArt(id), L.has?.(id + ".name") ? L.text(id + ".name") : id), button("×", hide, "s03-btn ghost"));
       view.hidden = false;
+      view.lastChild.setAttribute("aria-label", L.t("Close"));
+      view.lastChild.focus();
     }
     d.append(title, close, count, grid, view);
     function paint(Lx) {
@@ -44,17 +56,19 @@ export function CgGallery(root, { unlocked, L, cgArt }) {
     // The gallery is not a decision, so Escape closes it.
     d.oncancel = (e) => {
       e.preventDefault();
-      done(null);
+      if (!view.hidden) hide();
+      else done(null);
     };
     return { paint };
   });
 }
 
 // Gentle falling snow. Canvas when motion is allowed, nothing otherwise.
-export function snow(host, { reduced = () => false } = {}) {
+export function snow(host, { reduced = () => false, embers = false } = {}) {
   ensureCss();
   const canvas = el("canvas", null, "s03-snow");
   canvas.setAttribute("aria-hidden", "true");
+  canvas.dataset.embers = String(embers);
   host.append(canvas);
   if (reduced()) {
     canvas.dataset.still = "true";
@@ -76,13 +90,16 @@ export function snow(host, { reduced = () => false } = {}) {
       w: (i % 9) / 9,
     }));
   }
+  let previous = performance.now();
   function paint(now) {
     if (!ctx) return;
     const { width: W, height: H } = canvas;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "rgba(244,246,248,.78)";
+    ctx.fillStyle = embers ? "rgba(255,180,75,.85)" : "rgba(244,246,248,.78)";
+    const delta = Math.min(48, now - previous);
+    previous = now;
     for (const f of flakes) {
-      f.y = (f.y + f.v * 16) % 1;
+      f.y = (1 + f.y + f.v * delta * (embers ? -1 : 1)) % 1;
       const x = (f.x + 0.012 * Math.sin(now / 1800 + f.w * 6)) * W;
       ctx.beginPath();
       ctx.arc(x, f.y * H, f.r * (W / canvas.clientWidth || 1), 0, Math.PI * 2);
@@ -122,18 +139,23 @@ export function crossfade(host, src, { cls = "layer", reduced = false } = {}) {
     next.append(img);
   } else next.dataset.fallback = "true";
   host.append(next);
-  if (prev) {
-    prev.dataset.live = "false";
-    const drop = () => prev.remove();
-    if (reduced) drop();
-    else setTimeout(drop, 650);
-  }
-  if (!reduced) requestAnimationFrame(() => requestAnimationFrame(() => (next.dataset.shown = "true")));
-  else next.dataset.shown = "true";
+  if (prev) prev.dataset.live = "false";
+  const reveal = () => {
+    if (next.dataset.live !== "true") return;
+    next.dataset.shown = "true";
+    for (const old of host.querySelectorAll("." + cls + "[data-live=false]")) {
+      old.dataset.shown = "false";
+      if (reduced) old.remove();
+      else setTimeout(() => old.remove(), 630);
+    }
+  };
+  const img = next.querySelector("img");
+  if (reduced || !img) reveal();
+  else img.decode().catch(() => {}).then(() => requestAnimationFrame(reveal));
   return next;
 }
 
-const DRAMATIC = /thunder|crash|slam|strike|gong|shatter|scream|clash|impact|drum|explo|blade|sword|arrow|poison/i;
+const DRAMATIC = /thunder|crash|slam|strike|gong|shatter|scream|clash|impact|drum|explo|blade|sword|arrow|poison|fire|flame/i;
 export const isDramatic = (sfxId) => !!sfxId && DRAMATIC.test(sfxId);
 export function shake(stage, { reduced = false } = {}) {
   if (reduced || !stage.animate) return;
@@ -149,10 +171,11 @@ export function shake(stage, { reduced = false } = {}) {
   );
 }
 export function flash(stage, { reduced = false } = {}) {
+  if (reduced) return;
   const f = el("div", null, "s03-flash");
   f.setAttribute("aria-hidden", "true");
   stage.append(f);
-  setTimeout(() => f.remove(), reduced ? 120 : 520);
+  setTimeout(() => f.remove(), 520);
 }
 // Warms the browser cache for the scene that comes next.
 const warmed = new Set();

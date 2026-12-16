@@ -5,6 +5,7 @@ import { STORY_ID, META, S03_NPCS, pick, loadGraph, loadManifest, assetUrl } fro
 import { s03Css, localize, langSwitch, activeLang } from "../../episode/s03_player.js";
 import { s03Allowance } from "../../episode/commands.js";
 import { npcFallback } from "../../episode/s03_copy.js";
+import { confirmRestart } from "../../episode/s03_surfaces.js";
 import { CgGallery } from "../../episode/modals/cg_gallery.js";
 
 function el(tag, text, cls) {
@@ -73,6 +74,12 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
       cgArt: (id) => assetUrl(manifest, id),
     });
   actions.append(enter, gallery);
+  if (run) {
+    const restart = el("button", t("Restart"), "s03-btn ghost restart");
+    restart.type = "button";
+    restart.onclick = () => confirmRestart(page, L, run, () => enter.click());
+    actions.append(restart);
+  }
   if (view) {
     const a = s03Allowance(view, view.zone || Intl.DateTimeFormat().resolvedOptions().timeZone, Date.now());
     const allowance = el("p", t("Free chapters today: {n} of {m}", { n: a.remaining, m: a.limit }), "s03-allowance");
@@ -90,7 +97,7 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
     const li = el("li");
     li.dataset.npc = npc.id;
     const face = el("span", null, "face");
-    const src = assetUrl(manifest, (npc.spriteBase || npc.id) + "_neutral") || assetUrl(manifest, npc.spriteBase);
+    const src = assetUrl(manifest, npc.id + "_neutral") || assetUrl(manifest, (npc.spriteBase || npc.id) + "_neutral") || assetUrl(manifest, npc.spriteBase);
     if (src) {
       const img = el("img");
       img.alt = "";
@@ -115,6 +122,15 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
       } catch {}
     }, t("Language")),
   );
-  page.append(nav, hero, court);
+  const map = assetUrl(manifest, "MAP_S03_01");
+  if (map) {
+    const atlas = el("details", null, "s03-atlas");
+    const img = el("img");
+    img.loading = "lazy";
+    img.src = map;
+    img.alt = L.text("MAP_S03_01.name");
+    atlas.append(el("summary", img.alt), img);
+    page.append(nav, hero, court, atlas);
+  } else page.append(nav, hero, court);
   root.replaceChildren(page);
 }

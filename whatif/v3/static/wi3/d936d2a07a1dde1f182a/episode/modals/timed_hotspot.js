@@ -22,8 +22,25 @@ export function TimedHotspotModal(root, { gameplay: gp, chapter, L, image }) {
     bar.append(fill);
     d.dataset.seconds = String(seconds);
     scene.append(zones);
+    let picked;
+    const result = el("p", null, "discovery");
+    const proceed = button("", () => done({ picks: [picked.id] }), "s03-btn primary");
+    result.hidden = proceed.hidden = true;
+    function reveal(item) {
+      if (!gp.selectionMode) return done({ picks: [item.id] });
+      cancelAnimationFrame(raf);
+      picked = item;
+      for (const [btn, candidate] of spots) {
+        btn.disabled = true;
+        btn.setAttribute("aria-pressed", String(item === candidate));
+      }
+      bar.hidden = clock.hidden = true;
+      result.hidden = proceed.hidden = false;
+      paint(current);
+      proceed.focus({ preventScroll: true });
+    }
     const spots = (gp.items || []).map((item, i) => {
-      const b = button("", () => done({ picks: [item.id] }), "hotspot");
+      const b = button("", () => reveal(item), "hotspot");
       b.dataset.item = item.id;
       b.style.left = pct(item.x, 20 + i * 25);
       b.style.top = pct(item.y, 50);
@@ -31,7 +48,7 @@ export function TimedHotspotModal(root, { gameplay: gp, chapter, L, image }) {
       zones.append(b);
       return [b, item];
     });
-    d.append(title, prompt, bar, clock, scene);
+    d.append(title, prompt, bar, clock, scene, result, proceed);
     const total = seconds * 1000 * scale();
     let left = total,
       last = performance.now(),
@@ -49,7 +66,13 @@ export function TimedHotspotModal(root, { gameplay: gp, chapter, L, image }) {
     }
     raf = requestAnimationFrame(tick);
     onClose(() => cancelAnimationFrame(raf));
+    let current = L;
     function paint(L) {
+      current = L;
+      if (picked) {
+        result.textContent = L.text(picked.detailKey);
+        proceed.textContent = L.t("Continue");
+      }
       title.textContent = L.text(gp.titleKey);
       prompt.textContent = gp.promptKey ? L.text(gp.promptKey) : L.t("Choose quickly");
       bar.setAttribute("aria-label", L.t("Time left"));

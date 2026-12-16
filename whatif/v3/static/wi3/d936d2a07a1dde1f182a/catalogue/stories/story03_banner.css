@@ -1,0 +1,31 @@
+
+/* A self-contained cover. Keep the following catalogue rail below its CTA. */
+.w3-cat a.s03-flagship {
+  position: relative; isolation: isolate; overflow: hidden;
+  justify-content: start; align-content: end; min-height: clamp(330px,38vh,450px);
+  padding: clamp(24px,3vw,48px); gap: 10px; background: #12161f;
+}
+.w3-cat a.s03-flagship::before {
+  position: absolute; inset: 0; z-index: -1; content: "";
+  background: linear-gradient(90deg,#12161ffa 5%,#12161fc4 37%,#12161f11 68%),
+    linear-gradient(0deg,#12161f8c,transparent 46%),
+    url("../../../../assets/story03/cgs/CG_S03_01.webp") center 28% / cover;
+}
+.w3-cat a.s03-flagship .premise { max-width: min(54ch,44vw); }
+.w3-cat a.s03-flagship .title { font-size: clamp(24px,3vw,46px); }
+.w3-cat a.s03-flagship .cta { font-weight: 600; }
+.w3-cat .s03-flagship + .spotlight { margin: 24px 0 0; border-radius: 18px; overflow: hidden; }
+@media(max-width:759px) {
+  .w3-cat:has(.s03-flagship) .game-bar { display:flex; flex-wrap:wrap; gap:6px; }
+  .w3-cat:has(.s03-flagship) .game-bar > a:first-child { white-space: nowrap; padding: 8px; font-size: 14px; }
+  .w3-cat:has(.s03-flagship) .game-bar > button { font-size: 12px; }
+  .w3-cat:has(.s03-flagship) .game-bar > button:nth-child(2) { order: 1; flex: 1 1 120px; }
+  .w3-cat:has(.s03-flagship) .game-bar .lang-switch { order: 2; }
+  .w3-cat:has(.s03-flagship) .game-bar .lang-switch button { min-width: 36px; }
+  .w3-cat a.s03-flagship { padding: 190px 18px 18px; gap: 8px; }
+  .w3-cat a.s03-flagship::before {
+    background: linear-gradient(0deg,#12161f calc(100% - 266px),transparent calc(100% - 140px)),
+      url("../../../../assets/story03/cgs/CG_S03_01.webp") 62% 0 / auto 272px no-repeat;
+  }
+  .w3-cat a.s03-flagship .premise { max-width: none; font-size: 14px; }
+}

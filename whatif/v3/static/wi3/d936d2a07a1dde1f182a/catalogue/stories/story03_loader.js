@@ -173,7 +173,8 @@ export function textOf(locale, fallback, key, vars) {
       .replace(/^.*[.:]/, "")
       .replaceAll("_", " ");
   if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
-  // The contract forbids em-dashes in player-facing copy.
+  // DOCX prose retains its original punctuation. Chrome uses no em dashes.
+  if (/^ch\d+\.s\d+\./.test(key) && !key.endsWith(".00")) return out;
   return out.replaceAll("\u2014", ", ");
 }
 
@@ -181,14 +182,14 @@ export function textOf(locale, fallback, key, vars) {
 // The manifest is the presence registry: an asset that is not listed, or not
 // generated yet, is never requested, so fallbacks render without 404 noise.
 const PENDING = new Set(["pending", "planned", "missing", "todo", "failed", "queued"]);
-export function assetUrl(manifest, id, explicit) {
+export function assetUrl(manifest, id, explicit, variant = "src") {
   if (!id) return null;
   const list = manifest?.assets;
   const rec = Array.isArray(list)
     ? list.find((a) => a.id === id || a.assetId === id)
     : list?.[id];
   if (!rec || PENDING.has(String(rec.status || "").toLowerCase())) return null;
-  const path = typeof rec === "string" ? rec : rec.src || rec.path || rec.url || explicit;
+  const path = typeof rec === "string" ? rec : rec[variant] || rec.src || rec.path || rec.url || explicit;
   if (!path || typeof path !== "string" || path.includes("..")) return null;
   try {
     const url = /^static\//.test(path)
@@ -223,6 +224,13 @@ const BANNER = {
   cta: { en: "Enter the palace", zh: "进入宫殿", vi: "Vào cung", id: "Masuk istana" },
 };
 export function s03Banner(lang) {
+  if (!document.querySelector("link[data-s03-banner]")) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.dataset.s03Banner = "";
+    css.href = new URL("./story03_banner.css", import.meta.url).href;
+    document.head.append(css);
+  }
   const a = document.createElement("a");
   a.className = "s03-flagship";
   a.href = "#/dreamlife/story/" + STORY_ID;

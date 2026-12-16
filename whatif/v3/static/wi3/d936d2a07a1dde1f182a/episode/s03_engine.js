@@ -193,8 +193,19 @@ export function s03Apply(r, x, source) {
   const empty = ["stats", "rels", "flags"].every((k) => !Object.keys(out[k]).length);
   return empty ? null : out;
 }
-// Ch.22 hard split: the first route whose conditions pass, in contract order.
-// A route marked `default` (or the last listed) catches every other run.
+// Recommendation only. A strong personal alliance or the player's standing
+// at court can lead, and a tie follows the order of the authored routes.
+export function s03Affinity(r) {
+  const bond = (id) => {
+    const rel = r.relationships?.[id] || {};
+    return clamp((rel.Affection || 0) + (rel.Trust || 0), STAT_RANGE);
+  };
+  return {
+    EMPEROR_CO_RULE: bond("xiao_jingxuan"),
+    GENERAL_NORTHERN_CAMPAIGN: bond("huo_xiao"),
+    BECOME_EMPRESS: Math.round(((r.stats?.Court_Power || 0) + (r.stats?.Truth_Progress || 0)) / 2),
+  };
+}
 export function s03Route(g, r) {
   const split = g.routeSplits?.ch22;
   const routes = Array.isArray(split)
@@ -203,6 +214,12 @@ export function s03Route(g, r) {
       ? split.routes
       : Object.entries(split || {}).map(([id, x]) => ({ id, ...x }));
   const id = (x) => x.routeId ?? x.id ?? x.route;
+  if (routes.length && routes.every((x) => !x.default && !Object.keys(x.conditions || {}).length)) {
+    const affinity = s03Affinity(r);
+    const route = routes.reduce((best, next) => affinity[id(next)] > affinity[id(best)] ? next : best);
+    return { id: id(route), route };
+  }
+  // Older graph versions have conditional, automatic routes instead of a choice.
   const hit = routes.find((x) => !x.default && x.conditions != null && s03Test(x.conditions, r));
   const out = hit || routes.find((x) => x.default) || routes.at(-1);
   return out ? { id: id(out), route: out } : { id: S03_ROUTES[0], route: null };
@@ -246,6 +263,8 @@ function enter(g, r, id, log) {
     check(guard < 500, "loop");
     const hit = map.get(id);
     check(hit, "content");
+    // Graph edges also join chapters. Only nextChapter can spend an opening.
+    if (hit.chapter.chapter !== r.chapter || hit.node.chapterEnd) break;
     // Nodes whose conditions fail are passed over, deterministically.
     if (!s03Test(hit.node.conditions, r)) {
       id = r.queue.length ? r.queue.shift() : after(g, r, hit);
@@ -257,7 +276,9 @@ function enter(g, r, id, log) {
     r.chapter = hit.chapter.chapter;
     const fx = s03Apply(r, node, node.nodeId);
     if (fx) log.push(fx);
-    if (node.cgId && !r.cgs.includes(node.cgId)) r.cgs.push(node.cgId);
+    // The player sees the artwork on entry, even when the timer expires.
+    for (const cg of [node.cgId, node.stageCgId, node.gameplay?.cgId])
+      if (cg && !r.cgs.includes(cg)) r.cgs.push(cg);
     r.history.push({ nodeId: node.nodeId, chapter: r.chapter });
     if (r.history.length > HISTORY_LIMIT)
       r.history.splice(0, r.history.length - HISTORY_LIMIT);
@@ -271,14 +292,26 @@ function move(g, r, hit, log, explicit) {
   const next = r.queue.length ? r.queue.shift() : explicit || after(g, r, hit);
   enter(g, r, next, log);
 }
+// Each persisted command retains a checkpoint. Keep the current chapter
+// directly usable, but avoid cloning hundreds of tiny objects for each old
+// chapter on every tap. Legacy saves have only the history array.
+export function s03History(r) {
+  const previous = r.previousHistory ? JSON.parse(r.previousHistory) : [];
+  return [...previous, ...r.history].slice(-HISTORY_LIMIT);
+}
 function startChapter(g, r, n, log) {
   const c = s03Lookup(g).chapters.get(n);
   check(c, "chapter");
+  if (r.history.length) {
+    r.previousHistory = JSON.stringify(s03History(r));
+    r.history = [];
+  }
   r.chapter = n;
   r.status = "active";
   r.queue = [];
   let entry = null;
-  if (n === 22 || (n === g.chapters.at(-1).chapter && g.routeSplits?.ch22)) {
+  const manual = c.scenes.some((s) => s.nodes.some((x) => x.type === "split"));
+  if (!manual && (n === 22 || (n === g.chapters.at(-1).chapter && g.routeSplits?.ch22))) {
     const { id, route } = s03Route(g, r);
     r.routeLock = id;
     r.flags.ROUTE_LOCK = id;
@@ -334,18 +367,42 @@ export function s03Initial(g, { runId, mcId, name, lang } = {}) {
     seq: 0,
   };
 }
+// Preview and submission use the same thresholds, including mixed rounds.
+export function s03Gauges(gp, selected) {
+  return Object.entries(gp.gauges || {}).map(([stat, { initial, goal }]) => {
+    const total = selected.reduce((sum, item) => sum + (item.statDeltas?.[stat] || 0), initial);
+    return { stat, goal, value: clamp(total, STAT_RANGE) };
+  });
+}
+
 // Grades a modal submission. Evidence boards compare the full selected set;
 // hotspots and maps take one pick. A timeout resolves to the authored fallback.
 export function s03Grade(gp, value = {}) {
-  const items = gp.items || [];
-  if (value.timeout) return { result: "timeout", picks: [], selected: [] };
+  const items = gp.tactics || gp.items || [];
+  if (value.timeout) {
+    if (gp.selectionMode) check(gp.modalType === "timed_hotspot", "timeout");
+    return { result: "timeout", picks: [], selected: [] };
+  }
   const picks = [...new Set([].concat(value.picks ?? value.id ?? []))];
   check(picks.length && picks.every((p) => items.some((i) => i.id === p)), "picks");
-  if (gp.modalType !== "evidence_board") check(picks.length === 1, "picks");
+  const mode = gp.selectionMode || (gp.modalType === "evidence_board" ? "multi" : "single");
+  if (mode === "single" || mode === "trial") check(picks.length === 1, "picks");
+  if (mode === "rounds") {
+    check(picks.length === gp.rounds.length, "round");
+    for (const [i, round] of gp.rounds.entries()) check(round.options.includes(picks[i]), "round");
+  }
+  if (mode === "deduction") {
+    check(picks.length === items.length && picks.at(-1) === items.at(-1).id, "deduction");
+  }
   const selected = items.filter((i) => picks.includes(i.id));
   const correct = items.filter((i) => i.correct).map((i) => i.id);
   let ok;
-  if (!correct.length) ok = true;
+  if (gp.gauges) {
+    const meters = s03Gauges(gp, selected);
+    ok = meters.every(({ value, goal }) => value >= goal);
+    if (!ok && meters.find(m => m.stat === "Credibility")?.value >= 50)
+      return { result: "partial", picks, selected };
+  } else if (!correct.length) ok = true;
   else if (gp.modalType === "evidence_board")
     ok = correct.length === picks.length && correct.every((c) => picks.includes(c));
   else ok = correct.includes(picks[0]);
@@ -366,6 +423,12 @@ export function reduceS03(g, state, a) {
     const hit = s03Lookup(g).nodes.get(r.nodeId);
     check(hit, "content");
     const cur = s03Current(g, r);
+    // A pre-fix save may have entered chapter 22 with an automatic lock.
+    if (r.chapter === 22 && r.routeLock && !r.decisions.some((d) => S03_ROUTES.includes(d.choiceId)) &&
+        hit.chapter.scenes.some((s) => s.nodes.some((n) => n.type === "split"))) {
+      r.routeLock = null;
+      delete r.flags.ROUTE_LOCK;
+    }
     if (action === "advance") {
       check(r.status === "active", "closed", 409);
       check(!cur.gameplay, "gameplay");
@@ -407,8 +470,8 @@ export function reduceS03(g, state, a) {
           const fx = s03Apply(r, item, gp.id + ":" + item.id);
           if (fx) log.push(fx);
         }
-      if (gp.cgId && graded.result === "success" && !r.cgs.includes(gp.cgId))
-        r.cgs.push(gp.cgId);
+      // Also support resuming a checkpoint created before gallery-on-entry.
+      if (gp.cgId && !r.cgs.includes(gp.cgId)) r.cgs.push(gp.cgId);
       r.gameplay[gp.id] = {
         result: graded.result,
         picks: graded.picks,

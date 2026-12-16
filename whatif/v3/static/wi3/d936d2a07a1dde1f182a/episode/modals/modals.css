@@ -184,3 +184,91 @@
   .wi3 .hotspot .ring, .wi3 .timed-hotspot[data-urgent=true] .countdown .bar, .wi3 .s03-flash{ animation: none; }
 }
 html[data-motion=off] .wi3 :is(.hotspot .ring, .timed-hotspot .countdown .bar, .s03-flash) { animation: none; }
+
+/* The artwork is the coordinate system for paths, pin centres and targets. */
+.wi3 .s03-modal { margin: auto; overscroll-behavior: contain; }
+.wi3 .s03-modal [hidden] { display: none; }
+.wi3 .s03-modal-head { grid-column: 1/-1; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.wi3 .s03-modal-head .log { margin-right: auto; font-size: 13px; }
+.wi3 .scene-preview .s03-art { height: min(22dvh,192px); width: 100%; }
+.wi3 .scene-preview .s03-art img { object-position: 50% 10%; }
+.wi3 .evidence-board:has(.scene-preview) .prop-art { width: 82px; }
+.wi3 .evidence-board .round-line { margin: 0; font-size: 15px; line-height: 1.5; }
+.wi3 .evidence-board[data-selection=rounds] { grid-template-columns: auto 1fr; }
+.wi3 .evidence-board[data-selection=rounds] > :not(button) { grid-column: 1/-1; }
+.wi3 .evidence-board[data-round="1"] > .primary { grid-column: 1/-1; }
+.wi3 .tactical-map .progress { color: var(--s03-gold); font-weight: 600; }
+.wi3 .tactical-map .pin[data-seen=true] .dot { border-width: 3px; box-shadow: 0 0 12px #d4af3780; }
+.wi3 .pin:focus-visible, .wi3 .hotspot:focus-visible { border-radius: 50%; outline: 2px solid var(--s03-snow); }
+.wi3 .tactical-map .map { aspect-ratio: 16/9; width: 100%; align-self: center; }
+.wi3 .pin { translate: -50% -50%; padding: 0; place-items: center; }
+.wi3 .pin .dot { rotate: none; border-radius: 50%; }
+.wi3 .pin .label { position: absolute; top: 100%; width: max-content; max-width: 29vw; line-height: 1.3; }
+.wi3 .pin:disabled { opacity: .65; }
+.wi3 .pin[aria-pressed=true] .dot, .wi3 .pin:enabled:hover .dot { box-shadow: 0 0 0 5px #d4af3744, 0 0 22px #d4af37; }
+.wi3 .tactical-map .brief { align-self: stretch; align-content: center; }
+.wi3 .tactical-map .brief p,.wi3 .evidence-board .detail p,.wi3 .discovery {
+  white-space: pre-line; line-height: 1.55; max-height: 33dvh; overflow-y: auto;
+}
+.wi3 .discovery { margin: 0; }
+.wi3 .timed-hotspot:has(.discovery:not([hidden])) > .s03-art { width: min(100%, 65dvh); justify-self: center; }
+.wi3 .hotspot { font: inherit; }
+.wi3 .hotspot[aria-pressed=false] { opacity: .55; }
+.wi3 .hotspot[aria-pressed=true] { background: #a4243b7a; }
+.wi3 .evidence-board .board { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.wi3 .evidence-board .prop { text-align: center; grid-template-rows: auto 1fr auto auto; align-items: center; }
+.wi3 .evidence-board .prop-art {
+  width: min(100%, 152px); justify-self: center; border: 0;
+  background: radial-gradient(ellipse at 50% 65%, #d4af3722, transparent 72%);
+}
+.wi3 .evidence-board .prop-art img { filter: drop-shadow(0 6px 6px #12161fcc); }
+.wi3 .evidence-board .prop[data-selected=true] { background: linear-gradient(155deg,#a4243b77,#12161f); }
+.wi3 .evidence-board .prop[data-selected=true] .select { color: var(--s03-gold); }
+.wi3 .evidence-board[data-selection=rounds] .board { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.wi3 .evidence-board .board.exhibits { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.wi3 .evidence-board[data-selection=trial] .prop { grid-template-rows: auto 1fr auto; }
+.wi3 .evidence-board .board.tactics { border-color: #d4af3775; }
+.wi3 .evidence-board:is([data-selection=trial],[data-selection=rounds]) .prop-art { width: 60px; }
+.wi3 .evidence-board .gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 14px; }
+.wi3 .evidence-board .gauges meter { display: block; width: 100%; height: 16px; }
+.wi3 .gauges meter::-webkit-meter-bar { background: var(--s03-obsidian); border: 0; }
+.wi3 .gauges meter::-webkit-meter-optimum-value { background: var(--s03-gold); }
+.wi3 .gauges meter::-webkit-meter-suboptimum-value { background: var(--s03-vermilion); }
+.wi3 .evidence-board[data-selection=rounds] .prop { grid-template-columns: 64px 1fr auto; grid-template-rows: auto; }
+
+.wi3 .s03-btn, .wi3 .s03-choice, .wi3 .s03-mc { transition: border-color .18s, background-color .18s, box-shadow .18s; }
+.wi3 .s03-choice:hover, .wi3 .s03-mc:hover, .wi3 .prop:hover { border-color: var(--s03-gold); box-shadow: 0 0 16px #d4af3720; }
+.wi3 .s03-choice:active,.wi3 .s03-btn:enabled:active { box-shadow: inset 0 2px 12px #12161faa; }
+.wi3 .cg-view:not([hidden]) { position: fixed; inset: 0; display: grid; place-items: center; z-index: 1; background: #12161ff7; }
+.wi3 .cg-view .s03-art { width: min(100vw, 177.77dvh); border: 0; border-radius: 0; }
+.wi3 .cg-view > button { background: #12161fde; font-size: 22px; }
+.wi3 .cg-gallery .cg-grid, .wi3 .cg-gallery .count { grid-column: 1/-1; }
+.wi3 .s03-snow[data-embers=true][data-still=true] { background: none; }
+
+@media(max-width:759px) {
+  .wi3 .s03-modal { gap: 10px; max-width: calc(100vw - 20px); }
+  .wi3 .s03-modal .prompt { font-size: 14px; }
+  .wi3 .s03-modal .pin .dot { width: 31px; height: 31px; }
+  .wi3 .pin .label { top: calc(100% - 4px); font-size: 11px; padding: 2px 4px; }
+  .wi3 .hotspot { width: 44px; }
+  .wi3 .hotspot .label { top: calc(100% + 3px); font-size: 11px; padding: 3px 5px; }
+  .wi3 .s03-modal-head .s03-lang-option { padding: 4px; min-width: 34px; }
+  .wi3 .s03-modal-head .log { padding: 4px 8px; }
+  .wi3 .evidence-board .board { padding: 6px; gap: 5px; }
+  .wi3 .evidence-board .round-line { font-size: 14px; }
+  .wi3 .evidence-board[data-selection=rounds] { gap: 8px; }
+  .wi3 .evidence-board[data-selection=rounds] .detail { padding: 8px 12px; }
+  .wi3 .evidence-board[data-selection=rounds] .detail p { max-height: 28dvh; }
+  .wi3 .evidence-board .scene-preview .s03-art { height: 135px; }
+  .wi3 .scene-preview .s03-art img { object-position: 50% 33%; }
+  .wi3 .evidence-board:has(.scene-preview) .detail p { max-height: 14dvh; }
+  .wi3 .evidence-board[data-selection=trial] .prop-art { width: 42px; }
+  .wi3 .evidence-board .prop { padding: 6px 4px; gap: 5px; min-width: 0; }
+  .wi3 .evidence-board .prop strong { font-size: 13px; }
+  .wi3 .evidence-board .prop .s03-btn { font-size: 12px; padding: 4px 2px; }
+  .wi3 .evidence-board .detail p { font-size: 14px; max-height: 22dvh; }
+  .wi3 .evidence-board[data-selection=rounds] .prop { grid-template-columns: 48px 1fr; }
+  .wi3 .evidence-board[data-selection=rounds] .select { grid-column: span 2; }
+  .wi3 .evidence-board[data-selection=rounds] .prop-art { width: 48px; }
+  .wi3 .evidence-board[data-selection=trial] .prop .s03-btn { font-size: 11px; }
+}
