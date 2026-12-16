@@ -1,10 +1,10 @@
-// CG Gallery (CG_S03_01..08) plus the Story 03 stage FX: winter snowfall for
+// CG Gallery (CG_S03_01..18) plus the Story 03 stage FX: winter snowfall for
 // winterExterior scenes, background and sprite cross-fades, screen shake and
 // flash on dramatic SFX, and a next-scene asset preloader.
 import { el, button, art, openModal, ensureCss } from "./base.js";
 
 export const CG_IDS = Object.freeze(
-  Array.from({ length: 8 }, (_, i) => "CG_S03_0" + (i + 1)),
+  Array.from({ length: 18 }, (_, i) => "CG_S03_" + String(i + 1).padStart(2, "0")),
 );
 
 export function CgGallery(root, { unlocked, L, cgArt }) {
@@ -68,9 +68,10 @@ export function CgGallery(root, { unlocked, L, cgArt }) {
       close.textContent = Lx.t("Close");
       count.textContent = Lx.t("{n} of {m} unlocked", { n: tiles.filter((x) => x.open).length, m: CG_IDS.length });
       for (const x of tiles) {
-        x.b.lastChild.textContent = x.open ? "" : Lx.t("Locked");
+        const preview = x.open && Number(x.li.dataset.cg.slice(-2)) >= 9;
+        x.b.lastChild.textContent = x.open ? (preview ? Lx.t("Location art") : "") : Lx.t("Locked");
         x.b.setAttribute("aria-label", "CG " + x.b.querySelector(".no").textContent + " · " +
-          Lx.t(x.open ? "Zoom" : "Locked"));
+          Lx.t(x.open ? "Zoom" : "Locked") + (preview ? " · " + Lx.t("Location art") : ""));
       }
     }
     paint(L);

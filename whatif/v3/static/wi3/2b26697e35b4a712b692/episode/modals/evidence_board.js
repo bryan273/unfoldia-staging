@@ -87,7 +87,7 @@ export function EvidenceBoardModal(root, { gameplay: gp, L, propArt, image, zoom
       d.dataset.round = String(round + 1);
       title.textContent = Lx.text(gp.titleKey);
       prompt.textContent = turn ? t("Round", { n: round + 1 }) :
-        gp.promptKey ? Lx.text(gp.promptKey) : t("Select every piece that proves it.");
+        gp.promptKey ? Lx.text(gp.promptKey) : mode === "single" ? t("Choose") : t("Select every piece that proves it.");
       d.setAttribute("aria-label", title.textContent);
       board.setAttribute("aria-label", prompt.textContent);
       if (hero) hero.setAttribute("aria-label", t("Zoom"));
@@ -107,7 +107,7 @@ export function EvidenceBoardModal(root, { gameplay: gp, L, propArt, image, zoom
       heading.textContent = inspected ? Lx.text(inspected.labelKey) : "";
       body.textContent = inspected?.detailKey ? Lx.text(inspected.detailKey) : "";
       detail.hidden = !inspected;
-      count.textContent = selected.size + " · " + t("Selected");
+      count.textContent = selected.size + (gp.requireAll ? " / " + choices.length : "") + " · " + t("Selected");
       previous.hidden = round === 0;
       previous.textContent = t("Previous round");
       if (turn) {
@@ -126,7 +126,7 @@ export function EvidenceBoardModal(root, { gameplay: gp, L, propArt, image, zoom
           gauges.append(label);
         }
       }
-      present.disabled = turn ? !turn.options.some(id => selected.has(id)) : !selected.size;
+      present.disabled = turn ? !turn.options.some(id => selected.has(id)) : gp.requireAll ? selected.size !== choices.length : !selected.size;
       present.textContent = round < rounds.length - 1 ? t("Next round")
         : mode === "multi" ? t("Present evidence") : Lx.text("ui.confirm");
     }

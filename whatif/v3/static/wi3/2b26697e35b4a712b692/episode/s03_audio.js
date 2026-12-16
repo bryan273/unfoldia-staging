@@ -10,6 +10,7 @@ export function moodFor(id = "") {
 }
 
 export function effectFor(cue) {
+  if (["Jade","Teacups","WinterAir","SpringAir","Promise"].includes(cue)) return cue;
   if (/shatter|porcelain|glass/i.test(cue)) return "shatter";
   if (/arrow|whizz|whoosh/i.test(cue)) return "arrow";
   if (/blade|sword|clash|metal/i.test(cue)) return "steel";
@@ -72,6 +73,40 @@ export function storySound(signal) {
     }
     if (!sfxId || !active()) return;
     switch (effectFor(sfxId)) {
+      case "Jade":
+      case "Teacups": {
+        const hz = sfxId === "Jade" ? 1320 : 898;
+        [1, 2.18, 3.32].forEach((part, i) => {
+          note(hz * part, hz * part * .995, .97 / (1 + i), .036 / (1 + i));
+          note(hz * part * .89, hz * part * .888, .78 / (1 + i), .022 / (1 + i), .14);
+        });
+        break;
+      }
+      case "Promise":
+        [293.66,440,587.33,739.99].forEach((hz,i) => note(hz, hz, 1.9, .028, i*.17));
+        break;
+      case "SpringAir":
+        [0,.21,.55].forEach((dt,i) => note(2080 + 90*i,3300 - 130*i,.17,.011,dt));
+        break;
+      case "WinterAir": {
+        // A short, filtered breath of wind. The same bus follows mute and tab visibility.
+        const duration = 3.8, at = ctx.currentTime;
+        const data = ctx.createBuffer(1, Math.ceil(duration * ctx.sampleRate), ctx.sampleRate);
+        const samples = data.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+        const air = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+        air.buffer = data;
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(390, at);
+        filter.frequency.linearRampToValueAtTime(760, at + 1.4);
+        filter.frequency.linearRampToValueAtTime(300, at + duration);
+        gain.gain.setValueAtTime(0, at);
+        gain.gain.linearRampToValueAtTime(.115, at + .85);
+        gain.gain.linearRampToValueAtTime(0, at + duration);
+        air.connect(filter).connect(gain).connect(master);
+        air.start(at);
+        break;
+      }
       case "shatter":
         [1250, 1844, 2833, 2200, 1450].forEach((hz, i) => note(hz, hz * .72, .32, .035, i * .035, "triangle"));
         break;

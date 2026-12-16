@@ -177,7 +177,7 @@ export function landing(host,intent,context,storePromise) {
     const palace = snap.s03?.runs?.story03;
     if (palace) {
       story.href = "#/dreamlife/play/story03";
-      story.querySelector("small").textContent = s03t(context.lang)("Continue Chapter {n}", {n:palace.chapter});
+      story.querySelector("small").textContent = s03t(context.lang)(palace.status==="completed" && palace.flags?.ENDING ? "Receipt" : "Continue Chapter {n}", {n:palace.chapter});
     }
     const run=snap.runs?.filter(r=>r.status==="active" && /^[a-z0-9_-]+$/i.test(r.storyId) &&
       (snap.active ? snap.active[r.storyId]===r.runId : r.checkpoint))

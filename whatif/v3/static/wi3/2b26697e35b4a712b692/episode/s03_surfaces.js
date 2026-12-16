@@ -58,7 +58,7 @@ export function storyLog(root, L, graph, run, speakerName) {
   const decisions = new Map(run.decisions.map(x => [x.nodeId, x.choiceId]));
   const discoveries = new Set();
   let last;
-  for (const { nodeId, chapter } of s03History(run)) {
+  for (const { nodeId, chapter, speakerId } of s03History(run)) {
     const node = nodes.get(nodeId)?.node;
     if (!node || node.chapterEnd) continue;
     const choice = node.choices.find(x => x.id === decisions.get(nodeId));
@@ -86,7 +86,7 @@ export function storyLog(root, L, graph, run, speakerName) {
     }
     const entry = el("li");
     entry.dataset.type = node.type;
-    const who = choice ? L.t("Your path") : gp ? L.text(gp.titleKey) : speakerName(node) || L.t("Narration");
+    const who = choice ? L.t("Your path") : gp ? L.text(gp.titleKey) : speakerName(speakerId ? { ...node, speakerId } : node) || L.t("Narration");
     entry.append(el("strong", who), el("p", line));
     list.append(entry);
   }
@@ -160,7 +160,89 @@ export function grandRoutes(list, choices, { L, graph, run, art, mc, choose }) {
     list.append(li);
   }
 }
-export function finale(box, { L, graph, run, art, gallery, restart, exit, unlocked }) {
+// Save locally. The receipt contains no account identifiers or remote links.
+function saveCard(title, heading, lines) {
+  const canvas = el("canvas");
+  canvas.width = 1080;
+  canvas.height = 1320;
+  const ctx = canvas.getContext("2d");
+  const bg = ctx.createLinearGradient(0, 0, 800, 1320);
+  bg.addColorStop(0, "#20395a");
+  bg.addColorStop(1, "#121520");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "#d2ae69";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(40,40,1000,1240);
+  ctx.textAlign = "center";
+  function line(text, y, size, color = "#fff1d4") {
+    ctx.fillStyle = color;
+    ctx.font = size + "px Georgia, serif";
+    ctx.fillText(text, 540, y, 892);
+  }
+  line("WHAT IF?    /    03",160,34,"#f3c67a");
+  line(title,260,44);
+  line("✦",386,52,"#f3c67a");
+  line(heading,505,64,"#f3c67a");
+  lines.forEach((value,i) => line(value,604+i*79,36));
+  line("UNFOLDIA   LAB",1200,24,"#f3c67a");
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const a = el("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "what-if-03.png";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  });
+}
+
+function recordedChoice(L, graph, d) {
+  const choice = d && s03Lookup(graph).nodes.get(d.nodeId)?.node.choices.find(c => c.id === d.choiceId);
+  if (!choice) return "";
+  const key = choice.briefKey || choice.labelKey;
+  return key ? L.text(key) : "";
+}
+
+function decisionLog(L, graph, run) {
+  const ledger = el("details", null, "s03-ledger");
+  const coins = run.decisions.reduce((sum,d) => sum + d.coin, 0);
+  ledger.append(el("summary", L.t("Choices made", { n:run.decisions.length }) +
+    " · " + L.t("Coins spent", {n:coins})));
+  const lines = el("ol");
+  for (const n of [1, 4, 5, 7, 8]) {
+    const scene = s03Lookup(graph).chapters.get(n);
+    const game = scene?.scenes.flatMap(s => s.nodes).find(node => node.gameplay)?.gameplay;
+    if (!game) continue;
+    const result = run.gameplay[game.id];
+    const premium = run.decisions.find(d => d.chapter === n && d.coin);
+    const choice = premium && s03Lookup(graph).nodes.get(premium.nodeId)?.node.choices.find(c => c.id === premium.choiceId);
+    const labels = game.items.filter(i => result?.picks.includes(i.id)).map(i => L.text(i.labelKey));
+    if (choice) labels.push(L.text(choice.labelKey) + " · " + L.t("{n} coins", {n:premium.coin}));
+    if (!labels.length && result?.result === "timeout") labels.push(L.text("ui.timeout"));
+    const row = el("li");
+    row.append(el("b", L.t("Chapter", {n})), el("span", labels.join(" · ")));
+    lines.append(row);
+  }
+  for (const d of run.decisions.filter(d => d.chapter > 22 &&
+      (d.coin || [23,37,40,41,42,43,44,45].includes(d.chapter)))) {
+    const label = recordedChoice(L,graph,d);
+    if (!label) continue;
+    const row = el("li");
+    row.append(el("b", L.t("Chapter", {n:d.chapter})),
+      el("span",label + (d.coin ? " · " + L.t("{n} coins", {n:d.coin}) : "")));
+    lines.append(row);
+  }
+  for (const id of ["xiao_jingxuan", "huo_xiao"]) {
+    const row = el("li");
+    row.append(el("b", L.name(id, graph)), el("span", ["Affection","Trust"]
+      .map(axis => L.t(axis) + " " + run.relationships[id][axis]).join(" · ")));
+    lines.append(row);
+  }
+  ledger.append(lines, el("p", L.text("receipt.reflection")));
+  return ledger;
+}
+
+export function finale(box, { L, graph, run, art, portrait, gallery, restart, exit, unlocked, endings, crossroads }) {
   const t = L.t, route = graph.routeSplits?.ch22?.find?.(r => r.routeId === run.routeLock);
   const score = id => {
     const rel = run.relationships[id];
@@ -169,8 +251,15 @@ export function finale(box, { L, graph, run, art, gallery, restart, exit, unlock
   const best = graph.cast.reduce((a, b) => score(a.id) >= score(b.id) ? a : b);
   box.classList.add("s03-finale");
   box.dataset.route = run.routeLock;
-  box.append(el("small", t("First half")), el("h2", route ? L.text(route.titleKey) : t("The end"), "route"));
-  if (route) box.append(el("p", L.text(route.unlockChapterKey), "teaser"));
+  const ending = graph.endingRoutes?.find(e => e.id === run.flags.ENDING);
+  if (ending) {
+    box.dataset.ending = String(ending.id);
+    box.append(el("small", t("Receipt") + " · " + t("Ending count", {n:endings.length})),
+      el("h2", L.text(ending.titleKey), "route"), el("p", L.text(ending.badgeKey), "badge"));
+  } else {
+    box.append(el("small", t("First half")), el("h2", route ? L.text(route.titleKey) : t("The end"), "route"));
+    if (route) box.append(el("p", L.text(route.unlockChapterKey), "teaser"));
+  }
   const stats = el("dl"), bond = el("div", null, "best-bond");
   for (const [key, value] of [["Court_Power", run.stats.Court_Power], ["Truth_Progress", run.stats.Truth_Progress],
     ["Gallery", unlocked.length + " / " + CG_IDS.length]]) {
@@ -184,5 +273,33 @@ export function finale(box, { L, graph, run, art, gallery, restart, exit, unlock
   const actions = el("div", null, "actions");
   actions.append(button(t("Gallery"), gallery, "s03-btn gallery"), button(t("Play again"), restart, "s03-btn primary restart"),
     button(t("Exit"), exit, "s03-btn ghost exit"));
-  box.append(stats, bond, actions);
+  box.append(stats, bond);
+  if (ending) {
+    const trait = ending.id === 4 ? "Ambition" : ending.id === 3 ? "Authority" :
+      score(best.id) >= 165 ? "Devotion" : "Intellect";
+    const mc = L.vars.name + " · " + t(trait);
+    const lead = el("div", null, "receipt-lead");
+    if (portrait) {
+      const player = image(portrait, "");
+      player.onerror = () => player.remove();
+      lead.append(player);
+    }
+    lead.append(el("small", t(trait)), el("strong", L.vars.name));
+    const cast = el("div", null, "receipt-cast");
+    cast.append(lead, bond);
+    const last = run.decisions.find(d => d.chapter === 45);
+    const answer = recordedChoice(L,graph,last);
+    const summary = [mc, ...[...stats.children].map(row => row.firstChild.textContent + "   " + row.lastChild.textContent),
+      t("Highest bond") + " · " + L.name(best.id, graph), t("Choices made", { n:run.decisions.length })];
+    const memory = el("div", null, "receipt-memory");
+    if (answer) {
+      const line = t("Chapter",{n:45}) + " · " + answer;
+      memory.append(el("p", line));
+      summary.push(line);
+    }
+    box.append(cast, memory, decisionLog(L, graph, run));
+    actions.prepend(button(t("Save receipt"), () => saveCard(t("Receipt"), L.text(ending.titleKey), summary), "s03-btn download"));
+    if (crossroads) actions.prepend(button(t("Crossroads"), crossroads, "s03-btn primary crossroads"));
+  }
+  box.append(actions);
 }

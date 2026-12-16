@@ -791,7 +791,7 @@ export function mount(host, route, ctx) {
       const subset = runs.filter((r) =>
         tab === "looks" ? r.portraitId : r.status === tab,
       );
-      if (palace && tab === (palace.status === "completed" ? "completed" : "active")) root.append(s03Banner(docLang(), palace));
+      if (palace && tab === (palace.status === "completed" && palace.flags?.ENDING ? "completed" : "active")) root.append(s03Banner(docLang(), palace));
       else if (!subset.length)
         root.append(
           el("p", tr("No saved {tab} yet.", { tab: tr(tab) })),

@@ -65,6 +65,40 @@ function bounds(q) {
   for (const k of Object.keys(OPS)) if (k in q) out[k] = q[k];
   return Object.keys(out).length ? out : q.value;
 }
+// Resolve the partner at this point in the story, including the selected
+// climber, the northern vow and the final vigil. Never create a phantom NPC.
+export function s03Partner(r) {
+  const f = r.flags;
+  const xiao = "xiao_jingxuan", huo = "huo_xiao";
+  for (const [a, b] of [
+    ["FINALE_PATH_EMPEROR", "FINALE_PATH_GENERAL"],
+    ["CH37_EVE_WITH_XIAO", "CH37_EVE_WITH_HUO"],
+    ["CH30_FOCUS_XIAO", "CH30_FOCUS_HUO"],
+    ["CLIMB_WITH_XIAO", "CLIMB_WITH_HUO"],
+    ["MARCH_WITH_EMPEROR", "MARCH_WITH_GENERAL"],
+  ]) {
+    if (f[a] || f[b]) return f[a] ? xiao : huo;
+  }
+  if (r.routeLock === S03_ROUTES[1]) return huo;
+  if (r.routeLock === S03_ROUTES[0]) return xiao;
+  return r.relationships[huo]?.Affection > r.relationships[xiao]?.Affection ? huo : xiao;
+}
+
+// A completed first-half save can use its existing checkpoint and wallet.
+// Do not write to the player's profile just because the story was opened.
+export function s03Resume(g, r) {
+  if (r?.chapter === 22 && r.status === "completed" && g.endingRoutes &&
+      r.completed.includes(22)) return { ...r, status: "chapter_end" };
+  return r;
+}
+
+export function s03NextChapter(g, r) {
+  const ending = g.endingRoutes?.find(e => e.id === r.flags?.ENDING);
+  if (ending && r.chapter === 41) return ending.chapter;
+  if (ending && r.chapter === ending.chapter) return ending.epilogue || null;
+  return r.chapter < g.chapters.at(-1).chapter ? r.chapter + 1 : null;
+}
+
 // Conditions accept arrays (all), strings (flag, "!flag") and objects such as
 // { flag }, { stat, gte }, { npc, axis, gte }, { routeLock }, { all | any | not }.
 export function s03Test(q, r, depth = 0) {
@@ -107,9 +141,11 @@ export function s03Test(q, r, depth = 0) {
   const chose = q.choice ?? q.chose;
   if (typeof chose === "string")
     tests.push(() => r.decisions.some((d) => d.choiceId === chose));
+  if (q.partner) tests.push(() => s03Partner(r) === q.partner);
   if (typeof q.gameplay === "string")
     tests.push(() => {
       const g = r.gameplay[q.gameplay];
+      if (q.pick) return !!g?.picks.includes(q.pick);
       return q.result ? g?.result === q.result : !!g;
     });
   if (q.chapter && typeof q.chapter === "object")
@@ -176,7 +212,8 @@ export function s03Apply(r, x, source) {
     r.stats[k] = clamp((r.stats[k] ?? 0) + d, STAT_RANGE);
     out.stats[k] = (out.stats[k] || 0) + d;
   }
-  for (const [npc, axis, d] of relList(x.relDeltas)) {
+  for (const [target, axis, d] of relList(x.relDeltas)) {
+    const npc = target === "partner" ? s03Partner(r) : target;
     if (typeof npc !== "string" || !S03_AXES.includes(axis) || !Number.isFinite(d) || !d)
       continue;
     const row = (r.relationships[npc] ??= Object.fromEntries(S03_AXES.map((a) => [a, 0])));
@@ -184,12 +221,23 @@ export function s03Apply(r, x, source) {
     const sum = (out.rels[npc] ??= {});
     sum[axis] = (sum[axis] || 0) + d;
   }
+  // The neutral climb option resolves once. Later changes in Affection do
+  // not move the other character onto the cliff when the game is resumed.
+  if (x.autoClimb) {
+    const diff = r.relationships.huo_xiao.Affection - r.relationships.xiao_jingxuan.Affection;
+    const huo = diff > 0 || (diff === 0 && s03Partner(r) === "huo_xiao");
+    const key = huo ? "CLIMB_WITH_HUO" : "CLIMB_WITH_XIAO";
+    out.flags[key] = r.flags[key] = true;
+  }
   // ROUTE_LOCK belongs to the Ch.22 split alone.
   for (const [k, v] of flagList(x.setFlags))
     if (typeof k === "string" && k !== "ROUTE_LOCK") {
       r.flags[k] = v;
       out.flags[k] = v;
     }
+  if ((out.flags.ACCEPTED_NORTHERN_VOW || out.flags.AURORA_SOULMATE_VOW ||
+       out.flags.EQUAL_PARTNERS_VOW || out.flags.VOW_AFTER_VICTORY) && s03Partner(r) === "huo_xiao")
+    out.flags.HUO_NORTHERN_VOW = r.flags.HUO_NORTHERN_VOW = true;
   const empty = ["stats", "rels", "flags"].every((k) => !Object.keys(out[k]).length);
   return empty ? null : out;
 }
@@ -279,13 +327,15 @@ function enter(g, r, id, log) {
     // The player sees the artwork on entry, even when the timer expires.
     for (const cg of [node.cgId, node.stageCgId, node.gameplay?.cgId])
       if (cg && !r.cgs.includes(cg)) r.cgs.push(cg);
-    r.history.push({ nodeId: node.nodeId, chapter: r.chapter });
+    const entry = { nodeId: node.nodeId, chapter: r.chapter };
+    if (node.speakerId === "partner") entry.speakerId = s03Partner(r);
+    r.history.push(entry);
     if (r.history.length > HISTORY_LIMIT)
       r.history.splice(0, r.history.length - HISTORY_LIMIT);
     return;
   }
   // Nothing left in this chapter.
-  r.status = r.chapter >= g.chapters.at(-1).chapter ? "completed" : "chapter_end";
+  r.status = s03NextChapter(g, r) == null ? "completed" : "chapter_end";
   if (!r.completed.includes(r.chapter)) r.completed.push(r.chapter);
 }
 function move(g, r, hit, log, explicit) {
@@ -311,7 +361,7 @@ function startChapter(g, r, n, log) {
   r.queue = [];
   let entry = null;
   const manual = c.scenes.some((s) => s.nodes.some((x) => x.type === "split"));
-  if (!manual && (n === 22 || (n === g.chapters.at(-1).chapter && g.routeSplits?.ch22))) {
+  if (!manual && (n === 22 || (n < 22 && n === g.chapters.at(-1).chapter && g.routeSplits?.ch22))) {
     const { id, route } = s03Route(g, r);
     r.routeLock = id;
     r.flags.ROUTE_LOCK = id;
@@ -386,6 +436,7 @@ export function s03Grade(gp, value = {}) {
   const picks = [...new Set([].concat(value.picks ?? value.id ?? []))];
   check(picks.length && picks.every((p) => items.some((i) => i.id === p)), "picks");
   const mode = gp.selectionMode || (gp.modalType === "evidence_board" ? "multi" : "single");
+  if (gp.requireAll) check(picks.length === items.length, "picks");
   if (mode === "single" || mode === "trial") check(picks.length === 1, "picks");
   if (mode === "rounds") {
     check(picks.length === gp.rounds.length, "round");
@@ -397,7 +448,10 @@ export function s03Grade(gp, value = {}) {
   const selected = items.filter((i) => picks.includes(i.id));
   const correct = items.filter((i) => i.correct).map((i) => i.id);
   let ok;
-  if (gp.gauges) {
+  if (gp.integrity) {
+    const total = selected.reduce((n, item) => n - (item.loss || 0), 100);
+    ok = total >= gp.integrity && selected.at(-1).correct;
+  } else if (gp.gauges) {
     const meters = s03Gauges(gp, selected);
     ok = meters.every(({ value, goal }) => value >= goal);
     if (!ok && meters.find(m => m.stat === "Credibility")?.value >= 50)
@@ -419,7 +473,7 @@ export function reduceS03(g, state, a) {
     startChapter(g, r, v.chapter || g.chapters[0].chapter, log);
   } else {
     check(state?.schema === "s03" && state.storyId === g.storyId, "version", 409);
-    r = structuredClone(state);
+    r = structuredClone(s03Resume(g, state));
     const hit = s03Lookup(g).nodes.get(r.nodeId);
     check(hit, "content");
     const cur = s03Current(g, r);
@@ -432,7 +486,7 @@ export function reduceS03(g, state, a) {
     if (action === "advance") {
       check(r.status === "active", "closed", 409);
       check(!cur.gameplay, "gameplay");
-      check(!cur.choices.length, "decision");
+      check(!cur.choices.length && !cur.node.crossroads, "decision");
       move(g, r, hit, log);
     } else if (action === "choose") {
       check(r.status === "active", "closed", 409);
@@ -470,6 +524,8 @@ export function reduceS03(g, state, a) {
           const fx = s03Apply(r, item, gp.id + ":" + item.id);
           if (fx) log.push(fx);
         }
+      const bonus = s03Apply(r, gp[graded.result + "Effects"], gp.id + ":" + graded.result);
+      if (bonus) log.push(bonus);
       // Also support resuming a checkpoint created before gallery-on-entry.
       if (gp.cgId && !r.cgs.includes(gp.cgId)) r.cgs.push(gp.cgId);
       r.gameplay[gp.id] = {
@@ -488,7 +544,7 @@ export function reduceS03(g, state, a) {
         );
     } else if (action === "nextChapter") {
       check(r.status === "chapter_end", "unfinished");
-      startChapter(g, r, r.chapter + 1, log);
+      startChapter(g, r, s03NextChapter(g, r), log);
     } else check(action === "pause", "action");
   }
   r.seq = (r.seq || 0) + 1;

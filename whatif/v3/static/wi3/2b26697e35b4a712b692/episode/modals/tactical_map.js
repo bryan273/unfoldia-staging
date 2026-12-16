@@ -76,7 +76,8 @@ export function TacticalMapOverlay(root, { gameplay: gp, L, image }) {
       current = Lx;
       title.textContent = Lx.text(gp.titleKey);
       if (deduce) progress.textContent = Lx.t("Relics", { n: Math.min(seen.size, items.length - 1) });
-      prompt.textContent = gp.promptKey ? Lx.text(gp.promptKey) : Lx.t("Choose a position on the map.");
+      prompt.textContent = gp.promptKey ? Lx.text(gp.promptKey) : "";
+      prompt.hidden = !gp.promptKey;
       d.setAttribute("aria-label", title.textContent);
       for (const [b, item] of pins) {
         b.lastChild.textContent = Lx.text(item.labelKey);

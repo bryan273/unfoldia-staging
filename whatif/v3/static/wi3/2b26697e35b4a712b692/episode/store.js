@@ -596,7 +596,7 @@ export function openStore(identity, config) {
       const commandId = input.commandId || uuid();
       const commit = await tx((b, s, save) => {
         const prior = b.acks.find((x) => x.id === commandId);
-        if (prior) return { result: prior.result };
+        if (prior) return { result: prior.s03Json ? JSON.parse(prior.s03Json) : prior.result };
         const d = structuredClone(b.data);
         calendar(d, zone, Date.now(), dailyLimit.device);
         const nowIso = new Date().toISOString();
@@ -608,7 +608,21 @@ export function openStore(identity, config) {
           { action, value },
           { graph, reduce: reduceS03, now: Date.now(), uuid, zone },
         );
-        b.acks.push({ id: commandId, digest: action, result });
+        // Keep existing replayable replies, including those written before
+        // Act II. Encode legacy objects once to reduce structured cloning.
+        for (const ack of b.acks) {
+          if (ack.result?.checkpoint?.schema !== "s03") continue;
+          ack.s03Json = JSON.stringify(ack.result);
+          delete ack.result;
+        }
+        // Only caller-supplied keys can be retried. A local tap's generated
+        // UUID never leaves the transaction. Keep its receipt and revision
+        // in the same 400-entry window, not a second copy of the whole run.
+        const ack = { id: commandId, digest: action };
+        if (input.commandId) ack.s03Json = JSON.stringify(result);
+        else ack.result = { ok: true, revision: result.revision, balance: result.balance,
+          receiptId: result.receiptId };
+        b.acks.push(ack);
         if (b.acks.length > 400) b.acks.splice(0, b.acks.length - 400);
         save(d);
         return { result, d };

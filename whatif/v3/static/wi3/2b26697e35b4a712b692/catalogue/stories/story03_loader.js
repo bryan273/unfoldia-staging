@@ -1,4 +1,4 @@
-// Story 03, "The Empress's Last Night" (Ch.1-22). Loads the shared Slice A
+// Story 03, "The Empress's Last Night" (Ch.1-45). Loads the shared story
 // contract: one graph, one locale table per language (lazy, cached in memory)
 // and an asset manifest. Nothing here mutates the fetched JSON.
 export const STORY_ID = "story03";
@@ -33,7 +33,7 @@ export const MODAL_TYPES = Object.freeze([
 export const META = Object.freeze({
   id: STORY_ID,
   genre: "historical",
-  totalChapters: 22,
+  totalChapters: 45,
   title: {
     en: "The Empress's Last Night",
     zh: "皇后的最后一夜",
@@ -41,10 +41,10 @@ export const META = Object.freeze({
     id: "Malam Terakhir Sang Permaisuri",
   },
   premise: {
-    en: "Snow falls on the Forbidden Palace the night the Empress dies. You wake in her place with twenty-two chapters to find the poisoner, choose your allies and decide who rules at dawn.",
-    zh: "皇后殒命的那一夜，紫禁城落满白雪。你在她的身体里醒来，用二十二章揭开毒杀真相、选择盟友，并决定黎明时由谁执掌天下。",
-    vi: "Tuyết phủ Tử Cấm Thành vào đêm Hoàng hậu băng hà. Bạn tỉnh lại trong thân xác nàng, có hai mươi hai chương để tìm kẻ đầu độc, chọn đồng minh và quyết định ai sẽ trị vì lúc bình minh.",
-    id: "Salju menutupi Istana Terlarang pada malam Permaisuri wafat. Kamu terbangun di tubuhnya dan punya dua puluh dua bab untuk menemukan peracun, memilih sekutu, dan menentukan siapa yang berkuasa saat fajar.",
+    en: "Snow falls on the Forbidden Palace the night the Empress dies. You wake in her place with forty-five chapters to find the poisoner, choose your allies and decide who rules at dawn.",
+    zh: "皇后殒命的那一夜，紫禁城落满白雪。你在她的身体里醒来，用四十五章揭开毒杀真相、选择盟友，并决定黎明时由谁执掌天下。",
+    vi: "Tuyết phủ Tử Cấm Thành vào đêm Hoàng hậu băng hà. Bạn tỉnh lại trong thân xác nàng, có bốn mươi lăm chương để tìm kẻ đầu độc, chọn đồng minh và quyết định ai sẽ trị vì lúc bình minh.",
+    id: "Salju menutupi Istana Terlarang pada malam Permaisuri wafat. Kamu terbangun di tubuhnya dan punya empat puluh lima bab untuk menemukan peracun, memilih sekutu, dan menentukan siapa yang berkuasa saat fajar.",
   },
 });
 
@@ -119,7 +119,15 @@ export function validateGraph(g) {
 
 export async function loadGraph(signal) {
   if (cache.graph) return cache.graph;
-  const g = await json("graph_ch01_22.json", signal);
+  let g = await json("graph_ch01_22.json", signal);
+  if (g.continuation === "ch23_45") {
+    const second = await json("graph_ch23_45.json", signal);
+    const chapters = [...g.chapters, ...second.chapters];
+    if (chapters.length !== META.totalChapters || chapters.some((c, i) => c.chapter !== i + 1))
+      throw Object.assign(Error("s03:chapters"), { code: "contract" });
+    g = { ...g, chapters, totalChapters: chapters.length, endingRoutes: second.endingRoutes,
+      coinChoices: [...g.coinChoices, ...second.coinChoices] };
+  }
   const errors = validateGraph(g);
   if (errors.length)
     throw Object.assign(Error("s03:contract " + errors.slice(0, 5).join(", ")), {
@@ -133,8 +141,12 @@ export async function loadGraph(signal) {
 export async function loadLocale(lang, signal) {
   const l = s03Lang(lang);
   if (cache.locales.has(l)) return cache.locales.get(l);
-  const pending = json("locales/" + l + ".json", signal).then(
-    (raw) => Object.freeze({ ...(raw?.strings || raw) }),
+  const pending = Promise.all([
+    json("locales/" + l + ".json", signal),
+    loadGraph(signal).then(g => g.continuation === "ch23_45" ?
+      json("locales/" + l + "_ch23_45.json", signal) : {}),
+  ]).then(
+    ([raw, second]) => Object.freeze({ ...(raw?.strings || raw), ...second }),
     (e) => {
       cache.locales.delete(l);
       throw e;
@@ -182,13 +194,23 @@ export function textOf(locale, fallback, key, vars) {
 // The manifest is the presence registry: an asset that is not listed, or not
 // generated yet, is never requested, so fallbacks render without 404 noise.
 const PENDING = new Set(["pending", "planned", "missing", "todo", "failed", "queued"]);
+const SCENE_PLATES = Object.freeze({
+  CG_S03_09: "BG_S03_07", CG_S03_10: "BG_S03_13", CG_S03_11: "BG_S03_19",
+  CG_S03_12: "BG_S03_17", CG_S03_13: "BG_S03_06", CG_S03_14: "BG_S03_22",
+  CG_S03_15: "BG_S03_11", CG_S03_16: "BG_S03_05", CG_S03_17: "BG_S03_08",
+  CG_S03_18: "BG_S03_01",
+});
 export function assetUrl(manifest, id, explicit, variant = "src") {
   if (!id) return null;
   const list = manifest?.assets;
   const rec = Array.isArray(list)
     ? list.find((a) => a.id === id || a.assetId === id)
     : list?.[id];
-  if (!rec || PENDING.has(String(rec.status || "").toLowerCase())) return null;
+  if (!rec || PENDING.has(String(rec.status || "").toLowerCase())) {
+    // Until final CGs are delivered, display the location of the unlocked scene.
+    const plate = SCENE_PLATES[id];
+    return plate ? assetUrl(manifest, plate, null, "sceneSrc") : null;
+  }
   const path = typeof rec === "string" ? rec : rec[variant] || rec.src || rec.path || rec.url || explicit;
   if (!path || typeof path !== "string" || path.includes("..")) return null;
   try {
@@ -220,7 +242,7 @@ export function index(graph) {
 // fetch, so the catalogue renders synchronously.
 const BANNER = {
   label: { en: "Flagship story", zh: "旗舰故事", vi: "Truyện chủ lực", id: "Cerita unggulan" },
-  meta: { en: "22 chapters · 3 endings", zh: "22 章 · 3 个结局", vi: "22 chương · 3 kết thúc", id: "22 bab · 3 akhir" },
+  meta: { en: "45 chapters · 6 endings", zh: "45 章 · 6 个结局", vi: "45 chương · 6 kết thúc", id: "45 bab · 6 akhir cerita" },
   cta: { en: "Enter the palace", zh: "进入宫殿", vi: "Vào cung", id: "Masuk istana" },
 };
 export function s03Banner(lang, run) {
@@ -242,7 +264,7 @@ export function s03Banner(lang, run) {
     ["strong", pick(META.title, l), "title"],
     ["span", pick(META.premise, l), "premise"],
     ["span", pick(BANNER.meta, l), "meta"],
-    ["span", run ? pick({en:"Chapter",vi:"Chương",zh:"章节",id:"Bab"},l) + " " + run.chapter + " · " + pick(BANNER.cta,l) : pick(BANNER.cta, l), "cta"],
+    ["span", run?.status === "completed" && run.flags?.ENDING ? pick({en:"Decision receipt",zh:"抉择回执",vi:"Biên lai quyết định",id:"Catatan keputusan"},l) : run ? pick({en:"Chapter",vi:"Chương",zh:"章节",id:"Bab"},l) + " " + run.chapter + " · " + pick(BANNER.cta,l) : pick(BANNER.cta, l), "cta"],
   ];
   for (const [tag, text, cls] of parts) {
     const n = document.createElement(tag);

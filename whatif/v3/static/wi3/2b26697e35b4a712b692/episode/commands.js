@@ -1,3 +1,4 @@
+import { s03Current, s03NextChapter, s03Resume } from "./s03_engine.js";
 import { check, reduceEpisode, validateRevision } from "./reducer.js";
 import { getStory, normalizePreferences } from "../catalogue/packages.js";
 
@@ -405,7 +406,7 @@ export const s03Economy = Object.freeze({
   chapterCoins: 20,
   starterDemo: 70,
   priceVersion: "s03demo1",
-  coinChoices: Object.freeze({ 4: 30, 8: 25, 12: 30, 21: 35 }),
+  coinChoices: Object.freeze({ 4: 30, 8: 25, 12: 30, 21: 35, 25: 30, 30: 30, 35: 35, 40: 40 }),
 });
 export function s03Empty() {
   return { runs: {}, active: null, opened: [], days: {}, cgs: [], purchases: [], starter: false };
@@ -508,7 +509,7 @@ export function executeS03(d, q, { graph, reduce, now, uuid, zone }) {
     v = q.value || {},
     time = new Date(now).toISOString();
   const storyId = graph.storyId;
-  let run = s.runs[storyId] || null,
+  let run = s03Resume(graph, s.runs[storyId]) || null,
     receiptId,
     opened;
   const env = { zone, now, time, uuid, useCoins: v.useCoins === true };
@@ -516,6 +517,10 @@ export function executeS03(d, q, { graph, reduce, now, uuid, zone }) {
     run = { ...out.state, lastSaved: time };
     s.runs[storyId] = run;
     s.active = run.runId;
+    if (run.status === "completed" && run.flags.ENDING) {
+      s.endings ??= [];
+      if (!s.endings.includes(run.flags.ENDING)) s.endings.push(run.flags.ENDING);
+    }
     for (const cg of run.cgs) if (!s.cgs.includes(cg)) s.cgs.push(cg);
     return out;
   };
@@ -524,6 +529,8 @@ export function executeS03(d, q, { graph, reduce, now, uuid, zone }) {
     case "begin":
     case "restart": {
       if (q.action === "begin") check(!run || run.status === "archived", "run", 409);
+      delete s.crossroads;
+      delete s.vow;
       opened = s03Open(d, 1, env);
       if (opened.receiptId) receiptId = opened.receiptId;
       out = commit(
@@ -537,7 +544,7 @@ export function executeS03(d, q, { graph, reduce, now, uuid, zone }) {
     }
     case "unlockChapter": {
       check(run, "missing", 404);
-      const n = v.chapter ?? run.chapter + 1;
+      const n = v.chapter ?? s03NextChapter(graph, run);
       check(Number.isInteger(n) && graph.chapters.some((c) => c.chapter === n), "chapter");
       opened = s03Open(d, n, env);
       receiptId = opened.receiptId;
@@ -545,11 +552,12 @@ export function executeS03(d, q, { graph, reduce, now, uuid, zone }) {
     }
     case "nextChapter": {
       check(run, "missing", 404);
-      const n = run.chapter + 1;
+      const n = s03NextChapter(graph, run);
       check(graph.chapters.some((c) => c.chapter === n), "chapter");
       opened = s03Open(d, n, env);
       receiptId = opened.receiptId;
       out = commit(reduce(graph, run, { action: "nextChapter" }));
+      if (n === 37) s.vow = run;
       break;
     }
     case "choose": {
@@ -560,6 +568,7 @@ export function executeS03(d, q, { graph, reduce, now, uuid, zone }) {
         .find((n) => n.nodeId === run.nodeId);
       const c = node?.choices?.find((x) => x.id === v.id);
       check(c, "unavailable");
+      if (node.crossroads) s.crossroads = run;
       const paid = c.coinCost > 0;
       if (paid) {
         check(v.confirm === true, "confirm");
@@ -573,6 +582,22 @@ export function executeS03(d, q, { graph, reduce, now, uuid, zone }) {
     case "pause": {
       check(run, "missing", 404);
       out = commit(reduce(graph, run, { action: q.action, value: v }));
+      break;
+    }
+    case "revisitVow": {
+      // Only a run caught between the authored thresholds can revisit the
+      // last partner choice. Buying the Ch.40 seal already opens all six.
+      check(run?.status === "active" && s.vow?.runId === run.runId && s.vow.chapter === 37, "unavailable");
+      const cur = s03Current(graph, run);
+      check(cur.node.crossroads && !cur.choices.length && v.confirm === true, "unavailable");
+      out = commit({ state: { ...s.vow, name: run.name, lang: run.lang, seq: run.seq + 1 } });
+      break;
+    }
+    case "crossroads": {
+      check(run?.status === "completed" && s.crossroads?.runId === run.runId, "unfinished");
+      // Restore narrative state only. Receipts, permanent unlocks and today's
+      // allowance remain in the profile. Rewind does not consume an opening.
+      out = commit({ state: { ...s.crossroads, name: run.name, lang: run.lang, seq: run.seq + 1 } });
       break;
     }
     case "setLang": {

@@ -13,7 +13,7 @@ import {
   textOf,
   assetUrl,
 } from "../catalogue/stories/story03_loader.js";
-import { s03Current, s03History, s03Lookup, s03Test } from "./s03_engine.js";
+import { s03Current, s03History, s03Lookup, s03Test, s03Partner, s03Resume, s03NextChapter } from "./s03_engine.js";
 import { s03Allowance, s03Economy } from "./commands.js";
 import { s03Bonds } from "./journal.js";
 import { s03t, LANG_SHORT, LANG_NAMES, npcFallback } from "./s03_copy.js";
@@ -58,11 +58,22 @@ export function activeLang(ctx) {
 }
 const htmlLang = (l) => (l === "zh" ? "zh-CN" : l);
 const playerSpeakers = new Set(["mc", "player", "MC", "you"]);
-// Camera cues for the opening only. A narrator may describe a subject without
+// A narrator may describe a subject without
 // becoming that speaker. Dialogue expressions still come from the script.
 const cup = { shot: "insert", prop: "PROP_S03_01" };
 const grief = { shot: "reaction", actor: "xiao_jingxuan", expression: "vulnerable", pose: "lower" };
-const openingShots = Object.freeze({
+const storyShots = Object.freeze({
+  "ch03.s01.n001": { shot: "insert", prop: "PROP_S03_03", pose: "reveal" },
+  "ch06.s01.n003": { shot: "insert", prop: "PROP_S03_08", pose: "reveal" },
+  "ch08.s02.n012": { shot: "insert", prop: "PROP_S03_03", pose: "reveal" },
+  "ch12.s02.n001": { shot: "insert", prop: "PROP_S03_10", pose: "reveal" },
+  "ch13.s04.n003": { shot: "insert", prop: "PROP_S03_03", pose: "reveal" },
+  "ch15.s03.n001": { shot: "insert", prop: "PROP_S03_10", pose: "reveal" },
+  "ch18.s01.n004": { shot: "medium", actor: "consort_shen", expression: "cold", pose: "enter" },
+  "ch20.s01.n000": cup,
+  "ch22.s01.n001": { shot: "medium", actor: "dowager_cining", expression: "cold", pose: "lower" },
+  "ch22.s02.n009": { shot: "insert", prop: "PROP_S03_02B", pose: "reveal" },
+  "ch22.s03.n002": { shot: "insert", prop: "PROP_S03_02B", pose: "reveal" },
   "ch01.s01.n001": { ...cup, pose: "reveal" },
   "ch01.s01.n002": { shot: "medium", actor: "xiao_jingxuan", pose: "enter" },
   "ch01.s01.n004": { shot: "close", pose: "inhale" },
@@ -93,7 +104,7 @@ function toolButton(label, fn, cls, path) {
 // Localized lookup bundle passed to every surface and modal.
 export async function localize(lang, extra = {}) {
   const [locale, en] = await Promise.all([
-    loadLocale(lang).catch(() => ({})),
+    loadLocale(lang),
     lang === "en" ? null : loadLocale("en").catch(() => ({})),
   ]);
   const t = s03t(lang);
@@ -170,7 +181,11 @@ export async function mountS03(host, route, ctx) {
     hud = el("header", null, "s03-hud"),
     reader = el("section", null, "s03-reader"),
     toast = el("output", null, "s03-toast");
-  stage.append(bgLayer, spriteLayer);
+  const ensemble = el("div", null, "s03-ensemble");
+  const wings = ["left", "right"].map(side => el("div", null, side));
+  const place = el("div", null, "s03-place");
+  ensemble.append(...wings);
+  stage.append(bgLayer, ensemble, spriteLayer, place);
   stage.setAttribute("aria-hidden", "true");
   const syncVisibility = () => { stage.dataset.paused = String(document.hidden); };
   document.addEventListener("visibilitychange", syncVisibility, { signal });
@@ -219,7 +234,7 @@ export async function mountS03(host, route, ctx) {
 
   async function refreshView() {
     view = await store.read();
-    run = view?.s03?.runs?.[STORY_ID] || null;
+    run = s03Resume(graph, view?.s03?.runs?.[STORY_ID]) || null;
   }
   async function boot() {
     try {
@@ -227,7 +242,7 @@ export async function mountS03(host, route, ctx) {
       if (signal.aborted) return;
       if (!store?.s03) throw Object.assign(Error("store"), { code: "store" });
       view = await store.s03Seed();
-      run = view?.s03?.runs?.[STORY_ID] || null;
+      run = s03Resume(graph, view?.s03?.runs?.[STORY_ID]) || null;
       L = await localize(lang, { vars: varsFor(run) });
       if (signal.aborted) return;
       recasting = takeCasting(run);
@@ -278,7 +293,18 @@ export async function mountS03(host, route, ctx) {
     root.lang = htmlLang(lang);
     root.dataset.lang = lang;
     if (!graph) return boot();
-    const nextL = await localize(lang, { vars: varsFor(run) });
+    let nextL;
+    try {
+      nextL = await localize(lang, { vars: varsFor(run) });
+    } catch {
+      if (signal.aborted || lang !== next) return;
+      if (modal) {
+        modal.close();
+        modal = null;
+      }
+      unavailable();
+      return;
+    }
     if (signal.aborted || lang !== next) return;
     L = nextL;
     L.vars = varsFor(run);
@@ -292,7 +318,7 @@ export async function mountS03(host, route, ctx) {
       const previous = run;
       const saved = await store.s03(graph, "setLang", { lang: next });
       if (saved?.checkpoint && !signal.aborted && lang === next && run === previous)
-        run = saved.checkpoint;
+        run = s03Resume(graph, saved.checkpoint);
     }
   }
   function chooseLang(l) {
@@ -434,7 +460,8 @@ export async function mountS03(host, route, ctx) {
   function hudBar(cur) {
     const t = L.t;
     hud.replaceChildren();
-    const chapterTitle = cur?.chapter?.titleKey ? L.text(cur.chapter.titleKey) : "";
+    const ending = graph.endingRoutes?.find(e => e.id === run.flags.ENDING && e.chapter === run.chapter);
+    const chapterTitle = ending ? L.text(ending.titleKey) : cur?.chapter?.titleKey ? L.text(cur.chapter.titleKey) : "";
     const label = t("Chapter", { n: run.chapter });
     const same = chapterTitle.replace(/\s/g, "") === label.replace(/\s/g, "");
     const title = el("h1", label + (chapterTitle && !same ? " · " + chapterTitle : ""), "s03-title");
@@ -458,8 +485,12 @@ export async function mountS03(host, route, ctx) {
     );
     hud.append(title, stats, coins, tools);
   }
+  function actorFor(id) {
+    return id === "partner" ? s03Partner(run) : id;
+  }
   function speakerName(node) {
-    const id = node.speakerId;
+    const id = actorFor(node.speakerId);
+    if (id === "both") return ["xiao_jingxuan","huo_xiao"].map(k => L.name(k, graph)).join(" & ");
     if (!id || id === "narrator" || id === "narration") return null;
     if (playerSpeakers.has(id)) return L.vars.name;
     return L.name(id, graph);
@@ -469,9 +500,22 @@ export async function mountS03(host, route, ctx) {
   function illustration(node) {
     return node.fullScene ? assetUrl(manifest, node.bgId, null, "sceneSrc") : art(node.cgId);
   }
+  function camera(node) {
+    const cue = node.stageCue || storyShots[node.nodeId];
+    if (cue || node.chapter === 1) return cue;
+    const last = run.decisions.at(-1);
+    const offer = last && s03Lookup(graph).nodes.get(last.nodeId)?.node.choices.find(c => c.id === last.choiceId);
+    if (offer?.outcomeNodeIds?.[0] === node.nodeId && node.speakerId)
+      return { shot:"reaction", pose:node.spriteExpression === "vulnerable" ? "lower" : "reach" };
+    if (node.type === "thought") return { shot:"close", pose:"inhale" };
+    if (node.type === "choice") return { actor:"mc", shot:"medium", pose:"inhale" };
+    if (node.spriteExpression === "shocked" || node.spriteExpression === "angry")
+      return { shot:"close", pose:"reach" };
+    if (node.spriteExpression === "warm") return { shot:"medium", pose:"inhale" };
+  }
   function stageSubject(node) {
-    const cue = openingShots[node.nodeId];
-    const actor = cue?.actor || node.speakerId;
+    const cue = camera(node);
+    const actor = actorFor(cue?.actor || node.speakerId);
     const expr = cue?.expression || node.spriteExpression || "neutral";
     const src = cue?.prop ? art(cue.prop) : spriteFor(actor, expr);
     const shot = cue?.shot || (playerSpeakers.has(actor) ? "close" : "medium");
@@ -491,10 +535,23 @@ export async function mountS03(host, route, ctx) {
     const subject = fullArt ? { src: null, shot: "wide" } : stageSubject(node);
     stage.dataset.shot = subject.shot;
     const sp = crossfade(spriteLayer, subject.src, { reduced: still, fallback: subject.fallback });
-    sp.dataset.speaker = node.speakerId || "";
+    sp.dataset.speaker = actorFor(node.speakerId) || "";
     sp.dataset.shot = subject.shot;
     sp.dataset.pose = subject.pose || "";
-    const winter = node.bgId === "BG_S03_09" ? "embers" : !!cur.scene.winterExterior;
+    const cue = camera(node);
+    stage.dataset.look = cue?.look || "";
+    stage.dataset.group = cue?.flank ? (subject.src ? "three" : "two") : "";
+    place.textContent = cue?.captionKey ? L.text(cue.captionKey) : "";
+    if (cue?.flank || ensemble.dataset.active === "true") {
+      ensemble.dataset.active = String(!!cue?.flank);
+      for (const [i, host] of wings.entries()) {
+        const id = cue?.flank?.[i];
+        crossfade(host, id ? spriteFor(id, cue.expression) : null, {
+          reduced: still, fallback: id ? spriteFor(id) : null,
+        });
+      }
+    }
+    const winter = node.bgId === "BG_S03_09" ? "embers" : cue?.snow ?? !!cur.scene.winterExterior;
     if (winter !== lastSnow) {
       snowFx?.remove();
       snowFx = winter ? snow(stage, { reduced, embers: winter === "embers" }) : null;
@@ -569,11 +626,19 @@ export async function mountS03(host, route, ctx) {
     }
     const cgSource = illustration(node);
     if (playerSpeaking || (!cgSource && !cur.choices.length && !cur.gameplay)) reader.append(speaker);
+    // The opening slates are visual, so include the place in the spoken text alternative.
+    if (node.stageCue?.captionKey) speaker.setAttribute("aria-label", L.text(node.stageCue.captionKey));
+    if (node.stageCue?.look && ["Jade","Teacups","WinterAir","SpringAir","Promise","DistantBell"].includes(node.sfxId))
+      speaker.append(el("small", t(node.sfxId), "s03-caption"));
     // Anchor the immediate relationship change to the speaking character. It
     // remains readable through a reload and never covers the reaction shot.
-    if (openingShots[node.nodeId]?.shot === "reaction" && decision && who) {
+    if (camera(node)?.shot === "reaction" && decision && who) {
       const choice = s03Lookup(graph).nodes.get(decision.nodeId)?.node.choices.find(c => c.id === decision.choiceId);
-      const changes = choice?.outcomeNodeIds[0] === node.nodeId && choice.relDeltas?.[node.speakerId];
+      const firstResponse = choice?.outcomeNodeIds.find(id => {
+        const response = s03Lookup(graph).nodes.get(id)?.node;
+        return response?.speakerId === node.speakerId && s03Test(response.conditions, run);
+      });
+      const changes = firstResponse === node.nodeId && (choice.relDeltas?.[actorFor(node.speakerId)] || choice.relDeltas?.[node.speakerId]);
       if (changes) {
         const response = el("output", null, "s03-response");
         for (const [axis, amount] of Object.entries(changes))
@@ -593,6 +658,18 @@ export async function mountS03(host, route, ctx) {
       img.src = cgSource;
       img.alt = L.text(node.textKey);
       cg.append(img);
+      if (node.previewActor && !manifest.assets?.some?.(a => a.id === node.cgId && a.src)) {
+        cg.classList.add("s03-location");
+        const character = spriteFor(actorFor(node.previewActor), node.spriteExpression);
+        if (character) {
+          const actor = el("img", null, "scene-actor");
+          actor.src = character;
+          actor.alt = "";
+          actor.onerror = () => actor.remove();
+          cg.append(actor);
+        }
+        cg.append(el("span", t("Location art"), "legend"));
+      }
       root.insertBefore(cg, reader);
     }
     if (cur.gameplay) {
@@ -609,13 +686,27 @@ export async function mountS03(host, route, ctx) {
         reader.append(list);
         return;
       }
+      const brief = cur.choices.every(c => c.briefKey && L.has(c.briefKey));
+      if (brief) {
+        list.id = "s03-options";
+        const toggle = btn(t("Full choices"), () => {
+          const expand = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(expand));
+          toggle.textContent = t(expand ? "Short choices" : "Full choices");
+          for (const [i, c] of cur.choices.entries())
+            list.children[i].querySelector(".label").textContent = L.text(expand ? c.labelKey : c.briefKey);
+        }, "s03-btn ghost s03-expand");
+        toggle.setAttribute("aria-controls", list.id);
+        toggle.setAttribute("aria-expanded", "false");
+        reader.append(toggle);
+      }
       for (const [index, c] of cur.choices.entries()) {
         const li = el("li");
         const b = btn("", () => choose(c), "s03-choice");
         b.dataset.choiceId = c.id;
         b.dataset.key = String(index + 1);
         b.setAttribute("aria-keyshortcuts", b.dataset.key);
-        b.append(el("span", L.text(c.labelKey), "label"));
+        b.append(el("span", L.text(brief ? c.briefKey : c.labelKey), "label"));
         if (c.coinCost > 0) {
           b.dataset.coin = String(c.coinCost);
           const badge = el("span", null, "coin");
@@ -629,6 +720,14 @@ export async function mountS03(host, route, ctx) {
       reader.append(list);
       return;
     }
+    if (node.crossroads) {
+      root.dataset.state = "decision";
+      reader.replaceChildren(el("p", t("No ending"), "s03-text"));
+      if (view.s03.vow?.runId === run.runId)
+        reader.append(btn(t("Revisit vow"), confirmVow, "s03-btn primary revisit"));
+      reader.append(btn(t("Bonds"), openBonds), btn(t("Exit"), exit, "s03-btn ghost"));
+      return;
+    }
     reader.append(btn(t("Continue"), advance, "s03-btn primary s03-continue"));
   }
   function chapterEnd() {
@@ -639,15 +738,21 @@ export async function mountS03(host, route, ctx) {
     reader.scrollTop = 0;
     const box = el("div", null, "s03-chapter-end");
     if (run.status === "completed") {
-      finale(box, { L, graph, run, art, gallery: openGallery, restart, exit, unlocked: view.s03.cgs || run.cgs });
+      finale(box, { L, graph, run, art, portrait: spriteFor("mc"), gallery: openGallery, restart, exit, unlocked: view.s03.cgs || run.cgs,
+        endings: view.s03.endings || [], crossroads: view.s03.crossroads ? crossroads : null });
       reader.append(box);
       return;
     }
-    const n = run.chapter + 1;
+    const n = s03NextChapter(graph, run);
+    const target = s03Lookup(graph).chapters.get(n);
+
     const a = s03Allowance(view, zone(), Date.now());
     const owned = view.s03?.opened?.includes(n);
     box.dataset.next = String(n);
-    box.append(el("h2", t("Chapter complete")), el("p", t("Free chapters today: {n} of {m}", { n: a.remaining, m: a.limit }), "s03-allowance"));
+    box.append(el("small", t("Chapter complete"), "s03-coming"));
+    const titleKey = run.chapter === 41 ? "ending." + run.flags.ENDING : target?.titleKey;
+    box.append(el("h2", t("Chapter", { n }) + (titleKey ? " · " + L.text(titleKey) : "")),
+      el("p", t("Free chapters today: {n} of {m}", { n: a.remaining, m: a.limit }), "s03-allowance"));
     if (owned || a.remaining > 0) {
       box.append(
         btn(owned ? t("Next chapter") : t("Open free", { m: a.limit }), () => nextChapter(false), "s03-btn primary s03-next"),
@@ -771,6 +876,30 @@ export async function mountS03(host, route, ctx) {
     if (result.opened === "coins") say(L.t("Receipt saved", { n: s03Economy.chapterCoins }));
     const d = deltas(result.effects);
     if (d) say(d);
+  }
+  function confirmVow() {
+    const d = el("dialog", null, "s03-modal s03-confirm");
+    const t = L.t;
+    d.append(el("h2", t("Revisit vow")), el("p", t("Revisit warning")),
+      btn(t("Cancel"), () => d.close(), "s03-btn ghost cancel"),
+      btn(t("Revisit vow"), async () => {
+        d.close();
+        const result = await send("revisitVow", { confirm: true });
+        if (!result.ok) return failure(result);
+        lastNodeId = null;
+        paint();
+        reader.querySelector("button")?.focus();
+      }, "s03-btn primary confirm"));
+    d.onclose = () => d.remove();
+    root.append(d);
+    d.showModal();
+  }
+  async function crossroads() {
+    const result = await send("crossroads");
+    if (!result.ok) return failure(result);
+    lastNodeId = null;
+    paint();
+    reader.querySelector(".s03-choice")?.focus();
   }
   function restart() {
     confirmRestart(root, L, run, () => {
@@ -902,7 +1031,7 @@ export async function mountS03(host, route, ctx) {
       if (e.target.closest?.("button,a") && !e.target.closest(".s03-continue")) return;
       e.preventDefault();
       advance();
-    } else if (/^[1-4]$/.test(e.key) && root.dataset.state === "decision") {
+    } else if (/^[1-6]$/.test(e.key) && root.dataset.state === "decision") {
       const action = reader.querySelectorAll(".s03-choice")[Number(e.key) - 1];
       if (action) { e.preventDefault(); action.click(); }
     }

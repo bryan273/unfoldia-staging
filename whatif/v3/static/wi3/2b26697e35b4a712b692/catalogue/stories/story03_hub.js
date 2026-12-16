@@ -60,11 +60,11 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
     el("small", t("Featured"), "badge"),
     el("h1", title),
     el("p", premise),
-    el("p", t("22 chapters"), "meta"),
+    el("p", t("Campaign"), "meta"),
   );
   const actions = el("div", null, "actions");
   const enter = link(
-    run ? t("Continue Chapter {n}", { n: run.chapter }) : t("Enter the palace"),
+    run?.status === "completed" && run.flags?.ENDING ? t("Receipt") : run ? t("Continue Chapter {n}", { n: run.chapter }) : t("Enter the palace"),
     "#/dreamlife/play/" + STORY_ID,
     "s03-btn primary s03-enter",
   );
