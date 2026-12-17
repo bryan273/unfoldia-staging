@@ -54,7 +54,7 @@
 #ferryHUD{position:fixed;inset:0;z-index:18;pointer-events:none;color:#fff1d5;text-shadow:0 2px 5px #000,0 0 10px #000;font:500 clamp(16px,1.4vw,29px)/1.4 Georgia,SimSun,serif;letter-spacing:.018em}
 #ferryHUD[hidden],#ferryHUD [hidden]{display:none!important}
 #ferryHUD:lang(vi){font-family:"Segoe UI",Arial,sans-serif;letter-spacing:normal}
-#ferryHUD section{position:absolute;top:5%;left:3.4%;width:max-content;max-width:84%;padding:.02em .89em;border-left:1px solid #cf9f68;transition:opacity .4s}
+#ferryHUD section{position:absolute;top:5%;left:3.4%;width:max-content;max-width:calc(93% - clamp(105px,18vw,225px) - 20px);padding:.02em .89em;border-left:1px solid #cf9f68;transition:opacity .4s}
 #ferryHUD section:before{content:'';position:absolute;z-index:-1;inset:-1.5em -3em -1.5em -3em;background:radial-gradient(ellipse at 30% 50%,#090606a1,transparent 73%)}
 #ferryHUD header{margin:0 0 4px;padding:0;text-transform:uppercase;color:#ddbc8d;font:600 clamp(11px,.88vw,19px)/1.32 system-ui,sans-serif;letter-spacing:.159em}
 #ferryAim,#ferryCaption,#ferryPrompt{position:absolute;transform:translate(-50%,-50%);text-align:center;left:50%}
@@ -86,7 +86,22 @@
   margin-right:.14em;
 }
 #ferryKeys {margin-top:.58em}
-#ferryKeys>span:first-child {margin-right:-.4em}
+#ferryHUD :is(#ferryMapToggle,#ferryGuideToggle) {
+  pointer-events:auto;
+  cursor:pointer;
+  min-height:34px;
+  padding:4px 8px;
+  margin:0;
+  border:1px solid #b78f56;
+  border-radius:5px;
+  background:#1d130df2;
+  color:#fff1d5;
+  font:600 clamp(12px,1vw,16px)/1.35 system-ui,sans-serif;
+  letter-spacing:normal;
+  text-transform:none;
+}
+#ferryHUD :is(#ferryMapToggle,#ferryGuideToggle):focus-visible{outline:2px solid #fff1d5;outline-offset:2px}
+#ferryGuideToggle[aria-pressed="false"]{opacity:.75}
 #ferryLesson {
   position:absolute;
   left:50%;
@@ -99,7 +114,17 @@
   background:linear-gradient(90deg,transparent,#0d0907d9 11% 89%,transparent);
 }
 #ferryHUD #ferryDirection {
-  margin-top:.78em;
+  position:absolute;
+  top:39%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:max-content;
+  max-width:86%;
+  justify-content:center;
+  padding:.26em .78em;
+  border-radius:5px;
+  text-align:center;
+  background:#150e09dd;
   gap:.63em;
   font-weight:600;
   color:#fff3d3;
@@ -115,18 +140,30 @@
   box-sizing:border-box;
   position:absolute;
   right:3.4%;
-  top:48%;
-  transform:translateY(-50%);
-  width:min(41vw,65vh,560px);
-  padding:clamp(16px,2.1vw,32px);
+  top:5%;
+  z-index:1;
+  width:clamp(105px,18vw,225px);
+  padding:5px;
   color:#372419;
   text-shadow:none;
   background:linear-gradient(120deg,#ffebbdca,#f0d4a4c7),#ccaa75 url('../assets/map02/surfaces/mulberry-color.webp') center/490px;
   box-shadow:0 16px 40px #06030294,0 0 42px #77340026 inset;
   border:1px solid #8b693e;
-  outline:1px solid #92663280;
-  outline-offset:-8px;
 }
+#ferryChart.expanded {
+  top:50%;
+  left:50%;
+  right:auto;
+  width:min(92vw,115vh,920px);
+  max-height:92vh;
+  overflow:auto;
+  pointer-events:auto;
+  transform:translate(-50%,-50%);
+  padding:clamp(10px,2vw,24px);
+  outline:1px solid #92663280;
+  outline-offset:-6px;
+}
+#ferryHUD #ferryMapToggle{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;margin-bottom:4px}
 #ferryChart .chartTitle,#ferryChart small {
   color:#804027;
   font:700 clamp(11px,.88vw,15px)/1.35 system-ui,sans-serif;
@@ -148,6 +185,7 @@
   background-image:linear-gradient(#7e572211 1px,transparent 1px),linear-gradient(90deg,#7e572211 1px,transparent 1px);
   background-size:4% 7.09%;
 }
+#ferryChart.expanded canvas{max-height:56vh;object-fit:contain}
 #ferryChart .chartLegend {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -175,14 +213,8 @@
 }
 #ferryChart p {margin:.29em 0 0;font-size:clamp(15px,1.29vw,20px);line-height:1.4}
 #ferryHUD:lang(vi) #ferryChart h2 {font-family:"Segoe UI",Arial,sans-serif}
-#ferryHUD:has(#ferryChart:not([hidden])) section {max-width:44%}
-#ferryHUD:has(#ferryChart:not([hidden])) :is(#ferryCaption,#ferryPrompt,#ferryLesson) {
-  left:27%;
-  max-width:40%;
-}
 @media(max-height:620px) {
-  #ferryChart {width:40vw;padding:15px 19px}
-  #ferryChart canvas {width:auto;height:29vh;max-width:100%;margin:auto}
+  #ferryChart.expanded canvas {max-height:37vh}
   #ferryChart h2 {font-size:19px}
   #ferryChart p {font-size:14px}
   #ferryChart .chartLegend{margin:.5em 0;padding-bottom:.5em}

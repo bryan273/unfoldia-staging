@@ -1,6 +1,6 @@
 import {goal,hiding} from './passages.js';
 import {cell} from './plan.js';
-import {wayfinding} from './wayfinding.js';
+import {wayfinding} from './wayfinding.js?v=chart1';
 
 export function display(api,sim,text){
   const root=document.createElement('div');
@@ -10,12 +10,10 @@ export function display(api,sim,text){
       <header></header>
       <div id="ferryObjective" aria-live="polite"></div>
       <div id="ferryKeys" hidden>
-        <span data-word="chartHold"></span>
-        <span><kbd>Tab</kbd> <span data-word="chartMap"></span></span>
-        <span><kbd>G</kbd> <span data-word="chartGuide"></span></span>
+        <button type="button" id="ferryGuideToggle" aria-controls="ferryDirection" aria-pressed="true"><kbd>I</kbd> <span data-word="chartGuide"></span></button>
       </div>
-      <div id="ferryDirection" hidden><i aria-hidden="true"></i><span></span></div>
     </section>
+    <div id="ferryDirection" hidden><i aria-hidden="true"></i><span></span></div>
     <div id="ferryLesson" hidden>
       <span><kbd>WASD</kbd> <span data-word="chartWalk"></span></span>
       <span data-word="chartLook"></span>
@@ -24,15 +22,17 @@ export function display(api,sim,text){
     <i id="ferryAim"></i><div id="ferryPrompt"></div><div id="ferryCaption" aria-live="polite"></div>
     <div id="ferryBreath"></div>
     <aside id="ferryChart" hidden>
-      <div class="chartTitle" data-word="where"></div>
-      <h2></h2>
+      <button type="button" id="ferryMapToggle" aria-controls="ferryChartDetails" aria-expanded="false"><span data-word="chartMap"></span> <kbd>M</kbd></button>
       <canvas width="780" height="440" aria-hidden="true"></canvas>
+      <div id="ferryChartDetails" hidden>
+      <h2></h2>
       <div class="chartLegend">
         <div><small data-word="chartHere"></small><strong class="chartHere"></strong></div>
         <div><small data-word="chartDestination"></small><strong class="chartTo"></strong></div>
       </div>
       <div class="chartTitle" data-word="chartJournal"></div>
       <p></p>
+      </div>
     </aside>
     <div id="ferryContinue" hidden><article><h2></h2><button></button><button></button></article></div>`;
   document.body.append(root);
@@ -79,8 +79,8 @@ export function display(api,sim,text){
     const key=!sim.connected?'link':s.lost?'lost':down?'down':hide?'hideIn':onboard?'aboard':g.key;
     const line=text(key);
     if(objective.textContent!==line){objective.textContent=line;start=now;}
-    chart(s,pose,room,g,item,now,!!room&&key===g.key&&view.travel<.02);
-    area.style.opacity=now-start>7&&!api.KEY.Tab&&!api.KEY.KeyG?'.82':'1';
+    chart.update(s,pose,room,g,item,now,!!room&&key===g.key&&view.travel<.02);
+    area.style.opacity=now-start>7&&!chart.mapOpen()?'.82':'1';
     let next='';
     if(item&&view.travel<.02||item?.id==='leave'&&view.travel>.96){
       const rescue=item.id==='revive',by=s.reviving[item.who];
@@ -99,5 +99,5 @@ export function display(api,sim,text){
     breath.style.opacity=String(Math.max(view.hurt||0,s.lost?1:0));
   }
   function remove(){root.remove();controls.innerHTML=previous;}
-  return {say,update,remove,missedUse};
+  return {say,update,remove,missedUse,key:chart.key,mapOpen:chart.mapOpen};
 }

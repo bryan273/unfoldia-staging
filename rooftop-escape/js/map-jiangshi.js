@@ -3,14 +3,14 @@ import {estate,firstLight} from './map02/estate.js';
 import {company} from './map02/cast.js';
 import {listening} from './map02/listening.js';
 import {voyage} from './map02/voyage.js';
-import {display} from './map02/display.js';
+import {display} from './map02/display.js?v=chart1';
 import {projection} from './map02/reel.js';
 import {casebook} from './map02/casebook.js';
 import {target,bearing,hiding,pages,watches,goal,order} from './map02/passages.js';
 import {cell,grade,dist,clamp,rooms} from './map02/plan.js';
 import {fixtures,stations} from './map02/set.js';
 import {slide,visible,route} from './map02/navigation.js';
-export {installMingText} from './map02/words.js';
+export {installMingText} from './map02/words.js?v=chart1';
 
 export const reels={js_intro:{base:'assets/map02/film/opening',frames:1008}};
 export const chapters=[];
@@ -38,7 +38,7 @@ registerCampaignBuilder('jiangshi',api=>{
   const onGesture=()=>sound?.wake();
   const visibleLock=()=>!!(film?.mode||study?.id||s?.decision);
   const activate=()=>{if(!dead)sound.wake();};
-  const self=()=>({id:sim.me,x:p.pos.x,z:p.pos.z,yaw:p.yaw,pitch:p.pitch,focus:mouse.lmb&&!visibleLock(),use:!!KEY.KeyE&&!visibleLock(),
+  const self=()=>({id:sim.me,x:p.pos.x,z:p.pos.z,yaw:p.yaw,pitch:p.pitch,focus:mouse.lmb&&!visibleLock()&&!ui?.mapOpen(),use:!!KEY.KeyE&&!visibleLock()&&!ui?.mapOpen(),
     pause:!!G.uiLock,sprint:view.run>.5,moving:view.walk>.45});
   function dispose(){
     if(dead)return;
@@ -95,6 +95,7 @@ registerCampaignBuilder('jiangshi',api=>{
       return;
     }
     if(G.uiLock||s.movie||s.ending||s.lost)return;
+    if(ui.key(code,repeat)||ui.mapOpen())return;
     KEY[code]=true;
     if(repeat||code!=='KeyE')return;
     const item=target(s,self());
@@ -104,7 +105,7 @@ registerCampaignBuilder('jiangshi',api=>{
   }
   function movement(dt){
     const me=sim.me;
-    const locked=G.paused||G.uiLock||!sim.connected||s.decision||s.lost||s.movie||s.ending||s.boarded.includes(me)||s.down[me]||s.reading[me]||visibleLock();
+    const locked=G.paused||G.uiLock||!sim.connected||s.decision||s.lost||s.movie||s.ending||s.boarded.includes(me)||s.down[me]||s.reading[me]||visibleLock()||ui?.mapOpen();
     const inside=hiding(s,me);
     if(inside&&inside!==cover){
       cover=inside;view.cover=inside;hiddenYaw=Math.atan2(-inside.fx,-inside.fz);

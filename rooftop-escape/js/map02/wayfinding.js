@@ -114,7 +114,7 @@ function roomLabel(ctx,label,x,y,w,h,playerY){
   lines.forEach((line,i)=>ctx.fillText(line,x,y+(i+.5)*26-span/2));
 }
 
-function drawChart(canvas,state,pose,room,to,text){
+function drawChart(canvas,state,pose,room,to,text,compact){
   const ctx=canvas.getContext('2d');
   const area=chartRooms(room,state,to);
   const left=Math.min(...area.map(r=>r.l)),right=Math.max(...area.map(r=>r.r));
@@ -139,6 +139,7 @@ function drawChart(canvas,state,pose,room,to,text){
       ctx.strokeRect(x(part.l)+6,z(part.n)+6,w-12,h-12);
     }
     const label=text(part.id);
+    if(compact)continue;
     if(part.id==='stairs'||part.id==='descent'){
       const wide=w>h;
       ctx.fillStyle=ink;
@@ -184,33 +185,56 @@ function drawChart(canvas,state,pose,room,to,text){
 export function wayfinding(root,keys,text){
   const panel=root.querySelector('#ferryChart');
   const canvas=panel.querySelector('canvas');
+  const details=panel.querySelector('#ferryChartDetails');
+  const mapToggle=panel.querySelector('#ferryMapToggle');
   const heading=root.querySelector('#ferryDirection');
   const arrow=heading.querySelector('i');
   const line=heading.querySelector('span');
   const shortcuts=root.querySelector('#ferryKeys');
+  const guideToggle=shortcuts.querySelector('#ferryGuideToggle');
   const lesson=root.querySelector('#ferryLesson');
   const direction=guidePath();
-  let redraw=0;
+  let redraw=0,nextGuide=0,expanded=false,guided=true,wide=false,available=false;
+  const mapOpen=()=>available&&(expanded||!!keys.Tab);
+  function toggleMap(){expanded=!expanded;redraw=0;}
+  function toggleGuide(){guided=!guided;nextGuide=0;guideToggle.setAttribute('aria-pressed',String(guided));}
+  mapToggle.addEventListener('click',toggleMap);
+  guideToggle.addEventListener('click',toggleGuide);
+  function key(code,repeat){
+    if(!available||!['KeyM','KeyI'].includes(code))return false;
+    if(!repeat){if(code==='KeyM')toggleMap();else toggleGuide();}
+    return true;
+  }
   function update(state,pose,room,objective,item,now,enabled){
+    available=enabled;
+    const large=mapOpen();
+    if(large!==wide){wide=large;redraw=0;nextGuide=0;}
     shortcuts.hidden=!enabled;
-    lesson.hidden=!enabled||state.chapter!==1||!!state.flags.tag;
-    heading.hidden=!enabled||!keys.KeyG||!!item&&item.id===objective.id;
-    panel.hidden=!enabled||!keys.Tab;
-    if(!panel.hidden&&now>=redraw){
-      redraw=now+.075;
+    lesson.hidden=!enabled||large||state.chapter!==1||!!state.flags.tag;
+    heading.hidden=!enabled||large||!guided;
+    panel.hidden=!enabled;
+    panel.classList.toggle('expanded',large);
+    details.hidden=!large;
+    mapToggle.setAttribute('aria-expanded',String(large));
+    if(enabled&&now>=redraw){
+      redraw=now+(large ? .075 : .15);
       const to=destination(state,objective);
-      panel.querySelector('h2').textContent=text('c'+state.chapter);
-      panel.querySelector('.chartHere').textContent=text(room.id);
-      panel.querySelector('.chartTo').textContent=text(to||'chartChoice');
-      panel.querySelector('p').textContent=watchNote(state,text);
-      drawChart(canvas,state,pose,room,to,text);
-    }else if(panel.hidden)redraw=0;
-    if(heading.hidden)return;
-    const {message,turn,to}=direction(state,pose,room,objective,now);
+      if(large){
+        panel.querySelector('h2').textContent=text('c'+state.chapter);
+        panel.querySelector('.chartHere').textContent=text(room.id);
+        panel.querySelector('.chartTo').textContent=text(to||'chartChoice');
+        panel.querySelector('p').textContent=watchNote(state,text);
+      }
+      drawChart(canvas,state,pose,room,to,text,!large);
+    }else if(!enabled)redraw=0;
+    if(heading.hidden){nextGuide=0;return;}
+    if(now<nextGuide)return;
+    nextGuide=now+.08;
+    const {message,turn,to}=item?.id===objective.id?{message:'chartReady'}:direction(state,pose,room,objective,now);
     arrow.hidden=turn===undefined;
     if(!arrow.hidden)arrow.style.transform='rotate('+turn+'rad)';
     const label=text(message)+(to?' · '+text(to):'');
     if(line.textContent!==label)line.textContent=label;
   }
-  return update;
+  return {update,key,mapOpen};
 }

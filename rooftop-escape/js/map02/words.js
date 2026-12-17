@@ -54,10 +54,10 @@ alley Back alley|后巷|Gang belakang|Ngõ sau
 sluice Sluice house|闸房|Rumah pintu air|Nhà cống
 quay River gate|水门|Gerbang sungai|Cửa sông
 jetty Ferry landing|渡埠|Dermaga|Bến đò
-controls WASD Walk · Shift Run · E Use or hide · Left mouse Focus or inspect · Hold Tab for map · Hold G for directions · Esc Pause|WASD 行走 · Shift 跑 · E 交互或躲藏 · 鼠标左键 聚光或查验 · 按住 Tab 查看地图 · 按住 G 查看方向 · Esc 暂停|WASD Jalan · Shift Lari · E Pakai atau sembunyi · Klik kiri Fokus atau periksa · Tahan Tab untuk peta · Tahan G untuk arah · Esc Jeda|WASD Đi · Shift Chạy · E Dùng hoặc trốn · Chuột trái Soi hoặc xem · Giữ Tab để xem bản đồ · Giữ G để xem hướng · Esc Tạm dừng
+controls WASD Walk · Shift Run · E Use or hide · Left mouse Focus or inspect · M Expand map · I Toggle directions · Esc Pause|WASD 行走 · Shift 跑 · E 交互或躲藏 · 鼠标左键 聚光或查验 · M 展开地图 · I 开关方向指引 · Esc 暂停|WASD Jalan · Shift Lari · E Pakai atau sembunyi · Klik kiri Fokus atau periksa · M Besarkan peta · I Tampilkan atau sembunyikan arah · Esc Jeda|WASD Đi · Shift Chạy · E Dùng hoặc trốn · Chuột trái Soi hoặc xem · M Mở rộng bản đồ · I Bật hoặc tắt chỉ đường · Esc Tạm dừng
 chartMap Map|地图|Peta|Bản đồ
 chartGuide Directions|方向|Arah|Chỉ đường
-chartHold Hold|按住|Tahan|Giữ
+chartReady Press [E] to interact.|按 [E] 交互。|Tekan [E] untuk berinteraksi.|Nhấn [E] để tương tác.
 chartHere Here|所在位置|Posisimu|Bạn ở đây
 chartDestination Destination|目的地|Tujuan|Nơi đến
 chartJournal Watch notes|守夜手记|Catatan jaga|Nhật ký trực
