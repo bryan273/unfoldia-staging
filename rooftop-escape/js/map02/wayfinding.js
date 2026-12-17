@@ -1,4 +1,4 @@
-import {byRoom,dist,open,portals} from './plan.js';
+import {byRoom,dist,open,portals,rooms} from './plan.js';
 import {stations} from './set.js';
 import {bearing,order,spotFor} from './passages.js';
 import {clear,route} from './navigation.js';
@@ -62,12 +62,12 @@ export function guidePath(){
     }
     if(clear(pose,target,state.flags,.31))path=[target];
     else if(!path.length||!clear(pose,path[0],state.flags,.31)){
-      if(now<retry)return {message:'chartNoRoute'};
+      if(now<retry)return {message:'chartNoRoute',to:next.to};
       path=route(pose,target,state.flags,.31);
       retry=now+.25;
     }
     while(path.length>1&&clear(pose,path[1],state.flags,.31))path.shift();
-    if(!path.length)return {message:'chartNoRoute'};
+    if(!path.length)return {message:'chartNoRoute',to:next.to};
     const angle=Math.atan2(path[0].x-pose.x,pose.z-path[0].z)+pose.yaw;
     const turn=Math.atan2(Math.sin(angle),Math.cos(angle));
     const message=Math.abs(turn)<.32?'chartForward':Math.abs(turn)>2.64?'chartTurnBack':
@@ -96,61 +96,45 @@ export function chartRooms(room,state,to){
   return wing;
 }
 
-function roomLabel(ctx,label,x,y,w,h,playerY){
-  const fits=line=>ctx.measureText(line).width<=w-18;
-  const lines=[];
-  for(const word of label.split(' ')){
-    const joined=lines.length?lines.at(-1)+' '+word:word;
-    if(lines.length&&fits(joined))lines[lines.length-1]=joined;
-    else lines.push(word);
+function chartRoute(room,state,to){
+  if(!to||room.id===to)return [];
+  const queue=[{room,steps:[]}],seen=new Set([room.id]);
+  for(const {room:part,steps} of queue){
+    for(const {to:next,p:door} of part.links){
+      if(seen.has(next)||!open(door,state))continue;
+      const path=[...steps,{door,room:byRoom[next]}];
+      if(next===to)return path;
+      seen.add(next);queue.push({room:byRoom[next],steps:path});
+    }
   }
-  if(lines.length>2||!lines.every(fits))return;
-  const span=lines.length*26;
-  if(span+14>h)return;
-  if(playerY!==null&&Math.abs(playerY-y)<span/2+24){
-    y+=Math.sign(y-playerY||1)*(h/2-span/2-9);
-    if(Math.abs(playerY-y)<span/2+20)return;
-  }
-  lines.forEach((line,i)=>ctx.fillText(line,x,y+(i+.5)*26-span/2));
+  return [];
 }
 
-function drawChart(canvas,state,pose,room,to,text,compact){
+const roomNumber=part=>rooms.indexOf(part)+1;
+
+function drawChart(canvas,state,pose,room,to,targets,compact){
   const ctx=canvas.getContext('2d');
-  const area=chartRooms(room,state,to);
+  const steps=chartRoute(room,state,to);
+  const mapped=compact?chartRooms(room,state,to):reachableRooms(room,state);
+  const area=[...new Set([...mapped,...steps.map(step=>step.room),...targets.map(id=>byRoom[id])])];
   const left=Math.min(...area.map(r=>r.l)),right=Math.max(...area.map(r=>r.r));
   const top=Math.min(...area.map(r=>r.n)),bottom=Math.max(...area.map(r=>r.s));
   const scale=Math.min((canvas.width-54)/(right-left),(canvas.height-52)/(bottom-top));
   const x=u=>canvas.width/2+(u-(left+right)/2)*scale;
   const z=v=>canvas.height/2+(v-(top+bottom)/2)*scale;
-  const ink='#473423',red='#962e20',blue='#174c52',paper='#eed8ad';
+  const wall='#a78b64',gold='#ffcc70',teal='#7be5dc',doorway='#26261f';
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.textAlign='center';
   ctx.textBaseline='middle';
-  ctx.font='600 23px "Segoe UI",sans-serif';
+  ctx.font='700 23px "Segoe UI",sans-serif';
   for(const part of area){
     const w=part.w*scale,h=part.d*scale;
-    ctx.fillStyle=part.id===to?'#ad402c27':'#fcf0ce5e';
+    const objective=targets.includes(part.id);
+    ctx.fillStyle=objective?'#5a421d':part===room?'#254745':'#393329';
     ctx.fillRect(x(part.l),z(part.n),w,h);
     ctx.lineWidth=3;
-    ctx.strokeStyle=ink;
+    ctx.strokeStyle=objective?gold:part===room?teal:wall;
     ctx.strokeRect(x(part.l),z(part.n),w,h);
-    if(part.id===to){
-      ctx.strokeStyle=red;
-      ctx.strokeRect(x(part.l)+6,z(part.n)+6,w-12,h-12);
-    }
-    const label=text(part.id);
-    if(compact)continue;
-    if(part.id==='stairs'||part.id==='descent'){
-      const wide=w>h;
-      ctx.fillStyle=ink;
-      for(let i=1;i<7;i++){
-        const ox=wide?w*i/7:5,oz=wide?5:h*i/7;
-        ctx.fillRect(x(part.l)+ox,z(part.n)+oz,wide?2:w-10,wide?h-10:2);
-      }
-    }else{
-      ctx.fillStyle=part.id===to?red:ink;
-      roomLabel(ctx,label,x(part.x),z(part.z),w,h,part===room?z(pose.z):null);
-    }
   }
   for(const door of portals){
     if(!area.includes(byRoom[door.from])||!area.includes(byRoom[door.to])||!open(door,state))continue;
@@ -158,12 +142,30 @@ function drawChart(canvas,state,pose,room,to,text,compact){
     ctx.translate(x(door.x),z(door.z));
     if(door.east)ctx.rotate(Math.PI/2);
     const width=door.width*scale;
-    ctx.fillStyle=paper;
+    ctx.fillStyle=doorway;
     ctx.fillRect(-width/2,-9,width,18);
-    ctx.fillStyle=ink;
+    ctx.fillStyle=wall;
     ctx.fillRect(-width/2-2,-7,4,14);
     ctx.fillRect(width/2-2,-7,4,14);
     ctx.restore();
+  }
+  if(steps.length){
+    ctx.save();ctx.beginPath();ctx.moveTo(x(pose.x),z(pose.z));
+    for(const {door,room:part} of steps){ctx.lineTo(x(door.x),z(door.z));ctx.lineTo(x(part.x),z(part.z));}
+    ctx.lineCap='round';ctx.strokeStyle=gold;ctx.lineWidth=compact?9:5;ctx.setLineDash([10,9]);ctx.stroke();ctx.restore();
+  }
+  for(const part of area){
+    const objective=targets.includes(part.id);
+    if(compact&&!objective)continue;
+    const width=part.w*scale,height=part.d*scale;
+    const px=x(part.x),py=z(part.z)-(height>70?Math.min(height*.24,17):0);
+    ctx.fillStyle=objective?gold:part===room?teal:'#211d17';
+    ctx.beginPath();ctx.arc(px,py,compact?18:Math.min(15,width*.34,height*.38),0,Math.PI*2);ctx.fill();
+    if(!compact){
+      ctx.fillStyle=objective||part===room?'#171815':'#f5e6ce';
+      ctx.font=`700 ${Math.min(20,width*.45,height*.56)}px "Segoe UI",sans-serif`;
+      ctx.fillText(roomNumber(part),px,py);
+    }
   }
   ctx.save();
   ctx.translate(x(pose.x),z(pose.z));
@@ -174,12 +176,13 @@ function drawChart(canvas,state,pose,room,to,text,compact){
   ctx.lineTo(0,8);
   ctx.lineTo(-15,15);
   ctx.closePath();
-  ctx.strokeStyle='#fff5ce';
+  ctx.strokeStyle='#152826';
   ctx.lineWidth=5;
   ctx.stroke();
-  ctx.fillStyle=blue;
+  ctx.fillStyle=teal;
   ctx.fill();
   ctx.restore();
+  return area;
 }
 
 export function wayfinding(root,keys,text){
@@ -189,12 +192,15 @@ export function wayfinding(root,keys,text){
   const mapToggle=panel.querySelector('#ferryMapToggle');
   const heading=root.querySelector('#ferryDirection');
   const arrow=heading.querySelector('i');
-  const line=heading.querySelector('span');
+  const destinationLabel=heading.querySelector('strong');
+  const line=heading.querySelector('.ferryGuideDetail');
+  const directory=panel.querySelector('.chartRooms');
+  const otherTasks=panel.querySelector('.chartOtherTasks');
   const shortcuts=root.querySelector('#ferryKeys');
   const guideToggle=shortcuts.querySelector('#ferryGuideToggle');
   const lesson=root.querySelector('#ferryLesson');
   const direction=guidePath();
-  let redraw=0,nextGuide=0,expanded=false,guided=true,wide=false,available=false;
+  let redraw=0,nextGuide=0,bearingAngle=0,expanded=false,guided=true,wide=false,available=false,directoryKey='';
   const mapOpen=()=>available&&(expanded||!!keys.Tab);
   function toggleMap(){expanded=!expanded;redraw=0;}
   function toggleGuide(){guided=!guided;nextGuide=0;guideToggle.setAttribute('aria-pressed',String(guided));}
@@ -219,22 +225,49 @@ export function wayfinding(root,keys,text){
     if(enabled&&now>=redraw){
       redraw=now+(large ? .075 : .15);
       const to=destination(state,objective);
+      const objectives=order(state);
+      const targets=[...new Set([to,...objectives.map(id=>stations[id]?.room)].filter(Boolean))];
+      const visibleRooms=drawChart(canvas,state,pose,room,to,targets,!large);
       if(large){
         panel.querySelector('h2').textContent=text('c'+state.chapter);
+        panel.querySelector('.chartTask').textContent=text(objective.key);
         panel.querySelector('.chartHere').textContent=text(room.id);
-        panel.querySelector('.chartTo').textContent=text(to||'chartChoice');
+        panel.querySelector('.chartTo').textContent=targets.map(text).join(' / ')||text('chartChoice');
         panel.querySelector('p').textContent=watchNote(state,text);
+        const names=visibleRooms.map(part=>text(part.id));
+        const alternatives=objectives.filter(id=>id!==objective.id).map(id=>text(id==='boltOffice'?'o_choice':'o_'+id));
+        const key=JSON.stringify([room.id,targets,names,alternatives]);
+        if(directoryKey!==key){
+          directoryKey=key;
+          directory.replaceChildren(...visibleRooms.map((part,index)=>{
+            const entry=document.createElement('li'),number=document.createElement('span');
+            number.textContent=roomNumber(part);
+            entry.dataset.here=String(part===room);
+            entry.dataset.target=String(targets.includes(part.id));
+            entry.append(number,names[index]);
+            return entry;
+          }));
+          otherTasks.hidden=!alternatives.length;
+          otherTasks.replaceChildren(...alternatives.map(label=>{
+            const entry=document.createElement('li');entry.textContent=label;return entry;
+          }));
+        }
       }
-      drawChart(canvas,state,pose,room,to,text,!large);
     }else if(!enabled)redraw=0;
     if(heading.hidden){nextGuide=0;return;}
     if(now<nextGuide)return;
     nextGuide=now+.08;
-    const {message,turn,to}=item?.id===objective.id?{message:'chartReady'}:direction(state,pose,room,objective,now);
-    arrow.hidden=turn===undefined;
-    if(!arrow.hidden)arrow.style.transform='rotate('+turn+'rad)';
-    const label=text(message)+(to?' · '+text(to):'');
-    if(line.textContent!==label)line.textContent=label;
+    const {message,turn,to}=item&&item.id===objective.id?{message:'chartReady'}:direction(state,pose,room,objective,now);
+    const target=destination(state,objective);
+    heading.classList.toggle('has-bearing',turn!==undefined);
+    if(turn!==undefined){
+      bearingAngle+=Math.atan2(Math.sin(turn-bearingAngle),Math.cos(turn-bearingAngle));
+      arrow.style.transform='rotate('+bearingAngle+'rad)';
+    }else arrow.style.transform='';
+    const place=text(target||(message==='chartChoice'?'chartChoiceTitle':'chartCurrentTask'));
+    const instruction=turn!==undefined&&to&&to!==target?text('chartVia')+' '+text(to):text(message);
+    if(destinationLabel.textContent!==place)destinationLabel.textContent=place;
+    if(line.textContent!==instruction)line.textContent=instruction;
   }
   return {update,key,mapOpen};
 }

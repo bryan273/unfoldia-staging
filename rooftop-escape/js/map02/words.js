@@ -60,12 +60,16 @@ chartGuide Directions|方向|Arah|Chỉ đường
 chartReady Press [E] to interact.|按 [E] 交互。|Tekan [E] untuk berinteraksi.|Nhấn [E] để tương tác.
 chartHere Here|所在位置|Posisimu|Bạn ở đây
 chartDestination Destination|目的地|Tujuan|Nơi đến
+chartCurrentTask Current objective|当前目标|Tugas sekarang|Mục tiêu hiện tại
+chartRooms Rooms on this map|地图房间|Ruangan di peta|Các phòng trên bản đồ
+chartVia Via|经由|Lewat|Qua
+chartChoiceTitle Choose a destination|选择目的地|Pilih tujuan|Chọn điểm đến
 chartJournal Watch notes|守夜手记|Catatan jaga|Nhật ký trực
 chartWalk Move|移动|Jalan|Đi
 chartLook Look with mouse or ↑ ↓ ← →|用鼠标或 ↑ ↓ ← → 环顾|Lihat dengan mouse atau ↑ ↓ ← →|Dùng chuột hoặc ↑ ↓ ← → để nhìn
 chartInteract Interact|交互|Interaksi|Tương tác
 chartAim Move closer and aim until [E] appears.|靠近物件，对准它，直到出现 [E]。|Dekati dan bidik objek sampai [E] muncul.|Đến gần, nhắm vào vật cho đến khi thấy [E].
-chartNearby Search this room.|在这间屋里找找。|Cari di ruangan ini.|Tìm trong phòng này.
+chartNearby You're in the right room. Look for the interaction prompt.|已到正确房间，寻找交互提示。|Kamu sudah di ruangan yang tepat. Cari tanda interaksi.|Bạn đã đến đúng phòng. Hãy tìm dấu tương tác.
 chartForward Straight ahead|向前|Lurus|Đi thẳng
 chartTurnLeft Turn left|向左转|Belok kiri|Rẽ trái
 chartTurnRight Turn right|向右转|Belok kanan|Rẽ phải
