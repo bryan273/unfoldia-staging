@@ -10,7 +10,7 @@ import {target,bearing,hiding,pages,watches,goal,order} from './map02/passages.j
 import {cell,grade,dist,clamp,rooms} from './map02/plan.js';
 import {fixtures,stations} from './map02/set.js';
 import {slide,visible,route} from './map02/navigation.js';
-export {installMingText} from './map02/words.js?v=chart1';
+export {installMingText} from './map02/words.js?v=pov1';
 
 export const reels={js_intro:{base:'assets/map02/film/opening',frames:1008}};
 export const chapters=[];
@@ -121,10 +121,10 @@ registerCampaignBuilder('jiangshi',api=>{
     }
     if(!locked){
       const sens=SET.sens*.00162;
-      p.yaw-=mouse.dx*sens;
-      p.pitch=clamp(p.pitch-mouse.dy*sens,-1.218,1.181);
-      if(KEY.ArrowLeft)p.yaw+=dt*2.131;
-      if(KEY.ArrowRight)p.yaw-=dt*2.131;
+      const turn=dt*2.131;
+      p.yaw+=(Number(!!KEY.ArrowLeft)-Number(!!KEY.ArrowRight))*turn-mouse.dx*sens;
+      const tilt=(Number(!!KEY.ArrowUp)-Number(!!KEY.ArrowDown))*turn*.7;
+      p.pitch=clamp(p.pitch+tilt-mouse.dy*sens,-1.218,1.181);
       if(cover){
         const diff=wrap(p.yaw-hiddenYaw);
         p.yaw=hiddenYaw+clamp(diff,-1.012,1.012);

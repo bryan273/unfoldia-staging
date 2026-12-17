@@ -54,7 +54,7 @@ alley Back alley|后巷|Gang belakang|Ngõ sau
 sluice Sluice house|闸房|Rumah pintu air|Nhà cống
 quay River gate|水门|Gerbang sungai|Cửa sông
 jetty Ferry landing|渡埠|Dermaga|Bến đò
-controls WASD Walk · Shift Run · E Use or hide · Left mouse Focus or inspect · M Expand map · I Toggle directions · Esc Pause|WASD 行走 · Shift 跑 · E 交互或躲藏 · 鼠标左键 聚光或查验 · M 展开地图 · I 开关方向指引 · Esc 暂停|WASD Jalan · Shift Lari · E Pakai atau sembunyi · Klik kiri Fokus atau periksa · M Besarkan peta · I Tampilkan atau sembunyikan arah · Esc Jeda|WASD Đi · Shift Chạy · E Dùng hoặc trốn · Chuột trái Soi hoặc xem · M Mở rộng bản đồ · I Bật hoặc tắt chỉ đường · Esc Tạm dừng
+controls WASD Walk · Mouse or arrow keys Look · Shift Run · E Use or hide · Left mouse Focus or inspect · M Expand map · I Toggle directions · Esc Pause|WASD 行走 · 鼠标或方向键 环顾 · Shift 跑 · E 交互或躲藏 · 鼠标左键 聚光或查验 · M 展开地图 · I 开关方向指引 · Esc 暂停|WASD Jalan · Mouse atau tombol panah Lihat sekeliling · Shift Lari · E Pakai atau sembunyi · Klik kiri Fokus atau periksa · M Besarkan peta · I Tampilkan atau sembunyikan arah · Esc Jeda|WASD Đi · Chuột hoặc phím mũi tên Nhìn xung quanh · Shift Chạy · E Dùng hoặc trốn · Chuột trái Soi hoặc xem · M Mở rộng bản đồ · I Bật hoặc tắt chỉ đường · Esc Tạm dừng
 chartMap Map|地图|Peta|Bản đồ
 chartGuide Directions|方向|Arah|Chỉ đường
 chartReady Press [E] to interact.|按 [E] 交互。|Tekan [E] untuk berinteraksi.|Nhấn [E] để tương tác.
@@ -62,7 +62,7 @@ chartHere Here|所在位置|Posisimu|Bạn ở đây
 chartDestination Destination|目的地|Tujuan|Nơi đến
 chartJournal Watch notes|守夜手记|Catatan jaga|Nhật ký trực
 chartWalk Move|移动|Jalan|Đi
-chartLook Mouse to look|移动鼠标环顾|Mouse untuk melihat|Di chuột để nhìn
+chartLook Look with mouse or ↑ ↓ ← →|用鼠标或 ↑ ↓ ← → 环顾|Lihat dengan mouse atau ↑ ↓ ← →|Dùng chuột hoặc ↑ ↓ ← → để nhìn
 chartInteract Interact|交互|Interaksi|Tương tác
 chartAim Move closer and aim until [E] appears.|靠近物件，对准它，直到出现 [E]。|Dekati dan bidik objek sampai [E] muncul.|Đến gần, nhắm vào vật cho đến khi thấy [E].
 chartNearby Search this room.|在这间屋里找找。|Cari di ruangan ini.|Tìm trong phòng này.

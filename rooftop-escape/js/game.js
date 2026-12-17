@@ -1,5 +1,5 @@
 import { CAMPAIGNS, resolveMapId, campaignBuilder } from './campaigns.js';
-import { reels as mingReels, chapters as mingChapters, installMingText } from './map-jiangshi.js?v=chart1';
+import { reels as mingReels, chapters as mingChapters, installMingText } from './map-jiangshi.js?v=pov1';
 import { REELS as baseReels, FPS } from '../assets/v2/cinema/film.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
