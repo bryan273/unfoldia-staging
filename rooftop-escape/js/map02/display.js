@@ -1,6 +1,6 @@
 import {goal,hiding} from './passages.js';
 import {cell} from './plan.js';
-import {wayfinding} from './wayfinding.js?v=atlas1';
+import {wayfinding} from './wayfinding.js?v=atlas2';
 
 export function display(api,sim,text){
   const root=document.createElement('div');
@@ -15,7 +15,7 @@ export function display(api,sim,text){
     </section>
     <div id="ferryDirection" hidden>
       <span class="ferryBearing" aria-hidden="true"><i></i></span>
-      <div><strong></strong><span class="ferryGuideDetail"></span></div>
+      <div><strong></strong><span class="ferryGuideDetail"></span></div><span class="ferryGuideDistance" hidden></span>
     </div>
     <div id="ferryLesson" hidden>
       <span><kbd>WASD</kbd> <span data-word="chartWalk"></span></span>
@@ -27,7 +27,13 @@ export function display(api,sim,text){
     <aside id="ferryChart" hidden>
       <button type="button" id="ferryMapToggle" aria-controls="ferryChartDetails" aria-expanded="false"><span data-word="chartMap"></span> <kbd>M</kbd></button>
       <div class="ferryChartBody">
-        <canvas width="780" height="440" aria-hidden="true"></canvas>
+        <div class="chartViewport">
+          <canvas width="780" height="440" aria-hidden="true"></canvas>
+          <div class="chartScope" hidden>
+            <button type="button" data-scope="local" aria-pressed="true" data-word="chartLocal"></button>
+            <button type="button" data-scope="all" aria-pressed="false" data-word="chartAll"></button>
+          </div>
+        </div>
         <div id="ferryChartDetails" hidden>
           <header><span data-word="chartMap"></span> <h2></h2></header>
           <div class="chartObjective"><small data-word="chartCurrentTask"></small><strong class="chartTask"></strong><ul class="chartOtherTasks" hidden></ul></div>

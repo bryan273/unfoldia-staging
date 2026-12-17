@@ -33,7 +33,7 @@ export function nextLeg(state,pose,room,objective){
   const to=destination(state,objective);
   if(!to)return {message:'chartChoice'};
   if(to===room.id){
-    if(objective.id==='tag')return {to,point:spotFor('tag',state.flags)};
+    if(stations[objective.id])return {to,point:spotFor(objective.id,state.flags)};
     return {message:'chartNearby'};
   }
   const exit=bearing(state,pose);
@@ -54,7 +54,8 @@ export function guidePath(){
     if(next.message)return next;
     const target=next.point;
     if(!target)return {message:'chartNoRoute'};
-    if(dist(pose,target)<.22)return {message:'chartAim'};
+    const distance=dist(pose,target);
+    if(distance<.62)return {message:'chartAim'};
     if(!leg||dist(leg,target)>.01){
       leg=target;
       path=[];
@@ -72,7 +73,7 @@ export function guidePath(){
     const turn=Math.atan2(Math.sin(angle),Math.cos(angle));
     const message=Math.abs(turn)<.32?'chartForward':Math.abs(turn)>2.64?'chartTurnBack':
       turn<0?'chartTurnLeft':'chartTurnRight';
-    return {message,turn,to:next.to};
+    return {message,turn,to:next.to,distance};
   };
 }
 
@@ -112,10 +113,23 @@ function chartRoute(room,state,to){
 
 const roomNumber=part=>rooms.indexOf(part)+1;
 
-function drawChart(canvas,state,pose,room,to,targets,compact){
+function drawRoomName(ctx,label,px,py,width,height,featured){
+  const font=Math.min(27,Math.floor(height*.31));
+  if(font<16||width<52)return false;
+  ctx.font=`${featured?750:650} ${font}px system-ui,sans-serif`;
+  const limit=width-12;
+  if(ctx.measureText(label).width<=limit){ctx.fillText(label,px,py);return true;}
+  const words=label.split(' '),split=Math.ceil(words.length/2);
+  const lines=[words.slice(0,split).join(' '),words.slice(split).join(' ')];
+  if(!lines[1]||font*2.5>height||lines.some(line=>ctx.measureText(line).width>limit))return false;
+  ctx.fillText(lines[0],px,py-font*.57);ctx.fillText(lines[1],px,py+font*.57);
+  return true;
+}
+
+function drawChart(canvas,state,pose,room,to,targets,text,compact,world){
   const ctx=canvas.getContext('2d');
   const steps=chartRoute(room,state,to);
-  const mapped=compact?chartRooms(room,state,to):reachableRooms(room,state);
+  const mapped=world?reachableRooms(room,state):chartRooms(room,state,to);
   const area=[...new Set([...mapped,...steps.map(step=>step.room),...targets.map(id=>byRoom[id])])];
   const left=Math.min(...area.map(r=>r.l)),right=Math.max(...area.map(r=>r.r));
   const top=Math.min(...area.map(r=>r.n)),bottom=Math.max(...area.map(r=>r.s));
@@ -158,7 +172,9 @@ function drawChart(canvas,state,pose,room,to,targets,compact){
     const objective=targets.includes(part.id);
     if(compact&&!objective)continue;
     const width=part.w*scale,height=part.d*scale;
-    const px=x(part.x),py=z(part.z)-(height>70?Math.min(height*.24,17):0);
+    const px=x(part.x),py=z(part.z)-(height>70?Math.min(height*.24,20):0);
+    ctx.fillStyle=objective?gold:part===room?teal:'#f2e1c3';
+    if(!compact&&drawRoomName(ctx,text(part.id),px,py,width,height,objective||part===room))continue;
     ctx.fillStyle=objective?gold:part===room?teal:'#211d17';
     ctx.beginPath();ctx.arc(px,py,compact?18:Math.min(15,width*.34,height*.38),0,Math.PI*2);ctx.fill();
     if(!compact){
@@ -194,18 +210,28 @@ export function wayfinding(root,keys,text){
   const arrow=heading.querySelector('i');
   const destinationLabel=heading.querySelector('strong');
   const line=heading.querySelector('.ferryGuideDetail');
+  const distanceLabel=heading.querySelector('.ferryGuideDistance');
   const directory=panel.querySelector('.chartRooms');
   const otherTasks=panel.querySelector('.chartOtherTasks');
+  const scope=panel.querySelector('.chartScope');
+  const scopes=[...scope.querySelectorAll('button')];
   const shortcuts=root.querySelector('#ferryKeys');
   const guideToggle=shortcuts.querySelector('#ferryGuideToggle');
   const lesson=root.querySelector('#ferryLesson');
   const direction=guidePath();
-  let redraw=0,nextGuide=0,bearingAngle=0,expanded=false,guided=true,wide=false,available=false,directoryKey='';
+  let redraw=0,nextGuide=0,bearingAngle=0,expanded=false,guided=true,wide=false,world=false,available=false,directoryKey='';
   const mapOpen=()=>available&&(expanded||!!keys.Tab);
   function toggleMap(){expanded=!expanded;redraw=0;}
   function toggleGuide(){guided=!guided;nextGuide=0;guideToggle.setAttribute('aria-pressed',String(guided));}
   mapToggle.addEventListener('click',toggleMap);
   guideToggle.addEventListener('click',toggleGuide);
+  scope.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-scope]');
+    if(!button)return;
+    world=button.dataset.scope==='all';
+    for(const option of scopes)option.setAttribute('aria-pressed',String(option===button));
+    redraw=0;
+  });
   function key(code,repeat){
     if(!available||!['KeyM','KeyI'].includes(code))return false;
     if(!repeat){if(code==='KeyM')toggleMap();else toggleGuide();}
@@ -221,13 +247,14 @@ export function wayfinding(root,keys,text){
     panel.hidden=!enabled;
     panel.classList.toggle('expanded',large);
     details.hidden=!large;
+    scope.hidden=!large;
     mapToggle.setAttribute('aria-expanded',String(large));
     if(enabled&&now>=redraw){
       redraw=now+(large ? .075 : .15);
       const to=destination(state,objective);
       const objectives=order(state);
       const targets=[...new Set([to,...objectives.map(id=>stations[id]?.room)].filter(Boolean))];
-      const visibleRooms=drawChart(canvas,state,pose,room,to,targets,!large);
+      const visibleRooms=drawChart(canvas,state,pose,room,to,targets,text,!large,large&&world);
       if(large){
         panel.querySelector('h2').textContent=text('c'+state.chapter);
         panel.querySelector('.chartTask').textContent=text(objective.key);
@@ -257,7 +284,8 @@ export function wayfinding(root,keys,text){
     if(heading.hidden){nextGuide=0;return;}
     if(now<nextGuide)return;
     nextGuide=now+.08;
-    const {message,turn,to}=item&&item.id===objective.id?{message:'chartReady'}:direction(state,pose,room,objective,now);
+    const currentItem=item&&item.id===objective.id;
+    const {message,turn,to,distance}=currentItem?{message:item.wick?item.text:'chartReady'}:direction(state,pose,room,objective,now);
     const target=destination(state,objective);
     heading.classList.toggle('has-bearing',turn!==undefined);
     if(turn!==undefined){
@@ -265,7 +293,9 @@ export function wayfinding(root,keys,text){
       arrow.style.transform='rotate('+bearingAngle+'rad)';
     }else arrow.style.transform='';
     const place=text(target||(message==='chartChoice'?'chartChoiceTitle':'chartCurrentTask'));
-    const instruction=turn!==undefined&&to&&to!==target?text('chartVia')+' '+text(to):text(message);
+    const instruction=turn===undefined?text(message):to&&to!==target?text('chartVia')+' '+text(to):text('chartApproach');
+    distanceLabel.hidden=distance===undefined;
+    if(distance!==undefined)distanceLabel.textContent=Math.max(1,Math.round(distance))+' m';
     if(destinationLabel.textContent!==place)destinationLabel.textContent=place;
     if(line.textContent!==instruction)line.textContent=instruction;
   }

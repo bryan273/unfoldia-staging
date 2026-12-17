@@ -62,6 +62,9 @@ chartHere Here|所在位置|Posisimu|Bạn ở đây
 chartDestination Destination|目的地|Tujuan|Nơi đến
 chartCurrentTask Current objective|当前目标|Tugas sekarang|Mục tiêu hiện tại
 chartRooms Rooms on this map|地图房间|Ruangan di peta|Các phòng trên bản đồ
+chartLocal Nearby rooms|附近区域|Area sekitar|Khu vực gần
+chartAll All open areas|全部可达区域|Semua area terbuka|Tất cả khu vực đã mở
+chartApproach Follow the marker|跟随标记|Ikuti penanda|Đi theo dấu chỉ
 chartVia Via|经由|Lewat|Qua
 chartChoiceTitle Choose a destination|选择目的地|Pilih tujuan|Chọn điểm đến
 chartJournal Watch notes|守夜手记|Catatan jaga|Nhật ký trực

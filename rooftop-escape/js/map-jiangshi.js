@@ -3,14 +3,14 @@ import {estate,firstLight} from './map02/estate.js';
 import {company} from './map02/cast.js';
 import {listening} from './map02/listening.js';
 import {voyage} from './map02/voyage.js';
-import {display} from './map02/display.js?v=atlas1';
+import {display} from './map02/display.js?v=atlas2';
 import {projection} from './map02/reel.js';
 import {casebook} from './map02/casebook.js';
 import {target,bearing,hiding,pages,watches,goal,order} from './map02/passages.js';
 import {cell,grade,dist,clamp,rooms} from './map02/plan.js';
 import {fixtures,stations} from './map02/set.js';
 import {slide,visible,route} from './map02/navigation.js';
-export {installMingText} from './map02/words.js?v=atlas1';
+export {installMingText} from './map02/words.js?v=atlas2';
 
 export const reels={js_intro:{base:'assets/map02/film/opening',frames:1008}};
 export const chapters=[];

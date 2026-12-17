@@ -132,6 +132,7 @@
 }
 #ferryDirection strong,#ferryDirection .ferryGuideDetail{display:block}
 #ferryDirection .ferryGuideDetail{font-size:.87em;font-weight:500;color:#e5d2a9}
+#ferryDirection .ferryGuideDistance{padding-left:.65em;border-left:1px solid #a88954;color:#ffcc70;white-space:nowrap;font-variant-numeric:tabular-nums}
 #ferryDirection .ferryBearing{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid #be9b57;border-radius:50%;color:#ffca75;background:#0d1515}
 #ferryDirection i{width:8px;height:8px;background:currentColor;transform:rotate(45deg)}
 #ferryDirection.has-bearing i{width:15px;height:16px;clip-path:polygon(50% 0,100% 99%,50% 76%,0 99%);transition:transform 75ms linear}
@@ -155,7 +156,7 @@
   top:50%;
   left:50%;
   right:auto;
-  width:min(92vw,115vh,920px);
+  width:min(94vw,137vh,1080px);
   max-height:92vh;
   overflow:auto;
   pointer-events:auto;
@@ -163,7 +164,10 @@
   padding:clamp(10px,2vw,24px);
 }
 #ferryHUD #ferryMapToggle{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;margin-bottom:4px}
-#ferryChart.expanded .ferryChartBody{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(200px,1fr);gap:16px;align-items:start;margin-top:12px}
+#ferryChart.expanded .ferryChartBody{display:grid;grid-template-columns:minmax(0,2fr) minmax(190px,.9fr);gap:16px;align-items:start;margin-top:12px}
+#ferryChart .chartScope{display:flex;gap:5px;margin-top:8px}
+#ferryHUD .chartScope button{flex:1;min-height:36px;padding:5px 8px;margin:0;border:1px solid #766244;border-radius:5px;background:#252820;color:#efe4cd;font:600 12px/1.3 system-ui,sans-serif;letter-spacing:normal;text-transform:none;cursor:pointer}
+#ferryHUD .chartScope button[aria-pressed=true]{border-color:#ffcc70;background:#41351f;color:#ffe5ae}
 #ferryChart small{color:#dcc393;font:650 11px/1.35 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em}
 #ferryChart h2{font:600 clamp(16px,1.6vw,24px)/1.22 Georgia,KaiTi,serif;margin:.2em 0 .52em;color:#fff0d0;text-transform:none;letter-spacing:normal}
 #ferryChart canvas {
