@@ -55,6 +55,16 @@ sluice Sluice house|闸房|Rumah pintu air|Nhà cống
 quay River gate|水门|Gerbang sungai|Cửa sông
 jetty Ferry landing|渡埠|Dermaga|Bến đò
 controls WASD Walk · Mouse or arrow keys Look · Shift Run · E Use or hide · Left mouse Focus or inspect · M Expand map · I Toggle directions · Esc Pause|WASD 行走 · 鼠标或方向键 环顾 · Shift 跑 · E 交互或躲藏 · 鼠标左键 聚光或查验 · M 展开地图 · I 开关方向指引 · Esc 暂停|WASD Jalan · Mouse atau tombol panah Lihat sekeliling · Shift Lari · E Pakai atau sembunyi · Klik kiri Fokus atau periksa · M Besarkan peta · I Tampilkan atau sembunyikan arah · Esc Jeda|WASD Đi · Chuột hoặc phím mũi tên Nhìn xung quanh · Shift Chạy · E Dùng hoặc trốn · Chuột trái Soi hoặc xem · M Mở rộng bản đồ · I Bật hoặc tắt chỉ đường · Esc Tạm dừng
+chartExpand Open map|打开地图|Buka peta|Mở bản đồ
+chartBack Back|返回|Kembali|Quay lại
+chartOff Directions off|指引已关|Arah nonaktif|Đã tắt chỉ đường
+chartDoor Next door|下一道门|Pintu berikutnya|Cửa tiếp theo
+chartArrived Arrived|已到达|Sudah tiba|Đã đến
+chartBlocked No open route|暂无通路|Jalur tertutup|Không có lối mở
+chartPin Task|任务|Tugas|Việc
+chartOpen Open|开|Buka|Mở
+chartShut Shut|关|Tutup|Đóng
+chartIndex Log|手记|Catatan|Nhật ký
 chartMap Map|地图|Peta|Bản đồ
 chartGuide Directions|方向|Arah|Chỉ đường
 chartReady Press [E] to interact.|按 [E] 交互。|Tekan [E] untuk berinteraksi.|Nhấn [E] để tương tác.

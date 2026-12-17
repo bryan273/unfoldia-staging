@@ -1,4 +1,5 @@
-import {byRoom,dist,open,portals,rooms} from './plan.js';
+import {loadInk,drawScroll,numberOf} from './scroll.js?v=gulungan1';
+import {byRoom,dist,open} from './plan.js';
 import {stations} from './set.js';
 import {bearing,order,spotFor} from './passages.js';
 import {clear,route} from './navigation.js';
@@ -55,7 +56,7 @@ export function guidePath(){
     const target=next.point;
     if(!target)return {message:'chartNoRoute'};
     const distance=dist(pose,target);
-    if(distance<.62)return {message:'chartAim'};
+    if(distance<.62&&next.to===room.id)return {message:'chartAim'};
     if(!leg||dist(leg,target)>.01){
       leg=target;
       path=[];
@@ -111,126 +112,83 @@ function chartRoute(room,state,to){
   return [];
 }
 
-const roomNumber=part=>rooms.indexOf(part)+1;
-
-function drawRoomName(ctx,label,px,py,width,height,featured){
-  const font=Math.min(27,Math.floor(height*.31));
-  if(font<16||width<52)return false;
-  ctx.font=`${featured?750:650} ${font}px system-ui,sans-serif`;
-  const limit=width-12;
-  if(ctx.measureText(label).width<=limit){ctx.fillText(label,px,py);return true;}
-  const words=label.split(' '),split=Math.ceil(words.length/2);
-  const lines=[words.slice(0,split).join(' '),words.slice(split).join(' ')];
-  if(!lines[1]||font*2.5>height||lines.some(line=>ctx.measureText(line).width>limit))return false;
-  ctx.fillText(lines[0],px,py-font*.57);ctx.fillText(lines[1],px,py+font*.57);
-  return true;
-}
-
-function drawChart(canvas,state,pose,room,to,targets,text,compact,world){
-  const ctx=canvas.getContext('2d');
-  const steps=chartRoute(room,state,to);
-  const mapped=world?reachableRooms(room,state):chartRooms(room,state,to);
-  const area=[...new Set([...mapped,...steps.map(step=>step.room),...targets.map(id=>byRoom[id])])];
-  const left=Math.min(...area.map(r=>r.l)),right=Math.max(...area.map(r=>r.r));
-  const top=Math.min(...area.map(r=>r.n)),bottom=Math.max(...area.map(r=>r.s));
-  const scale=Math.min((canvas.width-54)/(right-left),(canvas.height-52)/(bottom-top));
-  const x=u=>canvas.width/2+(u-(left+right)/2)*scale;
-  const z=v=>canvas.height/2+(v-(top+bottom)/2)*scale;
-  const wall='#a78b64',gold='#ffcc70',teal='#7be5dc',doorway='#26261f';
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.textAlign='center';
-  ctx.textBaseline='middle';
-  ctx.font='700 23px "Segoe UI",sans-serif';
-  for(const part of area){
-    const w=part.w*scale,h=part.d*scale;
-    const objective=targets.includes(part.id);
-    ctx.fillStyle=objective?'#5a421d':part===room?'#254745':'#393329';
-    ctx.fillRect(x(part.l),z(part.n),w,h);
-    ctx.lineWidth=3;
-    ctx.strokeStyle=objective?gold:part===room?teal:wall;
-    ctx.strokeRect(x(part.l),z(part.n),w,h);
-  }
-  for(const door of portals){
-    if(!area.includes(byRoom[door.from])||!area.includes(byRoom[door.to])||!open(door,state))continue;
-    ctx.save();
-    ctx.translate(x(door.x),z(door.z));
-    if(door.east)ctx.rotate(Math.PI/2);
-    const width=door.width*scale;
-    ctx.fillStyle=doorway;
-    ctx.fillRect(-width/2,-9,width,18);
-    ctx.fillStyle=wall;
-    ctx.fillRect(-width/2-2,-7,4,14);
-    ctx.fillRect(width/2-2,-7,4,14);
-    ctx.restore();
-  }
-  if(steps.length){
-    ctx.save();ctx.beginPath();ctx.moveTo(x(pose.x),z(pose.z));
-    for(const {door,room:part} of steps){ctx.lineTo(x(door.x),z(door.z));ctx.lineTo(x(part.x),z(part.z));}
-    ctx.lineCap='round';ctx.strokeStyle=gold;ctx.lineWidth=compact?9:5;ctx.setLineDash([10,9]);ctx.stroke();ctx.restore();
-  }
-  for(const part of area){
-    const objective=targets.includes(part.id);
-    if(compact&&!objective)continue;
-    const width=part.w*scale,height=part.d*scale;
-    const px=x(part.x),py=z(part.z)-(height>70?Math.min(height*.24,20):0);
-    ctx.fillStyle=objective?gold:part===room?teal:'#f2e1c3';
-    if(!compact&&drawRoomName(ctx,text(part.id),px,py,width,height,objective||part===room))continue;
-    ctx.fillStyle=objective?gold:part===room?teal:'#211d17';
-    ctx.beginPath();ctx.arc(px,py,compact?18:Math.min(15,width*.34,height*.38),0,Math.PI*2);ctx.fill();
-    if(!compact){
-      ctx.fillStyle=objective||part===room?'#171815':'#f5e6ce';
-      ctx.font=`700 ${Math.min(20,width*.45,height*.56)}px "Segoe UI",sans-serif`;
-      ctx.fillText(roomNumber(part),px,py);
-    }
-  }
-  ctx.save();
-  ctx.translate(x(pose.x),z(pose.z));
-  ctx.rotate(-pose.yaw);
-  ctx.beginPath();
-  ctx.moveTo(0,-21);
-  ctx.lineTo(15,15);
-  ctx.lineTo(0,8);
-  ctx.lineTo(-15,15);
-  ctx.closePath();
-  ctx.strokeStyle='#152826';
-  ctx.lineWidth=5;
-  ctx.stroke();
-  ctx.fillStyle=teal;
-  ctx.fill();
-  ctx.restore();
-  return area;
-}
-
 export function wayfinding(root,keys,text){
-  const panel=root.querySelector('#ferryChart');
-  const canvas=panel.querySelector('canvas');
-  const details=panel.querySelector('#ferryChartDetails');
-  const mapToggle=panel.querySelector('#ferryMapToggle');
-  const heading=root.querySelector('#ferryDirection');
-  const arrow=heading.querySelector('i');
-  const destinationLabel=heading.querySelector('strong');
-  const line=heading.querySelector('.ferryGuideDetail');
-  const distanceLabel=heading.querySelector('.ferryGuideDistance');
-  const directory=panel.querySelector('.chartRooms');
-  const otherTasks=panel.querySelector('.chartOtherTasks');
-  const scope=panel.querySelector('.chartScope');
-  const scopes=[...scope.querySelectorAll('button')];
-  const shortcuts=root.querySelector('#ferryKeys');
-  const guideToggle=shortcuts.querySelector('#ferryGuideToggle');
-  const lesson=root.querySelector('#ferryLesson');
+  const get=q=>root.querySelector(q);
+  const panel=get('#ferryChart'),canvas=get('#ferryChart canvas');
+  const mapToggle=get('#ferryMapToggle'),guideToggle=get('#ferryGuideToggle');
+  const heading=get('#ferryDirection'),mapCue=get('#ferryChartDetails .logCue');
+  const scope=get('.chartScope'),index=get('.logIndex'),pages=get('#logPages');
+  const directory=get('.chartRooms'),others=get('.chartOtherTasks');
   const direction=guidePath();
-  let redraw=0,nextGuide=0,bearingAngle=0,expanded=false,guided=true,wide=false,world=false,available=false,directoryKey='';
+  let expanded=false,guided=true,world=false,available=false,wide=false;
+  let nextUpdate=0,planKey='',listKey='',focus='',boxes=[],bearingAngle=0;
   const mapOpen=()=>available&&(expanded||!!keys.Tab);
-  function toggleMap(){expanded=!expanded;redraw=0;}
-  function toggleGuide(){guided=!guided;nextGuide=0;guideToggle.setAttribute('aria-pressed',String(guided));}
+  function label(el,value){if(el.textContent!==value)el.textContent=value;}
+  function invalidate(){planKey='';nextUpdate=0;}
+  loadInk(invalidate);
+  document.fonts.ready.then(invalidate);
+  function toggleMap(){
+    expanded=!expanded;
+    if(expanded&&document.pointerLockElement)document.exitPointerLock();
+    invalidate();
+  }
+  function toggleGuide(){
+    guided=!guided;
+    for(const button of [guideToggle,get('.logDirections')])button.setAttribute('aria-pressed',String(guided));
+    invalidate();
+  }
+  function showIndex(open){
+    pages.hidden=!open;
+    index.setAttribute('aria-expanded',String(open));
+    if(!open)focus='';
+    invalidate();
+  }
+  function select(id){
+    focus=focus===id?'':id;
+    showIndex(!!focus);
+    if(!focus)index.focus({preventScroll:true});
+  }
   mapToggle.addEventListener('click',toggleMap);
   guideToggle.addEventListener('click',toggleGuide);
+  get('.logDirections').addEventListener('click',toggleGuide);
+  index.addEventListener('click',()=>showIndex(pages.hidden));
+  directory.addEventListener('click',event=>{
+    const option=event.target.closest('button');
+    if(option)select(option.dataset.room);
+  });
   scope.addEventListener('click',event=>{
-    const button=event.target.closest('button[data-scope]');
+    const button=event.target.closest('button');
     if(!button)return;
     world=button.dataset.scope==='all';
-    for(const option of scopes)option.setAttribute('aria-pressed',String(option===button));
-    redraw=0;
+    for(const option of scope.children)option.setAttribute('aria-pressed',String(option===button));
+    showIndex(false);
+  });
+  panel.addEventListener('click',event=>{
+    // A click on the map must not recapture the game's mouse.
+    event.stopPropagation();
+    if(!wide&&event.target!==mapToggle&&!mapToggle.contains(event.target))toggleMap();
+    else if(wide&&event.target===canvas){
+      const {offsetX:x,offsetY:y}=event;
+      const hit=boxes.find(b=>x>=b.l&&x<=b.l+b.w&&y>=b.t&&y<=b.t+b.h);
+      if(hit)select(hit.r.id);
+    }
+  });
+  guideToggle.addEventListener('click',e=>e.stopPropagation());
+  // Keep hold-Tab as a quick glance. A pinned chart supports keyboard browsing.
+  panel.addEventListener('keydown',event=>{
+    if(!expanded)return;
+    if(['Enter','Space','NumpadEnter'].includes(event.code))event.stopPropagation();
+    if(event.code==='Tab'){
+      event.stopPropagation();event.preventDefault();
+      const buttons=[...panel.querySelectorAll('button')].filter(b=>b.offsetWidth);
+      const i=buttons.indexOf(document.activeElement);
+      buttons[(i+(event.shiftKey?-1:1)+buttons.length)%buttons.length].focus();
+    }
+    if(event.code==='Escape'){
+      event.stopPropagation();event.preventDefault();
+      if(!pages.hidden){showIndex(false);index.focus();}
+      else toggleMap();
+    }
   });
   function key(code,repeat){
     if(!available||!['KeyM','KeyI'].includes(code))return false;
@@ -240,64 +198,105 @@ export function wayfinding(root,keys,text){
   function update(state,pose,room,objective,item,now,enabled){
     available=enabled;
     const large=mapOpen();
-    if(large!==wide){wide=large;redraw=0;nextGuide=0;}
-    shortcuts.hidden=!enabled;
-    lesson.hidden=!enabled||large||state.chapter!==1||!!state.flags.tag;
-    heading.hidden=!enabled||large||!guided;
     panel.hidden=!enabled;
-    panel.classList.toggle('expanded',large);
-    details.hidden=!large;
-    scope.hidden=!large;
-    mapToggle.setAttribute('aria-expanded',String(large));
-    if(enabled&&now>=redraw){
-      redraw=now+(large ? .075 : .15);
-      const to=destination(state,objective);
-      const objectives=order(state);
-      const targets=[...new Set([to,...objectives.map(id=>stations[id]?.room)].filter(Boolean))];
-      const visibleRooms=drawChart(canvas,state,pose,room,to,targets,text,!large,large&&world);
-      if(large){
-        panel.querySelector('h2').textContent=text('c'+state.chapter);
-        panel.querySelector('.chartTask').textContent=text(objective.key);
-        panel.querySelector('.chartHere').textContent=text(room.id);
-        panel.querySelector('.chartTo').textContent=targets.map(text).join(' / ')||text('chartChoice');
-        panel.querySelector('p').textContent=watchNote(state,text);
-        const names=visibleRooms.map(part=>text(part.id));
-        const alternatives=objectives.filter(id=>id!==objective.id).map(id=>text(id==='boltOffice'?'o_choice':'o_'+id));
-        const key=JSON.stringify([room.id,targets,names,alternatives]);
-        if(directoryKey!==key){
-          directoryKey=key;
-          directory.replaceChildren(...visibleRooms.map((part,index)=>{
-            const entry=document.createElement('li'),number=document.createElement('span');
-            number.textContent=roomNumber(part);
-            entry.dataset.here=String(part===room);
-            entry.dataset.target=String(targets.includes(part.id));
-            entry.append(number,names[index]);
-            return entry;
-          }));
-          otherTasks.hidden=!alternatives.length;
-          otherTasks.replaceChildren(...alternatives.map(label=>{
-            const entry=document.createElement('li');entry.textContent=label;return entry;
-          }));
-        }
+    get('section').hidden=large;
+    guideToggle.hidden=!enabled||large;
+    get('#ferryTarget').hidden=!enabled;
+    get('#ferryLesson').hidden=!enabled||large||state.chapter!==1||!!state.flags.tag;
+    if(!enabled){expanded=false;wide=false;invalidate();return;}
+    if(large!==wide||panel.classList.contains('expanded')!==large){
+      wide=large;panel.classList.toggle('expanded',large);
+      scope.hidden=!large;
+      mapToggle.setAttribute('aria-expanded',String(large));
+      panel.setAttribute('role',large?'dialog':'region');
+      showIndex(false);
+      if(large&&expanded){
+        if(document.pointerLockElement)document.exitPointerLock();
+        mapToggle.focus({preventScroll:true});
+      }else if(!large&&panel.contains(document.activeElement))document.activeElement.blur();
+    }
+    if(now<nextUpdate)return;
+    nextUpdate=now+.08;
+    const target=destination(state,objective),tasks=order(state);
+    const targets=[...new Set([target,...tasks.map(id=>stations[id]?.room)].filter(Boolean))];
+    const choice=!target&&tasks.length>1;
+    const title=text(target||(choice?'chartChoiceTitle':'chartCurrentTask'));
+    for(const seal of root.querySelectorAll('.logSeal'))label(seal,(byRoom[target]||room).sign);
+    label(get('#ferryTarget'),title);
+    label(get('header'),['I','II','III','IV','V'][state.chapter-1]+' · '+text(target===room.id?'c'+state.chapter:room.id));
+    label(heading.querySelector('strong'),title);
+    panel.setAttribute('aria-label',text('chartMap'));
+    mapToggle.setAttribute('aria-label',text(large?'chartBack':'chartExpand')+' (M)');
+    guideToggle.setAttribute('aria-label',text('chartGuide')+' (I)');
+    guideToggle.setAttribute('aria-describedby',guided?'ferryDirection':'');
+    heading.hidden=!guided;
+    mapCue.hidden=!guided;
+    let blocked=false;
+    if(guided){
+      const current=!choice&&item&&item.id===objective.id;
+      const cue=current?{message:item.wick?item.text:'chartReady'}:direction(state,pose,room,objective,now);
+      const {message,turn,distance,to}=cue;
+      blocked=message==='chartNoRoute';
+      const moving=turn!==undefined;
+      const cap=moving?text(to!==room.id?'chartDoor':'chartApproach'):
+        text(blocked?'chartBlocked':choice?'chartChoiceTitle':'chartArrived');
+      const detail=moving?(to!==room.id?text(to):text(message)):text(message);
+      if(moving)bearingAngle+=Math.atan2(Math.sin(turn-bearingAngle),Math.cos(turn-bearingAngle));
+      for(const el of [heading,mapCue]){
+        el.classList.toggle('has-bearing',moving);
+        el.classList.toggle('blocked',blocked);
+        el.classList.toggle('choice',choice);
+        el.querySelector('i').style.transform=moving?'rotate('+bearingAngle+'rad)':'';
+        label(el.querySelector('small'),cap);
+        label(el.querySelector('b'),detail);
+        label(el.querySelector('.ferryGuideDistance'),distance===undefined?'':' · '+Math.max(1,Math.round(distance))+' m');
+        el.setAttribute('aria-label',[cap,detail,moving&&to!==room.id?text(message):'',el.querySelector('.ferryGuideDistance').textContent].filter(Boolean).join(' '));
       }
-    }else if(!enabled)redraw=0;
-    if(heading.hidden){nextGuide=0;return;}
-    if(now<nextGuide)return;
-    nextGuide=now+.08;
-    const currentItem=item&&item.id===objective.id;
-    const {message,turn,to,distance}=currentItem?{message:item.wick?item.text:'chartReady'}:direction(state,pose,room,objective,now);
-    const target=destination(state,objective);
-    heading.classList.toggle('has-bearing',turn!==undefined);
-    if(turn!==undefined){
-      bearingAngle+=Math.atan2(Math.sin(turn-bearingAngle),Math.cos(turn-bearingAngle));
-      arrow.style.transform='rotate('+bearingAngle+'rad)';
-    }else arrow.style.transform='';
-    const place=text(target||(message==='chartChoice'?'chartChoiceTitle':'chartCurrentTask'));
-    const instruction=turn===undefined?text(message):to&&to!==target?text('chartVia')+' '+text(to):text('chartApproach');
-    distanceLabel.hidden=distance===undefined;
-    if(distance!==undefined)distanceLabel.textContent=Math.max(1,Math.round(distance))+' m';
-    if(destinationLabel.textContent!==place)destinationLabel.textContent=place;
-    if(line.textContent!==instruction)line.textContent=instruction;
+    }
+    const steps=guided&&!blocked?chartRoute(room,state,target):[];
+    const area=large&&world?reachableRooms(room,state):chartRooms(room,state,target||targets[0]);
+    const visible=[...new Set([...area,...steps.map(s=>s.room),...targets.map(id=>byRoom[id])])];
+    if(large){
+      label(get('.watchTitle'),['I','II','III','IV','V'][state.chapter-1]+' · '+text('c'+state.chapter));
+      label(get('#ferryChart h2'),title);
+      label(get('.chartTask'),text(objective.key));
+      label(get('.chartHere'),text(room.id));
+      label(get('.indexHere'),text(room.id));
+      label(get('.chartTo'),targets.map(text).join(' / ')||text('chartChoice'));
+      label(get('#logPages p'),watchNote(state,text));
+      const alternatives=tasks.filter(id=>id!==objective.id).map(id=>text(id==='boltOffice'?'o_choice':'o_'+id));
+      const key=JSON.stringify([room.id,targets,visible.map(r=>text(r.id)),alternatives]);
+      if(key!==listKey){
+        listKey=key;
+        directory.replaceChildren(...visible.map(part=>{
+          const entry=document.createElement('li'),button=document.createElement('button'),number=document.createElement('span');
+          button.type='button';button.dataset.room=part.id;
+          number.textContent=numberOf(part);
+          entry.dataset.here=String(part===room);
+          entry.dataset.target=String(targets.includes(part.id));
+          button.append(number,text(part.id));entry.append(button);
+          return entry;
+        }));
+        others.hidden=!alternatives.length;
+        others.replaceChildren(...alternatives.map(value=>{
+          const entry=document.createElement('li');entry.textContent=value;return entry;
+        }));
+      }
+      if(!pages.hidden){
+        if(!visible.includes(byRoom[focus]))focus=room.id;
+        const links=byRoom[focus].links.filter(link=>visible.includes(byRoom[link.to]));
+        const exits=links.map(link=>text(link.to)+' ('+text(open(link.p,state)?'chartOpen':'chartShut')+')');
+        label(get('.logLinks'),text(focus)+' → '+(exits.join(' · ')||text('chartBlocked')));
+        for(const b of directory.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.room===focus));
+      }
+    }
+    const key=JSON.stringify([large,world,focus,room.id,objective.id,targets,state.flags,steps.map(s=>s.door.index),
+      pose.x.toFixed(2),pose.z.toFixed(2),pose.yaw.toFixed(2),canvas.clientWidth,canvas.clientHeight,
+      document.documentElement.lang,document.fonts.status]);
+    if(key!==planKey){
+      planKey=key;
+      boxes=drawScroll(canvas,visible,steps,state,pose,room,targets,text,!large,focus,target===room.id?objective:null);
+    }
   }
   return {update,key,mapOpen};
 }

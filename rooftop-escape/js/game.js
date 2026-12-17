@@ -1,5 +1,5 @@
 import { CAMPAIGNS, resolveMapId, campaignBuilder } from './campaigns.js';
-import { reels as mingReels, chapters as mingChapters, installMingText } from './map-jiangshi.js?v=atlas2';
+import { reels as mingReels, chapters as mingChapters, installMingText } from './map-jiangshi.js?v=gulungan1';
 import { REELS as baseReels, FPS } from '../assets/v2/cinema/film.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -932,6 +932,8 @@ let pointerLocked=false;
 addEventListener('keydown',e=>{
   if(filmKey(e)||film)return;
   if(ferry&&!G.uiLock){
+    // The pinned ferry map owns focus traversal, activation and dismissal.
+    if(e.target?.closest?.('#ferryChart.expanded')&&['Tab','Space','Enter','NumpadEnter','Escape'].includes(e.code))return;
     if(ferry.inCinema&&['Tab','Enter','NumpadEnter'].includes(e.code))return;
     if(e.code==='Escape'&&ferry.inCinema)return;
     if(e.code==='Escape'){if(!e.repeat)showPause(true);return;}

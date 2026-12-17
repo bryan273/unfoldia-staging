@@ -17,7 +17,7 @@
   sheet.href = 'css/style.css';
   document.head.appendChild(sheet);
   const archive=sheet.cloneNode();
-  archive.href='css/ferry.css?v=atlas2';
+  archive.href='css/ferry.css?v=gulungan1';
   document.head.appendChild(archive);
   if (location.pathname !== mount + 'play') {
     history.replaceState(history.state, '', mount + 'play' + location.search + location.hash);
@@ -46,11 +46,11 @@
     document.head.appendChild(link);
   };
   for(const name of ['vendor/three.module','game','map-jiangshi','vendor/addons/utils/BufferGeometryUtils']){
-    preload('js/'+name+'.js'+(['game','map-jiangshi'].includes(name)?'?v=atlas2':''));
+    preload('js/'+name+'.js'+(['game','map-jiangshi'].includes(name)?'?v=gulungan1':''));
   }
   if(query.get('map')==='jiangshi'&&(query.get('start')==='1'||query.get('qa')==='1'&&query.get('menu')!=='1')){
     for(const name of ['vendor/addons/loaders/GLTFLoader','map02/estate','map02/voyage','map02/words','map02/fittings','map02/atelier']){
-      preload('js/'+name+'.js'+(name==='map02/words'?'?v=atlas2':''));
+      preload('js/'+name+'.js'+(name==='map02/words'?'?v=gulungan1':''));
     }
     // One office-only request supplies the low mips and the three visible desk papers.
     window.ferryOffice=fetch('assets/map02/office-v1.json',{priority:'high'})
@@ -472,7 +472,7 @@ if(window.ferryLead?.v?.readyState<2&&!window.ferryLead.skip){
     v.addEventListener('loadeddata',finish,{once:true});
   });
 }
-await import('./js/game.js?v=atlas2');
+await import('./js/game.js?v=gulungan1');
 import { editions, campaignsCopy } from './js/anthology.js';
 import { resolveMapId, COMING_SOON_CAMPAIGNS } from './js/campaigns.js';
 const maps = ['seowon','jiangshi'];
