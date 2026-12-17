@@ -3,7 +3,7 @@ import { reels as mingReels, chapters as mingChapters, installMingText } from '.
 import { REELS as baseReels, FPS } from '../assets/v2/cinema/film.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { V2, IS_BROWSER } from './v2-assets.js';
+import { V2, IS_BROWSER } from './v2-assets.js?v=seowon2';
 import { createStairRun, stairCopy, exits } from '../js/last-stair.js';
 import { installSchoolText, mountSchoolGuide, openingStep } from '../js/seowon-guide.js';
 
@@ -2237,6 +2237,11 @@ class DoorC{
     lock.position.set(this.len+.002,1.195,-this.swing*.049);
     lock.scale.z=-this.swing;
     this.g.add(lock);
+    if(!ancient())V2.defer('safe_room_padlock',()=>{
+      if(this.padlocked&&this.lockMesh===lock){
+        lock.removeFromParent();this.attachLock();
+      }
+    });
   }
   inReach(p,f){
     const c=doorPoint(this);
@@ -3836,7 +3841,15 @@ function buildCity(parent){
   const fx=(x,y,z,w,h,type,offset=0)=>effects.push([x,y,z,w,h,1,type,random()*12,offset]);
   // Outward-facing walls skirt the real plates. Backface culling leaves the stairs open inside.
   box(0,0,-.08,48.45,20.45,CFG.ROOF_Y-.21,1,1);
-  for(let j=1;j<CFG.FLOORS;j++)box(0,0,j*CFG.FH-.28,48.65,20.65,.26,0,0,1.8);
+  // A solid belt spans the stair cutout. Its top would hide the whole
+  // descending flight whenever the roof group enters the render set.
+  for(let j=1;j<CFG.FLOORS;j++){
+    const y=j*CFG.FH-.28;
+    for(const side of [-1,1]){
+      box(0,side*10.25,y,48.65,.15,.26,0,0,1.8);
+      box(side*24.25,0,y,.15,20.35,.26,0,0,1.8);
+    }
+  }
   for(let i=-4;i<=4;i++)for(let j=-6;j<=6;j++){
     const cx=i*64,cz=j*44,r=Math.hypot(cx,cz);
     if(r<112){
@@ -5406,24 +5419,9 @@ function fallbackSMG(){
   prop.add(precv,pbarrel,pmag,pgrip,pstock,psight);
   return prop;
 }
-function setupViewModel(){
-  if(vm)camera.remove(vm);
-  if(ming){vm=ming.view?.()||new THREE.Group();return;}
-  if(V2.ready){
-    const v2vm=V2.buildSlimViewModel();
-    if(v2vm){vm=v2vm;camera.add(vm);return;}
-  }
-  vm=new THREE.Group();
-  const skinM=new THREE.MeshStandardMaterial({color:0xb08a6a,roughness:.9});
-  const sleeve=new THREE.MeshStandardMaterial({color:0x35404e,roughness:1});
-  vm.grip=new THREE.Group();
-  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.062,.045,.36,12),sleeve);
-  arm.rotation.x=Math.PI/2;arm.position.set(.01,0,.16);
-  const hand=new THREE.Mesh(new THREE.CapsuleGeometry(.044,.035,5,12),skinM);
-  hand.rotation.x=Math.PI/2;hand.position.z=-.06;
-  vm.grip.add(arm,hand);vm.add(vm.grip);
+function fallbackCrowbar(){
   // crowbar · shaft + bent steel claw, looks like the real thing
-  vm.crowbar=new THREE.Group();
+  const prop=new THREE.Group();
   const cbMat=new THREE.MeshStandardMaterial({color:0x7d1f22,metalness:.75,roughness:.32});
   const cbSteel=new THREE.MeshStandardMaterial({color:0x9aa2ad,metalness:.85,roughness:.28});
   const shaft=new THREE.Mesh(new THREE.CylinderGeometry(0.017,0.017,0.46,8),cbMat);
@@ -5436,8 +5434,38 @@ function setupViewModel(){
   tip.position.set(0.055,0.012,-0.315);tip.rotation.y=0.6;
   const butt=profile(0.06,0.02,0.045,cbSteel);
   butt.position.set(0.012,-0.006,0.235);butt.rotation.y=-0.3;
-  vm.crowbar.add(shaft,neck,claw,tip,butt);
-  vm.crowbar.rotation.set(0.22,0.14,0.18);
+  prop.add(shaft,neck,claw,tip,butt);
+  prop.rotation.set(0.22,0.14,0.18);
+  return prop;
+}
+function setupViewModel(){
+  if(vm)camera.remove(vm);
+  if(ming){vm=ming.view?.()||new THREE.Group();return;}
+  if(V2.ready){
+    const v2vm=V2.buildSlimViewModel();
+    if(v2vm){
+      // A late join or saved game can equip gear before its streamed mesh.
+      for(const [slot,key,make] of [['pistol','smg_fp',fallbackSMG],['crowbar','crowbar_fp',fallbackCrowbar]]){
+        if(V2.vmGltf[key])continue;
+        const proxy=make();
+        if(slot==='pistol')proxy.position.set(.04,.03,-.22);
+        else proxy.position.set(.1,-.02,-.25);
+        v2vm[slot].add(proxy);
+        V2.defer(key,()=>proxy.removeFromParent());
+      }
+      vm=v2vm;camera.add(vm);return;
+    }
+  }
+  vm=new THREE.Group();
+  const skinM=new THREE.MeshStandardMaterial({color:0xb08a6a,roughness:.9});
+  const sleeve=new THREE.MeshStandardMaterial({color:0x35404e,roughness:1});
+  vm.grip=new THREE.Group();
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.062,.045,.36,12),sleeve);
+  arm.rotation.x=Math.PI/2;arm.position.set(.01,0,.16);
+  const hand=new THREE.Mesh(new THREE.CapsuleGeometry(.044,.035,5,12),skinM);
+  hand.rotation.x=Math.PI/2;hand.position.z=-.06;
+  vm.grip.add(arm,hand);vm.add(vm.grip);
+  vm.crowbar=fallbackCrowbar();
   // pistol
   vm.pistol=fallbackSMG();
   vm.pistol.rotation.set(0.06,0,0);
@@ -8356,6 +8384,11 @@ function setFloorVisibility(f){
 function onFloorChange(f){
   if(world.terrain)return updateVillageDistrict();
   if(spot){spot.shadow.camera.far=f>=CFG.FLOORS?34:22;spot.shadow.camera.updateProjectionMatrix();_forceShadow=true;}
+  if(IS_BROWSER&&!ming&&f>0)V2.unlockSchool?.();
+  if(IS_BROWSER&&!ming&&f>=3){
+    const portrait=$('choicePortrait');
+    if(portrait&&!portrait.getAttribute('src'))portrait.src=portrait.dataset.src;
+  }
   playerMaxFloor=Math.max(playerMaxFloor,f);
   if(ming){CHECK.floor=Math.max(CHECK.floor,f);return ming.floor(f);}
   // "get there" steps only count while they are the current step
@@ -10196,7 +10229,7 @@ async function relayJoin(code,tok,onUp){
         if(err||!con.open||net.joinTok!==tok){res(false);return;}
         c.on('message',(topic,buf)=>{let m;try{m=JSON.parse(buf.toString());}catch(_){return;}if(m&&m.d&&!con.seen(m.s))con.recv(m.d);});
         con.on('data',d=>{if(d&&d.t==='welcome'){clearTimeout(timer);con.welcome=d;res(true);}});
-        con.send({t:'hello',name:G.myName});
+        con.send(guestHello(code));
 
       });
     });
@@ -10227,7 +10260,51 @@ function acceptConn(con){
     refreshLobby();netBroadcast({t:'lobby',mapId:G.mapId,names:lobbyNames()});
   });
 }
+// A lobby welcome is not a start receipt. Reconcile missed control messages
+// independently of best-effort position snapshots, including after a tab sleeps.
+const joinCopy={
+  en:['Connected · Host has not started','Host is watching the opening film','Loading spawn','Building the school','Syncing with host','No response from host','Rejoin room','Host is loading the school'],
+  id:['Terhubung · Host belum mulai','Host sedang menonton film pembuka','Memuat area awal','Menyiapkan sekolah','Sinkronisasi dengan host','Host belum merespons','Gabung ulang','Host sedang memuat sekolah'],
+  vi:['Đã kết nối · Chủ phòng chưa bắt đầu','Chủ phòng đang xem phim mở đầu','Đang tải khu vực đầu','Đang dựng trường học','Đang đồng bộ với chủ phòng','Chủ phòng chưa phản hồi','Vào lại phòng','Chủ phòng đang tải trường học'],
+  zh:['已连接 · 房主尚未开始','房主正在观看开场影片','正在加载起点','正在构建学校','正在同步房主进度','房主未响应','重新加入','房主正在加载学校']
+};
+const stageName=i=>(joinCopy[LANG]||joinCopy.en)[i];
+function joinStatus(){
+  if(!IS_BROWSER||G.host||!net.ready||ancient())return;
+  const idle=performance.now()-net.replyAt;
+  const target=net.syncing?$('v2LoadTxt'):$('btnStart');
+  if(!net.syncing&&(film||bootToken||G.started))return;
+  target.textContent=stageName(idle>8500?5:net.syncing?(net.hostBuilding?7:4):net.start?1:0);
+  let retry=$('retryJoin');
+  if(!retry){
+    retry=document.createElement('button');
+    retry.id='retryJoin';retry.className='btn';retry.type='button';
+    retry.onclick=()=>{
+      try{sessionStorage.setItem('nightfall.rejoin',net.code);}catch{ $('btnLobbyLeave').click();return; }
+      location.reload();
+    };
+  }
+  retry.textContent=stageName(6);
+  retry.style.display=idle>8500||performance.now()-net.phaseAt>15000?'block':'none';
+  if(target.nextElementSibling!==retry)target.after(retry);
+}
+function pollStart(){
+  clearInterval(net.poll);
+  if(!IS_BROWSER||G.host)return;
+  net.phaseAt=net.replyAt=performance.now();
+  net.poll=setInterval(()=>{
+    if(!net.ready||G.host||G.started){clearInterval(net.poll);return;}
+    if(ancient())return;
+    if(net.syncing)netSend({t:'world',run:G.seed});
+    else if(!net.launched)netSend({t:'phase'});
+    joinStatus();
+  },1500);
+  joinStatus();
+}
 function resetRoom(){
+  clearInterval(net.poll);
+  net.syncing=net.synced=net.hostBuilding=false;
+  if(IS_BROWSER)$('retryJoin')?.remove();
   clearTimeout(net.deadline);
   net.hostCode=net.joinTok=null;
   const old=net.peer;
@@ -10278,6 +10355,16 @@ function hostRoom(){
   listen(0);
   relayHost(code);
 }
+// Keep a per-tab receipt for this room only. A refresh can outrun the old
+// RTC close event. Never identify another player by their display name.
+function guestHello(code){
+  const hello={t:'hello',name:G.myName};
+  try{
+    const last=JSON.parse(sessionStorage.getItem('nightfall.seat'));
+    if(last?.code===code)hello.resume=last.receipt;
+  }catch{}
+  return hello;
+}
 function joinRoom(code){
   resetRoom();
   const tok=net.joinTok={};
@@ -10324,7 +10411,7 @@ function joinRoom(code){
       if(!direct()||net.con)return;
       const con=net.con=peer.connect('zfesc-'+code,{reliable:true});
       if(!con){retry();return;}
-      con.on('open',()=>{if(direct())con.send({t:'hello',name:G.myName});});
+      con.on('open',()=>{if(direct())con.send(guestHello(code));});
       con.on('data',d=>{if(direct())onData(d,con);});
       const lost=()=>{if(direct())net.ready?hostGone():retry();};
       con.on('close',lost);con.on('error',lost);
@@ -10379,37 +10466,64 @@ function onData(d,con){
   if(d.t==='hello'&&G.host){
     if(ancient()&&net.remotes.size>=3&&!con.meta){con.close();return;}
     if(con.meta)return;   // already joined on this connection
+    if(!ancient()&&typeof d.resume==='string'&&d.resume){
+      const old=net.conns.find(c=>c!==con&&c.meta?.receipt===d.resume);
+      if(old){
+        const r=net.remotes.get(old.meta.id);
+        r?.vis?.remove();
+        net.remotes.delete(old.meta.id);
+        old.close();
+      }
+    }
+    if(!ancient()&&net.remotes.size>=3){con.close();return;}
     const cid='C'+(net.cid++);
     con.meta={id:cid};
+    if(IS_BROWSER&&!ancient())con.meta.receipt=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
     const rec={id:cid,name:d.name||'Friend',x:14.5,y:CHECK.floor*CFG.FH,z:0,yaw:0,f:CHECK.floor,fl:0,down:false,dead:false};
     rec.slot=[1,2,3].find(i=>![...net.remotes.values()].some(r=>r.slot===i));
     if(!G.started&&!CHECK.floor)[rec.x,rec.z]=receptionSpawn(rec.slot,cid);
     rec.relay=!!con.relay;
     if(!ancient())rec.vis=new RemotePlayer(cid,rec.name);
     net.remotes.set(cid,rec);
-    con.send({t:'welcome',mapId:G.mapId,slot:rec.slot,id:cid,names:lobbyNames(),code:net.code});
+    con.send({t:'welcome',mapId:G.mapId,receipt:con.meta.receipt,slot:rec.slot,id:cid,names:lobbyNames(),code:net.code});
     if(net.start)con.send({...net.start,mid:G.started,skip:net.launched});
     refreshLobby();netBroadcast({t:'lobby',mapId:G.mapId,names:lobbyNames()});
     toast(T('t_joined',{n:d.name||'Friend'}));
     return;
   }
-  if(!G.host&&d.mapId&&['welcome','lobby','start','state'].includes(d.t)){
+  if(d.t==='phase'&&G.host){
+    if(net.start)con.send({...net.start,mid:G.started,skip:net.launched});
+    else con.send({t:'waiting'});
+    return;
+  }
+  if(!G.host&&['waiting','start','launch','building'].includes(d.t)){
+    net.replyAt=performance.now();
+    net.hostBuilding=d.t==='building';
+  }
+  if(!G.host&&d.mapId&&['welcome','lobby','start','state'].includes(d.t)&&
+     (!net.start||d.mapId===G.mapId)&&(d.t==='welcome'||d.mapId!==G.mapId)){
     switchMap(d.mapId);
   }
   if(d.t==='welcome'&&!G.host){
     G.myId=d.id;net.mySlot=d.slot;
+    if(d.receipt)try{
+      sessionStorage.setItem('nightfall.seat',JSON.stringify({code:d.code,receipt:d.receipt}));
+    }catch{}
     refreshLobbyFrom(d.names);
     clearTimeout(net.deadline);
     net.ready=true;net.code=d.code;$('lobbyCode').textContent=d.code;
-    showLobby();
+    showLobby();pollStart();
     return;
   }
   if(d.t==='lobby'&&!G.host){refreshLobbyFrom(d.names);return;}
-  if(d.t==='start'&&!G.host&&!net.start){
-    net.start=d;G.seed=d.seed;G.gameMode=d.mode||'scary';
-    if(d.skip||d.mid)bootRun(G.gameMode,false);
-    else showPrologue();
-    return;
+  if(d.t==='start'&&!G.host){
+    if(!net.start){
+      net.start=d;G.seed=d.seed;G.gameMode=d.mode||'scary';
+      net.phaseAt=performance.now();
+      if(!d.skip&&!d.mid){showPrologue();return;}
+    }
+    if(d.seed!==G.seed||d.mapId!==G.mapId||(!d.skip&&!d.mid))return;
+    d={t:'launch'};
   }
   if(d.t==='launch'&&!G.host&&net.start&&!net.launched){
     net.launched=true;
@@ -10422,11 +10536,22 @@ function onData(d,con){
   if(d.t==='world'&&G.host){
     con.meta.loaded=true;
     if(G.started)sendWorld(con);
+    else con.send({t:'building'});
     return;
   }
   if(d.t==='state'&&!G.host){
+    if(!world.built||!d.state||!d.snap||d.mapId!==G.mapId||
+       d.state.run!==G.seed||d.snap.run!==G.seed||net.synced)return;
+    if(net.syncing)beginGame(false);
     applySnapState(d.state);
     applySnap(d.snap);
+    net.synced=true;
+    if(net.syncing){
+      net.syncing=false;
+      clearInterval(net.poll);
+      $('v2Load').classList.add('hidden');
+      $('fade').style.opacity='0';
+    }
     sendPosition();
     return;
   }
@@ -10472,7 +10597,7 @@ function onData(d,con){
     if(G.host&&(d.override||r.override))observeOverride(r,d.override);
     return;
   }
-  if(d.t==='snap'){applySnap(d);return;}
+  if(d.t==='snap'){if(!net.syncing)applySnap(d);return;}
   if(d.t==='vo'){
     if(G.host)for(const c of net.conns)if(c!==con&&c.open)c.send(d);
     if(d.id!==G.myId)playVoice(d.id,d.d);
@@ -11156,7 +11281,7 @@ function showLobby(){
   $('menu').style.display='none';
   $('lobby').style.display='flex';
   primeLobbyFilm();
-  refreshLobby();
+  refreshLobby();joinStatus();
 }
 function refreshLobby(){
   if(!G.host)return;
@@ -11171,7 +11296,7 @@ function refreshLobbyFrom(names){
   const list=$('lobbyList');list.innerHTML='';
   for(const n of names||[]){const d=document.createElement('div');d.textContent=n;list.appendChild(d);}
   const b=$('btnStart');
-  b.disabled=true;b.textContent=T('lb_wait');
+  b.disabled=true;b.textContent=T('lb_wait');joinStatus();
 }
 /* Story films. The run object is its own token for input, loading and frame callbacks. */
 const CHAPTERS=[
@@ -11451,10 +11576,15 @@ function bootRun(mode,cont){
       progress(100,100);
     }else startWorld(mode);
     bootToken=null;
-    if($('v2Load'))$('v2Load').classList.add('hidden');
+    const waitForWorld=IS_BROWSER&&G.mp&&!G.host;
+    if(!waitForWorld&&$('v2Load'))$('v2Load').classList.add('hidden');
     ensureRunAudio();
     if(saved)applySave(saved);
-    beginGame(!!cont);
+    if(waitForWorld){
+      net.syncing=true;
+      net.phaseAt=net.replyAt=performance.now();
+      joinStatus();
+    }else beginGame(!!cont);
     if(G.mp){
       if(G.host){
         for(const c of net.conns)if(c.open&&c.meta?.loaded)sendWorld(c);
@@ -11466,7 +11596,8 @@ function bootRun(mode,cont){
           hudInv();hudStats();toast(T('t_midjoin'));
           setTimeout(()=>toast(T('t_midkit')),1400);
         }
-        netSend({t:'world'});
+        netSend({t:'world',run:G.seed});
+        if(waitForWorld)return;
         sendPosition();
       }
     }
@@ -11478,7 +11609,7 @@ function bootRun(mode,cont){
     if(bootToken!==token)return;
     const pct=Math.round(done*100/Math.max(1,total))+'%';
     if(lf)lf.style.width=pct;
-    if(lt)lt.textContent=CAMPAIGNS[G.mapId].title+' · '+pct;
+    if(lt)lt.textContent=stageName(done/Math.max(1,total)<.8?2:3)+' · '+pct;
   };
   if(ld)ld.classList.remove('hidden');
   progress(0,1);
@@ -11706,6 +11837,7 @@ function* worldSteps(mode){
     if(!V2.bootReady)V2.loadingPromise?.then(ok=>{
       if(ok&&world.levels===levels&&!ending)setupViewModel();
     });
+    V2.stageSchool();
     V2.streamRemaining(G.mapId);
   }
   for(const b of world.furn||[]){
@@ -12122,6 +12254,14 @@ $('btnConnect').onclick=()=>{
   if(!/^[A-HJ-NP-Z2-9]{5}$/.test(c)){menuMsg(T('msg_entercode'));return;}
   G.myName=getName();G.mp=true;G.host=false;loadPeer().then(()=>joinRoom(c));
 };
+if(IS_BROWSER)try{
+  const savedRoom=sessionStorage.getItem('nightfall.rejoin');
+  sessionStorage.removeItem('nightfall.rejoin');
+  if(savedRoom&&/^[A-HJ-NP-Z2-9]{5}$/.test(savedRoom)){
+    toggleJoin(true);$('codeIn').value=savedRoom;
+    $('btnConnect').click();
+  }
+}catch{}
 $('btnStart').onclick=()=>{
   if(!G.host)return;
   refreshLobby();
@@ -12189,7 +12329,10 @@ document.body.addEventListener('click',()=>{if(!film&&performance.now()>=filmInp
 
 /* ---------------- init + main loop ---------------- */
 function init(){
-  // Leave the menu network idle. Start the bounded pack when the intro begins.
+  // Only warm the selected school's entry kit. The ferry owns its own boot.
+  if(IS_BROWSER&&!ancient())requestAnimationFrame(()=>{
+    if(!ancient())V2.preloadBoot(G.mapId,null,G.selMode);
+  });
   setupCameraRig();
   setupPlayerBody();
   loop();
@@ -12237,7 +12380,7 @@ function loop(){
   let dt=Math.min(0.05,rawMs/1000);
   lastT=now;
   if(film){tickFilm(film,now);if(!G.mp||!film?.chapter)return;}
-  if(bootToken)return;
+  if(bootToken||net.syncing)return;
   if(ferry){
     if(player.dead)return startFerry(G.gameMode);
     ferry.frame(Math.min(.25,rawMs/1000));

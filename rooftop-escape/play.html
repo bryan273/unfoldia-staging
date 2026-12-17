@@ -46,7 +46,11 @@
     document.head.appendChild(link);
   };
   for(const name of ['vendor/three.module','game','map-jiangshi','vendor/addons/utils/BufferGeometryUtils']){
-    preload('js/'+name+'.js'+(['game','map-jiangshi'].includes(name)?'?v=gulungan1':''));
+    preload('js/'+name+'.js'+(name==='game'?'?v=seowon2':name==='map-jiangshi'?'?v=gulungan1':''));
+  }
+  if(query.get('map')==='seowon'){
+    preload('js/vendor/addons/loaders/GLTFLoader.js');
+    preload('js/vendor/addons/utils/SkeletonUtils.js');
   }
   if(query.get('map')==='jiangshi'&&(query.get('start')==='1'||query.get('qa')==='1'&&query.get('menu')!=='1')){
     for(const name of ['vendor/addons/loaders/GLTFLoader','map02/estate','map02/voyage','map02/words','map02/fittings','map02/atelier']){
@@ -60,7 +64,7 @@
     }
     for(const name of ['plan','set','listening','passages','display','reel','casebook','hunt','weather','timber',
       'navigation','inundation','river-night','cast','votives'])preload('js/map02/'+name+'.js');
-    for(const name of ['js/village-grounding.js','js/village-terrain.js','js/v2-assets.js','assets/v2/cinema/film.js'])preload(name);
+    for(const name of ['js/village-grounding.js','js/village-terrain.js','js/v2-assets.js?v=seowon2','assets/v2/cinema/film.js'])preload(name);
   }
 }
 if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
@@ -68,6 +72,13 @@ if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
 }
 </script>
 <style>
+#retryJoin{margin:12px auto}
+#lobby #btnStart:disabled{opacity:1;background:#181b20;color:#ffe6bf;cursor:default}
+@media(max-height:760px){
+  #lobby{padding-block:12px;gap:8px}
+  #lobby #lobbyList{padding:4px}
+  #lobby #lobbyCode{padding:8px;font-size:32px}
+}
 #btnPause{pointer-events:auto;cursor:pointer;border:1px solid #59534b;color:var(--bone);background:rgba(4,5,7,.72);font:600 12px monospace;padding:3px 9px}
 #btnPause:hover{border-color:var(--amber)}
 #pause .panel{width:min(640px,94vw);padding:24px clamp(14px,4vw,40px)}
@@ -226,7 +237,7 @@ if(isMobileDevice()){
 <div id="v2Load" class="layer hidden">
   <div class="v2lBox">
     <div class="v2lKicker">SEOWON HIGH SCHOOL · EMERGENCY BROADCAST</div>
-    <div id="v2LoadTxt">LOADING 3D HORROR ASSETS...</div>
+    <div id="v2LoadTxt" role="status">LOADING 3D HORROR ASSETS...</div>
     <div class="v2lBar"><div id="v2LoadFill"></div></div>
   </div>
 </div>
@@ -453,13 +464,7 @@ if(isMobileDevice()){
 </div>
 
 
-<script>
-function fillSchoolArt(){
-  for(const img of document.querySelectorAll('img[data-src]'))if(!img.getAttribute('src'))img.src=img.dataset.src;
-}
-if(!document.documentElement.dataset.ferryBoot)fillSchoolArt();
-else addEventListener('nightfall:mapchange',e=>{if(e.detail.mapId==='seowon')fillSchoolArt();});
-</script>
+
 <script type="module">
 import './js/vox.js';
 import './js/i18n-extra.js';
@@ -472,7 +477,7 @@ if(window.ferryLead?.v?.readyState<2&&!window.ferryLead.skip){
     v.addEventListener('loadeddata',finish,{once:true});
   });
 }
-await import('./js/game.js?v=gulungan1');
+await import('./js/game.js?v=seowon2');
 import { editions, campaignsCopy } from './js/anthology.js';
 import { resolveMapId, COMING_SOON_CAMPAIGNS } from './js/campaigns.js';
 const maps = ['seowon','jiangshi'];
