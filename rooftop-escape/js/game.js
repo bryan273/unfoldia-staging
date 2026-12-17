@@ -4,6 +4,8 @@ import { REELS as baseReels, FPS } from '../assets/v2/cinema/film.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { V2, IS_BROWSER } from './v2-assets.js';
+import { createStairRun, stairCopy, exits } from '../js/last-stair.js';
+import { installSchoolText, mountSchoolGuide, openingStep } from '../js/seowon-guide.js';
 
 import { createVillageTerrain } from '../js/village-terrain.js';
 import * as villageGrounding from '../js/village-grounding.js';
@@ -809,6 +811,8 @@ for(const [lang,lines] of Object.entries(campLines)){
 // Compatibility with older clients that still request the last five-cue key.
 for(const dict of Object.values(I18N))dict.film_night_4=dict.film_night_3;
 installMingText(I18N);
+installSchoolText(I18N);
+stairCopy(I18N);
 function T(k,vars){
   let d=(I18N[LANG]&&I18N[LANG][k]!==undefined)?I18N[LANG][k]:I18N.en[k];
   if(d===undefined)return k;
@@ -955,7 +959,10 @@ addEventListener('keydown',e=>{
   if(!e.repeat)onKey(code);   // held keys must not re-toggle the flashlight, crouch, camera…
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyZ','Enter'].includes(code))e.preventDefault();
 },true);
-addEventListener('blur',()=>{ferry?.release();if(holdAct?.quest==='q_shutter')cancelHold();filmHeld.clear();if(film)clearFilmInput();});
+addEventListener('blur',()=>{
+  if(!ancient() && KEY.Tab){KEY.Tab=false;toggleGoals(false);}
+  ferry?.release();if(holdAct?.quest==='q_shutter')cancelHold();filmHeld.clear();if(film)clearFilmInput();
+});
 addEventListener('keyup',e=>{filmHeld.delete(e.code);if(ferry){KEY[e.code]=false;ferry.up(e.code);return;}const code=e.code==='NumpadEnter'?'Enter':e.code;KEY[code]=false;if(code==='KeyQ'&&holdAct?.quest==='q_shutter')cancelHold();if(code==='Tab')toggleGoals(false);});
 addEventListener('mousemove',e=>{
   // Pointer lock is preferred but never required: if the browser refused it we still rotate
@@ -1835,7 +1842,7 @@ function emitNoise(x,z,f,radius,target='local'){
   }
   const source={x,z},room=roomAt(f,source);
   for(const actor of world.zombies){
-    if(actor.f!==f||actor.dead)continue;
+    if(actor.f!==f||actor.dead||actor.callUntil>G.time)continue;
     const p=actor.g.position,blocked=!sightLine(p,source,f);
     const range=radius*(blocked?.58:1)*(actor.feedPhase===1&&radius<10?.42:1);
     if(dist2(p.x,p.z,x,z)>=range*range||blocked&&radius<=5)continue;
@@ -3098,6 +3105,7 @@ function batchKit(level,name){
   level.add(batch);
 }
 /* ---------- one floor ---------- */
+let legacySchool=false;
 function buildFloor(f){
   const L=new THREE.Group();world.levels.push(L);scene.add(L);
   const y=f*CFG.FH;
@@ -3263,6 +3271,9 @@ function buildFloor(f){
     }
     // front wall: always built · full-height pieces between the doorways + a lintel over each gap.
     // (Before, a second door rolled too close to the first skipped the WHOLE wall: an open room.)
+    const stairLibrary=!!world.stairRun&&f===0&&r.key==='S3';
+    const extraExit=stairLibrary&&doorXs.length===1;
+    if(stairLibrary)doorXs.splice(0,doorXs.length,exits.west,exits.east);
     doorXs.sort((p,q)=>p-q);
     let wx=r.x0;
     for(const dx of doorXs){
@@ -3276,7 +3287,7 @@ function buildFloor(f){
     addWall(f,r.x0,frontZ,r.x0,r.z0>0?r.z1:r.z0);
     // doors (1.6m leaf in a 1.7m gap · comfortable to walk through; swing into the room)
     for(const dx of doorXs){
-      const d=new DoorC(f,dx-0.8,frontZ,1.6,'x',{label:'Open door',swing:r.z0>0?1:-1});
+      const d=new DoorC(f,dx-0.8,frontZ,1.6,'x',{label:'Open door',swing:r.z0>0?1:-1,creaky:extraExit&&dx===exits.east?true:undefined});
       d.room=r.key;(r.doors??=[]).push(d);
       if(f===5&&r.key==='S1')d.safe=true;
       r.door=d;
@@ -3292,7 +3303,7 @@ function buildFloor(f){
         const cand=rand(r.x0+4,r.x1-4);
         if(doorXs.every(dx=>Math.abs(cand-dx)>1.5)){px=cand;break;}
       }
-      if(px!==null){
+      if(px!==null&&!stairLibrary){
         const zEnd=(r.z0+zBack)/2+(r.z0>0?rand(0,2):-rand(0,2));
         addWall(f,px,r.z0,px,zEnd);
       }
@@ -3420,7 +3431,14 @@ function buildFloor(f){
         if(valid(x,0)){s[0]=x;s[1]=0;break;}
       }
     }
-    spawnZombie(f,s[0],s[1],type,r);
+    if(world.stairRun&&f===0&&i===0){
+      // Use the existing drifter. No extra attacker is spawned at the player's exit.
+      world.stairRun.assign(spawnZombie(0,15.24,0,'shambler',null));
+    }else if(world.stairRun&&f<2&&s[0]>2){
+      const side=zRooms.find(q=>q.key==='N1')||zRooms.find(q=>q.key==='S1');
+      const [x,z]=nearFree(f,-17+i,side.z0>0?6:-6);
+      spawnZombie(f,x,z,type,side);
+    }else spawnZombie(f,s[0],s[1],type,r);
   }
   pruneDoorBlockers(f);
 }
@@ -3477,6 +3495,13 @@ function specialEntrance(L,y){
   schoolProp('Locker',0,15.4,-9.4,.6,1.8,.5,MAT.locker,true);
   decal(0,11.3,-8.5,.65,pick(MAT.blood));
   world.f0door=world.roomDoor['0:S2'];
+  if(world.stairRun){
+    // Keep the choice visible from the store room and preserve both door swings.
+    for(let z=-8.6;z< -3.3;z+=.75)clearArea(0,10.84,z,.71);
+    for(let x=5.15;x<14;x+=.55)clearArea(0,x,-4.52,.97);
+    for(const x of [exits.west,exits.panel,exits.east])clearArea(0,x,-2.82,1.16);
+    world.stairRun.addSigns();
+  }
 }
 function backupTray(){
   const tray=new THREE.Group();
@@ -4191,10 +4216,16 @@ function buildWorld(){
 }
 function* buildSchoolSteps(){
   buildMaterials();
+  world.stairRun=G.mapId==='seowon'&&!legacySchool?createStairRun({
+    G,world,player,T,THREE,play,saveGame,CFG,INV,hudInv,doorPoint,
+    radio:txt=>showSub('<b>'+T('radio_name')+':</b> '+txt,4.8,true),
+    current:()=>questKey(qi),send:netSend,profile,signOn,markNoMerge,TEX,MAT,releasePortal,
+  }):null;
   for(let f=0;f<CFG.FLOORS;f++){
     buildFloor(f);
     yield f+1;
   }
+  world.stairRun?.addRelay();
   buildRoof();
   yield CFG.FLOORS+1;
   // gates
@@ -7435,6 +7466,7 @@ function respawnPlayer(){
   player.invulnT=3;G.respawnPending=false;
   const f=CHECK.floor;
   if(world.terrain)villageStart(true);
+  else if(!f&&world.stairRun)world.stairRun.restart();
   else player.pos.set(15,f*CFG.FH+0.1,0);
   player.vy=0;
   $('death').style.display='none';
@@ -8131,8 +8163,7 @@ function questTarget(){
   return {x:p.x,z:p.z,up:false,floor:p.f};
 }
 /* Angle from the player's facing to the current objective (0 = straight ahead, +right). */
-function waypointDir(){
-  const qt=questTarget();
+function waypointDir(qt=questTarget()){
   if(!qt||qt.search)return null;
   const dx=qt.x-player.pos.x,dz=qt.z-player.pos.z;
   const d=Math.hypot(dx,dz);
@@ -8154,11 +8185,31 @@ function questCheck(){
     play('pickup',{vol:.9});
     if(!RESTORING){
       const r='r_'+QUEST[qi].k.slice(2);
-      if(I18N.en[r])radio(T(r));   // Ji-woo reacts to every new step
+      if(world.stairRun&&QUEST[qi].k==='q_boards')world.stairRun.brief();
+      else if(I18N.en[r])radio(T(r));   // Ji-woo reacts to every new step
       if(G.mp)netQi();
     }
   }
   renderObjective(advanced&&!RESTORING);
+}
+let schoolGuide=null;
+let missedInteractionAt=-Infinity;
+function schoolStep(target) {
+  if (!schoolGuide || G.mapId !== 'seowon') return null;
+  if (qi===QI.q_sec && world.stairRun) return world.stairRun.signalStep(target);
+  if (qi > QI.q_boards) return null;
+  const opening=openingStep({quest:questKey(qi), player, world, target, doorPoint, roomAt, T, lite:MD.id==='lite'});
+  return world.stairRun?.step(opening)??opening;
+}
+function refreshSchoolGuide(target, step) {
+  schoolGuide.refresh(step, questKey(qi), LANG, G.mp);
+  if ($('goals').style.display !== 'grid') return;
+  if (G.uiLock || G.chatOpen || player.dead || player.down || player.spec || G.flags.victory) {
+    toggleGoals(false);
+    return;
+  }
+  schoolGuide.draw({world, player, target, cfg:CFG, floor:floorName(player.floor),
+    objective:T(questKey(qi)), how:$('mwTxt').textContent});
 }
 function renderObjective(banner){
   if(openVillage())return ming?.renderObjective?.(banner);
@@ -8173,10 +8224,15 @@ function renderObjective(banner){
     return;
   }
   const tag=T('objective_n',{n:cur+1,t:QUEST.length});
-  $('obj').textContent=tag+' · '+T(questKey(cur));
-  // the mission is all you see; HOW (where + which key) and the controls only when you ask: [I]
-  $('mwTag').textContent=T('mw_how');
-  $('mwTxt').textContent=T('qh_'+QUEST[cur].k.slice(2));
+  if (IS_BROWSER && G.mapId==='seowon' && G.mode==='playing' && world.built) {
+    schoolGuide ??= mountSchoolGuide(T, esc);
+  }
+  const target = questTarget();
+  const step = schoolStep(target);
+  $('obj').textContent=tag+' · '+(step?.title || T(questKey(cur)));
+  $('mwTag').textContent=step ? schoolGuide.planTitle : T('mw_how');
+  $('mwTxt').textContent=step?.story || T('qh_'+QUEST[cur].k.slice(2));
+  if (schoolGuide && G.mapId==='seowon') refreshSchoolGuide(target, step);
   if(banner)G.helpOpen=false;   // a new step starts collapsed again
   showHelp(!!G.helpOpen);
   if(banner&&G.mode==='playing')objectiveBanner();
@@ -8184,11 +8240,13 @@ function renderObjective(banner){
 function showHelp(on){
   G.helpOpen=on;
   const mw=$('missionWindow');if(mw)mw.style.display=on?'block':'none';
-  const b=$('helpBtn');if(b)b.innerHTML=T(on?'help_hide':'help_show');
+  const b=$('helpBtn');
+  if (b) b.innerHTML = schoolGuide && G.mapId==='seowon'
+    ? schoolGuide.helpLabel(on) : T(on?'help_hide':'help_show');
 }
 function objectiveBanner(){
   $('objBannerH').textContent=T('obj_upd');
-  $('objBannerTxt').textContent=T(questKey(qi));
+  $('objBannerTxt').textContent=schoolStep(questTarget())?.title || T(questKey(qi));
   $('objBanner').style.opacity='1';
   clearTimeout(bannerTO);
   bannerTO=setTimeout(()=>{$('objBanner').style.opacity='0';},3800);
@@ -8306,9 +8364,9 @@ function onFloorChange(f){
   $('floorLbl').textContent=f>=CFG.FLOORS?T('roof'):(f===0?T('floor0'):T('floor',{n:f}));
   if(!G.floorsSeen.has(f)){
     G.floorsSeen.add(f);
-    if(storyLine(f))radio(storyLine(f));
+    if(storyLine(f)&&!(world.stairRun&&f===1&&qi===QI.q_boards))radio(storyLine(f));
     if(f>=1&&!G.stairTip){G.stairTip=true;setTimeout(()=>{if(!G.flags.victory)showSub(T('hint_stairtop'),5.5);},600);}
-    if(f===0&&!G.wayTip){G.wayTip=true;setTimeout(()=>radio(T('radio_stairs')),3500);}
+    if(f===0&&!G.wayTip){G.wayTip=true;setTimeout(()=>{if(!world.stairRun||qi<QI.q_boards)radio(T('radio_stairs'));},3500);}
     directorBeat(f);
   }else if(MD.jumpscares&&f>0&&f<playerMaxFloor&&f<CFG.FLOORS&&Math.random()<0.35&&!G.flags.victory&&G.started){
     // backtracking is never safe: something new is drifting near the stairwell
@@ -8405,6 +8463,9 @@ function interactTargets(){
     const q=itemQuest(it);
     // Favor the current card and aim across the tray before returning to CCTV.
     let priority=q&&qi===QI[q]?0.35:1;
+    // At reception the optional note is closer than the item in the opening mission.
+    // Keep the same distance and visibility tests, then let E read the note once equipped.
+    if (qi===QI.q_torch && it.id.startsWith('story-flashlight')) priority=.025;
     if(it.onTray){
       const dx=p.x-px,dz=p.z-pz;
       const aim=(lx*dx+lz*dz)/(Math.hypot(dx,dz)||1);
@@ -8425,8 +8486,17 @@ function interactTargets(){
       if(INV.crowbar)add('hold',p.x,p.z,d.f,{label:T('l_pry'),dur:2.2,kind:'pry',id:d.id,mesh:d.boardMesh,apply:()=>d.breakBoards()});
       else if(d.kick)add('hold',p.x,p.z,d.f,{label:T('l_kick'),kind:'kick',kicks:3,id:d.id,mesh:d.boardMesh,apply:()=>d.breakBoards()});
       else add('info',p.x,p.z,d.f,{label:T('l_boarded')});
-    }else add('e',p.x,p.z,d.f,{label:d.open?T('l_close'):T('l_open'),fn:()=>d.use()});
+    }else{
+      // A supply can spawn underfoot at the library. Only prioritize the
+      // required door while facing it up close. The supply stays available.
+      const dx=p.x-px,dz=p.z-pz;
+      const entering=qi===QI.q_crowbar && pf===0 && !d.open &&
+        dx*dx+dz*dz<1.3*1.3 && lx*dx+lz*dz>.85*Math.hypot(dx,dz) &&
+        (d.id==='jan-door' || world.layout[0]?.rooms.find(r=>r.key==='S3')?.doors.includes(d));
+      add('e',p.x,p.z,d.f,{label:d.open?T('l_close'):T('l_open'),fn:()=>d.use()},false,entering?0:1);
+    }
   }
+  world.stairRun?.offer(add);
   for(const gt of world.gates){
     if(gt.open||gt.f!==pf)continue;
     const p=gt.g.position,gx=p.x-0.45;
@@ -8543,6 +8613,11 @@ function updateInteract(dt){
   const eT=(tg.e&&tg.enter)?(tg.enter.objective||tg.enter.score<=tg.e.score?tg.enter:tg.e):(tg.e||tg.enter);
   if(eT){rows.push({key:'e',label:eT.label});if(eDown)eT.fn();}
   if(!rows.length&&tg.info){rows.push({key:null,label:tg.info.label});if(eDown||spDown)toast(T('t_need_crowbar2'));}
+  if (eDown && !rows.length && schoolGuide && G.mapId==='seowon' && qi<=QI.q_boards &&
+      !G.uiLock && !player.dead && !player.down && G.time-missedInteractionAt>2.5) {
+    missedInteractionAt=G.time;
+    toast(schoolGuide.closerHint);
+  }
   showPrompt(rows);setBar(bar);
 }
 const workProg={};   // jobs you let go of keep their progress (id -> seconds held)
@@ -8656,7 +8731,7 @@ function lightRoofFlare(quiet){
   updateRoofFlood(ex,0);
   ex.ring.material.emissive.setHex(0xff5533);
   if(!first)return;
-  G.flareT=0;G.waveT=ROOF.FIRST_WAVE;extractProg=0;
+  G.flareT=0;G.waveT=ROOF.FIRST_WAVE;G.waitingWave=0;G.waveCheck=0;extractProg=0;
   if(quiet)return;
   netFlag('flareLit');
   toast(T('t_flarelit'));
@@ -8697,22 +8772,44 @@ function roofWaves(dt){
   G.flareT=(G.flareT||0)+dt;
   if(G.mp&&!G.host)return;
   G.waveT=(G.waveT??ROOF.FIRST_WAVE)-dt;
-  if(G.waveT<=0){
-    G.waveT=ROOF.WAVE_EVERY;
+  // A full roof used to erase a wave for the whole interval. Keep at most one
+  // group on the landing, admitting stragglers only when a space opens.
+  G.waveCheck=(G.waveCheck||0)-dt;
+  const arrival=G.waveT<=0;
+  if(arrival){
+    G.waveT+=ROOF.WAVE_EVERY;
+    G.waitingWave=ROOF.WAVE_N;
+  }
+  if(G.waitingWave&&(arrival||G.waveCheck<=0)){
+    G.waveCheck=.52;
     let alive=0;
     for(const z of world.zombies)if(!z.dead&&z.f===CFG.FLOORS)alive++;
-    const n=Math.max(0,Math.min(ROOF.MAX_ALIVE-alive,ROOF.WAVE_N,ROOF.TOTAL-(G.roofSpawned||0)));
+    const reserved=Number(!G.flags.roofBoss)+Number(!G.flags.roofBrute);
+    const n=Math.max(0,Math.min(ROOF.MAX_ALIVE-alive,G.waitingWave,arrival?ROOF.WAVE_N:1,ROOF.TOTAL-reserved-(G.roofSpawned||0)));
+    G.waitingWave-=n;
     G.roofSpawned=(G.roofSpawned||0)+n;
     for(let i=0;i<n;i++){
-      let x,z;
-      const side=Math.random();
-      if(side<0.42){x=rand(15,18.5);z=pick([rand(-3.5,-0.4),rand(2.4,4.5)]);}   // out of the roof door
-      else if(side<0.62){x=rand(-20,12);z=-9.2;}                                // over the north parapet
-      else if(side<0.82){x=rand(-20,12);z=9.2;}                                 // over the south parapet
-      else{x=-23.2;z=rand(-8,8);}                                               // up the west face
-      // every shape of them: shufflers, sprinters, belly-crawlers, screamers, the odd brute
-      const r=Math.random();
-      const type=r<0.30?'shambler':(r<0.55?'runner':(r<0.72?'crawler':(r<0.86?'screamer':(G.flareT>10?'brute':'shambler'))));
+      // Let the first arrivals fan out so the closest edge cannot roll
+      // four runners at once. A seed repeats the approach after a reload.
+      let x,z,type;
+      if(world.stairRun&&G.flareT<ROOF.FIRST_WAVE+ROOF.WAVE_EVERY*2){
+        const second=G.flareT>=ROOF.FIRST_WAVE+ROOF.WAVE_EVERY;
+        const side=((G.seed&1)?1:-1)*(second?-1:1);
+        const lane=ROOF.WAVE_N-G.waitingWave-n+i;
+        const offset=((G.seed>>>4)%9)*.25;
+        if(lane===0){x=16.2;z=side>0?3.4:-2.8;type='shambler';}
+        else if(lane===1){x=-23.2;z=side*(3+offset);type='runner';}
+        else if(lane===2){x=-10-offset;z=-side*9.2;type='screamer';}
+        else{x=-3+offset;z=side*9.2;type=second?'shambler':'crawler';}
+      }else{
+        const side=Math.random();
+        if(side<0.42){x=rand(15,18.5);z=pick([rand(-3.5,-0.4),rand(2.4,4.5)]);}
+        else if(side<0.62){x=rand(-20,12);z=-9.2;}
+        else if(side<0.82){x=rand(-20,12);z=9.2;}
+        else{x=-23.2;z=rand(-8,8);}
+        const r=Math.random();
+        type=r<0.30?'shambler':(r<0.55?'runner':(r<0.72?'crawler':(r<0.86?'screamer':(G.flareT>10?'brute':'shambler'))));
+      }
       const zb=spawnZombie(CFG.FLOORS,x,z,type,ROOF_AREA);
       zb.state='chase';zb.loseT=0;
       play('snarl',{actor:zb,vol:.9});
@@ -9293,6 +9390,7 @@ function updateEvents(dt){
   if(ming)return ming.tick?.(dt);
   if(G.paused)return; // a chapter comic is up: the world holds its breath
   storyProximity();
+  world.stairRun?.tick(dt);
   // blackouts (scary only · lite gets a harmless blink)
   if(BLACKOUTS.has(player.floor)&&!blackoutDone.has(player.floor)&&G.started&&G.time>8){
     blackoutDone.add(player.floor);
@@ -9301,9 +9399,21 @@ function updateEvents(dt){
       lightsOut(player.floor,4200,()=>play('clang',{vol:.7}));
       const fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw);
       let zx=clamp(player.pos.x-fx*6,-22,14),zz=clamp(player.pos.z-fz*6,-9,9);
-      const sp=nearFree(player.floor,zx,zz);zx=sp[0];zz=sp[1];
-      spawnZombie(player.floor,zx,zz,'shambler',{x0:zx-4,x1:zx+4,z0:zz-4,z1:zz+4,door:null});
-      showSub(T('sub_behind'),3.5);
+      // Keep the answering footsteps in the hall. Dropping an actor onto the
+      // landing used to negate the crossing, even after a successful diversion.
+      if(world.stairRun&&player.floor===1&&qi===QI.q_boards){
+        const quiet=world.stairRun.diverted();
+        const x=quiet?-12:5;
+        if(!G.mp||G.host){
+          const reply=spawnZombie(1,x,0,'shambler',null);
+          reply.state='investigate';reply.invest={x:quiet?-21:12,z:0};reply.investT=7;
+        }
+        play('clang',{pos:new THREE.Vector3(x,CFG.FH+1,0),vol:.3,ref:4});
+      }else{
+        const sp=nearFree(player.floor,zx,zz);zx=sp[0];zz=sp[1];
+        spawnZombie(player.floor,zx,zz,'shambler',{x0:zx-4,x1:zx+4,z0:zz-4,z1:zz+4,door:null});
+        showSub(T('sub_behind'),3.5);
+      }
     }else{
       play('beep',{vol:.5});
       lightsOut(player.floor,900);
@@ -9357,9 +9467,12 @@ function updateEvents(dt){
     radio(T('radio_finale'));
     G.flareT=0;G.waveT=ROOF.FIRST_WAVE;G.roofSpawned=3;G.flags.roofBrute=G.flags.roofWatcher=G.flags.roofBoss=false;   // the 3 below count toward ROOF.TOTAL
     if(!G.mp||G.host){
+      // A same-world restore can replay the roof arrival. Reuse its sentries
+      // instead of putting a second trio inside the first one at the helipad.
+      const sentries=world.zombies.filter(z=>z.roofResident&&!z.dead&&z.f===CFG.FLOORS);
       for(let i=0;i<3;i++){
-        const z=spawnZombie(CFG.FLOORS,rand(-21,-10),rand(-8,8),i===2?'shambler':'runner',ROOF_AREA);
-        z.state='chase';
+        const z=sentries[i]||spawnZombie(CFG.FLOORS,rand(-21,-10),rand(-8,8),i===2?'shambler':'runner',ROOF_AREA);
+        z.roofResident=true;z.state='chase';z.loseT=0;
       }
     }
   }
@@ -9544,8 +9657,15 @@ function drawRing(force=false){
   if(!G.ringTipA){for(let i=0;i<N;i++)if(_ringLevels[i]>0){G.ringTipA=1;toast(T(MD.id==='lite'?'ring_al':'ring_a'));break;}}
   if(!G.ringTipB){for(let i=0;i<N;i++)if(_ringCols[i]===1){G.ringTipB=1;toast(T(MD.id==='lite'?'ring_bl':'ring_b'));break;}}
   // objective marker (amber chevron) · only nearby, or when pointing at the stairwell
-  const qt=questTarget(),wd=waypointDir();
-  const showWp=G.helpOpen&&qt&&wd&&(qt.up||qt.down||wd.dist<32); // no GPS: far objectives live on the signs & the radio
+  const qt=questTarget();
+  const step=schoolStep(qt);
+  if (schoolGuide && G.mapId==='seowon' && (step || $('goals').style.display==='grid')) {
+    refreshSchoolGuide(qt, step);
+  }
+  const landmark=G.helpOpen && step ? step.point : qt;
+  const steering=G.helpOpen && step && landmark && !landmark.up ? guide(landmark) : landmark;
+  const wd=waypointDir(steering);
+  const showWp=G.helpOpen&&qt&&wd&&(step||qt.up||qt.down||wd.dist<32);
   if(!G.helpOpen){setWpDom('none');}   // the arrow is part of the help: [I]
   else if(qt&&qt.search){
     setWpDom('block',T('wp_search',{f:floorName(qt.floor)}),'#ffcf7a');
@@ -9562,7 +9682,8 @@ function drawRing(force=false){
       ringCtx.fill();ringCtx.stroke();
       ringCtx.restore();
     }
-    if(ming&&qt.up)setWpDom('block',ming.text('stairs')+' · '+ming.text('zone'+qt.floor),'#ffcf7a');
+    if (step && !landmark.up) setWpDom('block',step.label,'#ffcf7a');
+    else if(ming&&qt.up)setWpDom('block',ming.text('stairs')+' · '+ming.text('zone'+qt.floor),'#ffcf7a');
     else if(qt.up&&!qt.down&&qt.floor>=CFG.FLOORS)setWpDom('block',T('wp_roof'),'#9fd0ff');
     else if(qt.up)setWpDom('block',T(qt.down?'wp_down':'wp_up',{f:floorName(qt.floor)}),qt.down?'#9fd0ff':'#ffd23f');
     else setWpDom('block',T('wp_here',{d:Math.round(d)}),'#ffcf7a');
@@ -10439,6 +10560,7 @@ function makeSnapshot(){
   const jp=je&&je.follow?[+je.parts.g.position.x.toFixed(2),+je.parts.g.position.y.toFixed(2),+je.parts.g.position.z.toFixed(2),+je.yaw.toFixed(2),je.f,Math.round(je.hp),
     je.aiming,je.shotSeq,G.time-je.lastShot<.25,je.ammo,je.reloadT]:null;
   const snap={t:'snap',fv:2,ps,zb,jp,simTime:G.time,run:G.seed,leavesV1:doorStates()};
+  if(world.stairRun&&qi<=QI.q_boards)snap.stair=world.stairRun.packet();
   if(ming){
     snap.ming=structuredClone(ming.state);
     return snap;
@@ -10540,6 +10662,7 @@ function applySnap(s){
     restoreCampaign(s.ming);
   }
   if(s.leavesV1&&s.simTime>=(net.lastLeafTime??-Infinity)){
+    world.stairRun?.receive(s.stair);
     net.lastLeafTime=s.simTime;
     for(const packet of s.leavesV1)applyLeaf(packet);
     player.awareness=s.awareness||'';
@@ -10651,6 +10774,7 @@ function applySnap(s){
 }
 function onEv(d,from){
   if(d.k==='ming')return ming?.receive?.(d,from);
+  if(d.k==='stairCall')return G.host&&world.stairRun?.request(net.remotes.get(from?.meta?.id));
   if(ancient()&&['flag','gate','qi','cctv','zspawn','jchoice'].includes(d.k))return;
   // Never relay a legacy terminal action or let generic progress events bypass the panel.
   if(d.k==='shutter'||(d.k==='flag'&&d.n==='shutter'))return;
@@ -11312,6 +11436,7 @@ function bootRun(mode,cont){
     if(bootToken!==token)return;
     const saved=cont&&loadSave();
     if(saved?.seed)G.seed=saved.seed;
+    legacySchool=!!saved&&!saved.lastStair;
     if(IS_BROWSER){
       const build=worldSteps(mode);
       for(const step of build){
@@ -11615,6 +11740,7 @@ function beginGame(cont){
   $('hud').style.display='block';
   $('hintKey').innerHTML=T('hint')+(G.mp?T('hint_mp'):'');
   if(world.terrain)villageStart(cont||!!net.start?.mid);
+  else if((cont||net.start?.mid)&&!CHECK.floor&&world.stairRun)world.stairRun.restart();
   else if(cont||(G.mp&&!G.host&&(net.start?.mid||CHECK.floor>0)))player.pos.set(14.5,CHECK.floor*CFG.FH+0.1,0);
   else{
     const [x,z]=G.mp&&!G.host?receptionSpawn(net.mySlot,G.myId):[-21.5,0];
@@ -11690,7 +11816,8 @@ function saveGame(){
     const flags={};for(const k of SAVE_FLAGS)flags[k]=!!G.flags[k];
     localStorage.setItem('zf_save',JSON.stringify({
       ming:ming?{state:ming.state,inv:INV}:undefined,
-      v:3,mapId:G.mapId,mode:MD.id,seed:G.seed,ts:Date.now(),leavesV1:doorStates(),
+      v:3,mapId:G.mapId,mode:MD.id,seed:G.seed,ts:Date.now(),leavesV1:doorStates(),lastStair:world.stairRun?.state,
+      torchOn:world.stairRun?!!player.on:undefined,
       villageVersion:openVillage()?CAMPAIGNS[G.mapId].saveVersion??2:undefined,
       qk:QUEST[qi]?.k,cards:G.cards,flags,parkTime:npcByKey('park')?.turn?.elapsed,
       jieun:saveJieun(),
@@ -11718,6 +11845,10 @@ function applySave(s){
   const wasReady=AUD.ready;AUD.ready=false;RESTORING=true; // stay silent while restoring
   try{
     qi=QI[s.qk]??0;
+    world.stairRun?.restore(s.lastStair);
+    // The landing blackout is a one-time arrival, including when the save
+    // loads at the open gate. Do not spawn another ambush on the player.
+    if(world.stairRun&&s.lastStair?.landing&&s.checkpoint>=1)blackoutDone.add(1);
     Object.assign(G.cards,s.cards||{});
     for(const k of SAVE_FLAGS)G.flags[k]=!!(s.flags&&s.flags[k]);
     G.flags.finale=G.flags.flareLit=false;finaleDone=false;extractProg=0;   // the roof is replayed from its start
@@ -11725,6 +11856,10 @@ function applySave(s){
     if(s.inv){INV.crowbar=!!s.inv.crowbar;INV.flare=s.inv.flare|0;INV.medkit=s.inv.medkit|0;INV.flashlight=!!s.inv.fl;
       INV.pistol=!!s.inv.pistol;INV.ammo=s.inv.ammo|0;player.weapon=s.inv.weapon==='pistol'&&INV.pistol?'pistol':'melee';}
     player.battery=s.battery??70;player.hp=clamp(s.hp??100,20,100);
+    if(world.stairRun&&s.lastStair){
+      INV.battery=player.battery;
+      player.on=!!INV.flashlight&&player.battery>0&&s.torchOn!==false;
+    }
     CHECK.floor=clamp(s.checkpoint|0,0,Math.max(0,CFG.FLOORS-1));
     playerMaxFloor=CHECK.floor;
     G.time=s.time||0;G.stats.kills=s.kills||0;G.stats.deaths=s.deaths||0;
@@ -11758,15 +11893,23 @@ function toggleGoals(show){
   if(openVillage())return ming?.toggleGoals?.(show);
   const el=$('goals');
   if(!show){el.style.display='none';return;}
-  if(G.mode!=='playing')return;
+  if(G.mode!=='playing'||G.uiLock||player.dead||player.down||player.spec||G.flags.victory)return;
+  const target = schoolGuide && G.mapId==='seowon' ? questTarget() : null;
+  const step = schoolStep(target);
   let html='';
   QUEST.forEach((q,i)=>{
     const done=i<qi||G.flags.victory;
     const cls=done?'done':(i===qi?'cur':'');
-    html+='<div class="q '+cls+'">'+(done?'✔ ':(i===qi?'▶ ':'· '))+(i+1)+'. '+esc(T(questKey(i)))+'</div>';
+    const label=i===qi && step?.title ? step.title : T(questKey(i));
+    html+='<div class="q '+cls+'">'+(done?'✔ ':(i===qi?'▶ ':'· '))+(i+1)+'. '+esc(label)+'</div>';
   });
   $('goalsList').innerHTML=html;
-  el.style.display='block';
+  if (schoolGuide && G.mapId==='seowon') {
+    el.style.display='grid';
+    refreshSchoolGuide(target,step);
+    const current=$('goalsList').querySelector('.cur');
+    if (current) current.scrollIntoView({block:'nearest'});
+  } else el.style.display='block';
 }
 
 /* menu wiring */
@@ -11829,7 +11972,10 @@ function disposeWorldResources(){
   world.resources=null;
 }
 function resetWorld(){
+  blackoutDone.delete(1);
+  world.stairRun=null;legacySchool=false;
   if(ferry)return stopFerry();
+  missedInteractionAt=-Infinity;
   if(world.terrain){
     ming?.dispose?.();
     world.terrain.onChange=world.terrain.sweep=null;
@@ -11923,6 +12069,7 @@ function setLang(l){
     if(!G.mp){saveGame();sv=loadSave();}
     if(G.mp){applyLang();toast(T('t_lang_mp'));return;}
     resetWorld();
+    legacySchool=!!sv&&!sv.lastStair;
     startWorld(MD.id);
     setReverb(MD.reverb);
     if(sv)applySave(sv);

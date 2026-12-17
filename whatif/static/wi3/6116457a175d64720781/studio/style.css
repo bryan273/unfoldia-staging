@@ -1,0 +1,139 @@
+.w5.studio {
+  padding-inline: 24px;
+}
+.w5.studio > header {
+  border-bottom: 1px solid #516076;
+}
+.w5 .studio-grid {
+  display: grid;
+  grid-template-columns: 328px minmax(0, 1fr);
+  gap: 20px;
+  padding: 24px 0;
+}
+.w5 .tabs {
+  display: none;
+}
+.w5 .inventory {
+  padding: 16px;
+  border-radius: 18px;
+  background: #202838;
+  align-self: start;
+}
+.w5 .inventory table {
+  width: 100%;
+  margin: 18px auto;
+  text-align: left;
+  table-layout: fixed;
+}
+.w5 .inventory caption {
+  text-align: start;
+  margin-bottom: 12px;
+}
+.w5 .inventory td {
+  padding: 8px 0;
+  border-bottom: 1px solid #435068;
+}
+.w5 .inventory small {
+  display: block;
+  margin-top: 6px;
+}
+.w5 .editor {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.w5 .editor nav {
+  gap: 8px;
+}
+.w5 .graph {
+  height: max(300px, 42dvh);
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: #121823;
+  background-image: radial-gradient(#36435c 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-radius: 16px;
+}
+.w5 .node-controls button {
+  width: 152px;
+  height: 60px;
+  overflow: auto;
+  border-radius: 14px;
+  background: #273649;
+  color: #f8f4ee;
+}
+.w5 .inspector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px;
+  background: #202838;
+  border-radius: 16px;
+}
+.w5 .inspector :is(h3, .manifest, .checks, .branch) {
+  grid-column: 1/-1;
+}
+.w5 .asset {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  border-top: 1px solid #516076;
+  padding: 16px;
+}
+.w5 .asset picture {
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: #f6dca3;
+  background: #161c2b;
+  border-radius: 12px;
+  aspect-ratio: 1;
+}
+.w5 .asset p {
+  margin: 8px 0;
+  color: #ced6df;
+}
+.w5 .editor footer {
+  padding: 12px 0 36px;
+}
+.w5 .preview {
+  max-width: 60ch;
+  margin: 10vh auto;
+  font-size: 1.2rem;
+  display: grid;
+  gap: 24px;
+}
+@media (max-width: 1199px) {
+  .w5.studio {
+    padding-inline: 16px;
+  }
+  .w5 .studio-grid {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 759px) {
+  .w5 .studio-grid,
+  .w5 .inspector {
+    grid-template-columns: 1fr;
+  }
+  .w5 .tabs {
+    display: flex;
+    margin-top: 12px;
+  }
+  .w5 .asset {
+    grid-template-columns: 84px 1fr;
+    padding: 12px 0;
+  }
+  .w5 .asset .actions {
+    grid-column: 1/-1;
+  }
+  .w5.studio > header h1 {
+    flex-basis: 60%;
+  }
+  .w5 .editor header h2 {
+    flex-basis: 100%;
+  }
+}

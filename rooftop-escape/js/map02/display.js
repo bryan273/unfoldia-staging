@@ -1,19 +1,50 @@
 import {goal,hiding} from './passages.js';
-import {cell,dist} from './plan.js';
+import {cell} from './plan.js';
+import {wayfinding} from './wayfinding.js';
 
 export function display(api,sim,text){
   const root=document.createElement('div');
   root.id='ferryHUD';
-  root.innerHTML=`<div id="ferryShade"></div><section><header></header><div id="ferryObjective"></div></section>
+  root.innerHTML=`<div id="ferryShade"></div>
+    <section>
+      <header></header>
+      <div id="ferryObjective" aria-live="polite"></div>
+      <div id="ferryKeys" hidden>
+        <span data-word="chartHold"></span>
+        <span><kbd>Tab</kbd> <span data-word="chartMap"></span></span>
+        <span><kbd>G</kbd> <span data-word="chartGuide"></span></span>
+      </div>
+      <div id="ferryDirection" hidden><i aria-hidden="true"></i><span></span></div>
+    </section>
+    <div id="ferryLesson" hidden>
+      <span><kbd>WASD</kbd> <span data-word="chartWalk"></span></span>
+      <span data-word="chartLook"></span>
+      <span><kbd>E</kbd> <span data-word="chartInteract"></span></span>
+    </div>
     <i id="ferryAim"></i><div id="ferryPrompt"></div><div id="ferryCaption" aria-live="polite"></div>
-    <div id="ferryBreath"></div><div id="ferryContinue" hidden><article><h2></h2><button></button><button></button></article></div>`;
+    <div id="ferryBreath"></div>
+    <aside id="ferryChart" hidden>
+      <div class="chartTitle" data-word="where"></div>
+      <h2></h2>
+      <canvas width="780" height="440" aria-hidden="true"></canvas>
+      <div class="chartLegend">
+        <div><small data-word="chartHere"></small><strong class="chartHere"></strong></div>
+        <div><small data-word="chartDestination"></small><strong class="chartTo"></strong></div>
+      </div>
+      <div class="chartTitle" data-word="chartJournal"></div>
+      <p></p>
+    </aside>
+    <div id="ferryContinue" hidden><article><h2></h2><button></button><button></button></article></div>`;
   document.body.append(root);
   const [area,title,objective,aim,prompt,caption,shade,continueBox,breath]=['section','header','#ferryObjective','#ferryAim',
     '#ferryPrompt','#ferryCaption','#ferryShade','#ferryContinue','#ferryBreath'].map(q=>root.querySelector(q));
   const controls=document.getElementById('ctrlList'),previous=controls.innerHTML;
   const [resume,fresh]=continueBox.querySelectorAll('button');
-  controls.textContent=text('controls');
-  let due=0,start=0,now=0,decision=false,chapter=0;
+  const chart=wayfinding(root,api.KEY,text);
+  let due=0,start=0,now=0,decision=false,chapter=0,language,aimUntil=0;
+  function missedUse(){
+    if(sim.state.chapter===1&&!sim.state.flags.tag)aimUntil=now+3;
+  }
   function say(key,time=3.33){
     caption.textContent=text(key);due=now+time;
   }
@@ -31,6 +62,11 @@ export function display(api,sim,text){
     }
     continueBox.hidden=true;
     if(blocked)return;
+    if(language!==document.documentElement.lang){
+      language=document.documentElement.lang;
+      for(const label of root.querySelectorAll('[data-word]'))label.textContent=text(label.dataset.word);
+      controls.textContent=text('controls');
+    }
     if(chapter!==s.chapter){
       if(s.chapter>1&&!api.G.mp)say('saved',1.96);
       chapter=s.chapter;
@@ -43,12 +79,16 @@ export function display(api,sim,text){
     const key=!sim.connected?'link':s.lost?'lost':down?'down':hide?'hideIn':onboard?'aboard':g.key;
     const line=text(key);
     if(objective.textContent!==line){objective.textContent=line;start=now;}
-    area.style.opacity=now-start>7?'.73':'1';
+    chart(s,pose,room,g,item,now,!!room&&key===g.key&&view.travel<.02);
+    area.style.opacity=now-start>7&&!api.KEY.Tab&&!api.KEY.KeyG?'.82':'1';
     let next='';
     if(item&&view.travel<.02||item?.id==='leave'&&view.travel>.96){
       const rescue=item.id==='revive',by=s.reviving[item.who];
       next=(item.id==='locked'||item.wick?'':rescue?text('held')+'   ':'[E]   ')+text(item.text);
       if(rescue&&by)next+='   '+Math.floor(by.frames*100/57)+'%';
+      aimUntil=0;
+    }else if(now<aimUntil&&!s.flags.tag){
+      next=text('chartAim');
     }
     if(prompt.textContent!==next)prompt.textContent=next;
     if(now>due&&caption.textContent)caption.textContent='';
@@ -59,5 +99,5 @@ export function display(api,sim,text){
     breath.style.opacity=String(Math.max(view.hurt||0,s.lost?1:0));
   }
   function remove(){root.remove();controls.innerHTML=previous;}
-  return {say,update,remove};
+  return {say,update,remove,missedUse};
 }

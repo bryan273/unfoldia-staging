@@ -98,7 +98,8 @@ registerCampaignBuilder('jiangshi',api=>{
     KEY[code]=true;
     if(repeat||code!=='KeyE')return;
     const item=target(s,self());
-    if(!item||item.id==='locked'||item.id==='revive'||view.travel>0&&view.travel<1)return;
+    if(!item){ui.missedUse();return;}
+    if(item.id==='locked'||item.id==='revive'||view.travel>0&&view.travel<1)return;
     sim.command('use',item.id);
   }
   function movement(dt){
@@ -163,6 +164,14 @@ registerCampaignBuilder('jiangshi',api=>{
       if(qa)telemetry.events.push(e);
       const me=e.id===sim.me,local=me?null:e;
       if(e.type==='kindle')sound.cue('fold',e,.182,.81);
+      if(e.type==='weigh'){
+        if(e.detail==='pay'){
+          sound.cue('iron',local,.18,1.16);
+          later(()=>sound.cue('ink',local,.27,.74),610);
+          later(()=>sound.cue('ear',e,.17,.87),1340);
+        }else if(e.detail==='fare')sound.cue('bowl',local,.213,.89);
+        else sound.cue('fold',local,.205);
+      }
       if(e.type==='take'){
         const id=e.detail;
         const cue={mourn:'bowl',knock:'bar',ribbon:'silk',heat:'fold',drawer:'iron',binding:'bamboo',stele:'gong',gather:'fold',gatework:'iron',tag:'bowl',portrait:'fold',key:'iron',cloak:'bar',eyes:'ear',offering:'bowl',rubbing:'gong',badge:'iron',
