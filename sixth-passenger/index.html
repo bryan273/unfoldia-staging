@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://unfoldialab.com/sixth-passenger/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Sixth Passenger · Unfoldia Lab</title>
+  <meta name="description" content="Chinese folklore 3D co-op survival horror at Shen Ferry, Western Hunan 1934. Five travelers, six bowls, your name on the sixth. Play in your browser." />
+  <meta property="og:title" content="The Sixth Passenger · Unfoldia Lab" />
+  <meta property="og:description" content="Five travelers. Six bowls. Your name on the sixth. Survive five chapters of folklore horror at Shen Ferry solo or with 2-4 players in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://unfoldialab.com/sixth-passenger/" />
+  <meta property="og:image" content="https://unfoldialab.com/sixth-passenger/assets/hero.webp" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <style>
+    :root {
+      --ink: #070a0d;
+      --ink-deep: #0b1014;
+      --river: #122126;
+      --paper: #f3e8d6;
+      --paper-muted: #c2b6a3;
+      --gold: #e5b978;
+      --gold-dim: rgba(229, 185, 120, 0.28);
+      --cinnabar: #c9372e;
+      --cinnabar-bright: #e24a3f;
+      --jade: #3c6e68;
+      --edge: rgba(229, 185, 120, 0.22);
+      --serif: Georgia, 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--ink); }
+    body {
+      margin: 0;
+      color: var(--paper);
+      background: var(--ink);
+      font: 16px/1.6 var(--sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* Top Nav */
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px clamp(18px, 5vw, 56px);
+      background: linear-gradient(180deg, rgba(7, 10, 13, 0.92), rgba(7, 10, 13, 0.52) 72%, transparent);
+      border-bottom: 1px solid rgba(229, 185, 120, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--paper);
+      margin-right: auto;
+      white-space: nowrap;
+    }
+    .brand-seal {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--cinnabar-bright);
+      background: rgba(201, 55, 46, 0.18);
+      color: #ff9c8a;
+      font-size: 13px;
+      font-family: var(--serif);
+      letter-spacing: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid var(--edge);
+      background: rgba(11, 16, 20, 0.72);
+      padding: 2px;
+    }
+    .lang-bar button {
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--paper-muted);
+      transition: background 0.18s, color 0.18s;
+    }
+    .lang-bar button[aria-pressed="true"] {
+      background: rgba(229, 185, 120, 0.2);
+      color: var(--gold);
+    }
+    .nav-cta {
+      padding: 9px 18px;
+      background: var(--cinnabar);
+      border: 1px solid rgba(255, 160, 130, 0.45);
+      color: #fff6ee;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.18s, transform 0.18s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--cinnabar-bright); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px clamp(20px, 6vw, 84px) clamp(48px, 8vh, 84px);
+      background:
+        linear-gradient(90deg, rgba(6, 9, 12, 0.94) 0%, rgba(6, 9, 12, 0.76) 44%, rgba(6, 9, 12, 0.22) 76%, rgba(6, 9, 12, 0.45) 100%),
+        linear-gradient(180deg, rgba(6, 9, 12, 0.65) 0%, rgba(6, 9, 12, 0.1) 35%, rgba(7, 10, 13, 0.88) 88%, var(--ink) 100%),
+        url('./assets/hero.webp') 70% center / cover no-repeat;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .kicker::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      color: #fcf4e6;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
+    }
+    .native-sub {
+      margin: 10px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      letter-spacing: 0.22em;
+      color: #f0b984;
+    }
+    .hook {
+      margin: 22px 0 14px;
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+      line-height: 1.42;
+      color: #ffefd8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .lede {
+      margin: 0 0 28px;
+      max-width: 56ch;
+      color: var(--paper-muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      background: linear-gradient(135deg, #c9372e, #9c201b);
+      border: 1px solid rgba(255, 178, 140, 0.5);
+      color: #fff8f0;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 14px 36px rgba(156, 32, 27, 0.42);
+      transition: transform 0.18s, background 0.18s;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #dd463b, #b12721);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 22px;
+      border: 1px solid var(--edge);
+      background: rgba(11, 16, 20, 0.78);
+      color: var(--paper);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: border-color 0.18s, color 0.18s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(229, 185, 120, 0.2);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d7c4a5;
+    }
+
+    /* Main Sections */
+    main {
+      background:
+        radial-gradient(60% 40% at 12% 10%, rgba(28, 56, 58, 0.28), transparent 70%),
+        radial-gradient(50% 35% at 88% 45%, rgba(160, 44, 34, 0.14), transparent 70%),
+        linear-gradient(180deg, var(--ink) 0%, #0b1116 50%, #070a0d 100%);
+    }
+    section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: clamp(52px, 8vh, 92px) clamp(20px, 5vw, 48px);
+    }
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+    .sec-head h2 {
+      margin: 8px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      line-height: 1.16;
+      color: #fcf3e3;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--paper-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Rules / Mechanics Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .rule-card {
+      position: relative;
+      padding: 24px 22px;
+      background: linear-gradient(160deg, rgba(18, 28, 33, 0.82), rgba(9, 13, 17, 0.92));
+      border: 1px solid var(--edge);
+      border-top: 2px solid var(--gold);
+    }
+    .rule-num {
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .rule-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      color: #fff3df;
+    }
+    .rule-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--paper-muted);
+    }
+
+    /* Stills Gallery */
+    .stills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .still-card {
+      overflow: hidden;
+      border: 1px solid var(--edge);
+      background: #0b1014;
+    }
+    .still-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .still-card:hover img { transform: scale(1.03); }
+    .still-cap {
+      padding: 16px 18px;
+      border-top: 1px solid rgba(229, 185, 120, 0.14);
+    }
+    .still-cap strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: #f8e8cf;
+      margin-bottom: 4px;
+    }
+    .still-cap span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--paper-muted);
+    }
+
+    /* Bottom Callout */
+    .callout {
+      padding: clamp(32px, 5vw, 52px);
+      border: 1px solid var(--gold-dim);
+      background: linear-gradient(135deg, rgba(32, 16, 15, 0.78), rgba(11, 20, 24, 0.88));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .callout h2 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: #fff4e2;
+    }
+    .callout p {
+      margin: 0;
+      color: var(--paper-muted);
+      max-width: 54ch;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(229, 185, 120, 0.16);
+      padding: 34px clamp(20px, 5vw, 48px);
+      text-align: center;
+      font-size: 13px;
+      color: #a99f90;
+      background: #050709;
+    }
+    footer a {
+      color: var(--gold);
+      border-bottom: 1px solid rgba(229, 185, 120, 0.35);
+      padding-bottom: 1px;
+    }
+    footer a:hover { color: #fff1d6; }
+    .footer-links {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .topbar { gap: 10px; padding: 12px 16px; }
+      .nav-cta { display: none; }
+      .brand { font-size: 13px; letter-spacing: 0.08em; }
+      .hero {
+        padding-top: 110px;
+        background:
+          linear-gradient(180deg, rgba(6, 9, 12, 0.72) 0%, rgba(6, 9, 12, 0.35) 38%, rgba(7, 10, 13, 0.95) 74%, var(--ink) 100%),
+          url('./assets/hero.webp') 76% 24% / cover no-repeat;
+      }
+      .rules-grid, .stills-grid { grid-template-columns: 1fr; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-seal" aria-hidden="true">渡</span>
+      <span data-i18n="brand">The Sixth Passenger</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#register" data-i18n="navRules">The Ferry Register</a>
+      <a href="#stills" data-i18n="navStills">Inside Shen Ferry</a>
+      <a href="https://unfoldialab.com/works" data-i18n="navLab">Unfoldia Lab</a>
+    </nav>
+    <div class="lang-bar" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="id">ID</button>
+      <button type="button" data-lang="vi">VI</button>
+    </div>
+    <a class="nav-cta" href="/rooftop-escape/play.html?map=jiangshi" data-i18n="navPlay">Play Now</a>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div class="kicker" data-i18n="kicker">Xiangxi · Western Hunan · 1934</div>
+      <h1 data-i18n="title">The Sixth Passenger</h1>
+      <p class="native-sub" data-i18n="subtitle">纸轿渡 · 第六位渡客</p>
+      <p class="hook" data-i18n="hook">Five travelers. Six bowls. Your name on the sixth.</p>
+      <p class="lede" data-i18n="lede">
+        A drowned ferry pilot. A bride woven from bamboo and red silk. Step onto the rain-slick pier of Shen Ferry, read the weathered A2 scroll, and survive five chapters of Chinese folklore horror solo or with up to four players in your browser.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="/rooftop-escape/play.html?map=jiangshi" data-i18n="ctaPlay">Play The Sixth Passenger &rarr;</a>
+        <a class="btn-secondary" href="https://unfoldialab.com/works" data-i18n="ctaWorks">Back to Unfoldia Lab</a>
+      </div>
+      <div class="meta-strip">
+        <span data-i18n="meta1">5 Chapters · 2 Endings</span>
+        <span data-i18n="meta2">Solo or 2-4 Player Co-op</span>
+        <span data-i18n="meta3">Instant Desktop WebGL · Free</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="register">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="rulesKicker">Five Watches of the Night</div>
+        <h2 data-i18n="rulesTitle">Survive the River Crossing</h2>
+        <p data-i18n="rulesIntro">
+          Built on Unfoldia Lab's browser 3D horror engine, The Sixth Passenger pairs tactile lantern stealth with live co-op investigation across a flooded Western Hunan stilt village.
+        </p>
+      </div>
+      <div class="rules-grid">
+        <article class="rule-card">
+          <div class="rule-num">01 · REGISTER</div>
+          <h3 data-i18n="r1Title">Six Bowls, Five Names</h3>
+          <p data-i18n="r1Body">Five passengers boarded at dusk, yet six bowls sit warm on the ferryman's table. Uncover whose name remains on the ferry register before dawn.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-num">02 · SCROLL</div>
+          <h3 data-i18n="r2Title">A2 Scroll & Live Wayfinding</h3>
+          <p data-i18n="r2Body">Inspect authentic desk ledgers, river receipts, and the A2 Shen Ferry scroll to trace lantern-lit passages through flooded docks and workshops.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-num">03 · LANTERN</div>
+          <h3 data-i18n="r3Title">Hold the Light, Hold Your Breath</h3>
+          <p data-i18n="r3Body">Keep your lantern beam on paper witnesses to freeze them in place. Lower the flame to sprint, hold your breath, and hide before the porter hears you.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-num">04 · CREW</div>
+          <h3 data-i18n="r4Title">Solo or 2-4 Player Co-op</h3>
+          <p data-i18n="r4Body">Share a room code to investigate clues together, guard stairwells in the rain, and hold E beside a fallen teammate to pull them back up.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="stills">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="stillsKicker">In-Engine 3D Previews</div>
+        <h2 data-i18n="stillsTitle">Inside Shen Ferry</h2>
+        <p data-i18n="stillsIntro">Every frame renders live in your browser with rain acoustics, oil-lamp shadows, and interactive folklore props.</p>
+      </div>
+      <div class="stills-grid">
+        <figure class="still-card">
+          <img src="./assets/opening.jpg" alt="Rain-drenched wooden ferry moored at Shen Ferry pier at night" loading="lazy" />
+          <figcaption class="still-cap">
+            <strong data-i18n="s1Title">The Night Pier</strong>
+            <span data-i18n="s1Sub">Rain falls over the black-canopy ferry as warm lamplight flickers across the opposite shore.</span>
+          </figcaption>
+        </figure>
+        <figure class="still-card">
+          <img src="./assets/workshop.jpg" alt="Ferry ledger receipt and brass scale resting on a wooden desk" loading="lazy" />
+          <figcaption class="still-cap">
+            <strong data-i18n="s2Title">The Paper Workshop Ledger</strong>
+            <span data-i18n="s2Sub">Inspect stamped paper-craft receipts, brass scales, and ink bowls to piece together the missing crossing.</span>
+          </figcaption>
+        </figure>
+        <figure class="still-card">
+          <img src="./assets/flood.jpg" alt="Flooded stone courtyard and red wooden beam during the river storm" loading="lazy" />
+          <figcaption class="still-cap">
+            <strong data-i18n="s3Title">The Rising Floodwater</strong>
+            <span data-i18n="s3Sub">Navigate slick timber bridges and shuttered courtyards while the storm swells beneath the stilts.</span>
+          </figcaption>
+        </figure>
+        <figure class="still-card">
+          <img src="./assets/silk.jpg" alt="Candlelit timber chamber with paper effigy and ritual ledger" loading="lazy" />
+          <figcaption class="still-cap">
+            <strong data-i18n="s4Title">The Paper Witnesses</strong>
+            <span data-i18n="s4Sub">When the lantern turns away, the paper figures move. Watch the shadows before opening the inner door.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="callout">
+        <div>
+          <h2 data-i18n="calloutTitle">Ready to cross Shen Ferry?</h2>
+          <p data-i18n="calloutBody">Launch directly into Map 02 in your desktop browser. Keyboard and mouse required. Zero download, zero sign-up.</p>
+        </div>
+        <a class="btn-primary" href="/rooftop-escape/play.html?map=jiangshi" data-i18n="ctaPlay">Play The Sixth Passenger &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>The Sixth Passenger by Unfoldia Lab · <a href="https://unfoldialab.com">unfoldialab.com</a> · &copy; 2026 Unfoldia Lab</div>
+    <div class="footer-links">
+      <a href="/rooftop-escape/play.html?map=jiangshi" data-i18n="footerPlay">Launch Map 02</a>
+      <a href="/rooftop-escape/" data-i18n="footerRooftop">Rooftop Escape (Map 01)</a>
+      <a href="https://unfoldialab.com/works" data-i18n="footerWorks">All Unfoldia Lab Works</a>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      en: {
+        brand: "The Sixth Passenger",
+        navRules: "The Ferry Register",
+        navStills: "Inside Shen Ferry",
+        navLab: "Unfoldia Lab",
+        navPlay: "Play Now",
+        kicker: "Xiangxi · Western Hunan · 1934",
+        title: "The Sixth Passenger",
+        subtitle: "纸轿渡 · 第六位渡客",
+        hook: "Five travelers. Six bowls. Your name on the sixth.",
+        lede: "A drowned ferry pilot. A bride woven from bamboo and red silk. Step onto the rain-slick pier of Shen Ferry, read the weathered A2 scroll, and survive five chapters of Chinese folklore horror solo or with up to four players in your browser.",
+        ctaPlay: "Play The Sixth Passenger →",
+        ctaWorks: "Back to Unfoldia Lab",
+        meta1: "5 Chapters · 2 Endings",
+        meta2: "Solo or 2-4 Player Co-op",
+        meta3: "Instant Desktop WebGL · Free",
+        rulesKicker: "Five Watches of the Night",
+        rulesTitle: "Survive the River Crossing",
+        rulesIntro: "Built on Unfoldia Lab's browser 3D horror engine, The Sixth Passenger pairs tactile lantern stealth with live co-op investigation across a flooded Western Hunan stilt village.",
+        r1Title: "Six Bowls, Five Names",
+        r1Body: "Five passengers boarded at dusk, yet six bowls sit warm on the ferryman's table. Uncover whose name remains on the ferry register before dawn.",
+        r2Title: "A2 Scroll & Live Wayfinding",
+        r2Body: "Inspect authentic desk ledgers, river receipts, and the A2 Shen Ferry scroll to trace lantern-lit passages through flooded docks and workshops.",
+        r3Title: "Hold the Light, Hold Your Breath",
+        r3Body: "Keep your lantern beam on paper witnesses to freeze them in place. Lower the flame to sprint, hold your breath, and hide before the porter hears you.",
+        r4Title: "Solo or 2-4 Player Co-op",
+        r4Body: "Share a room code to investigate clues together, guard stairwells in the rain, and hold E beside a fallen teammate to pull them back up.",
+        stillsKicker: "In-Engine 3D Previews",
+        stillsTitle: "Inside Shen Ferry",
+        stillsIntro: "Every frame renders live in your browser with rain acoustics, oil-lamp shadows, and interactive folklore props.",
+        s1Title: "The Night Pier",
+        s1Sub: "Rain falls over the black-canopy ferry as warm lamplight flickers across the opposite shore.",
+        s2Title: "The Paper Workshop Ledger",
+        s2Sub: "Inspect stamped paper-craft receipts, brass scales, and ink bowls to piece together the missing crossing.",
+        s3Title: "The Rising Floodwater",
+        s3Sub: "Navigate slick timber bridges and shuttered courtyards while the storm swells beneath the stilts.",
+        s4Title: "The Paper Witnesses",
+        s4Sub: "When the lantern turns away, the paper figures move. Watch the shadows before opening the inner door.",
+        calloutTitle: "Ready to cross Shen Ferry?",
+        calloutBody: "Launch directly into Map 02 in your desktop browser. Keyboard and mouse required. Zero download, zero sign-up.",
+        footerPlay: "Launch Map 02",
+        footerRooftop: "Rooftop Escape (Map 01)",
+        footerWorks: "All Unfoldia Lab Works"
+      },
+      zh: {
+        brand: "第六位渡客",
+        navRules: "渡簿规则",
+        navStills: "沈家渡实景",
+        navLab: "Unfoldia Lab",
+        navPlay: "立即游玩",
+        kicker: "湘西 · 沈家渡 · 1934",
+        title: "第六位渡客",
+        subtitle: "The Sixth Passenger · 纸轿渡",
+        hook: "五位客人，六只碗。第六只上写着你的名字。",
+        lede: "船娘溺水，纸人出嫁。踏上雨夜中的沈家渡木栈道，展开残旧的 A2 渡口古卷，在浏览器中单人或与最多四位同伴共同守完五更，决定谁的名字会留在渡簿上。",
+        ctaPlay: "开始游玩《第六位渡客》 →",
+        ctaWorks: "返回 Unfoldia Lab",
+        meta1: "五章剧情 · 双结局",
+        meta2: "单人或 2-4 人联机",
+        meta3: "桌面浏览器 WebGL · 免费即玩",
+        rulesKicker: "五更守夜",
+        rulesTitle: "渡过雨夜湘西河口",
+        rulesIntro: "基于 Unfoldia Lab 网页 3D 恐怖引擎打造，将灯火定身潜行、古卷寻路与多人联机探案融为一体。",
+        r1Title: "五客六碗",
+        r1Body: "黄昏只有五位客人登船，渡口桌上却温着六只碗。在天亮前查清渡簿上多出的那个名字。",
+        r2Title: "A2 古卷与实时寻路",
+        r2Body: "翻阅纸扎作坊收据、渡口账簿与沈家渡 A2 古卷，循着昏黄灯火穿行被河水漫过的吊脚楼。",
+        r3Title: "举灯定纸，屏息藏身",
+        r3Body: "用灯笼光束定住暗处的纸人。松手奔跑、屏住呼吸，在守门僵尸听见脚步前躲进阴影。",
+        r4Title: "单人或 2-4 人联机",
+        r4Body: "分享房间码结伴查验线索，在雨夜中互相掩护，到倒地同伴身旁按住 E 将其扶起。",
+        stillsKicker: "引擎实时 3D 预览",
+        stillsTitle: "沈家渡实景",
+        stillsIntro: "每一帧均在浏览器实时渲染，结合雨声空间音效、油灯光影与中式民俗道具交互。",
+        s1Title: "雨夜渡口",
+        s1Sub: "乌篷渡船停泊在雨幕之中，对岸吊脚楼的灯火在黑水间摇曳。",
+        s2Title: "纸扎作坊账簿",
+        s2Sub: "细看加盖朱印的纸扎收据、铜秤与墨碗，拼凑失踪那一渡的真相。",
+        s3Title: "涨水庭院",
+        s3Sub: "暴雨让河水漫上石阶，在湿滑木桥与紧闭门扉之间寻找生路。",
+        s4Title: "暗处纸人",
+        s4Sub: "灯光移开之时，纸人便会挪步。推开内门前务必留意身后阴影。",
+        calloutTitle: "准备好登上沈家渡了吗？",
+        calloutBody: "在桌面浏览器中直接进入第二章《第六位渡客》。需使用键盘与鼠标，免下载免注册。",
+        footerPlay: "直接进入第二章",
+        footerRooftop: "天台逃生 (第一章)",
+        footerWorks: "查看 Unfoldia Lab 全部作品"
+      },
+      id: {
+        brand: "Penumpang Keenam",
+        navRules: "Buku Penyeberangan",
+        navStills: "Dermaga Shen",
+        navLab: "Unfoldia Lab",
+        navPlay: "Main Sekarang",
+        kicker: "Xiangxi · Hunan Barat · 1934",
+        title: "The Sixth Passenger",
+        subtitle: "Penumpang Keenam · 纸轿渡",
+        hook: "Lima tamu. Enam mangkuk. Namamu di mangkuk keenam.",
+        lede: "Juru mudi yang tenggelam. Pengantin dari bambu dan sutra merah. Melangkahlah ke dermaga hujan Shen Ferry, baca gulungan A2 yang usang, dan bertahan melewati lima bab horor folklor Tiongkok secara solo atau co-op hingga 4 pemain di browser.",
+        ctaPlay: "Main The Sixth Passenger →",
+        ctaWorks: "Kembali ke Unfoldia Lab",
+        meta1: "5 Bab · 2 Akhir",
+        meta2: "Solo atau Co-op 2-4 Pemain",
+        meta3: "WebGL Desktop Instan · Gratis",
+        rulesKicker: "Lima Giliran Malam",
+        rulesTitle: "Bertahan di Penyeberangan Sungai",
+        rulesIntro: "Dibangun di atas mesin horor 3D browser Unfoldia Lab, memadukan stealth lentera dengan investigasi co-op di desa panggung Hunan Barat yang terendam hujan.",
+        r1Title: "Enam Mangkuk, Lima Nama",
+        r1Body: "Lima penumpang naik saat senja, namun enam mangkuk hangat tersaji di meja. Ungkap nama siapa yang tertinggal di buku penyeberangan sebelum fajar.",
+        r2Title: "Gulungan A2 & Penunjuk Arah",
+        r2Body: "Periksa catatan meja, kuitansi bengkel kertas, dan gulungan A2 Dermaga Shen untuk menelusuri lorong berlentera di tengah banjir.",
+        r3Title: "Tahan Cahaya, Tahan Napas",
+        r3Body: "Sorot saksi kertas dengan lentera agar membeku. Turunkan cahaya untuk berlari, tahan napas, dan sembunyi sebelum penjaga mendengarmu.",
+        r4Title: "Solo atau Co-op 2-4 Pemain",
+        r4Body: "Bagikan kode ruang untuk menyelidiki petunjuk bersama, saling menjaga di tengah hujan, dan tahan E untuk menolong teman yang tumbang.",
+        stillsKicker: "Pratinjau 3D Langsung",
+        stillsTitle: "Di Dalam Dermaga Shen",
+        stillsIntro: "Setiap adegan dirender langsung di browser lengkap dengan audio hujan, bayangan lampu minyak, dan properti folklor interaktif.",
+        s1Title: "Dermaga Malam",
+        s1Sub: "Hujan mengguyur perahu beratap hitam sementara lentera hangat berkedip dari seberang sungai.",
+        s2Title: "Catatan Bengkel Kertas",
+        s2Sub: "Periksa kuitansi berstempel, timbangan kuningan, dan mangkuk tinta untuk merangkai misteri penyeberangan.",
+        s3Title: "Banjir yang Meninggi",
+        s3Sub: "Susuri jembatan kayu licin dan halaman tertutup saat badai meluapkan sungai.",
+        s4Title: "Saksi Kertas",
+        s4Sub: "Begitu lentera berpaling, sosok kertas bergerak. Awasi bayangan sebelum membuka pintu dalam.",
+        calloutTitle: "Siap menyeberangi Dermaga Shen?",
+        calloutBody: "Masuk langsung ke Map 02 di browser desktop. Membutuhkan keyboard dan mouse. Tanpa unduh, tanpa daftar.",
+        footerPlay: "Buka Map 02",
+        footerRooftop: "Rooftop Escape (Map 01)",
+        footerWorks: "Semua Karya Unfoldia Lab"
+      },
+      vi: {
+        brand: "Hành Khách Thứ Sáu",
+        navRules: "Sổ Đò",
+        navStills: "Bến Đò Họ Thẩm",
+        navLab: "Unfoldia Lab",
+        navPlay: "Chơi Ngay",
+        kicker: "Tương Tây · Tây Hồ Nam · 1934",
+        title: "The Sixth Passenger",
+        subtitle: "Hành Khách Thứ Sáu · 纸轿渡",
+        hook: "Năm khách. Sáu bát. Bát thứ sáu ghi tên bạn.",
+        lede: "Người lái đò chết đuối. Cô dâu kết từ tre và lụa đỏ. Bước lên bến đò họ Thẩm giữa đêm mưa, mở cuộn đồ A2 cũ kỹ và sống sót qua năm chương kinh dị dân gian Trung Hoa một mình hoặc cùng tối đa 4 người trên trình duyệt.",
+        ctaPlay: "Chơi The Sixth Passenger →",
+        ctaWorks: "Về Unfoldia Lab",
+        meta1: "5 Chương · 2 Kết Thúc",
+        meta2: "Solo hoặc Co-op 2-4 Người",
+        meta3: "WebGL Máy Tính · Miễn Phí",
+        rulesKicker: "Năm Canh Trực Đêm",
+        rulesTitle: "Sống Sót Qua Chuyến Đò Đêm",
+        rulesIntro: "Xây dựng trên nền tảng kinh dị 3D trình duyệt của Unfoldia Lab, kết hợp ẩn nấp bằng đèn lồng với điều tra co-op giữa làng nhà sàn ngập nước.",
+        r1Title: "Sáu Bát, Năm Cái Tên",
+        r1Body: "Chỉ năm người lên đò lúc chập tối, nhưng sáu chiếc bát vẫn còn ấm trên bàn. Tìm ra tên ai còn lại trên sổ đò trước bình minh.",
+        r2Title: "Cuộn Đồ A2 & Dẫn Đường Trực Tiếp",
+        r2Body: "Kiểm tra sổ sách, biên lai xưởng hàng mã và cuộn đồ A2 bến đò để lần theo lối đi rọi đèn qua vùng ngập lụt.",
+        r3Title: "Giữ Ánh Đèn, Nín Thở",
+        r3Body: "Soi đèn lồng giữ chân những nhân chứng bằng giấy. Hạ đèn để chạy, nín thở và ẩn nấp trước khi kẻ gác cổng nghe thấy.",
+        r4Title: "Solo hoặc Co-op 2-4 Người",
+        r4Body: "Chia sẻ mã phòng để cùng tìm manh mối, yểm trợ nhau trong mưa và giữ E bên đồng đội ngã xuống để đỡ họ dậy.",
+        stillsKicker: "Ảnh 3D Thực Tế Trong Game",
+        stillsTitle: "Bên Trong Bến Đò Họ Thẩm",
+        stillsIntro: "Mọi khung hình đều dựng trực tiếp trên trình duyệt với âm thanh mưa đêm, bóng đèn dầu và đạo cụ dân gian tương tác.",
+        s1Title: "Bến Đò Đêm Mưa",
+        s1Sub: "Mưa rơi trên con đò mui đen trong khi ánh đèn ấm hắt qua từ bờ bên kia.",
+        s2Title: "Sổ Sách Xưởng Hàng Mã",
+        s2Sub: "Kiểm tra biên lai đóng dấu, cân đồng và bát mực để ghép lại chuyến đò mất tích.",
+        s3Title: "Nước Lũ Dâng Cao",
+        s3Sub: "Băng qua cầu gỗ trơn trượt và khoảng sân đóng kín khi cơn bão dâng dưới nhà sàn.",
+        s4Title: "Những Nhân Chứng Giấy",
+        s4Sub: "Khi ánh đèn rời đi, hình nhân giấy sẽ bước tới. Hãy canh chừng bóng tối trước khi mở cửa trong.",
+        calloutTitle: "Sẵn sàng vượt bến đò họ Thẩm?",
+        calloutBody: "Vào thẳng Bản đồ 02 trên trình duyệt máy tính. Cần bàn phím và chuột. Không cần tải hay đăng ký.",
+        footerPlay: "Mở Bản Đồ 02",
+        footerRooftop: "Rooftop Escape (Bản Đồ 01)",
+        footerWorks: "Tất cả sản phẩm Unfoldia Lab"
+      }
+    };
+
+    function applyLang(lang) {
+      const code = Object.prototype.hasOwnProperty.call(COPY, lang) ? lang : "en";
+      document.documentElement.lang = code;
+      const dict = COPY[code];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-bar button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === code ? "true" : "false");
+      });
+      try { localStorage.setItem("zf_lang", code); } catch (_) {}
+    }
+
+    document.querySelectorAll(".lang-bar button").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+    });
+
+    let initial = (navigator.language || "en").split("-")[0];
+    try { initial = localStorage.getItem("zf_lang") || localStorage.getItem("suite-lang") || initial; } catch (_) {}
+    applyLang(initial);
+  </script>
+</body>
+</html>
