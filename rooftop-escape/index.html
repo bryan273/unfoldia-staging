@@ -50,7 +50,7 @@ const maps = ['seowon','jiangshi'];
 for(const link of document.querySelectorAll('nav a[href^="#"]')) link.href=location.pathname+location.search+link.hash;
 const q = new URLSearchParams(location.search);
 const toPlay=map=>'./play?map='+map+(q.get('qa')==='1'?'&qa=1&menu=1':'');
-let selected = q.get('map')==='seowon'?0:1;
+let selected = q.get('map')==='jiangshi'?1:0;
 function select(i){
   selected = i;
   const lang = document.documentElement.lang;
