@@ -191,6 +191,14 @@ const rows = {
   "Your path": ["Your path", "你的选择", "Lựa chọn của bạn", "Pilihanmu"],
   Restart: ["Start over", "重新开始", "Bắt đầu lại", "Mulai ulang"],
   Log: ["Story Log", "记录", "Nhật ký", "Catatan"],
+  Menu: ["Menu", "菜单", "Trình đơn", "Menu"],
+  "Back short": ["Back", "返回", "Quay lại", "Kembali"],
+  Status: ["Court Status", "宫廷状态", "Trạng thái cung đình", "Status Istana"],
+  Archive: ["Story Archive", "故事档案", "Hồ sơ truyện", "Arsip Cerita"],
+  "Audio & Language": ["Audio & Language", "语音与语言", "Âm thanh & Ngôn ngữ", "Suara & Bahasa"],
+  "Resume story": ["Resume Story", "继续故事", "Tiếp tục truyện", "Lanjutkan Cerita"],
+  "Chapter complete badge": ["Ready for Chapter {n}", "可进入第 {n} 章", "Sẵn sàng Chương {n}", "Siap ke Bab {n}"],
+  "Selected lead": ["Selected lead", "已选主角", "Nhân vật đã chọn", "Tokoh terpilih"],
 };
 const LANG_INDEX = { en: 0, zh: 1, vi: 2, id: 3 };
 export const LANG_NAMES = Object.freeze({

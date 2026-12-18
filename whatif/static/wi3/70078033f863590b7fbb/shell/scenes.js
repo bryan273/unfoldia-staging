@@ -150,13 +150,78 @@ export function sanctuary(host,{t,media,signal,navigate,reduced,lang,setLang}) {
   signal.addEventListener("abort",()=>{clearTimeout(timeout);cancelAnimationFrame(raf);});
 }
 
+function buildS03ResumeHero(palace, lang) {
+  if (!palace || typeof palace !== "object" || !Number.isInteger(palace.chapter) || palace.chapter < 1) return null;
+  if (!["active", "chapter_end", "completed"].includes(palace.status)) return null;
+  const st = s03t(lang);
+  const completedEnding = palace.status === "completed" && !!palace.flags?.ENDING;
+  const chapterBoundary = !completedEnding && (palace.status === "chapter_end" || (palace.status === "completed" && palace.chapter === 22));
+  const eyebrowText = completedEnding
+    ? st("The end")
+    : chapterBoundary
+      ? st("Chapter complete")
+      : st("Resume story");
+  const ctaText = completedEnding
+    ? st("Receipt")
+    : chapterBoundary
+      ? st("Chapter complete badge", { n: Math.min(45, palace.chapter + 1) })
+      : st("Continue Chapter {n}", { n: palace.chapter });
+
+  const card = document.createElement("aside");
+  card.className = "s03-resume-hero";
+  card.dataset.status = completedEnding ? "completed" : chapterBoundary ? "chapter_end" : "active";
+  card.setAttribute("aria-label", eyebrowText);
+
+  const thumb = document.createElement("div");
+  thumb.className = "s03-resume-art";
+  if (typeof palace.mcId === "string" && /^MC_[FM]0[1-4]$/.test(palace.mcId)) {
+    const avatar = document.createElement("img");
+    avatar.className = "s03-resume-mc";
+    avatar.alt = "";
+    avatar.decoding = "async";
+    avatar.src = new URL("static/assets/story03/portraits/" + palace.mcId + ".webp", document.baseURI).href;
+    avatar.onerror = () => avatar.remove();
+    thumb.append(avatar);
+  }
+
+  const body = document.createElement("div");
+  body.className = "s03-resume-copy";
+  const badge = document.createElement("small");
+  badge.className = "s03-resume-eyebrow";
+  badge.textContent = eyebrowText;
+  const title = document.createElement("strong");
+  title.className = "s03-resume-title";
+  title.textContent = pick(META.title, lang);
+  const meta = document.createElement("span");
+  meta.className = "s03-resume-meta";
+  const parts = [st("Chapter", { n: palace.chapter })];
+  if (typeof palace.name === "string" && palace.name.trim()) parts.push(palace.name.trim());
+  meta.textContent = parts.join(" · ");
+  body.append(badge, title, meta);
+
+  const actions = document.createElement("div");
+  actions.className = "s03-resume-actions";
+  const primary = document.createElement("a");
+  primary.className = "s03-resume-cta";
+  primary.href = "#/dreamlife/play/story03";
+  primary.textContent = ctaText;
+  const hubLink = document.createElement("a");
+  hubLink.className = "s03-resume-hub";
+  hubLink.href = "#/dreamlife/story/story03";
+  hubLink.textContent = st("Story");
+  actions.append(primary, hubLink);
+
+  card.append(thumb, body, actions);
+  return card;
+}
+
 export function landing(host,intent,context,storePromise) {
   const {t,media,signal,openDialog}=context;
   const root=template("home");
   const find=s=>root.querySelector(s);
   root.dataset.intent=intent;
   find("h1").textContent=t("promise");find(".promise p").textContent=t("support");
-  root.querySelectorAll("article").forEach((el,i)=>{
+  root.querySelectorAll(".destinations > article").forEach((el,i)=>{
     for(const [selector,key] of [["h2",i?"dl":"tm"],["p",i?"dream":"real"],["a",i?"stories":"explore"],["button","try"]])
       el.querySelector(selector).textContent=t(key);
     const btn=el.querySelector("button");
@@ -172,10 +237,23 @@ export function landing(host,intent,context,storePromise) {
   root.append(story);
   const resume=find(".resume"); resume.remove();
   host.replaceChildren(root);
+  const promise=find(".promise");
+  const worlds=find(".destinations");
+  const syncPanorama=()=>{
+    root.style.setProperty("--promise-bottom",px(worlds.offsetTop));
+    root.style.setProperty("--landscape",px(worlds.offsetHeight));
+  };
   storePromise?.then(store=>store?.read()).then(snap=>{
-    if(signal.aborted || !snap)return;
+    if(signal.aborted || !snap || !root.isConnected)return;
     const palace = snap.s03?.runs?.story03;
-    if (palace) {
+    const s03Hero = buildS03ResumeHero(palace, context.lang);
+    if (s03Hero) {
+      root.querySelector(".s03-resume-hero")?.remove();
+      root.insertBefore(s03Hero, worlds);
+      story.hidden = true;
+      observer.observe(s03Hero);
+      syncPanorama();
+    } else if (palace) {
       story.href = "#/dreamlife/play/story03";
       story.querySelector("small").textContent = s03t(context.lang)(palace.status==="completed" && palace.flags?.ENDING ? "Receipt" : "Continue Chapter {n}", {n:palace.chapter});
     }
@@ -203,12 +281,7 @@ export function landing(host,intent,context,storePromise) {
     root.querySelectorAll("svg>path").forEach(p=>p.setAttribute("d",path));
   }
   resize();window.addEventListener("resize",resize,{signal});
-  const promise=find(".promise");
-  const worlds=find(".destinations");
-  const observer=new ResizeObserver(()=>{
-    root.style.setProperty("--promise-bottom",px(worlds.offsetTop));
-    root.style.setProperty("--landscape",px(worlds.offsetHeight));
-  });
+  const observer=new ResizeObserver(syncPanorama);
   observer.observe(promise);
   observer.observe(worlds);
   signal.addEventListener("abort",()=>observer.disconnect());

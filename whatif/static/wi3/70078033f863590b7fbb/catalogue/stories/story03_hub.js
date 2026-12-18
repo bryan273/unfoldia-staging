@@ -57,13 +57,22 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
   const copy = el("div", null, "copy");
   const title = graph?.titleKey && L.has(graph.titleKey) ? L.text(graph.titleKey) : pick(META.title, lang);
   const premise = graph?.summaryKey && L.has(graph.summaryKey) ? L.text(graph.summaryKey) : pick(META.premise, lang);
+  const metaRow = el("div", null, "s03-hub-meta-row");
+  metaRow.append(el("p", t("Campaign"), "meta"));
+  if (view) {
+    const a = s03Allowance(view, view.zone || Intl.DateTimeFormat().resolvedOptions().timeZone, Date.now());
+    const allowance = el("p", t("Free chapters today: {n} of {m}", { n: a.remaining, m: a.limit }), "s03-allowance");
+    const coins = el("p", t("Balance {n}", { n: view.balance ?? 0 }), "s03-coins amount");
+    coins.dataset.balance = String(view.balance ?? 0);
+    metaRow.append(allowance, coins);
+  }
   copy.append(
     el("small", t("Featured"), "badge"),
     el("h1", title),
-    el("p", premise),
-    el("p", t("Campaign"), "meta"),
+    el("p", premise, "s03-hub-premise"),
+    metaRow,
   );
-  const actions = el("div", null, "actions");
+  const actions = el("div", null, "actions s03-hub-dock");
   const enter = link(
     run?.status === "completed" && run.flags?.ENDING ? t("Receipt") : run ? t("Continue Chapter {n}", { n: run.chapter }) : t("Enter the palace"),
     "#/dreamlife/play/" + STORY_ID,
@@ -84,14 +93,6 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
     restart.onclick = () => confirmRestart(page, L, run, () => enter.click());
     actions.append(restart);
   }
-  if (view) {
-    const a = s03Allowance(view, view.zone || Intl.DateTimeFormat().resolvedOptions().timeZone, Date.now());
-    const allowance = el("p", t("Free chapters today: {n} of {m}", { n: a.remaining, m: a.limit }), "s03-allowance");
-    const coins = el("p", t("Balance {n}", { n: view.balance ?? 0 }), "s03-coins amount");
-    coins.dataset.balance = String(view.balance ?? 0);
-    copy.append(allowance, coins);
-  }
-  copy.append(actions);
   hero.append(copy);
   const court = el("section", null, "s03-court");
   court.append(el("h2", t("Meet the court")));
@@ -137,12 +138,13 @@ export async function renderS03Hub(root, ctx, { back } = {}) {
     img.src = map;
     img.alt = L.text("MAP_S03_01.name");
     atlas.append(el("summary", img.alt), img);
-    page.append(nav, hero, court, atlas);
-  } else page.append(nav, hero, court);
+    page.append(nav, hero, court, atlas, actions);
+  } else page.append(nav, hero, court, actions);
   root.replaceChildren(page);
   if (page.isConnected) {
     const heading = page.querySelector("h1");
     heading.tabIndex = -1;
+    heading.dataset.routeFocus = "true";
     heading.focus({preventScroll:true});
   }
 }

@@ -29,6 +29,7 @@ import { TimedHotspotModal } from "./modals/timed_hotspot.js";
 import { TacticalMapOverlay } from "./modals/tactical_map.js";
 import { EvidenceBoardModal } from "./modals/evidence_board.js";
 import { CgGallery, snow, crossfade, isDramatic, shake, flash, preload } from "./modals/cg_gallery.js";
+import { resolveComposition, applyLayerCalibration } from "./s03_director.js";
 
 function el(tag, text, cls) {
   const n = document.createElement(tag);
@@ -214,18 +215,33 @@ export function wardrobe(node, actor, preset, ending, emotion) {
   return null;
 }
 
-function toolButton(label, fn, cls, path) {
-  const b = btn("", fn, "s03-btn ghost " + cls);
-  b.title = label;
-  b.setAttribute("aria-label", label);
+function svgEl(paths, cls = "") {
   const ns = "http://www.w3.org/2000/svg";
   const icon = document.createElementNS(ns, "svg");
   icon.setAttribute("viewBox", "0 0 24 24");
   icon.setAttribute("aria-hidden", "true");
-  const stroke = document.createElementNS(ns, "path");
-  stroke.setAttribute("d", path);
-  icon.append(stroke);
-  b.append(icon, el("span", label));
+  if (cls) icon.setAttribute("class", cls);
+  for (const d of [].concat(paths)) {
+    const stroke = document.createElementNS(ns, "path");
+    stroke.setAttribute("d", d);
+    icon.append(stroke);
+  }
+  return icon;
+}
+
+function imperialIcon(kind) {
+  if (kind === "Court_Power")
+    return svgEl(["M5 4H19V20H5Z", "M8 8H16M12 8V16M8 16H16", "M9 4V2H15V4"], "s03-emblem");
+  if (kind === "Truth_Progress")
+    return svgEl(["M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Z", "M12 8L15.5 12L12 16L8.5 12Z"], "s03-emblem");
+  return svgEl(["M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Z", "M9.2 9.2H14.8V14.8H9.2Z"], "s03-emblem");
+}
+
+function toolButton(label, fn, cls, path) {
+  const b = btn("", fn, "s03-btn ghost " + cls);
+  b.title = label;
+  b.setAttribute("aria-label", label);
+  b.append(svgEl(path), el("span", label));
   return b;
 }
 
@@ -340,9 +356,19 @@ export async function mountS03(host, route, ctx) {
   document.addEventListener("visibilitychange", syncVisibility, { signal });
   syncVisibility();
   toast.setAttribute("aria-live", "polite");
+  let lastHudH = -1,
+    lastReaderH = -1;
   const stageBounds = new ResizeObserver(() => {
-    root.style.setProperty("--s03-hud-height", hud.offsetHeight + "px");
-    root.style.setProperty("--s03-reader-height", reader.offsetHeight + parseFloat(getComputedStyle(reader).marginBottom) + "px");
+    const hh = Math.round(hud.offsetHeight);
+    const rh = Math.round(reader.offsetHeight + (parseFloat(getComputedStyle(reader).marginBottom) || 0));
+    if (hh !== lastHudH) {
+      lastHudH = hh;
+      root.style.setProperty("--s03-hud-height", hh + "px");
+    }
+    if (rh !== lastReaderH) {
+      lastReaderH = rh;
+      root.style.setProperty("--s03-reader-height", rh + "px");
+    }
   });
   stageBounds.observe(hud);
   stageBounds.observe(reader);
@@ -482,41 +508,55 @@ export async function mountS03(host, route, ctx) {
 
   // ---------------- MC Starter Selection ----------------
   let selectedMc = null,
-    typedName = "";
+    typedName = "",
+    preselectedInit = false;
   function selector() {
     const t = L.t;
     voice.clear();
     root.dataset.state = "select";
+    if (!preselectedInit && !run && !recasting && !selectedMc && graph?.mcPresets?.length) {
+      preselectedInit = true;
+      selectedMc = graph.mcPresets[0].id;
+    }
     const box = el("section", null, "s03-select");
     box.setAttribute("aria-labelledby", "s03-select-title");
     const h = el("h1", t("Who wakes in the palace?"));
     h.id = "s03-select-title";
     const lead = el("p", t("Choose your look. The six court figures keep their own routes."), "lead");
     const groups = el("div", null, "s03-mc-groups");
+    groups.setAttribute("role", "radiogroup");
+    groups.setAttribute("aria-labelledby", "s03-select-title");
     const description = el("p", null, "s03-profile");
     description.setAttribute("aria-live", "polite");
+    const firstId = graph.mcPresets[0]?.id;
+    function pickMc(id, bio, focusCard = false) {
+      selectedMc = id;
+      description.textContent = bio;
+      for (const c of groups.querySelectorAll(".s03-mc")) {
+        const active = c.dataset.mc === id;
+        c.setAttribute("aria-checked", String(active));
+        c.tabIndex = active ? 0 : -1;
+        if (active && focusCard) c.focus({ preventScroll: false });
+      }
+      begin.disabled = false;
+      note.textContent = "";
+    }
     for (const gender of ["female", "male"]) {
       const fs = el("fieldset", null, "s03-mc-group");
       fs.dataset.gender = gender;
       fs.append(el("legend", t(gender === "female" ? "Female" : "Male")));
       const list = el("div", null, "s03-mc-list");
-      list.setAttribute("role", "radiogroup");
-      list.setAttribute("aria-label", t(gender === "female" ? "Female" : "Male"));
       for (const mc of graph.mcPresets.filter((m) => m.gender === gender)) {
         const label = L.has(mc.nameKey) ? L.text(mc.nameKey) : mc.id;
         const bio = mc.descKey && L.has(mc.descKey) ? L.text(mc.descKey) : "";
         if (selectedMc === mc.id) description.textContent = bio;
-        const card = btn("", () => {
-          selectedMc = mc.id;
-          description.textContent = bio;
-          for (const c of groups.querySelectorAll(".s03-mc"))
-            c.setAttribute("aria-checked", String(c.dataset.mc === mc.id));
-          begin.disabled = false;
-          note.textContent = "";
-        }, "s03-mc");
+        const card = btn("", () => pickMc(mc.id, bio), "s03-mc");
         card.setAttribute("role", "radio");
-        card.setAttribute("aria-checked", String(selectedMc === mc.id));
+        const isChecked = selectedMc === mc.id;
+        card.setAttribute("aria-checked", String(isChecked));
+        card.tabIndex = isChecked || (!selectedMc && mc.id === firstId) ? 0 : -1;
         card.dataset.mc = mc.id;
+        card.dataset.bio = bio;
         const fig = el("span", null, "portrait");
         const src = assetUrl(manifest, mc.assetId, mc.src, "thumb");
         const mono = fallbackCard(label, gender);
@@ -543,6 +583,16 @@ export async function mountS03(host, route, ctx) {
       fs.append(list);
       groups.append(fs);
     }
+    groups.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) return;
+      const cards = [...groups.querySelectorAll(".s03-mc")];
+      if (!cards.length) return;
+      const curIdx = Math.max(0, cards.findIndex((c) => c === document.activeElement || c.dataset.mc === selectedMc));
+      const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
+      const nextCard = cards[(curIdx + step + cards.length) % cards.length];
+      e.preventDefault();
+      pickMc(nextCard.dataset.mc, nextCard.dataset.bio || "", true);
+    });
     const nameLabel = el("label", null, "s03-name");
     const input = el("input");
     input.id = "s03-name";
@@ -565,6 +615,13 @@ export async function mountS03(host, route, ctx) {
       paint();
     }, "s03-btn primary begin");
     begin.disabled = !selectedMc;
+    const backBtn = btn(t("Back"), () => {
+      if (!recasting) return exit();
+      recasting = false;
+      paint();
+    }, "s03-btn ghost s03-select-back");
+    const dock = el("div", null, "s03-select-dock");
+    dock.append(note, begin, backBtn);
     box.append(
       langSwitch(lang, chooseLang, t("Language")),
       h,
@@ -574,13 +631,7 @@ export async function mountS03(host, route, ctx) {
       nameLabel,
       allowanceLine(),
       voiceSwitch(t),
-      note,
-      begin,
-      btn(t("Back"), () => {
-        if (!recasting) return exit();
-        recasting = false;
-        paint();
-      }, "s03-btn ghost"),
+      dock,
     );
     root.replaceChildren(box, toast);
   }
@@ -617,33 +668,37 @@ export async function mountS03(host, route, ctx) {
       art(npc.spriteBase)
     );
   }
-  function hudBar(cur) {
+  function chapterHeading(cur) {
     const t = L.t;
-    hud.replaceChildren();
-    const ending = graph.endingRoutes?.find(e => e.id === run.flags.ENDING && e.chapter === run.chapter);
+    const ending = graph.endingRoutes?.find((e) => e.id === run.flags.ENDING && e.chapter === run.chapter);
     const chapterTitle = ending ? L.text(ending.titleKey) : cur?.chapter?.titleKey ? L.text(cur.chapter.titleKey) : "";
     const label = t("Chapter", { n: run.chapter });
     const same = chapterTitle.replace(/\s/g, "") === label.replace(/\s/g, "");
-    const title = el("h1", label + (chapterTitle && !same ? " · " + chapterTitle : ""), "s03-title");
+    return {
+      label,
+      detail: chapterTitle && !same ? chapterTitle : "",
+      full: label + (chapterTitle && !same ? " · " + chapterTitle : ""),
+    };
+  }
+  function hudBar(cur) {
+    const t = L.t;
+    hud.replaceChildren();
+    const heading = chapterHeading(cur);
+    const backBtn = toolButton(t("Back"), exit, "s03-hud-back", "M15 18L9 12L15 6");
+    const title = el("h1", heading.label, "s03-title");
     title.id = "s03-chapter";
-    const stats = el("dl", null, "s03-chips");
-    for (const k of ["Court_Power", "Truth_Progress"]) {
-      const dd = el("dd", String(run.stats[k] ?? 0), "amount");
-      dd.dataset.stat = k;
-      stats.append(el("dt", t(k)), dd);
-    }
-    const coins = el("span", t("Balance {n}", { n: view?.balance ?? 0 }), "s03-coins amount");
+    title.title = heading.full;
+    if (heading.detail) title.dataset.chapterTitle = heading.detail;
+    const coins = el("span", null, "s03-coins amount");
     coins.dataset.balance = String(view?.balance ?? 0);
+    coins.append(imperialIcon("coin"), el("span", t("Balance {n}", { n: view?.balance ?? 0 }), "s03-coins-text"));
     const tools = el("nav", null, "s03-tools");
-    tools.setAttribute("aria-label", t("Settings"));
+    tools.setAttribute("aria-label", t("Menu"));
     tools.append(
-      toolButton(t("Bonds"), openBonds, "bonds", "M12 21 3.5 12.5C-2 6.5 6 .5 12 6.8 18 .5 26 6.5 20.5 12.5Z"),
-      toolButton(t("Gallery"), openGallery, "gallery", "M3 4H21V20H3ZM3 17 9 11 14 16 17 13 21 17M16 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0"),
-      toolButton(t("Log"), log, "log", "M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"),
       muteButton(L, audio, true),
-      toolButton(t("Pause"), openPause, "pause", "M8 5V19M16 5V19"),
+      toolButton(t("Menu"), openPause, "pause s03-menu-btn", ["M4 7H20", "M4 12H20", "M4 17H20"]),
     );
-    hud.append(title, stats, coins, tools);
+    hud.append(backBtn, title, coins, tools);
   }
   function actorFor(id) {
     return id === "partner" ? s03Partner(run) : id;
@@ -696,24 +751,50 @@ export async function mountS03(host, route, ctx) {
     });
     bgEl.dataset.bgId = node.bgId || cur.scene.defaultBgId || "";
     bgEl.dataset.stageCg = featured || "";
-    const subject = fullArt ? { src: null, shot: "wide" } : stageSubject(node);
-    stage.dataset.shot = subject.shot;
-    const sp = crossfade(spriteLayer, subject.src, { reduced: still, fallback: subject.fallback });
-    sp.dataset.speaker = actorFor(node.speakerId) || "";
-    sp.dataset.shot = subject.shot;
-    sp.dataset.pose = subject.pose || "";
+    const rawSubject = fullArt ? { src: null, shot: "wide" } : stageSubject(node);
     const cue = camera(node);
-    stage.dataset.look = cue?.look || "";
-    stage.dataset.group = cue?.flank ? (subject.src ? "three" : "two") : "";
+    const comp = resolveComposition({
+      cur,
+      graph,
+      run,
+      cue,
+      fullArt,
+      subject: rawSubject,
+      actorFor,
+      wardrobe,
+      spriteFor,
+      art,
+      playerSpeakers,
+      mcEmotions,
+      s03Test,
+    });
+    stage.dataset.shot = comp.shot;
+    stage.dataset.composition = comp.composition;
+    stage.dataset.insertSurface = comp.insertSurface;
+    stage.dataset.focusSide = comp.focusSide;
+    stage.dataset.look = comp.look;
+    stage.dataset.group = comp.flankMode ? (comp.main.src ? "three" : "two") : "";
+    const sp = crossfade(spriteLayer, comp.main.src, { reduced: still, fallback: comp.main.fallback });
+    sp.dataset.speaker = actorFor(node.speakerId) || "";
+    sp.dataset.shot = comp.shot;
+    sp.dataset.pose = comp.main.pose || "";
+    sp.dataset.focus = comp.composition === "dialogue-two"
+      ? (comp.focusSide === "right" ? "active" : "listening")
+      : "";
+    applyLayerCalibration(sp, comp.main.src, comp.main.isProp);
     place.textContent = cue?.captionKey ? L.text(cue.captionKey) : "";
-    if (cue?.flank || ensemble.dataset.active === "true") {
-      ensemble.dataset.active = String(!!cue?.flank);
+    const needEnsemble = comp.flankMode || comp.composition === "dialogue-two";
+    if (needEnsemble || ensemble.dataset.active === "true") {
+      ensemble.dataset.active = String(needEnsemble);
       for (const [i, host] of wings.entries()) {
-        const id = cue?.flank?.[i];
-        const outfit = id && wardrobe(node, id, run.mcId, run.flags.ENDING, cue.expression);
-        crossfade(host, id ? art(outfit) || spriteFor(id, cue.expression) : null, {
-          reduced: still, fallback: id ? spriteFor(id) : null,
+        const w = comp.wings[i];
+        const wl = crossfade(host, w ? w.src : null, {
+          reduced: still, fallback: w ? w.fallback : null,
         });
+        wl.dataset.focus = comp.composition === "dialogue-two" && i === 0
+          ? (comp.focusSide === "left" ? "active" : "listening")
+          : "";
+        applyLayerCalibration(wl, w ? w.src : null, false);
       }
     }
     const winter = ["BG_S03_09", "BG_S03_30"].includes(node.bgId) ? "embers" :
@@ -740,10 +821,38 @@ export async function mountS03(host, route, ctx) {
     if (after) next.push(after.nodeId);
     preload(
       next
-        .map((id) => map.get(id)?.node)
-        .filter(n => n && (!n.cgId || run.cgs.includes(n.cgId)) && s03Test(n.conditions, run))
-        .flatMap((n) => [art(n.bgId || map.get(n.nodeId).scene.defaultBgId), illustration(n), stageSubject(n).src, art(n.gameplay?.mapId), art(n.gameplay?.cgId),
-          assetUrl(manifest, n.gameplay?.bgId, null, "hotspotSrc")]),
+        .map((id) => map.get(id))
+        .filter((h) => h?.node && (!h.node.cgId || run.cgs.includes(h.node.cgId)) && s03Test(h.node.conditions, run))
+        .flatMap((h) => {
+          const n = h.node;
+          const nextFull = illustration(n);
+          const nextSub = nextFull ? { src: null, shot: "wide" } : stageSubject(n);
+          const nextComp = resolveComposition({
+            cur: { node: n, scene: h.scene, chapter: h.chapter },
+            graph,
+            run,
+            cue: camera(n),
+            fullArt: nextFull,
+            subject: nextSub,
+            actorFor,
+            wardrobe,
+            spriteFor,
+            art,
+            playerSpeakers,
+            mcEmotions,
+            s03Test,
+          });
+          return [
+            art(n.bgId || h.scene.defaultBgId),
+            nextFull,
+            nextComp.main.src,
+            nextComp.wings[0]?.src,
+            nextComp.wings[1]?.src,
+            art(n.gameplay?.mapId),
+            art(n.gameplay?.cgId),
+            assetUrl(manifest, n.gameplay?.bgId, null, "hotspotSrc"),
+          ];
+        }),
     );
   }
   function reading(cur) {
@@ -895,6 +1004,18 @@ export async function mountS03(host, route, ctx) {
         reader.append(list);
         return;
       }
+      const metaRow = el("div", null, "s03-decision-meta");
+      const pubStats = el("dl", null, "s03-decision-stats");
+      for (const k of ["Court_Power", "Truth_Progress"]) {
+        const wrap = el("div", null, "s03-stat-pill");
+        const dt = el("dt", null);
+        dt.append(imperialIcon(k), el("span", t(k)));
+        const dd = el("dd", String(run.stats[k] ?? 0), "amount");
+        dd.dataset.stat = k;
+        wrap.append(dt, dd);
+        pubStats.append(wrap);
+      }
+      metaRow.append(pubStats);
       const brief = cur.choices.every(c => c.briefKey && L.has(c.briefKey));
       if (brief) {
         list.id = "s03-options";
@@ -907,8 +1028,9 @@ export async function mountS03(host, route, ctx) {
         }, "s03-btn ghost s03-expand");
         toggle.setAttribute("aria-controls", list.id);
         toggle.setAttribute("aria-expanded", "false");
-        reader.append(toggle);
+        metaRow.append(toggle);
       }
+      reader.append(metaRow);
       for (const [index, c] of cur.choices.entries()) {
         const li = el("li");
         const b = btn("", () => choose(c), "s03-choice");
@@ -1199,9 +1321,54 @@ export async function mountS03(host, route, ctx) {
   function openPause() {
     voice.pause();
     const t = L.t;
+    const cur = run ? s03Current(graph, run) : null;
+    const heading = run ? chapterHeading(cur) : { label: "", detail: "", full: "" };
     const d = el("dialog", null, "s03-modal s03-pause");
-    const h = el("h2", t("Pause"));
+    d.setAttribute("aria-label", t("Menu"));
+
+    const top = el("header", null, "s03-pause-head");
+    const titles = el("div", null, "s03-pause-titles");
+    const h = el("h2", t("Menu"));
+    const chapLine = el("p", heading.full, "s03-pause-chapter");
     const saved = el("p", t("Saved"), "saved");
+    titles.append(h, ...(heading.full ? [chapLine] : []), saved);
+    const resumeBtn = btn(t("Resume"), () => d.close(), "s03-btn primary resume");
+    top.append(titles, resumeBtn);
+
+    const statusBox = el("section", null, "s03-pause-section");
+    statusBox.append(el("h3", t("Status")));
+    const stats = el("dl", null, "s03-chips s03-menu-stats");
+    for (const k of ["Court_Power", "Truth_Progress"]) {
+      const card = el("div", null, "s03-menu-stat");
+      const dt = el("dt", null);
+      dt.append(imperialIcon(k), el("span", t(k)));
+      const dd = el("dd", String(run?.stats?.[k] ?? 0), "amount");
+      dd.dataset.stat = k;
+      card.append(dt, dd);
+      stats.append(card);
+    }
+    const coinCard = el("div", null, "s03-menu-stat");
+    const coinDt = el("dt", null);
+    coinDt.append(imperialIcon("coin"), el("span", t("Coin choice")));
+    const coinDd = el("dd", t("Balance {n}", { n: view?.balance ?? 0 }), "amount");
+    coinDd.dataset.balance = String(view?.balance ?? 0);
+    coinCard.append(coinDt, coinDd);
+    stats.append(coinCard);
+    statusBox.append(stats);
+
+    const archiveBox = el("section", null, "s03-pause-section");
+    archiveBox.append(el("h3", t("Archive")));
+    const grid = el("div", null, "s03-menu-grid");
+    grid.append(
+      toolButton(t("Bonds"), () => (d.close(), openBonds()), "bonds", "M12 21 3.5 12.5C-2 6.5 6 .5 12 6.8 18 .5 26 6.5 20.5 12.5Z"),
+      toolButton(t("Gallery"), () => (d.close(), openGallery()), "gallery", ["M3 4H21V20H3Z", "M3 17L9 11L14 16L17 13L21 17", "M16 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0"]),
+      toolButton(t("Log"), () => (d.close(), log()), "log", "M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"),
+      toolButton(t("Palace map"), () => (d.close(), overview()), "map", ["M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21Z", "M9 3V18", "M15 6V21"]),
+    );
+    archiveBox.append(grid);
+
+    const prefsBox = el("section", null, "s03-pause-section");
+    prefsBox.append(el("h3", t("Language")));
     const switcher = langSwitch(root.dataset.lang, (l) => {
       chooseLang(l).then(() => {
         if (d.open) {
@@ -1210,21 +1377,17 @@ export async function mountS03(host, route, ctx) {
         }
       });
     }, t("Language"));
-    d.append(
-      h,
-      saved,
-      el("h3", t("Language")),
-      switcher,
-      btn(t("Resume"), () => d.close(), "s03-btn primary resume"),
-      muteButton(L, audio),
-      voiceSwitch(t),
-      btn(t("Log"), () => (d.close(), log()), "s03-btn log"),
-      btn(t("Palace map"), () => (d.close(), overview()), "s03-btn map"),
-      btn(t("Gallery"), () => (d.close(), openGallery()), "s03-btn gallery"),
-      btn(t("Bonds"), () => (d.close(), openBonds()), "s03-btn bonds"),
+    const audioRow = el("div", null, "s03-menu-audio");
+    audioRow.append(muteButton(L, audio), voiceSwitch(t));
+    prefsBox.append(switcher, audioRow);
+
+    const foot = el("footer", null, "s03-menu-foot");
+    foot.append(
       btn(t("Restart"), () => (d.close(), restart()), "s03-btn ghost restart"),
       btn(t("Exit"), () => (d.close(), exit()), "s03-btn ghost exit"),
     );
+
+    d.append(top, statusBox, archiveBox, prefsBox, foot);
     d.onclose = () => d.remove();
     root.append(d);
     d.showModal();
@@ -1239,8 +1402,29 @@ export async function mountS03(host, route, ctx) {
   signal.addEventListener("abort", off, { once: true });
   root.addEventListener("pointerdown", audio.unlock, { signal });
   const canAct = () => run && !recasting && !busy && !root.querySelector("dialog[open]");
+  let tapStart = null;
+  reader.addEventListener("pointerdown", (e) => {
+    const lineEl = reader.querySelector(".s03-text");
+    tapStart = {
+      x: e.clientX,
+      y: e.clientY,
+      rTop: reader.scrollTop,
+      lTop: lineEl ? lineEl.scrollTop : 0,
+    };
+  }, { signal });
   reader.addEventListener("click", (e) => {
-    if (e.target.closest("button,a,input,summary") || window.getSelection()?.toString()) return;
+    if (
+      e.target.closest("button,a,input,textarea,select,summary,details,[contenteditable],[role=button],[role=radio],[role=tab]") ||
+      window.getSelection()?.toString()
+    ) return;
+    if (tapStart) {
+      const lineEl = reader.querySelector(".s03-text");
+      const moved = Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 14;
+      const scrolled = Math.abs(reader.scrollTop - tapStart.rTop) > 3 ||
+        (lineEl && Math.abs(lineEl.scrollTop - tapStart.lTop) > 3);
+      tapStart = null;
+      if (moved || scrolled) return;
+    }
     if (canAct() && root.dataset.state === "reading") advance();
   }, { signal });
   document.addEventListener("keydown", (e) => {
