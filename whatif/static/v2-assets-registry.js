@@ -56,7 +56,7 @@ window.WI_V2_ASSET_BYTES = Object.assign({
   CHARACTER_IDS.forEach((id) => {
     CHARACTER_ASSET_REGISTRY[id] = {
       glb: `assets3d/v2/characters/${id}.glb`,
-      portraits: [`assets2d/v2/characters/${id}.webp`, `assets2d/v2/characters/${id}.png`],
+      portraits: [`assets2d/v2/characters/${id}.webp`],
       expressions: {}, // optional per-expression portraits: { smile: "assets2d/v2/characters/<id>_smile.webp" }
     };
   });

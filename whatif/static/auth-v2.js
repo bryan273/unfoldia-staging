@@ -300,8 +300,8 @@
   }
 
   function preload() {
+    // China-safe: warm auth config only; defer Google Sign-In script until user clicks Sign In (mountGoogleButton).
     getConfig().catch(() => undefined);
-    loadGoogleScript().catch(() => undefined);
   }
 
   async function mountGoogleButton(containerEl, opts) {

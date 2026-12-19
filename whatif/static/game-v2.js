@@ -552,7 +552,7 @@ function app() {
 
     async init() {
       try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
-      this.has3d = !!(window.WhatIfWorld3D && window.WhatIfWorld3D.available());
+      this.has3d = !!(window.WhatIfWorld3D ? window.WhatIfWorld3D.available() : (window.WILazy3D && window.WILazy3D.canWebGL()));
       this.soundOn = Boolean(window.WhatIfAudioV2 && window.WhatIfAudioV2.isEnabled());
       this.load();
       this.loadAuthSession();
@@ -1018,7 +1018,15 @@ function app() {
     },
     mount3dFor(name) {
       this.dispose3d();
-      if (!this.has3d || !window.WhatIfWorld3D) return;
+      if (!this.has3d) return;
+      if (!window.WhatIfWorld3D) {
+        if (window.WILazy3D && (name === "title" || (name === "play" && this.hasRun))) {
+          window.WILazy3D.ensureWorld3D().then((api) => {
+            if (api && this.route.name === name) this.mount3dFor(name);
+          });
+        }
+        return;
+      }
       const tryMount = () => {
         if (this.route.name !== name) return;
         if (name === "title") {

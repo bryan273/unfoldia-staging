@@ -1,0 +1,53 @@
+<template id="wi3-mast">
+<header class="wi3 mast">
+  <a class="wordmark" href="#/">What If?</a>
+  <nav aria-label="Worlds"><a href="#/world1">Time Machine</a><a href="#/dreamlife">Dream Life</a></nav>
+  <div class="utilities"><button data-tutorial-btn>How it works</button><a href="#/intro">Change door</a>
+    <button class="burger" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"></button>
+    <button data-profile-menu aria-expanded="false" aria-controls="profile-panel" aria-label="Account"></button>
+  </div>
+  <nav id="mobile-nav" aria-label="Navigation" hidden></nav>
+  <section id="profile-panel" aria-label="Account and settings" hidden></section>
+</header>
+</template>
+<template id="wi3-intro">
+<section class="wi3 threshold" aria-labelledby="intent">
+  <picture class="architecture"><img alt="" fetchpriority="high"></picture>
+  <canvas class="shafts" aria-hidden="true"></canvas>
+  <div class="opening-logo">WHAT IF<span>?</span></div>
+  <h1 id="intent">What brings you here?</h1>
+  <nav aria-label="Choose your intention" class="arches">
+    <button data-intent="decision"><span class="hit"></span><span class="plaque">A real decision<small>Weigh the cost</small></span></button>
+    <button data-intent="both"><span class="hit"></span><span class="plaque">Just exploring<small>See both worlds</small></span></button>
+    <button data-intent="fiction"><span class="hit"></span><span class="plaque">Another life<small>Enter a story</small></span></button>
+  </nav>
+  <button class="skip-intro">Skip intro</button>
+</section>
+</template>
+<template id="wi3-home">
+
+<section class="wi3 crossroads" data-intent="both">
+  <div class="panorama" aria-hidden="true"><picture class="dream"><img alt=""></picture>
+    <div class="cut"><picture class="real"><img alt=""></picture></div>
+    <svg class="seam" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none">
+      <defs><clipPath id="wi-cut" clipPathUnits="objectBoundingBox"><path/></clipPath></defs>
+      <path vector-effect="non-scaling-stroke" fill="none" stroke-width="12" />
+      <path vector-effect="non-scaling-stroke" fill="none" stroke-width="1.5" />
+    </svg></div>
+  <header class="promise"><h1>What if you chose differently?</h1><p>Explore the cost of a real decision or live a story shaped by your choices.</p></header>
+  <div class="destinations">
+    <article data-side="decision"><h2>Time Machine</h2><p>Test a real choice against possible outcomes.</p><div class="actions"><a class="action" href="#/world1">Explore decisions</a><button data-try="tm">Try 45s</button></div></article>
+    <article data-side="fiction"><h2>Dream Life</h2><p>Choose a character and shape a fictional life.</p><div class="actions"><a class="action" href="#/dreamlife">Explore stories</a><button data-try="dl">Try 45s</button></div></article>
+  </div>
+  <aside class="resume" aria-label="Continue"><a>Resume</a><button>All saves</button></aside>
+</section>
+</template>
+<template id="wi3-trial">
+<dialog class="wi3 guide trial" aria-labelledby="trial-title">
+  <header><h2 id="trial-title">Try Time Machine</h2><span>Practice</span><button>Skip</button></header>
+  <ol class="progress" aria-label="Practice steps"></ol>
+  <section class="mini-stage"><picture></picture><div class="performers"></div><div class="trial-content"></div></section>
+  <output aria-live="polite"></output>
+  <footer><button>Back</button><button>Replay tutorial</button><button class="action">Next</button></footer>
+</dialog>
+</template>
