@@ -1,28 +1,5 @@
 // A single key per row keeps the four readings aligned and auditable.
 const rows=String.raw`
-w_title A Doubtful Witness|存疑的证词|Saksi yang Meragukan|Lời chứng đáng ngờ
-w_voice “Ask the clerk. He sold five tickets.” Her father never said how many people got on the boat.|“不信就问账房，只卖了五张客票。”父亲没说那晚到底上了几个人。|“Tanya saja juru tulis. Cuma lima tiket yang terjual.” Ayahnya tak pernah bilang berapa orang yang naik perahu.|“Cứ hỏi người ghi sổ. Chỉ bán có năm vé.” Cha cô không hề nói đã có bao nhiêu người xuống đò.
-w_open Unfold both records. Look for the sixth payment.|展开两份旧档，查第六笔钱。|Buka kedua berkas. Cari pembayaran keenam.|Mở cả hai tờ. Tìm khoản tiền thứ sáu.
-w_one Check the other record.|再查另一份。|Periksa berkas satunya.|Xem tờ còn lại.
-w_paper Evening paper|晚报剪报|Koran sore|Báo chiều
-w_book Crossing register|渡口账簿|Buku penyeberangan|Sổ bến đò
-w_line Five passengers made it ashore. The Shens denied there was a sixth passenger.|五客生还。沈家坚称并无第六名乘客。|Lima penumpang mencapai tepi. Keluarga Shen menyangkal ada penumpang keenam.|Năm hành khách lên được bờ. Nhà họ Thẩm phủ nhận có khách thứ sáu.
-w_sum Five fares of two copper coins each. On the sixth line, six coins left the till.|五名客人各交二文。第六笔，从钱箱支出六文。|Lima ongkos, masing-masing dua keping. Pada baris keenam, enam keping keluar dari laci.|Năm tiền vé, mỗi vé hai đồng. Dòng thứ sáu ghi sáu đồng lấy ra khỏi ngăn kéo.
-w_count Where do the six coins belong? Choose a tray.|这六文钱该落在哪一盘？|Enam keping itu milik siapa? Pilih wadahnya.|Sáu đồng ấy thuộc về ai? Chọn một khay.
-w_fare Fare box|收进客钱|Laci ongkos|Ngăn tiền vé
-w_pay Boat crew’s wages|付给船工|Upah awak perahu|Tiền công lái đò
-w_wrong The till would hold sixteen coins. The clerk counted four. Who took the other six?|这样钱箱里该有十六文。账房只数出四文。那六文给了谁？|Seharusnya ada enam belas keping di laci. Juru tulis menghitung empat. Siapa yang menerima enam keping tadi?|Trong ngăn phải có mười sáu đồng. Người ghi sổ chỉ đếm được bốn. Ai đã nhận sáu đồng kia?
-w_retry The ink runs down the wrong column. Move the coins again.|墨迹在错栏中洇开。再挪一次。|Tinta merembes di kolom yang salah. Pindahkan kepingnya lagi.|Mực nhòe sang cột sai. Hãy chuyển tiền lần nữa.
-w_paid Ten coins came in. Six went out. The sixth slip was a pay receipt. Her father signed for her.|收十文，付六文。第六张是领工钱的凭单。代领人正是她父亲。|Sepuluh keping masuk. Enam keluar. Sobekan keenam itu tanda terima upah. Ayahnya menandatangani atas namanya.|Thu mười đồng. Chi sáu đồng. Mảnh giấy thứ sáu là biên nhận tiền công. Cha cô đã ký nhận thay.
-w_stamp The red seal reads “Received on her behalf.”|红印浮出四字：沈氏代收。|Cap merah itu berbunyi “Diterima atas namanya.”|Dấu son hiện rõ bốn chữ “Họ Thẩm nhận thay”.
-w_echo The badge fits the sixth line. Father could swear there were only five passengers. He had counted his daughter as crew.|工牌正合第六栏。父亲敢说只有五名乘客，因为女儿在船工那一栏。|Lencana itu pas di baris keenam. Ayah berani bersumpah penumpangnya cuma lima. Putrinya ia hitung sebagai awak.|Tấm thẻ vừa khít dòng thứ sáu. Cha dám thề chỉ có năm hành khách vì con gái ông ở cột người lái đò.
-w_rethink I made the same mistake as the paper. I counted tickets. Her badge belongs with the wages.|我跟报纸犯了同一个错，只数客票。她的工牌该对着那笔工钱。|Aku salah hitung seperti koran itu. Aku cuma menghitung tiket. Lencananya cocok dengan catatan upah.|Tôi đã nhầm như tờ báo. Tôi chỉ đếm vé. Tấm thẻ của chị khớp với sổ lương.
-w_contract Her father took her wages. They took the seal from her badge. Neither asked her.|父亲代领了工钱，他们又盗用了工牌印。没人问过她。|Ayah mengambil upahnya. Mereka mencuri cap dari lencananya. Tak ada yang bertanya padanya.|Cha lấy tiền công của chị. Họ lấy con dấu trên thẻ. Chẳng ai hỏi ý chị.
-w_note Five paid to cross. The sixth worked the crossing. Her father received her wages.|五人付钱渡河。第六个人撑船，父亲代领了她的工钱。|Lima orang membayar untuk menyeberang. Orang keenam mengemudikan perahu. Ayahnya menerima upahnya.|Năm người trả tiền qua đò. Người thứ sáu lái đò. Cha chị lĩnh tiền công thay.
-w_put Set aside|暂时收起|Simpan dulu|Cất lại
-w_fold Unfold|展开|Buka|Mở
-w_case Witness statement|证词|Kesaksian|Lời khai
-w_anchor The sixth slip|第六张凭单|Sobekan keenam|Mảnh thứ sáu
 loadFailed Could not open the ferry house. Please try again.|渡口加载失败，请重试。|Rumah penyeberangan gagal dimuat. Coba lagi.|Không thể tải nhà đò. Vui lòng thử lại.
 go1 Use the key on the workshop door across the corridor.|用钥匙打开走廊对面的作坊门。|Masuk ke bengkel di seberang lorong.|Qua hành lang, mở cửa xưởng bằng chìa khóa.
 go2 Cross the dye store to the open veranda.|穿过香料房，进回廊。|Lewati gudang pewarna ke serambi.|Băng qua kho thuốc nhuộm ra hiên.
@@ -54,41 +31,7 @@ alley Back alley|后巷|Gang belakang|Ngõ sau
 sluice Sluice house|闸房|Rumah pintu air|Nhà cống
 quay River gate|水门|Gerbang sungai|Cửa sông
 jetty Ferry landing|渡埠|Dermaga|Bến đò
-controls WASD Walk · Mouse or arrow keys Look · Shift Run · E Use or hide · Left mouse Focus or inspect · M Expand map · I Toggle directions · Esc Pause|WASD 行走 · 鼠标或方向键 环顾 · Shift 跑 · E 交互或躲藏 · 鼠标左键 聚光或查验 · M 展开地图 · I 开关方向指引 · Esc 暂停|WASD Jalan · Mouse atau tombol panah Lihat sekeliling · Shift Lari · E Pakai atau sembunyi · Klik kiri Fokus atau periksa · M Besarkan peta · I Tampilkan atau sembunyikan arah · Esc Jeda|WASD Đi · Chuột hoặc phím mũi tên Nhìn xung quanh · Shift Chạy · E Dùng hoặc trốn · Chuột trái Soi hoặc xem · M Mở rộng bản đồ · I Bật hoặc tắt chỉ đường · Esc Tạm dừng
-chartExpand Open map|打开地图|Buka peta|Mở bản đồ
-chartBack Back|返回|Kembali|Quay lại
-chartOff Directions off|指引已关|Arah nonaktif|Đã tắt chỉ đường
-chartDoor Next door|下一道门|Pintu berikutnya|Cửa tiếp theo
-chartArrived Arrived|已到达|Sudah tiba|Đã đến
-chartBlocked No open route|暂无通路|Jalur tertutup|Không có lối mở
-chartPin Task|任务|Tugas|Việc
-chartOpen Open|开|Buka|Mở
-chartShut Shut|关|Tutup|Đóng
-chartIndex Log|手记|Catatan|Nhật ký
-chartMap Map|地图|Peta|Bản đồ
-chartGuide Directions|方向|Arah|Chỉ đường
-chartReady Press [E] to interact.|按 [E] 交互。|Tekan [E] untuk berinteraksi.|Nhấn [E] để tương tác.
-chartHere Here|所在位置|Posisimu|Bạn ở đây
-chartDestination Destination|目的地|Tujuan|Nơi đến
-chartCurrentTask Current objective|当前目标|Tugas sekarang|Mục tiêu hiện tại
-chartRooms Rooms on this map|地图房间|Ruangan di peta|Các phòng trên bản đồ
-chartLocal Nearby rooms|附近区域|Area sekitar|Khu vực gần
-chartAll All open areas|全部可达区域|Semua area terbuka|Tất cả khu vực đã mở
-chartApproach Follow the marker|跟随标记|Ikuti penanda|Đi theo dấu chỉ
-chartVia Via|经由|Lewat|Qua
-chartChoiceTitle Choose a destination|选择目的地|Pilih tujuan|Chọn điểm đến
-chartJournal Watch notes|守夜手记|Catatan jaga|Nhật ký trực
-chartWalk Move|移动|Jalan|Đi
-chartLook Look with mouse or ↑ ↓ ← →|用鼠标或 ↑ ↓ ← → 环顾|Lihat dengan mouse atau ↑ ↓ ← →|Dùng chuột hoặc ↑ ↓ ← → để nhìn
-chartInteract Interact|交互|Interaksi|Tương tác
-chartAim Move closer and aim until [E] appears.|靠近物件，对准它，直到出现 [E]。|Dekati dan bidik objek sampai [E] muncul.|Đến gần, nhắm vào vật cho đến khi thấy [E].
-chartNearby You're in the right room. Look for the interaction prompt.|已到正确房间，寻找交互提示。|Kamu sudah di ruangan yang tepat. Cari tanda interaksi.|Bạn đã đến đúng phòng. Hãy tìm dấu tương tác.
-chartForward Straight ahead|向前|Lurus|Đi thẳng
-chartTurnLeft Turn left|向左转|Belok kiri|Rẽ trái
-chartTurnRight Turn right|向右转|Belok kanan|Rẽ phải
-chartTurnBack Turn around|向后转|Balik badan|Quay lại
-chartChoice Choose your course.|去留由你决定。|Pilih jalanmu.|Hãy chọn lối đi.
-chartNoRoute Check the open doorways on the map.|查看地图上已开的门。|Lihat pintu terbuka di peta.|Xem các cửa đã mở trên bản đồ.
+controls WASD Walk · Shift Run · E Use or hide · Left mouse Focus or inspect · Esc Pause|WASD 行走 · Shift 跑 · E 交互或躲藏 · 鼠标左键 聚光或查验 · Esc 暂停|WASD Jalan · Shift Lari · E Pakai atau sembunyi · Klik kiri Fokus atau periksa · Esc Jeda|WASD Đi · Shift Chạy · E Dùng hoặc trốn · Chuột trái Soi hoặc xem · Esc Tạm dừng
 escape Pause|暂停|Jeda|Tạm dừng
 skip Skip|跳过|Lewati|Bỏ qua
 sound Enable sound|开启声音|Nyalakan suara|Bật âm thanh
@@ -288,7 +231,7 @@ p_touch Press and move the pointer.|按住并移动鼠标。|Tahan dan geser kur
 shift The other five bowls are bleeding.|另外五只碗在渗血。|Lima mangkuk lainnya berdarah.|Năm chiếc bát kia đang rỉ máu.
 locked Close the register before leaving the desk.|离开前请合上渡簿。|Tutup buku sebelum meninggalkan meja.|Đóng sổ trước khi rời bàn.
 a_breath Night instructions|夜班须知|Pesan jaga malam|Lời dặn ca đêm
-o_breath Enter the waiting room. Check the small table.|去候船室，查看小桌。|Masuk ke ruang tunggu. Periksa meja kecil.|Vào phòng chờ, xem chiếc bàn nhỏ.
+o_breath Check the small table in the waiting room behind you.|回身去候船室，查看小桌。|Balik badan. Periksa meja kecil di ruang tunggu.|Quay lại xem chiếc bàn nhỏ trong phòng chờ.
 d_breath If a worker comes through, turn their ticket over by the lamp. Match the stamps on the office drawers. Keep the wage book out of Father’s hands.|遇船工，取渡牌翻过来照灯，依印开票房钥柜。工钱册别让爹拿走。|Kalau awak datang, balik karcisnya di dekat lampu. Cocokkan cap dengan laci di loket. Jangan sampai buku upah jatuh ke tangan Ayah.|Khi có người lái đò, soi mặt sau thẻ dưới đèn. Đối chiếu dấu với ngăn kéo ở quầy vé. Đừng để cha lấy sổ công.
 a_heat The back of the ticket|渡牌背面|Balik karcis|Mặt sau tấm thẻ
 o_heat Warm the ticket at the long table across the benches.|到长凳对面的长桌上烘渡牌。|Hangatkan karcis di meja panjang seberang bangku.|Hơ thẻ ở bàn dài phía bên kia dãy ghế.
@@ -397,7 +340,7 @@ n_badge2 A knot hung from the loop. Beneath her portrait the ink has held, even 
 lensMiss Move the lens over the detail, then click.|移到相应的细节上，再按一下。|Arahkan kaca pembesar ke detailnya, lalu klik.|Đưa kính tới chi tiết cần tìm rồi nhấn.
 lensTrail Developed|已显影|Terungkap|Đã hiện hình
 lensNext Follow the reflection.|循着反光找。|Ikuti pantulan cahaya.|Nhìn theo ánh phản chiếu.
-o_ledgerCopy Hold the lantern on the seal on the waiting room shelf.|用灯照住候船室架上的封签。|Sorot segel di rak ruang tunggu dengan lentera.|Giữ đèn soi vào ấn trên kệ phòng chờ.
+o_ledgerCopy Warm the seal on the waiting room shelf.|照热候船厅架上的封签。|Hangatkan segel rak ruang tunggu.|Hơ ấn trên kệ phòng chờ.
 d_ledgerCopy Six workers crossed free. One of them paid on the way back.|六名船工免渡。回来时有一人付了钱。|Enam awak menyeberang gratis. Saat pulang, satu orang membayar.|Sáu người làm công đi đò miễn phí. Lúc về có một người trả tiền.
 o_nightdress Warm the seal over the bed in the loft.|照热阁楼床头的封签。|Hangatkan segel ranjang di loteng.|Hơ ấn trên giường gác.
 d_nightdress The night shift is in her handwriting. She signed for me.|夜班是她填的。她替我签了名。|Tulisan di jadwal jaga malam itu miliknya. Dia menggantikan aku.|Ca đêm do chính tay chị ghi. Chị đã ký thay tôi.

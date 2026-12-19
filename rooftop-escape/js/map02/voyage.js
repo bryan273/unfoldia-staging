@@ -3,7 +3,6 @@ import {clear,blocked,nearest,visible} from './navigation.js';
 import {fixtures,stations} from './set.js';
 import {watches,thresholds,movies,order,jobs,shown,progress,hiding,accessible,target,canReach,secretEnding} from './passages.js';
 import {haunted} from './hunt.js';
-import {weigh} from './testimony.js';
 import {durations} from './reel.js';
 
 const saveKey='nightfall.ferry.watch.six';
@@ -18,12 +17,6 @@ function readCheckpoint(){
     const restored={};
     for(const id of watches.slice(0,v.chapter-1).flat())restored[id]=true;
     for(const a of Object.keys(stations))if(a.startsWith('bolt')&&v.flags?.[a])restored[a]=true;
-    // Optional evidence survives a chapter checkpoint only if its source
-    // documents precede that chapter. Never infer a verdict from cleared jobs.
-    if(v.chapter>=4&&restored.wages&&v.flags?.witnessPaid===true){
-      restored.witnessPaid=true;
-      if(v.flags?.witnessMistake===true)restored.witnessMistake=true;
-    }
     return {chapter:v.chapter,flags:restored};
   }catch{}
 }
@@ -193,13 +186,6 @@ export function voyage(api){
       return;
     }
     if(s.movie||s.decision||s.lost||s.ending||s.boarded.includes(id)||s.down[id])return;
-    if(cmd==='weigh'){
-      if(s.reading[id]===key&&(key==='wages'||key==='badge')&&canReach(p,stations[key],s,2.445,.27)&&weigh(s,key,value)){
-        emit('weigh',stations[key],id,value);
-        s.grace[id]=Math.max(s.grace[id]||0,s.tick+51);
-      }
-      return;
-    }
     if(cmd==='close'&&s.reading[id]===key){
       if(!jobs[key]&&accessible(s,key))solved(id,key);
       delete s.reading[id];s.grace[id]=Math.max(s.grace[id]||0,s.tick+44);s.rev++;return;
