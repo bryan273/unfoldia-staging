@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://unfoldialab.com/sixth-passenger/play" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.__FORCE_MAP__ = 'jiangshi';
+{
+  const base = document.createElement('base');
+  const mount = location.pathname.replace(/play(?:\.html|\/(?:index\.html)?)?$/, '');
+  base.href = mount;
+  document.head.appendChild(base);
+  // Wait for the mount before starting relative requests, including speculative preloads.
+  const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.setAttribute('blocking', 'render');
+  sheet.href = 'css/style.css';
+  document.head.appendChild(sheet);
+  const archive=sheet.cloneNode();
+  archive.href='css/ferry.css?v=gulungan1';
+  document.head.appendChild(archive);
+  if (location.pathname !== mount + 'play') {
+    history.replaceState(history.state, '', mount + 'play' + location.search + location.hash);
+  }
+}
+</script>
+<title>The Sixth Passenger · Unfoldia Lab</title>
+<meta name="description" content="Chinese folklore 3D co-op survival horror at Shen Ferry, Western Hunan 1934. Play in your browser.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/vendor/three.module.js",
+    "three/addons/": "./js/vendor/addons/"
+  }
+}
+</script>
+<script>
+// Resolve the import map before preloading modules on either entry URL.
+{
+  const query = new URLSearchParams(location.search);
+  const preload = (href, kind='modulepreload') => {
+    const link=document.createElement('link');
+    link.rel=kind;link.href=href;
+    if(kind==='preload'){link.as='fetch';link.crossOrigin='anonymous';}
+    document.head.appendChild(link);
+  };
+  for(const name of ['vendor/three.module','game','map-jiangshi','vendor/addons/utils/BufferGeometryUtils']){
+    preload('js/'+name+'.js'+(name==='game'?'?v=seowon2':name==='map-jiangshi'?'?v=gulungan1':''));
+  }
+  if(query.get('start')==='1'||(query.get('qa')==='1'&&query.get('menu')!=='1')){
+    for(const name of ['vendor/addons/loaders/GLTFLoader','map02/estate','map02/voyage','map02/words','map02/fittings','map02/atelier']){
+      preload('js/'+name+'.js'+(name==='map02/words'?'?v=gulungan1':''));
+    }
+    window.ferryOffice=fetch('assets/map02/office-v1.json',{priority:'high'})
+      .then(r=>r.ok?r.json():null).catch(()=>null);
+    for(const id of ['lantern','grip','abacus','latch','scales','drawerbank','cabinet_key','trunk','freight']){
+      preload('assets/map02/props/'+id+'.glb','preload');
+    }
+    for(const name of ['plan','set','listening','passages','display','reel','casebook','hunt','weather','timber',
+      'navigation','inundation','river-night','cast','votives','scroll','wayfinding','testimony'])preload('js/map02/'+name+'.js');
+  }
+}
+if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
+  Element.prototype.requestPointerLock = function() { return Promise.resolve(); };
+}
+</script>
+<style>
+#retryJoin{margin:12px auto}
+#lobby #btnStart:disabled{opacity:1;background:#181b20;color:#ffe6bf;cursor:default}
+@media(max-height:760px){
+  #lobby{padding-block:12px;gap:8px}
+  #lobby #lobbyList{padding:4px}
+  #lobby #lobbyCode{padding:8px;font-size:32px}
+}
+#btnPause{pointer-events:auto;cursor:pointer;border:1px solid #59534b;color:var(--bone);background:rgba(4,5,7,.72);font:600 12px monospace;padding:3px 9px}
+#btnPause:hover{border-color:var(--amber)}
+#pause .panel{width:min(640px,94vw);padding:24px clamp(14px,4vw,40px)}
+#pause #ctrlList{column-gap:28px}
+#pause #ctrlList div{display:flex;break-inside:avoid;line-height:1.55;padding:3px 0}
+#pause #ctrlList b{min-width:76px}
+@media(max-width:540px){#pause #ctrlList{columns:1}}
+#pause .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#pause .actions button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1 0 auto;margin:0;padding:11px 14px;font-size:14px;letter-spacing:1px}
+#pause kbd{font:700 15px monospace;color:var(--amber);background:#09090b;border:1px solid #584e40;border-radius:4px;padding:3px 6px}
+#btnQuit kbd{color:#ff8982;border-color:#653631}
+</style>
+<style>
+body[data-map="jiangshi"] #goals{width:min(820px,94vw);min-width:0;padding:20px;max-height:86vh}
+body[data-map="jiangshi"] #goals .q{font-size:14px;line-height:1.45;margin-bottom:12px}
+body[data-map="jiangshi"] #prompt .pr{white-space:normal;text-align:center;max-width:72vw}
+body[data-map="jiangshi"] #hintKey{max-width:44vw;color:#d2b792}
+body[data-map="jiangshi"] #breathWrap{top:33%}
+body[data-map="jiangshi"] #menuBg{background:linear-gradient(90deg,rgba(7,10,13,.88) 0%,rgba(7,10,13,.56) 52%,rgba(7,10,13,.22) 100%),url('assets/hero.webp') 70% center/cover no-repeat!important}
+</style>
+</head>
+<body>
+<script>
+{
+  // Warm the first reel independently of the engine. No later chapter is requested here.
+  const q=new URLSearchParams(location.search);
+  if(q.get('start')==='1'||(q.has('qa')&&q.get('menu')!=='1')){
+    document.documentElement.dataset.ferryBoot='1';
+  }
+  let restoring=false;
+  try{restoring=(!q.has('qa')||q.has('restore'))&&!!localStorage.getItem('nightfall.ferry.watch.six');}catch{}
+  if(document.documentElement.dataset.ferryBoot&&!restoring&&(!q.has('qa')||q.get('fast')!=='1')&&!navigator.connection?.saveData){
+    const v=document.createElement('video');
+    v.playsInline=true;
+    v.preload='auto';
+    v.disablePictureInPicture=true;
+    v.poster='assets/map02/film/opening.jpg';
+    const format=v.canPlayType('video/mp4; codecs="avc1.42E01E"')?'mp4':'webm';
+    const show=q.get('start')==='1'||q.get('qa')==='1'&&q.get('menu')!=='1';
+    v.src='assets/map02/film/opening.'+format;
+    window.ferryLead={v,format,first:0,skip:false};
+    if(show){
+      const intro=window.ferryLead;
+      v.id='ferryFirst';
+      v.style.cssText='display:block;position:fixed;inset:0;z-index:120;width:100%;height:100%;object-fit:contain;background:#090707';
+      document.body.append(v);
+      const painted=()=>{intro.first=performance.now()};
+      if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(painted);
+      else v.addEventListener('playing',painted,{once:true});
+      v.play().catch(()=>{if(v.isConnected){v.muted=true;v.play().catch(()=>{});}});
+      intro.skipEarly=e=>{
+        if(!e.repeat&&['KeyE','Space'].includes(e.code)){
+          e.preventDefault();intro.skip=true;v.pause();v.remove();
+        }
+      };
+      addEventListener('keydown',intro.skipEarly);
+      intro.timer=setTimeout(()=>{if(window.ferryLead===intro){v.remove();v.pause();}},16000);
+    }
+  }
+}
+</script>
+<canvas id="c"></canvas>
+<div id="err"></div>
+
+<!-- screen fx -->
+<div id="vig" class="layer"></div>
+<div id="dmg" class="layer"></div>
+<canvas id="grain" class="layer"></canvas>
+<div id="fade" class="layer"></div>
+
+<!-- HUD -->
+<div id="hud" class="layer">
+  <div id="awareness">
+    <div id="stealth"><svg width="19" height="14" viewBox="0 0 20 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7Q10 -5 19 7Q10 19 1 7Z"/><circle cx="10" cy="7" r="2.5"/><path class="slash" d="M3 1L17 13"/></svg><span id="stealthLabel"></span></div>
+    <div id="integrity" hidden><span id="integrityLabel"></span><div><div id="integrityFill"></div></div></div>
+  </div>
+  <div id="xh"></div>
+  <div id="wpText"></div>
+  <canvas id="ring" width="280" height="280"></canvas>
+  <div id="topL">
+    <div id="floorLbl">FLOOR 1 · ENTRANCE</div>
+    <div id="squad" style="display:none"></div>
+    <div id="missionTag"></div>
+    <div id="obj"></div>
+    <div id="helpBtn"></div>
+    <button id="btnPause" aria-label="Pause" aria-keyshortcuts="Escape">Ⅱ Esc</button>
+    <div id="missionWindow">
+      <span class="x" id="missionX">✕</span>
+      <div class="t" id="mwTag"></div>
+      <div class="m" id="mwTxt"></div>
+    </div>
+  </div>
+  <div id="hintKey"></div>
+  <div id="bars">
+    <div class="bar"><span class="ico" id="icoHp">HEALTH</span><div class="fill" id="hpFill"></div></div>
+    <div class="bar"><span class="ico" id="icoSt">STAMINA</span><div class="fill" id="stFill"></div></div>
+    <div class="bar"><span class="ico" id="icoBt">FLASHLIGHT</span><div class="fill" id="btFill"></div></div>
+  <div id="livesLbl"></div>
+  </div>
+  <div id="breathWrap" hidden><span id="breathLabel"></span><div id="breathFill"></div></div>
+  <div id="invRow">
+    <div class="slot off" id="slotCrowbar"><div class="n">☰</div><span id="slotCrowbarL">CROWBAR</span></div>
+    <div class="slot off" id="slotFlare"><div class="n">0</div><span id="slotFlareL">FLARE [G]</span></div>
+    <div class="slot off" id="slotMed"><div class="n">0</div><span id="slotMedL">MEDKIT [H]</span></div>
+    <div class="slot off" id="slotAmmo"><div class="n" id="ammoN">0</div><span id="slotAmmoL">9MM [2]</span></div>
+    <div class="slot off" id="slotCannon"><div class="n">0</div><span id="slotCannonL">[3] HUOCHONG</span></div>
+    <div class="slot off" id="slotCards"><div class="n" id="cardIcons"></div><span id="slotCardsL">KEYCARDS</span></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="objBanner"><h2 id="objBannerH">OBJECTIVE UPDATED</h2><p id="objBannerTxt"></p></div>
+  <div id="subtitle"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="promptBar" class="hidden"><div class="fill" id="promptFill"></div></div>
+  <div id="chat">
+    <div id="chatFeed"></div>
+    <input type="text" id="chatIn" maxlength="120" placeholder="say something… (Enter to send)">
+  </div>
+  <div id="downedOv"><div class="txt"><h2 style="color:#ff6b6b;letter-spacing:6px">YOU ARE DOWN</h2>
+    <p id="downedTxt">Crawling in blood… hold on.</p></div></div>
+  <div id="lockHint">🖱️ CLICK THE GAME TO CAPTURE THE MOUSE</div>
+</div>
+
+<!-- PHONE NOTICE (phones/tablets only) -->
+<div id="mobileBlock" hidden>
+  <div class="mb">
+    
+    <h2>Laptop or desktop needed</h2>
+    <p>The Sixth Passenger is played with a <b>keyboard and mouse</b>, so it can't be controlled on a phone or tablet.</p>
+    <p>Open this link on your computer:</p>
+    <code>unfoldialab.com/sixth-passenger/play</code>
+    <div class="mbBtns"><button type="button" id="mbCopy">Copy link</button><a href="./">See the game page</a></div>
+    <button type="button" id="mbAnyway">Try anyway</button>
+  </div>
+</div>
+<script>
+function isMobileDevice(){
+  const ua=navigator.userAgent||'';
+  // a desktop OS in the UA wins: touch-screen laptops are laptops
+  if(/Windows NT|CrOS|X11|Linux x86_64/i.test(ua)&&!/Android|Mobile/i.test(ua))return false;
+  if(/Macintosh/i.test(ua)&&navigator.maxTouchPoints<=1)return false;   // a real Mac; an iPad also says 'Macintosh' but has touch
+  if(/Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua))return true;
+  // no mouse, trackpad or stylus anywhere on the device (iPadOS reports itself as a Mac)
+  const fine=matchMedia('(any-pointer:fine)').matches||matchMedia('(any-hover:hover)').matches;
+  return !fine&&navigator.maxTouchPoints>1;
+}
+if(isMobileDevice()){
+  const b=document.getElementById('mobileBlock');b.hidden=false;
+  document.getElementById('mbAnyway').onclick=()=>{b.hidden=true;};
+  document.getElementById('mbCopy').onclick=async e=>{
+    const url=location.href;
+    try{await navigator.clipboard.writeText(url);e.target.textContent='Copied ✓';}catch(_){prompt('Copy this link:',url);}
+  };
+}
+</script>
+
+<!-- V2 ASSET PRELOADER -->
+<div id="v2Load" class="layer hidden">
+  <div class="v2lBox">
+    <div class="v2lKicker">SHEN FERRY · WESTERN HUNAN · 1934</div>
+    <div id="v2LoadTxt" role="status">LOADING 3D HORROR ASSETS...</div>
+    <div class="v2lBar"><div id="v2LoadFill"></div></div>
+  </div>
+</div>
+
+<!-- MAIN MENU -->
+<div id="menu" class="layer">
+  <div id="menuBg"></div>
+  <nav class="menuBar">
+    <a id="homeLink" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span id="homeText">Home</span></a>
+    <div class="langRow">
+      <span id="lblLang">Language</span>
+      <button class="btn small" id="langEn">English</button>
+      <button class="btn small" id="langZh">中文</button>
+      <button class="btn small" id="langVi">Tiếng Việt</button>
+      <button class="btn small" id="langId">Indonesia</button>
+    </div>
+  </nav>
+  <main class="menuBody">
+  <h1>THE SIXTH <span>PASSENGER</span></h1>
+  <div class="sub" id="menuSub">Xiangxi · Western Hunan · 1934 · 5 Chapters</div>
+  <div id="menuCard">
+    <div class="menuTabs">
+      <button class="btn small on" id="tabPlay">Play</button>
+      <button class="btn small" id="tabHow">How to play</button>
+    </div>
+    <div id="panePlay">
+      <div class="row"><label id="lblMode">Game mode</label>
+        <div class="modeRow" role="group" aria-labelledby="lblMode">
+          <button type="button" class="modeCard on" id="modeScary" aria-pressed="true">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <path d="M19 8C11 10 6 15 2 20c5 7 12 12 20 12m7-24c8 2 13 7 17 12-4 6-9 10-16 12M21 12a8 8 0 0 0 1 16m6-15a8 8 0 0 1-1 14"/>
+              <path d="m28 1-8 17 7 2-7 19 11-21-7-2z" fill="currentColor" stroke-width="1"/>
+            </svg><b id="modeTitleScary">NIGHTMARE</b><span id="modeDescScary">Dark halls · zombies · blood · jump scares · heartbeat</span></button>
+          <button type="button" class="modeCard" id="modeLite" aria-pressed="false">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <path d="M3 27h42M9 32h30M17 37h14M13 27a11 11 0 0 1 22 0M24 3v7M8 10l5 5m27-5-5 5M3 19l5 2m37-2-5 2"/>
+            </svg><b id="modeTitleLite">DAYLIGHT DRILL</b><span id="modeDescLite">Bright &amp; friendly · silly helper-bots · paint splats · zero scares</span></button>
+        </div>
+      </div>
+      <div class="row"><label for="nameIn" id="lblName">Your name</label><input type="text" id="nameIn" maxlength="16" placeholder="Survivor"></div>
+      <div class="row">
+        <button class="btn hidden" id="btnContinue">Continue Run</button>
+        <button class="btn" id="btnSolo">Solo Escape</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnHost">Host Co-op</button>
+        <button class="btn" id="btnJoin" aria-controls="joinRow" aria-expanded="false">Join Co-op</button>
+      </div>
+      <div class="row hidden" id="joinRow">
+        <input type="text" id="codeIn" maxlength="8" placeholder="ROOM CODE" style="text-transform:uppercase">
+        <button class="btn" id="btnConnect">Connect</button>
+      </div>
+      <div id="menuMsg" role="status"></div>
+    </div>
+    <div id="paneHow" class="hidden">
+      <div id="menuHow">
+        <b>Two modes:</b> <b>NIGHTMARE</b>: dark halls, zombies, blood, jump scares. <b>DAYLIGHT DRILL</b>: bright, friendly robots, paint splats, zero scares (great for kids or warm-ups). The host's choice applies to the whole co-op squad.<br>
+        <b>Goal:</b> climb from the entrance hall to the <b>rooftop</b> (6 floors) and board the rescue helicopter / drone.<br>
+        <b>Stairwell gates</b> are locked: find <span style="color:#ff8080">keycards</span>, restore <b>power</b>,
+        and pry <b>boarded doors</b> with the <b>crowbar</b>. Use CCTV for cameras and the evacuation record. Hold [Q] at the wall panel beside the Floor 2 security desk to raise the Floor 3 shutter.<br>
+        <b>Listen.</b> The ring around your crosshair lights up when enemies walk or run nearby (PUBG-style).<br>
+        <b>Look.</b> <span style="color:#ff8080">Bloodstains</span> (or paint splats!) around a door mean something inside. Flashlight [F] uses battery; grab batteries everywhere.<br>
+        <b>Flares [G]</b> pull enemies away. <b>Medkits [H]</b> heal. <b>Crouch [C]</b> to sneak. <b>Sprint [Shift]</b> is loud.<br>
+        <b>Co-op:</b> host a room and share the code for up to 4 survivors. Downed friends can be revived [hold E].<br>
+        Requires a keyboard + mouse. Click the game once to lock the mouse.
+      </div>
+    </div>
+  </div>
+  </main>
+  <div id="menuFooter">The Sixth Passenger by Unfoldia Lab · unfoldialab.com</div>
+</div>
+
+<!-- LOBBY -->
+<div id="lobby" class="layer">
+  <h2 style="letter-spacing:6px" id="lbTitle">SURVIVORS LOBBY</h2>
+  <div class="hint" id="lbHint1" style="margin-top:20px">SHARE THIS ROOM CODE WITH YOUR FRIENDS</div>
+  <button type="button" class="code" id="lobbyCode" title="Click to copy">----</button>
+  <div class="hint" id="lbHint2">click the code to copy · friends press “Join Co-op” and type it</div>
+  <div id="lobbyList"></div>
+  <div id="lbHostNote" class="hint" style="max-width:420px;color:#c9a227;line-height:1.6"></div>
+  <button class="btn" id="btnStart" disabled>Start (waiting…)</button>
+  <button class="btn small" id="btnLobbyLeave">Leave</button>
+</div>
+
+<div id="prologue" class="layer film">
+  <div id="introWrap" class="filmWrap">
+    <header><strong id="introTitle"></strong>
+      <button type="button" id="introSkip" aria-keyshortcuts="Space Escape">SKIP · Space / Esc</button>
+    </header>
+    <div class="filmScreen">
+      <video id="introVideo" playsinline preload="none" disablepictureinpicture></video>
+      <button type="button" id="introPlay" hidden>Play</button>
+    </div>
+    <div id="introDots" class="filmTrack" aria-hidden="true"></div>
+    <div id="introCap" class="filmCap" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- GOALS OVERLAY -->
+<div id="goals"><h3 id="goalsTitle">ESCAPE PLAN</h3><div id="goalsList"></div></div>
+
+<!-- PAUSE -->
+<div id="pause" class="layer">
+  <div class="panel">
+    <h2 id="pauseTitle">PAUSED</h2>
+    <div class="opt"><span id="optSensL">Mouse sensitivity</span><input type="range" id="sensR" min="20" max="200" value="100"></div>
+    <div class="opt"><span id="optVolL">Volume</span><input type="range" id="volR" min="0" max="100" value="80"></div>
+    <div class="opt"><span id="optFovL">Field of view</span><input type="range" id="fovR" min="60" max="95" value="72"></div>
+    <div id="ctrlList">
+      <div><b>WASD</b> move</div><div><b>Mouse</b> look</div><div><b>Shift</b> sprint (loud)</div>
+      <div><b>Space</b> jump</div><div><b>C</b> crouch (sneak)</div><div><b>E</b> use / talk · <b>Q</b> kick / hold</div>
+      <div><b>F</b> flashlight</div><div><b>G</b> throw flare</div><div><b>H</b> use medkit</div>
+      <div><b>LMB</b> attack / shove</div><div><b>V</b> 1st/3rd person</div><div><b>Q</b> ping marker</div>
+      <div><b>Tab</b> objectives</div><div><b>T</b> chat</div><div><b>Esc</b> pause</div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnResume" aria-keyshortcuts="E Escape"><kbd>[E]</kbd> Resume</button>
+      <button class="btn" id="btnQuit" aria-keyshortcuts="X"><kbd>[X]</kbd> Quit to menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- CCTV -->
+<div id="cctv" class="layer">
+  <div id="cctvTop">
+    <span id="ccPower"></span>
+    <button id="camPrev">◀</button>
+    <strong id="cctvLbl"></strong>
+    <button id="camNext">▶</button>
+    <button id="ccExit"></button>
+  </div>
+  <div id="cctvC">
+    <span id="ccLive"></span><time id="ccClock"></time>
+    <strong id="ccSignal"></strong>
+    <div id="ccChannels"></div>
+  </div>
+  <div id="cctvHint"></div>
+  <div id="cctvLog"><div class="t" id="cctvLogTxt"></div><div id="cctvLogNext"></div></div>
+</div>
+
+<!-- NOTE -->
+<div id="note" class="layer"><div class="paper"><h3 id="noteTitle"></h3><div id="noteBody"></div>
+  <div class="close" id="noteClose">[E] / [ESC] put it down</div></div></div>
+
+<!-- JI-EUN: THE CHOICE -->
+<div id="choice" class="layer">
+  <div class="box">
+    <div class="choiceHead">
+      <img id="choicePortrait" data-src="assets/opening.jpg" alt="Ji-eun">
+      <div>
+        <div id="choiceWarn">⚠ DECIDE NOW</div>
+        <div id="choiceQ"></div>
+      </div>
+    </div>
+    <div id="choiceBar"><div id="choiceFill"></div><span id="choiceTime">7s</span></div>
+    <div class="btns">
+      <button class="cbtn trust" id="choiceTrust"></button>
+      <button class="cbtn kill" id="choiceKill"></button>
+    </div>
+  </div>
+</div>
+<button id="giveMed">💉 GIVE JI-EUN A MEDKIT</button>
+
+<!-- CO-OP: voice, give, spectate -->
+<div id="voice"><button class="vbtn" id="vMic"></button><button class="vbtn" id="vSpk"></button><div id="vWho"></div></div>
+<div id="giveHint"></div>
+<div id="give"><div class="gbox"><div id="giveH"></div><div id="giveBtns"></div><button class="gclose" id="giveClose">[Esc] close</button></div></div>
+<div id="spectate"><div id="specH">YOU TURNED</div><div id="specWho"></div><div class="sbtns"><button id="specPrev"></button><button id="specNext"></button><button id="specQuit"></button></div></div>
+
+<!-- JI-EUN: THE SUSPICION (big when you find her, then a side panel that fills with clues) -->
+<div id="suspect">
+  <div id="susH">⚠ SUSPICIOUS SURVIVOR</div>
+  <div id="susWho"></div>
+  <div id="susVisual">
+    <img id="susClueImg" data-src="assets/workshop.jpg" alt="Clue visual">
+  </div>
+  <ul id="susClues"></ul>
+  <div class="susMeter"><span id="susMeterLbl">SUSPICION</span><div id="susBar"><div id="susFill"></div></div></div>
+  <div id="susTell"></div>
+</div>
+<!-- JI-EUN: THE TRUTH -->
+<div id="verdict"><div class="vbox"><div id="vdH"></div><div id="vdP"></div><div id="vdAmmo" role="status"></div><div id="vdCard"></div></div></div>
+
+<!-- THE ENDING -->
+<div id="cine"><div class="lb top"></div><div class="lb bot"></div><div id="lidT"></div><div id="lidB"></div><div id="cineFade"></div><div id="outbreak" role="status"><span id="outbreakTitle"></span> · <span id="outbreakNext"></span></div><div id="cineSkip"></div></div>
+
+<!-- CHAPTER FILMS -->
+<div id="chapter" class="layer film">
+  <div id="chWrap" class="filmWrap">
+    <header><strong id="chTitle"></strong>
+      <button type="button" id="chSkip" aria-keyshortcuts="Space Escape">SKIP · Space / Esc</button>
+    </header>
+    <div class="filmScreen">
+      <video id="chVideo" playsinline preload="none" disablepictureinpicture></video>
+      <button type="button" id="chPlay" hidden>Play</button>
+    </div>
+    <div id="chDots" class="filmTrack" aria-hidden="true"></div>
+    <div id="chCap" class="filmCap" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- DEATH -->
+<div id="death" class="layer">
+  <h1>YOU DIED</h1>
+  <p id="deathTxt">The building keeps your bones.</p>
+  <p id="respawnTxt" style="color:var(--amber)"></p>
+  <button class="btn hidden" id="btnRespawn">RESPAWN NOW</button>
+  <button class="btn hidden" id="btnDeathMenu">Quit to menu</button>
+</div>
+
+<!-- VICTORY -->
+<div id="victory" class="layer">
+  <figure id="vicArtWrap"><img id="vicArt" data-src="assets/opening.jpg" alt="Shen Ferry"></figure>
+  <div class="vicTrophy">🏆</div>
+  <h1 id="vicH">CONGRATULATIONS</h1>
+  <p id="vicP" style="color:#8fa8c8;letter-spacing:4px;margin-top:8px">SHEN FERRY CROSSING COMPLETE</p>
+  <div class="stats" id="vicStats"></div>
+  <button class="btn" id="btnVicMenu">Back to menu</button>
+</div>
+
+
+
+<script type="module">
+import './js/vox.js';
+import './js/i18n-extra.js';
+if(window.ferryLead?.v?.readyState<2&&!window.ferryLead.skip){
+  await new Promise(done=>{
+    const v=window.ferryLead.v;
+    const finish=()=>{v.removeEventListener('loadeddata',finish);clearTimeout(timer);done();};
+    const timer=setTimeout(finish,470);
+    v.addEventListener('loadeddata',finish,{once:true});
+  });
+}
+await import('./js/game.js?v=seowon2');
+import { editions, campaignsCopy } from './js/anthology.js';
+const TITLES = {
+  en: ['THE SIXTH <span>PASSENGER</span>', 'The Sixth Passenger · Unfoldia Lab', 'Xiangxi · Western Hunan · 1934 · 5 Chapters'],
+  zh: ['纸轿渡 · <span>第六位渡客</span>', '第六位渡客 · Unfoldia Lab', '湘西 · 沈家渡 · 1934 · 五章'],
+  id: ['THE SIXTH <span>PASSENGER</span>', 'The Sixth Passenger · Unfoldia Lab', 'Xiangxi · Hunan Barat · 1934 · 5 Bab'],
+  vi: ['THE SIXTH <span>PASSENGER</span>', 'The Sixth Passenger · Unfoldia Lab', 'Tương Tây · Tây Hồ Nam · 1934 · 5 Chương'],
+};
+const menu = document.querySelector('#menu');
+const subtitle = menu.querySelector('#menuSub');
+const footer = menu.querySelector('#menuFooter');
+function refreshMenu(){
+  const lang = TITLES[document.documentElement.lang] ? document.documentElement.lang : 'en';
+  const t = editions[lang], c = campaignsCopy[lang];
+  const [h1, docTitle, sub] = TITLES[lang];
+  document.body.dataset.map = 'jiangshi';
+  document.title = docTitle;
+  menu.querySelector('h1').innerHTML = h1;
+  if(subtitle.textContent !== sub) subtitle.textContent = sub;
+  const credit = 'The Sixth Passenger by Unfoldia Lab · unfoldialab.com';
+  if(footer.textContent !== credit) footer.textContent = credit;
+  const lc = document.querySelector('#lobbyCode');
+  if(lc) lc.dataset.success = t[19];
+  const tr = window.__game?.T;
+  if(tr){
+    menu.querySelector('#menuHow').innerHTML = c[7] + '<br>' + tr('ming_controls');
+    menu.querySelector('#modeTitleScary').textContent = t[20];
+    menu.querySelector('#modeTitleLite').textContent = t[22];
+    menu.querySelector('#modeDescScary').textContent = t[21];
+    menu.querySelector('#modeDescLite').textContent = t[23];
+    const controls = document.querySelector('#ctrlList');
+    controls.classList.add('ferryKeys');
+    controls.textContent = tr('ming_controls');
+  }
+}
+const labels = new MutationObserver(refreshMenu);
+for(const node of [subtitle, footer]) labels.observe(node, {childList: true});
+labels.observe(document.documentElement, {attributeFilter: ['lang']});
+refreshMenu();
+</script>
+</body>
+</html>

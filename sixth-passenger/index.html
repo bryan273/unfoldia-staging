@@ -5,6 +5,13 @@
   <link rel="canonical" href="https://unfoldialab.com/sixth-passenger/" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+  if (/^\/sixth-passenger(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
+    var base = document.createElement('base');
+    base.href = '/sixth-passenger/';
+    document.head.appendChild(base);
+  }
+  </script>
   <title>The Sixth Passenger · Unfoldia Lab</title>
   <meta name="description" content="Chinese folklore 3D co-op survival horror at Shen Ferry, Western Hunan 1934. Five travelers, six bowls, your name on the sixth. Play in your browser." />
   <meta property="og:title" content="The Sixth Passenger · Unfoldia Lab" />
@@ -472,7 +479,7 @@
       <button type="button" data-lang="id">ID</button>
       <button type="button" data-lang="vi">VI</button>
     </div>
-    <a class="nav-cta" href="/rooftop-escape/play.html?map=jiangshi" data-i18n="navPlay">Play Now</a>
+    <a class="nav-cta play-link" href="./play" data-i18n="navPlay">Play Now</a>
   </header>
 
   <section id="top" class="hero">
@@ -489,7 +496,7 @@
         <button type="button" class="btn-copy-pc" id="btn-copy-pc" data-i18n="copyPc">Copy Link for PC</button>
       </div>
       <div class="cta-row">
-        <a class="btn-primary" href="/rooftop-escape/play.html?map=jiangshi" data-i18n="ctaPlay">Play The Sixth Passenger &rarr;</a>
+        <a class="btn-primary play-link" href="./play" data-i18n="ctaPlay">Play The Sixth Passenger &rarr;</a>
         <a class="btn-secondary" href="https://unfoldialab.com/works" data-i18n="ctaWorks">Back to Unfoldia Lab</a>
       </div>
       <div class="meta-strip">
@@ -575,9 +582,9 @@
       <div class="callout">
         <div>
           <h2 data-i18n="calloutTitle">Ready to cross Shen Ferry?</h2>
-          <p data-i18n="calloutBody">Launch directly into Map 02 in your desktop browser. Keyboard and mouse required. Zero download, zero sign-up.</p>
+          <p data-i18n="calloutBody">Launch directly in your desktop browser. Keyboard and mouse required. Zero download, zero sign-up.</p>
         </div>
-        <a class="btn-primary" href="/rooftop-escape/play.html?map=jiangshi" data-i18n="ctaPlay">Play The Sixth Passenger &rarr;</a>
+        <a class="btn-primary play-link" href="./play" data-i18n="ctaPlay">Play The Sixth Passenger &rarr;</a>
       </div>
     </section>
   </main>
@@ -585,8 +592,7 @@
   <footer>
     <div>The Sixth Passenger by Unfoldia Lab · <a href="https://unfoldialab.com">unfoldialab.com</a> · &copy; 2026 Unfoldia Lab</div>
     <div class="footer-links">
-      <a href="/rooftop-escape/play.html?map=jiangshi" data-i18n="footerPlay">Launch Map 02</a>
-      <a href="/rooftop-escape/" data-i18n="footerRooftop">Rooftop Escape (Map 01)</a>
+      <a class="play-link" href="./play" data-i18n="footerPlay">Play Now</a>
       <a href="https://unfoldialab.com/works" data-i18n="footerWorks">All Unfoldia Lab Works</a>
     </div>
   </footer>
@@ -632,9 +638,8 @@
         s4Title: "The Paper Witnesses",
         s4Sub: "When the lantern turns away, the paper figures move. Watch the shadows before opening the inner door.",
         calloutTitle: "Ready to cross Shen Ferry?",
-        calloutBody: "Launch directly into Map 02 in your desktop browser. Keyboard and mouse required. Zero download, zero sign-up.",
-        footerPlay: "Launch Map 02",
-        footerRooftop: "Rooftop Escape (Map 01)",
+        calloutBody: "Launch directly in your desktop browser. Keyboard and mouse required. Zero download, zero sign-up.",
+        footerPlay: "Play Now",
         footerWorks: "All Unfoldia Lab Works"
       },
       zh: {
@@ -676,9 +681,8 @@
         s4Title: "暗处纸人",
         s4Sub: "灯光移开之时，纸人便会挪步。推开内门前务必留意身后阴影。",
         calloutTitle: "准备好登上沈家渡了吗？",
-        calloutBody: "在桌面浏览器中直接进入第二章《第六位渡客》。需使用键盘与鼠标，免下载免注册。",
-        footerPlay: "直接进入第二章",
-        footerRooftop: "天台逃生 (第一章)",
+        calloutBody: "在桌面浏览器中直接畅玩《第六位渡客》。需使用键盘与鼠标，免下载免注册。",
+        footerPlay: "立即游玩",
         footerWorks: "查看 Unfoldia Lab 全部作品"
       },
       id: {
@@ -720,9 +724,8 @@
         s4Title: "Saksi Kertas",
         s4Sub: "Begitu lentera berpaling, sosok kertas bergerak. Awasi bayangan sebelum membuka pintu dalam.",
         calloutTitle: "Siap menyeberangi Dermaga Shen?",
-        calloutBody: "Masuk langsung ke Map 02 di browser desktop. Membutuhkan keyboard dan mouse. Tanpa unduh, tanpa daftar.",
-        footerPlay: "Buka Map 02",
-        footerRooftop: "Rooftop Escape (Map 01)",
+        calloutBody: "Main langsung di browser desktop. Membutuhkan keyboard dan mouse. Tanpa unduh, tanpa daftar.",
+        footerPlay: "Main Sekarang",
         footerWorks: "Semua Karya Unfoldia Lab"
       },
       vi: {
@@ -764,13 +767,17 @@
         s4Title: "Những Nhân Chứng Giấy",
         s4Sub: "Khi ánh đèn rời đi, hình nhân giấy sẽ bước tới. Hãy canh chừng bóng tối trước khi mở cửa trong.",
         calloutTitle: "Sẵn sàng vượt bến đò họ Thẩm?",
-        calloutBody: "Vào thẳng Bản đồ 02 trên trình duyệt máy tính. Cần bàn phím và chuột. Không cần tải hay đăng ký.",
-        footerPlay: "Mở Bản Đồ 02",
-        footerRooftop: "Rooftop Escape (Bản Đồ 01)",
+        calloutBody: "Chơi trực tiếp trên trình duyệt máy tính. Cần bàn phím và chuột. Không cần tải hay đăng ký.",
+        footerPlay: "Chơi Ngay",
         footerWorks: "Tất cả sản phẩm Unfoldia Lab"
       }
     };
 
+
+    const q = new URLSearchParams(location.search);
+    if (q.get("qa") === "1") {
+      document.querySelectorAll(".play-link").forEach((a) => a.setAttribute("href", "./play?qa=1&menu=1"));
+    }
     function applyLang(lang) {
       const code = Object.prototype.hasOwnProperty.call(COPY, lang) ? lang : "en";
       document.documentElement.lang = code;

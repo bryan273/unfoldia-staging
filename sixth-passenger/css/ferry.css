@@ -1,0 +1,300 @@
+#ferryStudy{position:fixed;inset:0;z-index:24;background:radial-gradient(ellipse at 32% 31%,#2c21179c,#0c090af7 85%);backdrop-filter:blur(5px);color:#eedfca;display:grid;place-items:center;cursor:auto;user-select:none;font-family:Georgia,KaiTi,"Noto Serif SC",serif}
+#ferryStudy[hidden],#ferryStudy [hidden]{display:none!important}
+#ferryStudy *{box-sizing:border-box}
+#ferryStudy:lang(vi){font-family:"Segoe UI",Arial,sans-serif}
+#ferryStudy article{display:grid;grid-template-columns:min(59vw,102vh) min(27vw,45vh);gap:min(5vw,8vh);align-items:center;animation:studyEntry .34s ease-out both}
+@keyframes studyEntry{from{transform:translateY(2%);opacity:.3}}
+#ferryStudy figure{aspect-ratio:4/3;margin:0;position:relative;background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(4px 15px 16px #020100c9);transform:rotate(-.6deg);touch-action:none;isolation:isolate}
+#ferryStudy aside{text-align:left}
+#ferryStudy h2{margin:.42em 0 .61em;line-height:1.08;font-size:clamp(24px,2.86vw,50px);font-weight:500;text-wrap:balance}
+#ferryStudy header{display:flex;gap:15px;font:600 clamp(11px,1vw,17px)/1.44 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.135em;color:#d2ad7c}
+#ferryStudy p{font-size:clamp(16px,1.45vw,28px);line-height:1.55;margin:1em 0;color:#e4d7c4}
+#ferryStudy output{display:block;min-height:2.4em;color:#dfb879;font:500 clamp(14px,1.19vw,21px)/1.51 system-ui,sans-serif;white-space:pre-line}
+#ferryStudy button{cursor:pointer;color:inherit;font:inherit;line-height:1.3;margin:0;box-shadow:none;padding:0;border-radius:0;background:none;border:none;letter-spacing:normal;min-width:0;min-height:0;text-transform:none;touch-action:none}
+#ferryStudy button:is(:focus-visible,:hover){filter:brightness(1.19)}
+#ferryStudy footer{display:flex;gap:1em;flex-wrap:wrap;align-items:center;border-top:1px solid #bf9a644e;padding-top:1.4em;margin-top:1.31em;font:500 clamp(13px,1.13vw,19px)/1.44 system-ui,sans-serif;color:#e6d9c3}
+#ferryStudy footer kbd{border:1px solid #c8a57879;font:inherit;display:inline-block;text-align:center;padding:.09em .5em;margin-right:9px;color:#ffe5b9}
+#ferryStudy footer .action{background:#632119;border:1px solid #a85647;padding:.47em .74em}
+#ferryStudy figure button{position:absolute}
+#ferryStudy .part{background-size:500% 100%;background-repeat:no-repeat;box-shadow:inset 2px 0 #73502b70,2px 0 3px #1e0d0a77;transition:transform .17s;top:0;width:19.96%;height:100%}
+#ferryStudy .part:hover{transform:translateY(-1%)}
+#ferryStudy .part.lifted{transform:translateY(-5%) rotate(1deg);z-index:4;outline:2px solid #efd196;filter:drop-shadow(7px 9px 7px #1b0b0b99)}
+#ferryStudy figure .hit{border-radius:44%;cursor:crosshair;opacity:0}
+#ferryStudy figure .hit:hover,#ferryStudy figure .hit:focus-visible{opacity:1;box-shadow:inset 0 0 29px #dfae614d}
+#ferryStudy .drop{position:absolute;width:2.5%;aspect-ratio:1;background:#0c0708;box-shadow:2px 4px 10px #130401,inset 4px 3px 2px #564537;border-radius:43% 46% 41% 44%;transform:translate(-50%,-50%);pointer-events:none}
+#ferryStudy .packet{border:1px solid #56301580;box-shadow:2px 3px 6px #12100bb3,inset 1px 1px #fff2d580;background:#d5b67c url('../assets/map02/surfaces/mulberry-color.webp') center/460px;color:#40200c;font-size:clamp(17px,1.64vw,32px);width:20%;height:12%;transform:translate(-50%,-50%) rotate(-3deg)}
+#ferryStudy .packet:nth-child(2n){transform:translate(-50%,-50%) rotate(4deg)}
+#ferryStudy .packet.done{opacity:.49;text-decoration:line-through;pointer-events:none}
+#ferryStudy .knots{top:67%;width:16%;height:12%;color:#ffe2ac;background:#701a10 url('../assets/map02/surfaces/cinnabar-color.webp') center/300px;border:1px solid #641e12;transform:rotate(4deg);font-size:clamp(17px,1.54vw,32px);box-shadow:1px 5px 9px #291709ae}
+#ferryStudy .knots.done{display:none}
+#ferryStudy figure .seam{left:10%;top:59%;width:36%;height:5.3%;border:2px dashed #19202e;background:#254362 url('../assets/map02/surfaces/indigo-color.webp') center/260px;box-shadow:1px 5px 8px #291709a1;transform:rotate(-9deg);cursor:grab}
+#ferryStudy figure .seam:active{cursor:grabbing}
+#ferryStudy .soot{position:absolute;background:#332217 url('../assets/map02/surfaces/elm-color.webp') center/360px;opacity:.917;mix-blend-mode:multiply;filter:blur(1px);pointer-events:none;transition:opacity .25s}
+#ferryStudy .rubbing{position:absolute;left:58%;top:54%;width:35%;padding:2%;font-family:KaiTi,SimSun,serif;background:#d6bd8c;box-shadow:1px 2px 5px #311e0c72;color:#211411;letter-spacing:.12em;font-size:clamp(21px,3.71vw,85px);text-align:center}
+#ferryStudy .inspect{position:absolute;transform:translate(-50%,-50%);border-radius:40%;cursor:pointer;transition:background-color .14s,filter .14s;touch-action:manipulation}
+#ferryStudy .inspect:is(:hover,:focus-visible){background:radial-gradient(ellipse,#ffca7340,transparent 76%);filter:none;backdrop-filter:brightness(1.19)}
+#ferryStudy[data-id=drawer] .inspect{border-radius:4%;cursor:grab}
+#ferryStudy .inspect.inked{cursor:auto;backdrop-filter:sepia(.77) brightness(.63)}
+#ferryStudy .inspect.inked::after{content:"";position:absolute;width:17%;aspect-ratio:1;left:41.5%;top:39%;border-radius:53% 47% 62% 32%;background:#811b11;box-shadow:inset 1px 2px 4px #451909,1px -1px 2px #ffd78666}
+#ferryStudy .inspect.rivet{width:12%;aspect-ratio:1;border-radius:50%}
+#ferryStudy .inspect.rivet.next{background:radial-gradient(circle,#fee6bd7d,#ffdc7738 24%,transparent 69%)}
+#ferryStudy[data-id=stele] .inspect.inked{backdrop-filter:none}
+#ferryStudy[data-id=stele] .inspect.inked::after{top:11%;width:30%;left:35%;background:#fff07a;box-shadow:0 0 3px #ff8e17,0 0 14px 5px #ff5510a8}
+#ferryStudy .cleared{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
+#ferryStudy .comparing>*{visibility:hidden}
+#ferryStudy .stamp{border:3px double #771e0a;color:#771e0a;pointer-events:none;font:600 clamp(19px,2.5vw,52px)/1.1 KaiTi,serif;position:absolute;right:6%;bottom:6%;transform:rotate(-8deg);padding:.07em .12em;letter-spacing:.05em;opacity:.86;mix-blend-mode:multiply}
+#ferryStudy .scar{position:absolute;bottom:0;left:0;width:100%;height:0%;box-shadow:0 -5px 19px #ff9028;background:linear-gradient(#ffbe58,#b4441d 1%,#27120e 6%,#0e0a09 80%);pointer-events:none}
+#ferryStudy #caseHint.fail{color:#ec9879}
+@media (max-aspect-ratio:6/5){
+ #ferryStudy article{grid-template-columns:min(88vw,63vh);gap:3vh}
+ #ferryStudy p{margin:.4em 0;line-height:1.33}
+ #ferryStudy footer{margin-top:.6em;padding-top:.7em}
+ #ferryStudy h2{margin:.2em 0}
+}
+#ferryHUD{position:fixed;inset:0;z-index:18;pointer-events:none;color:#fff1d5;text-shadow:0 2px 5px #000,0 0 10px #000;font:500 clamp(16px,1.4vw,29px)/1.4 Georgia,SimSun,serif;letter-spacing:.018em}
+#ferryHUD[hidden],#ferryHUD [hidden]{display:none!important}
+#ferryHUD:lang(vi){font-family:"Segoe UI",Arial,sans-serif;letter-spacing:normal}
+#ferryAim,#ferryCaption,#ferryPrompt{position:absolute;transform:translate(-50%,-50%);text-align:center;left:50%}
+#ferryAim{top:50%;width:4px;height:4px;background:#fce2b39e;box-shadow:0 0 4px #080302a3;border-radius:50%}
+#ferryAim.on{outline:1px solid #f5e9cbce;outline-offset:4px;background:#f8e1a7}
+#ferryPrompt{top:64%;font:500 clamp(15px,1.16vw,24px)/1.59 system-ui,sans-serif}
+#ferryPrompt:not(:empty),#ferryCaption:not(:empty){width:max-content;max-width:86%;padding:5px 31px;background:linear-gradient(90deg,transparent,#0d0a08bf 11% 89%,transparent)}
+#ferryCaption{top:88%;font-style:italic}
+#ferryShade,#ferryBreath{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#04030140 65%,#020000);transition:opacity .1s}
+#ferryShade.hurt,#ferryBreath{background:radial-gradient(ellipse at center,transparent 29%,#2104014f 47%,#490400)}
+#ferryShade.lost{background:#080000}
+/* The ferry log is local to Map 02. */
+@font-face{font-family:FerryBrush;src:url('../assets/map02/scroll/kalam400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:FerryBrush;src:url('../assets/map02/scroll/kalam700.ttf') format('truetype');font-weight:700;font-display:swap}
+#ferryHUD{
+  --hand:FerryBrush,KaiTi,"Kaiti SC",SimSun,serif;--rule:#61341666;--vermilion:#922414;--deep:#271e12;
+  --skin:linear-gradient(110deg,#efdda300,#fff9d92b 60%,#78400726),url('../assets/map02/scroll/paper.jpg') center/100% 100%,url('../assets/map02/surfaces/mulberry-color.webp') center/465px,#f5e7cc;
+  --mini:clamp(112px,13.1vw,176px);
+}
+#ferryHUD :is(section,#ferryChart,#ferryLesson) *{box-sizing:border-box}
+#ferryHUD :is(section,#ferryChart) button{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;cursor:pointer;
+  padding:0;margin:0;box-shadow:none;border:none;background:transparent;color:inherit;
+  font:600 14px/1.2 system-ui,sans-serif;letter-spacing:0;text-transform:none;border-radius:3px;
+}
+#ferryHUD #ferryChart button:hover{background:#7b320e16}
+#ferryHUD :is(section,#ferryChart) button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#ferryHUD section{
+  position:absolute;top:max(4vh,env(safe-area-inset-top));left:3vw;width:max-content;
+  max-width:min(440px,calc(92vw - var(--mini) - 18px));font:400 20px/1.2 var(--hand);
+  color:#fff0c5;text-shadow:0 2px 3px #120700,0 0 6px #110300;letter-spacing:0;
+}
+#ferryHUD section:before{content:'';position:absolute;z-index:-1;inset:-5vh -7vw -6vh -4vw;background:radial-gradient(ellipse at 37% 37%,#100702e0 12%,#0e060487 53%,transparent 74%)}
+#ferryHUD header{margin:0 0 3px;padding:0;color:#ffcb87;font:inherit;letter-spacing:0;text-transform:none}
+#ferryHUD .logTitle{display:flex;gap:14px;align-items:center}
+#ferryHUD .logSeal{
+  display:inline-block;flex:none;writing-mode:vertical-rl;text-orientation:upright;
+  font:700 18px/1.1 KaiTi,SimSun,serif;padding:5px 3px;color:#ffe3b1;text-shadow:none;
+  transform:rotate(4deg);border:2px solid #902615;background:#902615;box-shadow:inset 0 0 0 1.5px #f8d29a;border-radius:2px;
+}
+#ferryHUD .logTitle .logSeal{transform:rotate(4deg)}
+#ferryTarget{display:block;font:700 clamp(27px,2.85vw,40px)/1.09 var(--hand)}
+#ferryObjective{margin-top:7px;font:400 clamp(17px,1.65vw,24px)/1.25 var(--hand);text-wrap:pretty}
+#ferryHUD section #ferryGuideToggle{
+  margin-top:9px;pointer-events:auto;color:#ffda8c;text-shadow:inherit;border-top:1px solid #ffdd9980;
+  padding:9px 0 3px;min-height:49px;gap:11px;text-align:left;font:700 clamp(19px,2vw,26px)/1.13 var(--hand);
+}
+#ferryGuideToggle[aria-pressed=true] .logOff{display:none}
+#ferryHUD .logCue{display:flex;align-items:center;gap:12px}
+#ferryHUD .logCue i{display:block;flex:none;width:1.2em;text-align:center;font:700 1.12em/1 system-ui,sans-serif}
+#ferryHUD .logCue i:before{content:'✓'}
+#ferryHUD .logCue.blocked i:before{content:'⊗'}
+#ferryHUD .logCue.choice i:before{content:'◇'}
+#ferryHUD .logCue.has-bearing i{height:1.25em;background:currentColor;clip-path:polygon(50% 0,99% 45%,90% 55%,57% 24%,57% 100%,43% 100%,43% 24%,10% 55%,1% 45%);transition:transform .16s linear}
+#ferryHUD .logCue.has-bearing i:before{content:''}
+@media(prefers-reduced-motion:reduce){#ferryHUD .logCue.has-bearing i{transition:none}}
+#ferryDirection small{display:block;text-transform:uppercase;font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.13em;color:#ffe3b3}
+#ferryHUD .logSR{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#ferryHUD .ferryGuideDistance{white-space:nowrap}
+#ferryHUD kbd{display:inline-block;min-width:20px;border:1px solid;border-bottom-width:2px;padding:1px 4px;border-radius:3px;font:600 12px/1.3 system-ui,sans-serif;text-align:center}
+#ferryLesson{
+  position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;display:flex;
+  align-items:center;justify-content:center;gap:5px 1.05em;flex-wrap:wrap;font:500 clamp(13px,1vw,20px)/1.5 system-ui,sans-serif;
+  padding:.6em 2em;color:#ffebc5;background:linear-gradient(90deg,transparent,#0d0907d9 11% 89%,transparent);
+}
+#ferryChart{
+  pointer-events:auto;position:absolute;right:3.4vw;top:max(4vh,env(safe-area-inset-top));width:var(--mini);
+  color:var(--deep);text-shadow:none;font:400 18px/1.28 var(--hand);letter-spacing:0;cursor:pointer;
+  transform:rotate(-2deg);box-shadow:2px 2px #785027,5px 4px #593619,6px 8px 9px #160803aa;
+}
+#ferryChart .logPaper{background:var(--skin);background-blend-mode:normal,multiply,soft-light,normal}
+#ferryChart:not(.expanded) .logPaper{padding:7px 8px 1px;border-inline:6px solid #734420}
+#ferryChart canvas{display:block;width:100%;height:calc(var(--mini)*.84);cursor:pointer}
+#ferryChart:not(.expanded) :is(.logRod,.logEntry,.logCue,.logRiver,.logLegend,.logBack),
+#ferryHUD #ferryChart:not(.expanded) :is(.logIndex,.logDirections),#ferryChart.expanded .logMiniLabel{display:none}
+#ferryHUD #ferryChart:not(.expanded) #ferryMapToggle{justify-content:space-between;width:100%;font:400 18px/1.2 var(--hand);border-top:1px solid var(--rule);min-height:32px}
+#ferryChart.expanded{
+  cursor:auto;transform:translate(-50%,-50%);inset:50% auto auto 50%;width:min(90vw,calc(145dvh),1160px);
+  height:min(82dvh,58vw,700px);box-shadow:0 0 0 150vmax #0e0503a8,0 14px 32px #130905c4;
+}
+#ferryChart.expanded .logPaper{
+  position:relative;display:grid;grid-template-columns:53% 45%;gap:2%;height:100%;padding:2.7% 5% 2% 4%;
+  background-color:#f4e9d1;isolation:isolate;
+  clip-path:polygon(0 .4%,7% .1%,13% .5%,21% .1%,26% .3%,27% .8%,28% .2%,46% 0,52% .4%,53% .85%,54% .25%,69% .4%,75% 0,80% .46%,95% .1%,100% .4%,100% 99.7%,86% 99.45%,70% 100%,64% 99.7%,54% 99.93%,53% 99.4%,46% 99.77%,30% 99.5%,19% 100%,9% 99.4%,8% 99%,7% 99.63%,0 99.8%);
+}
+#ferryChart.expanded .logPaper:before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(90deg,#382411b0,transparent 5%,#7b56250a 9%,transparent 13%,transparent 90%,#3b210c14 96%,#3b1b059e);border-block:8px double #70442190;
+}
+#ferryChart .logRod{position:absolute;inset:-.8% auto -.8% -1%;width:3.2%;background:linear-gradient(90deg,#2f1508,#775331 8%,#b0793d 22%,#c6a55f 29%,#76461e 42%,#461e0e 72%,#240e07);border-radius:3px;box-shadow:5px 1px 10px #1f0f05b0}
+#ferryChart .logRod.right{left:auto;right:-1%;transform:scaleX(-1)}
+#ferryChart .logRod:before,#ferryChart .logRod:after{position:absolute;content:"";inset:-2.8% -8% auto;height:7%;border-radius:4px;background:linear-gradient(90deg,#2d1507,#a2692c,#e6bf77 30%,#5d3816 57%,#32180a 82%,#ae7c4e);box-shadow:0 1px #2d160b,inset 0 -5px 3px #291204d6;border-block:3px double #45200b}
+#ferryChart .logRod:after{inset:auto -8% -2.8%;transform:scaleY(-1)}
+#ferryChart.expanded .chartViewport{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#ferryChart.expanded canvas{height:100%;min-height:0}
+#ferryChart .chartScope{display:flex;justify-content:center;gap:10px}
+#ferryHUD #ferryChart .chartScope button{font-size:13px;padding:0 6px;border-radius:0;border-bottom:2px solid transparent}
+#ferryHUD #ferryChart .chartScope button[aria-pressed=true]{color:var(--vermilion);border-color:currentColor}
+#ferryChart.expanded #ferryChartDetails{display:flex;flex-direction:column;min-height:0;gap:10px;padding:3% 0 2%}
+#ferryChart .logEntry{overflow:auto;min-height:0;padding-bottom:2px;scrollbar-width:thin}
+#ferryChart .logSeal{float:right;margin:0 5px 4px 11px;font-size:22px}
+#ferryChart .watchTitle{color:var(--vermilion);font-size:clamp(15px,1.5vw,21px)}
+#ferryChart h2{display:table;position:relative;font:700 clamp(28px,3.68vw,53px)/1.1 var(--hand);letter-spacing:-.025em;color:var(--deep);margin:10px 0 0}
+#ferryChart h2:after{content:'';position:absolute;left:0;bottom:0;width:92%;height:6px;background:var(--vermilion);clip-path:polygon(0 65%,34% 9%,69% 24%,100% 95%,62% 70%,4% 94%)}
+#ferryChart .chartTask{font-size:clamp(17px,1.98vw,29px);margin:5% 0 0;text-wrap:pretty}
+#ferryChart .chartOtherTasks{padding:0 0 0 1.2em;margin:6px 0;font-size:clamp(15px,1.5vw,20px)}
+#ferryChart .logCue{font-size:clamp(18px,2.1vw,30px);line-height:1.18;color:var(--vermilion);font-weight:700;flex:none}
+#ferryChart .logCue small{display:block;color:var(--deep);font-size:.75em;font-weight:400}
+#ferryChart .logRiver{flex:1;min-height:0;background:url('../assets/map02/scroll/river.webp') center/contain no-repeat;max-height:24vh;margin:auto 0}
+#ferryChart .logLegend,#ferryChart .logActions{display:flex;justify-content:space-between;align-items:center;gap:5px}
+#ferryChart .logLegend{border-block:1px solid var(--rule);padding:10px 0;font-size:clamp(14px,1.38vw,20px)}
+#ferryChart .logLegend>span{display:flex;align-items:center;gap:4px}
+#ferryChart .logLegend i{color:var(--vermilion);font:700 18px/1 system-ui,sans-serif}
+#ferryChart .logLegend span:first-child i{color:#014b50;transform:rotate(-90deg)}
+#ferryChart .logLegend span:nth-child(3) i{color:var(--deep)}
+#ferryChart .logLegend span:first-child{min-width:0;max-width:40%}
+#ferryChart .logBack:before{content:'\2190\00a0';font-size:18px}
+#ferryHUD #ferryChart .logActions button{min-height:44px}
+#ferryHUD #ferryChart .logDirections[aria-pressed=false]{text-decoration:line-through}
+#ferryChart #logPages{
+  position:absolute;inset:4% 4.6% 15% 54%;padding:1em;overflow:auto;overscroll-behavior:contain;
+  border-block:1px solid var(--rule);background:var(--skin);background-blend-mode:normal,multiply,soft-light,normal;
+  box-shadow:0 4px 14px #321b1055;font:500 15px/1.4 system-ui,sans-serif;
+}
+#ferryChart .chartRooms{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0;padding:0}
+#ferryHUD .chartRooms button{padding:4px;text-align:left;justify-content:flex-start;width:100%}
+#ferryChart .chartRooms span{color:var(--vermilion)}
+#ferryChart .chartRooms [data-here=true] button{color:#014b50}
+#ferryChart .chartRooms [data-target=true] button:after{content:'◈';color:var(--vermilion)}
+#ferryHUD #ferryChart .chartRooms button[aria-pressed=true],#ferryHUD #ferryChart .logIndex[aria-expanded=true]{background:#652c1622;text-decoration:underline}
+#ferryChart #logPages h3{font:700 20px/1.1 var(--hand);margin:.8em 0 .3em}
+#ferryChart #logPages p{margin:0}
+#ferryChart .logLinks{margin-top:8px;color:var(--vermilion)}
+@media(max-width:760px) and (orientation:portrait){
+  #ferryChart.expanded{width:min(92vw,530px);height:min(86dvh,900px)}
+  #ferryChart.expanded .logPaper{padding:6% 6% 2.5%;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto auto;gap:5px}
+  #ferryChart.expanded #ferryChartDetails{display:contents}
+  #ferryChart .logEntry{grid-row:1;max-height:29dvh}
+  #ferryChart.expanded .chartViewport{grid-row:2}
+  #ferryChart .logCue{grid-row:3;justify-content:center;font-size:18px}
+  #ferryChart .logCue small{display:inline;font-size:14px;margin-right:9px}
+  #ferryChart .logCue .cueText{text-wrap:balance}
+  #ferryChart .logCue .ferryGuideDetail{display:inline-block}
+  #ferryChart .logFoot{grid-row:4}
+  #ferryChart .logSeal{font-size:15px}
+  #ferryChart .watchTitle{font-size:14px}
+  #ferryChart h2{font-size:28px;margin:3px 0 0}
+  #ferryChart .chartTask{font-size:16px;margin:9px 0 0}
+  #ferryChart .logRiver{display:none}
+  #ferryChart .logLegend{padding:7px 0;font-size:14px}
+  #ferryHUD #ferryChart :is(.logActions,.chartScope) button{font-size:12px;gap:4px}
+  #ferryChart #logPages{inset:3% 5% 57px;padding:12px}
+}
+@media(max-width:650px),(max-height:510px){
+  #ferryHUD{--mini:104px}
+  #ferryChart:not(.expanded){right:4%;top:max(23px,env(safe-area-inset-top))}
+  #ferryHUD section{left:4.5%;top:max(23px,env(safe-area-inset-top));font-size:16px}
+  #ferryHUD section .logSeal{font-size:14px}
+  #ferryHUD .logTitle{gap:10px}
+  #ferryTarget{font-size:23px}
+  #ferryObjective{font-size:16px}
+  #ferryHUD section #ferryGuideToggle{font-size:17px;gap:6px}
+  #ferryDirection small{font-size:11px}
+  #ferryLesson{padding:.32em .7em}
+}
+@media(max-width:355px){
+  #ferryHUD{--mini:86px}
+  #ferryHUD #ferryChart .logActions button{font-size:11px;gap:3px}
+  #ferryChart .logBack:before{display:none}
+}
+@media(orientation:landscape) and (max-height:540px){
+  #ferryChart.expanded{height:88dvh;width:min(93vw,170dvh)}
+  #ferryChart .logRiver{display:none}
+  #ferryChart .logLegend{padding:4px 0;font-size:13px}
+  #ferryChart.expanded #ferryChartDetails{gap:5px;padding:0}
+  #ferryChart .logSeal{font-size:15px}
+  #ferryChart h2{font-size:23px;margin:2px 0 0}
+  #ferryChart .chartTask{font-size:16px;margin:6px 0 0}
+  #ferryHUD #ferryChart button{font-size:12px;gap:4px}
+  #ferryChart #logPages{bottom:19%}
+}
+#ferryContinue{position:fixed;inset:0;pointer-events:auto;display:grid;place-items:center;background:#100b09e3}
+#ferryContinue article{text-align:center}
+#ferryContinue h2{font-size:2.21em;font-weight:400}
+#ferryContinue button{padding:.74em 1em;background:#17100ace;color:#e8cc9e;border:1px solid #bf946b80;font:inherit;cursor:pointer;margin:.4em}
+#ferryContinue button:hover{border-color:#f5d4a9}
+body:has(#ferryHUD) :is(#vig,#grain,#lockHint,#hud){display:none!important}
+body:has(#ferryHUD) #c{cursor:none}
+
+
+html[data-ferry-boot] :is(#menu,#lobby){display:none!important}
+
+body[data-map=jiangshi] #btnContinue{display:none!important}
+body[data-map=jiangshi] #pause #ctrlList.ferryKeys{columns:1;line-height:1.85;max-width:32rem;text-align:left}
+body[data-map=jiangshi] #menuBg{background-position:73% center}
+body[data-map=jiangshi] #menuCard{background:linear-gradient(150deg,#170e0ef3,#090d12ed)}
+body[data-map=jiangshi] #campaignPicker button{background-position:74% 32%}
+
+/* Lens carrier over silver prints. Keep the same optical centre as the pointer. */
+#ferryStudy .loupe,#ferryStudy .graphite,#ferryStudy .witnessGlint{position:absolute;pointer-events:none;display:block;transform:translate(-50%,-50%)}
+#ferryStudy .loupe{width:26%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #332212,0 0 0 4px #96724b,0 0 0 6px #543e29,0 0 0 7px #281807,5px 12px 14px #3016009c;background:#372212;z-index:4}
+#ferryStudy .loupe[hidden]{display:none}
+#ferryStudy .loupe i{display:block;position:absolute;top:50%;left:50%;width:800%;aspect-ratio:4/3;background:50% 50%/100% 100% no-repeat;filter:contrast(1.08) saturate(.87);will-change:transform}
+#ferryStudy .loupe::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(147deg,#dff6fb38 6%,transparent 39%,#3915070d 72%,#f4cd8929);box-shadow:inset 0 -1px 2px #ffffce9e,inset 2px 7px 15px #231808a8,inset 0 0 11px #3720057a}
+#ferryStudy .graphite{border-radius:47% 52% 46% 57%;border:2px solid #7e1b0dcb;border-left-color:#7e1b0d77;mix-blend-mode:multiply;transform:translate(-50%,-50%) rotate(var(--lean))}
+#ferryStudy .graphite::after{content:"";position:absolute;inset:-3px 2px 2px -2px;border-radius:53%;border:1px solid #7e1b0d75;border-right-color:transparent}
+#ferryStudy .witnessGlint{background:radial-gradient(ellipse,#ffe4ac95,transparent 69%);mix-blend-mode:screen;animation:revealPaper 2s ease-in-out infinite alternate}
+@keyframes revealPaper{from{opacity:.12}to{opacity:.95}}
+
+
+/* Wages. The two archive prints remain legible while the player assigns the money. */
+#ferryStudy[data-witness] article{grid-template-columns:min(58vw,105vh) min(29vw,49vh);gap:4.5vw}
+#ferryStudy[data-witness] h2{font-size:clamp(23px,2.67vw,54px);letter-spacing:.018em}
+#ferryStudy[data-witness] p{font-size:clamp(15px,1.37vw,26px)}
+#ferryStudy[data-witness] figure{container-type:inline-size;transform:none}
+#ferryStudy .wDesk{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:73% 11% 16%;gap:0 4%;align-items:stretch}
+#ferryStudy .wDesk .wDoc{position:relative;width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;color:#392116;transform:rotate(-3deg);transition:transform .25s;
+  padding:2.3cqw 2.15cqw 1cqw;background:linear-gradient(104deg,#391d0a52,transparent 14%,transparent 92%,#542e1944),#d5bb8be6 url(../assets/map02/archive/ledger.webp) center 1% / 520% 4500%;box-shadow:1px 9px 24px #0b0505a8,inset 0 0 14px #6a260637}
+#ferryStudy .wDoc.book{transform:rotate(3deg) translateY(1.5cqw)}
+#ferryStudy .wDoc.opened{transform:rotate(-1deg);animation:openReceipt .39s both}
+#ferryStudy .wDoc.opened.book{transform:rotate(1deg)}
+#ferryStudy .wOriginal{height:31cqw;background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(.3cqw .45cqw .33cqw #3b251d55)}
+#ferryStudy .wDoc strong{font:700 2.54cqw/1.18 Georgia,KaiTi,serif;margin:1.3cqw .65cqw .56cqw;border-top:1px solid #72431eb0;padding-top:1.27cqw}
+#ferryStudy .wDoc span{margin:0 .65cqw;font:500 2.23cqw/1.28 "Segoe UI",sans-serif}
+#ferryStudy .wDoc small{margin:1.23cqw .65cqw;color:#722617;font:700 2.16cqw/1.3 system-ui,sans-serif;letter-spacing:.05em}
+#ferryStudy .wDoc:is(:hover,:focus-visible):not(.opened){transform:translateY(-1cqw) rotate(.4deg);outline:2px solid #f1c892}
+#ferryStudy .wDesk .wTray{position:relative;display:flex;gap:1.66cqw;align-items:center;justify-content:center;background:linear-gradient(#1c1210d9,#351f14);border:1px solid #c39664a3;box-shadow:inset 0 0 0 .62cqw #302017,inset 0 0 0 .8cqw #9c74496e,inset .3cqw 1.5cqw 2.1cqw #030100a1}
+#ferryStudy .wTray span{font:4.2cqw KaiTi,serif;color:#dba96d}
+#ferryStudy .wTray strong{font:500 2.36cqw/1.18 Georgia,"Segoe UI",serif;color:#fae9d1}
+#ferryStudy .wTray:enabled:is(:hover,:focus-visible){border-color:#f9d08f;box-shadow:inset 0 0 2.1cqw #b98142a3;transform:translateY(-.28cqw)}
+#ferryStudy .wTray:disabled{opacity:.6;cursor:default}
+#ferryStudy .wTray:disabled:after{position:absolute;content:'';width:76%;height:.49cqw;background:#ab3f26;transform:rotate(-7deg)}
+#ferryStudy .wCoins{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:.38cqw;filter:drop-shadow(.16cqw .42cqw .22cqw #0b0807)}
+#ferryStudy .wCoins i{display:block;position:relative;width:5.8cqw;height:5.8cqw;border-radius:50%;transform:rotate(calc(var(--n)*29deg));background:radial-gradient(ellipse at 33% 22%,#a9934d,#715126 60%,#d8b977 71%,#403320 76%);border:.25cqw solid #ba9f67;box-shadow:inset 0 0 0 .3cqw #483420,inset .24cqw 0 .79cqw #1c1711}
+#ferryStudy .wCoins i:before{position:absolute;content:"";inset:33%;background:#160f0b;border:.16cqw solid #ba9853;box-shadow:.13cqw .17cqw .13cqw #46371c}
+#ferryStudy[data-witness=returned] .wCoins i{animation:rejectFare .69s cubic-bezier(.2,.65,.53,1) calc(var(--n)*.046s) both}
+#ferryStudy .wReceipt{position:absolute;left:6%;bottom:9%;width:70%;min-height:21%;padding:2.2cqw 4cqw;transform:rotate(-4deg);box-shadow:0 1cqw 2cqw #1d100dab;background:linear-gradient(114deg,#ccac70,#e4d3a6 40%,#d4b986);color:#371907;animation:openReceipt .55s both}
+#ferryStudy .wReceipt small{display:block;font:600 2cqw/1.2 system-ui,sans-serif}
+#ferryStudy .wReceipt strong{display:block;font:4.3cqw/1.55 KaiTi,serif;letter-spacing:.12em}
+#ferryStudy .wReceipt i{position:absolute;width:13cqw;height:13cqw;right:5%;top:8%;text-align:center;word-break:break-all;font:5.2cqw/1.01 KaiTi,serif;transform:rotate(8deg);color:#9b2219;border:.46cqw double currentColor;box-shadow:inset 0 0 0 .18cqw #9b2219;padding:.72cqw;mix-blend-mode:multiply;animation:receiptSeal .52s .51s both}
+#ferryStudy .wHand{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 transparent;background:radial-gradient(ellipse at 53% 37%,#190b07cf 0,transparent 26%);mix-blend-mode:multiply;animation:inkCreep 2.5s ease-out both}
+@keyframes inkCreep{from{opacity:0;clip-path:circle(0 at 83% 76%)}to{opacity:.9;clip-path:circle(100% at 83% 76%)}}
+@keyframes rejectFare{0%,25%{translate:-21cqw 9cqw}55%{translate:-11cqw -2cqw}100%{translate:0}}
+@keyframes openReceipt{from{opacity:.15;translate:0 -3cqw;scale:.94}to{opacity:1;translate:0;scale:1}}
+@keyframes receiptSeal{from{opacity:0;scale:1.55}35%{opacity:1;scale:.91}to{opacity:.89;scale:1}}
+@media(prefers-reduced-motion:reduce){#ferryStudy .wDesk *,#ferryStudy .wReceipt,#ferryStudy .wReceipt i,#ferryStudy .wHand{animation:none!important}}
