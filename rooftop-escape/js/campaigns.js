@@ -14,6 +14,7 @@ export const CAMPAIGNS = {
 };
 
 export function resolveMapId(value = new URLSearchParams(globalThis.location?.search).get('map')) {
+  if (globalThis.__FORCE_MAP__) return globalThis.__FORCE_MAP__;
   return ['crimson', 'ancient', 'jiangshi'].includes(String(value).trim().toLowerCase()) ? 'jiangshi' : 'seowon';
 }
 

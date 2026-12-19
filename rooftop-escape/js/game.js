@@ -1,9 +1,11 @@
 import { CAMPAIGNS, resolveMapId, campaignBuilder } from './campaigns.js';
-import { reels as mingReels, chapters as mingChapters, installMingText } from './map-jiangshi.js';
+import { reels as mingReels, chapters as mingChapters, installMingText } from './map-jiangshi.js?v=gulungan1';
 import { REELS as baseReels, FPS } from '../assets/v2/cinema/film.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { V2, IS_BROWSER } from './v2-assets.js';
+import { V2, IS_BROWSER } from './v2-assets.js?v=seowon2';
+import { createStairRun, stairCopy, exits } from '../js/last-stair.js';
+import { installSchoolText, mountSchoolGuide, openingStep } from '../js/seowon-guide.js';
 
 import { createVillageTerrain } from '../js/village-terrain.js';
 import * as villageGrounding from '../js/village-grounding.js';
@@ -809,6 +811,8 @@ for(const [lang,lines] of Object.entries(campLines)){
 // Compatibility with older clients that still request the last five-cue key.
 for(const dict of Object.values(I18N))dict.film_night_4=dict.film_night_3;
 installMingText(I18N);
+installSchoolText(I18N);
+stairCopy(I18N);
 function T(k,vars){
   let d=(I18N[LANG]&&I18N[LANG][k]!==undefined)?I18N[LANG][k]:I18N.en[k];
   if(d===undefined)return k;
@@ -928,6 +932,8 @@ let pointerLocked=false;
 addEventListener('keydown',e=>{
   if(filmKey(e)||film)return;
   if(ferry&&!G.uiLock){
+    // The pinned ferry map owns focus traversal, activation and dismissal.
+    if(e.target?.closest?.('#ferryChart.expanded')&&['Tab','Space','Enter','NumpadEnter','Escape'].includes(e.code))return;
     if(ferry.inCinema&&['Tab','Enter','NumpadEnter'].includes(e.code))return;
     if(e.code==='Escape'&&ferry.inCinema)return;
     if(e.code==='Escape'){if(!e.repeat)showPause(true);return;}
@@ -955,7 +961,10 @@ addEventListener('keydown',e=>{
   if(!e.repeat)onKey(code);   // held keys must not re-toggle the flashlight, crouch, camera…
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyZ','Enter'].includes(code))e.preventDefault();
 },true);
-addEventListener('blur',()=>{ferry?.release();if(holdAct?.quest==='q_shutter')cancelHold();filmHeld.clear();if(film)clearFilmInput();});
+addEventListener('blur',()=>{
+  if(!ancient() && KEY.Tab){KEY.Tab=false;toggleGoals(false);}
+  ferry?.release();if(holdAct?.quest==='q_shutter')cancelHold();filmHeld.clear();if(film)clearFilmInput();
+});
 addEventListener('keyup',e=>{filmHeld.delete(e.code);if(ferry){KEY[e.code]=false;ferry.up(e.code);return;}const code=e.code==='NumpadEnter'?'Enter':e.code;KEY[code]=false;if(code==='KeyQ'&&holdAct?.quest==='q_shutter')cancelHold();if(code==='Tab')toggleGoals(false);});
 addEventListener('mousemove',e=>{
   // Pointer lock is preferred but never required: if the browser refused it we still rotate
@@ -1835,7 +1844,7 @@ function emitNoise(x,z,f,radius,target='local'){
   }
   const source={x,z},room=roomAt(f,source);
   for(const actor of world.zombies){
-    if(actor.f!==f||actor.dead)continue;
+    if(actor.f!==f||actor.dead||actor.callUntil>G.time)continue;
     const p=actor.g.position,blocked=!sightLine(p,source,f);
     const range=radius*(blocked?.58:1)*(actor.feedPhase===1&&radius<10?.42:1);
     if(dist2(p.x,p.z,x,z)>=range*range||blocked&&radius<=5)continue;
@@ -2228,6 +2237,11 @@ class DoorC{
     lock.position.set(this.len+.002,1.195,-this.swing*.049);
     lock.scale.z=-this.swing;
     this.g.add(lock);
+    if(!ancient())V2.defer('safe_room_padlock',()=>{
+      if(this.padlocked&&this.lockMesh===lock){
+        lock.removeFromParent();this.attachLock();
+      }
+    });
   }
   inReach(p,f){
     const c=doorPoint(this);
@@ -3098,6 +3112,7 @@ function batchKit(level,name){
   level.add(batch);
 }
 /* ---------- one floor ---------- */
+let legacySchool=false;
 function buildFloor(f){
   const L=new THREE.Group();world.levels.push(L);scene.add(L);
   const y=f*CFG.FH;
@@ -3263,6 +3278,9 @@ function buildFloor(f){
     }
     // front wall: always built · full-height pieces between the doorways + a lintel over each gap.
     // (Before, a second door rolled too close to the first skipped the WHOLE wall: an open room.)
+    const stairLibrary=!!world.stairRun&&f===0&&r.key==='S3';
+    const extraExit=stairLibrary&&doorXs.length===1;
+    if(stairLibrary)doorXs.splice(0,doorXs.length,exits.west,exits.east);
     doorXs.sort((p,q)=>p-q);
     let wx=r.x0;
     for(const dx of doorXs){
@@ -3276,7 +3294,7 @@ function buildFloor(f){
     addWall(f,r.x0,frontZ,r.x0,r.z0>0?r.z1:r.z0);
     // doors (1.6m leaf in a 1.7m gap · comfortable to walk through; swing into the room)
     for(const dx of doorXs){
-      const d=new DoorC(f,dx-0.8,frontZ,1.6,'x',{label:'Open door',swing:r.z0>0?1:-1});
+      const d=new DoorC(f,dx-0.8,frontZ,1.6,'x',{label:'Open door',swing:r.z0>0?1:-1,creaky:extraExit&&dx===exits.east?true:undefined});
       d.room=r.key;(r.doors??=[]).push(d);
       if(f===5&&r.key==='S1')d.safe=true;
       r.door=d;
@@ -3292,7 +3310,7 @@ function buildFloor(f){
         const cand=rand(r.x0+4,r.x1-4);
         if(doorXs.every(dx=>Math.abs(cand-dx)>1.5)){px=cand;break;}
       }
-      if(px!==null){
+      if(px!==null&&!stairLibrary){
         const zEnd=(r.z0+zBack)/2+(r.z0>0?rand(0,2):-rand(0,2));
         addWall(f,px,r.z0,px,zEnd);
       }
@@ -3420,7 +3438,14 @@ function buildFloor(f){
         if(valid(x,0)){s[0]=x;s[1]=0;break;}
       }
     }
-    spawnZombie(f,s[0],s[1],type,r);
+    if(world.stairRun&&f===0&&i===0){
+      // Use the existing drifter. No extra attacker is spawned at the player's exit.
+      world.stairRun.assign(spawnZombie(0,15.24,0,'shambler',null));
+    }else if(world.stairRun&&f<2&&s[0]>2){
+      const side=zRooms.find(q=>q.key==='N1')||zRooms.find(q=>q.key==='S1');
+      const [x,z]=nearFree(f,-17+i,side.z0>0?6:-6);
+      spawnZombie(f,x,z,type,side);
+    }else spawnZombie(f,s[0],s[1],type,r);
   }
   pruneDoorBlockers(f);
 }
@@ -3477,6 +3502,13 @@ function specialEntrance(L,y){
   schoolProp('Locker',0,15.4,-9.4,.6,1.8,.5,MAT.locker,true);
   decal(0,11.3,-8.5,.65,pick(MAT.blood));
   world.f0door=world.roomDoor['0:S2'];
+  if(world.stairRun){
+    // Keep the choice visible from the store room and preserve both door swings.
+    for(let z=-8.6;z< -3.3;z+=.75)clearArea(0,10.84,z,.71);
+    for(let x=5.15;x<14;x+=.55)clearArea(0,x,-4.52,.97);
+    for(const x of [exits.west,exits.panel,exits.east])clearArea(0,x,-2.82,1.16);
+    world.stairRun.addSigns();
+  }
 }
 function backupTray(){
   const tray=new THREE.Group();
@@ -3809,7 +3841,15 @@ function buildCity(parent){
   const fx=(x,y,z,w,h,type,offset=0)=>effects.push([x,y,z,w,h,1,type,random()*12,offset]);
   // Outward-facing walls skirt the real plates. Backface culling leaves the stairs open inside.
   box(0,0,-.08,48.45,20.45,CFG.ROOF_Y-.21,1,1);
-  for(let j=1;j<CFG.FLOORS;j++)box(0,0,j*CFG.FH-.28,48.65,20.65,.26,0,0,1.8);
+  // A solid belt spans the stair cutout. Its top would hide the whole
+  // descending flight whenever the roof group enters the render set.
+  for(let j=1;j<CFG.FLOORS;j++){
+    const y=j*CFG.FH-.28;
+    for(const side of [-1,1]){
+      box(0,side*10.25,y,48.65,.15,.26,0,0,1.8);
+      box(side*24.25,0,y,.15,20.35,.26,0,0,1.8);
+    }
+  }
   for(let i=-4;i<=4;i++)for(let j=-6;j<=6;j++){
     const cx=i*64,cz=j*44,r=Math.hypot(cx,cz);
     if(r<112){
@@ -4191,10 +4231,16 @@ function buildWorld(){
 }
 function* buildSchoolSteps(){
   buildMaterials();
+  world.stairRun=G.mapId==='seowon'&&!legacySchool?createStairRun({
+    G,world,player,T,THREE,play,saveGame,CFG,INV,hudInv,doorPoint,
+    radio:txt=>showSub('<b>'+T('radio_name')+':</b> '+txt,4.8,true),
+    current:()=>questKey(qi),send:netSend,profile,signOn,markNoMerge,TEX,MAT,releasePortal,
+  }):null;
   for(let f=0;f<CFG.FLOORS;f++){
     buildFloor(f);
     yield f+1;
   }
+  world.stairRun?.addRelay();
   buildRoof();
   yield CFG.FLOORS+1;
   // gates
@@ -5373,24 +5419,9 @@ function fallbackSMG(){
   prop.add(precv,pbarrel,pmag,pgrip,pstock,psight);
   return prop;
 }
-function setupViewModel(){
-  if(vm)camera.remove(vm);
-  if(ming){vm=ming.view?.()||new THREE.Group();return;}
-  if(V2.ready){
-    const v2vm=V2.buildSlimViewModel();
-    if(v2vm){vm=v2vm;camera.add(vm);return;}
-  }
-  vm=new THREE.Group();
-  const skinM=new THREE.MeshStandardMaterial({color:0xb08a6a,roughness:.9});
-  const sleeve=new THREE.MeshStandardMaterial({color:0x35404e,roughness:1});
-  vm.grip=new THREE.Group();
-  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.062,.045,.36,12),sleeve);
-  arm.rotation.x=Math.PI/2;arm.position.set(.01,0,.16);
-  const hand=new THREE.Mesh(new THREE.CapsuleGeometry(.044,.035,5,12),skinM);
-  hand.rotation.x=Math.PI/2;hand.position.z=-.06;
-  vm.grip.add(arm,hand);vm.add(vm.grip);
+function fallbackCrowbar(){
   // crowbar · shaft + bent steel claw, looks like the real thing
-  vm.crowbar=new THREE.Group();
+  const prop=new THREE.Group();
   const cbMat=new THREE.MeshStandardMaterial({color:0x7d1f22,metalness:.75,roughness:.32});
   const cbSteel=new THREE.MeshStandardMaterial({color:0x9aa2ad,metalness:.85,roughness:.28});
   const shaft=new THREE.Mesh(new THREE.CylinderGeometry(0.017,0.017,0.46,8),cbMat);
@@ -5403,8 +5434,38 @@ function setupViewModel(){
   tip.position.set(0.055,0.012,-0.315);tip.rotation.y=0.6;
   const butt=profile(0.06,0.02,0.045,cbSteel);
   butt.position.set(0.012,-0.006,0.235);butt.rotation.y=-0.3;
-  vm.crowbar.add(shaft,neck,claw,tip,butt);
-  vm.crowbar.rotation.set(0.22,0.14,0.18);
+  prop.add(shaft,neck,claw,tip,butt);
+  prop.rotation.set(0.22,0.14,0.18);
+  return prop;
+}
+function setupViewModel(){
+  if(vm)camera.remove(vm);
+  if(ming){vm=ming.view?.()||new THREE.Group();return;}
+  if(V2.ready){
+    const v2vm=V2.buildSlimViewModel();
+    if(v2vm){
+      // A late join or saved game can equip gear before its streamed mesh.
+      for(const [slot,key,make] of [['pistol','smg_fp',fallbackSMG],['crowbar','crowbar_fp',fallbackCrowbar]]){
+        if(V2.vmGltf[key])continue;
+        const proxy=make();
+        if(slot==='pistol')proxy.position.set(.04,.03,-.22);
+        else proxy.position.set(.1,-.02,-.25);
+        v2vm[slot].add(proxy);
+        V2.defer(key,()=>proxy.removeFromParent());
+      }
+      vm=v2vm;camera.add(vm);return;
+    }
+  }
+  vm=new THREE.Group();
+  const skinM=new THREE.MeshStandardMaterial({color:0xb08a6a,roughness:.9});
+  const sleeve=new THREE.MeshStandardMaterial({color:0x35404e,roughness:1});
+  vm.grip=new THREE.Group();
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.062,.045,.36,12),sleeve);
+  arm.rotation.x=Math.PI/2;arm.position.set(.01,0,.16);
+  const hand=new THREE.Mesh(new THREE.CapsuleGeometry(.044,.035,5,12),skinM);
+  hand.rotation.x=Math.PI/2;hand.position.z=-.06;
+  vm.grip.add(arm,hand);vm.add(vm.grip);
+  vm.crowbar=fallbackCrowbar();
   // pistol
   vm.pistol=fallbackSMG();
   vm.pistol.rotation.set(0.06,0,0);
@@ -7435,6 +7496,7 @@ function respawnPlayer(){
   player.invulnT=3;G.respawnPending=false;
   const f=CHECK.floor;
   if(world.terrain)villageStart(true);
+  else if(!f&&world.stairRun)world.stairRun.restart();
   else player.pos.set(15,f*CFG.FH+0.1,0);
   player.vy=0;
   $('death').style.display='none';
@@ -8131,8 +8193,7 @@ function questTarget(){
   return {x:p.x,z:p.z,up:false,floor:p.f};
 }
 /* Angle from the player's facing to the current objective (0 = straight ahead, +right). */
-function waypointDir(){
-  const qt=questTarget();
+function waypointDir(qt=questTarget()){
   if(!qt||qt.search)return null;
   const dx=qt.x-player.pos.x,dz=qt.z-player.pos.z;
   const d=Math.hypot(dx,dz);
@@ -8154,11 +8215,31 @@ function questCheck(){
     play('pickup',{vol:.9});
     if(!RESTORING){
       const r='r_'+QUEST[qi].k.slice(2);
-      if(I18N.en[r])radio(T(r));   // Ji-woo reacts to every new step
+      if(world.stairRun&&QUEST[qi].k==='q_boards')world.stairRun.brief();
+      else if(I18N.en[r])radio(T(r));   // Ji-woo reacts to every new step
       if(G.mp)netQi();
     }
   }
   renderObjective(advanced&&!RESTORING);
+}
+let schoolGuide=null;
+let missedInteractionAt=-Infinity;
+function schoolStep(target) {
+  if (!schoolGuide || G.mapId !== 'seowon') return null;
+  if (qi===QI.q_sec && world.stairRun) return world.stairRun.signalStep(target);
+  if (qi > QI.q_boards) return null;
+  const opening=openingStep({quest:questKey(qi), player, world, target, doorPoint, roomAt, T, lite:MD.id==='lite'});
+  return world.stairRun?.step(opening)??opening;
+}
+function refreshSchoolGuide(target, step) {
+  schoolGuide.refresh(step, questKey(qi), LANG, G.mp);
+  if ($('goals').style.display !== 'grid') return;
+  if (G.uiLock || G.chatOpen || player.dead || player.down || player.spec || G.flags.victory) {
+    toggleGoals(false);
+    return;
+  }
+  schoolGuide.draw({world, player, target, cfg:CFG, floor:floorName(player.floor),
+    objective:T(questKey(qi)), how:$('mwTxt').textContent});
 }
 function renderObjective(banner){
   if(openVillage())return ming?.renderObjective?.(banner);
@@ -8173,10 +8254,15 @@ function renderObjective(banner){
     return;
   }
   const tag=T('objective_n',{n:cur+1,t:QUEST.length});
-  $('obj').textContent=tag+' · '+T(questKey(cur));
-  // the mission is all you see; HOW (where + which key) and the controls only when you ask: [I]
-  $('mwTag').textContent=T('mw_how');
-  $('mwTxt').textContent=T('qh_'+QUEST[cur].k.slice(2));
+  if (IS_BROWSER && G.mapId==='seowon' && G.mode==='playing' && world.built) {
+    schoolGuide ??= mountSchoolGuide(T, esc);
+  }
+  const target = questTarget();
+  const step = schoolStep(target);
+  $('obj').textContent=tag+' · '+(step?.title || T(questKey(cur)));
+  $('mwTag').textContent=step ? schoolGuide.planTitle : T('mw_how');
+  $('mwTxt').textContent=step?.story || T('qh_'+QUEST[cur].k.slice(2));
+  if (schoolGuide && G.mapId==='seowon') refreshSchoolGuide(target, step);
   if(banner)G.helpOpen=false;   // a new step starts collapsed again
   showHelp(!!G.helpOpen);
   if(banner&&G.mode==='playing')objectiveBanner();
@@ -8184,11 +8270,13 @@ function renderObjective(banner){
 function showHelp(on){
   G.helpOpen=on;
   const mw=$('missionWindow');if(mw)mw.style.display=on?'block':'none';
-  const b=$('helpBtn');if(b)b.innerHTML=T(on?'help_hide':'help_show');
+  const b=$('helpBtn');
+  if (b) b.innerHTML = schoolGuide && G.mapId==='seowon'
+    ? schoolGuide.helpLabel(on) : T(on?'help_hide':'help_show');
 }
 function objectiveBanner(){
   $('objBannerH').textContent=T('obj_upd');
-  $('objBannerTxt').textContent=T(questKey(qi));
+  $('objBannerTxt').textContent=schoolStep(questTarget())?.title || T(questKey(qi));
   $('objBanner').style.opacity='1';
   clearTimeout(bannerTO);
   bannerTO=setTimeout(()=>{$('objBanner').style.opacity='0';},3800);
@@ -8296,6 +8384,11 @@ function setFloorVisibility(f){
 function onFloorChange(f){
   if(world.terrain)return updateVillageDistrict();
   if(spot){spot.shadow.camera.far=f>=CFG.FLOORS?34:22;spot.shadow.camera.updateProjectionMatrix();_forceShadow=true;}
+  if(IS_BROWSER&&!ming&&f>0)V2.unlockSchool?.();
+  if(IS_BROWSER&&!ming&&f>=3){
+    const portrait=$('choicePortrait');
+    if(portrait&&!portrait.getAttribute('src'))portrait.src=portrait.dataset.src;
+  }
   playerMaxFloor=Math.max(playerMaxFloor,f);
   if(ming){CHECK.floor=Math.max(CHECK.floor,f);return ming.floor(f);}
   // "get there" steps only count while they are the current step
@@ -8306,9 +8399,9 @@ function onFloorChange(f){
   $('floorLbl').textContent=f>=CFG.FLOORS?T('roof'):(f===0?T('floor0'):T('floor',{n:f}));
   if(!G.floorsSeen.has(f)){
     G.floorsSeen.add(f);
-    if(storyLine(f))radio(storyLine(f));
+    if(storyLine(f)&&!(world.stairRun&&f===1&&qi===QI.q_boards))radio(storyLine(f));
     if(f>=1&&!G.stairTip){G.stairTip=true;setTimeout(()=>{if(!G.flags.victory)showSub(T('hint_stairtop'),5.5);},600);}
-    if(f===0&&!G.wayTip){G.wayTip=true;setTimeout(()=>radio(T('radio_stairs')),3500);}
+    if(f===0&&!G.wayTip){G.wayTip=true;setTimeout(()=>{if(!world.stairRun||qi<QI.q_boards)radio(T('radio_stairs'));},3500);}
     directorBeat(f);
   }else if(MD.jumpscares&&f>0&&f<playerMaxFloor&&f<CFG.FLOORS&&Math.random()<0.35&&!G.flags.victory&&G.started){
     // backtracking is never safe: something new is drifting near the stairwell
@@ -8405,6 +8498,9 @@ function interactTargets(){
     const q=itemQuest(it);
     // Favor the current card and aim across the tray before returning to CCTV.
     let priority=q&&qi===QI[q]?0.35:1;
+    // At reception the optional note is closer than the item in the opening mission.
+    // Keep the same distance and visibility tests, then let E read the note once equipped.
+    if (qi===QI.q_torch && it.id.startsWith('story-flashlight')) priority=.025;
     if(it.onTray){
       const dx=p.x-px,dz=p.z-pz;
       const aim=(lx*dx+lz*dz)/(Math.hypot(dx,dz)||1);
@@ -8425,8 +8521,17 @@ function interactTargets(){
       if(INV.crowbar)add('hold',p.x,p.z,d.f,{label:T('l_pry'),dur:2.2,kind:'pry',id:d.id,mesh:d.boardMesh,apply:()=>d.breakBoards()});
       else if(d.kick)add('hold',p.x,p.z,d.f,{label:T('l_kick'),kind:'kick',kicks:3,id:d.id,mesh:d.boardMesh,apply:()=>d.breakBoards()});
       else add('info',p.x,p.z,d.f,{label:T('l_boarded')});
-    }else add('e',p.x,p.z,d.f,{label:d.open?T('l_close'):T('l_open'),fn:()=>d.use()});
+    }else{
+      // A supply can spawn underfoot at the library. Only prioritize the
+      // required door while facing it up close. The supply stays available.
+      const dx=p.x-px,dz=p.z-pz;
+      const entering=qi===QI.q_crowbar && pf===0 && !d.open &&
+        dx*dx+dz*dz<1.3*1.3 && lx*dx+lz*dz>.85*Math.hypot(dx,dz) &&
+        (d.id==='jan-door' || world.layout[0]?.rooms.find(r=>r.key==='S3')?.doors.includes(d));
+      add('e',p.x,p.z,d.f,{label:d.open?T('l_close'):T('l_open'),fn:()=>d.use()},false,entering?0:1);
+    }
   }
+  world.stairRun?.offer(add);
   for(const gt of world.gates){
     if(gt.open||gt.f!==pf)continue;
     const p=gt.g.position,gx=p.x-0.45;
@@ -8543,6 +8648,11 @@ function updateInteract(dt){
   const eT=(tg.e&&tg.enter)?(tg.enter.objective||tg.enter.score<=tg.e.score?tg.enter:tg.e):(tg.e||tg.enter);
   if(eT){rows.push({key:'e',label:eT.label});if(eDown)eT.fn();}
   if(!rows.length&&tg.info){rows.push({key:null,label:tg.info.label});if(eDown||spDown)toast(T('t_need_crowbar2'));}
+  if (eDown && !rows.length && schoolGuide && G.mapId==='seowon' && qi<=QI.q_boards &&
+      !G.uiLock && !player.dead && !player.down && G.time-missedInteractionAt>2.5) {
+    missedInteractionAt=G.time;
+    toast(schoolGuide.closerHint);
+  }
   showPrompt(rows);setBar(bar);
 }
 const workProg={};   // jobs you let go of keep their progress (id -> seconds held)
@@ -8656,7 +8766,7 @@ function lightRoofFlare(quiet){
   updateRoofFlood(ex,0);
   ex.ring.material.emissive.setHex(0xff5533);
   if(!first)return;
-  G.flareT=0;G.waveT=ROOF.FIRST_WAVE;extractProg=0;
+  G.flareT=0;G.waveT=ROOF.FIRST_WAVE;G.waitingWave=0;G.waveCheck=0;extractProg=0;
   if(quiet)return;
   netFlag('flareLit');
   toast(T('t_flarelit'));
@@ -8697,22 +8807,44 @@ function roofWaves(dt){
   G.flareT=(G.flareT||0)+dt;
   if(G.mp&&!G.host)return;
   G.waveT=(G.waveT??ROOF.FIRST_WAVE)-dt;
-  if(G.waveT<=0){
-    G.waveT=ROOF.WAVE_EVERY;
+  // A full roof used to erase a wave for the whole interval. Keep at most one
+  // group on the landing, admitting stragglers only when a space opens.
+  G.waveCheck=(G.waveCheck||0)-dt;
+  const arrival=G.waveT<=0;
+  if(arrival){
+    G.waveT+=ROOF.WAVE_EVERY;
+    G.waitingWave=ROOF.WAVE_N;
+  }
+  if(G.waitingWave&&(arrival||G.waveCheck<=0)){
+    G.waveCheck=.52;
     let alive=0;
     for(const z of world.zombies)if(!z.dead&&z.f===CFG.FLOORS)alive++;
-    const n=Math.max(0,Math.min(ROOF.MAX_ALIVE-alive,ROOF.WAVE_N,ROOF.TOTAL-(G.roofSpawned||0)));
+    const reserved=Number(!G.flags.roofBoss)+Number(!G.flags.roofBrute);
+    const n=Math.max(0,Math.min(ROOF.MAX_ALIVE-alive,G.waitingWave,arrival?ROOF.WAVE_N:1,ROOF.TOTAL-reserved-(G.roofSpawned||0)));
+    G.waitingWave-=n;
     G.roofSpawned=(G.roofSpawned||0)+n;
     for(let i=0;i<n;i++){
-      let x,z;
-      const side=Math.random();
-      if(side<0.42){x=rand(15,18.5);z=pick([rand(-3.5,-0.4),rand(2.4,4.5)]);}   // out of the roof door
-      else if(side<0.62){x=rand(-20,12);z=-9.2;}                                // over the north parapet
-      else if(side<0.82){x=rand(-20,12);z=9.2;}                                 // over the south parapet
-      else{x=-23.2;z=rand(-8,8);}                                               // up the west face
-      // every shape of them: shufflers, sprinters, belly-crawlers, screamers, the odd brute
-      const r=Math.random();
-      const type=r<0.30?'shambler':(r<0.55?'runner':(r<0.72?'crawler':(r<0.86?'screamer':(G.flareT>10?'brute':'shambler'))));
+      // Let the first arrivals fan out so the closest edge cannot roll
+      // four runners at once. A seed repeats the approach after a reload.
+      let x,z,type;
+      if(world.stairRun&&G.flareT<ROOF.FIRST_WAVE+ROOF.WAVE_EVERY*2){
+        const second=G.flareT>=ROOF.FIRST_WAVE+ROOF.WAVE_EVERY;
+        const side=((G.seed&1)?1:-1)*(second?-1:1);
+        const lane=ROOF.WAVE_N-G.waitingWave-n+i;
+        const offset=((G.seed>>>4)%9)*.25;
+        if(lane===0){x=16.2;z=side>0?3.4:-2.8;type='shambler';}
+        else if(lane===1){x=-23.2;z=side*(3+offset);type='runner';}
+        else if(lane===2){x=-10-offset;z=-side*9.2;type='screamer';}
+        else{x=-3+offset;z=side*9.2;type=second?'shambler':'crawler';}
+      }else{
+        const side=Math.random();
+        if(side<0.42){x=rand(15,18.5);z=pick([rand(-3.5,-0.4),rand(2.4,4.5)]);}
+        else if(side<0.62){x=rand(-20,12);z=-9.2;}
+        else if(side<0.82){x=rand(-20,12);z=9.2;}
+        else{x=-23.2;z=rand(-8,8);}
+        const r=Math.random();
+        type=r<0.30?'shambler':(r<0.55?'runner':(r<0.72?'crawler':(r<0.86?'screamer':(G.flareT>10?'brute':'shambler'))));
+      }
       const zb=spawnZombie(CFG.FLOORS,x,z,type,ROOF_AREA);
       zb.state='chase';zb.loseT=0;
       play('snarl',{actor:zb,vol:.9});
@@ -9293,6 +9425,7 @@ function updateEvents(dt){
   if(ming)return ming.tick?.(dt);
   if(G.paused)return; // a chapter comic is up: the world holds its breath
   storyProximity();
+  world.stairRun?.tick(dt);
   // blackouts (scary only · lite gets a harmless blink)
   if(BLACKOUTS.has(player.floor)&&!blackoutDone.has(player.floor)&&G.started&&G.time>8){
     blackoutDone.add(player.floor);
@@ -9301,9 +9434,21 @@ function updateEvents(dt){
       lightsOut(player.floor,4200,()=>play('clang',{vol:.7}));
       const fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw);
       let zx=clamp(player.pos.x-fx*6,-22,14),zz=clamp(player.pos.z-fz*6,-9,9);
-      const sp=nearFree(player.floor,zx,zz);zx=sp[0];zz=sp[1];
-      spawnZombie(player.floor,zx,zz,'shambler',{x0:zx-4,x1:zx+4,z0:zz-4,z1:zz+4,door:null});
-      showSub(T('sub_behind'),3.5);
+      // Keep the answering footsteps in the hall. Dropping an actor onto the
+      // landing used to negate the crossing, even after a successful diversion.
+      if(world.stairRun&&player.floor===1&&qi===QI.q_boards){
+        const quiet=world.stairRun.diverted();
+        const x=quiet?-12:5;
+        if(!G.mp||G.host){
+          const reply=spawnZombie(1,x,0,'shambler',null);
+          reply.state='investigate';reply.invest={x:quiet?-21:12,z:0};reply.investT=7;
+        }
+        play('clang',{pos:new THREE.Vector3(x,CFG.FH+1,0),vol:.3,ref:4});
+      }else{
+        const sp=nearFree(player.floor,zx,zz);zx=sp[0];zz=sp[1];
+        spawnZombie(player.floor,zx,zz,'shambler',{x0:zx-4,x1:zx+4,z0:zz-4,z1:zz+4,door:null});
+        showSub(T('sub_behind'),3.5);
+      }
     }else{
       play('beep',{vol:.5});
       lightsOut(player.floor,900);
@@ -9357,9 +9502,12 @@ function updateEvents(dt){
     radio(T('radio_finale'));
     G.flareT=0;G.waveT=ROOF.FIRST_WAVE;G.roofSpawned=3;G.flags.roofBrute=G.flags.roofWatcher=G.flags.roofBoss=false;   // the 3 below count toward ROOF.TOTAL
     if(!G.mp||G.host){
+      // A same-world restore can replay the roof arrival. Reuse its sentries
+      // instead of putting a second trio inside the first one at the helipad.
+      const sentries=world.zombies.filter(z=>z.roofResident&&!z.dead&&z.f===CFG.FLOORS);
       for(let i=0;i<3;i++){
-        const z=spawnZombie(CFG.FLOORS,rand(-21,-10),rand(-8,8),i===2?'shambler':'runner',ROOF_AREA);
-        z.state='chase';
+        const z=sentries[i]||spawnZombie(CFG.FLOORS,rand(-21,-10),rand(-8,8),i===2?'shambler':'runner',ROOF_AREA);
+        z.roofResident=true;z.state='chase';z.loseT=0;
       }
     }
   }
@@ -9544,8 +9692,15 @@ function drawRing(force=false){
   if(!G.ringTipA){for(let i=0;i<N;i++)if(_ringLevels[i]>0){G.ringTipA=1;toast(T(MD.id==='lite'?'ring_al':'ring_a'));break;}}
   if(!G.ringTipB){for(let i=0;i<N;i++)if(_ringCols[i]===1){G.ringTipB=1;toast(T(MD.id==='lite'?'ring_bl':'ring_b'));break;}}
   // objective marker (amber chevron) · only nearby, or when pointing at the stairwell
-  const qt=questTarget(),wd=waypointDir();
-  const showWp=G.helpOpen&&qt&&wd&&(qt.up||qt.down||wd.dist<32); // no GPS: far objectives live on the signs & the radio
+  const qt=questTarget();
+  const step=schoolStep(qt);
+  if (schoolGuide && G.mapId==='seowon' && (step || $('goals').style.display==='grid')) {
+    refreshSchoolGuide(qt, step);
+  }
+  const landmark=G.helpOpen && step ? step.point : qt;
+  const steering=G.helpOpen && step && landmark && !landmark.up ? guide(landmark) : landmark;
+  const wd=waypointDir(steering);
+  const showWp=G.helpOpen&&qt&&wd&&(step||qt.up||qt.down||wd.dist<32);
   if(!G.helpOpen){setWpDom('none');}   // the arrow is part of the help: [I]
   else if(qt&&qt.search){
     setWpDom('block',T('wp_search',{f:floorName(qt.floor)}),'#ffcf7a');
@@ -9562,7 +9717,8 @@ function drawRing(force=false){
       ringCtx.fill();ringCtx.stroke();
       ringCtx.restore();
     }
-    if(ming&&qt.up)setWpDom('block',ming.text('stairs')+' · '+ming.text('zone'+qt.floor),'#ffcf7a');
+    if (step && !landmark.up) setWpDom('block',step.label,'#ffcf7a');
+    else if(ming&&qt.up)setWpDom('block',ming.text('stairs')+' · '+ming.text('zone'+qt.floor),'#ffcf7a');
     else if(qt.up&&!qt.down&&qt.floor>=CFG.FLOORS)setWpDom('block',T('wp_roof'),'#9fd0ff');
     else if(qt.up)setWpDom('block',T(qt.down?'wp_down':'wp_up',{f:floorName(qt.floor)}),qt.down?'#9fd0ff':'#ffd23f');
     else setWpDom('block',T('wp_here',{d:Math.round(d)}),'#ffcf7a');
@@ -9972,7 +10128,7 @@ function loadRelay(){
    Slower than direct (~0.1–0.3 s), so snapshots are thinned; the game itself does not change.
    Note: public brokers are unauthenticated · only game state travels, keyed by the room code. */
 const RELAY_BROKERS=['wss://broker-cn.emqx.io:8084/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const RELAY_ROOT='rooftop-escape/v1/';
+const RELAY_ROOT=(globalThis.__FORCE_MAP__==='jiangshi'?'sixth-passenger/v1/':'rooftop-escape/v1/');
 const relayClients=[];
 async function relayConnect(url){
   await loadRelay();
@@ -10073,7 +10229,7 @@ async function relayJoin(code,tok,onUp){
         if(err||!con.open||net.joinTok!==tok){res(false);return;}
         c.on('message',(topic,buf)=>{let m;try{m=JSON.parse(buf.toString());}catch(_){return;}if(m&&m.d&&!con.seen(m.s))con.recv(m.d);});
         con.on('data',d=>{if(d&&d.t==='welcome'){clearTimeout(timer);con.welcome=d;res(true);}});
-        con.send({t:'hello',name:G.myName});
+        con.send(guestHello(code));
 
       });
     });
@@ -10104,7 +10260,51 @@ function acceptConn(con){
     refreshLobby();netBroadcast({t:'lobby',mapId:G.mapId,names:lobbyNames()});
   });
 }
+// A lobby welcome is not a start receipt. Reconcile missed control messages
+// independently of best-effort position snapshots, including after a tab sleeps.
+const joinCopy={
+  en:['Connected · Host has not started','Host is watching the opening film','Loading spawn','Building the school','Syncing with host','No response from host','Rejoin room','Host is loading the school'],
+  id:['Terhubung · Host belum mulai','Host sedang menonton film pembuka','Memuat area awal','Menyiapkan sekolah','Sinkronisasi dengan host','Host belum merespons','Gabung ulang','Host sedang memuat sekolah'],
+  vi:['Đã kết nối · Chủ phòng chưa bắt đầu','Chủ phòng đang xem phim mở đầu','Đang tải khu vực đầu','Đang dựng trường học','Đang đồng bộ với chủ phòng','Chủ phòng chưa phản hồi','Vào lại phòng','Chủ phòng đang tải trường học'],
+  zh:['已连接 · 房主尚未开始','房主正在观看开场影片','正在加载起点','正在构建学校','正在同步房主进度','房主未响应','重新加入','房主正在加载学校']
+};
+const stageName=i=>(joinCopy[LANG]||joinCopy.en)[i];
+function joinStatus(){
+  if(!IS_BROWSER||G.host||!net.ready||ancient())return;
+  const idle=performance.now()-net.replyAt;
+  const target=net.syncing?$('v2LoadTxt'):$('btnStart');
+  if(!net.syncing&&(film||bootToken||G.started))return;
+  target.textContent=stageName(idle>8500?5:net.syncing?(net.hostBuilding?7:4):net.start?1:0);
+  let retry=$('retryJoin');
+  if(!retry){
+    retry=document.createElement('button');
+    retry.id='retryJoin';retry.className='btn';retry.type='button';
+    retry.onclick=()=>{
+      try{sessionStorage.setItem('nightfall.rejoin',net.code);}catch{ $('btnLobbyLeave').click();return; }
+      location.reload();
+    };
+  }
+  retry.textContent=stageName(6);
+  retry.style.display=idle>8500||performance.now()-net.phaseAt>15000?'block':'none';
+  if(target.nextElementSibling!==retry)target.after(retry);
+}
+function pollStart(){
+  clearInterval(net.poll);
+  if(!IS_BROWSER||G.host)return;
+  net.phaseAt=net.replyAt=performance.now();
+  net.poll=setInterval(()=>{
+    if(!net.ready||G.host||G.started){clearInterval(net.poll);return;}
+    if(ancient())return;
+    if(net.syncing)netSend({t:'world',run:G.seed});
+    else if(!net.launched)netSend({t:'phase'});
+    joinStatus();
+  },1500);
+  joinStatus();
+}
 function resetRoom(){
+  clearInterval(net.poll);
+  net.syncing=net.synced=net.hostBuilding=false;
+  if(IS_BROWSER)$('retryJoin')?.remove();
   clearTimeout(net.deadline);
   net.hostCode=net.joinTok=null;
   const old=net.peer;
@@ -10155,6 +10355,16 @@ function hostRoom(){
   listen(0);
   relayHost(code);
 }
+// Keep a per-tab receipt for this room only. A refresh can outrun the old
+// RTC close event. Never identify another player by their display name.
+function guestHello(code){
+  const hello={t:'hello',name:G.myName};
+  try{
+    const last=JSON.parse(sessionStorage.getItem('nightfall.seat'));
+    if(last?.code===code)hello.resume=last.receipt;
+  }catch{}
+  return hello;
+}
 function joinRoom(code){
   resetRoom();
   const tok=net.joinTok={};
@@ -10201,7 +10411,7 @@ function joinRoom(code){
       if(!direct()||net.con)return;
       const con=net.con=peer.connect('zfesc-'+code,{reliable:true});
       if(!con){retry();return;}
-      con.on('open',()=>{if(direct())con.send({t:'hello',name:G.myName});});
+      con.on('open',()=>{if(direct())con.send(guestHello(code));});
       con.on('data',d=>{if(direct())onData(d,con);});
       const lost=()=>{if(direct())net.ready?hostGone():retry();};
       con.on('close',lost);con.on('error',lost);
@@ -10256,37 +10466,64 @@ function onData(d,con){
   if(d.t==='hello'&&G.host){
     if(ancient()&&net.remotes.size>=3&&!con.meta){con.close();return;}
     if(con.meta)return;   // already joined on this connection
+    if(!ancient()&&typeof d.resume==='string'&&d.resume){
+      const old=net.conns.find(c=>c!==con&&c.meta?.receipt===d.resume);
+      if(old){
+        const r=net.remotes.get(old.meta.id);
+        r?.vis?.remove();
+        net.remotes.delete(old.meta.id);
+        old.close();
+      }
+    }
+    if(!ancient()&&net.remotes.size>=3){con.close();return;}
     const cid='C'+(net.cid++);
     con.meta={id:cid};
+    if(IS_BROWSER&&!ancient())con.meta.receipt=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
     const rec={id:cid,name:d.name||'Friend',x:14.5,y:CHECK.floor*CFG.FH,z:0,yaw:0,f:CHECK.floor,fl:0,down:false,dead:false};
     rec.slot=[1,2,3].find(i=>![...net.remotes.values()].some(r=>r.slot===i));
     if(!G.started&&!CHECK.floor)[rec.x,rec.z]=receptionSpawn(rec.slot,cid);
     rec.relay=!!con.relay;
     if(!ancient())rec.vis=new RemotePlayer(cid,rec.name);
     net.remotes.set(cid,rec);
-    con.send({t:'welcome',mapId:G.mapId,slot:rec.slot,id:cid,names:lobbyNames(),code:net.code});
+    con.send({t:'welcome',mapId:G.mapId,receipt:con.meta.receipt,slot:rec.slot,id:cid,names:lobbyNames(),code:net.code});
     if(net.start)con.send({...net.start,mid:G.started,skip:net.launched});
     refreshLobby();netBroadcast({t:'lobby',mapId:G.mapId,names:lobbyNames()});
     toast(T('t_joined',{n:d.name||'Friend'}));
     return;
   }
-  if(!G.host&&d.mapId&&['welcome','lobby','start','state'].includes(d.t)){
+  if(d.t==='phase'&&G.host){
+    if(net.start)con.send({...net.start,mid:G.started,skip:net.launched});
+    else con.send({t:'waiting'});
+    return;
+  }
+  if(!G.host&&['waiting','start','launch','building'].includes(d.t)){
+    net.replyAt=performance.now();
+    net.hostBuilding=d.t==='building';
+  }
+  if(!G.host&&d.mapId&&['welcome','lobby','start','state'].includes(d.t)&&
+     (!net.start||d.mapId===G.mapId)&&(d.t==='welcome'||d.mapId!==G.mapId)){
     switchMap(d.mapId);
   }
   if(d.t==='welcome'&&!G.host){
     G.myId=d.id;net.mySlot=d.slot;
+    if(d.receipt)try{
+      sessionStorage.setItem('nightfall.seat',JSON.stringify({code:d.code,receipt:d.receipt}));
+    }catch{}
     refreshLobbyFrom(d.names);
     clearTimeout(net.deadline);
     net.ready=true;net.code=d.code;$('lobbyCode').textContent=d.code;
-    showLobby();
+    showLobby();pollStart();
     return;
   }
   if(d.t==='lobby'&&!G.host){refreshLobbyFrom(d.names);return;}
-  if(d.t==='start'&&!G.host&&!net.start){
-    net.start=d;G.seed=d.seed;G.gameMode=d.mode||'scary';
-    if(d.skip||d.mid)bootRun(G.gameMode,false);
-    else showPrologue();
-    return;
+  if(d.t==='start'&&!G.host){
+    if(!net.start){
+      net.start=d;G.seed=d.seed;G.gameMode=d.mode||'scary';
+      net.phaseAt=performance.now();
+      if(!d.skip&&!d.mid){showPrologue();return;}
+    }
+    if(d.seed!==G.seed||d.mapId!==G.mapId||(!d.skip&&!d.mid))return;
+    d={t:'launch'};
   }
   if(d.t==='launch'&&!G.host&&net.start&&!net.launched){
     net.launched=true;
@@ -10299,11 +10536,22 @@ function onData(d,con){
   if(d.t==='world'&&G.host){
     con.meta.loaded=true;
     if(G.started)sendWorld(con);
+    else con.send({t:'building'});
     return;
   }
   if(d.t==='state'&&!G.host){
+    if(!world.built||!d.state||!d.snap||d.mapId!==G.mapId||
+       d.state.run!==G.seed||d.snap.run!==G.seed||net.synced)return;
+    if(net.syncing)beginGame(false);
     applySnapState(d.state);
     applySnap(d.snap);
+    net.synced=true;
+    if(net.syncing){
+      net.syncing=false;
+      clearInterval(net.poll);
+      $('v2Load').classList.add('hidden');
+      $('fade').style.opacity='0';
+    }
     sendPosition();
     return;
   }
@@ -10349,7 +10597,7 @@ function onData(d,con){
     if(G.host&&(d.override||r.override))observeOverride(r,d.override);
     return;
   }
-  if(d.t==='snap'){applySnap(d);return;}
+  if(d.t==='snap'){if(!net.syncing)applySnap(d);return;}
   if(d.t==='vo'){
     if(G.host)for(const c of net.conns)if(c!==con&&c.open)c.send(d);
     if(d.id!==G.myId)playVoice(d.id,d.d);
@@ -10439,6 +10687,7 @@ function makeSnapshot(){
   const jp=je&&je.follow?[+je.parts.g.position.x.toFixed(2),+je.parts.g.position.y.toFixed(2),+je.parts.g.position.z.toFixed(2),+je.yaw.toFixed(2),je.f,Math.round(je.hp),
     je.aiming,je.shotSeq,G.time-je.lastShot<.25,je.ammo,je.reloadT]:null;
   const snap={t:'snap',fv:2,ps,zb,jp,simTime:G.time,run:G.seed,leavesV1:doorStates()};
+  if(world.stairRun&&qi<=QI.q_boards)snap.stair=world.stairRun.packet();
   if(ming){
     snap.ming=structuredClone(ming.state);
     return snap;
@@ -10540,6 +10789,7 @@ function applySnap(s){
     restoreCampaign(s.ming);
   }
   if(s.leavesV1&&s.simTime>=(net.lastLeafTime??-Infinity)){
+    world.stairRun?.receive(s.stair);
     net.lastLeafTime=s.simTime;
     for(const packet of s.leavesV1)applyLeaf(packet);
     player.awareness=s.awareness||'';
@@ -10651,6 +10901,7 @@ function applySnap(s){
 }
 function onEv(d,from){
   if(d.k==='ming')return ming?.receive?.(d,from);
+  if(d.k==='stairCall')return G.host&&world.stairRun?.request(net.remotes.get(from?.meta?.id));
   if(ancient()&&['flag','gate','qi','cctv','zspawn','jchoice'].includes(d.k))return;
   // Never relay a legacy terminal action or let generic progress events bypass the panel.
   if(d.k==='shutter'||(d.k==='flag'&&d.n==='shutter'))return;
@@ -11030,7 +11281,7 @@ function showLobby(){
   $('menu').style.display='none';
   $('lobby').style.display='flex';
   primeLobbyFilm();
-  refreshLobby();
+  refreshLobby();joinStatus();
 }
 function refreshLobby(){
   if(!G.host)return;
@@ -11045,7 +11296,7 @@ function refreshLobbyFrom(names){
   const list=$('lobbyList');list.innerHTML='';
   for(const n of names||[]){const d=document.createElement('div');d.textContent=n;list.appendChild(d);}
   const b=$('btnStart');
-  b.disabled=true;b.textContent=T('lb_wait');
+  b.disabled=true;b.textContent=T('lb_wait');joinStatus();
 }
 /* Story films. The run object is its own token for input, loading and frame callbacks. */
 const CHAPTERS=[
@@ -11312,6 +11563,7 @@ function bootRun(mode,cont){
     if(bootToken!==token)return;
     const saved=cont&&loadSave();
     if(saved?.seed)G.seed=saved.seed;
+    legacySchool=!!saved&&!saved.lastStair;
     if(IS_BROWSER){
       const build=worldSteps(mode);
       for(const step of build){
@@ -11324,10 +11576,15 @@ function bootRun(mode,cont){
       progress(100,100);
     }else startWorld(mode);
     bootToken=null;
-    if($('v2Load'))$('v2Load').classList.add('hidden');
+    const waitForWorld=IS_BROWSER&&G.mp&&!G.host;
+    if(!waitForWorld&&$('v2Load'))$('v2Load').classList.add('hidden');
     ensureRunAudio();
     if(saved)applySave(saved);
-    beginGame(!!cont);
+    if(waitForWorld){
+      net.syncing=true;
+      net.phaseAt=net.replyAt=performance.now();
+      joinStatus();
+    }else beginGame(!!cont);
     if(G.mp){
       if(G.host){
         for(const c of net.conns)if(c.open&&c.meta?.loaded)sendWorld(c);
@@ -11339,7 +11596,8 @@ function bootRun(mode,cont){
           hudInv();hudStats();toast(T('t_midjoin'));
           setTimeout(()=>toast(T('t_midkit')),1400);
         }
-        netSend({t:'world'});
+        netSend({t:'world',run:G.seed});
+        if(waitForWorld)return;
         sendPosition();
       }
     }
@@ -11351,7 +11609,7 @@ function bootRun(mode,cont){
     if(bootToken!==token)return;
     const pct=Math.round(done*100/Math.max(1,total))+'%';
     if(lf)lf.style.width=pct;
-    if(lt)lt.textContent=CAMPAIGNS[G.mapId].title+' · '+pct;
+    if(lt)lt.textContent=stageName(done/Math.max(1,total)<.8?2:3)+' · '+pct;
   };
   if(ld)ld.classList.remove('hidden');
   progress(0,1);
@@ -11579,6 +11837,7 @@ function* worldSteps(mode){
     if(!V2.bootReady)V2.loadingPromise?.then(ok=>{
       if(ok&&world.levels===levels&&!ending)setupViewModel();
     });
+    V2.stageSchool();
     V2.streamRemaining(G.mapId);
   }
   for(const b of world.furn||[]){
@@ -11615,6 +11874,7 @@ function beginGame(cont){
   $('hud').style.display='block';
   $('hintKey').innerHTML=T('hint')+(G.mp?T('hint_mp'):'');
   if(world.terrain)villageStart(cont||!!net.start?.mid);
+  else if((cont||net.start?.mid)&&!CHECK.floor&&world.stairRun)world.stairRun.restart();
   else if(cont||(G.mp&&!G.host&&(net.start?.mid||CHECK.floor>0)))player.pos.set(14.5,CHECK.floor*CFG.FH+0.1,0);
   else{
     const [x,z]=G.mp&&!G.host?receptionSpawn(net.mySlot,G.myId):[-21.5,0];
@@ -11690,7 +11950,8 @@ function saveGame(){
     const flags={};for(const k of SAVE_FLAGS)flags[k]=!!G.flags[k];
     localStorage.setItem('zf_save',JSON.stringify({
       ming:ming?{state:ming.state,inv:INV}:undefined,
-      v:3,mapId:G.mapId,mode:MD.id,seed:G.seed,ts:Date.now(),leavesV1:doorStates(),
+      v:3,mapId:G.mapId,mode:MD.id,seed:G.seed,ts:Date.now(),leavesV1:doorStates(),lastStair:world.stairRun?.state,
+      torchOn:world.stairRun?!!player.on:undefined,
       villageVersion:openVillage()?CAMPAIGNS[G.mapId].saveVersion??2:undefined,
       qk:QUEST[qi]?.k,cards:G.cards,flags,parkTime:npcByKey('park')?.turn?.elapsed,
       jieun:saveJieun(),
@@ -11718,6 +11979,10 @@ function applySave(s){
   const wasReady=AUD.ready;AUD.ready=false;RESTORING=true; // stay silent while restoring
   try{
     qi=QI[s.qk]??0;
+    world.stairRun?.restore(s.lastStair);
+    // The landing blackout is a one-time arrival, including when the save
+    // loads at the open gate. Do not spawn another ambush on the player.
+    if(world.stairRun&&s.lastStair?.landing&&s.checkpoint>=1)blackoutDone.add(1);
     Object.assign(G.cards,s.cards||{});
     for(const k of SAVE_FLAGS)G.flags[k]=!!(s.flags&&s.flags[k]);
     G.flags.finale=G.flags.flareLit=false;finaleDone=false;extractProg=0;   // the roof is replayed from its start
@@ -11725,6 +11990,10 @@ function applySave(s){
     if(s.inv){INV.crowbar=!!s.inv.crowbar;INV.flare=s.inv.flare|0;INV.medkit=s.inv.medkit|0;INV.flashlight=!!s.inv.fl;
       INV.pistol=!!s.inv.pistol;INV.ammo=s.inv.ammo|0;player.weapon=s.inv.weapon==='pistol'&&INV.pistol?'pistol':'melee';}
     player.battery=s.battery??70;player.hp=clamp(s.hp??100,20,100);
+    if(world.stairRun&&s.lastStair){
+      INV.battery=player.battery;
+      player.on=!!INV.flashlight&&player.battery>0&&s.torchOn!==false;
+    }
     CHECK.floor=clamp(s.checkpoint|0,0,Math.max(0,CFG.FLOORS-1));
     playerMaxFloor=CHECK.floor;
     G.time=s.time||0;G.stats.kills=s.kills||0;G.stats.deaths=s.deaths||0;
@@ -11758,15 +12027,23 @@ function toggleGoals(show){
   if(openVillage())return ming?.toggleGoals?.(show);
   const el=$('goals');
   if(!show){el.style.display='none';return;}
-  if(G.mode!=='playing')return;
+  if(G.mode!=='playing'||G.uiLock||player.dead||player.down||player.spec||G.flags.victory)return;
+  const target = schoolGuide && G.mapId==='seowon' ? questTarget() : null;
+  const step = schoolStep(target);
   let html='';
   QUEST.forEach((q,i)=>{
     const done=i<qi||G.flags.victory;
     const cls=done?'done':(i===qi?'cur':'');
-    html+='<div class="q '+cls+'">'+(done?'✔ ':(i===qi?'▶ ':'· '))+(i+1)+'. '+esc(T(questKey(i)))+'</div>';
+    const label=i===qi && step?.title ? step.title : T(questKey(i));
+    html+='<div class="q '+cls+'">'+(done?'✔ ':(i===qi?'▶ ':'· '))+(i+1)+'. '+esc(label)+'</div>';
   });
   $('goalsList').innerHTML=html;
-  el.style.display='block';
+  if (schoolGuide && G.mapId==='seowon') {
+    el.style.display='grid';
+    refreshSchoolGuide(target,step);
+    const current=$('goalsList').querySelector('.cur');
+    if (current) current.scrollIntoView({block:'nearest'});
+  } else el.style.display='block';
 }
 
 /* menu wiring */
@@ -11829,7 +12106,10 @@ function disposeWorldResources(){
   world.resources=null;
 }
 function resetWorld(){
+  blackoutDone.delete(1);
+  world.stairRun=null;legacySchool=false;
   if(ferry)return stopFerry();
+  missedInteractionAt=-Infinity;
   if(world.terrain){
     ming?.dispose?.();
     world.terrain.onChange=world.terrain.sweep=null;
@@ -11923,6 +12203,7 @@ function setLang(l){
     if(!G.mp){saveGame();sv=loadSave();}
     if(G.mp){applyLang();toast(T('t_lang_mp'));return;}
     resetWorld();
+    legacySchool=!!sv&&!sv.lastStair;
     startWorld(MD.id);
     setReverb(MD.reverb);
     if(sv)applySave(sv);
@@ -11973,6 +12254,14 @@ $('btnConnect').onclick=()=>{
   if(!/^[A-HJ-NP-Z2-9]{5}$/.test(c)){menuMsg(T('msg_entercode'));return;}
   G.myName=getName();G.mp=true;G.host=false;loadPeer().then(()=>joinRoom(c));
 };
+if(IS_BROWSER)try{
+  const savedRoom=sessionStorage.getItem('nightfall.rejoin');
+  sessionStorage.removeItem('nightfall.rejoin');
+  if(savedRoom&&/^[A-HJ-NP-Z2-9]{5}$/.test(savedRoom)){
+    toggleJoin(true);$('codeIn').value=savedRoom;
+    $('btnConnect').click();
+  }
+}catch{}
 $('btnStart').onclick=()=>{
   if(!G.host)return;
   refreshLobby();
@@ -12040,7 +12329,10 @@ document.body.addEventListener('click',()=>{if(!film&&performance.now()>=filmInp
 
 /* ---------------- init + main loop ---------------- */
 function init(){
-  // Leave the menu network idle. Start the bounded pack when the intro begins.
+  // Only warm the selected school's entry kit. The ferry owns its own boot.
+  if(IS_BROWSER&&!ancient())requestAnimationFrame(()=>{
+    if(!ancient())V2.preloadBoot(G.mapId,null,G.selMode);
+  });
   setupCameraRig();
   setupPlayerBody();
   loop();
@@ -12088,7 +12380,7 @@ function loop(){
   let dt=Math.min(0.05,rawMs/1000);
   lastT=now;
   if(film){tickFilm(film,now);if(!G.mp||!film?.chapter)return;}
-  if(bootToken)return;
+  if(bootToken||net.syncing)return;
   if(ferry){
     if(player.dead)return startFerry(G.gameMode);
     ferry.frame(Math.min(.25,rawMs/1000));

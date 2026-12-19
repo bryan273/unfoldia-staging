@@ -119,9 +119,8 @@ let _SkeletonUtils = null;
 
 const bootKeys = new Set([
   'wall','floor','ceil','stair','board','blood','door_outbreak','door_outbreak_drill',
-  'survivor_m','survivor_f','student_m','student_f','crawler',
+  'fp_hands','flashlight_fp',
   'door_kit','school_kit','locker_bank','desk_chair_kr','flashlight_pickup',
-  'crowbar_pickup','battery_pack','medkit_box','safe_room_padlock', ...Object.keys(VM_FILES),
 ]);
 
 export const V2 = {
@@ -259,12 +258,13 @@ export const V2 = {
     _SkeletonUtils = skeleton;
     const loader = new GLTFLoader(), textures = new THREE.TextureLoader();
     const tasks = [];
-    const include = key => ming ? (background || !streamed.has(key)) : (bootKeys.has(key) || (key === 'bot' && this.lite)) !== background;
+    const include = key => ming ? (background || !streamed.has(key)) : bootKeys.has(key) !== background;
     for (const [bucket, files] of [[this.charGltf, ming?mingCharacters:CHAR_FILES], [this.vmGltf, ming?mingVM:VM_FILES], [this.propGltf, ming?mingProps:PROP_FILES]]) {
       for (const [key, path] of Object.entries(files)) {
         if (!include(key) || bucket[key]) continue;
         tasks.push([key, async () => {
-          const gltf = await loader.loadAsync(ASSET_ROOT + '/' + path);
+          const slim = !ming && (key === 'door_kit' || bucket === this.vmGltf);
+          const gltf = await loader.loadAsync(ASSET_ROOT + '/' + (slim ? 'spawn/' + path.split('/').pop() : path));
           const character = bucket === this.charGltf;
           this._sanitizeGltf(gltf, key, character, !character && key !== 'helicopter_uh60');
           bucket[key] = gltf;
@@ -279,7 +279,9 @@ export const V2 = {
         tasks.push([key, async () => {
           try {
             if(this.pbrRaw[key]?.[channel])return;
-            const tex = await textures.loadAsync((ming?mingRoot:ASSET_ROOT+'/') + 'textures/' + base + '_' + channel + '.webp');
+            const compact = !ming && bootKeys.has(key);
+            const tex = await textures.loadAsync((ming?mingRoot:ASSET_ROOT+'/') +
+              (compact?'spawn/':'textures/') + base + '_' + channel + '.webp');
             if (key.startsWith('door_outbreak')) tex.flipY = false;
             tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
             tex.colorSpace = channel === 'albedo' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -301,10 +303,25 @@ export const V2 = {
         await img.decode();
       }]);
     }
+    let later;
+    if(!ming){
+      // Keep equipment and nearby actors ahead of later encounters. In
+      // particular, never queue a boss or roof prop ahead of the first door.
+      const order=background
+        ? ['crowbar_fp','battery_pack','medkit_box','crowbar_pickup','smg_fp','medkit_fp','flare_fp',
+          'survivor_m','survivor_f','student_m','student_f','bot','safe_room_padlock','security_kit']
+        : ['door_kit','floor','wall','door_outbreak','fp_hands','flashlight_pickup','flashlight_fp','school_kit'];
+      const rank=k=>{const n=order.indexOf(k);return n<0?order.length:n;};
+      tasks.sort(([a],[b])=>rank(a)-rank(b));
+      if(background)later=key=>!order.includes(key);
+    }
     let cursor = 0, done = 0;
     const worker = async () => {
       while (cursor < tasks.length) {
         const [key, load] = tasks[cursor++];
+        // Keep later encounters out of spawn's decode/upload window.
+        if(later?.(key))await this._upperFloors;
+        if(background&&!ming)await new Promise(r=>setTimeout(r,180));
         if (this._videoWait) await this._videoWait;
         try { await load(); }
         catch (err) { console.warn('Optional asset unavailable', key, err); }
@@ -312,7 +329,7 @@ export const V2 = {
         if (!background) for (const fn of this._progress) fn(done, tasks.length, key);
       }
     };
-    await Promise.all(Array.from({length: background ? 3 : this.maxConcurrent}, worker));
+    await Promise.all(Array.from({length: background ? (ming ? 3 : 2) : this.maxConcurrent}, worker));
     return true;
   },
 
@@ -336,6 +353,13 @@ export const V2 = {
         }).finally(() => this._progress.clear());
     }
     return this.loadingPromise;
+  },
+
+  stageSchool() {
+    if(this._upperFloors)return;
+    this._upperFloors=new Promise(resolve=>{this.unlockSchool=resolve;});
+    // Keep streaming for anyone who spends longer exploring reception.
+    setTimeout(this.unlockSchool,45000);
   },
 
   async streamRemaining(mapId) {
@@ -691,8 +715,9 @@ export const V2 = {
 
     const prepFpWeapon = (key, scale = 1, pos = [0, 0, 0], rot = [0, 0, 0]) => {
       const g = new THREE.Group();
-      const gltf = this.vmGltf[key];
-      if (gltf && gltf.scene) {
+      const mount = () => {
+        const gltf = this.vmGltf[key];
+        if (!gltf?.scene) return;
         const cl = gltf.scene.clone(true);
         cl.scale.setScalar(scale);
         cl.position.set(pos[0], pos[1], pos[2]);
@@ -714,7 +739,9 @@ export const V2 = {
           }
         });
         g.add(cl);
-      }
+      };
+      if(this.vmGltf[key])mount();
+      else this.defer(key,mount);
       return g;
     };
 

@@ -2,102 +2,844 @@
 <html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow" />
-<link rel="canonical" href="https://unfoldialab.com/rooftop-escape" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
-  var base = document.createElement('base');
-  base.href = '/rooftop-escape/';
-  document.head.appendChild(base);
-  if (/\/rooftop-escape\/(index\.html)?$/.test(location.pathname)) {
-    history.replaceState(null, '', '/rooftop-escape' + location.search + location.hash);
+  <link rel="canonical" href="https://unfoldialab.com/rooftop-escape/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+  if (/^\/rooftop-escape(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
+    var base = document.createElement('base');
+    base.href = '/rooftop-escape/';
+    document.head.appendChild(base);
+    if (/\/rooftop-escape\/(index\.html)?$/.test(location.pathname)) {
+      history.replaceState(null, '', '/rooftop-escape' + location.search + location.hash);
+    }
   }
-}
-</script>
-<title>NIGHTFALL: ESCAPE</title>
-<meta name="description" content="Co-op Survival Horror Anthology. Escape Seowon High or the ghost wedding at Paper Sedan Ferry with up to four players in your browser.">
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="css/landing.css">
+  </script>
+  <title>Rooftop Escape · Unfoldia Lab</title>
+  <meta name="description" content="Midnight 3D co-op survival horror inside locked-down Seowon High School. Climb six floors, light the rooftop flare, and hold extraction in your browser." />
+  <meta property="og:title" content="Rooftop Escape · Unfoldia Lab" />
+  <meta property="og:description" content="Six locked floors. One rescue chopper. Zero room for noise. Play solo or with 2-4 players in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://unfoldialab.com/rooftop-escape/" />
+  <meta property="og:image" content="https://unfoldialab.com/rooftop-escape/assets/promo/hero_v3.jpg" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <style>
+    :root {
+      --bg: #07080a;
+      --bg-deep: #0b0d12;
+      --slate: #131820;
+      --bone: #f2f1ed;
+      --muted: #b6bac4;
+      --red: #d9302e;
+      --red-bright: #f04442;
+      --amber: #f2b76b;
+      --edge: rgba(240, 68, 66, 0.24);
+      --edge-soft: rgba(255, 255, 255, 0.12);
+      --display: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      color: var(--bone);
+      background: var(--bg);
+      font: 16px/1.6 var(--display);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 3px; }
+
+    /* Top Nav */
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px clamp(18px, 5vw, 56px);
+      background: linear-gradient(180deg, rgba(7, 8, 10, 0.94), rgba(7, 8, 10, 0.56) 72%, transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-right: auto;
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(240, 68, 66, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: #fff; }
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid var(--edge-soft);
+      background: rgba(11, 13, 18, 0.78);
+      padding: 2px;
+    }
+    .lang-bar button {
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      transition: background 0.18s, color 0.18s;
+    }
+    .lang-bar button[aria-pressed="true"] {
+      background: rgba(217, 48, 46, 0.28);
+      color: #fff;
+    }
+    .nav-cta {
+      padding: 9px 18px;
+      background: var(--red);
+      border: 1px solid rgba(255, 160, 150, 0.4);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.18s, transform 0.18s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--red-bright); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding: 88px clamp(20px, 6vw, 84px) clamp(28px, 4.5vh, 52px);
+      background:
+        linear-gradient(90deg, rgba(6, 7, 10, 0.95) 0%, rgba(6, 7, 10, 0.78) 44%, rgba(6, 7, 10, 0.24) 76%, rgba(6, 7, 10, 0.5) 100%),
+        linear-gradient(180deg, rgba(6, 7, 10, 0.65) 0%, rgba(6, 7, 10, 0.12) 36%, rgba(7, 8, 10, 0.9) 88%, var(--bg) 100%),
+        url('./assets/promo/hero_v3.jpg') 68% center / cover no-repeat;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ff8e88;
+      margin-bottom: 16px;
+    }
+    .kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 12px var(--red-bright);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5.4vw, 4.3rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.88);
+    }
+    .native-sub {
+      margin: 8px 0 0;
+      font-family: var(--mono);
+      font-size: clamp(0.9rem, 1.4vw, 1.12rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .hook {
+      margin: 14px 0 10px;
+      font-size: clamp(1.06rem, 1.85vw, 1.38rem);
+      font-weight: 600;
+      line-height: 1.38;
+      color: #f6f3ee;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .lede {
+      margin: 0 0 20px;
+      max-width: 56ch;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.62;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      background: linear-gradient(135deg, #e03533, #a81c1a);
+      border: 1px solid rgba(255, 166, 158, 0.48);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 14px 36px rgba(180, 28, 26, 0.44);
+      transition: transform 0.18s, background 0.18s;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #f24442, #bd2220);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 22px;
+      border: 1px solid var(--edge-soft);
+      background: rgba(11, 13, 18, 0.8);
+      color: var(--bone);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: border-color 0.18s, color 0.18s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--red-bright);
+      color: #fff;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #cfd3dc;
+    }
+
+    /* Main Sections */
+    main {
+      background:
+        radial-gradient(60% 38% at 14% 12%, rgba(217, 48, 46, 0.12), transparent 70%),
+        radial-gradient(50% 35% at 88% 45%, rgba(46, 74, 112, 0.16), transparent 70%),
+        linear-gradient(180deg, var(--bg) 0%, #0b0e14 50%, #07080a 100%);
+    }
+    section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: clamp(50px, 7.5vh, 88px) clamp(20px, 5vw, 48px);
+    }
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+    .sec-head h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Pillars Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .rule-card {
+      position: relative;
+      padding: 24px 22px;
+      background: linear-gradient(160deg, rgba(20, 24, 34, 0.85), rgba(10, 12, 17, 0.94));
+      border: 1px solid var(--edge-soft);
+      border-top: 2px solid var(--red);
+    }
+    .rule-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #ff8e88;
+      margin-bottom: 12px;
+    }
+    .rule-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .rule-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    /* Stills Gallery */
+    .stills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .still-card {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--edge-soft);
+      background: #0b0d12;
+    }
+    .still-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .still-card:hover img { transform: scale(1.03); }
+    .still-cap {
+      padding: 16px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .still-cap strong {
+      display: block;
+      font-size: 0.98rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .still-cap span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Callout */
+    .callout {
+      padding: clamp(32px, 5vw, 52px);
+      border: 1px solid var(--edge);
+      background: linear-gradient(135deg, rgba(44, 14, 16, 0.72), rgba(12, 16, 24, 0.92));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .callout h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .callout p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 54ch;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 34px clamp(20px, 5vw, 48px);
+      text-align: center;
+      font-size: 13px;
+      color: #9ba1ae;
+      background: #050608;
+    }
+    footer a {
+      color: #ff9c96;
+      border-bottom: 1px solid rgba(255, 156, 150, 0.35);
+      padding-bottom: 1px;
+    }
+    footer a:hover { color: #ffffff; }
+    .footer-links {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .mobile-desktop-notice {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .mobile-desktop-notice {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin: 0 0 14px;
+        padding: 11px 13px;
+        border: 1px solid rgba(240, 68, 66, 0.5);
+        background: rgba(217, 48, 46, 0.16);
+        font-size: 12px;
+        color: #f8e9e8;
+      }
+      .mobile-desktop-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--amber);
+      }
+      .btn-copy-pc {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid rgba(242, 183, 107, 0.55);
+        background: rgba(242, 183, 107, 0.14);
+        color: #fff6e6;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-align: center;
+      }
+      .btn-copy-pc.copied {
+        border-color: rgba(72, 213, 151, 0.7);
+        background: rgba(29, 122, 86, 0.36);
+        color: #c8fce2;
+      }
+      .topbar { gap: 10px; padding: 12px 16px; }
+      .nav-cta { display: none; }
+      .brand { font-size: 13px; letter-spacing: 0.08em; }
+      .hero {
+        padding-top: 104px;
+        background:
+          linear-gradient(180deg, rgba(6, 7, 10, 0.72) 0%, rgba(6, 7, 10, 0.35) 38%, rgba(7, 8, 10, 0.95) 74%, var(--bg) 100%),
+          url('./assets/promo/hero_v3.jpg') 72% 24% / cover no-repeat;
+      }
+      .rules-grid, .stills-grid { grid-template-columns: 1fr; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
 </head>
 <body>
-<header id="hero">
-<nav>
-<a class="brand" href="#hero"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="23" stroke="#ec3935" stroke-width="5" fill="none"/><path fill="#ec3935" d="M4 54 32 17 25 37 56 5 29 48 34 32Z"/><path stroke="white" stroke-width="3" d="M17 28h26M24 28l-4 17M36 28l4 17"/></svg>NIGHTFALL</a>
-<a href="#campaigns" data-t="2"></a><a href="#mechanics" data-t="3"></a><a href="#coop" data-t="4"></a>
-<div id="languages"><button lang="en">EN</button><button lang="zh">中文</button><button lang="id">ID</button><button lang="vi">VI</button></div>
-<a class="cta" data-t="5"></a>
-</nav>
-<div class="intro">
-<strong data-t="1"></strong>
-<h1></h1>
-<div id="campaignLine"><span></span><i></i><span></span></div>
-<p id="hook"></p>
-<div id="switch" role="group"><button></button><button></button></div>
-<div class="action"><a class="cta"></a><small></small></div>
-</div>
-</header>
-<main>
-<section id="campaigns"><h2 data-t="7"></h2><div class="grid"></div></section>
-<section id="mechanics"><h2 data-t="3"></h2><div id="coop"></div></section>
-</main>
-<footer>Nightfall: Escape by Unfoldia Lab · <a href="https://unfoldialab.com">unfoldialab.com</a></footer>
-<script type="module">
-import { editions, campaignsCopy } from './js/anthology.js';
-import { COMING_SOON_CAMPAIGNS } from './js/campaigns.js';
-const $ = s => document.querySelector(s);
-const maps = ['seowon','jiangshi'];
-for(const link of document.querySelectorAll('nav a[href^="#"]')) link.href=location.pathname+location.search+link.hash;
-const q = new URLSearchParams(location.search);
-const toPlay=map=>'./play?map='+map+(q.get('qa')==='1'?'&qa=1&menu=1':'');
-let selected = q.get('map')==='seowon'?0:1;
-function select(i){
-  selected = i;
-  const lang = document.documentElement.lang;
-  const t = editions[lang], c = campaignsCopy[lang];
-  $('#hero').dataset.map = maps[i];
-  $('#hook').textContent = c[4+i];
-  $('#campaignLine span').textContent='0'+(i+1)+' / '+c[i];
-  $('#campaignLine span:last-child').textContent=t[16+i];
-  $('#switch').setAttribute('aria-label',t[24]);
-  document.querySelectorAll('#switch button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  $('.action small').textContent = (i ? t[12]+' · '+t[14] : t[11]+' · 15m')+'\n'+t[25];
-  $('.action a').textContent = t[6]+' 0'+(i+1);
-  document.querySelectorAll('.cta').forEach(a=>a.setAttribute('href',toPlay(maps[i])));
-}
-function render(lang){
-  document.documentElement.lang = lang;
-  const t = editions[lang], c = campaignsCopy[lang];
-  document.title = t[0]+' · '+t[1];
-  $('h1').innerHTML = t[0].replace(/(:| ·) /,'$1 <span>')+'</span>';
-  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
-  document.querySelectorAll('#languages button').forEach(b=>{
-    b.setAttribute('aria-pressed',b.lang===lang);
-    b.onclick=()=>{render(b.lang);try{localStorage.setItem('zf_lang',b.lang)}catch{}};
-  });
-  document.querySelectorAll('#switch button').forEach((b,i)=>{
-    b.innerHTML = '<span>0'+(i+1)+'</span><div>'+c[i]+'<small>'+c[i+2]+(i?' · <b>'+t[9]+'</b>':'')+'</small></div>';
-    b.onclick=()=>select(i);
-  });
-  select(selected);
-  $('.grid').innerHTML = maps.map((map,i)=>`
-    <article class="${map}"><div class="cover" aria-hidden="true"></div>
-      <strong>0${i+1} / ${i?t[9]+' · ':''}${t[8]} · ${t[11+i]}</strong>
-      <h3>${c[i]}</h3><small>${c[i+2]} · ${t[16+i]}</small>
-      <p>${c[i+6]}</p><div class="tags">${c[i+8]}</div>
-      <a href="${toPlay(map)}">${t[15]} ↗</a>
-    </article>`).join('')+COMING_SOON_CAMPAIGNS.map((item,i)=>`
-    <article class="locked">
-      <strong>0${i+3} / ${t[10]}</strong>
-      <h3>${item.title[lang].split(' · ')[0]}</h3>
-      <small>${c[10+i]} · ${t[[12,13,11][i]]}</small>
-      <p>${item.hook[lang]}</p>
-    </article>`).join('');
-  $('#coop').innerHTML = [13,15,17].map((j,i)=>`<article><div class="still"></div><strong>0${i+1}</strong><h3>${c[j]}</h3><p>${c[j+1]}</p></article>`).join('');
-}
-let lang=navigator.language.split('-')[0];
-try{lang=localStorage.getItem('zf_lang')||localStorage.getItem('suite-lang')||lang}catch{}
-render(Object.hasOwn(editions,lang)?lang:'en');
-</script>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="./assets/favicon.png" alt="" width="28" height="28" />
+      <span data-i18n="brand">Rooftop Escape</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#survival" data-i18n="navRules">Survival</a>
+      <a href="#stills" data-i18n="navStills">Inside Seowon</a>
+      <a href="https://unfoldialab.com/works" data-i18n="navLab">Unfoldia Lab</a>
+    </nav>
+    <div class="lang-bar" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="id">ID</button>
+      <button type="button" data-lang="vi">VI</button>
+    </div>
+    <a class="nav-cta play-link" href="./play" data-i18n="navPlay">Play Now</a>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div class="kicker" data-i18n="kicker">Seowon High School · 02:14 AM</div>
+      <h1 data-i18n="title">Rooftop Escape</h1>
+      <p class="native-sub" data-i18n="subtitle">天台逃生 · 6 Locked Floors</p>
+      <p class="hook" data-i18n="hook">Six locked floors. One rescue chopper. Zero room for noise.</p>
+      <p class="lede" data-i18n="lede">
+        Phones collected. Gates locked after evening study. When the biology lab breaches at midnight, climb six dark floors of Seowon High, light the rooftop flare, and hold extraction solo or with up to four players in your browser.
+      </p>
+      <div class="mobile-desktop-notice" role="note">
+        <span class="mobile-desktop-badge" data-i18n="desktopOnlyBadge">Desktop Only (Keyboard &amp; Mouse)</span>
+        <button type="button" class="btn-copy-pc" id="btn-copy-pc" data-i18n="copyPc">Copy Link for PC</button>
+      </div>
+      <div class="cta-row">
+        <a class="btn-primary play-link" href="./play" data-i18n="ctaPlay">Play Rooftop Escape &rarr;</a>
+        <a class="btn-secondary" href="https://unfoldialab.com/works" data-i18n="ctaWorks">Back to Unfoldia Lab</a>
+      </div>
+      <div class="meta-strip">
+        <span data-i18n="meta1">6 Floors · Nightmare &amp; Daylight Drill</span>
+        <span data-i18n="meta2">Solo or 2-4 Player Co-op</span>
+        <span data-i18n="meta3">Instant Desktop WebGL · Free</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="survival">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="rulesKicker">Outbreak Protocol</div>
+        <h2 data-i18n="rulesTitle">Reach the Helipad Alive</h2>
+        <p data-i18n="rulesIntro">
+          Every floor seals behind you. Manage your flashlight beam, listen for footsteps in the dark, and decide who you trust before the rescue chopper arrives.
+        </p>
+      </div>
+      <div class="rules-grid">
+        <article class="rule-card">
+          <div class="rule-num">01 · LOCKDOWN</div>
+          <h3 data-i18n="r1Title">Six Sealed Floors</h3>
+          <p data-i18n="r1Body">Pry boarded doors with a crowbar, restore backup power, check live security CCTV, and unlock every stairwell gate from Ground to Roof.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-num">02 · STEALTH</div>
+          <h3 data-i18n="r2Title">Sound, Light &amp; Hiding</h3>
+          <p data-i18n="r2Body">Sprint and gunfire draw the infected down the hall. Duck into empty classrooms, shut the door, and hold your ground while they hammer the wood.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-num">03 · MODES</div>
+          <h3 data-i18n="r3Title">Nightmare or Daylight Drill</h3>
+          <p data-i18n="r3Body">Face full dark-hall survival horror in Nightmare mode, or switch to Daylight Drill for a bright, friendly warm-up with silly helper-bots and zero scares.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-num">04 · SQUAD</div>
+          <h3 data-i18n="r4Title">Solo or 2-4 Player Co-op</h3>
+          <p data-i18n="r4Body">Share a room code to drop straight into Seowon High together, share ammo and medkits, and revive downed teammates during the final rooftop siege.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="stills">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="stillsKicker">In-Engine 3D Previews</div>
+        <h2 data-i18n="stillsTitle">Inside Seowon High</h2>
+        <p data-i18n="stillsIntro">Real-time 3D WebGL lighting, spatial audio, and branching survivor encounters straight in your desktop browser.</p>
+      </div>
+      <div class="stills-grid">
+        <figure class="still-card">
+          <img src="./assets/promo/corridor_v3.jpg" alt="Dark Seowon High School corridor lit by a flashlight beam" loading="lazy" />
+          <figcaption class="still-cap">
+            <strong data-i18n="s1Title">Midnight Corridors</strong>
+            <span data-i18n="s1Sub">Only your flashlight cuts through the blackout. Watch the doorway shadows before stepping out.</span>
+          </figcaption>
+        </figure>
+        <figure class="still-card">
+          <img src="./assets/promo/security_v3.jpg" alt="Floor 2 security desk with live multi-floor CCTV monitors" loading="lazy" />
+          <figcaption class="still-cap">
+            <strong data-i18n="s2Title">Live CCTV Security Desk</strong>
+            <span data-i18n="s2Sub">Check cameras across the upper floors to spot blocked routes and roaming threats before you climb.</span>
+          </figcaption>
+        </figure>
+        <figure class="still-card">
+          <img src="./assets/promo/roof_v3.jpg" alt="Rain-slick school rooftop helipad with glowing red signal flare" loading="lazy" />
+          <figcaption class="still-cap">
+            <strong data-i18n="s3Title">The Rooftop Extraction</strong>
+            <span data-i18n="s3Sub">Light the signal flare on the H pad and hold out against the final wave until the rescue chopper drops its ladder.</span>
+          </figcaption>
+        </figure>
+        <figure class="still-card">
+          <img src="./assets/promo/daylight_v3.jpg" alt="Bright sunlit school corridor in Daylight Drill mode with friendly helper-bot" loading="lazy" />
+          <figcaption class="still-cap">
+            <strong data-i18n="s4Title">Daylight Drill Mode</strong>
+            <span data-i18n="s4Sub">Prefer zero jump scares? Switch to bright daytime corridors with quirky helper-bots and paint splats.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="callout">
+        <div>
+          <h2 data-i18n="calloutTitle">Ready to make the rooftop?</h2>
+          <p data-i18n="calloutBody">Launch directly in your desktop browser. Keyboard and mouse required. Zero download, zero sign-up.</p>
+        </div>
+        <a class="btn-primary play-link" href="./play" data-i18n="ctaPlay">Play Rooftop Escape &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Rooftop Escape by Unfoldia Lab · <a href="https://unfoldialab.com">unfoldialab.com</a> · &copy; 2026 Unfoldia Lab</div>
+    <div class="footer-links">
+      <a class="play-link" href="./play" data-i18n="footerPlay">Play Now</a>
+      <a href="https://unfoldialab.com/works" data-i18n="footerWorks">All Unfoldia Lab Works</a>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      en: {
+        brand: "Rooftop Escape",
+        navRules: "Survival",
+        navStills: "Inside Seowon",
+        navLab: "Unfoldia Lab",
+        navPlay: "Play Now",
+        kicker: "Seowon High School · 02:14 AM",
+        title: "Rooftop Escape",
+        subtitle: "天台逃生 · 6 Locked Floors",
+        hook: "Six locked floors. One rescue chopper. Zero room for noise.",
+        lede: "Phones collected. Gates locked after evening study. When the biology lab breaches at midnight, climb six dark floors of Seowon High, light the rooftop flare, and hold extraction solo or with up to four players in your browser.",
+        desktopOnlyBadge: "Desktop Only (Keyboard & Mouse)",
+        copyPc: "Copy Link for PC",
+        copied: "Copied!",
+        ctaPlay: "Play Rooftop Escape →",
+        ctaWorks: "Back to Unfoldia Lab",
+        meta1: "6 Floors · Nightmare & Daylight Drill",
+        meta2: "Solo or 2-4 Player Co-op",
+        meta3: "Instant Desktop WebGL · Free",
+        rulesKicker: "Outbreak Protocol",
+        rulesTitle: "Reach the Helipad Alive",
+        rulesIntro: "Every floor seals behind you. Manage your flashlight beam, listen for footsteps in the dark, and decide who you trust before the rescue chopper arrives.",
+        r1Title: "Six Sealed Floors",
+        r1Body: "Pry boarded doors with a crowbar, restore backup power, check live security CCTV, and unlock every stairwell gate from Ground to Roof.",
+        r2Title: "Sound, Light & Hiding",
+        r2Body: "Sprint and gunfire draw the infected down the hall. Duck into empty classrooms, shut the door, and hold your ground while they hammer the wood.",
+        r3Title: "Nightmare or Daylight Drill",
+        r3Body: "Face full dark-hall survival horror in Nightmare mode, or switch to Daylight Drill for a bright, friendly warm-up with silly helper-bots and zero scares.",
+        r4Title: "Solo or 2-4 Player Co-op",
+        r4Body: "Share a room code to drop straight into Seowon High together, share ammo and medkits, and revive downed teammates during the final rooftop siege.",
+        stillsKicker: "In-Engine 3D Previews",
+        stillsTitle: "Inside Seowon High",
+        stillsIntro: "Real-time 3D WebGL lighting, spatial audio, and branching survivor encounters straight in your desktop browser.",
+        s1Title: "Midnight Corridors",
+        s1Sub: "Only your flashlight cuts through the blackout. Watch the doorway shadows before stepping out.",
+        s2Title: "Live CCTV Security Desk",
+        s2Sub: "Check cameras across the upper floors to spot blocked routes and roaming threats before you climb.",
+        s3Title: "The Rooftop Extraction",
+        s3Sub: "Light the signal flare on the H pad and hold out against the final wave until the rescue chopper drops its ladder.",
+        s4Title: "Daylight Drill Mode",
+        s4Sub: "Prefer zero jump scares? Switch to bright daytime corridors with quirky helper-bots and paint splats.",
+        calloutTitle: "Ready to make the rooftop?",
+        calloutBody: "Launch directly in your desktop browser. Keyboard and mouse required. Zero download, zero sign-up.",
+        footerPlay: "Play Now",
+        footerWorks: "All Unfoldia Lab Works"
+      },
+      zh: {
+        brand: "天台逃生",
+        navRules: "生存机制",
+        navStills: "瑞原高中实景",
+        navLab: "Unfoldia Lab",
+        navPlay: "立即游玩",
+        kicker: "瑞原高中 · 凌晨 02:14",
+        title: "天台逃生",
+        subtitle: "Rooftop Escape · 六层封锁校园",
+        hook: "六层封锁。一架救援直升机。容不得半点声响。",
+        lede: "晚自习没收手机，校门于深夜反锁。生物实验室泄漏爆发后，在浏览器中单人或与最多四位同伴突破瑞原高中六层暗廊，点燃天台信号弹坚守撤离。",
+        desktopOnlyBadge: "仅限桌面端（键盘与鼠标）",
+        copyPc: "复制电脑端链接",
+        copied: "已复制!",
+        ctaPlay: "开始游玩《天台逃生》 →",
+        ctaWorks: "返回 Unfoldia Lab",
+        meta1: "六层楼 · 噩梦 / 日间演练双模式",
+        meta2: "单人或 2-4 人联机",
+        meta3: "桌面浏览器 WebGL · 免费即玩",
+        rulesKicker: "校园封锁协议",
+        rulesTitle: "活着登上停机坪",
+        rulesIntro: "每一层楼梯间都已上锁。控制手电光束、辨听暗处脚步，并在救援抵达前做出信任抉择。",
+        r1Title: "突破六层封锁",
+        r1Body: "用撬棍撬开木板门、恢复备用电力、查看实时监控，从一楼一路解锁楼梯闸门直达天台。",
+        r2Title: "听声辨位与躲藏",
+        r2Body: "奔跑与枪声会引来走廊里的感染者。迅速躲进空教室关门暂避，留意门板承受撞击的极限。",
+        r3Title: "噩梦与日间演练",
+        r3Body: "在噩梦模式体验完整暗廊生存恐怖，或切换到明亮无惊吓的日间演练模式轻松热身。",
+        r4Title: "单人或 2-4 人联机",
+        r4Body: "分享房间码立即开黑，共享弹药与医疗包，在天台最终守点中拉起倒地同伴。",
+        stillsKicker: "引擎实时 3D 预览",
+        stillsTitle: "瑞原高中实景",
+        stillsIntro: "桌面浏览器实时 3D 光影、空间音效与分支幸存者遭遇战。",
+        s1Title: "午夜暗廊",
+        s1Sub: "唯有手电光束刺破停电后的黑暗，迈出教室前务必留意门后动静。",
+        s2Title: "实时监控保安室",
+        s2Sub: "切换楼层摄像头查看封锁路线与游荡威胁，提前规划上楼节奏。",
+        s3Title: "天台撤离守点",
+        s3Sub: "在停机坪 H 点燃红色信号弹，顶住最后尸潮直至救援直升机放下软梯。",
+        s4Title: "日间演练模式",
+        s4Sub: "不想被吓到？随时切换明亮白天走廊与呆萌机器人，零惊吓畅玩。",
+        calloutTitle: "准备好冲上天台了吗？",
+        calloutBody: "在桌面浏览器直接开玩，需使用键盘与鼠标，免下载免注册。",
+        footerPlay: "立即游玩",
+        footerWorks: "查看 Unfoldia Lab 全部作品"
+      },
+      id: {
+        brand: "Rooftop Escape",
+        navRules: "Bertahan",
+        navStills: "SMA Seowon",
+        navLab: "Unfoldia Lab",
+        navPlay: "Main Sekarang",
+        kicker: "SMA Seowon · 02:14 Dini Hari",
+        title: "Rooftop Escape",
+        subtitle: "天台逃生 · 6 Lantai Terkunci",
+        hook: "Enam lantai terkunci. Satu helikopter penyelamat. Jangan bersuara.",
+        lede: "Ponsel disita. Gerbang dikunci selepas belajar malam. Saat kebocoran lab pecah di tengah malam, naiki enam lantai gelap SMA Seowon, nyalakan suar atap, dan bertahan solo atau co-op hingga 4 pemain di browser.",
+        desktopOnlyBadge: "Khusus Desktop (Keyboard & Mouse)",
+        copyPc: "Salin Tautan untuk PC",
+        copied: "Tersalin!",
+        ctaPlay: "Main Rooftop Escape →",
+        ctaWorks: "Kembali ke Unfoldia Lab",
+        meta1: "6 Lantai · Nightmare & Daylight Drill",
+        meta2: "Solo atau Co-op 2-4 Pemain",
+        meta3: "WebGL Desktop Instan · Gratis",
+        rulesKicker: "Protokol Karantina",
+        rulesTitle: "Capai Helipad Hidup-Hidup",
+        rulesIntro: "Setiap lantai terkunci rapat. Atur sorot sentermu, dengarkan langkah di kegelapan, dan tentukan siapa yang bisa dipercaya sebelum helikopter tiba.",
+        r1Title: "Enam Lantai Tersegel",
+        r1Body: "Congkel pintu papan dengan linggis, nyalakan generator cadangan, cek CCTV langsung, dan buka setiap gerbang tangga hingga ke atap.",
+        r2Title: "Suara, Cahaya & Sembunyi",
+        r2Body: "Berlari dan tembakan memancing terinfeksi. Masuk ke kelas kosong, tutup pintu, dan bertahan saat mereka mendobrak kayu.",
+        r3Title: "Nightmare atau Daylight Drill",
+        r3Body: "Rasakan horor gelap penuh di mode Nightmare, atau pindah ke Daylight Drill yang terang dengan robot ramah tanpa jumpscare.",
+        r4Title: "Solo atau Co-op 2-4 Pemain",
+        r4Body: "Bagikan kode ruang untuk masuk bersama ke SMA Seowon, berbagi amunisi dan medkit, lalu tolong teman yang tumbang di atap.",
+        stillsKicker: "Pratinjau 3D Langsung",
+        stillsTitle: "Di Dalam SMA Seowon",
+        stillsIntro: "Pencahayaan 3D WebGL real-time, audio spasial, dan pertemuan penyintas langsung di browser desktop.",
+        s1Title: "Koridor Tengah Malam",
+        s1Sub: "Hanya sorot senter yang menembus gelapnya pemadaman. Awasi bayangan pintu sebelum melangkah keluar.",
+        s2Title: "Meja Keamanan CCTV",
+        s2Sub: "Pantau kamera lantai atas untuk mengecek rute terkunci dan ancaman yang berkeliaran.",
+        s3Title: "Ekstraksi Atap",
+        s3Sub: "Nyalakan suar merah di lingkaran H dan tahan gelombang terakhir sampai helikopter menurunkan tangga.",
+        s4Title: "Mode Daylight Drill",
+        s4Sub: "Ingin tanpa jumpscare? Ganti ke koridor siang yang terang dengan robot lucu dan cipratan cat.",
+        calloutTitle: "Siap menembus atap?",
+        calloutBody: "Main langsung di browser desktop. Membutuhkan keyboard dan mouse. Tanpa unduh, tanpa daftar.",
+        footerPlay: "Main Sekarang",
+        footerWorks: "Semua Karya Unfoldia Lab"
+      },
+      vi: {
+        brand: "Rooftop Escape",
+        navRules: "Sinh tồn",
+        navStills: "Trường Seowon",
+        navLab: "Unfoldia Lab",
+        navPlay: "Chơi Ngay",
+        kicker: "Trường Trung Học Seowon · 02:14 Sáng",
+        title: "Rooftop Escape",
+        subtitle: "天台逃生 · 6 Tầng Bị Khóa",
+        hook: "Sáu tầng bị khóa. Một trực thăng cứu hộ. Tuyệt đối im lặng.",
+        lede: "Điện thoại bị thu giữ. Cổng khóa sau giờ tự học tối. Khi phòng thí nghiệm sinh học rò rỉ lúc nửa đêm, hãy vượt qua sáu tầng tối tăm của trường Seowon, đốt pháo hiệu sân thượng và cầm cự một mình hoặc co-op 4 người ngay trên trình duyệt.",
+        desktopOnlyBadge: "Chỉ Dành Cho Máy Tính (Bàn Phím & Chuột)",
+        copyPc: "Sao Chép Link Cho PC",
+        copied: "Đã Sao Chép!",
+        ctaPlay: "Chơi Rooftop Escape →",
+        ctaWorks: "Về Unfoldia Lab",
+        meta1: "6 Tầng · Ác Mộng & Diễn Tập Ban Ngày",
+        meta2: "Solo hoặc Co-op 2-4 Người",
+        meta3: "WebGL Máy Tính · Miễn Phí",
+        rulesKicker: "Quy Trình Phong Tỏa",
+        rulesTitle: "Lên Sân Thượng Sống Sót",
+        rulesIntro: "Mỗi tầng đều bị khóa chặt phía sau. Kiểm soát ánh đèn pin, lắng nghe tiếng bước chân trong bóng tối và quyết định xem ai đáng tin trước khi trực thăng tới.",
+        r1Title: "Sáu Tầng Bị Phong Tỏa",
+        r1Body: "Cạy cửa ván bằng xà beng, khôi phục điện dự phòng, xem camera CCTV trực tiếp và mở khóa từng cổng cầu thang lên sân thượng.",
+        r2Title: "Âm Thanh, Ánh Sáng & Ẩn Nấp",
+        r2Body: "Chạy nhanh và tiếng súng sẽ thu hút kẻ nhiễm bệnh. Trốn vào phòng học trống, đóng cửa lại và giữ vững khi chúng đập cửa.",
+        r3Title: "Ác Mộng hoặc Diễn Tập Ban Ngày",
+        r3Body: "Trải nghiệm kinh dị sinh tồn trọn vẹn trong chế độ Ác Mộng, hoặc chuyển sang Diễn Tập Ban Ngày tươi sáng, không hù dọa.",
+        r4Title: "Solo hoặc Co-op 2-4 Người",
+        r4Body: "Chia sẻ mã phòng để vào trường Seowon cùng bạn bè, chia đạn và túi cứu thương, và đỡ đồng đội ngã xuống trên sân thượng.",
+        stillsKicker: "Ảnh 3D Thực Tế Trong Game",
+        stillsTitle: "Bên Trong Trường Seowon",
+        stillsIntro: "Ánh sáng 3D WebGL thời gian thực, âm thanh không gian và các lựa chọn sinh tử ngay trên trình duyệt máy tính.",
+        s1Title: "Hành Lang Nửa Đêm",
+        s1Sub: "Chỉ có ánh đèn pin xuyên qua màn đêm mất điện. Hãy quan sát bóng tối sau cánh cửa trước khi bước ra.",
+        s2Title: "Bàn An Ninh CCTV Trực Tiếp",
+        s2Sub: "Kiểm tra camera các tầng trên để phát hiện lối đi bị chặn và mối nguy đang rình rập.",
+        s3Title: "Giải Cứu Sân Thượng",
+        s3Sub: "Thắp pháo hiệu đỏ trên bãi đáp H và chống chọi đợt tấn công cuối cho tới khi trực thăng thả thang dây.",
+        s4Title: "Chế Độ Diễn Tập Ban Ngày",
+        s4Sub: "Không thích hù dọa? Chuyển sang hành lang ban ngày sáng sủa với robot vui nhộn và vết sơn màu.",
+        calloutTitle: "Sẵn sàng lên sân thượng chưa?",
+        calloutBody: "Chơi trực tiếp trên trình duyệt máy tính. Cần bàn phím và chuột. Không cần tải hay đăng ký.",
+        footerPlay: "Chơi Ngay",
+        footerWorks: "Tất Cả Sản Phẩm Unfoldia Lab"
+      }
+    };
+
+    const q = new URLSearchParams(location.search);
+    const playHref = "./play" + (q.get("qa") === "1" ? "?qa=1&menu=1" : "");
+    document.querySelectorAll(".play-link").forEach((a) => a.setAttribute("href", playHref));
+
+    let activeLang = "en";
+    function applyLang(lang) {
+      const code = Object.prototype.hasOwnProperty.call(COPY, lang) ? lang : "en";
+      activeLang = code;
+      document.documentElement.lang = code;
+      const dict = COPY[code];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-bar button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === code ? "true" : "false");
+      });
+      try { localStorage.setItem("zf_lang", code); } catch (_) {}
+    }
+
+    document.querySelectorAll(".lang-bar button").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+    });
+
+    let initial = (navigator.language || "en").split("-")[0];
+    try { initial = localStorage.getItem("zf_lang") || localStorage.getItem("suite-lang") || initial; } catch (_) {}
+    applyLang(initial);
+
+    const copyPcBtn = document.getElementById("btn-copy-pc");
+    if (copyPcBtn) {
+      copyPcBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(window.location.href);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = window.location.href;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+        } catch (_) {}
+        const dict = COPY[activeLang] || COPY.en;
+        copyPcBtn.textContent = dict.copied || "Copied!";
+        copyPcBtn.classList.add("copied");
+        setTimeout(() => {
+          copyPcBtn.textContent = dict.copyPc || "Copy Link for PC";
+          copyPcBtn.classList.remove("copied");
+        }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>

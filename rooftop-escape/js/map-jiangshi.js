@@ -3,14 +3,14 @@ import {estate,firstLight} from './map02/estate.js';
 import {company} from './map02/cast.js';
 import {listening} from './map02/listening.js';
 import {voyage} from './map02/voyage.js';
-import {display} from './map02/display.js';
+import {display} from './map02/display.js?v=gulungan1';
 import {projection} from './map02/reel.js';
 import {casebook} from './map02/casebook.js';
 import {target,bearing,hiding,pages,watches,goal,order} from './map02/passages.js';
 import {cell,grade,dist,clamp,rooms} from './map02/plan.js';
 import {fixtures,stations} from './map02/set.js';
 import {slide,visible,route} from './map02/navigation.js';
-export {installMingText} from './map02/words.js';
+export {installMingText} from './map02/words.js?v=gulungan1';
 
 export const reels={js_intro:{base:'assets/map02/film/opening',frames:1008}};
 export const chapters=[];
@@ -38,7 +38,7 @@ registerCampaignBuilder('jiangshi',api=>{
   const onGesture=()=>sound?.wake();
   const visibleLock=()=>!!(film?.mode||study?.id||s?.decision);
   const activate=()=>{if(!dead)sound.wake();};
-  const self=()=>({id:sim.me,x:p.pos.x,z:p.pos.z,yaw:p.yaw,pitch:p.pitch,focus:mouse.lmb&&!visibleLock(),use:!!KEY.KeyE&&!visibleLock(),
+  const self=()=>({id:sim.me,x:p.pos.x,z:p.pos.z,yaw:p.yaw,pitch:p.pitch,focus:mouse.lmb&&!visibleLock()&&!ui?.mapOpen(),use:!!KEY.KeyE&&!visibleLock()&&!ui?.mapOpen(),
     pause:!!G.uiLock,sprint:view.run>.5,moving:view.walk>.45});
   function dispose(){
     if(dead)return;
@@ -95,15 +95,17 @@ registerCampaignBuilder('jiangshi',api=>{
       return;
     }
     if(G.uiLock||s.movie||s.ending||s.lost)return;
+    if(ui.key(code,repeat)||ui.mapOpen())return;
     KEY[code]=true;
     if(repeat||code!=='KeyE')return;
     const item=target(s,self());
-    if(!item||item.id==='locked'||item.id==='revive'||view.travel>0&&view.travel<1)return;
+    if(!item){ui.missedUse();return;}
+    if(item.id==='locked'||item.id==='revive'||view.travel>0&&view.travel<1)return;
     sim.command('use',item.id);
   }
   function movement(dt){
     const me=sim.me;
-    const locked=G.paused||G.uiLock||!sim.connected||s.decision||s.lost||s.movie||s.ending||s.boarded.includes(me)||s.down[me]||s.reading[me]||visibleLock();
+    const locked=G.paused||G.uiLock||!sim.connected||s.decision||s.lost||s.movie||s.ending||s.boarded.includes(me)||s.down[me]||s.reading[me]||visibleLock()||ui?.mapOpen();
     const inside=hiding(s,me);
     if(inside&&inside!==cover){
       cover=inside;view.cover=inside;hiddenYaw=Math.atan2(-inside.fx,-inside.fz);
@@ -119,10 +121,10 @@ registerCampaignBuilder('jiangshi',api=>{
     }
     if(!locked){
       const sens=SET.sens*.00162;
-      p.yaw-=mouse.dx*sens;
-      p.pitch=clamp(p.pitch-mouse.dy*sens,-1.218,1.181);
-      if(KEY.ArrowLeft)p.yaw+=dt*2.131;
-      if(KEY.ArrowRight)p.yaw-=dt*2.131;
+      const turn=dt*2.131;
+      p.yaw+=(Number(!!KEY.ArrowLeft)-Number(!!KEY.ArrowRight))*turn-mouse.dx*sens;
+      const tilt=(Number(!!KEY.ArrowUp)-Number(!!KEY.ArrowDown))*turn*.7;
+      p.pitch=clamp(p.pitch+tilt-mouse.dy*sens,-1.218,1.181);
       if(cover){
         const diff=wrap(p.yaw-hiddenYaw);
         p.yaw=hiddenYaw+clamp(diff,-1.012,1.012);
@@ -163,6 +165,14 @@ registerCampaignBuilder('jiangshi',api=>{
       if(qa)telemetry.events.push(e);
       const me=e.id===sim.me,local=me?null:e;
       if(e.type==='kindle')sound.cue('fold',e,.182,.81);
+      if(e.type==='weigh'){
+        if(e.detail==='pay'){
+          sound.cue('iron',local,.18,1.16);
+          later(()=>sound.cue('ink',local,.27,.74),610);
+          later(()=>sound.cue('ear',e,.17,.87),1340);
+        }else if(e.detail==='fare')sound.cue('bowl',local,.213,.89);
+        else sound.cue('fold',local,.205);
+      }
       if(e.type==='take'){
         const id=e.detail;
         const cue={mourn:'bowl',knock:'bar',ribbon:'silk',heat:'fold',drawer:'iron',binding:'bamboo',stele:'gong',gather:'fold',gatework:'iron',tag:'bowl',portrait:'fold',key:'iron',cloak:'bar',eyes:'ear',offering:'bowl',rubbing:'gong',badge:'iron',

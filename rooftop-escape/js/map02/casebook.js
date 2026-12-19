@@ -1,3 +1,4 @@
+import {evidenceDesk} from './testimony.js';
 import {jobs,pages} from './passages.js';
 // Contact-print coordinates, in percent. The original image remains visible around the glass.
 const proofs={
@@ -116,7 +117,7 @@ export function casebook(text,send,release,sound){
     pressed=0;down=false;
   }
   fig.onpointerdown=e=>{
-    if(e.button!==0||!live)return;
+    if(e.button!==0||!live||root.dataset.witness)return;
     down=true;
     if(['wipe','hold','pull'].includes(job))fig.setPointerCapture?.(e.pointerId);
     action(e);
@@ -149,6 +150,7 @@ export function casebook(text,send,release,sound){
     close.innerHTML='<kbd>E</kbd>';close.append(text(job==='choice'?'turnBack':'close'));
   }
   function paint(){
+    delete root.dataset.witness;
     glass=null;bandage=null;
     fig.replaceChildren();fig.classList.remove('comparing');special.hidden=true;mask=null;
     special.onkeydown=special.onkeyup=special.onblur=null;
@@ -158,6 +160,8 @@ export function casebook(text,send,release,sound){
     fig.style.cursor=live&&job!=='swap'?'crosshair':'auto';
     base();
     const trial=state.trials[id],trace=trial?.trace||[];
+    if(!live&&evidenceDesk({fig,root,label,title,story,hint,close},state,id,text,send))return;
+    if(!live&&id==='contract'&&state.flags.witnessPaid)hint.textContent=text('w_contract');
     if(job==='expose'){buildGlass(trace,plate);return;}
     if(id==='rubbing')put(add('span','rubbing'),57.1,52.1).textContent='沈玉娘';
     if(id==='eyes')for(const eye of trace)put(add('span','drop'),eye==='left'?40.8:59.2,45.5);
@@ -250,7 +254,7 @@ export function casebook(text,send,release,sound){
     glass=null;focusAt=null;bandage=null;
     release();id=next||'';cache='';pressed=0;attempted.clear();selected='';down=false;advice=0;
     root.hidden=!id;root.dataset.id=id;root.setAttribute('role','dialog');
-    if(!id){fig.replaceChildren();fig.style.backgroundImage='';return;}
+    if(!id){delete root.dataset.witness;fig.replaceChildren();fig.style.backgroundImage='';return;}
     if(document.pointerLockElement)document.exitPointerLock?.();
     sound.cue('fold',null,.25);job=jobs[id]?.[0]||'read';
   }
@@ -258,7 +262,7 @@ export function casebook(text,send,release,sound){
     state=s;if(next!==id)show(next);
     if(!id)return;
     live=!s.flags[id];
-    const record=s.trials[id],stamp=id+'|'+live+'|'+(record?.rev||0)+'|'+document.documentElement.lang;
+    const record=s.trials[id],stamp=id+'|'+live+'|'+(record?.rev||0)+'|'+!!s.flags.witnessPaid+'|'+document.documentElement.lang;
     if(cache!==stamp){cache=stamp;paint();}
     if(advice&&performance.now()>advice)base();
     if(mask&&live){

@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://unfoldialab.com/rooftop-escape/play" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
+window.__FORCE_MAP__ = 'seowon';
 {
   const base = document.createElement('base');
   const mount = location.pathname.replace(/play(?:\.html|\/(?:index\.html)?)?$/, '');
@@ -16,16 +18,13 @@
   sheet.setAttribute('blocking', 'render');
   sheet.href = 'css/style.css';
   document.head.appendChild(sheet);
-  const archive=sheet.cloneNode();
-  archive.href='css/ferry.css';
-  document.head.appendChild(archive);
   if (location.pathname !== mount + 'play') {
     history.replaceState(history.state, '', mount + 'play' + location.search + location.hash);
   }
 }
 </script>
-<title>NIGHTFALL: ESCAPE · Co-op Survival Horror</title>
-<meta name="description" content="Co-op survival horror anthology. Runs in the browser.">
+<title>Rooftop Escape · Unfoldia Lab</title>
+<meta name="description" content="Midnight 3D co-op survival horror inside Seowon High School. Play in your browser.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <script type="importmap">
 {
@@ -38,29 +37,14 @@
 <script>
 // Resolve the import map before preloading modules on either entry URL.
 {
-  const query = new URLSearchParams(location.search);
   const preload = (href, kind='modulepreload') => {
     const link=document.createElement('link');
     link.rel=kind;link.href=href;
     if(kind==='preload'){link.as='fetch';link.crossOrigin='anonymous';}
     document.head.appendChild(link);
   };
-  for(const name of ['vendor/three.module','game','map-jiangshi','vendor/addons/utils/BufferGeometryUtils']){
-    preload('js/'+name+'.js');
-  }
-  if(query.get('map')==='jiangshi'&&(query.get('start')==='1'||query.get('qa')==='1'&&query.get('menu')!=='1')){
-    for(const name of ['vendor/addons/loaders/GLTFLoader','map02/estate','map02/voyage','map02/words','map02/fittings','map02/atelier']){
-      preload('js/'+name+'.js');
-    }
-    // One office-only request supplies the low mips and the three visible desk papers.
-    window.ferryOffice=fetch('assets/map02/office-v1.json',{priority:'high'})
-      .then(r=>r.ok?r.json():null).catch(()=>null);
-    for(const id of ['lantern','grip','abacus','latch','scales','drawerbank','cabinet_key','trunk','freight']){
-      preload('assets/map02/props/'+id+'.glb','preload');
-    }
-    for(const name of ['plan','set','listening','passages','display','reel','casebook','hunt','weather','timber',
-      'navigation','inundation','river-night','cast','votives'])preload('js/map02/'+name+'.js');
-    for(const name of ['js/village-grounding.js','js/village-terrain.js','js/v2-assets.js','assets/v2/cinema/film.js'])preload(name);
+  for(const name of ['vendor/three.module','game','vendor/addons/utils/BufferGeometryUtils','vendor/addons/loaders/GLTFLoader','vendor/addons/utils/SkeletonUtils']){
+    preload('js/'+name+'.js'+(name==='game'?'?v=seowon2':''));
   }
 }
 if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
@@ -68,6 +52,13 @@ if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
 }
 </script>
 <style>
+#retryJoin{margin:12px auto}
+#lobby #btnStart:disabled{opacity:1;background:#181b20;color:#ffe6bf;cursor:default}
+@media(max-height:760px){
+  #lobby{padding-block:12px;gap:8px}
+  #lobby #lobbyList{padding:4px}
+  #lobby #lobbyCode{padding:8px;font-size:32px}
+}
 #btnPause{pointer-events:auto;cursor:pointer;border:1px solid #59534b;color:var(--bone);background:rgba(4,5,7,.72);font:600 12px monospace;padding:3px 9px}
 #btnPause:hover{border-color:var(--amber)}
 #pause .panel{width:min(640px,94vw);padding:24px clamp(14px,4vw,40px)}
@@ -89,45 +80,6 @@ body[data-map="jiangshi"] #breathWrap{top:33%}
 </style>
 </head>
 <body>
-<script>
-{
-  // Warm the first reel independently of the engine. No later chapter is requested here.
-  const q=new URLSearchParams(location.search);
-  if(q.get('map')==='jiangshi'&&(q.get('start')==='1'||q.has('qa')&&q.get('menu')!=='1')){
-    document.documentElement.dataset.ferryBoot='1';
-  }
-  let restoring=false;
-  try{restoring=(!q.has('qa')||q.has('restore'))&&!!localStorage.getItem('nightfall.ferry.watch.six');}catch{}
-  if(document.documentElement.dataset.ferryBoot&&!restoring&&(!q.has('qa')||q.get('fast')!=='1')&&!navigator.connection?.saveData){
-    const v=document.createElement('video');
-    v.playsInline=true;
-    v.preload='auto';
-    v.disablePictureInPicture=true;
-    v.poster='assets/map02/film/opening.jpg';
-    const format=v.canPlayType('video/mp4; codecs="avc1.42E01E"')?'mp4':'webm';
-    const show=q.get('start')==='1'||q.get('qa')==='1'&&q.get('menu')!=='1';
-    v.src='assets/map02/film/opening.'+format;
-    window.ferryLead={v,format,first:0,skip:false};
-    if(show){
-      const intro=window.ferryLead;
-      v.id='ferryFirst';
-      v.style.cssText='display:block;position:fixed;inset:0;z-index:120;width:100%;height:100%;object-fit:contain;background:#090707';
-      document.body.append(v);
-      const painted=()=>{intro.first=performance.now()};
-      if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(painted);
-      else v.addEventListener('playing',painted,{once:true});
-      v.play().catch(()=>{if(v.isConnected){v.muted=true;v.play().catch(()=>{});}});
-      intro.skipEarly=e=>{
-        if(!e.repeat&&['KeyE','Space'].includes(e.code)){
-          e.preventDefault();intro.skip=true;v.pause();v.remove();
-        }
-      };
-      addEventListener('keydown',intro.skipEarly);
-      intro.timer=setTimeout(()=>{if(window.ferryLead===intro){v.remove();v.pause();}},16000);
-    }
-  }
-}
-</script>
 <canvas id="c"></canvas>
 <div id="err"></div>
 
@@ -194,7 +146,7 @@ body[data-map="jiangshi"] #breathWrap{top:33%}
   <div class="mb">
     
     <h2>Laptop or desktop needed</h2>
-    <p>Nightfall: Escape is played with a <b>keyboard and mouse</b>, so it can't be controlled on a phone or tablet.</p>
+    <p>Rooftop Escape is played with a <b>keyboard and mouse</b>, so it can't be controlled on a phone or tablet.</p>
     <p>Open this link on your computer:</p>
     <code>unfoldialab.com/rooftop-escape/play</code>
     <div class="mbBtns"><button type="button" id="mbCopy">Copy link</button><a href="./">See the game page</a></div>
@@ -226,7 +178,7 @@ if(isMobileDevice()){
 <div id="v2Load" class="layer hidden">
   <div class="v2lBox">
     <div class="v2lKicker">SEOWON HIGH SCHOOL · EMERGENCY BROADCAST</div>
-    <div id="v2LoadTxt">LOADING 3D HORROR ASSETS...</div>
+    <div id="v2LoadTxt" role="status">LOADING 3D HORROR ASSETS...</div>
     <div class="v2lBar"><div id="v2LoadFill"></div></div>
   </div>
 </div>
@@ -245,7 +197,7 @@ if(isMobileDevice()){
     </div>
   </nav>
   <main class="menuBody">
-  <h1>NIGHTFALL: <span>ESCAPE</span></h1>
+  <h1>ROOFTOP <span>ESCAPE</span></h1>
   <div class="sub" id="menuSub">Seowon High School · Outbreak Night</div>
   <div id="menuCard">
     <div class="menuTabs">
@@ -253,11 +205,6 @@ if(isMobileDevice()){
       <button class="btn small" id="tabHow">How to play</button>
     </div>
     <div id="panePlay">
-      <div id="campaignPicker">
-        <button data-map-card="seowon"></button>
-        <button data-map-card="jiangshi"></button>
-        <p></p>
-      </div>
       <div class="row"><label id="lblMode">Game mode</label>
         <div class="modeRow" role="group" aria-labelledby="lblMode">
           <button type="button" class="modeCard on" id="modeScary" aria-pressed="true">
@@ -301,7 +248,7 @@ if(isMobileDevice()){
     </div>
   </div>
   </main>
-  <div id="menuFooter">Nightfall: Escape by Unfoldia Lab · unfoldialab.com</div>
+  <div id="menuFooter">Rooftop Escape by Unfoldia Lab · unfoldialab.com</div>
 </div>
 
 <!-- LOBBY -->
@@ -453,96 +400,47 @@ if(isMobileDevice()){
 </div>
 
 
-<script>
-function fillSchoolArt(){
-  for(const img of document.querySelectorAll('img[data-src]'))if(!img.getAttribute('src'))img.src=img.dataset.src;
-}
-if(!document.documentElement.dataset.ferryBoot)fillSchoolArt();
-else addEventListener('nightfall:mapchange',e=>{if(e.detail.mapId==='seowon')fillSchoolArt();});
-</script>
+
 <script type="module">
 import './js/vox.js';
 import './js/i18n-extra.js';
-// Give the browser one decode turn before WebGL initialization.
-if(window.ferryLead?.v?.readyState<2&&!window.ferryLead.skip){
-  await new Promise(done=>{
-    const v=window.ferryLead.v;
-    const finish=()=>{v.removeEventListener('loadeddata',finish);clearTimeout(timer);done();};
-    const timer=setTimeout(finish,470);
-    v.addEventListener('loadeddata',finish,{once:true});
-  });
-}
-await import('./js/game.js');
-import { editions, campaignsCopy } from './js/anthology.js';
-import { resolveMapId, COMING_SOON_CAMPAIGNS } from './js/campaigns.js';
-const maps = ['seowon','jiangshi'];
+await import('./js/game.js?v=seowon2');
+const TITLES = {
+  en: ['ROOFTOP <span>ESCAPE</span>', 'Rooftop Escape · Unfoldia Lab', 'Seowon High School · Outbreak Night'],
+  zh: ['天台<span>逃生</span>', '天台逃生 · Unfoldia Lab', '瑞原高中 · 午夜封锁'],
+  id: ['ROOFTOP <span>ESCAPE</span>', 'Rooftop Escape · Unfoldia Lab', 'SMA Seowon · Malam Wabah'],
+  vi: ['ROOFTOP <span>ESCAPE</span>', 'Rooftop Escape · Unfoldia Lab', 'Trường Seowon · Đêm Bùng Phát'],
+};
+const COPIED = { en: 'Copied', zh: '已复制', id: 'Disalin', vi: 'Đã sao chép' };
 const menu = document.querySelector('#menu');
-const picker = menu.querySelector('#campaignPicker');
-const lobby = document.querySelector('#lobby');
-const pickerHome = document.createComment('campaign picker');
-picker.before(pickerHome);
-new MutationObserver(()=>{
-  const inLobby=lobby.style.display==='flex';
-  if(inLobby) lobby.querySelector('#lbTitle').after(picker);
-  else pickerHome.after(picker);
-  for(const button of picker.querySelectorAll('button')) button.disabled=inLobby&&!window.__game?.G.host;
-}).observe(lobby,{attributes:true,attributeFilter:['style']});
 const subtitle = menu.querySelector('#menuSub');
 const footer = menu.querySelector('#menuFooter');
-let selected = resolveMapId();
 function refreshMenu(){
-  const lang = document.documentElement.lang;
-  const t = editions[lang], c = campaignsCopy[lang];
-  const i = maps.indexOf(selected);
-  document.body.dataset.map = selected;
-  document.title = t[0]+' · '+c[i];
-  menu.querySelector('h1').innerHTML = t[0].replace(/(:| ·) /,'$1 <span>')+'</span>';
-  const sub = '0'+(i+1)+' · '+c[i]+' · '+c[i+2]+(i?' · '+t[17]:'');
-  if(subtitle.textContent!==sub) subtitle.textContent=sub;
-  const tr=window.__game?.T;
+  const lang = TITLES[document.documentElement.lang] ? document.documentElement.lang : 'en';
+  const [h1, docTitle, sub] = TITLES[lang];
+  document.body.dataset.map = 'seowon';
+  document.title = docTitle;
+  menu.querySelector('h1').innerHTML = h1;
+  if(subtitle.textContent !== sub) subtitle.textContent = sub;
+  const credit = 'Rooftop Escape by Unfoldia Lab · unfoldialab.com';
+  if(footer.textContent !== credit) footer.textContent = credit;
+  const lc = document.querySelector('#lobbyCode');
+  if(lc) lc.dataset.success = COPIED[lang] || 'Copied';
+  const tr = window.__game?.T;
   if(tr){
-    menu.querySelector('#menuHow').innerHTML=i ? c[7]+'<br>'+tr('ming_controls') : tr('howto');
-    menu.querySelector('#modeTitleScary').textContent=i?t[20]:tr('mode_scary');
-    menu.querySelector('#modeTitleLite').textContent=i?t[22]:tr('mode_lite');
-    menu.querySelector('#modeDescScary').textContent=i?t[21]:tr('mode_scary_d');
-    menu.querySelector('#modeDescLite').textContent=i?t[23]:tr('mode_lite_d');
-    const controls=document.querySelector('#ctrlList');
-    controls.classList.toggle('ferryKeys',!!i);
-    if(i)controls.textContent=tr('ming_controls');
-    else controls.innerHTML=tr('ctrl');
+    menu.querySelector('#menuHow').innerHTML = tr('howto');
+    menu.querySelector('#modeTitleScary').textContent = tr('mode_scary');
+    menu.querySelector('#modeTitleLite').textContent = tr('mode_lite');
+    menu.querySelector('#modeDescScary').textContent = tr('mode_scary_d');
+    menu.querySelector('#modeDescLite').textContent = tr('mode_lite_d');
+    const controls = document.querySelector('#ctrlList');
+    controls.classList.remove('ferryKeys');
+    controls.innerHTML = tr('ctrl');
   }
-  const credit = 'Nightfall: Escape by Unfoldia Lab · unfoldialab.com';
-  if(footer.textContent!==credit) footer.textContent=credit;
-  document.querySelector('#lobbyCode').dataset.success=t[19];
-  picker.querySelectorAll('button').forEach((button,j)=>{
-    button.setAttribute('aria-pressed',i===j);
-    button.classList.toggle('active',i===j);
-    const detail = j ? t[17]+' · '+t[14] : t[16].replace(' 2026','')+' · '+t[11];
-    button.innerHTML='0'+(j+1)+' · '+c[j]+'<small>'+detail+'</small>';
-  });
-  picker.querySelector('p').innerHTML='<b>'+t[10]+'</b> · '+COMING_SOON_CAMPAIGNS.map((item,j)=>
-    '0'+(j+3)+' '+item.title[lang].split(' · ')[0].replace(' Sanatorium','')).join(' · ');
 }
-window.addEventListener('nightfall:mapsync',e=>{selected=resolveMapId(e.detail.mapId);refreshMenu();});
-function syncMap(){
-  if(menu.getClientRects().length && window.__game?.G) window.__game.G.mapId=selected;
-}
-picker.addEventListener('click',e=>{
-  const button=e.target.closest('[data-map-card]');
-  if(!button || button.disabled || !picker.getClientRects().length)return;
-  selected=button.dataset.mapCard;
-  const u=new URL(location.href);
-  u.searchParams.set('map',selected);
-  history.replaceState(null,'',u);
-  syncMap();
-  refreshMenu();
-  window.dispatchEvent(new CustomEvent('nightfall:mapchange',{detail:{mapId:selected}}));
-});
-for(const button of menu.querySelectorAll('#btnSolo,#btnHost')) button.addEventListener('click',syncMap,true);
-// The game rewrites these labels on language and mode changes.
 const labels = new MutationObserver(refreshMenu);
-for(const node of [subtitle,footer]) labels.observe(node,{childList:true});
-labels.observe(document.documentElement,{attributeFilter:['lang']});
+for(const node of [subtitle, footer]) labels.observe(node, {childList: true});
+labels.observe(document.documentElement, {attributeFilter: ['lang']});
 refreshMenu();
 </script>
 </body>
