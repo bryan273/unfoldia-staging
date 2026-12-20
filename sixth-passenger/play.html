@@ -73,7 +73,7 @@ if (navigator.webdriver || new URLSearchParams(location.search).has('qa')) {
 @media(max-height:760px){
   #lobby{padding-block:12px;gap:8px}
   #lobby #lobbyList{padding:4px}
-  #lobby #lobbyCode{padding:8px;font-size:32px}
+  #lobby #lobbyCode{padding:8px 50px 8px 16px;font-size:32px}
 }
 #btnPause{pointer-events:auto;cursor:pointer;border:1px solid #59534b;color:var(--bone);background:rgba(4,5,7,.72);font:600 12px monospace;padding:3px 9px}
 #btnPause:hover{border-color:var(--amber)}
@@ -93,10 +93,10 @@ body[data-map="jiangshi"] #goals .q{font-size:14px;line-height:1.45;margin-botto
 body[data-map="jiangshi"] #prompt .pr{white-space:normal;text-align:center;max-width:72vw}
 body[data-map="jiangshi"] #hintKey{max-width:44vw;color:#d2b792}
 body[data-map="jiangshi"] #breathWrap{top:33%}
-body[data-map="jiangshi"] #menuBg{background:linear-gradient(90deg,rgba(7,10,13,.88) 0%,rgba(7,10,13,.56) 52%,rgba(7,10,13,.22) 100%),url('assets/hero.webp') 70% center/cover no-repeat!important}
+body[data-map="jiangshi"] #menuBg,body[data-map="jiangshi"] #lobby::before,body.liteMenu[data-map="jiangshi"] #menuBg,body.liteMenu[data-map="jiangshi"] #lobby::before{background:linear-gradient(90deg,rgba(7,10,13,.88) 0%,rgba(7,10,13,.56) 52%,rgba(7,10,13,.22) 100%),url('assets/hero.webp') 70% center/cover no-repeat!important}
 </style>
 </head>
-<body>
+<body data-map="jiangshi">
 <script>
 {
   // Warm the first reel independently of the engine. No later chapter is requested here.

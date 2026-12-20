@@ -3839,8 +3839,11 @@ function buildCity(parent){
   const blocks=[],effects=[];
   const box=(x,z,y,w,d,h,front=0,end=front,tint=1)=>blocks.push([x,y+h*.5,z,w,h,d,front,end,tint]);
   const fx=(x,y,z,w,h,type,offset=0)=>effects.push([x,y,z,w,h,1,type,random()*12,offset]);
-  // Outward-facing walls skirt the real plates. Backface culling leaves the stairs open inside.
-  box(0,0,-.08,48.45,20.45,CFG.ROOF_Y-.21,1,1);
+  // Outward-facing perimeter walls skirt the real plates without spanning the stair cutout.
+  for(const side of [-1,1]){
+    box(0,side*10.15,-.08,48.45,.15,CFG.ROOF_Y-.21,1,1);
+    box(side*24.15,0,-.08,.15,20.15,CFG.ROOF_Y-.21,1,1);
+  }
   // A solid belt spans the stair cutout. Its top would hide the whole
   // descending flight whenever the roof group enters the render set.
   for(let j=1;j<CFG.FLOORS;j++){
@@ -11273,9 +11276,16 @@ function primeLobbyFilm(){
   const reel=REELS[ancient()?'js_intro':'night'];
   if(!reel)return;
   const src=reel.base+'.'+filmSources(video)[0];
-  if(video.getAttribute('src')===src)return;
-  video.preload='auto';
+  const wantPreload=V2.bootReady?'auto':'metadata';
+  if(video.getAttribute('src')===src){
+    if(video.preload!==wantPreload)video.preload=wantPreload;
+    return;
+  }
+  video.preload=wantPreload;
   video.src=src;
+  if(!V2.bootReady)V2.loadingPromise?.then(ok=>{
+    if(ok&&!film&&!G.started&&!net.start&&video.getAttribute('src')===src)video.preload='auto';
+  });
 }
 function showLobby(){
   $('menu').style.display='none';
@@ -11614,9 +11624,11 @@ function bootRun(mode,cont){
   if(ld)ld.classList.remove('hidden');
   progress(0,1);
   let timer;
-  const timeout=new Promise(resolve=>timer=setTimeout(resolve,6000));
+  const guestWait=G.mp&&!G.host&&!ancient();
+  const timeout=new Promise(resolve=>timer=setTimeout(resolve,guestWait?2600:6000));
   const pack=V2.preloadBoot(G.mapId,(n,total)=>progress(n*.8,total),mode);
-  Promise.race([pack,timeout]).then(()=>{
+  const readyRace=guestWait&&V2.corePromise?Promise.race([V2.corePromise,timeout]):Promise.race([pack,timeout]);
+  readyRace.then(()=>{
     clearTimeout(timer);
     progress(80,100);
     setTimeout(finishBoot,0);
