@@ -1,0 +1,552 @@
+﻿.w3-cat,
+.w3-prefs {
+  box-sizing: border-box;
+  color: #f8f4ee;
+  background: #161c2b;
+  font: 16px/1.5 var(--ui, system-ui);
+  --edge: clamp(24px, 5vw, 88px);
+}
+.w3-cat *,
+.w3-prefs * {
+  box-sizing: border-box;
+}
+.w3-cat {
+  min-height: 100dvh;
+  position: relative;
+  padding: 24px var(--edge) 104px;
+}
+.w3-cat :is(button, a),
+.w3-prefs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 9px 16px;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  border: 0;
+  border-radius: 24px;
+  background: #293346;
+  cursor: pointer;
+}
+.w3-cat :focus-visible,
+.w3-prefs :focus-visible {
+  outline: 3px solid #a0e6ff;
+  outline-offset: 2px;
+}
+.w3-cat button:disabled {
+  opacity: 0.66;
+  cursor: default;
+}
+.w3-cat :is(h1, h2, p),
+.w3-prefs h3 {
+  margin: 0 0 8px;
+}
+.w3-cat h1 {
+  font: 700 clamp(28px, 3vw, 42px) / 1.12 var(--display, system-ui);
+}
+.w3-cat img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+.w3-cat picture {
+  display: grid;
+  place-items: center;
+  background: #232b3d;
+  color: #ced6df;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.w3-cat ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.w3-cat .game-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  position: relative;
+  z-index: 1;
+}
+.w3-cat .game-bar > a:first-child {
+  margin-right: auto;
+}
+.w3-cat .spotlight {
+  position: relative;
+  margin: -96px calc(-1 * var(--edge)) 0;
+  min-height: 570px;
+  background: #232b3d;
+}
+.w3-cat .spotlight > picture {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+.w3-cat .spotlight:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #121823ed, transparent 72%),
+    linear-gradient(0deg, #161c2b, transparent 38%);
+}
+.w3-cat .feature {
+  position: absolute;
+  z-index: 1;
+  left: var(--edge);
+  bottom: 68px;
+  width: min(510px, 42vw);
+}
+.w3-cat .feature a,
+.w3-cat .casting > button,
+.w3-prefs button:last-child[type="submit"] {
+  background: #f28e75;
+  color: #121823;
+}
+.w3-cat :is(.rail, .genres) {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 8px 0;
+}
+.w3-cat .rail > li {
+  flex: 0 0 312px;
+  scroll-snap-align: start;
+}
+.w3-cat .genres button {
+  flex: none;
+}
+.w3-cat .game-dock {
+  position: fixed;
+  z-index: 4;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  width: min(476px, calc(100% - 32px));
+  min-height: 60px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #202738;
+}
+.w3-cat .game-dock a {
+  flex: 1;
+  background: transparent;
+  padding: 4px;
+}
+.w3-cat .posters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+.w3-cat :is(.posters, .rail) a {
+  display: block;
+  padding: 0;
+  background: transparent;
+}
+.w3-cat .posters picture,
+.w3-cat .synopsis > picture,
+.w3-cat .portraits picture {
+  aspect-ratio: 3/4;
+}
+.w3-cat .rail picture {
+  aspect-ratio: 16/9;
+}
+.w3-cat .dossier-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  gap: 48px;
+  padding-top: 24px;
+}
+.w3-cat .synopsis {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  align-content: start;
+  gap: 16px;
+}
+.w3-cat .synopsis :is(h2, .cast) {
+  grid-column: 1/-1;
+}
+.w3-cat .cast li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+.w3-cat .cast picture {
+  grid-row: span 2;
+  width: 72px;
+  height: 72px;
+}
+.w3-cat .portraits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 154px));
+  gap: 12px;
+}
+.w3-cat .portraits button {
+  display: block;
+  padding: 0;
+  background: transparent;
+  min-width: 0;
+  position: relative;
+}
+.w3-cat .portraits button[aria-checked="true"] picture {
+  outline: 3px solid #f7c96b;
+  outline-offset: -3px;
+  box-shadow: 0 0 20px #f28e7540;
+}
+.w3-cat .portraits button[aria-checked="true"]:after {
+  content: "✓";
+  position: absolute;
+  bottom: 24px;
+  right: 8px;
+  background: #f7c96b;
+  color: #121823;
+  border-radius: 50%;
+  padding: 2px 8px;
+}
+.w3-cat .casting label,
+.w3-cat output,
+.w3-prefs output,
+.w3-prefs label {
+  display: block;
+  margin-block: 12px;
+}
+.w3-cat input,
+.w3-prefs textarea {
+  display: block;
+  background: #f8f4ee;
+  color: #161c2b;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  font: inherit;
+}
+.w3-prefs {
+  width: 680px;
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 32px;
+  border: 0;
+  border-radius: 28px;
+  background: #232b3d;
+}
+.w3-prefs::backdrop {
+  background: #080d17ad;
+}
+.w3-prefs [role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.w3-cat .genres [aria-pressed="true"],
+.w3-prefs :is([aria-checked="true"], [aria-pressed="true"]) {
+  color: #121823;
+  background: #f7c96b;
+}
+@media (max-width: 1199px) {
+  .w3-cat {
+    --edge: 32px;
+  }
+  .w3-cat .spotlight {
+    min-height: 466px;
+  }
+  .w3-cat .feature {
+    bottom: 52px;
+    width: 420px;
+  }
+  .w3-cat .posters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .w3-cat .rail > li {
+    flex-basis: 264px;
+  }
+  .w3-cat .dossier-layout {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    gap: 28px;
+  }
+  .w3-cat .portraits {
+    grid-template-columns: repeat(4, minmax(0, 128px));
+    gap: 10px;
+  }
+  .w3-prefs {
+    width: 620px;
+    padding: 24px;
+  }
+}
+@media (max-width: 759px) {
+  .w3-cat {
+    --edge: 16px;
+    padding-top: 8px;
+  }
+  .w3-cat .game-bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 4px;
+    min-height: 104px;
+  }
+  .w3-cat .game-bar button {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .w3-cat .game-bar button:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .w3-cat .spotlight {
+    min-height: 478px;
+    margin-top: -112px;
+  }
+  .w3-cat .feature {
+    bottom: 44px;
+    width: calc(100% - 32px);
+  }
+  .w3-cat .rail > li {
+    flex-basis: 246px;
+  }
+  .w3-cat .dossier-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .w3-cat .posters,
+  .w3-cat .portraits,
+  .w3-prefs [role="radiogroup"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .w3-prefs {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    max-height: 94dvh;
+    border-radius: 24px 24px 0 0;
+    padding: 16px;
+  }
+  .w3-cat .game-dock {
+    font-size: 13px;
+  }
+  .w3-cat .cast picture {
+    height: 52px;
+    width: 52px;
+  }
+}
+.w3-cat[data-view="story"] {
+  isolation: isolate;
+}
+.w3-cat .soft-back {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+  pointer-events: none;
+}
+.w3-cat .soft-back:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #161c2bd9;
+}
+.w3-cat .soft-back span {
+  display: none;
+}
+.w3-cat .cast small {
+  grid-column: 2;
+}
+.w3-prefs[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  overflow: visible;
+}
+.w3-prefs > section {
+  overflow: auto;
+  padding: 4px;
+  overscroll-behavior: contain;
+}
+.w3-prefs > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.w3-prefs > footer button {
+  margin-inline-end: 8px;
+}
+html:has(dialog.w3-prefs[open]) {
+  overflow: hidden;
+}
+.w3-cat input {
+  height: 48px;
+  font-size: 16px;
+}
+.w3-cat .genres button[aria-pressed="true"]:before,
+.w3-prefs button[aria-checked="true"]:before {
+  content: "✓";
+  margin-inline-end: 4px;
+}
+/* Wave Fix 3: localized sample badge, inline Dossier preferences, wardrobe. */
+.w3-cat .badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #d9b96f;
+  color: #303342;
+  font: 600 12px/1.4 var(--ui, system-ui);
+  letter-spacing: 0.04em;
+}
+.w3-cat .quick-prefs {
+  grid-column: 1/-1;
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #232b3dcc;
+  box-shadow: inset 0 0 0 1px #f8f4ee1f;
+}
+.w3-cat .quick-row {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.w3-cat .quick-label {
+  font-weight: 600;
+  color: #e9dde4;
+  font-size: 14px;
+}
+.w3-cat .quick-row [role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.w3-cat .quick-row [role="radio"] {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 14px;
+  background: #303d53;
+}
+.w3-cat .quick-row [aria-checked="true"] {
+  background: #2878e8;
+  color: #f8f4ee;
+}
+.w3-cat .quick-prefs output {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 13px;
+  color: #d9b96f;
+}
+.w3-cat .cast li[data-route="compatible"] small {
+  color: #d9a6b8;
+  font-weight: 600;
+}
+.w3-cat .lookbook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 16px;
+}
+.w3-cat .lookbook small {
+  color: #ced6df;
+}
+.w3-cat .lookbook-host {
+  --gold: #f7c96b;
+  --surface: #232b3d;
+  --glass: linear-gradient(155deg, #1c2331fa, #121823f5);
+  --rim: inset 0 0 0 1px #fff4de40;
+  display: contents;
+}
+@media (max-width: 759px) {
+  .w3-cat .quick-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+/* Desktop lobby: the first row of story titles clears the floating dock. */
+@media (min-width: 760px) {
+  .w3-cat[data-view="lobby"] .spotlight {
+    min-height: clamp(380px, 50dvh, 570px);
+  }
+  .w3-cat[data-view="lobby"] .feature {
+    bottom: 40px;
+  }
+  .w3-cat[data-view="lobby"] .rail picture {
+    aspect-ratio: 16/8;
+  }
+  .w3-cat {
+    padding-bottom: 120px;
+  }
+}
+
+/* Story 03 flagship banner and the VI / EN / ZH / ID hub switch. */
+.w3-cat .s03-flagship {
+  display: grid; gap: 6px; text-decoration: none; color: #F4F6F8; padding: clamp(16px, 2.6vw, 28px);
+  border-radius: 18px; border: 1px solid rgba(212, 175, 55, .6); margin: 12px 0;
+  background: radial-gradient(70% 90% at 85% 20%, rgba(212, 175, 55, .22), transparent 60%),
+    linear-gradient(135deg, #A4243B 0%, #1D3557 48%, #12161F 100%);
+  box-shadow: 0 18px 40px rgba(18, 22, 31, .35);
+  font-family: "Inter", "Be Vietnam Pro", system-ui, sans-serif; overflow-wrap: anywhere;
+}
+.w3-cat .s03-flagship:lang(zh) { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.w3-cat .s03-flagship .badge { justify-self: start; padding: 2px 10px; border-radius: 99px; background: #D4AF37; color: #12161F; font-weight: 700; }
+.w3-cat .s03-flagship .title { font-size: clamp(22px, 2.8vw, 34px); line-height: 1.15; }
+.w3-cat .s03-flagship .premise { max-width: 70ch; line-height: 1.5; opacity: .92; }
+.w3-cat .s03-flagship .meta { color: #D4AF37; font-size: 14px; }
+.w3-cat .s03-flagship .cta { justify-self: start; margin-top: 4px; padding: 8px 16px; border-radius: 12px; background: #A4243B; border: 1px solid #D4AF37; font-weight: 700; }
+.w3-cat .s03-flagship:focus-visible { outline: 3px solid #D4AF37; outline-offset: 3px; }
+.w3-cat .lang-switch { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.w3-cat .lang-switch button { min-width: 44px; }
+.w3-cat .lang-switch button[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor; font-weight: 700; }
+
+/* Shared sunlit library and feature navigation. */
+.w3-cat:is([data-view=lobby],[data-view=library],[data-view=collection]) {
+  background:linear-gradient(150deg,#f3e9dc,#f8f4ee 46%,#e9dde4);
+  color:#303342; padding-top:env(safe-area-inset-top);
+}
+.w3-cat .game-bar { justify-content:space-between; border-bottom:1px solid #c2aa8b66; margin-bottom:16px; }
+.w3-cat:is([data-view=lobby],[data-view=library],[data-view=collection]) :is(button,.saved-run a) {
+  color:#303342; background:#fffaf2; box-shadow:inset 0 0 0 1px #30334222; font-size:14px;
+}
+.w3-cat .game-bar > a:first-child { padding:0; color:inherit; background:none; }
+.w3-cat .game-bar > a:first-child:hover,.w3-cat :is(.posters,.rail) a:hover { color:#9e303d; }
+.w3-cat .game-bar .lang-switch { gap:0; }
+.w3-cat .game-bar .lang-switch button { color:inherit; padding-inline:8px; box-shadow:none; background:none; font-weight:600; }
+.w3-cat .game-bar .lang-switch [aria-pressed=true],.w3-cat .genres [aria-pressed=true],.w3-cat .game-dock a[aria-current] {
+  background:#303342; color:#fffaf2; box-shadow:none;
+}
+.w3-cat .game-dock { box-shadow:0 6px 32px #252a3826; border:1px solid #ddcbb7; border-radius:18px; background:#fffaf3; }
+.w3-cat .game-dock a { border-radius:12px; color:#303342; font-weight:600; font-size:14px; }
+.w3-cat .game-dock a:hover { color:#972234; background:#fae8da; }
+.w3-cat .spotlight { color:#fff; border-radius:20px; overflow:hidden; }
+.w3-cat .posters, .w3-cat .rail { padding-top:12px; }
+.w3-cat :is(.posters,.rail) h2 { font-size:20px; line-height:1.2; margin-block:6px; }
+.w3-cat :is(.posters,.rail) p { font-size:14px; }
+.w3-cat :is(.posters,.rail) .badge { color:#8b2a36; background:none; padding:0; }
+.w3-cat .posters a,.w3-cat .rail a { color:inherit; }
+.w3-cat[data-view=library] .s03-flagship { margin-bottom:24px; }
+.w3-cat[data-view=library] > button { margin:4px 4px 6px 0; }
+.w3-cat :focus-visible { outline:3px solid #2878e8; outline-offset:2px; }
+@media(max-width:759px) {
+  .w3-cat .game-bar { display:flex; flex-wrap:wrap; gap:5px; padding-block:6px; margin-bottom:10px; }
+  .w3-cat .game-bar > a:first-child { font-size:21px; }
+  .w3-cat .game-bar > button { font-size:12px; padding:6px 8px; }
+  .w3-cat .game-bar > button:nth-child(2) { order:1; margin-right:auto; }
+  .w3-cat .game-bar .lang-switch { order:2; }
+  .w3-cat .game-bar .lang-switch button { min-width:44px; min-height:44px; }
+  .w3-cat .game-dock { width:calc(100% - 20px); bottom:calc(6px + env(safe-area-inset-bottom)); }
+  .w3-cat .game-dock a { font-size:12px; overflow-wrap:anywhere; }
+  .w3-cat .genres { gap:8px; }
+  .w3-cat .posters { gap:18px 12px; }
+}
