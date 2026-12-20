@@ -120,11 +120,14 @@ let _SkeletonUtils = null;
 const bootKeys = new Set([
   'wall','floor','ceil','stair','board','blood','door_outbreak','door_outbreak_drill',
   'fp_hands','flashlight_fp',
-  'door_kit','school_kit','locker_bank','desk_chair_kr','flashlight_pickup',
+  'door_kit','school_kit','flashlight_pickup',
 ]);
+const coreSpawnKeys = ['wall','floor','ceil','stair','board','blood','fp_hands','flashlight_fp','door_kit','flashlight_pickup'];
 
 export const V2 = {
   bootReady: false,
+  coreReady: false,
+  corePromise: null,
   maxConcurrent: 6,
   _pending: new Map(),
   _progress: new Set(),
@@ -258,7 +261,18 @@ export const V2 = {
     _SkeletonUtils = skeleton;
     const loader = new GLTFLoader(), textures = new THREE.TextureLoader();
     const tasks = [];
-    const include = key => ming ? (background || !streamed.has(key)) : bootKeys.has(key) !== background;
+    const isBootKey = key => bootKeys.has(key) && key !== (this.lite ? 'door_outbreak' : 'door_outbreak_drill');
+    const include = key => ming ? (background || !streamed.has(key)) : isBootKey(key) !== background;
+    const checkCore = () => {
+      if (ming || background || this.coreReady) return;
+      const doorKey = this.lite ? 'door_outbreak_drill' : 'door_outbreak';
+      const pbrOk = ['wall','floor','ceil','stair','board','blood',doorKey].every(k => this.pbrRaw[k]?.albedo);
+      const glbOk = this.vmGltf.fp_hands && this.vmGltf.flashlight_fp && this.propGltf.door_kit && this.propGltf.flashlight_pickup;
+      if (pbrOk && glbOk) {
+        this.coreReady = true;
+        this._resolveCore?.(true);
+      }
+    };
     for (const [bucket, files] of [[this.charGltf, ming?mingCharacters:CHAR_FILES], [this.vmGltf, ming?mingVM:VM_FILES], [this.propGltf, ming?mingProps:PROP_FILES]]) {
       for (const [key, path] of Object.entries(files)) {
         if (!include(key) || bucket[key]) continue;
@@ -268,7 +282,9 @@ export const V2 = {
           const character = bucket === this.charGltf;
           this._sanitizeGltf(gltf, key, character, !character && key !== 'helicopter_uh60');
           bucket[key] = gltf;
+          this.ready = true;
           this._notify(key);
+          checkCore();
         }]);
       }
     }
@@ -287,11 +303,15 @@ export const V2 = {
             tex.colorSpace = channel === 'albedo' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
             tex.anisotropy = 4;
             (this.pbrRaw[key] ??= {})[channel] = tex;
+            this.ready = true;
             if(ming&&this._pbrCache)for(const cached of this._pbrCache.keys()){
               if(cached.startsWith(key+'|'))this._pbrCache.delete(cached);
             }
           } finally {
-            if (!--remaining && (!ming||Object.keys(this.pbrRaw[key]||{}).length===3)) this._notify(key);
+            if (!--remaining && (!ming||Object.keys(this.pbrRaw[key]||{}).length===3)) {
+              this._notify(key);
+              checkCore();
+            }
           }
         }]);
       }
@@ -308,9 +328,9 @@ export const V2 = {
       // Keep equipment and nearby actors ahead of later encounters. In
       // particular, never queue a boss or roof prop ahead of the first door.
       const order=background
-        ? ['crowbar_fp','battery_pack','medkit_box','crowbar_pickup','smg_fp','medkit_fp','flare_fp',
+        ? ['locker_bank','desk_chair_kr','crowbar_fp','battery_pack','medkit_box','crowbar_pickup','smg_fp','medkit_fp','flare_fp',
           'survivor_m','survivor_f','student_m','student_f','bot','safe_room_padlock','security_kit']
-        : ['door_kit','floor','wall','door_outbreak','fp_hands','flashlight_pickup','flashlight_fp','school_kit'];
+        : ['wall','floor','door_outbreak','door_outbreak_drill','flashlight_pickup','fp_hands','flashlight_fp','door_kit','ceil','stair','board','blood','school_kit'];
       const rank=k=>{const n=order.indexOf(k);return n<0?order.length:n;};
       tasks.sort(([a],[b])=>rank(a)-rank(b));
       if(background)later=key=>!order.includes(key);
@@ -338,17 +358,26 @@ export const V2 = {
     const id = resolveMapId(mapId);
     if (this.mapId !== id) {
       this.mapId=id;
-      this.bootReady=this.ready=false;
-      this.loadingPromise=this._stream=null;
+      this.bootReady=this.coreReady=this.ready=false;
+      this.loadingPromise=this.corePromise=this._stream=null;
     }
     if (this.bootReady) return true;
     if (onProgress) this._progress.add(onProgress);
     if (!this.loadingPromise) {
       this.lite = mode === 'lite';
-      this.loadingPromise = this._loadTier(false,id).then(() => this.mapId===id && (this.bootReady = this.ready = true))
+      this.corePromise = new Promise(resolve => { this._resolveCore = resolve; });
+      this.loadingPromise = this._loadTier(false,id).then(() => {
+        if (this.mapId === id) {
+          this.bootReady = this.coreReady = this.ready = true;
+          this._resolveCore?.(true);
+          return true;
+        }
+        return false;
+      })
         .catch(error => {
           console.warn('Using procedural assets', error);
           this.loadingPromise = null;
+          this._resolveCore?.(false);
           return false;
         }).finally(() => this._progress.clear());
     }
