@@ -1161,12 +1161,20 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
     }
 
     let runningInlineBg = null;
-    const isS05Ch36Epilogue = meta?.storyId === "w2_s05" && sc.sceneId === "ch36.s06";
-    const isS05Ch36DocxSpec = meta?.storyId === "w2_s05" && sc.sceneId === "ch36.s07";
+    let prevAuthoredNodeBg = sc.defaultBgId || null;
+    const isSharedGoodEpilogue =
+      (meta?.storyId === "w2_s05" && sc.sceneId === "ch36.s06") ||
+      (meta?.storyId === "w2_ct_03" && sc.sceneId === "ch42.s03");
+    const firstNodeRaw = String(sc.nodes?.[0]?.text || "");
+    const isDocxReceiptSpecScene =
+      (meta?.storyId === "w2_s05" && sc.sceneId === "ch36.s07") ||
+      (meta?.storyId === "w2_ct_03" && sc.sceneId === "ch42.s04") ||
+      (ch.chapter === meta?.totalChapters &&
+        /HÓA\s+ĐƠN\s+QUYẾT\s+ĐỊNH|DECISION\s+RECEIPT/iu.test(firstNodeRaw));
 
     const nodes = (sc.nodes || []).map((rawNd) => {
       let nd = rawNd;
-      if (isS05Ch36DocxSpec) {
+      if (isDocxReceiptSpecScene) {
         const specKey = nd.textKey || `${nd.nodeId}.txt`;
         localeMap[specKey] = "";
         return {
@@ -1177,7 +1185,7 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
           choices: [],
           conditions: { flag: "__W2_SKIP_DOCX_RECEIPT_SPEC__" },
         };
-      } else if (isS05Ch36Epilogue && !nd.conditions) {
+      } else if (isSharedGoodEpilogue && !nd.conditions) {
         nd = {
           ...nd,
           conditions: {
@@ -1193,7 +1201,9 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       if (nd.crossroads && ch.chapter < minCrossroadsCh) {
         nd = { ...nd, crossroads: false };
       }
-      const hasExplicitNodeBg = Boolean(nd.bgId && nd.bgId !== sc.defaultBgId);
+      const rawNodeBg = nd.bgId || null;
+      const hasExplicitNodeBg = Boolean(rawNodeBg && rawNodeBg !== prevAuthoredNodeBg);
+      if (rawNodeBg) prevAuthoredNodeBg = rawNodeBg;
       const inlineBg = extractInlineW2BgCue(nd.text, ch.title, sc.title, meta, bgEntries, manifestAssets);
       if (hasExplicitNodeBg) {
         runningInlineBg = nd.bgId;
@@ -1280,13 +1290,15 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
             gender: inferViGender({ id: spk, name: dispName, role: "" }),
             secondary: castList.filter((c) => !c.secondary).length >= 4,
           };
-          castList.push(dynNpc);
+          const existingThumb = manifestAssets[`${spk}_neutral`]?.thumb || manifestAssets[spk]?.thumb;
+          if (!hasPass5Overlay || existingThumb) {
+            castList.push(dynNpc);
+          }
           castIdSet.add(spk);
           if (!hasPass5Overlay) {
             castMatchers.push({ id: spk, name: dispName });
           }
           localeMap[`${spk}.role`] = "";
-          const existingThumb = manifestAssets[`${spk}_neutral`]?.thumb || manifestAssets[spk]?.thumb;
           const thumb = existingThumb || (hasPass5Overlay ? null : synthesizeW2CharacterUrl(meta, dynNpc, "neutral", true));
           for (const expr of ["neutral", "warm", "cold", "angry", "shocked", "vulnerable"]) {
             const aid = `${spk}_${expr}`;

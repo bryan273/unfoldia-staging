@@ -70,14 +70,17 @@ export function resolveW2McAssetId({ storyId, mcId, expr = "neutral", chapter = 
   if (!mcId || typeof hasAsset !== "function") return null;
   const cleanExpr = expr || "neutral";
 
-  // Story-stage wardrobe progression for CT-03 (court/coronation chapters & endings 1/3)
+  // Story-stage wardrobe progression for CT-03 (Ch.29 & Ch.39 court assemblies, plus Endings 1 & 3)
   if (storyId === "w2_ct_03") {
-    const isHighCourt = chapter === 29 || (chapter >= 38 && chapter <= 41 && (!ending || ending === 1 || ending === 3));
+    const isHighCourt =
+      chapter === 29 ||
+      chapter === 39 ||
+      ((chapter === 40 || chapter === 41) && (ending === 1 || ending === 3));
     if (isHighCourt) {
       const coronExpr = `${mcId}_coron_${cleanExpr}`;
       if (hasAsset(coronExpr)) return coronExpr;
       const coronBase = `${mcId}_coron`;
-      if (hasAsset(coronBase) && (cleanExpr === "neutral" || cleanExpr === "cold")) return coronBase;
+      if (hasAsset(coronBase)) return coronBase;
     }
   }
 

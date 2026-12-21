@@ -1504,6 +1504,34 @@ html[data-motion="off"] .wi3 .s03-stage .s03-actor img {
   }
 }
 
+.wi3.s03-episode[data-w2="true"] .s03-ensemble .layer {
+  transition: none;
+}
+.wi3.s03-episode[data-w2="true"][data-state="decision"] .s03-reader:not([data-type="split"]),
+.wi3.s03-episode[data-w2="true"] .s03-reader[data-type="choice"] {
+  max-height: min(62dvh, calc(100dvh - var(--s03-hud-height, 56px) - 148px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.wi3.s03-episode[data-w2="true"][data-state="decision"] .s03-stage[data-group="three"] .s03-ensemble img {
+  bottom: 2%;
+  width: min(37vw, 336px, 56cqh);
+}
+.wi3.s03-episode[data-w2="true"][data-state="decision"] .s03-stage[data-group="three"] .s03-sprite .layer img {
+  bottom: 3%;
+  width: min(40vw, 362px, 59cqh);
+}
+@media (max-width: 759px) {
+  .wi3.s03-episode[data-w2="true"][data-state="decision"] .s03-stage[data-group="three"] .s03-ensemble img {
+    bottom: clamp(18px, calc(var(--s03-reader-height, 340px) - 235px), 215px);
+    width: min(64vw, 272px, 42cqh);
+  }
+  .wi3.s03-episode[data-w2="true"][data-state="decision"] .s03-stage[data-group="three"] .s03-sprite .layer img {
+    bottom: clamp(20px, calc(var(--s03-reader-height, 340px) - 230px), 222px);
+    width: min(70vw, 302px, 45cqh);
+  }
+}
+
 /* Multi-plane 2D character performance layers (strictly below collarbone/chin so face never double-exposes) */
 .wi3.s03-episode[data-w2="true"] .s03-stage .w2-perf-clone {
   pointer-events: none;
