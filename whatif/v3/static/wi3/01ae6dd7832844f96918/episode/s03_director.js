@@ -919,6 +919,55 @@ export function resolveComposition({
     };
   }
 
+  // 2b. W2 explicit dual-actor stage cue (e.g. `[SPRITE_TONG_YEN_SERIOUS_LEFT] [SPRITE_LAM_DUC_TENSE_RIGHT]` or `SPRITE_LINYI_AND_SONGYAN_CHOICE`).
+  if (!isS03 && cue?.partnerActor) {
+    const pId = actorFor(cue.partnerActor);
+    const mId = actorFor(cue.actor || node.speakerId);
+    const pMedia = pId
+      ? resolveActorMedia({
+          node,
+          actor: pId,
+          expr: cue.partnerExpression || "neutral",
+          run,
+          wardrobe,
+          spriteFor,
+          art,
+          playerSpeakers,
+          isS03,
+        })
+      : null;
+    const mMedia = mId
+      ? resolveActorMedia({
+          node,
+          actor: mId,
+          expr: cue.expression || node.spriteExpression || "neutral",
+          run,
+          wardrobe,
+          spriteFor,
+          art,
+          playerSpeakers,
+          isS03,
+        })
+      : subject;
+    if (pMedia?.src && mMedia?.src && pId !== mId) {
+      return {
+        family: "two-shot",
+        composition: "dialogue-two",
+        shot: "medium",
+        look,
+        insertSurface: "",
+        focusSide: "right",
+        bondTier: resolveBondTier(run, mId),
+        bgPan: "",
+        bgArrival,
+        autoCaptionKey,
+        main: { src: mMedia.src, fallback: mMedia.fallback, pose: subject.pose || "", isProp: false, actor: mId },
+        flankMode: false,
+        wings: [{ ...pMedia, pose: "", isProp: false }, null],
+      };
+    }
+  }
+
   // 3. Framed Prop Insert (authoritative cue.prop or shot === "insert").
   const isPropInsert = dir?.family !== "two-shot" && !!(cue?.prop || subject.shot === "insert");
   if (isPropInsert) {
@@ -1124,8 +1173,35 @@ export function resolveComposition({
     Boolean(subject.src) &&
     !cue?.prop &&
     (!authoredShot || authoredShot === "close");
+  const w2McNarrationBeat =
+    !isS03 &&
+    node.type === "narration" &&
+    playerSpeakers.has(activeActor) &&
+    !hasNonMediumAuthoredShot &&
+    !cue?.prop;
+  const w2NpcNarrationBeat =
+    !isS03 &&
+    node.type === "narration" &&
+    isRenderableNpc(activeActor, graph) &&
+    !hasNonMediumAuthoredShot &&
+    !cue?.prop;
+  const w2RoomContinuityBeat =
+    !isS03 &&
+    node.type === "narration" &&
+    !subject.src &&
+    !node.cgId &&
+    !node.stageCgId &&
+    !cue?.prop;
 
-  if (mcSpeakingDialogue || npcSpeakingDialogue || conversationalChoice || overShoulderThought) {
+  if (
+    mcSpeakingDialogue ||
+    w2McNarrationBeat ||
+    npcSpeakingDialogue ||
+    conversationalChoice ||
+    overShoulderThought ||
+    w2NpcNarrationBeat ||
+    w2RoomContinuityBeat
+  ) {
     const ctxScan = scanSceneConversation({
       cur,
       graph,
@@ -1136,6 +1212,15 @@ export function resolveComposition({
       s03Test,
       isS03,
     });
+    const w2SceneHasMc =
+      !isS03 &&
+      (ctxScan.mcSpoke ||
+        ctxScan.mcParticipates ||
+        Boolean(
+          cur?.scene?.nodes?.some(
+            (sn) => playerSpeakers.has(actorFor(sn.speakerId)) || sn.type === "choice",
+          ),
+        ));
 
     if (overShoulderThought && ctxScan.npc) {
       const bMedia = resolveActorMedia({
@@ -1168,7 +1253,7 @@ export function resolveComposition({
       }
     }
 
-    if (mcSpeakingDialogue && ctxScan.npc) {
+    if ((mcSpeakingDialogue || w2McNarrationBeat) && ctxScan.npc) {
       const npcMedia = resolveActorMedia({
         node,
         actor: ctxScan.npc,
@@ -1216,7 +1301,8 @@ export function resolveComposition({
       }
     }
 
-    if (npcSpeakingDialogue && (ctxScan.mcSpoke || ctxScan.mcParticipates)) {
+    const hasMcForTwoShot = !isS03 ? w2SceneHasMc : (ctxScan.mcSpoke || ctxScan.mcParticipates);
+    if ((npcSpeakingDialogue && hasMcForTwoShot) || (w2NpcNarrationBeat && w2SceneHasMc)) {
       const mcMedia = resolveActorMedia({
         node,
         actor: "mc",
@@ -1232,7 +1318,7 @@ export function resolveComposition({
         return {
           family: "two-shot",
           composition: "dialogue-two",
-          shot: subject.shot,
+          shot: subject.shot || "medium",
           look,
           insertSurface: "",
           focusSide: "right",
@@ -1241,6 +1327,48 @@ export function resolveComposition({
           bgArrival,
           autoCaptionKey,
           main: { src: subject.src, fallback: subject.fallback, pose: subject.pose || "", isProp: false, actor: activeActor },
+          flankMode: false,
+          wings: [mcMedia, null],
+        };
+      }
+    }
+
+    if (w2RoomContinuityBeat && ctxScan.npc && hasMcForTwoShot) {
+      const npcMedia = resolveActorMedia({
+        node,
+        actor: ctxScan.npc,
+        expr: ctxScan.npcExpr,
+        run,
+        wardrobe,
+        spriteFor,
+        art,
+        playerSpeakers,
+        isS03,
+      });
+      const mcMedia = resolveActorMedia({
+        node,
+        actor: "mc",
+        expr: ctxScan.mcExpr,
+        run,
+        wardrobe,
+        spriteFor,
+        art,
+        playerSpeakers,
+        isS03,
+      });
+      if (npcMedia.src && mcMedia.src) {
+        return {
+          family: "two-shot",
+          composition: "dialogue-two",
+          shot: "medium",
+          look,
+          insertSurface: "",
+          focusSide: "right",
+          bondTier: resolveBondTier(run, ctxScan.npc),
+          bgPan: "",
+          bgArrival,
+          autoCaptionKey,
+          main: { src: npcMedia.src, fallback: npcMedia.fallback, pose: "", isProp: false, actor: ctxScan.npc },
           flankMode: false,
           wings: [mcMedia, null],
         };

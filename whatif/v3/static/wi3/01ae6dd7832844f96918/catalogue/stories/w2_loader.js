@@ -109,6 +109,7 @@ const PINYIN_TO_VI_TOKENS = Object.freeze({
   zhou: ["chu"],
   jiang: ["giang"],
   chu: ["so", "chu"],
+  song: ["tong"],
   he: ["ha", "ho"],
   li: ["ly", "le"],
   ye: ["da", "diep"],
@@ -128,7 +129,7 @@ const PINYIN_TO_VI_TOKENS = Object.freeze({
   zhe: ["triet"],
   han: ["han"],
   an: ["an"],
-  yi: ["y", "dat", "nghi"],
+  yi: ["y", "dat", "nghi", "duc"],
   chi: ["tri"],
   xi: ["khe", "hy"],
 });
@@ -442,6 +443,11 @@ function matchAliasToCastNpc(aliasRaw, castList) {
   const pool = primaryCast.length ? primaryCast : castList;
   const compactAlias = stripViAccents(aliasRaw).replace(/[^a-z0-9]/g, "");
 
+  if (compactAlias.includes("hotelmanager") || compactAlias === "manager") {
+    const mgr = castList.find((c) => c.id.includes("quan_ly") || c.id.includes("manager"));
+    if (mgr) return mgr;
+  }
+
   for (const c of castList) {
     const cidCompact = c.id.replace(/[^a-z0-9]/g, "");
     if (cidCompact === compactAlias) return c;
@@ -515,8 +521,9 @@ export async function loadW2Index() {
 const SPRITE_EXPR_MAP = Object.freeze({
   CALM: "neutral",
   NEUTRAL: "neutral",
-  SERIOUS: "neutral",
+  SERIOUS: "cold",
   THOUGHTFUL: "neutral",
+  CURIOUS: "neutral",
   COLD: "cold",
   STERN: "cold",
   STOIC: "cold",
@@ -525,6 +532,9 @@ const SPRITE_EXPR_MAP = Object.freeze({
   SMIRK: "cold",
   SUSPICIOUS: "cold",
   DETERMINED: "cold",
+  FOCUSED: "cold",
+  DEFENSIVE: "cold",
+  PROTECTIVE: "cold",
   SMILE: "warm",
   WARM: "warm",
   CHEERFUL: "warm",
@@ -532,6 +542,12 @@ const SPRITE_EXPR_MAP = Object.freeze({
   HAPPY: "warm",
   SOFT: "warm",
   RELIEVED: "warm",
+  RELAXED: "warm",
+  PEACEFUL: "warm",
+  FAREWELL: "warm",
+  LOYAL: "warm",
+  TENDER: "warm",
+  DEVOTION: "warm",
   ANGRY: "angry",
   FURIOUS: "angry",
   GLARE: "angry",
@@ -542,14 +558,72 @@ const SPRITE_EXPR_MAP = Object.freeze({
   TENSE: "shocked",
   FEARFUL: "shocked",
   SCARED: "shocked",
+  URGENT: "shocked",
+  REALIZATION: "shocked",
   SAD: "vulnerable",
   VULNERABLE: "vulnerable",
   HURT: "vulnerable",
+  PAIN: "vulnerable",
   WORRIED: "vulnerable",
   PALE: "vulnerable",
   TEARFUL: "vulnerable",
   CRYING: "vulnerable",
+  SACRIFICE: "vulnerable",
 });
+
+const SPRITE_NON_NAME_MODIFIERS = new Set([
+  "LEFT",
+  "RIGHT",
+  "CENTER",
+  "COAT",
+  "VEST",
+  "JACKET",
+  "LANTERN",
+  "FLASHLIGHT",
+  "TEA",
+  "WINDOW",
+  "TRUE",
+  "FORM",
+  "TRANSLUCENT",
+  "CATCHING",
+  "MC",
+  "FIRE",
+  "SHADOW",
+  "STEWARD",
+  "CHOICE",
+  "AND",
+]);
+
+function parseSingleSpriteTokenGroup(tokens, descText, castList) {
+  if (!tokens.length) return null;
+  let foundExpr = null;
+  // Prefer rightmost recognized emotional token (e.g. ALERT_TENSE -> shocked, MYSTERIOUS_SAD -> vulnerable, FIRE_SMILE_SACRIFICE -> warm/vulnerable)
+  for (let idx = tokens.length - 1; idx >= 1; idx--) {
+    const up = tokens[idx].toUpperCase();
+    if (SPRITE_EXPR_MAP[up]) {
+      // If SMILE precedes SACRIFICE, keep warm bittersweet smile
+      if (up === "SACRIFICE" && idx >= 1 && SPRITE_EXPR_MAP[tokens[idx - 1].toUpperCase()] === "warm") {
+        foundExpr = "warm";
+      } else {
+        foundExpr = SPRITE_EXPR_MAP[up];
+      }
+      break;
+    }
+  }
+  const nameTokens = [];
+  for (let idx = 0; idx < tokens.length; idx++) {
+    const up = tokens[idx].toUpperCase();
+    if (idx > 0 && (SPRITE_EXPR_MAP[up] || SPRITE_NON_NAME_MODIFIERS.has(up))) break;
+    nameTokens.push(tokens[idx]);
+  }
+  const npc =
+    matchAliasToCastNpc(nameTokens.join("_"), castList) ||
+    (tokens.length >= 2 ? matchAliasToCastNpc(tokens.slice(0, 2).join("_"), castList) : null) ||
+    matchAliasToCastNpc(tokens[0], castList);
+  if (!npc) return null;
+  const descExpr = descText ? inferW2DialogueExpression(descText) : null;
+  return { actor: npc.id, expression: foundExpr || descExpr || "neutral" };
+}
 
 const PURE_TAG_RE = /\[(?:BG|CG|SFX|SPRITE|BGM|VFX|CHOICE|GAMEPLAY|MUSIC|AMB)[^\]]*\]/gi;
 
@@ -578,10 +652,10 @@ function inferW2DialogueExpression(cleanText) {
   if (!cleanText || typeof cleanText !== "string") return null;
   const s = cleanText;
   if (/(?:quát|gằn\s+giọng|nổi\s+giận|phẫn\s+nộ|nghiến\s+răng|trừng\s+mắt|đập\s+bàn)/iu.test(s)) return "angry";
-  if (/(?:sững\s+người|sững\s+sờ|kinh\s+hãi|giật\s+mình|hoảng\s+hốt|chết\s+lặng|mở\s+to\s+mắt)/iu.test(s)) return "shocked";
-  if (/(?:nghẹn\s+ngào|rơi\s+lệ|nước\s+mắt|run\s+rẩy|tái\s+nhợt|đau\s+nhói|khản\s+đặc|yếu\s+ớt)/iu.test(s)) return "vulnerable";
-  if (/(?:lạnh\s+lùng|lạnh\s+băng|lạnh\s+nhạt|sắc\s+lạnh|cười\s+lạnh|nhếch\s+môi\s+lạnh)/iu.test(s)) return "cold";
-  if (/(?:mỉm\s+cười\s+dịu|dịu\s+dàng|ấm\s+áp|khẽ\s+cười|ánh\s+mắt\s+mềm\s+lại)/iu.test(s)) return "warm";
+  if (/(?:sững\s+người|sững\s+sờ|kinh\s+hãi|kinh\s+ngạc|giật\s+mình|hoảng\s+hốt|chết\s+lặng|chết\s+sững|mở\s+to\s+mắt|mở\s+lớn|đóng\s+sập|khóa\s+chặt|nghẹt\s+thở|bất\s+động)/iu.test(s)) return "shocked";
+  if (/(?:nghẹn\s+ngào|rơi\s+lệ|nước\s+mắt|run\s+rẩy|khẽ\s+run|tái\s+nhợt|đau\s+nhói|khản\s+đặc|yếu\s+ớt|xót\s+xa|u\s+buồn|cô\s+độc|dằn\s+vặt)/iu.test(s)) return "vulnerable";
+  if (/(?:lạnh\s+lùng|lạnh\s+lẽo|lạnh\s+băng|lạnh\s+nhạt|sắc\s+lạnh|cười\s+lạnh|nhếch\s+môi\s+lạnh|nghiêm\s+trọng|cảnh\s+giác|cảnh\s+báo|chắn\s+trước\s+mặt|đanh\s+lại)/iu.test(s)) return "cold";
+  if (/(?:mỉm\s+cười|bật\s+cười|cười\s+rạng\s+rỡ|dịu\s+dàng|ấm\s+áp|khẽ\s+cười|ánh\s+mắt\s+mềm\s+lại|nhẹ\s+nhõm|thanh\s+thản|biết\s+ơn|tự\s+hào|yêu\s+thương|trân\s+trọng)/iu.test(s)) return "warm";
   return null;
 }
 
@@ -592,24 +666,40 @@ function sanitizeW2NodeText(rawText, castList) {
   let sfxId = null;
   let hasExplicitSpriteCue = false;
 
-  // 1. Preserve atmospheric prose inside `[BG_XXXX_NN: <scene description>]` or `[CG_XXXX_NN - <ending description>]` while stripping the raw tag prefix.
+  // 1. Preserve atmospheric prose inside `[BG_XXXX_NN: <scene description>]`, `[CG_XXXX_NN - <ending description>]`,
+  //    or `[CAPTION: <narrative description>]` (while stripping editorial act-break `[CAPTION: KẾT THÚC HỒI...]`).
+  s = s.replace(/\[\s*CAPTION\s*:\s*KẾT\s+THÚC\s+HỒI[^\]]*\]/giu, "");
+  s = s.replace(/\[\s*CAPTION\s*:\s*([^\]]+)\]/giu, (_, desc) => String(desc || "").trim());
   s = s.replace(/\[(?:BG|CG)_[A-Z0-9_]+\s*(?::|[-–—]\s+)\s*([^\]]+)\]/gi, (_, desc) => String(desc || "").trim());
 
-  // 2. Extract actor + expression cue from `[SPRITE_NAME_EXPR]` before stripping.
-  s = s.replace(/\[SPRITE_([A-Z0-9_]+)\]/gi, (_, body) => {
-    const tokens = String(body || "").split("_").filter(Boolean);
-    if (tokens.length >= 2) {
-      const exprRaw = tokens[tokens.length - 1].toUpperCase();
-      const expr = SPRITE_EXPR_MAP[exprRaw] || "neutral";
-      const nameAlias = tokens.slice(0, -1).join("_");
-      const npc = matchAliasToCastNpc(nameAlias, castList);
-      if (npc) {
-        stageCue = { actor: npc.id, expression: expr };
-        hasExplicitSpriteCue = true;
-      }
+  // 2. Extract actor + expression cue(s) from `[SPRITE_NAME_EXPR]` or `[SPRITE_NAME_EXPR - description]` before stripping.
+  const parsedSprites = [];
+  s = s.replace(/\[\s*SPRITE_([A-Z0-9_]+)(?:\s*[-–—:]\s*([^\]]+))?\]/gi, (_, body, desc) => {
+    const rawTokens = String(body || "").split("_").filter(Boolean);
+    const andIdx = rawTokens.findIndex((t) => t.toUpperCase() === "AND");
+    if (andIdx > 0 && andIdx < rawTokens.length - 1) {
+      const first = parseSingleSpriteTokenGroup(rawTokens.slice(0, andIdx), desc, castList);
+      const second = parseSingleSpriteTokenGroup(rawTokens.slice(andIdx + 1), desc, castList);
+      if (first) parsedSprites.push(first);
+      if (second) parsedSprites.push(second);
+    } else {
+      const one = parseSingleSpriteTokenGroup(rawTokens, desc, castList);
+      if (one) parsedSprites.push(one);
     }
     return "";
   });
+  if (parsedSprites.length === 1) {
+    stageCue = parsedSprites[0];
+    hasExplicitSpriteCue = true;
+  } else if (parsedSprites.length >= 2) {
+    stageCue = {
+      actor: parsedSprites[parsedSprites.length - 1].actor,
+      expression: parsedSprites[parsedSprites.length - 1].expression,
+      partnerActor: parsedSprites[0].actor,
+      partnerExpression: parsedSprites[0].expression,
+    };
+    hasExplicitSpriteCue = true;
+  }
 
   // 3. Extract sound cue from `[SFX_...]` before stripping.
   s = s.replace(/\[SFX_([A-Z0-9_]+)\]/gi, (_, cue) => {
@@ -617,26 +707,35 @@ function sanitizeW2NodeText(rawText, castList) {
     return "";
   });
 
-  // 4. Strip any remaining bracketed production tags `[BG_...]`, `[BGM_...]`, `[VFX_...]`, branch/option headers `[Chọn A]:`, Coin headers, etc.
+  // 4. Strip remaining bracketed production tags `[BG_...]`, `[BGM_...]`, `[VFX_...]`, branch headers `[Chọn A]:` / `[NHÁNH A]` / `[KẾT THÚC NHÁNH]`, Coin headers, and bracketed stat-delta summaries.
   s = s.replace(PURE_TAG_RE, "");
+  s = s.replace(/\[\s*KẾT\s+THÚC\s+NHÁNH\s*\]/giu, "");
   s = s.replace(
-    /\[\s*(?:Chọn|Lựa\s+chọn|Phương\s+án|Nhánh)\s+[A-D1-4][^\]]*\]\s*[-:]?\s*/giu,
+    /\[\s*(?:Chọn|Lựa\s+chọn|Phương\s+án|Nhánh)\s+[A-E1-5][^\]]*\]\s*[-:]?\s*/giu,
     "",
   );
   s = s.replace(
-    /\[\s*(?:HIGH-VALUE\s+COIN\s+CHOICE|LỰA\s+CHỌN\s+COIN|COIN\s+CHOICE|FREE\s+CHOICE|LỰA\s+CHỌN\s+MIỄN\s+PHÍ|MIỄN\s+PHÍ|\d+\s*COINS?\b|[+-][^\]]*\d)[^\]]*\]\s*:?\s*/giu,
+    /\[\s*(?:COIN_CHOICE[^\]]*|HIGH-VALUE\s+COIN\s+CHOICE[^\]]*|LỰA\s+CHỌN\s+COIN[^\]]*|COIN\s+CHOICE[^\]]*|FREE\s+CHOICE[^\]]*|LỰA\s+CHỌN\s+MIỄN\s+PHÍ[^\]]*|MIỄN\s+PHÍ|\d+\s*COINS?\b[^\]]*|[+-][^\]]*\d[^\]]*)\]\s*:?\s*/giu,
     "",
   );
+  // Strip bracketed Vietnamese stat-delta summaries like `[Manh Mối Phòng 404 +6, Chỉ Số Tỉnh Táo (Sanity) +2]`
+  s = s.replace(/\*?\s*\[\s*[^\]\n]{2,80}?[+-]\d+%?(?:\s*[,|]\s*[^\]\n]{2,80}?[+-]\d+%?)*\s*\]/gu, "");
+  // Strip parenthetical inline outcome math like `(Kết quả: Chỉ Số Tỉnh Táo +1% | Hảo Cảm Tống Yến -1 | ...)`
+  s = s.replace(/\(\s*Kết\s+quả\s*:[^)]*[+-]\d+[^)]*\)/giu, "");
 
-  // 5. Strip unbracketed SFX: headers, DOCX outline headings (`Xử lý chi tiết...`, `LỰA CHỌN NHÁNH...`, `[SYSTEM_BADGE_UNLOCKED...]`, pure stat-delta lines), GAMEPLAY INTERACTION / UI doc annotations, and leaked Flag/Prop/CG codes.
+  // 5. Strip unbracketed SFX: headers, DOCX outline/ending UI notes (`Xử lý chi tiết...`, `LỰA CHỌN NHÁNH...`, `[SYSTEM_BADGE_UNLOCKED...]`, `TRẠNG THÁI KẾT THÚC...`, `NÚT QUAY NGƯỢC THỜI GIAN...`), and leaked Flag/Prop/CG codes.
   s = s.replace(/^\s*SFX\s*:\s*$/gim, "");
   s = s.replace(/^\s*SFX\s*:\s*/gim, "");
-  s = s.replace(/^\s*(?:DẪN\s+CHUYỆN|LỜI\s+DẪN)\s*:\s*/giu, "");
+  s = s.replace(/^\s*(?:DẪN\s+CHUYỆN|LỜI\s+DẪN|Hậu\s+quả)\s*:\s*/giu, "");
+  s = s.replace(/^\s*(?:\d+\s*Coins?\s*[-–—]\s*Mở\s*Khóa[^):\n]*|Hoàn\s*hảo\s*[-–—]\s*Giữ\s*trọn[^):\n]*)\)\s*:\s*/giu, "");
+  s = s.replace(/^\s*\[?\s*TRẠNG\s+THÁI\s+KẾT\s+THÚC\s*:[^\]\n]*\]?\s*$/giu, "");
+  s = s.replace(/^\s*-\s*Nguyên\s+nhân\s*:[^\n]*_[A-Za-z0-9_]+[^\n]*$/giu, "");
+  s = s.replace(/^\s*-?\s*\[\s*NÚT\s+QUAY\s+NGƯỢC\s+THỜI\s+GIAN[^\]]*\][^\n]*$/giu, "");
   s = s.replace(/^\s*\[SYSTEM_BADGE_UNLOCKED[^\]]*\]\s*$/giu, "");
   s = s.replace(/\[SYSTEM_BADGE_UNLOCKED[^\]]*\]/giu, "");
   s = s.replace(/^\s*LỰA\s+CHỌN\s+NHÁNH\s+\d+(?:\.\d+)?(?:\s*[-–—:]\s*[^\n]*)?$/giu, "");
   s = s.replace(/^\s*Xử\s+lý\s+chi\s+tiết\s+(?:lựa\s+chọn|high-value\s+coin\s+choice|từng\s+(?:chính\s+sách|phương\s+án|công\s+thức|quyết\s+sách)|các\s+nhánh|khoảnh\s+khắc|cảnh|giai\s+đoạn|màn|toàn\s+bộ)\b[^\n]*$/giu, "");
-  s = s.replace(/^\s*\*?\s*(?:\[\s*[^\]\n]+[+-]\d+\s*\]\s*)+$/giu, "");
+  s = s.replace(/^\s*\*?\s*(?:\[\s*[^\]\n]+[+-]\d+%?\s*\]\s*)+$/giu, "");
   s = s.replace(/^\s*\(\s*[+-]\d+\s+[^)\n]+\)\s*$/giu, "");
   s = s.replace(/\bGAMEPLAY\s+INTERACTION\s*#?\d*\s*:\s*/gi, "");
   s = s.replace(/\(\s*Hệ\s+thống\s+thông\s+báo\s*:[^)]*\b(?:Prop|CG|BG|MAP)_[A-Z0-9_]+[^)]*\)/giu, "");
@@ -669,6 +768,21 @@ function detectW2DocxBranchMarker(rawText, rawSpeaker) {
   }
   if (!s) return null;
 
+  // Case 1b: Bracketed `[NHÁNH A]`, `[NHÁNH A - 6 COINS]`, `[Chọn A]:`, `[Chọn B - 0 Coins (Miễn Phí)]:`
+  const brkMatch =
+    /^\[\s*(?:NHÁNH|Chọn|Lựa\s+chọn)\s+([A-E1-5])([^\]]*)\]\s*[-:]?\s*([\s\S]*)$/iu.exec(s);
+  if (brkMatch) {
+    const brLetter = brkMatch[1].toUpperCase();
+    const metaPart = brkMatch[2] || "";
+    const isCoin = /\b[1-9]\d*\s*COINS?\b/i.test(metaPart);
+    return {
+      branches: [brLetter],
+      inlineText: (brkMatch[3] || "").trim(),
+      isCoinBranch: isCoin && brLetter === "A",
+      isFreeBranch: false,
+    };
+  }
+
   // Case 2: `(Xử lý kết quả nhánh A) <prose>`
   const xlkq = /^\(\s*Xử\s+lý\s+kết\s+quả\s+nhánh\s+([A-E1-5])\s*\)\s*([\s\S]*)$/iu.exec(s);
   if (xlkq) {
@@ -697,8 +811,8 @@ function detectW2DocxBranchMarker(rawText, rawSpeaker) {
   if (!hdr) return null;
   const tail = hdr[1].trim();
 
-  // 4a. Coin vs Free branch markers (`Nếu chọn Lựa chọn Cao Cấp...`, `Nếu chọn [HIGH-VALUE COIN CHOICE...]`, `Nếu chọn Nhánh tiêu chuẩn A...`)
-  if (/^(?:Lựa\s+chọn\s+Cao\s+Cấp|\[[^\]]*COIN[^\]]*\])/iu.test(tail)) {
+  // 4a. Coin vs Free branch markers (`Nếu chọn Lựa chọn Cao Cấp...`, `Nếu chọn Mở Khóa [6 Coins]`, `Nếu chọn [HIGH-VALUE COIN CHOICE...]`, `Nếu chọn Nhánh tiêu chuẩn A...`)
+  if (/^(?:Lựa\s+chọn\s+Cao\s+Cấp|Mở\s+Khóa\s*\[[^\]]*COIN[^\]]*\]|\[[^\]]*COIN[^\]]*\])/iu.test(tail)) {
     const colonIdx = tail.indexOf(":");
     const afterColon = colonIdx >= 0 ? tail.slice(colonIdx + 1).trim() : "";
     return {
@@ -783,6 +897,7 @@ function cleanChoiceDisplayText(raw) {
     "",
   );
   s = s.replace(PURE_TAG_RE, "");
+  s = s.replace(/\*?\s*\[\s*[^\]\n]{2,80}?[+-]\d+%?(?:\s*[,|]\s*[^\]\n]{2,80}?[+-]\d+%?)*\s*\]/gu, "");
   // Strip parenthetical stat/flag/prop/requirement formulas at end or inline
   s = s.replace(
     /\s*\((?:[^)]*\b(?:Flag\s*:|set_flag|Prop_|CG_|BG_|MAP_|Yêu\s+cầu\s+[A-Za-z_]+|Affection_|Trust_|Respect_|Suspicion_|Court_Power|Truth_Progress|[A-Za-z]+_[A-Za-z0-9_]+\s*[+-=><])[^)]*)\)/giu,
@@ -856,6 +971,122 @@ function normalizeChoiceEffects(c, meta, extraStatLabels) {
   return relMutated ? { ...c, relDeltas: nextRel } : c;
 }
 
+function scoreBgLocationText(rawDesc, meta, bgEntries, manifestAssets) {
+  const s = stripViAccents(rawDesc || "");
+  if (!s) return null;
+  if (meta?.storyId === "w2_s05") {
+    if ((s.includes("sanh") || s.includes("den chum")) && (s.includes("tat ngam") || s.includes("vut tat") || s.includes("toi om") || s.includes("den bao"))) {
+      return manifestAssets?.BG_S05_GRAND_LOBBY_BLACKOUT ? "BG_S05_GRAND_LOBBY_BLACKOUT" : "BG_S05_02";
+    }
+    if (s.includes("bac them da") || s.includes("ben ngoai cong chinh") || s.includes("nhin tu ben kia duong") || s.includes("buoi sang mua xuan")) {
+      return manifestAssets?.BG_S05_EXTERIOR_DAWN ? "BG_S05_EXTERIOR_DAWN" : "BG_S05_20";
+    }
+    if (
+      s.includes("tran ngap anh nang") ||
+      s.includes("nang som mai") ||
+      s.includes("rang dong") ||
+      s.includes("nguong cua phong 404 ruc sang") ||
+      s.includes("giao thoa diu em") ||
+      (s.includes("404") && (s.includes("binh minh") || s.includes("anh sang dau ngay")))
+    ) {
+      return "BG_S05_20";
+    }
+    if (s.includes("lo suoi") || s.includes("tang ham") || s.includes("ham b2") || s.includes("giat la")) return "BG_S05_19";
+    if (
+      s.includes("am khoi") ||
+      s.includes("chay xem") ||
+      s.includes("chay do") ||
+      s.includes("bong toi dac quanh") ||
+      s.includes("day xich oan khi") ||
+      s.includes("vong tron quanh chiec dong ho")
+    ) {
+      return "BG_S05_18";
+    }
+    if (s.includes("ban cong") || s.includes("san thuong")) return "BG_S05_16";
+    if (s.includes("thang may")) return "BG_S05_06";
+    if (s.includes("cau thang")) return "BG_S05_08";
+    if (s.includes("phong tra") || s.includes("phong 402")) return "BG_S05_10";
+    if (s.includes("kho luu tru") || s.includes("van phong quan ly") || s.includes("phong truc") || s.includes("phong toi")) return "BG_S05_14";
+    if (s.includes("guong") || s.includes("ba o khoa") || (s.includes("canh cua") && s.includes("404"))) return "BG_S05_12";
+    if (s.includes("quay le tan") || s.includes("quay truc dem") || s.includes("bang chia khoa")) {
+      if (s.includes("den chum pha le") || s.includes("chu nhan khach san")) return "BG_S05_02";
+      return "BG_S05_03";
+    }
+    if (s.includes("sanh chinh") || s.includes("dai sanh") || s.includes("sanh le tan") || s.includes("lo suoi quay le tan")) return "BG_S05_02";
+    if (s.includes("hanh lang tang 4") || s.includes("hanh lang tang bon")) return "BG_S05_09";
+    if (s.includes("hanh lang tang 3")) return "BG_S05_05";
+    if (s.includes("hanh lang tang 2")) return "BG_S05_04";
+  }
+
+  let bestId = null;
+  let bestScore = 0;
+  for (const [bgId, info] of bgEntries || []) {
+    const titleWords = stripViAccents(info?.title || "")
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3 && !["khach", "san", "bach", "tang", "phong", "hanh", "lang"].includes(w));
+    let score = 0;
+    for (const w of titleWords) {
+      if (s.includes(w)) score += w === "404" || w === "1938" ? 5 : 2;
+    }
+    const rawTitle = stripViAccents(info?.title || "");
+    if (rawTitle.includes("404") && s.includes("404")) score += 4;
+    if (rawTitle.includes("thang may") && s.includes("thang may")) score += 5;
+    if (rawTitle.includes("le tan") && s.includes("le tan")) score += 5;
+    if (rawTitle.includes("sanh") && s.includes("sanh")) score += 4;
+    if (rawTitle.includes("san thuong") && s.includes("san thuong")) score += 5;
+    if (rawTitle.includes("guong") && s.includes("guong")) score += 3;
+    if (rawTitle.includes("tang 2") && s.includes("tang 2")) score += 4;
+    if (rawTitle.includes("tang 3") && s.includes("tang 3")) score += 4;
+    if (rawTitle.includes("tang 4") && s.includes("tang 4")) score += 3;
+    if (score > bestScore) {
+      bestScore = score;
+      bestId = bgId;
+    }
+  }
+  return bestScore >= 3 ? bestId : null;
+}
+
+function extractInlineW2BgCue(rawText, chTitle, scTitle, meta, bgEntries, manifestAssets) {
+  if (typeof rawText !== "string" || !rawText.includes("[BG_")) return null;
+  const m = /\[\s*(BG_[A-Z0-9_]+)(?:\s*(?::|[-–—]\s+)\s*([^\]]+))?\]/i.exec(rawText);
+  if (!m) return null;
+  const tagId = m[1].toUpperCase();
+  const desc = (m[2] || "").trim();
+  const isBareNumbered = /^BG_[A-Z0-9]+?\d*_\d{1,2}$/i.test(tagId);
+
+  // 1. Named semantic slug (e.g. `BG_S05_BOILER_ROOM_BURNT`, `BG_S05_03_ELEVATOR_STUCK_FLOOR4`) directly registered in manifest
+  if (!isBareNumbered && manifestAssets?.[tagId]) {
+    return tagId;
+  }
+  // 2. Inline prose description inside `[BG_...: <prose>]` overrides chunk-local numbering!
+  if (desc) {
+    const byDesc = scoreBgLocationText(desc, meta, bgEntries, manifestAssets);
+    if (byDesc) return byDesc;
+  }
+  // 3. Named semantic slug fallback by English/VI slug tokens
+  if (!isBareNumbered) {
+    const slugText = tagId.replace(/^BG_[A-Z0-9]+?\d*_/i, "").replaceAll("_", " ").toLowerCase();
+    const enToViHints = slugText
+      .replace(/\blobby\b/g, "sanh chinh")
+      .replace(/\bstairwell|stairs\b/g, "cau thang")
+      .replace(/\belevator\b/g, "thang may")
+      .replace(/\bboiler|basement\b/g, "lo suoi tang ham")
+      .replace(/\bdarkroom|archive\b/g, "kho luu tru")
+      .replace(/\bkey board|reception\b/g, "quay le tan")
+      .replace(/\bmirror|locks|sealed door|frosted glass|distorted\b/g, "canh cua 404 guong")
+      .replace(/\bfire memory|interior dim|burnt\b/g, "am khoi chay do")
+      .replace(/\bdawn\b/g, "binh minh 404")
+      .replace(/\bcorridor|floor4|fourth floor|hallway\b/g, "hanh lang tang 4");
+    const bySlug = scoreBgLocationText(enToViHints, meta, bgEntries, manifestAssets);
+    if (bySlug) return bySlug;
+  }
+  // 4. Bare `[BG_CODE_NN]`: check chapter/scene title first if chunk-local numbering diverges, otherwise direct manifest ID
+  const byTitle = scoreBgLocationText(`${scTitle || ""} ${chTitle || ""}`, meta, bgEntries, manifestAssets);
+  if (byTitle) return byTitle;
+  if (manifestAssets?.[tagId]) return tagId;
+  return null;
+}
+
 function resolveSceneBgOverride(sc, chNum, meta, bgEntries, manifestAssets) {
   if (!bgEntries || bgEntries.length < 4) return null;
   if (chNum === 1 && sc.defaultBgId) return null;
@@ -865,35 +1096,9 @@ function resolveSceneBgOverride(sc, chNum, meta, bgEntries, manifestAssets) {
   const allStuckOnFirst = nodes.every((n) => !n.bgId || n.bgId === firstBgId);
   if (!allStuckOnFirst) return null;
 
-  const sampleText = stripViAccents(
-    `${sc.title || ""} ${nodes.slice(0, 5).map((n) => n.text || "").join(" ")}`,
-  );
-  let bestId = null;
-  let bestScore = 0;
-  for (const [bgId, info] of bgEntries) {
-    const titleWords = stripViAccents(info?.title || "")
-      .split(/[^a-z0-9]+/)
-      .filter((w) => w.length >= 3 && !["khach", "san", "bach", "tang", "phong", "hanh", "lang"].includes(w));
-    let score = 0;
-    for (const w of titleWords) {
-      if (sampleText.includes(w)) score += w === "404" || w === "1938" ? 5 : 2;
-    }
-    const rawTitle = stripViAccents(info?.title || "");
-    if (rawTitle.includes("404") && sampleText.includes("404")) score += 4;
-    if (rawTitle.includes("thang may") && sampleText.includes("thang may")) score += 5;
-    if (rawTitle.includes("le tan") && sampleText.includes("le tan")) score += 5;
-    if (rawTitle.includes("sanh") && sampleText.includes("sanh")) score += 4;
-    if (rawTitle.includes("san thuong") && sampleText.includes("san thuong")) score += 5;
-    if (rawTitle.includes("guong") && sampleText.includes("guong")) score += 3;
-    if (rawTitle.includes("tang 2") && sampleText.includes("tang 2")) score += 4;
-    if (rawTitle.includes("tang 3") && sampleText.includes("tang 3")) score += 4;
-    if (rawTitle.includes("tang 4") && sampleText.includes("tang 4")) score += 3;
-    if (score > bestScore) {
-      bestScore = score;
-      bestId = bgId;
-    }
-  }
-  if (bestId && bestScore >= 3) return bestId;
+  const sampleText = `${sc.title || ""} ${nodes.slice(0, 5).map((n) => n.text || "").join(" ")}`;
+  const hit = scoreBgLocationText(sampleText, meta, bgEntries, manifestAssets);
+  if (hit) return hit;
   // Deterministic progression across authored BGs so 36-chapter stories never stay locked on BG_01
   const idx = ((Math.max(1, chNum) - 1) + (sc.sceneIndex || 0)) % bgEntries.length;
   return bgEntries[idx][0];
@@ -954,19 +1159,94 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       }
     }
 
+    let runningInlineBg = null;
+    const isS05Ch36Epilogue = meta?.storyId === "w2_s05" && sc.sceneId === "ch36.s06";
+    const isS05Ch36DocxSpec = meta?.storyId === "w2_s05" && sc.sceneId === "ch36.s07";
+
     const nodes = (sc.nodes || []).map((rawNd) => {
       let nd = rawNd;
+      if (isS05Ch36DocxSpec) {
+        nd = { ...nd, conditions: { flag: "__W2_SKIP_DOCX_RECEIPT_SPEC__" } };
+      } else if (isS05Ch36Epilogue && !nd.conditions) {
+        nd = {
+          ...nd,
+          conditions: {
+            any: [
+              { flag: "ENDING", eq: 1 },
+              { flag: "ENDING", eq: 2 },
+              { flag: "ENDING", eq: 3 },
+              { flag: "ENDING", eq: 4 },
+            ],
+          },
+        };
+      }
       if (nd.crossroads && ch.chapter < minCrossroadsCh) {
         nd = { ...nd, crossroads: false };
       }
-      if (effectiveDefaultBg && (!nd.bgId || (bgEntries.length <= 2 && nd.bgId === bgEntries[0]?.[0]) || overrideBg)) {
+      const inlineBg = extractInlineW2BgCue(nd.text, ch.title, sc.title, meta, bgEntries, manifestAssets);
+      if (inlineBg) {
+        runningInlineBg = inlineBg;
+      } else if (
+        meta?.storyId === "w2_s05" &&
+        sc.sceneId === "ch04.s01" &&
+        typeof nd.text === "string" &&
+        /vụt\s+tắt\s+tối\s+om/iu.test(nd.text) &&
+        manifestAssets?.BG_S05_GRAND_LOBBY_BLACKOUT
+      ) {
+        runningInlineBg = "BG_S05_GRAND_LOBBY_BLACKOUT";
+      } else if (
+        meta?.storyId === "w2_s05" &&
+        sc.sceneId === "ch34.s01" &&
+        typeof nd.text === "string" &&
+        /CG_S05_07|bừng\s+sáng\s+ánh\s+vàng/iu.test(nd.text)
+      ) {
+        runningInlineBg = "BG_S05_20";
+      }
+      if (runningInlineBg) {
+        nd = { ...nd, bgId: runningInlineBg };
+      } else if (effectiveDefaultBg && (!nd.bgId || (bgEntries.length <= 2 && nd.bgId === bgEntries[0]?.[0]) || overrideBg)) {
         nd = { ...nd, bgId: effectiveDefaultBg };
       }
       const spk = nd.speakerId;
+      const castPrefixHit =
+        spk && !castIdSet.has(spk)
+          ? castList.find((c) => spk.startsWith(`${c.id}_`))
+          : null;
+      const mcPrefixQuoted =
+        spk &&
+        /^(?:toi|ban|mc)_/.test(spk) &&
+        typeof nd.text === "string" &&
+        /["“]/.test(nd.text);
       if (spk && MC_THOUGHT_SPEAKERS.has(spk)) {
         nd = { ...nd, type: "thought", speakerId: "mc" };
-      } else if (spk && MC_DIALOGUE_SPEAKERS.has(spk)) {
-        nd = { ...nd, type: nd.type === "narration" ? "dialogue" : nd.type, speakerId: "mc" };
+      } else if (spk && (MC_DIALOGUE_SPEAKERS.has(spk) || mcPrefixQuoted)) {
+        const spkExpr = /sung_nguoi|giat_minh|hoang/.test(spk)
+          ? "shocked"
+          : /mim_cuoi|bat_cuoi/.test(spk)
+            ? "warm"
+            : /run_ray|nghen/.test(spk)
+              ? "vulnerable"
+              : nd.spriteExpression;
+        nd = {
+          ...nd,
+          type: nd.type === "narration" ? "dialogue" : nd.type,
+          speakerId: "mc",
+          ...(spkExpr ? { spriteExpression: spkExpr } : {}),
+        };
+      } else if (castPrefixHit) {
+        const spkExpr = /mim_cuoi|bat_cuoi|tan_dong/.test(spk)
+          ? "warm"
+          : /sung_nguoi|kinh_ngac/.test(spk)
+            ? "shocked"
+            : /lanh|nhiu_may/.test(spk)
+              ? "cold"
+              : nd.spriteExpression;
+        nd = {
+          ...nd,
+          type: nd.type === "narration" ? "dialogue" : nd.type,
+          speakerId: castPrefixHit.id,
+          ...(spkExpr ? { spriteExpression: spkExpr } : {}),
+        };
       } else if (spk && (spk === "loi_dan" || isNonCharacterStageSpeaker(spk, statSlugSet))) {
         nd = { ...nd, type: "narration", speakerId: null };
       } else if (spk && !castIdSet.has(spk)) {
@@ -1007,15 +1287,27 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       }
 
       const textKey = nd.textKey || `${nd.nodeId}.txt`;
-      // Pass 5 / 5.1 Fix: extract authored [CG_...] tag from node text into nd.cgId (gallery CGs) or nd.stageCgId (event/ending CGs in manifest)
+      // Pass 5 / 5.2 Fix: extract authored [CG_...] tag from node text into nd.cgId (gallery CGs) or nd.stageCgId (event/ending CGs in manifest)
       if (!nd.cgId && !nd.stageCgId && typeof nd.text === "string") {
         const cgMatch = nd.text.match(/\[\s*(CG_[A-Z0-9_]+)(?:\s*[:\-–—\]\s])/i);
         if (cgMatch) {
-          const candCg = cgMatch[1].toUpperCase();
-          if (meta?.assetsMeta?.cgs && Object.hasOwn(meta.assetsMeta.cgs, candCg)) {
-            nd = { ...nd, cgId: candCg };
-          } else if (manifestAssets && manifestAssets[candCg]) {
-            nd = { ...nd, stageCgId: candCg };
+          let candCg = cgMatch[1].toUpperCase();
+          if (meta?.storyId === "w2_s05") {
+            // Reconcile chunk-local CG numbering in S05 Packs 1-2 with actual scene locations:
+            if (sc.sceneId === "ch07.s01" && candCg === "CG_S05_02") {
+              candCg = ""; // Ch.07 is outdoor 4F moonlit balcony, not reception desk ledger
+            } else if (sc.sceneId === "ch10.s01" && candCg === "CG_S05_03") {
+              candCg = "CG_S05_04"; // Ch.10 is 02:15 AM elevator breakdown rescue
+            } else if (sc.sceneId === "ch18.s01" && candCg === "CG_S05_04") {
+              candCg = manifestAssets?.CG_S05_CH18_BOILER_SAFE ? "CG_S05_CH18_BOILER_SAFE" : "";
+            }
+          }
+          if (candCg) {
+            if (meta?.assetsMeta?.cgs && Object.hasOwn(meta.assetsMeta.cgs, candCg)) {
+              nd = { ...nd, cgId: candCg };
+            } else if (manifestAssets && manifestAssets[candCg]) {
+              nd = { ...nd, stageCgId: candCg };
+            }
           }
         }
       }
@@ -1035,10 +1327,22 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
         sfxId = inferW2FoleySfxId(cleanText, meta?.tabNum);
       }
       if (typeof cleanText === "string") localeMap[textKey] = cleanText || "...";
-      if (!stageCue && nd.type === "narration" && !nd.speakerId && !nd.cgId && !nd.stageCgId && typeof cleanText === "string" && cleanText) {
-        const hit = castMatchers.find((c) => cleanText.includes(c.name));
-        if (hit) {
-          stageCue = { actor: hit.id, expression: inferredExpr || nd.spriteExpression || "neutral" };
+      if (nd.type === "narration" && !nd.speakerId && !nd.cgId && !nd.stageCgId && typeof cleanText === "string" && cleanText) {
+        if (!stageCue) {
+          const hit = castMatchers.find((c) => cleanText.includes(c.name));
+          if (hit) {
+            stageCue = { actor: hit.id, expression: inferredExpr || nd.spriteExpression || "neutral" };
+          }
+        } else if (stageCue.actor === "mc" && !stageCue.partnerActor) {
+          const hit = castMatchers.find((c) => cleanText.includes(c.name));
+          if (hit) {
+            stageCue = {
+              actor: hit.id,
+              expression: inferredExpr || stageCue.expression || "neutral",
+              partnerActor: "mc",
+              partnerExpression: stageCue.expression || "neutral",
+            };
+          }
         }
       }
       const choices = (nd.choices || []).map((rawChoice) => {
@@ -1084,16 +1388,57 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
   // 2) Gate unwired DOCX consequence blocks (`Nếu chọn A...`, `Kết quả Lựa chọn B...`, `Xử lý chi tiết Nhánh A...`, `speakerId="neu_chon_b"`)
   //    to their matching `branchOf: { choiceId, optionId }` so players only experience the consequence of the option they actually picked.
   const allNodes = scenes.flatMap((sc) => sc.nodes);
+  // Pre-pass: synthesize missing Coin Option A on 1-option `COIN CHOICE #N: <N> COINS - <label>` nodes (e.g. S05 ch34.s01.n007)
+  for (const cn of allNodes) {
+    if (cn.choices?.length === 1 && !(cn.choices[0].coinCost > 0)) {
+      const rawPrompt = String(cn._rawDocxText || localeMap[cn.textKey] || "").trim();
+      const coinHdr =
+        /^COIN\s+CHOICE\s*#?\d*\s*:\s*(\d+)\s*COINS?\s*[-–—:]\s*([\s\S]+)$/iu.exec(rawPrompt);
+      if (coinHdr) {
+        const cost = Number(coinHdr[1]) || 6;
+        const desc = cleanChoiceDisplayText(
+          coinHdr[2].replace(/\bMở\s+khóa\s+bằng\s+\d+\s*Coins?\s*:\s*/iu, " — "),
+        );
+        const cid = `${cn.nodeId}.c_coin`;
+        const lKey = `${cid}.lbl`;
+        localeMap[lKey] = desc;
+        localeMap[cn.textKey] = "Quyết định then chốt";
+        cn.choices.unshift({
+          id: cid,
+          branch: "A",
+          label: desc,
+          brief: "",
+          labelKey: lKey,
+          coinCost: cost,
+          unlockCgId: null,
+          statDeltas: {},
+          relDeltas: {},
+          setFlags: {},
+          conditions: null,
+          outcomeNodeIds: [],
+          nextNodeId: null,
+        });
+      }
+    }
+  }
+
   const parseDocxOptionBullet = (rawStr) => {
     if (typeof rawStr !== "string") return null;
     const t = rawStr.trim();
     if (!t) return null;
-    const letM = /^([A-E])(?:\.\*?|:\s|\)\s)\s*(?:\[\s*(\d+)\s*Coins?\s*\]\s*)?([\s\S]+)$/iu.exec(t);
+    // Matches `A. ...`, `- A. ...`, `C.* ...`, `- [A] ...`, `- [A] [6 COINS...] ...`, `- A [6 COINS...]: ...`, `- B [MIỄN PHÍ]: ...`
+    const letM =
+      /^(?:-\s*)?(?:\[\s*([A-E])\s*\]|([A-E])(?:\.\*?|:\s|\)\s|\s+(?=\[)))\s*(?:\[\s*([^\]]*?)\s*\]\s*:?\s*)?([\s\S]+)$/iu.exec(
+        t,
+      );
     if (letM) {
-      const coin = letM[2] ? Number(letM[2]) : 0;
-      const lbl = cleanChoiceDisplayText(letM[3]);
+      const br = (letM[1] || letM[2] || "A").toUpperCase();
+      const bracketMeta = letM[3] || "";
+      const coinM = /\b(\d+)\s*Coins?\b/i.exec(bracketMeta);
+      const coin = coinM ? Number(coinM[1]) : 0;
+      const lbl = cleanChoiceDisplayText(letM[4]);
       if (lbl && lbl.length >= 6) {
-        return { branch: letM[1].toUpperCase(), coinCost: Number.isFinite(coin) ? coin : 0, label: lbl };
+        return { branch: br, coinCost: Number.isFinite(coin) ? coin : 0, label: lbl };
       }
     }
     const bulM =
@@ -1124,10 +1469,11 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
     const firstOpt = parseDocxOptionBullet(cur._rawDocxText);
     if (!firstOpt) continue;
 
-    // Case A: Attach orphaned B / C option bullets to a preceding 1-option choice node (e.g. S05 ch05.s01.n011 -> n013 B., n016 C.)
+    // Case A: Attach orphaned B / C option bullets to a preceding 1- or 2-option choice node (e.g. S05 ch05..07, ch20..25)
     if (firstOpt.branch !== "A") {
       let prevChoiceIdx = -1;
-      for (let p = i - 1; p >= Math.max(0, i - 6); p--) {
+      for (let p = i - 1; p >= Math.max(0, i - 10); p--) {
+        if (allNodes[p].chapterEnd) break;
         if (allNodes[p].choices?.length) {
           prevChoiceIdx = p;
           break;
@@ -1189,10 +1535,11 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       continue;
     }
 
-    // Case B: Consecutive A / B (/ C) option bullets where no choice card was compiled (e.g. CT-03 Ch.21/23/39 Coin vs Free, S05 Ch.18, CT-02 Ch.11)
-    const collected = [{ idx: i, opt: firstOpt }];
+    // Case B: Consecutive A / B (/ C) option bullets (including inline outcome nodes between A and B, e.g. S05 Ch.22)
+    const collected = [{ idx: i, opt: firstOpt, inlineBetween: [] }];
     let cursor = i + 1;
-    while (cursor < Math.min(allNodes.length, i + 6)) {
+    let gapNodes = [];
+    while (cursor < Math.min(allNodes.length, i + 10)) {
       const cand = allNodes[cursor];
       if (cand.choices?.length || cand.gameplay || cand.chapterEnd) break;
       if (cand._pureStageCue) {
@@ -1200,9 +1547,24 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
         continue;
       }
       const parsed = parseDocxOptionBullet(cand._rawDocxText);
-      if (!parsed || collected.some((x) => x.opt.branch === parsed.branch)) break;
-      collected.push({ idx: cursor, opt: parsed });
-      cursor++;
+      if (parsed) {
+        if (collected.some((x) => x.opt.branch === parsed.branch)) break;
+        collected[collected.length - 1].inlineBetween = gapNodes;
+        gapNodes = [];
+        collected.push({ idx: cursor, opt: parsed, inlineBetween: [] });
+        cursor++;
+        continue;
+      }
+      // Allow up to 2 inline outcome nodes between option bullets (e.g. S05 Ch.22 A. -> n009..010 -> B.)
+      if (
+        gapNodes.length < 2 &&
+        !detectW2DocxBranchMarker(cand._rawDocxText, cand._rawDocxSpeaker)
+      ) {
+        gapNodes.push(cursor);
+        cursor++;
+        continue;
+      }
+      break;
     }
     if (collected.length >= 2 && collected.some((x) => !(x.opt.coinCost > 0))) {
       // Turn the first option bullet node into the interactive choice card (preserving its nodeId!)
@@ -1233,6 +1595,32 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
           nextNodeId: null,
         };
       });
+      // If options had inline outcome nodes sandwiched between A. and B., gate them to their respective option!
+      const hasSandwichedOutcomes = collected.some((c) => c.inlineBetween.length > 0);
+      if (hasSandwichedOutcomes) {
+        const lastBulletIdx = collected[collected.length - 1].idx;
+        let tailIdx = lastBulletIdx + 1;
+        while (
+          tailIdx < Math.min(allNodes.length, lastBulletIdx + 3) &&
+          !allNodes[tailIdx].choices?.length &&
+          !allNodes[tailIdx].chapterEnd &&
+          !parseDocxOptionBullet(allNodes[tailIdx]._rawDocxText) &&
+          !detectW2DocxBranchMarker(allNodes[tailIdx]._rawDocxText, allNodes[tailIdx]._rawDocxSpeaker) &&
+          !/^Dù\s+chọn/iu.test(String(localeMap[allNodes[tailIdx].textKey] || ""))
+        ) {
+          collected[collected.length - 1].inlineBetween.push(tailIdx);
+          tailIdx++;
+        }
+        collected.forEach((entry, k) => {
+          const oid = host.choices[k].id;
+          for (const gIdx of entry.inlineBetween) {
+            if (!allNodes[gIdx]._pureStageCue && !allNodes[gIdx].conditions) {
+              allNodes[gIdx].conditions = { branchOf: { choiceId: host.nodeId, optionId: oid } };
+              allNodes[gIdx]._inlineAttached = true;
+            }
+          }
+        });
+      }
       for (let k = 1; k < collected.length; k++) {
         const rem = allNodes[collected[k].idx];
         rem._pureStageCue = true;
@@ -1346,18 +1734,30 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
             : 2;
         const startContent = mk.idx + (mNode._pureStageCue ? 1 : 0);
         let endCursor = startContent;
-        while (endCursor < spanEnd && endCursor - startContent < maxReasonableSpan) {
-          const candTxt = String(localeMap[allNodes[endCursor].textKey] || "").trim();
-          if (/^(?:Dù\s+chọn|Sau\s+khi\s+khép\s+lại|Đúng\s+khoảnh\s+khắc|Đoàn\s+tàu\s+khẽ\s+rung|Cánh\s+cửa\s+gỗ\s+sồi\s+mang\s+biển\s+số)/iu.test(candTxt)) {
+        // Check if an explicit `[KẾT THÚC NHÁNH]` terminator exists between mk.idx and spanEnd
+        let explicitEndIdx = -1;
+        for (let eIdx = startContent; eIdx < spanEnd; eIdx++) {
+          if (/\[\s*KẾT\s+THÚC\s+NHÁNH\s*\]/iu.test(String(allNodes[eIdx]._rawDocxText || ""))) {
+            explicitEndIdx = eIdx;
             break;
           }
-          // If the previous markers were single inline `neu_chon_x` nodes (prevLengths == [1, 1] and mNode itself had inline prose), stop after 1 visible node!
-          if (!mNode._pureStageCue && prevLengths.length && Math.max(...prevLengths) === 1 && endCursor > mk.idx) {
-            break;
-          }
-          endCursor++;
         }
-        spanEnd = Math.max(mk.idx + 1, endCursor);
+        if (explicitEndIdx >= 0) {
+          spanEnd = Math.max(mk.idx + 1, explicitEndIdx);
+        } else {
+          while (endCursor < spanEnd && endCursor - startContent < maxReasonableSpan) {
+            const candTxt = String(localeMap[allNodes[endCursor].textKey] || "").trim();
+            if (/^(?:Dù\s+chọn|Sau\s+khi\s+khép\s+lại|Đúng\s+khoảnh\s+khắc|Đoàn\s+tàu\s+khẽ\s+rung|Cánh\s+cửa\s+gỗ\s+sồi\s+mang\s+biển\s+số)/iu.test(candTxt)) {
+              break;
+            }
+            // If the previous markers were single inline `neu_chon_x` nodes (prevLengths == [1, 1] and mNode itself had inline prose), stop after 1 visible node!
+            if (!mNode._pureStageCue && prevLengths.length && Math.max(...prevLengths) === 1 && endCursor > mk.idx) {
+              break;
+            }
+            endCursor++;
+          }
+          spanEnd = Math.max(mk.idx + 1, endCursor);
+        }
       }
 
       const branchCond =
@@ -1433,7 +1833,7 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       const hadExplicitSprite = Boolean(n._explicitSpriteCue || (pendingExplicitSprite && !n.stageCue));
       if (pendingCue && !n.stageCue) n.stageCue = pendingCue;
       if (pendingSfx && !n.sfxId) n.sfxId = pendingSfx;
-      if (pendingBg && !n.bgId) n.bgId = pendingBg;
+      if (pendingBg) n.bgId = pendingBg;
       if (pendingCg && !n.cgId) n.cgId = pendingCg;
       if (pendingStageCg && !n.stageCgId && !n.cgId) n.stageCgId = pendingStageCg;
       if (Object.keys(pendingFlags).length) {
