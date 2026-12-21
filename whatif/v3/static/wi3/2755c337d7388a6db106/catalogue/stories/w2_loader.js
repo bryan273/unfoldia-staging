@@ -424,6 +424,7 @@ function cleanW2TitleText(raw) {
   return raw
     .replace(/\*+/g, "")
     .replace(/\s*\[[^\]]*(?:COINS?|MAP_|BG_|CG_|SFX_|BGM_)[^\]]*\]/gi, "")
+    .replace(/\s*\([^)]*\b\d+\s*COINS?\b[^)]*\)/gi, "")
     .replace(/\s*\((?:MAP|BG|CG|PROP)_[A-Z0-9_]+\)/gi, "")
     .replace(/\s{2,}/g, " ")
     .trim();
@@ -1166,7 +1167,16 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
     const nodes = (sc.nodes || []).map((rawNd) => {
       let nd = rawNd;
       if (isS05Ch36DocxSpec) {
-        nd = { ...nd, conditions: { flag: "__W2_SKIP_DOCX_RECEIPT_SPEC__" } };
+        const specKey = nd.textKey || `${nd.nodeId}.txt`;
+        localeMap[specKey] = "";
+        return {
+          ...nd,
+          type: "narration",
+          speakerId: null,
+          textKey: specKey,
+          choices: [],
+          conditions: { flag: "__W2_SKIP_DOCX_RECEIPT_SPEC__" },
+        };
       } else if (isS05Ch36Epilogue && !nd.conditions) {
         nd = {
           ...nd,
@@ -1183,8 +1193,11 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       if (nd.crossroads && ch.chapter < minCrossroadsCh) {
         nd = { ...nd, crossroads: false };
       }
+      const hasExplicitNodeBg = Boolean(nd.bgId && nd.bgId !== sc.defaultBgId);
       const inlineBg = extractInlineW2BgCue(nd.text, ch.title, sc.title, meta, bgEntries, manifestAssets);
-      if (inlineBg) {
+      if (hasExplicitNodeBg) {
+        runningInlineBg = nd.bgId;
+      } else if (inlineBg) {
         runningInlineBg = inlineBg;
       } else if (
         meta?.storyId === "w2_s05" &&
@@ -1203,7 +1216,7 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
         runningInlineBg = "BG_S05_20";
       }
       if (runningInlineBg) {
-        nd = { ...nd, bgId: runningInlineBg };
+        nd = { ...nd, bgId: runningInlineBg, ...(hasExplicitNodeBg ? { _hasAuthoredBg: true } : {}) };
       } else if (effectiveDefaultBg && (!nd.bgId || (bgEntries.length <= 2 && nd.bgId === bgEntries[0]?.[0]) || overrideBg)) {
         nd = { ...nd, bgId: effectiveDefaultBg };
       }
@@ -1273,9 +1286,11 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
             castMatchers.push({ id: spk, name: dispName });
           }
           localeMap[`${spk}.role`] = "";
-          const thumb = synthesizeW2CharacterUrl(meta, dynNpc, "neutral", true);
+          const existingThumb = manifestAssets[`${spk}_neutral`]?.thumb || manifestAssets[spk]?.thumb;
+          const thumb = existingThumb || (hasPass5Overlay ? null : synthesizeW2CharacterUrl(meta, dynNpc, "neutral", true));
           for (const expr of ["neutral", "warm", "cold", "angry", "shocked", "vulnerable"]) {
             const aid = `${spk}_${expr}`;
+            if (manifestAssets[aid]?.src) continue;
             manifestAssets[aid] = {
               id: aid,
               type: "npc",
@@ -1833,7 +1848,8 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       const hadExplicitSprite = Boolean(n._explicitSpriteCue || (pendingExplicitSprite && !n.stageCue));
       if (pendingCue && !n.stageCue) n.stageCue = pendingCue;
       if (pendingSfx && !n.sfxId) n.sfxId = pendingSfx;
-      if (pendingBg) n.bgId = pendingBg;
+      if (pendingBg && !n._hasAuthoredBg) n.bgId = pendingBg;
+      delete n._hasAuthoredBg;
       if (pendingCg && !n.cgId) n.cgId = pendingCg;
       if (pendingStageCg && !n.stageCgId && !n.cgId) n.stageCgId = pendingStageCg;
       if (Object.keys(pendingFlags).length) {

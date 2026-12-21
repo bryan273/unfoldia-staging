@@ -7,6 +7,7 @@ import { s03Allowance } from "../../episode/commands.js";
 import { confirmRestart } from "../../episode/s03_surfaces.js";
 import { CgGallery } from "../../episode/modals/cg_gallery.js";
 import { applyStoryVisualIdentity, synthesizeW2CoverUrl } from "../../episode/w2_art_director.js";
+import { getPass5LibraryCoverUrl, isPass5EnabledForStory } from "../../episode/w2_pass5_presentation.js";
 
 function el(tag, text, cls) {
   const n = document.createElement(tag);
@@ -235,13 +236,22 @@ function renderShelf(host, idx, lang, snap) {
       const img = el("img");
       img.loading = "lazy";
       img.alt = "";
-      img.src = s.storyId === S03_ID
-        ? "static/assets/story03/cgs/thumb/CG_S03_01.webp"
-        : synthesizeW2CoverUrl(s);
-      img.onerror = () => {
-        img.onerror = null;
+      const p5CoverUrl = isPass5EnabledForStory(s.storyId) ? getPass5LibraryCoverUrl(s.storyId) : null;
+      if (s.storyId === S03_ID) {
+        img.src = "static/assets/story03/cgs/thumb/CG_S03_01.webp";
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = synthesizeW2CoverUrl(s);
+        };
+      } else if (p5CoverUrl) {
+        img.src = p5CoverUrl;
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = synthesizeW2CoverUrl(s);
+        };
+      } else {
         img.src = synthesizeW2CoverUrl(s);
-      };
+      }
       artWrap.append(img);
 
       const codeBadge = el("span", s.code, "w2-code-badge");
@@ -401,7 +411,9 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
   }
 
   const primaryCast = (meta.cast || []).filter((c) => !c.secondary);
-  const displayCast = (primaryCast.length ? primaryCast : (meta.cast || [])).slice(0, 6);
+  const displayCast = isPass5EnabledForStory(storyId)
+    ? (meta.cast || []).slice(0, 6)
+    : (primaryCast.length ? primaryCast : (meta.cast || [])).slice(0, 6);
   let court = null;
   if (displayCast.length > 0) {
     court = el("section", null, "s03-court");
@@ -436,7 +448,11 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
     }, t("Language")),
   );
 
-  const mapSrc = assetUrl(manifest, "MAP_S03_01");
+  const rawMapSrc = assetUrl(manifest, "MAP_S03_01");
+  const mapSrc =
+    isPass5EnabledForStory(storyId) && String(rawMapSrc || "").startsWith("data:image/svg")
+      ? null
+      : rawMapSrc;
   let atlas = null;
   if (mapSrc) {
     atlas = el("details", null, "s03-atlas");

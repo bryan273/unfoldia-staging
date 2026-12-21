@@ -122,6 +122,7 @@ export function stemFromSrc(src) {
 }
 
 export function calibrationFor(src) {
+  if (typeof src === "string" && src.includes("/w2_pass5/")) return DEFAULT_CAL;
   const stem = stemFromSrc(src);
   return SPRITE_CALIBRATION[stem] || DEFAULT_CAL;
 }
@@ -664,6 +665,22 @@ const STONE_PLINTH_BGS = new Set([
 
 function resolveDefaultLook(bgId, winterExterior, graph) {
   if (!bgId) return "";
+  const isW2 = Boolean(graph?.storyId && graph.storyId !== "story03");
+  const bgMeta = graph?.assetsMeta?.bgs?.[bgId];
+  if (bgMeta?.look) return bgMeta.look;
+  if (isW2) {
+    const combined = `${bgId} ${bgMeta?.title || ""}`;
+    if (/BLACKOUT|TỐI OM|TẮT NGẤM|MẤT ĐIỆN/iu.test(combined)) return "blackout";
+    if (/DISTORTED|RED_TINT|NIGHTMARE|MÉO MÓ|SHADOW_CORRIDOR|GƯƠNG VỠ/iu.test(combined)) return "nightmare";
+    if (/BOILER|CHARRED|FIRE_MEMORY|1938|CHÁY|LÒ SƯỞI|TRO BỤI|BG_S05_18|BG_S05_19/iu.test(combined)) return "boiler";
+    if (/DAWN|STEPS_DAWN|EXTERIOR_DAWN|BG_S05_20|BÌNH MINH|RẠNG ĐÔNG|06:00/iu.test(combined) || bgMeta?.time === "dawn") return "dawn";
+    if (graph?.storyId === "w2_s05") {
+      if (/LOBBY|RECEPTION|TEA_ROOM|FIREPLACE|SẢNH CHÍNH|QUẦY LỄ TÂN|PHÒNG TRÀ|BG_S05_02|BG_S05_03|BG_S05_10/iu.test(combined)) {
+        return "lamplight";
+      }
+      return "eerie";
+    }
+  }
   if (["BG_S03_04", "BG_S03_05", "BG_S03_13", "BG_S03_15", "BG_S03_19", "BG_S03_24", "BG_S03_25", "BG_S03_27", "BG_S03_32", "BG_S03_35", "BG_S03_46"].includes(bgId) || winterExterior) {
     return "frost";
   }
@@ -679,7 +696,6 @@ function resolveDefaultLook(bgId, winterExterior, graph) {
   if (["BG_S03_37", "BG_S03_pear"].includes(bgId)) {
     return "spring";
   }
-  const bgMeta = graph?.assetsMeta?.bgs?.[bgId];
   if (bgMeta) {
     if (bgMeta.weather === "embers") return "omen";
     if (bgMeta.weather === "snow" || bgMeta.weather === "rain") return "frost";
@@ -781,6 +797,7 @@ function scanSceneConversation({ cur, graph, run, actorFor, playerSpeakers, mcEm
     const pn = nodes[j];
     const pBg = pn.bgId || cur.scene.defaultBgId || "";
     if (pBg !== curBg || pn.cgId || pn.fullScene) break;
+    if (!isS03 && (pn.stageCue?.solo || pn.stageCue?.establishing || pn.stageCue?.exitNpc)) break;
     if (pn.conditions && !s03Test(pn.conditions, run)) continue;
     const rawSpk = actorFor(pn.speakerId);
     const rawCueActor = actorFor(pn.stageCue?.actor || pn.speakerId);
@@ -806,6 +823,7 @@ function scanSceneConversation({ cur, graph, run, actorFor, playerSpeakers, mcEm
     const nn = nodes[k];
     const nBg = nn.bgId || cur.scene.defaultBgId || "";
     if (nBg !== curBg || nn.cgId || nn.fullScene) break;
+    if (!isS03 && (nn.stageCue?.solo || nn.stageCue?.establishing || nn.stageCue?.exitNpc)) break;
     if (nn.conditions && !s03Test(nn.conditions, run)) continue;
     seen++;
     const nSpk = actorFor(nn.speakerId);
@@ -885,8 +903,9 @@ export function resolveComposition({
     };
   }
 
-  // 2. Authored multi-actor flank cues (e.g. Ch.37 three-actor scenes): preserve 1:1.
+  // 2. Authored multi-actor flank cues (e.g. Ch.37 three-actor scenes & W2 trio scenes): preserve 1:1.
   if (cue?.flank) {
+    const wingExprs = Array.isArray(cue.flankExpressions) ? cue.flankExpressions : [];
     const wingMedia = [0, 1].map((i) => {
       const rawId = cue.flank[i];
       const id = actorFor(rawId);
@@ -894,29 +913,137 @@ export function resolveComposition({
       return resolveActorMedia({
         node,
         actor: id,
-        expr: cue.expression || "neutral",
+        expr: wingExprs[i] || cue.expression || "neutral",
         run,
         wardrobe,
         spriteFor,
         art,
         playerSpeakers,
+        isS03,
       });
     });
+    const centerActor = actorFor(cue.actor || node.speakerId) || "";
+    const centerMedia =
+      !isS03 && centerActor
+        ? resolveActorMedia({
+            node,
+            actor: centerActor,
+            expr: cue.expression || node.spriteExpression || "neutral",
+            run,
+            wardrobe,
+            spriteFor,
+            art,
+            playerSpeakers,
+            isS03,
+          })
+        : subject;
     return {
       family: "two-shot",
       composition: "",
-      shot: subject.shot,
+      shot: centerMedia.shot || subject.shot || "medium",
       look,
       insertSurface: "",
-      focusSide: "",
+      focusSide: cue.focusSide || "",
       bondTier: "",
       bgPan: "",
       bgArrival,
       autoCaptionKey,
-      main: { src: subject.src, fallback: subject.fallback, pose: subject.pose || "", isProp: false },
+      main: {
+        src: centerMedia.src,
+        fallback: centerMedia.fallback,
+        pose: subject.pose || cue.pose || "",
+        isProp: false,
+        actor: centerActor,
+      },
       flankMode: true,
       wings: wingMedia,
     };
+  }
+
+  // 2a. W2 explicit wide establishing shot or solo character beat (prevents ghost partner lingering on stage).
+  if (!isS03 && cue?.establishing) {
+    return {
+      family: "establishing",
+      composition: "establishing",
+      shot: "wide",
+      look,
+      insertSurface: "",
+      focusSide: "",
+      bondTier: "",
+      bgPan: cue.bgPan || resolveNarrationPan(cur) || "left",
+      bgArrival,
+      autoCaptionKey,
+      main: { src: null, fallback: null, pose: "", isProp: false, actor: "" },
+      flankMode: false,
+      wings: [null, null],
+    };
+  }
+  if (!isS03 && cue?.solo) {
+    const soloActor = actorFor(cue.actor || node.speakerId || "mc");
+    const soloExpr = cue.expression || node.spriteExpression || "neutral";
+    const sMedia = resolveActorMedia({
+      node,
+      actor: soloActor,
+      expr: soloExpr,
+      run,
+      wardrobe,
+      spriteFor,
+      art,
+      playerSpeakers,
+      isS03,
+    });
+    return {
+      family: sMedia.src ? "close-up" : "establishing",
+      composition: sMedia.src ? "single-focus" : "establishing",
+      shot: cue.shot || (playerSpeakers.has(soloActor) ? "close" : "medium"),
+      look,
+      insertSurface: "",
+      focusSide: "",
+      bondTier: "",
+      bgPan: sMedia.src ? "" : resolveNarrationPan(cur),
+      bgArrival,
+      autoCaptionKey,
+      main: {
+        src: sMedia.src,
+        fallback: sMedia.fallback,
+        pose: cue.pose || subject.pose || "",
+        isProp: false,
+        actor: soloActor,
+      },
+      flankMode: false,
+      wings: [null, null],
+    };
+  }
+  if (!isS03 && cue?.family === "listener-focus" && cue.listenerActor) {
+    const lActor = actorFor(cue.listenerActor);
+    const lMedia = resolveActorMedia({
+      node,
+      actor: lActor,
+      expr: cue.listenerExpr || "shocked",
+      run,
+      wardrobe,
+      spriteFor,
+      art,
+      playerSpeakers,
+      isS03,
+    });
+    if (lMedia.src) {
+      return {
+        family: "close-up",
+        composition: "single-focus",
+        shot: cue.shot || "close",
+        look,
+        insertSurface: "",
+        focusSide: "left",
+        bondTier: "",
+        bgPan: "",
+        bgArrival,
+        autoCaptionKey,
+        main: { ...lMedia, pose: cue.pose || "", isProp: false },
+        flankMode: false,
+        wings: [null, null],
+      };
+    }
   }
 
   // 2b. W2 explicit dual-actor stage cue (e.g. `[SPRITE_TONG_YEN_SERIOUS_LEFT] [SPRITE_LAM_DUC_TENSE_RIGHT]` or `SPRITE_LINYI_AND_SONGYAN_CHOICE`).

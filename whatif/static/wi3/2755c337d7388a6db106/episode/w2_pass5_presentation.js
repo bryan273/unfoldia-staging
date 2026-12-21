@@ -70,6 +70,23 @@ export const PASS5_RELEASED_STORIES = Object.freeze(
   ]),
 );
 
+export const PASS5_LIBRARY_COVER_URLS = Object.freeze({
+  w2_s05: "static/assets/w2_pass5/w2_s05/COVER.webp",
+  w2_ct_03: "static/assets/w2_pass5/w2_ct_03/CG_CT03_01_BLADE_AT_THE_WEDDING_BED.webp",
+  w2_w2_042: "static/assets/w2_pass5/w2_w2_042/BG_W2042_01_WINTER_TRAIN_PLATFORM_NIGHT.webp",
+  w2_w2_018: "static/assets/w2_pass5/w2_w2_018/BG_W2018_01_SHADOW_PAVILION_ABYSS.webp",
+  w2_ct_02: "static/assets/w2_pass5/w2_ct_02/BG_CT02_01_SNOW_PEAK_DAWN.webp",
+  w2_s02: "static/assets/w2_pass5/w2_s02/BG_S02_01_RAINY_PENTHOUSE_OFFICE_NIGHT.webp",
+  w2_w2_043: "static/assets/w2_pass5/w2_w2_043/BG_W2043_01_ANCIENT_MANOR_MORNING.webp",
+  w2_w2_062: "static/assets/w2_pass5/w2_w2_062/BG_W2062_01.webp",
+  w2_w2_072: "static/assets/w2_pass5/w2_w2_072/BG_W2072_01.webp",
+  w2_w2_091: "static/assets/w2_pass5/w2_w2_091/BG_W2091_01.webp",
+});
+
+export function getPass5LibraryCoverUrl(storyId) {
+  return PASS5_LIBRARY_COVER_URLS[storyId] || null;
+}
+
 /**
  * Feature flag check.
  * Can be controlled per-story via:

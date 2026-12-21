@@ -1068,7 +1068,7 @@ export async function mountS03(host, route, ctx) {
     const mainActorGroup = comp.main.src ? (comp.main.actor || (comp.main.isProp ? "prop" : "actor")) : "";
     const cutMain = spriteLayer.dataset.actorGroup !== mainActorGroup;
     spriteLayer.dataset.actorGroup = mainActorGroup;
-    const sp = crossfade(spriteLayer, comp.main.src, { reduced: still, fallback: comp.main.fallback, instant: cutMain });
+    const sp = crossfade(spriteLayer, comp.main.src, { reduced: still, fallback: comp.main.fallback, instant: cutMain || isW2 });
     sp.dataset.speaker = actorFor(node.speakerId) || "";
     sp.dataset.shot = comp.shot;
     sp.dataset.pose = comp.main.pose || "";
@@ -1088,7 +1088,7 @@ export async function mountS03(host, route, ctx) {
         const cutWing = host.dataset.actorGroup !== wingGroup;
         host.dataset.actorGroup = wingGroup;
         const wl = crossfade(host, w ? w.src : null, {
-          reduced: still, fallback: w ? w.fallback : null, instant: cutWing,
+          reduced: still, fallback: w ? w.fallback : null, instant: cutWing || isW2,
         });
         wl.dataset.focus = comp.composition === "dialogue-two" && i === 0
           ? (comp.focusSide === "left" ? "active" : "listening")

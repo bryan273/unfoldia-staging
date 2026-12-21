@@ -556,6 +556,21 @@ export function createW2PerformanceDirector({ root, stage, bgLayer, spriteLayer,
         exprChanged: rightExprChanged,
       });
 
+      // Right wing slot (wings[1], used in 3-actor flank trio scenes)
+      const farRightWing = comp?.flankMode ? (comp?.wings?.[1] || null) : null;
+      const farRightLayer = wings?.[1]?.querySelector(':scope > .layer[data-shown="true"]');
+      if (farRightLayer) {
+        decorateActorLayer(farRightLayer, "right", {
+          actorId: farRightWing?.actor || "",
+          expr: "neutral",
+          isSpeaking: false,
+          isProp: Boolean(farRightWing?.isProp),
+          reducedNow,
+          actorChanged: false,
+          exprChanged: false,
+        });
+      }
+
       if (reducedNow) stopLoop();
       else startLoop();
     },
