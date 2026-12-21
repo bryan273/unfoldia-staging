@@ -1514,12 +1514,12 @@ html[data-motion="off"] .wi3 .s03-stage .s03-actor img {
   overscroll-behavior: contain;
 }
 .wi3.s03-episode[data-w2="true"][data-state="decision"] .s03-stage[data-group="three"] .s03-ensemble img {
-  bottom: 2%;
-  width: min(37vw, 336px, 56cqh);
+  bottom: 15%;
+  width: min(34vw, 316px, 52cqh);
 }
 .wi3.s03-episode[data-w2="true"][data-state="decision"] .s03-stage[data-group="three"] .s03-sprite .layer img {
-  bottom: 3%;
-  width: min(40vw, 362px, 59cqh);
+  bottom: 16%;
+  width: min(37vw, 338px, 55cqh);
 }
 @media (max-width: 759px) {
   .wi3.s03-episode[data-w2="true"][data-state="decision"] .s03-stage[data-group="three"] .s03-ensemble img {
@@ -1536,16 +1536,19 @@ html[data-motion="off"] .wi3 .s03-stage .s03-actor img {
 .wi3.s03-episode[data-w2="true"] .s03-stage .w2-perf-clone {
   pointer-events: none;
 }
+.wi3.s03-episode[data-w2="true"] .s03-stage[data-group="three"] .w2-perf-clone {
+  display: none !important;
+}
 .wi3.s03-episode[data-w2="true"] .s03-stage img.w2-rig-breath {
   z-index: 1;
-  -webkit-mask-image: linear-gradient(180deg, transparent 44%, #000 54%, #000 78%, transparent 90%);
-  mask-image: linear-gradient(180deg, transparent 44%, #000 54%, #000 78%, transparent 90%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 44%, #000 54%, #000 78%, transparent 90%) !important;
+  mask-image: linear-gradient(180deg, transparent 44%, #000 54%, #000 78%, transparent 90%) !important;
   transform-origin: 50% 72%;
 }
 .wi3.s03-episode[data-w2="true"] .s03-stage img.w2-rig-secondary {
   z-index: 2;
-  -webkit-mask-image: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, .55) 58%, #000 70%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, .55) 58%, #000 70%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, .55) 58%, #000 70%, #000 90%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, .55) 58%, #000 70%, #000 90%, transparent 100%) !important;
   transform-origin: 50% 48%;
 }
 .wi3.s03-episode[data-w2="true"] .s03-stage img.w2-rig-blink {
