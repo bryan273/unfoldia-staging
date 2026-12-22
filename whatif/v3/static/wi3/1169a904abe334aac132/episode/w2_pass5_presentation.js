@@ -69,6 +69,7 @@ export const PASS5_RELEASED_STORIES = Object.freeze(
     "w2_w2_091",
     "w2_ct_05",
     "w2_s07",
+    "w2_s06",
   ]),
 );
 
@@ -85,6 +86,7 @@ export const PASS5_LIBRARY_COVER_URLS = Object.freeze({
   w2_w2_091: "static/assets/w2_pass5/w2_w2_091/BG_W2091_01.webp",
   w2_ct_05: "static/assets/w2_pass5/w2_ct_05/COVER.webp",
   w2_s07: "static/assets/w2_pass5/w2_s07/COVER.webp",
+  w2_s06: "static/assets/w2_pass5/w2_s06/COVER.webp",
 });
 
 export function getPass5LibraryCoverUrl(storyId) {
