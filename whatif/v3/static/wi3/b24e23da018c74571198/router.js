@@ -27,7 +27,7 @@ const media=Object.freeze({
     const path=record.path;
     if(!path || !/^[a-z0-9_./-]+$/.test(path) || path.includes("..") || path.startsWith("/"))
       throw Error("Invalid media path");
-    const url=new URL("static/assets2d/v3/50d0e8ce2a12f493bb1e/"+path,document.baseURI);
+    const url=new URL("static/assets2d/v3/b24e23da018c74571198/"+path,document.baseURI);
     if(url.origin!==location.origin)throw Error("Invalid media origin");
     return {...structuredClone(record),src:url.href};
   }
