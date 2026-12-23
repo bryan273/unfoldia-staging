@@ -1,5 +1,5 @@
 /**
- * WHAT IF? Dreamlife V3 — Pass 5.1 Reusable W2 Character Performance & 2.5D Stage System.
+ * WHAT IF? Dreamlife V3 - Pass 5.1 Reusable W2 Character Performance & 2.5D Stage System.
  *
  * Strictly scoped to W2 stories (never touches frozen Story 03).
  * Respects prefers-reduced-motion / data-still="true" (instant clean static fallback).

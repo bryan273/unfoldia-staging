@@ -1,5 +1,5 @@
 /**
- * WHAT IF? Dreamlife V3 — Pass 5.1 Reusable W2 Main Character Identity & Wardrobe System.
+ * WHAT IF? Dreamlife V3 - Pass 5.1 Reusable W2 Main Character Identity & Wardrobe System.
  *
  * Strictly scoped to W2 stories (never touches frozen Story 03).
  *

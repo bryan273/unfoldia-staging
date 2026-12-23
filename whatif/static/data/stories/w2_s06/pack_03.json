@@ -2560,8 +2560,14 @@
                     "FiveYear_Closure": 10,
                     "Summer_Warmth": 10
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "luc_tri": {
+                      "Affection": 15
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_01_REKINDLE_FIRST_LOVE": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s01.n011",
@@ -2582,8 +2588,14 @@
                     "Summer_Warmth": 12,
                     "Free_Spirit": 5
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "luc_tri": {
+                      "Affection": 12
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_01_REKINDLE_FIRST_LOVE": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s01.n014",
@@ -2604,15 +2616,19 @@
                     "FiveYear_Closure": 15,
                     "Town_Preservation": 5
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "luc_tri": {
+                      "Affection": 12
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_01_REKINDLE_FIRST_LOVE": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s01.n017",
                     "ch35.s01.n018",
-                    "ch35.s01.n019",
-                    "ch35.s01.n020",
-                    "ch35.s01.n021"
+                    "ch35.s01.n019"
                   ],
                   "nextNodeId": null
                 }
@@ -2856,14 +2872,35 @@
               "spriteExpression": "warm",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch35.s01.n010",
-                  "optionId": "ch35.s01.n010.c_c"
-                }
+                "flag": "ENDING",
+                "eq": 1
               },
               "statDeltas": {},
               "relDeltas": {},
-              "setFlags": [],
+              "setFlags": {
+                "ENDING_01_REKINDLE_FIRST_LOVE": true
+              },
+              "nextNodeId": null
+            },
+            {
+              "nodeId": "ch35.s01.n021",
+              "chapter": 35,
+              "sceneId": "ch35.s01",
+              "type": "narration",
+              "speakerId": null,
+              "text": "",
+              "bgId": "BG_OLD_LIGHTHOUSE_SUNRISE",
+              "bgmId": "BGM_SUMMER_PROMISE_REPRISE",
+              "cgId": null,
+              "sfxId": null,
+              "spriteExpression": "neutral",
+              "choices": [],
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
+              "statDeltas": {},
+              "relDeltas": {},
+              "setFlags": {},
               "nextNodeId": null
             }
           ]
@@ -3124,8 +3161,14 @@
                     "Town_Preservation": 10,
                     "Summer_Warmth": 10
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "tong_thanh_da": {
+                      "Affection": 15
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_02_CHILDHOOD_HARBOR": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s02.n011",
@@ -3146,8 +3189,14 @@
                     "Summer_Warmth": 12,
                     "Town_Preservation": 10
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "tong_thanh_da": {
+                      "Affection": 12
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_02_CHILDHOOD_HARBOR": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s02.n014",
@@ -3168,15 +3217,19 @@
                     "FiveYear_Closure": 8,
                     "Summer_Warmth": 10
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "tong_thanh_da": {
+                      "Affection": 15
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_02_CHILDHOOD_HARBOR": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s02.n017",
                     "ch35.s02.n018",
-                    "ch35.s02.n019",
-                    "ch35.s02.n020",
-                    "ch35.s02.n021"
+                    "ch35.s02.n019"
                   ],
                   "nextNodeId": null
                 }
@@ -3420,14 +3473,35 @@
               "spriteExpression": "warm",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch35.s02.n010",
-                  "optionId": "ch35.s02.n010.c_c"
-                }
+                "flag": "ENDING",
+                "eq": 2
               },
               "statDeltas": {},
               "relDeltas": {},
-              "setFlags": [],
+              "setFlags": {
+                "ENDING_02_CHILDHOOD_HARBOR": true
+              },
+              "nextNodeId": null
+            },
+            {
+              "nodeId": "ch35.s02.n021",
+              "chapter": 35,
+              "sceneId": "ch35.s02",
+              "type": "narration",
+              "speakerId": null,
+              "text": "",
+              "bgId": "BG_BEACHFRONT_WORKSHOP_GOLDEN_HOUR",
+              "bgmId": "BGM_WARM_HARBOR_GUITAR",
+              "cgId": null,
+              "sfxId": null,
+              "spriteExpression": "neutral",
+              "choices": [],
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
+              "statDeltas": {},
+              "relDeltas": {},
+              "setFlags": {},
               "nextNodeId": null
             }
           ]
@@ -3622,8 +3696,14 @@
                     "FiveYear_Closure": 10,
                     "Summer_Warmth": 8
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "hua_niem": {
+                      "Affection": 12
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_03_FREE_HORIZON": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s03.n008",
@@ -3644,8 +3724,14 @@
                     "Summer_Warmth": 12,
                     "FiveYear_Closure": 8
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "hua_niem": {
+                      "Affection": 12
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_03_FREE_HORIZON": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s03.n011",
@@ -3666,15 +3752,19 @@
                     "Town_Preservation": 5,
                     "Summer_Warmth": 10
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "hua_niem": {
+                      "Affection": 12
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_03_FREE_HORIZON": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch35.s03.n014",
                     "ch35.s03.n015",
-                    "ch35.s03.n016",
-                    "ch35.s03.n017",
-                    "ch35.s03.n018"
+                    "ch35.s03.n016"
                   ],
                   "nextNodeId": null
                 }
@@ -3918,14 +4008,35 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch35.s03.n007",
-                  "optionId": "ch35.s03.n007.c_c"
-                }
+                "flag": "ENDING",
+                "eq": 3
               },
               "statDeltas": {},
               "relDeltas": {},
-              "setFlags": [],
+              "setFlags": {
+                "ENDING_03_FREE_HORIZON": true
+              },
+              "nextNodeId": null
+            },
+            {
+              "nodeId": "ch35.s03.n018",
+              "chapter": 35,
+              "sceneId": "ch35.s03",
+              "type": "narration",
+              "speakerId": null,
+              "text": "",
+              "bgId": "BG_COASTAL_TRAIN_STATION_MORNING",
+              "bgmId": "BGM_OPEN_HORIZON_ACOUSTIC",
+              "cgId": null,
+              "sfxId": null,
+              "spriteExpression": "neutral",
+              "choices": [],
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
+              "statDeltas": {},
+              "relDeltas": {},
+              "setFlags": {},
               "nextNodeId": null
             }
           ]
@@ -4083,8 +4194,14 @@
                     "Summer_Warmth": 12,
                     "FiveYear_Closure": 8
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "ba_ngoai_lam": {
+                      "Affection": 12
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_04_KEEP_THE_TOWN": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch36.s01.n006",
@@ -4104,8 +4221,14 @@
                     "Free_Spirit": 8,
                     "Summer_Warmth": 10
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "ba_ngoai_lam": {
+                      "Affection": 12
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_04_KEEP_THE_TOWN": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch36.s01.n008",
@@ -4126,13 +4249,21 @@
                     "Affection_QingYe": 5,
                     "Summer_Warmth": 12
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "luc_tri": {
+                      "Affection": 5
+                    },
+                    "tong_thanh_da": {
+                      "Affection": 5
+                    }
+                  },
+                  "setFlags": {
+                    "ENDING_04_KEEP_THE_TOWN": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [
                     "ch36.s01.n010",
-                    "ch36.s01.n011",
-                    "ch36.s01.n012"
+                    "ch36.s01.n011"
                   ],
                   "nextNodeId": null
                 }
@@ -4288,6 +4419,27 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
+              "nextNodeId": null
+            },
+            {
+              "nodeId": "ch36.s01.n012",
+              "chapter": 36,
+              "sceneId": "ch36.s01",
+              "type": "narration",
+              "speakerId": null,
+              "text": "",
+              "bgId": "BG_HERITAGE_HARBOR_FESTIVAL_DAY",
+              "bgmId": "BGM_COMMUNITY_HOPE_BRIGHT",
+              "cgId": null,
+              "sfxId": null,
+              "spriteExpression": "neutral",
+              "choices": [],
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
+              "statDeltas": {},
+              "relDeltas": {},
+              "setFlags": {},
               "nextNodeId": null
             }
           ]

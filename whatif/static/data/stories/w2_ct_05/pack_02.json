@@ -9782,7 +9782,7 @@
               "text": "- Lựa chọn Miễn Phí: Cùng chàng nâng chiếc đèn hoa đăng thả xuống dòng nước lấp lánh, hai người chắp tay nhắm mắt ước nguyện dưới bầu trời pháo hoa và tựa vai nhau ngắm chiếc đèn trôi xa (Affection_PeiXun +5, Trust_PeiXun +4).",
               "bgId": "BG_CT05_51_STONE_BRIDGE_WATER_STEPS",
               "bgmId": "BGM_ETERNAL_WISH_FIREWORKS",
-              "cgId": null,
+              "cgId": "CG_CT05_05_LANTERN_WISH_RIVER",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
@@ -16653,8 +16653,8 @@
                   "nextNodeId": null
                 },
                 {
-                  "id": "ch28.s05.n001.c_1",
-                  "branch": "1",
+                  "id": "ch28.s05.n001.c_1_b",
+                  "branch": "B",
                   "label": "B: Giết sạch hoặc nhốt kín 5 tên sát thủ sống sót trong Dược Vương Cốc nhờ Mộ Bạch canh giữ, cắt đứt hoàn toàn mọi tin tức để Tấn Vương hoang mang không rõ sống chết.",
                   "brief": "",
                   "coinCost": 0,
@@ -16707,8 +16707,8 @@
                   "nextNodeId": null
                 },
                 {
-                  "id": "ch28.s05.n002.c_2",
-                  "branch": "2",
+                  "id": "ch28.s05.n002.c_2_b",
+                  "branch": "B",
                   "label": "B: Cả ba người cùng cải trang thành thương buôn dược liệu bí mật đột nhập kinh thành trong đêm để cứu Hoàng Thượng tỉnh lại trước.",
                   "brief": "",
                   "coinCost": 0,
@@ -16929,8 +16929,15 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
+                  "statDeltas": {
+                    "Devotion": 5,
+                    "Household_Authority": 5
+                  },
+                  "relDeltas": {
+                    "bui_tam": {
+                      "Affection": 6
+                    }
+                  },
                   "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [
@@ -16945,8 +16952,15 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
+                  "statDeltas": {
+                    "Reputation_Slapback": 5,
+                    "Household_Authority": 4
+                  },
+                  "relDeltas": {
+                    "luc_tam_chau": {
+                      "Trust": 3
+                    }
+                  },
                   "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [
@@ -16961,17 +16975,19 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
+                  "statDeltas": {
+                    "Heir_Vitality": 5,
+                    "Devotion": 4
+                  },
+                  "relDeltas": {
+                    "quy_y_mo_bach": {
+                      "Trust": 6
+                    }
+                  },
                   "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [
-                    "ch28.s05.n014",
-                    "ch28.s05.n015",
-                    "ch28.s05.n016",
-                    "ch28.s05.n017",
-                    "ch28.s05.n018",
-                    "ch28.s05.n019"
+                    "ch28.s05.n014"
                   ],
                   "nextNodeId": null
                 }
@@ -17064,18 +17080,19 @@
               "bgId": "BG_CT05_32_VALLEY_CLIFF_CAPITAL_HORIZON",
               "bgmId": "BGM_CT05_ACT2_FINALE_HIDDEN_DRAGON",
               "cgId": null,
-              "sfxId": null,
+              "sfxId": "SFX_GALLOP",
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": {
-                "branchOf": {
-                  "choiceId": "ch28.s05.n011",
-                  "optionId": "ch28.s05.n011.c_c"
-                }
-              },
+              "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
-              "setFlags": [],
+              "setFlags": {
+                "ACT2_VALLEY_ARRAY_CLEARED": true,
+                "ACT2_MO_BACH_PACT": true,
+                "ACT2_BLOOD_RAIN_DEFENDED": true,
+                "ACT2_COLD_PLUM_POISON_SHATTERED": true,
+                "ACT2_CAPITAL_TREASON_CRISIS": true
+              },
               "nextNodeId": null
             },
             {
@@ -17084,7 +17101,7 @@
               "sceneId": "ch28.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC HỒI 2 - GẢ NHẦM THẾ TỬ BỆNH NHƯỢC (CHƯƠNG 25 – 28)]",
+              "text": "",
               "bgId": "BG_CT05_32_VALLEY_CLIFF_CAPITAL_HORIZON",
               "bgmId": "BGM_CT05_ACT2_FINALE_HIDDEN_DRAGON",
               "cgId": null,
@@ -17092,14 +17109,11 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch28.s05.n011",
-                  "optionId": "ch28.s05.n011.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
-              "setFlags": [],
+              "setFlags": {},
               "nextNodeId": null
             },
             {
@@ -17108,7 +17122,7 @@
               "sceneId": "ch28.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "- Cờ cốt truyện chính đã mở khóa: ACT2_VALLEY_ARRAY_CLEARED (Vượt Tam Tầng Thảo Trận Dược Vương Cốc), ACT2_MO_BACH_PACT (Giải 3 câu đố y đạo của Quỷ Y Mộ Bạch & hái Noãn Dương Thảo trên Vách Đá Xích Vân), ACT2_BLOOD_RAIN_DEFENDED (Cùng Lục Tầm Châu tử thủ cửa cốc suốt đêm mưa máu), ACT2_COLD_PLUM_POISON_SHATTERED (Bùi Tầm tan rã hàn độc 10 năm, khôi phục võ công tuyệt đỉnh), ACT2_CAPITAL_TREASON_CRISIS (Nhận mật báo Tấn Vương vu khống Trấn Viễn Hầu phủ & Lục gia mưu phản).",
+              "text": "",
               "bgId": "BG_CT05_32_VALLEY_CLIFF_CAPITAL_HORIZON",
               "bgmId": "BGM_CT05_ACT2_FINALE_HIDDEN_DRAGON",
               "cgId": null,
@@ -17116,14 +17130,32 @@
               "spriteExpression": "cold",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch28.s05.n011",
-                  "optionId": "ch28.s05.n011.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
-              "setFlags": [],
+              "setFlags": {},
+              "nextNodeId": null
+            },
+            {
+              "nodeId": "ch28.s05.n018",
+              "chapter": 28,
+              "sceneId": "ch28.s05",
+              "type": "narration",
+              "speakerId": null,
+              "text": "",
+              "bgId": "BG_CT05_32_VALLEY_CLIFF_CAPITAL_HORIZON",
+              "bgmId": "BGM_CT05_ACT2_FINALE_HIDDEN_DRAGON",
+              "cgId": null,
+              "sfxId": null,
+              "spriteExpression": "neutral",
+              "choices": [],
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
+              "statDeltas": {},
+              "relDeltas": {},
+              "setFlags": {},
               "nextNodeId": null
             },
             {
@@ -17132,7 +17164,7 @@
               "sceneId": "ch28.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "- Nhá hàng Hồi 3 (Chặng Kết - Ẩn Long Phá Cục & Định Đoạt Lương Duyên): Sáu ngày đêm bão táp vượt ngàn dặm hồi kinh! Khi Bùi Tầm ngậm Quy Tức Giả Hàn Đan đóng vai \"Thế tử hấp hối\" bước thẳng vào pháp trường đối chất với Tấn Vương, ai sẽ là nội gián thật sự trong Hoàng Cung đã hạ độc Hoàng Thượng? Và sau khi giông bão triều đình khép lại, trái tim bạn sẽ viết nên kết cục nào trong 6 Ending của Gả Nhầm Thế Tử Bệnh Nhược?",
+              "text": "",
               "bgId": "BG_CT05_32_VALLEY_CLIFF_CAPITAL_HORIZON",
               "bgmId": "BGM_CT05_ACT2_FINALE_HIDDEN_DRAGON",
               "cgId": null,
@@ -17140,14 +17172,11 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch28.s05.n011",
-                  "optionId": "ch28.s05.n011.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
-              "setFlags": [],
+              "setFlags": {},
               "nextNodeId": null
             }
           ]

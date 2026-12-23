@@ -494,7 +494,20 @@ function matchAliasToCastNpc(aliasRaw, castList) {
 }
 
 function dataUrl(relPath) {
-  return new URL("static/data/stories/" + relPath, document.baseURI);
+  const v =
+    typeof window !== "undefined" && typeof window.WHATIF_V === "string" && window.WHATIF_V
+      ? (relPath.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(window.WHATIF_V)
+      : "";
+  return new URL("static/data/stories/" + relPath + v, document.baseURI);
+}
+
+function withContentHashUrl(rawUrl, hashHex) {
+  if (typeof rawUrl !== "string" || !rawUrl) return rawUrl;
+  if (/[?&]h=[a-f0-9]{8,}/i.test(rawUrl)) return rawUrl;
+  if (typeof hashHex === "string" && /^[a-f0-9]{12,}/i.test(hashHex)) {
+    return `${rawUrl}${rawUrl.includes("?") ? "&" : "?"}h=${hashHex.slice(0, 12)}`;
+  }
+  return rawUrl;
 }
 
 async function fetchJson(relPath, signal) {
@@ -671,11 +684,11 @@ function sanitizeW2NodeText(rawText, castList) {
   //    or `[CAPTION: <narrative description>]` (while stripping editorial act-break `[CAPTION: KẾT THÚC HỒI...]`).
   s = s.replace(/\[\s*CAPTION\s*:\s*KẾT\s+THÚC\s+HỒI[^\]]*\]/giu, "");
   s = s.replace(/\[\s*CAPTION\s*:\s*([^\]]+)\]/giu, (_, desc) => String(desc || "").trim());
-  s = s.replace(/\[(?:BG|CG)_[A-Z0-9_]+\s*(?::|[-–—]\s+)\s*([^\]]+)\]/gi, (_, desc) => String(desc || "").trim());
+  s = s.replace(/\[(?:BG|CG)_[A-Z0-9_]+\s*(?::|[-\u2013\u2014]\s+)\s*([^\]]+)\]/gi, (_, desc) => String(desc || "").trim());
 
   // 2. Extract actor + expression cue(s) from `[SPRITE_NAME_EXPR]` or `[SPRITE_NAME_EXPR - description]` before stripping.
   const parsedSprites = [];
-  s = s.replace(/\[\s*SPRITE_([A-Z0-9_]+)(?:\s*[-–—:]\s*([^\]]+))?\]/gi, (_, body, desc) => {
+  s = s.replace(/\[\s*SPRITE_([A-Z0-9_]+)(?:\s*[-\u2013\u2014:]\s*([^\]]+))?\]/gi, (_, body, desc) => {
     const rawTokens = String(body || "").split("_").filter(Boolean);
     const andIdx = rawTokens.findIndex((t) => t.toUpperCase() === "AND");
     if (andIdx > 0 && andIdx < rawTokens.length - 1) {
@@ -728,20 +741,20 @@ function sanitizeW2NodeText(rawText, castList) {
   s = s.replace(/^\s*SFX\s*:\s*$/gim, "");
   s = s.replace(/^\s*SFX\s*:\s*/gim, "");
   s = s.replace(/^\s*(?:DẪN\s+CHUYỆN|LỜI\s+DẪN|Hậu\s+quả)\s*:\s*/giu, "");
-  s = s.replace(/^\s*(?:\d+\s*Coins?\s*[-–—]\s*Mở\s*Khóa[^):\n]*|Hoàn\s*hảo\s*[-–—]\s*Giữ\s*trọn[^):\n]*)\)\s*:\s*/giu, "");
+  s = s.replace(/^\s*(?:\d+\s*Coins?\s*[-\u2013\u2014]\s*Mở\s*Khóa[^):\n]*|Hoàn\s*hảo\s*[-\u2013\u2014]\s*Giữ\s*trọn[^):\n]*)\)\s*:\s*/giu, "");
   s = s.replace(/^\s*\[?\s*TRẠNG\s+THÁI\s+KẾT\s+THÚC\s*:[^\]\n]*\]?\s*$/giu, "");
   s = s.replace(/^\s*-\s*Nguyên\s+nhân\s*:[^\n]*_[A-Za-z0-9_]+[^\n]*$/giu, "");
   s = s.replace(/^\s*-?\s*\[\s*NÚT\s+QUAY\s+NGƯỢC\s+THỜI\s+GIAN[^\]]*\][^\n]*$/giu, "");
   s = s.replace(/^\s*\[SYSTEM_BADGE_UNLOCKED[^\]]*\]\s*$/giu, "");
   s = s.replace(/\[SYSTEM_BADGE_UNLOCKED[^\]]*\]/giu, "");
-  s = s.replace(/^\s*LỰA\s+CHỌN\s+NHÁNH\s+\d+(?:\.\d+)?(?:\s*[-–—:]\s*[^\n]*)?$/giu, "");
+  s = s.replace(/^\s*LỰA\s+CHỌN\s+NHÁNH\s+\d+(?:\.\d+)?(?:\s*[-\u2013\u2014:]\s*[^\n]*)?$/giu, "");
   s = s.replace(/^\s*Xử\s+lý\s+chi\s+tiết\s+(?:lựa\s+chọn|high-value\s+coin\s+choice|từng\s+(?:chính\s+sách|phương\s+án|công\s+thức|quyết\s+sách)|các\s+nhánh|khoảnh\s+khắc|cảnh|giai\s+đoạn|màn|toàn\s+bộ)\b[^\n]*$/giu, "");
   s = s.replace(/^\s*\*?\s*(?:\[\s*[^\]\n]+[+-]\d+%?\s*\]\s*)+$/giu, "");
   s = s.replace(/^\s*\(\s*[+-]\d+\s+[^)\n]+\)\s*$/giu, "");
   s = s.replace(/\bGAMEPLAY\s+INTERACTION\s*#?\d*\s*:\s*/gi, "");
   s = s.replace(/\(\s*Hệ\s+thống\s+thông\s+báo\s*:[^)]*\b(?:Prop|CG|BG|MAP)_[A-Z0-9_]+[^)]*\)/giu, "");
   s = s.replace(/\(\s*(?:Prop|CG|BG|MAP)_[A-Z0-9_]+(?:\s*,\s*(?:Prop|CG|BG|MAP)_[A-Z0-9_]+)*\s*\)/gi, "");
-  s = s.replace(/\s*\(\s*(?:Ch\.?\s*\d+\s*[-–—:]\s*)?Ending\s*\d+[A-Z0-9_]*\s*(?:CG)?\s*\)/gi, "");
+  s = s.replace(/\s*\(\s*(?:Ch\.?\s*\d+\s*[-\u2013\u2014:]\s*)?Ending\s*\d+[A-Z0-9_]*\s*(?:CG)?\s*\)/gi, "");
   s = s.replace(/\b(?:Prop|CG|BG|MAP)_[A-Z0-9_]{3,}\b/g, "");
   s = s.replace(/\s*\(\s*(?:Flag\s*:|set_flag)[^)]*\)/gi, "");
   s = s.replace(/\s*(?:->|→)\s*\[[^\]]*\](?:\s*,?\s*Flag\s*:\s*[A-Z0-9_]+\s*=\s*(?:true|false)\.?)?/gi, "");
@@ -1049,7 +1062,7 @@ function scoreBgLocationText(rawDesc, meta, bgEntries, manifestAssets) {
 
 function extractInlineW2BgCue(rawText, chTitle, scTitle, meta, bgEntries, manifestAssets) {
   if (typeof rawText !== "string" || !rawText.includes("[BG_")) return null;
-  const m = /\[\s*(BG_[A-Z0-9_]+)(?:\s*(?::|[-–—]\s+)\s*([^\]]+))?\]/i.exec(rawText);
+  const m = /\[\s*(BG_[A-Z0-9_]+)(?:\s*(?::|[-\u2013\u2014]\s+)\s*([^\]]+))?\]/i.exec(rawText);
   if (!m) return null;
   const tagId = m[1].toUpperCase();
   const desc = (m[2] || "").trim();
@@ -1316,7 +1329,7 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       const textKey = nd.textKey || `${nd.nodeId}.txt`;
       // Pass 5 / 5.2 Fix: extract authored [CG_...] tag from node text into nd.cgId (gallery CGs) or nd.stageCgId (event/ending CGs in manifest)
       if (!nd.cgId && !nd.stageCgId && typeof nd.text === "string") {
-        const cgMatch = nd.text.match(/\[\s*(CG_[A-Z0-9_]+)(?:\s*[:\-–—\]\s])/i);
+        const cgMatch = nd.text.match(/\[\s*(CG_[A-Z0-9_]+)(?:\s*[:\-–\u2014\]\s])/i);
         if (cgMatch) {
           let candCg = cgMatch[1].toUpperCase();
           if (meta?.storyId === "w2_s05") {
@@ -1420,11 +1433,11 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
     if (cn.choices?.length === 1 && !(cn.choices[0].coinCost > 0)) {
       const rawPrompt = String(cn._rawDocxText || localeMap[cn.textKey] || "").trim();
       const coinHdr =
-        /^COIN\s+CHOICE\s*#?\d*\s*:\s*(\d+)\s*COINS?\s*[-–—:]\s*([\s\S]+)$/iu.exec(rawPrompt);
+        /^COIN\s+CHOICE\s*#?\d*\s*:\s*(\d+)\s*COINS?\s*[-\u2013\u2014:]\s*([\s\S]+)$/iu.exec(rawPrompt);
       if (coinHdr) {
         const cost = Number(coinHdr[1]) || 6;
         const desc = cleanChoiceDisplayText(
-          coinHdr[2].replace(/\bMở\s+khóa\s+bằng\s+\d+\s*Coins?\s*:\s*/iu, " — "),
+          coinHdr[2].replace(/\bMở\s+khóa\s+bằng\s+\d+\s*Coins?\s*:\s*/iu, " - "),
         );
         const cid = `${cn.nodeId}.c_coin`;
         const lKey = `${cid}.lbl`;
@@ -1469,7 +1482,7 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       }
     }
     const bulM =
-      /^-\s*(?:Lựa\s+chọn\s+(?:Cao\s+Cấp|Coin)(?:\s*\(\s*(\d+)\s*Coins?\s*\))?|Lựa\s+chọn\s+Miễn\s+Phí|Lựa\s+chọn\s+(?:chuẩn|sai)\s*\(\s*\d*([A-E])\s*\)|Nhánh\s+([A-E])(?:\s*\([^)]*\))?)\s*:\s*(?:Mở\s+khóa\s*[-–—]\s*)?([\s\S]+)$/iu.exec(
+      /^-\s*(?:Lựa\s+chọn\s+(?:Cao\s+Cấp|Coin)(?:\s*\(\s*(\d+)\s*Coins?\s*\))?|Lựa\s+chọn\s+Miễn\s+Phí|Lựa\s+chọn\s+(?:chuẩn|sai)\s*\(\s*\d*([A-E])\s*\)|Nhánh\s+([A-E])(?:\s*\([^)]*\))?)\s*:\s*(?:Mở\s+khóa\s*[-\u2013\u2014]\s*)?([\s\S]+)$/iu.exec(
         t,
       );
     if (bulM) {
@@ -2133,8 +2146,12 @@ async function applyPass5Overlay(state, signal) {
         });
         continue;
       }
-      const absSrc = new URL(rec.url, baseHref).href;
-      const absThumb = rec.thumbUrl ? new URL(rec.thumbUrl, baseHref).href : absSrc;
+      const versionedUrl = withContentHashUrl(rec.url, rec.contentHash);
+      const versionedThumb = rec.thumbUrl
+        ? withContentHashUrl(rec.thumbUrl, rec.thumbHash || rec.contentHash)
+        : versionedUrl;
+      const absSrc = new URL(versionedUrl, baseHref).href;
+      const absThumb = new URL(versionedThumb, baseHref).href;
       const prev = state.manifest.assets[assetId] || { id: assetId, type: rec.type || "bg" };
       state.manifest.assets[assetId] = {
         ...prev,

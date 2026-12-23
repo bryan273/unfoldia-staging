@@ -129,10 +129,75 @@ export function memoryPartner(id, run) {
 
 // A completed first-half save can use its existing checkpoint and wallet.
 // Do not write to the player's profile just because the story was opened.
+// Also migrates legacy save queues (and retired/skippable editorial nodeIds)
+// cleanly on resume without ever masking graph target errors during active moves.
+const SKIPPABLE_META_FLAGS = new Set([
+  "__W2_SKIP_PURE_STAGE_CUE__",
+  "__W2_SKIP_DOCX_RECEIPT_SPEC__",
+]);
+function isSkippableMetaNode(node) {
+  const f = node?.conditions?.flag;
+  return typeof f === "string" && SKIPPABLE_META_FLAGS.has(f);
+}
 export function s03Resume(g, r) {
-  if (r?.chapter === 22 && r.status === "completed" && g.endingRoutes &&
-      r.completed.includes(22)) return { ...r, status: "chapter_end" };
-  return r;
+  if (!r || typeof r !== "object") return r;
+  let out = r;
+  if (out.chapter === 22 && out.status === "completed" && g.endingRoutes &&
+      out.completed.includes(22)) {
+    out = { ...out, status: "chapter_end" };
+  }
+  const lookup = g?.chapters?.length ? s03Lookup(g) : null;
+  const map = lookup?.nodes;
+  if (!map || !map.size) return out;
+  if (Array.isArray(out.queue) && out.queue.length) {
+    const cleanQueue = out.queue.filter((id) => {
+      const hit = map.get(id);
+      return Boolean(hit && hit.chapter.chapter === out.chapter && !isSkippableMetaNode(hit.node));
+    });
+    if (cleanQueue.length !== out.queue.length) {
+      out = { ...out, queue: cleanQueue };
+    }
+  }
+  if (out.status === "active" && typeof out.nodeId === "string") {
+    const curHit = map.get(out.nodeId);
+    if (!curHit || isSkippableMetaNode(curHit.node)) {
+      const clone = structuredClone(out);
+      let nextId = clone.queue.length ? clone.queue.shift() : null;
+      if (!nextId && curHit) {
+        nextId = after(g, clone, curHit);
+      } else if (!nextId && !curHit) {
+        const chObj = lookup.chapters.get(clone.chapter);
+        if (chObj) {
+          const prefix = clone.nodeId.includes(".n") ? clone.nodeId.split(".n")[0] : clone.sceneId;
+          const oldNum = Number(clone.nodeId.split(".n")[1]);
+          const scObj = chObj.scenes.find((s) => s.sceneId === prefix) || chObj.scenes[0];
+          if (scObj) {
+            const later = Number.isFinite(oldNum)
+              ? scObj.nodes.find((n) => Number(n.nodeId.split(".n")[1]) > oldNum && !isSkippableMetaNode(n) && s03Test(n.conditions, clone))
+              : scObj.nodes.find((n) => !isSkippableMetaNode(n) && s03Test(n.conditions, clone));
+            if (later) nextId = later.nodeId;
+            else {
+              const scIdx = chObj.scenes.indexOf(scObj);
+              for (const s of chObj.scenes.slice(scIdx + 1)) {
+                const n = s.nodes.find((x) => !isSkippableMetaNode(x) && s03Test(x.conditions, clone));
+                if (n) { nextId = n.nodeId; break; }
+              }
+            }
+          }
+        }
+      }
+      if (nextId && map.has(nextId) && map.get(nextId).chapter.chapter === clone.chapter && !map.get(nextId).node.chapterEnd) {
+        const h = map.get(nextId);
+        clone.nodeId = h.node.nodeId;
+        clone.sceneId = h.scene.sceneId;
+      } else {
+        clone.status = s03NextChapter(g, clone) == null ? "completed" : "chapter_end";
+        if (!clone.completed.includes(clone.chapter)) clone.completed.push(clone.chapter);
+      }
+      out = clone;
+    }
+  }
+  return out;
 }
 
 export function s03NextChapter(g, r) {
