@@ -3329,7 +3329,7 @@
               "sceneId": "ch18.s02",
               "type": "choice",
               "speakerId": "mc",
-              "text": "- Bước 1 - Nhóm Lửa Không Khói Giữ Ấm:",
+              "text": "Bước 1 - Giữa bão tuyết gào thét ngoài cửa hang, bạn nhóm lửa sưởi ấm cho Tiêu Yến thế nào để không lộ vị trí?",
               "bgId": "BG_CT03_26_MOUNTAIN_CAVE_DARK_INTERIOR",
               "bgmId": "BGM_CT03_SURVIVAL_TRIAGE",
               "cgId": null,
@@ -3340,14 +3340,20 @@
                 {
                   "id": "ch18.s02.n002.c_1",
                   "branch": "1",
-                  "label": "A (Chọn những thanh củi thông lõi khô nằm sâu nhất trong hốc đá.",
+                  "label": "Chọn cành thông lõi khô sâu trong hốc đá, quây đá chắn gió để nhóm ngọn lửa không khói",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Tactical_Wit": 4
+                    "Court_Power": 4,
+                    "Desire_Trust": 3
                   },
-                  "relDeltas": {},
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Trust": 4,
+                      "Affection": 3
+                    }
+                  },
                   "setFlags": {
                     "CAVE_FIRE_STEALTH": true
                   },
@@ -3358,15 +3364,22 @@
                 {
                   "id": "ch18.s02.n002.c_1_b",
                   "branch": "B",
-                  "label": "B (Nhóm lửa ngay gần cửa hang bằng cành cây ẩm): Khói bốc mù mịt, phải tốn thời gian dập lại kẻo lộ dấu với Ám Ảnh .",
+                  "label": "Dùng bùi nhùi áo choàng khô mồi lửa nhỏ sát vách đá khuất gió để sưởi ấm gấp cho hắn",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Tactical_Wit": 1
+                    "Desire_Trust": 5,
+                    "Suspicion": -3
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 5
+                    }
+                  },
+                  "setFlags": {
+                    "CAVE_CLOAK_TINDER": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -3384,7 +3397,7 @@
               "sceneId": "ch18.s02",
               "type": "choice",
               "speakerId": "mc",
-              "text": "- Bước 2 - Kiểm Tra Mũi Tên & Nhận Diện Kịch Độc:",
+              "text": "Bước 2 - Mũi tên gãy vẫn cắm sâu nơi bả vai Tiêu Yến. Bạn kiểm tra độc tính bằng cách nào?",
               "bgId": "BG_CT03_26_MOUNTAIN_CAVE_DARK_INTERIOR",
               "bgmId": "BGM_CT03_SURVIVAL_TRIAGE",
               "cgId": null,
@@ -3395,17 +3408,45 @@
                 {
                   "id": "ch18.s02.n003.c_2",
                   "branch": "2",
-                  "label": "A (Dùng ánh lửa soi kỹ phần đầu mũi tên thò ra và màu máu quanh vết thương).",
+                  "label": "Soi kỹ rãnh thép đầu mũi tên và sắc máu tím sẫm dưới ánh lửa để nhận diện độc Hàn Nha",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Truth_Progress": 3,
-                    "Tactical_Wit": 4
+                    "Case_Evidence": 1,
+                    "Court_Power": 3
                   },
-                  "relDeltas": {},
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Trust": 3
+                    }
+                  },
                   "setFlags": {
                     "POISON_PROPERLY_DIAGNOSED": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch18.s02.n003.c_2_b",
+                  "branch": "B",
+                  "label": "Dùng kim bạc Tạ gia châm thử huyệt đạo quanh vết thương để phong tỏa độc khí không lan về tim",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Desire_Trust": 4,
+                    "Suspicion": -3
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 4,
+                      "Trust": 2
+                    }
+                  },
+                  "setFlags": {
+                    "POISON_SILVER_NEEDLE_SEALED": true
                   },
                   "conditions": null,
                   "outcomeNodeIds": [],
@@ -3424,7 +3465,7 @@
               "sceneId": "ch18.s02",
               "type": "choice",
               "speakerId": "mc",
-              "text": "- Bước 3 - Khử Trùng Dụng Cụ & Hạ Sốt Tạm Thời:",
+              "text": "Bước 3 - Trước khi rút đầu mũi tên có ngạnh, bạn chuẩn bị khử trùng và giảm đau cho hắn ra sao?",
               "bgId": "BG_CT03_26_MOUNTAIN_CAVE_DARK_INTERIOR",
               "bgmId": "BGM_CT03_SURVIVAL_TRIAGE",
               "cgId": null,
@@ -3435,17 +3476,46 @@
                 {
                   "id": "ch18.s02.n004.c_3",
                   "branch": "3",
-                  "label": "A (Đổ rượu mạnh Bắc Cương rửa sạch lưỡi dao găm rồi hơ đỏ trên ngọn lửa.",
+                  "label": "Đổ rượu mạnh Bắc Cương rửa sạch lưỡi dao găm rồi hơ đỏ trên lửa thông để khử trùng tuyệt đối",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Affection_XiaoYan": 4,
-                    "Trust_XiaoYan": 3
+                    "Court_Power": 3,
+                    "Desire_Trust": 4
                   },
-                  "relDeltas": {},
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 4,
+                      "Trust": 4
+                    }
+                  },
                   "setFlags": {
                     "TRIAGE_PERFECT_PREP": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch18.s02.n004.c_3_b",
+                  "branch": "B",
+                  "label": "Đắp tuyết sạch hạ cơn sốt nóng trên trán hắn rồi dùng khăn lụa tẩm rượu giữ chặt vai trước khi rút tên",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Desire_Trust": 6,
+                    "Suspicion": -4
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 6,
+                      "Trust": 2
+                    }
+                  },
+                  "setFlags": {
+                    "TRIAGE_GENTLE_SNOW_COMPRESS": true
                   },
                   "conditions": null,
                   "outcomeNodeIds": [],
@@ -9991,7 +10061,70 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "ct03_gp_ch22_forged_signature",
+                "modalType": "evidence_board",
+                "selectionMode": "multi",
+                "requireAll": true,
+                "bgId": "BG_CT03_48_EVIDENCE_DESK",
+                "title": "Giám Định Mật Lệnh Tru Di & Chữ Ký Năm Cảnh Hòa Thứ Năm",
+                "prompt": "Đối chiếu và chọn đủ 4 điểm sai khác giữa tờ công văn cháy xém và tờ quân báo thật trên bàn chứng cứ.",
+                "items": [
+                  {
+                    "id": "sig_hook_stroke",
+                    "correct": true,
+                    "label": "Nét móc cuối chữ 'Yến' trên tờ lệnh tru di",
+                    "detail": "Chữ ký thật của Tiêu Yến viết bằng lực cổ tay thuận tay trái hơi nghiêng sắc lẹm, trong khi tờ công văn năm xưa khựng lại hai lần do đồ lại qua giấy mỏng!",
+                    "statDeltas": {
+                      "Case_Evidence": 1
+                    }
+                  },
+                  {
+                    "id": "sig_pine_ink",
+                    "correct": true,
+                    "label": "Sắc mực tùng yên pha chu sa cung đình",
+                    "detail": "Loại mực trên công văn giả là Mặc Kim Tuyến chỉ dùng trong Văn Hoa Điện của Lý Trọng, không phải mực quân doanh Bắc Cương.",
+                    "statDeltas": {
+                      "Case_Evidence": 1
+                    }
+                  },
+                  {
+                    "id": "sig_seal_notch",
+                    "correct": true,
+                    "label": "Vết mẻ góc dưới con dấu Nhiếp Chính Vương",
+                    "detail": "Con dấu thật của Tiêu Yến có vết mẻ nhỏ từ trận Nhạn Môn Quan mùa thu, nhưng dấu đóng trên lệnh tru di lại vuông vức không vết sứt!",
+                    "statDeltas": {
+                      "Suspicion": -6
+                    }
+                  },
+                  {
+                    "id": "sig_deduction_truth",
+                    "correct": true,
+                    "label": "Kết luận: Chữ ký và ấn tín trên lệnh tru di Tạ gia là bản giả mạo của phe Lý Trọng",
+                    "detail": "Bằng chứng vật lý không thể chối cãi: Tiêu Yến không phải kẻ hạ bút tru di Tạ gia năm năm trước!",
+                    "statDeltas": {
+                      "Case_Evidence": 2,
+                      "Desire_Trust": 5,
+                      "Suspicion": -8
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Trust": 6,
+                      "Affection": 4
+                    },
+                    "ta_mo_van": {
+                      "Trust": 4
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_FORGED_SIGNATURE_PROVEN": true
+                  }
+                }
+              }
             }
           ]
         },
@@ -17832,7 +17965,67 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "ct03_gp_ch28_bagua_lock",
+                "modalType": "timed_hotspot",
+                "selectionMode": "single",
+                "timerSec": 9,
+                "bgId": "BG_CT03_34_HIGH_COURT_ARCHIVE_NIGHT",
+                "title": "Cơ Quan Bát Quái Ba Vòng - Tàng Thư Các Đại Lý Tự",
+                "prompt": "Tiếng tuần tra tầng dưới đang tiến sát cầu thang gỗ! Xoay đúng mốc thời gian vụ án Tạ gia để mở hộp đồng hồ sơ gốc!",
+                "items": [
+                  {
+                    "id": "bagua_canh_hoa_5",
+                    "x": 50,
+                    "y": 46,
+                    "correct": true,
+                    "label": "Khớp 3 vòng đồng: Cảnh Hòa Năm Thứ Năm - Đông Chí - Giờ Tuất",
+                    "detail": "Cạch! Chốt đồng đen mở êm không một tiếng chuông báo động, để lộ nguyên vẹn 3 trang khẩu cung gốc bị niêm phong!",
+                    "statDeltas": {
+                      "Case_Evidence": 2,
+                      "Court_Power": 4
+                    }
+                  },
+                  {
+                    "id": "bagua_force_dagger",
+                    "x": 26,
+                    "y": 58,
+                    "label": "Dùng mũi đoản đao cạy trực tiếp lẫy khóa bên trái",
+                    "detail": "Tiêu Yến kịp giữ cổ tay bạn lại sát sợi dây chuông đồng ngầm - suýt chút nữa đã kích hoạt lẫy báo động Đại Lý Tự!",
+                    "statDeltas": {
+                      "Suspicion": 2,
+                      "Desire_Trust": 2
+                    }
+                  },
+                  {
+                    "id": "bagua_wrong_year",
+                    "x": 74,
+                    "y": 58,
+                    "label": "Xoay vòng đồng sang năm Cảnh Hòa Thứ Sáu - Lập Xuân",
+                    "detail": "Vòng đồng khựng cứng - bạn lập tức lùi lại một nấc về đúng đêm Đông Chí năm thứ Năm để mở nắp hộp!",
+                    "statDeltas": {
+                      "Case_Evidence": 1
+                    }
+                  }
+                ],
+                "timeoutFallback": {
+                  "statDeltas": {
+                    "Suspicion": 2
+                  }
+                },
+                "successEffects": {
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Trust": 4,
+                      "Affection": 3
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_ARCHIVE_LOCK_CLEAN": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch28.s03.n002",
@@ -17847,7 +18040,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
@@ -17857,15 +18052,100 @@
               "nodeId": "ch28.s03.n003",
               "chapter": 28,
               "sceneId": "ch28.s03",
-              "type": "narration",
-              "speakerId": null,
-              "text": "- Chọn Phương Án Thoát Thân & Bảo Toàn 3 Trang Hồ Sơ Gốc:",
+              "type": "choice",
+              "speakerId": "mc",
+              "text": "Đã nắm trọn 3 trang hồ sơ gốc trong tay khi đội tuần tra bước lên cầu thang tầng hai, bạn chọn phương án rút lui nào?",
               "bgId": "BG_CT03_34_HIGH_COURT_ARCHIVE_NIGHT",
               "bgmId": "BGM_ARCHIVE_HEIST",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
-              "choices": [],
+              "choices": [
+                {
+                  "id": "ch28.s03.n003.c_a",
+                  "branch": "A",
+                  "label": "Tráo bản hồ sơ giả vào hộp đồng khóa lại y hệt cũ rồi cùng Tiêu Yến phi thân qua cửa sổ mái phía Bắc",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Court_Power": 5,
+                    "Case_Evidence": 1,
+                    "Suspicion": -4
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 5,
+                      "Respect": 4
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_CH28_GHOST_SWAP": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch28.s03.n008",
+                    "ch28.s03.n009"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch28.s03.n003.c_b",
+                  "branch": "B",
+                  "label": "Phối hợp cùng Tiêu Yến phóng ám khí cắt dây đèn lồng tầng một gây hỗn loạn rồi rút nhanh trong bóng tối",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Court_Power": 4,
+                    "Desire_Trust": 4
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 4,
+                      "Trust": 4
+                    },
+                    "van_chieu": {
+                      "Rivalry": 2
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_CH28_LANTERN_BLACKOUT": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch28.s03.n011",
+                    "ch28.s03.n012"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch28.s03.n003.c_c",
+                  "branch": "C",
+                  "label": "Mạo hiểm thu luôn cuốn sổ xanh tham ô mang dấu riêng của Lý Trọng trên kệ kế bên rồi rút qua mái ngói",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Case_Evidence": 2,
+                    "Court_Power": 6
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Respect": 5
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_CH28_LY_TRONG_LEDGER_TAKEN": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch28.s03.n014",
+                    "ch28.s03.n015"
+                  ],
+                  "nextNodeId": null
+                }
+              ],
               "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
@@ -17885,7 +18165,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -17908,7 +18190,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -17927,7 +18211,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -17946,7 +18232,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -17965,7 +18253,12 @@
               "sfxId": "CẠCH! Tiếng bánh răng đồng khớp hoàn hảo, hộp cơ quan bật mở êm ru không một tiếng động",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s03.n003",
+                  "optionId": "ch28.s03.n003.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -17984,7 +18277,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s03.n003",
+                  "optionId": "ch28.s03.n003.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -18003,7 +18301,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -18022,7 +18322,12 @@
               "sfxId": "VÚT! CHOANG! Chùm đèn dầu lớn trên cầu thang rơi vỡ tắt phụt, tiếng lính Hình Bộ la hét hỗn loạn trong bóng tối",
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s03.n003",
+                  "optionId": "ch28.s03.n003.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -18045,7 +18350,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s03.n003",
+                  "optionId": "ch28.s03.n003.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -18064,7 +18374,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -18087,7 +18399,12 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s03.n003",
+                  "optionId": "ch28.s03.n003.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -18106,7 +18423,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s03.n003",
+                  "optionId": "ch28.s03.n003.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -19151,6 +19473,68 @@
                 "expression": "cold",
                 "partnerActor": "mc",
                 "partnerExpression": "cold"
+              },
+              "gameplay": {
+                "id": "ct03_gp_ch29_throne_evidence",
+                "modalType": "evidence_board",
+                "selectionMode": "multi",
+                "cgId": "CG_CT03_06_COURT_DECLARATION_OF_WAR",
+                "bgId": "BG_CT03_35_GOLDEN_THRONE_HALL_COURT",
+                "title": "Đại Triều Kim Loan Điện: Đệ Trình Tam Chứng Rửa Oan Tạ Gia",
+                "prompt": "Chọn đúng 3 bằng chứng thép trình lên giữa bá quan văn võ để bẻ gãy toàn bộ lời vu khống của Lý Trọng.",
+                "items": [
+                  {
+                    "id": "court_forged_edict",
+                    "correct": true,
+                    "label": "Bản đối chiếu Mặc Kim Tuyến & ấn tín giả mạo trên lệnh tru di năm Cảnh Hòa thứ Năm",
+                    "detail": "Chứng minh trực tiếp lệnh tru di Tạ gia là văn thư ngụy tạo từ Văn Hoa Điện chứ không phải bút tích Nhiếp Chính Vương.",
+                    "statDeltas": {
+                      "Court_Power": 4,
+                      "Case_Evidence": 1
+                    }
+                  },
+                  {
+                    "id": "court_original_confession",
+                    "correct": true,
+                    "label": "Ba trang khẩu cung gốc Đại Lý Tự do nguyên Chủ sự Hình Bộ Lục Minh lưu giữ",
+                    "detail": "Ghi rõ người ra lệnh đánh tráo quân lương Tây Bắc chính là phe cánh Tể tướng Lý Trọng.",
+                    "statDeltas": {
+                      "Court_Power": 4,
+                      "Case_Evidence": 1
+                    }
+                  },
+                  {
+                    "id": "court_medical_autopsy",
+                    "correct": true,
+                    "label": "Biên bản nghiệm độc Thái Y Viện của Thẩm Thanh Yến về vụ đầu độc nhân chứng",
+                    "detail": "Khóa chết đường rút lui cuối cùng của Lý Trọng ngay trước mặt Hoàng đế Tiêu Hoài An.",
+                    "statDeltas": {
+                      "Court_Power": 4
+                    }
+                  },
+                  {
+                    "id": "court_unverified_rumor",
+                    "label": "Lời đồn dân gian chưa kiểm chứng tại các trà lâu ngoại thành",
+                    "detail": "Trình lời đồn không có ấn chứng giữa Kim Loan Điện sẽ bị khép tội khi quân.",
+                    "statDeltas": {
+                      "Court_Power": -4
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Respect": 5,
+                      "Affection": 4
+                    },
+                    "tham_thanh_yen": {
+                      "Trust": 4
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_COURT_IMPEACHMENT_FLAWLESS": true
+                  }
+                }
               }
             },
             {

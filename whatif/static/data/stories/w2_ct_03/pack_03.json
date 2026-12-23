@@ -2343,7 +2343,7 @@
               "sceneId": "ch32.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "GIẢI MÃ MẬT THƯ & BÀY TRẬN PHẢN KÍCH KÉP",
+              "text": "Trước tấm sa bàn Hàn Sơn Tự dưới ánh nến phòng tuyến, tôi và Tiêu Yến lập tức vạch kế hoạch phản kích kép gồm ba chặng không một kẽ hở!",
               "bgId": "BG_CT03_35_STUDY_WAR_ROOM",
               "bgmId": "BGM_TACTICAL_DECODING",
               "cgId": null,
@@ -2354,7 +2354,121 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "ct03_gp_ch32_counter_trap",
+                "modalType": "evidence_board",
+                "selectionMode": "rounds",
+                "bgId": "BG_CT03_35_STUDY_WAR_ROOM",
+                "title": "Bày Trận Phản Kích Kép: Giải Cứu Con Tin Hàn Sơn Tự",
+                "prompt": "Hoàn thành chuẩn cả 3 chặng mưu lược để vừa cứu an toàn Tổ mẫu & Minh Hiên vừa tóm gọn Vân Chiêu.",
+                "gauges": {
+                  "Court_Power": {
+                    "initial": 55,
+                    "goal": 75
+                  },
+                  "Desire_Trust": {
+                    "initial": 55,
+                    "goal": 70
+                  }
+                },
+                "rounds": [
+                  {
+                    "prompt": "Chặng 1 - Phán đoán nơi Vân Chiêu giam giữ thật sự Tổ mẫu và đệ đệ Minh Hiên:",
+                    "options": [
+                      "c32_r1_water_dungeon",
+                      "c32_r1_main_hall"
+                    ]
+                  },
+                  {
+                    "prompt": "Chặng 2 - Chế tạo vật mồi nhử khiến Vân Chiêu mất cảnh giác khi kiểm tra cận mặt trong 10 nhịp thở:",
+                    "options": [
+                      "c32_r2_scented_seal",
+                      "c32_r2_empty_box"
+                    ]
+                  },
+                  {
+                    "prompt": "Chặng 3 - Thống nhất tín hiệu hợp công giữa mũi đột kích ngầm của Lục Sương và mũi chính diện của bạn:",
+                    "options": [
+                      "c32_r3_green_flare",
+                      "c32_r3_red_flare"
+                    ]
+                  }
+                ],
+                "tactics": [
+                  {
+                    "id": "c32_r1_water_dungeon",
+                    "correct": true,
+                    "label": "Chính điện Hàn Sơn Tự chỉ là bẫy phục kích; con tin chắc chắn bị giấu ở Hầm Đá Suối Lạnh phía sau chùa",
+                    "detail": "Phái Lục Sương dẫn tinh nhuệ lặn theo suối ngầm đánh úp Hầm Đá giải cứu con tin trước khi bạn lộ diện ở chính điện.",
+                    "statDeltas": {
+                      "Court_Power": 10,
+                      "Desire_Trust": 6
+                    }
+                  },
+                  {
+                    "id": "c32_r1_main_hall",
+                    "label": "Dồn toàn quân xông thẳng lên Đại Hùng Bảo Điện tìm con tin",
+                    "detail": "Sập thẳng vào vòng cung thủ mai phục sẵn của Vân Chiêu mà vẫn chậm nhịp giải cứu con tin.",
+                    "statDeltas": {
+                      "Court_Power": -4
+                    }
+                  },
+                  {
+                    "id": "c32_r2_scented_seal",
+                    "correct": true,
+                    "label": "Dùng bản sao Hổ Phù đúc từ mật khố Vương phủ, bọc túi gấm tẩm phấn Mê Tâm Hương không màu",
+                    "detail": "Vân Chiêu vốn đa nghi nhất định sẽ tự tay mở túi gấm kiểm tra vết khắc Hổ Phù và hít trọn Mê Tâm Hương ở cự ly gần.",
+                    "statDeltas": {
+                      "Court_Power": 10,
+                      "Desire_Trust": 6
+                    }
+                  },
+                  {
+                    "id": "c32_r2_empty_box",
+                    "label": "Mang hộp gỗ rỗng tới dùng lời lẽ kéo dài thời gian",
+                    "detail": "Trọng lượng hộp rỗng lộ ngay từ cái nhấc tay đầu tiên, cực kỳ nguy hiểm cho con tin.",
+                    "statDeltas": {
+                      "Court_Power": -4
+                    }
+                  },
+                  {
+                    "id": "c32_r3_green_flare",
+                    "correct": true,
+                    "label": "Dùng pháo hiệu khói xanh riêng biệt - chỉ bắn lên ngay khoảnh khắc con tin đã thoát khỏi Hầm Đá",
+                    "detail": "Tách biệt hoàn toàn với pháo hiệu đỏ của quân triều đình, giúp bạn ra đòn chế phục Vân Chiêu đúng tích tắc vàng.",
+                    "statDeltas": {
+                      "Court_Power": 10,
+                      "Desire_Trust": 6
+                    }
+                  },
+                  {
+                    "id": "c32_r3_red_flare",
+                    "label": "Dùng pháo hiệu đỏ tiêu chuẩn hẹn giờ cố định theo khắc đồng hồ",
+                    "detail": "Dễ trùng tín hiệu tuần phòng của Cấm quân và thiếu linh hoạt nếu dưới hầm đá có biến.",
+                    "statDeltas": {
+                      "Court_Power": -2
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "statDeltas": {
+                    "Case_Evidence": 1
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Trust": 5,
+                      "Respect": 5
+                    },
+                    "luc_suong": {
+                      "Trust": 4
+                    }
+                  },
+                  "setFlags": {
+                    "PERFECT_COUNTER_PLAN": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch32.s03.n002",
@@ -2373,7 +2487,9 @@
                 "expression": "cold"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2392,7 +2508,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2415,7 +2533,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2438,7 +2558,9 @@
                 "expression": "cold"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2461,7 +2583,9 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2484,7 +2608,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2503,7 +2629,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2526,7 +2654,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2549,7 +2679,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2568,7 +2700,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2591,7 +2725,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4807,7 +4943,7 @@
               "sceneId": "ch34.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "PHÁ SÀO HUYỆT HÀN SƠN TỰ & ĐOẠT HÒM SẮT MẬT CHIẾU",
+              "text": "Cột khói xanh vừa vút lên bầu trời Hàn Sơn Tự! Trong khoảnh khắc Vân Chiêu sững sờ biến sắc, tôi lập tức phát động ba đòn quyết định để đoạt trọn Hòm Sắt Mật Chiếu!",
               "bgId": "BG_CT03_41_HANSHAN_TEMPLE_TORCHES",
               "bgmId": "BGM_COUNTERATTACK_UNLEASHED",
               "cgId": null,
@@ -4818,7 +4954,121 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "ct03_gp_ch34_hanshan_raid",
+                "modalType": "evidence_board",
+                "selectionMode": "rounds",
+                "bgId": "BG_CT03_41_HANSHAN_TEMPLE_TORCHES",
+                "title": "Đột Kích Hàn Sơn Tự & Đoạt Hòm Sắt Mật Chiếu",
+                "prompt": "Ra đòn chính xác qua 3 giai đoạn để khóa hạ Vân Chiêu, phá đội hình Ảnh Vệ và giữ nguyên vẹn mật chiếu phế lập.",
+                "gauges": {
+                  "Court_Power": {
+                    "initial": 60,
+                    "goal": 80
+                  },
+                  "Desire_Trust": {
+                    "initial": 60,
+                    "goal": 75
+                  }
+                },
+                "rounds": [
+                  {
+                    "prompt": "Giai đoạn 1: Ngón tay Vân Chiêu vừa chạm miệng túi gấm Hổ Phù giả - bạn ra tay thế nào?",
+                    "options": [
+                      "c34_r1_sleeve_gust",
+                      "c34_r1_step_back"
+                    ]
+                  },
+                  {
+                    "prompt": "Giai đoạn 2: Hai mươi Ảnh Vệ tuốt đao lao lên định liều chết cứu chủ và phóng hỏa đại điện!",
+                    "options": [
+                      "c34_r2_oil_lamp_barrier",
+                      "c34_r2_wait_guards"
+                    ]
+                  },
+                  {
+                    "prompt": "Giai đoạn 3: Tên Thủ lĩnh Ảnh Vệ bò vào sau tượng Phật, giơ mồi lửa định đốt cháy Hòm Sắt đựng mật chiếu!",
+                    "options": [
+                      "c34_r3_silver_dagger_throw",
+                      "c34_r3_chase_on_foot"
+                    ]
+                  }
+                ],
+                "tactics": [
+                  {
+                    "id": "c34_r1_sleeve_gust",
+                    "correct": true,
+                    "label": "Phất mạnh tay áo ép luồng phấn Mê Tâm Hương tạt thẳng vào nhịp thở của Vân Chiêu đồng thời điểm huyệt cổ tay ả",
+                    "detail": "Vân Chiêu không kịp bịt mũi, nội lực tê liệt ngay tại chỗ trước khi kịp rút trâm độc.",
+                    "statDeltas": {
+                      "Court_Power": 8,
+                      "Desire_Trust": 5
+                    }
+                  },
+                  {
+                    "id": "c34_r1_step_back",
+                    "label": "Lùi nhanh xuống bậc thềm hô ám vệ xông vào",
+                    "detail": "Tạo khoảng trống nửa nhịp thở suýt để Vân Chiêu nín thở lùi về sau tượng Phật.",
+                    "statDeltas": {
+                      "Court_Power": -2
+                    }
+                  },
+                  {
+                    "id": "c34_r2_oil_lamp_barrier",
+                    "correct": true,
+                    "label": "Đạp đổ giá đèn đồng chắn ngang lối xông lên của Ảnh Vệ, ra hiệu đội Lục Sương khóa lưới từ nóc điện",
+                    "detail": "Dải lửa nhỏ chia cắt hoàn toàn đội hình Ảnh Vệ, giúp ám vệ khống chế gọn từng tên mà không cháy lan lên xà gỗ.",
+                    "statDeltas": {
+                      "Court_Power": 8,
+                      "Desire_Trust": 5
+                    }
+                  },
+                  {
+                    "id": "c34_r2_wait_guards",
+                    "label": "Đứng thủ thế tại chỗ chờ Lục Sương từ hậu viện chạy lên",
+                    "detail": "Đội hình bị ép sát khiến tên Thủ lĩnh Ảnh Vệ có thêm thời gian lùi sâu vào mật thất.",
+                    "statDeltas": {
+                      "Court_Power": -2
+                    }
+                  },
+                  {
+                    "id": "c34_r3_silver_dagger_throw",
+                    "correct": true,
+                    "label": "Phóng chuẩn thanh chủy thủ bạc cắt rời mồi lửa khỏi tay tên Thủ lĩnh rồi đoạt lấy Hòm Sắt nguyên niêm phong",
+                    "detail": "Lưỡi chủy thủ ghim phập mồi lửa xuống nền gạch đá lạnh - bức mật chiếu giả truyền ngôi nằm gọn trong tay bạn!",
+                    "statDeltas": {
+                      "Court_Power": 10,
+                      "Desire_Trust": 6
+                    }
+                  },
+                  {
+                    "id": "c34_r3_chase_on_foot",
+                    "label": "Lách qua đám hỗn chiến chạy bộ đuổi theo vào sau tượng Phật",
+                    "detail": "Chậm nửa bước làm mép vải bọc ngoài Hòm Sắt bị táp khói đen trước khi dập kịp.",
+                    "statDeltas": {
+                      "Court_Power": 1
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "statDeltas": {
+                    "Case_Evidence": 2
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Respect": 6,
+                      "Affection": 5
+                    },
+                    "luc_suong": {
+                      "Respect": 5
+                    }
+                  },
+                  "setFlags": {
+                    "HANSHAN_TOTAL_VICTORY": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch34.s02.n005",
@@ -4837,7 +5087,9 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4860,7 +5112,9 @@
                 "expression": "shocked"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4883,7 +5137,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4902,7 +5158,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4925,7 +5183,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4948,7 +5208,9 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4967,7 +5229,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4986,7 +5250,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5005,7 +5271,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5024,7 +5292,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5047,7 +5317,9 @@
                 "expression": "cold"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6413,7 +6685,63 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "ct03_gp_ch35_manor_defense_map",
+                "modalType": "tactical_map",
+                "selectionMode": "deduction",
+                "mapId": "BG_CT03_32_MANOR_DEFENSE_MAP",
+                "title": "Sa Bàn Phòng Thủ Ba Cửa Phủ Nhiếp Chính Vương",
+                "prompt": "Nắm Lệnh Bài Huyền Giáp trong tay, khảo sát cả 3 hướng công thành trên bản đồ phòng thủ trước khi phát lệnh phản kích.",
+                "items": [
+                  {
+                    "id": "gate_south_ram",
+                    "x": 50,
+                    "y": 76,
+                    "label": "Cửa Chính Nam: Xe công thành hạng nặng của Cố Trạch",
+                    "detail": "Mũi tấn công chính diện ồn ào nhất nhưng đội hình dồn cục dưới rãnh dầu hỏa đã chôn sẵn hai bên bậc đá.",
+                    "statDeltas": {
+                      "Court_Power": 3
+                    }
+                  },
+                  {
+                    "id": "gate_east_ladders",
+                    "x": 80,
+                    "y": 46,
+                    "label": "Tường Phía Đông: Đội thang mây men theo vườn trúc",
+                    "detail": "Cơ quan đồng sau hòn non bộ của Lục Sương có thể khóa sập toàn bộ thang mây ngay nhịp leo đầu tiên.",
+                    "statDeltas": {
+                      "Court_Power": 2
+                    }
+                  },
+                  {
+                    "id": "gate_west_tunnel",
+                    "x": 22,
+                    "y": 44,
+                    "correct": true,
+                    "label": "Cửa Tây & Mật Đạo Hậu Phủ: Thế trận gọng kìm phản kích",
+                    "detail": "Ba mặt phòng tuyến đã thông suốt: dùng hỏa công ghìm Cửa Nam, lưới sắt khóa Cửa Tây và kỵ binh bọc hậu chém gãy cờ soái!",
+                    "statDeltas": {
+                      "Court_Power": 4,
+                      "Desire_Trust": 3
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Respect": 5,
+                      "Trust": 4
+                    },
+                    "luc_suong": {
+                      "Respect": 4
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_MANOR_MAP_MASTERED": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch35.s03.n002",
@@ -6579,7 +6907,7 @@
               "chapter": 35,
               "sceneId": "ch35.s03",
               "type": "dialogue",
-              "speakerId": "van_chieu",
+              "speakerId": "luc_suong",
               "text": "(nhảy từ mái nhà xuống đá văng thanh đao của tên đội trưởng Cấm quân, bật cười sảng khoái) \"Vương phi quả nhiên thần cơ diệu toán! Hơn hai trăm cây nỏ liên châu tinh xảo nhất của Hoàng cung nay đều về tay Huyền Giáp Quân chúng ta rồi - lát nữa mang chính thứ này đi tặng lại Tiêu Hoài An!\"",
               "bgId": "BG_CT03_32_MANOR_DEFENSE_MAP",
               "bgmId": "BGM_TACTICAL_SIEGE",
@@ -14062,9 +14390,19 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Court_Power": 5,
+                    "Desire_Trust": 6
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 8,
+                      "Respect": 5
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_WEDDING_VOW_EQUAL_BLADES": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -14076,9 +14414,19 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Desire_Trust": 10,
+                    "Suspicion": -10
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 10,
+                      "Trust": 6
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_WEDDING_VOW_TENDER_TRUST": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -15333,7 +15681,20 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "any": [
+                    {
+                      "flag": "ENDING",
+                      "eq": 4
+                    },
+                    {
+                      "flag": "ENDING",
+                      "eq": 5
+                    }
+                  ]
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15356,7 +15717,20 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "any": [
+                    {
+                      "flag": "ENDING",
+                      "eq": 4
+                    },
+                    {
+                      "flag": "ENDING",
+                      "eq": 5
+                    }
+                  ]
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15375,7 +15749,20 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "any": [
+                    {
+                      "flag": "ENDING",
+                      "eq": 4
+                    },
+                    {
+                      "flag": "ENDING",
+                      "eq": 5
+                    }
+                  ]
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15394,7 +15781,20 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "any": [
+                    {
+                      "flag": "ENDING",
+                      "eq": 4
+                    },
+                    {
+                      "flag": "ENDING",
+                      "eq": 5
+                    }
+                  ]
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15413,7 +15813,20 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "any": [
+                    {
+                      "flag": "ENDING",
+                      "eq": 4
+                    },
+                    {
+                      "flag": "ENDING",
+                      "eq": 5
+                    }
+                  ]
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15432,7 +15845,20 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "any": [
+                    {
+                      "flag": "ENDING",
+                      "eq": 4
+                    },
+                    {
+                      "flag": "ENDING",
+                      "eq": 5
+                    }
+                  ]
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15451,7 +15877,20 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "any": [
+                    {
+                      "flag": "ENDING",
+                      "eq": 4
+                    },
+                    {
+                      "flag": "ENDING",
+                      "eq": 5
+                    }
+                  ]
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

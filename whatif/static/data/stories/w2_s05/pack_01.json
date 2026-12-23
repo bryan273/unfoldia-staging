@@ -1013,7 +1013,7 @@
               "sceneId": "ch02.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "MINI-GAME: ĐỐI CHIẾU 7 ĐIỀU NỘI QUY CA ĐÊM",
+              "text": "Chuông điện thoại nội bộ hiển thị số 404, bóng người ngoài cửa kính gõ mạnh, và đèn chùm trên trần chớp tắt dồn dập. Tôi buộc phải đối chiếu chính xác 7 Điều Nội Quy Ca Đêm ngay tức khắc!",
               "bgId": "BG_S05_03",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -1030,6 +1030,150 @@
                 "actor": "mc",
                 "shot": "close",
                 "expression": "shocked"
+              },
+              "gameplay": {
+                "id": "s05_gp_ch02_night_rules",
+                "modalType": "evidence_board",
+                "selectionMode": "rounds",
+                "bgId": "BG_S05_02",
+                "title": "Bài Kiểm Tra Sinh Tồn: 7 Điều Nội Quy Ca Đêm",
+                "prompt": "Xử lý chính xác 3 biến cố lúc 00:35 theo bảng đồng nội quy Khách sạn Bạch Dương.",
+                "gauges": {
+                  "Rules_Compliance": {
+                    "initial": 50,
+                    "goal": 75
+                  },
+                  "Sanity_Resolve": {
+                    "initial": 65,
+                    "goal": 75
+                  }
+                },
+                "rounds": [
+                  {
+                    "prompt": "Vòng 1: Điện thoại nội bộ đổ chuông từ số máy '404' - nơi không hề tồn tại trên sơ đồ phòng. Bạn xử lý thế nào?",
+                    "options": [
+                      "r1_protocol",
+                      "r1_slam",
+                      "r1_realname"
+                    ]
+                  },
+                  {
+                    "prompt": "Vòng 2: Bóng người mặc áo bảo vệ cũ ngoài cửa kính mờ sương gõ cửa xin vào lấy nước nóng lúc 00:38.",
+                    "options": [
+                      "r2_ignore_back",
+                      "r2_open_crack",
+                      "r2_shout"
+                    ]
+                  },
+                  {
+                    "prompt": "Vòng 3: Đèn chùm sảnh chớp tắt 4 nhịp liên tiếp và vang tiếng gõ 'cộc... cộc' ngay sau lưng ghế lễ tân.",
+                    "options": [
+                      "r3_duck_ten_sec",
+                      "r3_turn_around",
+                      "r3_phone_light"
+                    ]
+                  }
+                ],
+                "tactics": [
+                  {
+                    "id": "r1_protocol",
+                    "correct": true,
+                    "label": "Nhấc máy đọc chuẩn câu mẫu Điều 5, tuyệt đối không xưng tên thật rồi gác máy dứt khoát",
+                    "detail": "Điều 5 quy định phải nhấc máy sau hồi chuông thứ ba, đọc câu trực tổng đài tiêu chuẩn và không tiết lộ danh tính thật cho đường dây không số.",
+                    "statDeltas": {
+                      "Rules_Compliance": 12,
+                      "Sanity_Resolve": 6
+                    }
+                  },
+                  {
+                    "id": "r1_slam",
+                    "label": "Dập mạnh ống nghe ngay lập tức mà không nói một lời",
+                    "detail": "Vi phạm Điều 5: từ chối cuộc gọi nội bộ lúc nửa đêm khiến chuông tổng đài réo dồn dập hơn.",
+                    "statDeltas": {
+                      "Rules_Compliance": -5,
+                      "Sanity_Resolve": -4
+                    }
+                  },
+                  {
+                    "id": "r1_realname",
+                    "label": "Xưng tên thật theo thói quen lịch sự của lễ tân",
+                    "detail": "Cực kỳ nguy hiểm: một tiếng cười khàn lập tức vọng lại đúng tên của bạn qua ống nghe lạnh buốt.",
+                    "statDeltas": {
+                      "Rules_Compliance": -10,
+                      "Sanity_Resolve": -10
+                    }
+                  },
+                  {
+                    "id": "r2_ignore_back",
+                    "correct": true,
+                    "label": "Quay lưng lùi vào sau quầy, không mở cửa phụ và cắt đứt giao tiếp ánh mắt (Điều 6)",
+                    "detail": "Khách sạn không có ca bảo vệ tuần tra ngoài sảnh sau 00:00. Không nhìn vào mắt bóng người ngoài kính là cách duy nhất giữ an toàn.",
+                    "statDeltas": {
+                      "Rules_Compliance": 12,
+                      "Sanity_Resolve": 6
+                    }
+                  },
+                  {
+                    "id": "r2_open_crack",
+                    "label": "Mở hé chốt cửa phụ vì thấy người kia run rẩy ngoài sương lạnh",
+                    "detail": "Vi phạm nghiêm trọng Điều 6: hơi lạnh ẩm mốc tràn vào sảnh ngay khi chốt sắt vừa nhích.",
+                    "statDeltas": {
+                      "Rules_Compliance": -10,
+                      "Sanity_Resolve": -10
+                    }
+                  },
+                  {
+                    "id": "r2_shout",
+                    "label": "Đứng sát cửa kính quát lớn yêu cầu người lạ rời đi",
+                    "detail": "Giữ được chốt cửa nhưng đã nhìn thẳng vào gương mặt mờ sương bên ngoài tấm kính.",
+                    "statDeltas": {
+                      "Rules_Compliance": 2,
+                      "Sanity_Resolve": -3
+                    }
+                  },
+                  {
+                    "id": "r3_duck_ten_sec",
+                    "correct": true,
+                    "label": "Cúi thấp xuống gầm quầy gỗ, nhắm chặt mắt đếm thầm đủ 10 giây không ngoái đầu (Điều 1 & 2)",
+                    "detail": "Ẩn mình khỏi vùng tối chớp tắt cho tới khi dòng điện sảnh ổn định trở lại.",
+                    "statDeltas": {
+                      "Rules_Compliance": 12,
+                      "Sanity_Resolve": 8,
+                      "Truth_Progress": 3
+                    }
+                  },
+                  {
+                    "id": "r3_turn_around",
+                    "label": "Quay phắt đầu lại kiểm tra kẻ đang gõ lên lưng ghế",
+                    "detail": "Vi phạm Điều 1: đối diện trực tiếp với ảo ảnh phản chiếu sau quầy lễ tân khi đèn tắt.",
+                    "statDeltas": {
+                      "Rules_Compliance": -8,
+                      "Sanity_Resolve": -8
+                    }
+                  },
+                  {
+                    "id": "r3_phone_light",
+                    "label": "Rút điện thoại bật đèn flash trắng soi ra phía sau quầy",
+                    "detail": "Vi phạm Điều 2: ánh sáng trắng điện tử làm nhiễu loạn bóng tối quanh quầy lễ tân.",
+                    "statDeltas": {
+                      "Rules_Compliance": -8,
+                      "Sanity_Resolve": -6
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "statDeltas": {
+                    "Truth_Progress": 4
+                  },
+                  "setFlags": {
+                    "S05_CH02_RULES_MASTERED": true
+                  }
+                },
+                "failEffects": {
+                  "setFlags": {
+                    "S05_CH02_SHAKEN": true
+                  }
+                }
               }
             },
             {
@@ -1045,7 +1189,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1070,7 +1216,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1093,7 +1241,9 @@
                 "expression": "cold"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1112,7 +1262,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1131,7 +1283,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1150,7 +1304,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1169,7 +1325,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1188,7 +1346,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1207,7 +1367,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1226,7 +1388,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1245,7 +1409,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2479,8 +2645,15 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 3,
+                    "Truth_Progress": 2
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Trust": 4
+                    }
+                  },
                   "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [],
@@ -2493,8 +2666,15 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
+                  "statDeltas": {
+                    "Truth_Progress": 4,
+                    "Court_Power": 2
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Respect": 4
+                    }
+                  },
                   "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [],
@@ -2507,8 +2687,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
+                  "statDeltas": {
+                    "Rules_Compliance": 5,
+                    "Sanity_Resolve": 2
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Trust": 2
+                    },
+                    "lam_duc": {
+                      "Trust": 2
+                    }
+                  },
                   "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [],
@@ -2646,7 +2836,7 @@
               "sceneId": "ch04.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Ngay khi cuốn sổ đặt lên mặt đá cẩm thạch, bảng lựa chọn đặc biệt của Hồi 1 hiện lên trước mắt tôi.",
+              "text": "Cuốn sổ đăng ký năm 2016 phủ bụi đặt mở trên mặt đá cẩm thạch. Dưới ánh đèn dầu vàng vọt, tôi rà soát từng vết tích bị che giấu trước khi đưa ra quyết định.",
               "bgId": "BG_S05_03",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -2657,7 +2847,62 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "s05_gp_ch04_ledger_2016",
+                "modalType": "evidence_board",
+                "selectionMode": "multi",
+                "bgId": "BG_S05_02",
+                "title": "Khám Nghiệm Sổ Đăng Ký Năm 2016",
+                "prompt": "Chọn đúng 2 bằng chứng vật lý chứng minh đêm cháy năm xưa có khách trọ bị xóa tên ở tầng 4.",
+                "items": [
+                  {
+                    "id": "ledger_carbon_indent",
+                    "correct": true,
+                    "label": "Vết hằn ngòi bút trên tờ giấy lót trang cuối",
+                    "detail": "Trang chính đã bị xé mất, nhưng tờ giấy lót phía dưới vẫn in rõ lực ấn của 6 chữ ký nhận phòng ở dãy 401-404.",
+                    "statDeltas": {
+                      "Truth_Progress": 4
+                    }
+                  },
+                  {
+                    "id": "ledger_red_ink_404",
+                    "correct": true,
+                    "label": "Dấu mộc 'CHƯA TRẢ PHÒNG' bị bôi mực đen đè lên ở dòng 404",
+                    "detail": "Lớp mực đen mới bôi đè không che hết viền dấu son đỏ đóng lúc 23:40 trước đêm khách sạn đóng cửa.",
+                    "statDeltas": {
+                      "Truth_Progress": 4,
+                      "Sanity_Resolve": 2
+                    }
+                  },
+                  {
+                    "id": "ledger_laundry_receipt",
+                    "label": "Hóa đơn giặt ủi rèm sảnh tầng 1",
+                    "detail": "Chứng từ sinh hoạt thường ngày của bộ phận buồng phòng tầng trệt, không liên quan đến biến cố tầng 4."
+                  }
+                ],
+                "successEffects": {
+                  "statDeltas": {
+                    "Court_Power": 3
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Trust": 3
+                    },
+                    "tong_yen": {
+                      "Trust": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_LEDGER_2016_VERIFIED": true
+                  }
+                },
+                "failEffects": {
+                  "statDeltas": {
+                    "Truth_Progress": 1
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch04.s01.n016",
@@ -3377,9 +3622,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Rules_Compliance": 4,
+                    "Sanity_Resolve": 3
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Trust": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH05_PREP_NOTES": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -3391,9 +3645,19 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Truth_Progress": 4,
+                    "Court_Power": 2
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Affection": 3,
+                      "Trust": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH05_PREP_AMBER_TORCH": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -3405,9 +3669,21 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 4,
+                    "Rules_Compliance": 2
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Affection": 3
+                    },
+                    "tong_yen": {
+                      "Respect": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH05_PREP_SALT_CHARM": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -3580,7 +3856,7 @@
               "sceneId": "ch06.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "MINI-GAME: TUẦN TRA HÀNH LANG TẦNG 4 LÚC NỬA ĐÊM - *Hệ thống sinh tồn Phòng 404: Thực hiện chính xác 3 bước xử lý theo Nội Quy Gác Đêm của Lâm Dực để vượt qua bài kiểm tra của Phòng 404 mà không bị mất Tỉnh Táo!*",
+              "text": "Bước vào hành lang tầng 4 dài hun hút lúc nửa đêm, tôi mở sơ đồ tuần tra và lần lượt kiểm tra từng điểm chốt bất thường mà không vi phạm điều cấm.",
               "bgId": "BG_S05_09",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -3591,7 +3867,70 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "s05_gp_ch06_corridor_patrol",
+                "modalType": "tactical_map",
+                "selectionMode": "deduction",
+                "mapId": "BG_S05_09",
+                "title": "Sơ Đồ Tuần Tra Đêm Hành Lang Tầng 4",
+                "prompt": "Khảo sát đủ 3 điểm dị thường dọc hành lang trước khi chốt lộ trình rút ra ban công gió.",
+                "items": [
+                  {
+                    "id": "patrol_fusebox",
+                    "x": 18,
+                    "y": 54,
+                    "label": "Hộp cầu chì đồng đầu cầu thang",
+                    "detail": "Công tắc nhánh dẫn về cuối hành lang đã bị ai đó cắt dây tiếp đất nhưng đèn báo đỏ vẫn âm ỉ sáng.",
+                    "statDeltas": {
+                      "Truth_Progress": 2
+                    }
+                  },
+                  {
+                    "id": "patrol_mirror_402",
+                    "x": 46,
+                    "y": 42,
+                    "label": "Tấm gương cổ đối diện Phòng 402",
+                    "detail": "Giữ tầm mắt thấp theo Điều 4: dưới chân khung gương vương một lớp bột muối biển khô trắng xóa.",
+                    "statDeltas": {
+                      "Rules_Compliance": 4
+                    }
+                  },
+                  {
+                    "id": "patrol_door_403_ash",
+                    "x": 72,
+                    "y": 48,
+                    "label": "Khe cửa gỗ Phòng 403 & vệt tro xám",
+                    "detail": "Thu giữ mẫu bột trắng pha tro cháy vương sát nẹp đồng - dấu vết của người từng cản luồng khói từ Phòng 404.",
+                    "statDeltas": {
+                      "Truth_Progress": 3
+                    }
+                  },
+                  {
+                    "id": "patrol_balcony_exit",
+                    "x": 86,
+                    "y": 32,
+                    "correct": true,
+                    "label": "Chốt cửa kính ban công tầng 4",
+                    "detail": "Tổng hợp 3 dấu vết dọc hành lang: tầng 4 đang bị phong ấn vòng trong và chỉ mở lối thở duy nhất ở ban công hướng Đông.",
+                    "statDeltas": {
+                      "Sanity_Resolve": 3,
+                      "Court_Power": 2
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Respect": 4,
+                      "Trust": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH06_PATROL_PERFECT": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch06.s01.n007",
@@ -4371,9 +4710,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Truth_Progress": 5,
+                    "Court_Power": 2
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Trust": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_KEPT_TORN_PAGE_WALLET": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -4385,9 +4733,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 4,
+                    "Truth_Progress": 3
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Affection": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_STUDIED_BASEMENT_BLUEPRINT": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -4399,9 +4756,19 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Rules_Compliance": 3,
+                    "Sanity_Resolve": 3
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Affection": 5,
+                      "Trust": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_TRUSTED_SONGYAN_WATCH": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -4464,7 +4831,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6032,7 +6401,74 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "s05_gp_ch10_elevator_0215",
+                "modalType": "timed_hotspot",
+                "selectionMode": "single",
+                "timerSec": 9,
+                "cgId": "CG_S05_04",
+                "title": "Khẩn Cấp 02:15: Buồng Thang Máy Kẹt Trước Tầng 4",
+                "prompt": "Cửa sắt vừa trượt mở trước dãy bóng người bất động ngoài hành lang! Chọn ngay điểm can thiệp an toàn trước khi sương lạnh tràn vào!",
+                "items": [
+                  {
+                    "id": "elev_mech_alarm_latch",
+                    "x": 24,
+                    "y": 62,
+                    "correct": true,
+                    "label": "Chốt hãm cơ học & chuông đồng khẩn cấp",
+                    "detail": "Bạn gạt chốt hãm cơ học khóa cứng khe cửa sắt không cho mở rộng thêm, giữ vững ranh giới bảo vệ cả ba người theo Điều 5!",
+                    "statDeltas": {
+                      "Rules_Compliance": 6,
+                      "Sanity_Resolve": 4
+                    }
+                  },
+                  {
+                    "id": "elev_red_panel",
+                    "x": 76,
+                    "y": 48,
+                    "correct": true,
+                    "label": "Bảng đèn số 4 đang chớp đỏ nhiễu loạn",
+                    "detail": "Bạn nhanh tay che kín nguồn sáng đỏ đang thu hút các bóng đen ngoài hành lang, giúp Lâm Dực và Tống Yến kịp ghìm tay vịn!",
+                    "statDeltas": {
+                      "Truth_Progress": 5,
+                      "Court_Power": 3
+                    }
+                  },
+                  {
+                    "id": "elev_corridor_gap",
+                    "x": 50,
+                    "y": 38,
+                    "label": "Nhìn thẳng ra khe cửa hành lang tối om",
+                    "detail": "Ánh mắt chạm phải bóng lưng lạnh toát ngoài hành lang khiến thái dương bạn nhói buốt một nhịp trước khi Tống Yến kịp che mắt bạn lại!",
+                    "statDeltas": {
+                      "Sanity_Resolve": -4,
+                      "Truth_Progress": 2
+                    }
+                  }
+                ],
+                "timeoutFallback": {
+                  "statDeltas": {
+                    "Sanity_Resolve": -5
+                  },
+                  "setFlags": {
+                    "S05_ELEVATOR_FROST_TOUCH": true
+                  }
+                },
+                "successEffects": {
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Trust": 3
+                    },
+                    "lam_duc": {
+                      "Trust": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_ELEVATOR_SECURED": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch10.s01.n012",
@@ -6057,14 +6493,14 @@
               "nodeId": "ch10.s01.n013",
               "chapter": 10,
               "sceneId": "ch10.s01",
-              "type": "narration",
-              "speakerId": null,
-              "text": "TỐNG YẾN (bước lên che chắn phía trước bạn, tay giữ chặt nút đóng cửa đang mất tác dụng): \"Nhắm mắt lại hoặc nhìn xuống sàn! Nếu bất kỳ ai bước ra ngoài vào lúc 02:15, chúng ta sẽ trở thành người ở lại tiếp theo!\"",
+              "type": "dialogue",
+              "speakerId": "tong_yen",
+              "text": "(bước lên che chắn phía trước bạn, tay giữ chặt nút đóng cửa đang mất tác dụng) \"Nhắm mắt lại hoặc nhìn xuống sàn! Tuyệt đối không nhìn thẳng vào họ!\"",
               "bgId": "BG_S05_06",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
-              "spriteExpression": null,
+              "spriteExpression": "angry",
               "stageCue": {
                 "actor": "mc",
                 "expression": "neutral"
@@ -6080,15 +6516,109 @@
               "nodeId": "ch10.s01.n014",
               "chapter": 10,
               "sceneId": "ch10.s01",
-              "type": "narration",
-              "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 10.1:",
+              "type": "choice",
+              "speakerId": "mc",
+              "text": "Giữa buồng thang máy lạnh buốt đang mở hé trước hành lang tầng 4 lúc 02:15 sáng, bạn quyết định hành động thế nào?",
               "bgId": "BG_S05_06",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
-              "choices": [],
+              "choices": [
+                {
+                  "id": "ch10.s01.n014.c_a",
+                  "branch": "A",
+                  "label": "Nắm chặt tay cả Tống Yến và Lâm Dực, bình tĩnh đọc thầm quy tắc neo giữ ký ức để phá tan áp lực từ cửa Phòng 404",
+                  "brief": "",
+                  "coinCost": 6,
+                  "unlockCgId": "CG_S05_04",
+                  "statDeltas": {
+                    "Sanity_Resolve": 8,
+                    "Truth_Progress": 6,
+                    "Court_Power": 4
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Affection": 6,
+                      "Trust": 4
+                    },
+                    "lam_duc": {
+                      "Affection": 6,
+                      "Trust": 4
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH10_TRIO_ANCHOR": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch10.s01.n019",
+                    "ch10.s01.n020",
+                    "ch10.s01.n021",
+                    "ch10.s01.n022",
+                    "ch10.s01.n023",
+                    "ch10.s01.n030"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch10.s01.n014.c_b",
+                  "branch": "B",
+                  "label": "Tuân thủ tuyệt đối lời Tống Yến: cúi nhìn sàn kim loại, bịt chặt tai và đếm chuẩn đúng 60 giây đến 02:16",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Rules_Compliance": 6,
+                    "Sanity_Resolve": 4
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Trust": 4,
+                      "Affection": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH10_STRICT_60S": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch10.s01.n024",
+                    "ch10.s01.n025",
+                    "ch10.s01.n026",
+                    "ch10.s01.n030"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch10.s01.n014.c_c",
+                  "branch": "C",
+                  "label": "Cởi áo khoác phủ kín bảng điều khiển đang chớp đỏ để cắt nguồn sáng thu hút bóng đen, phối hợp cùng Lâm Dực giữ cửa",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Truth_Progress": 5,
+                    "Court_Power": 3
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Trust": 4,
+                      "Affection": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH10_COVERED_PANEL": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch10.s01.n027",
+                    "ch10.s01.n028",
+                    "ch10.s01.n030"
+                  ],
+                  "nextNodeId": null
+                }
+              ],
               "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
@@ -6108,7 +6638,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6127,7 +6659,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6146,7 +6680,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6165,7 +6701,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6184,7 +6722,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6206,9 +6749,9 @@
               "nodeId": "ch10.s01.n020",
               "chapter": 10,
               "sceneId": "ch10.s01",
-              "type": "narration",
-              "speakerId": null,
-              "text": "BẠN (giọng nói bình tĩnh đến lạ kỳ vang lên trong buồng thang chật hẹp): \"Đừng buông tay! Chỉ cần giữ vững kết nối của ba người sống, thứ ngoài kia không thể lôi bất kỳ ai ra khỏi đây được!\"",
+              "type": "dialogue",
+              "speakerId": "mc",
+              "text": "(giọng bình tĩnh vang lên trong buồng thang chật hẹp) \"Đừng buông tay! Chỉ cần giữ vững kết nối của ba người, chúng không thể kéo bất kỳ ai ra khỏi ngưỡng sắt này!\"",
               "bgId": "BG_S05_06",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -6227,7 +6770,12 @@
                 ]
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6246,7 +6794,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6277,7 +6830,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6296,7 +6854,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6308,14 +6871,19 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] Bạn lập tức cúi gằm đầu xuống nhìn chằm chằm vào mũi giày mình, hai tay bịt chặt lấy tai để ngăn những tiếng gọi tên quen thuộc đang văng vẳng từ hành lang tối, đồng thời dùng khuỷu tay ấn giữ nút chuông cơ học màu vàng.",
+              "text": "Tôi lập tức cúi gằm đầu xuống nhìn chằm chằm vào mũi giày mình, hai tay bịt chặt lấy tai để ngăn những tiếng gọi tên mờ ảo lọt vào tâm trí.",
               "bgId": "BG_S05_09",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6326,7 +6894,7 @@
               "chapter": 10,
               "sceneId": "ch10.s01",
               "type": "dialogue",
-              "speakerId": "ban",
+              "speakerId": "mc",
               "text": "(đếm thầm từng giây trong đầu) \"Năm mươi tám... năm mươi chín... sáu mươi!\"",
               "bgId": "BG_S05_09",
               "bgmId": "BGM_S05_MAIN",
@@ -6334,7 +6902,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6353,7 +6926,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6365,14 +6943,19 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] Bạn nhanh trí giật chiếc áo khoác gió trên người phủ trùm lên bảng nút bấm đang chớp đỏ loạn xạ, dập tắt nguồn sáng duy nhất hắt ra hành lang. Mất đi ánh sáng dẫn đường, các bóng đen ngoài kia lập tức khựng lại mất phương hướng.",
+              "text": "Tôi nhanh trí giật chiếc áo khoác gió phủ trùm lên bảng nút bấm đang chớp đỏ loạn xạ, dập tắt hoàn toàn ánh sáng nhấp nháy đang kích động dãy bóng đen ngoài hành lang.",
               "bgId": "BG_S05_09",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6391,7 +6974,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n014",
+                  "optionId": "ch10.s01.n014.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6422,7 +7010,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7561,7 +8151,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7571,15 +8163,99 @@
               "nodeId": "ch12.s01.n019",
               "chapter": 12,
               "sceneId": "ch12.s01",
-              "type": "narration",
-              "speakerId": null,
-              "text": "- A. Rắc một nhúm muối biển lên ngưỡng cửa theo đúng nội quy, cúi đầu giữ tầm mắt nhìn xuống phím đàn và nhẹ nhàng hỏi bà lão về bản nhạc bị mất.",
+              "type": "choice",
+              "speakerId": "mc",
+              "text": "Đứng trước tiếng dương cầm đứt quãng của Bà Cố trong Phòng 401, bạn chọn cách tiếp cận nào?",
               "bgId": "BG_S05_12",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
-              "choices": [],
+              "choices": [
+                {
+                  "id": "ch12.s01.n019.c_a",
+                  "branch": "A",
+                  "label": "Rắc muối biển lên ngưỡng cửa theo đúng nội quy, cúi mắt nhìn phím đàn và nhẹ nhàng hỏi Bà Cố về bản nhạc còn dang dở",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Rules_Compliance": 5,
+                    "Sanity_Resolve": 3,
+                    "Truth_Progress": 3
+                  },
+                  "relDeltas": {
+                    "ba_co": {
+                      "Trust": 6,
+                      "Affection": 4
+                    },
+                    "tong_yen": {
+                      "Respect": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH12_BACO_GENTLE_PROTOCOL": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch12.s01.n022"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch12.s01.n019.c_b",
+                  "branch": "B",
+                  "label": "Ra hiệu cho Lâm Dực chụp nhanh góc phòng qua khe cửa để định vị trang bản nhạc bị kẹt trước khi bước vào",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Truth_Progress": 4,
+                    "Sanity_Resolve": -2
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Trust": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH12_CAMERA_FLASH_RISK": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch12.s01.n023"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch12.s01.n019.c_c",
+                  "branch": "C",
+                  "label": "Bước vào phòng ngồi cạnh ghế đàn, dùng trí nhớ âm nhạc của mình đàn nối hai nhịp cuối đang bị bỏ lửng",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Court_Power": 4,
+                    "Truth_Progress": 4
+                  },
+                  "relDeltas": {
+                    "ba_co": {
+                      "Affection": 5
+                    },
+                    "tong_yen": {
+                      "Affection": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH12_PIANO_DUET_RESONANCE": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch12.s01.n024"
+                  ],
+                  "nextNodeId": null
+                }
+              ],
               "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
@@ -7599,7 +8275,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7618,7 +8296,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7630,14 +8310,19 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh A: Bạn thực hiện chuẩn xác từng bước của nội quy tầng bốn, không nhìn vào mắt bà lão quá ba giây. Bà Cố khẽ run lên khi thấy bạn tôn trọng lễ nghi cũ, rồi run rẩy chỉ tay về phía ngăn kéo khóa kẹt dưới ghế đàn-nơi kẹp một nửa trang nhạc bị xé dở cùng tấm vé tàu cũ. (+15 Tuân Thủ Nội Quy | +10 Manh Mối Phòng 404 | +5 Hảo Cảm (Tống Yến / Lâm Dực))",
+              "text": "Bạn thực hiện chuẩn xác từng bước của nội quy tầng bốn, không nhìn vào mắt bà lão quá ba giây. Bà Cố khẽ run lên khi thấy bạn tôn trọng lễ nghi cũ, rồi run rẩy chỉ tay về phía ngăn kéo khóa kẹt dưới ghế đàn-nơi kẹp một nửa trang nhạc bị xé dở cùng tấm vé tàu cũ. (+15 Tuân Thủ Nội Quy | +10 Manh Mối Phòng 404 | +5 Hảo Cảm (Tống Yến / Lâm Dực))",
               "bgId": "BG_S05_12",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n019",
+                  "optionId": "ch12.s01.n019.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7649,14 +8334,19 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh B: Ánh đèn flash tắt phụt làm bà lão giật mình quay phắt lại, luồng khí lạnh lập tức quét qua khiến đầu bạn đau nhói một nhịp! Tuy nhiên bức ảnh vừa chụp lại ghi hình rõ nét một mảnh giấy có đóng dấu số 404 nằm dưới chân đàn. (-10 Chỉ Số Tỉnh Táo (Sanity) | +15 Manh Mối Phòng 404 | +10 Hảo Cảm (Tống Yến / Lâm Dực))",
+              "text": "Ánh đèn flash tắt phụt làm bà lão giật mình quay phắt lại, luồng khí lạnh lập tức quét qua khiến đầu bạn đau nhói một nhịp! Tuy nhiên bức ảnh vừa chụp lại ghi hình rõ nét một mảnh giấy có đóng dấu số 404 nằm dưới chân đàn. (-10 Chỉ Số Tỉnh Táo (Sanity) | +15 Manh Mối Phòng 404 | +10 Hảo Cảm (Tống Yến / Lâm Dực))",
               "bgId": "BG_S05_12",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n019",
+                  "optionId": "ch12.s01.n019.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7668,14 +8358,19 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh C: Âm thanh mộc mạc vang lên từ hai phím đàn cuối cùng khiến căn phòng tối bỗng nhiên ấm áp hẳn lên. Bà Cố mỉm cười mãn nguyện, những giọt nước mắt ký ức hóa thành làn sương mỏng tan biến cùng tấm thẻ phòng đồng nguội lạnh rơi xuống bàn. (+10 Chỉ Số Tỉnh Táo (Sanity) | +5 Tuân Thủ Nội Quy | +10 Hảo Cảm (Tống Yến / Lâm Dực))",
+              "text": "Âm thanh mộc mạc vang lên từ hai phím đàn cuối cùng khiến căn phòng tối bỗng nhiên ấm áp hẳn lên. Bà Cố mỉm cười mãn nguyện, những giọt nước mắt ký ức hóa thành làn sương mỏng tan biến cùng tấm thẻ phòng đồng nguội lạnh rơi xuống bàn. (+10 Chỉ Số Tỉnh Táo (Sanity) | +5 Tuân Thủ Nội Quy | +10 Hảo Cảm (Tống Yến / Lâm Dực))",
               "bgId": "BG_S05_10",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n019",
+                  "optionId": "ch12.s01.n019.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8027,7 +8722,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8037,15 +8734,101 @@
               "nodeId": "ch13.s01.n015",
               "chapter": 13,
               "sceneId": "ch13.s01",
-              "type": "narration",
-              "speakerId": null,
-              "text": "- A. Rắc muối biển lên chiếc bàn gỗ, nhẹ nhàng giúp Hứa Minh tháo cuộn phim kẹt ra và hứa sẽ thay anh ta rửa bức ảnh gửi tận tay em gái anh ấy.",
+              "type": "choice",
+              "speakerId": "mc",
+              "text": "Trong buồng tối rửa ảnh đỏ quạch của Phòng 402, bạn thuyết phục nhiếp ảnh gia Hứa Minh trao lại cuộn phim gốc bằng cách nào?",
               "bgId": "BG_S05_13",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
-              "choices": [],
+              "choices": [
+                {
+                  "id": "ch13.s01.n015.c_a",
+                  "branch": "A",
+                  "label": "Rắc muối biển lên bàn gỗ, cẩn thận tháo cuộn phim kẹt và hứa sẽ rửa tấm ảnh gửi tận tay em gái anh ấy",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Rules_Compliance": 5,
+                    "Sanity_Resolve": 3,
+                    "Truth_Progress": 4
+                  },
+                  "relDeltas": {
+                    "hua_minh": {
+                      "Trust": 6,
+                      "Affection": 5
+                    },
+                    "tong_yen": {
+                      "Affection": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH13_HUAMINH_PROMISE": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch13.s01.n018"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch13.s01.n015.c_b",
+                  "branch": "B",
+                  "label": "Nhờ Lâm Dực đọc chính xác tên trường nơi em gái Hứa Minh đang giảng dạy để giải tỏa chấp niệm suốt mười lăm năm",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Truth_Progress": 5,
+                    "Sanity_Resolve": 4
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Trust": 5,
+                      "Affection": 3
+                    },
+                    "hua_minh": {
+                      "Trust": 5
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH13_LAMDuc_PROOF": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch13.s01.n019"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch13.s01.n015.c_c",
+                  "branch": "C",
+                  "label": "Chỉ thẳng vào tờ hóa đơn đóng dấu 404 trong túi da, buộc Hứa Minh tiết lộ kẻ đã hẹn anh tới khách sạn đêm cháy",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Truth_Progress": 6,
+                    "Court_Power": 4,
+                    "Sanity_Resolve": -2
+                  },
+                  "relDeltas": {
+                    "hua_minh": {
+                      "Respect": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH13_PRESSED_404_INVOICE": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch13.s01.n020"
+                  ],
+                  "nextNodeId": null
+                }
+              ],
               "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
@@ -8065,7 +8848,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8084,7 +8869,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8096,14 +8883,19 @@
               "sceneId": "ch13.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh A: Hứa Minh ngẩng đầu lên, đôi mắt mờ sương khẽ ánh lên tia hy vọng cuối cùng. Anh ta cẩn thận đặt cuộn phim cùng chiếc chìa khóa đồng 402 vào khay muối biển trên bàn, rồi thân ảnh dần tan vào ánh sáng đỏ dịu lại. (+15 Tuân Thủ Nội Quy | +10 Chỉ Số Tỉnh Táo (Sanity) | +10 Manh Mối Phòng 404)",
+              "text": "Hứa Minh ngẩng đầu lên, đôi mắt mờ sương khẽ ánh lên tia hy vọng cuối cùng. Anh ta cẩn thận đặt cuộn phim cùng chiếc chìa khóa đồng 402 vào khay muối biển trên bàn, rồi thân ảnh dần tan vào ánh sáng đỏ dịu lại. (+15 Tuân Thủ Nội Quy | +10 Chỉ Số Tỉnh Táo (Sanity) | +10 Manh Mối Phòng 404)",
               "bgId": "BG_S05_09",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8115,14 +8907,19 @@
               "sceneId": "ch13.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh B: Khi nghe Lâm Dực đọc chính xác tên ngôi trường nơi em gái mình đang giảng dạy, đôi vai gầy guộc của Hứa Minh bỗng run lên rồi thả lỏng hoàn toàn. Nỗi ân hận suốt tám năm được trút bỏ, để lại mảnh hóa đơn Phòng 404 nguyên vẹn trên bàn. (+15 Hảo Cảm (Tống Yến / Lâm Dực) | +15 Chỉ Số Tỉnh Táo (Sanity) | +10 Manh Mối Phòng 404)",
+              "text": "Khi nghe Lâm Dực đọc chính xác tên ngôi trường nơi em gái mình đang giảng dạy, đôi vai gầy guộc của Hứa Minh bỗng run lên rồi thả lỏng hoàn toàn. Nỗi ân hận suốt tám năm được trút bỏ, để lại mảnh hóa đơn Phòng 404 nguyên vẹn trên bàn. (+15 Hảo Cảm (Tống Yến / Lâm Dực) | +15 Chỉ Số Tỉnh Táo (Sanity) | +10 Manh Mối Phòng 404)",
               "bgId": "BG_S05_09",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8134,14 +8931,19 @@
               "sceneId": "ch13.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh C: Câu hỏi dồn ép khiến không khí trong phòng tối lập tức trở nên ngột ngạt, bóng tối xung quanh như ép sát vào lồng ngực bạn! Tuy nhiên trước khi tan biến trong cơn gió lạnh, Hứa Minh kịp thốt lên một cái tên quen thuộc từng ký sổ ở quầy lễ tân phòng 404. (-15 Chỉ Số Tỉnh Táo (Sanity) | +20 Manh Mối Phòng 404)",
+              "text": "Câu hỏi dồn ép khiến không khí trong phòng tối lập tức trở nên ngột ngạt, bóng tối xung quanh như ép sát vào lồng ngực bạn! Tuy nhiên trước khi tan biến trong cơn gió lạnh, Hứa Minh kịp thốt lên một cái tên quen thuộc từng ký sổ ở quầy lễ tân phòng 404. (-15 Chỉ Số Tỉnh Táo (Sanity) | +20 Manh Mối Phòng 404)",
               "bgId": "BG_S05_09",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8362,7 +9164,7 @@
               "sceneId": "ch14.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "MINI-GAME: ĐỐI CHIẾU CHÌA KHÓA ĐỒNG & NỘI QUY TẦNG 4 - Tình huống: Bạn phải hoàn thành 2 bước phong ấn chính xác trong lúc tiếng gõ cửa từ Phòng 404 ngày càng dồn dập và bóng đèn hành lang chớp tắt liên hồi!",
+              "text": "Bảng khóa xoay vòng bằng gỗ mun rung lên bần bật trong khi tiếng gõ chậm rãi vang ra từ cánh cửa Phòng 404. Tôi hít sâu, trực tiếp thực hiện nghi thức khớp khóa đồng tầng 4!",
               "bgId": "BG_S05_03",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -8373,7 +9175,56 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "s05_gp_ch14_brass_key_seal",
+                "modalType": "evidence_board",
+                "selectionMode": "multi",
+                "bgId": "BG_S05_03",
+                "title": "Bảng Khóa Gỗ Mun Tầng 4: Khớp Nhiệt Độ & Kỷ Vật",
+                "prompt": "Chọn đúng 2 quy tắc cân bằng âm dương để khóa chặt khe trống của Phòng 401 và 402 trước khi tiếng gõ cửa 404 dứt nhịp.",
+                "items": [
+                  {
+                    "id": "key_401_warm_oak",
+                    "correct": true,
+                    "label": "Đặt Chìa 401 lạnh giá của Bà Cố vào khe Gỗ Sồi Ấm đã rắc muối biển",
+                    "detail": "Hơi ấm gỗ sồi trung hòa hàn khí từ phím dương cầm cũ, chốt đồng khớp êm không phát tia lạnh.",
+                    "statDeltas": {
+                      "Rules_Compliance": 5,
+                      "Sanity_Resolve": 3
+                    }
+                  },
+                  {
+                    "id": "key_402_dry_brass",
+                    "correct": true,
+                    "label": "Đặt Chìa 402 ẩm mùi thuốc rửa ảnh của Hứa Minh vào khe Đồng Khô Hanh",
+                    "detail": "Rãnh đồng khô khóa chặt dư ảnh buồng tối, ngăn luồng từ trường lan sang móc sắt 404.",
+                    "statDeltas": {
+                      "Truth_Progress": 5,
+                      "Court_Power": 3
+                    }
+                  },
+                  {
+                    "id": "key_404_iron_hook",
+                    "label": "Treo thử chìa khóa lên móc sắt đen số 404 ở chính giữa",
+                    "detail": "Cấm kỵ tuyệt đối: chạm chìa phòng khác vào móc 404 sẽ mở toang khe nứt không gian cuối hành lang!",
+                    "statDeltas": {
+                      "Sanity_Resolve": -6
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Respect": 4,
+                      "Trust": 3
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH14_KEYBOARD_SEALED": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch14.s01.n009",
@@ -8396,11 +9247,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
+                  "statDeltas": {
+                    "Rules_Compliance": 6,
+                    "Sanity_Resolve": 4
+                  },
                   "relDeltas": {},
-                  "setFlags": {},
+                  "setFlags": {
+                    "S05_CH14_R1_PERFECT": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch14.s01.n010"
+                  ],
                   "nextNodeId": null
                 },
                 {
@@ -8410,11 +9268,16 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": -3,
+                    "Truth_Progress": 1
+                  },
                   "relDeltas": {},
                   "setFlags": {},
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch14.s01.n011"
+                  ],
                   "nextNodeId": null
                 },
                 {
@@ -8424,11 +9287,16 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": -5,
+                    "Court_Power": 2
+                  },
                   "relDeltas": {},
                   "setFlags": {},
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch14.s01.n011"
+                  ],
                   "nextNodeId": null
                 }
               ],
@@ -8444,14 +9312,19 @@
               "sceneId": "ch14.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Nếu bạn chọn 1A:) Hệ thống Khách sạn: [KHỚP PHONG ẤN CHÍNH XÁC! Tiếng rung lắc của bảng gỗ lập tức giảm đi một nửa!] (+15 Tuân Thủ Nội Quy | +10 Chỉ Số Tỉnh Táo (Sanity))",
+              "text": "Chìa khóa đồng vừa khớp vào rãnh gỗ sồi ấm và đồng khô hanh, tiếng rung lắc dữ dội trên bảng gỗ mun lập tức dịu xuống một nửa!",
               "bgId": "BG_S05_03",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch14.s01.n009",
+                  "optionId": "ch14.s01.n009.c_1a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8463,14 +9336,29 @@
               "sceneId": "ch14.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Nếu bạn chọn 1B hoặc 1C:) Hệ thống Khách sạn: [CẢNH BÁO SAI QUY TẮC! Luồng hơi lạnh từ móc sắt 404 bùng lên làm ngón tay bạn tê cóng và tầm nhìn tối sầm!] (-15 Chỉ Số Tỉnh Táo (Sanity) | -10 Tuân Thủ Nội Quy)",
+              "text": "Luồng hơi lạnh buốt từ móc sắt 404 bùng lên làm đầu ngón tay tôi tê cóng! Tống Yến lập tức nắm cổ tay tôi điều chỉnh lại vị trí hai chiếc chìa về đúng rãnh phong ấn.",
               "bgId": "BG_S05_03",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch14.s01.n009",
+                      "optionId": "ch14.s01.n009.c_1b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch14.s01.n009",
+                      "optionId": "ch14.s01.n009.c_1c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8497,9 +9385,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Rules_Compliance": 6,
+                    "Sanity_Resolve": 5
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Trust": 4
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH14_R2_VOICE_RESISTED": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -8511,9 +9408,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": -4,
+                    "Truth_Progress": 3
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Trust": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH14_R2_HEARD_DOPPELGANGER": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -8525,9 +9431,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": -6,
+                    "Court_Power": 3
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Affection": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_CH14_R2_TOUCHED_404_HANDLE": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -8545,7 +9460,7 @@
               "sceneId": "ch14.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Nếu bạn chọn 2A:) Hệ thống Khách sạn: [ĐỐI ĐÁP HOÀN HẢO! Cánh cửa Phòng 404 lập tức im bặt, luồng khí lạnh rút lui hoàn toàn vào bên trong!]",
+              "text": "Ngay khi câu đáp trả dứt lời trước ngưỡng giờ giới nghiêm, tiếng gõ bên trong cánh cửa Phòng 404 lập tức im bặt, luồng khí lạnh rút sâu vào sau lớp gỗ đen.",
               "bgId": "BG_S05_12",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -8628,7 +9543,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8638,15 +9555,95 @@
               "nodeId": "ch14.s01.n018",
               "chapter": 14,
               "sceneId": "ch14.s01",
-              "type": "narration",
-              "speakerId": null,
-              "text": "- A. Dùng giấy than và bút chì sao chép lại ký hiệu khắc chìm dưới móc 404 rồi cùng Tống Yến đối chiếu với sổ đăng ký cổ.",
+              "type": "choice",
+              "speakerId": "mc",
+              "text": "Phát hiện ký hiệu đồng hồ cát khắc chìm dưới móc khóa 404, bạn thu thập manh mối này bằng cách nào?",
               "bgId": "BG_S05_12",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
-              "choices": [],
+              "choices": [
+                {
+                  "id": "ch14.s01.n018.c_a",
+                  "branch": "A",
+                  "label": "Dùng giấy than và bút chì đồ lại ký hiệu khắc chìm rồi cùng Tống Yến đối chiếu với sổ đăng ký cổ",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Truth_Progress": 5,
+                    "Court_Power": 3
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Affection": 4,
+                      "Trust": 4
+                    }
+                  },
+                  "setFlags": {
+                    "S05_HOURGLASS_RUBBING_TAKEN": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch14.s01.n021"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch14.s01.n018.c_b",
+                  "branch": "B",
+                  "label": "Gọi Lâm Dực chụp cận cảnh ký hiệu để đối chiếu kho tư liệu báo chí về nhà thầu xây dựng cũ",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Truth_Progress": 6
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Affection": 4,
+                      "Trust": 4
+                    }
+                  },
+                  "setFlags": {
+                    "S05_HOURGLASS_PHOTO_ARCHIVED": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch14.s01.n022"
+                  ],
+                  "nextNodeId": null
+                },
+                {
+                  "id": "ch14.s01.n018.c_c",
+                  "branch": "C",
+                  "label": "Dùng khăn thấm muối biển lau sạch vệt sương quanh bảng khóa để khóa chặt dư chấn trước khi rời tầng 4",
+                  "brief": "",
+                  "coinCost": 0,
+                  "unlockCgId": null,
+                  "statDeltas": {
+                    "Rules_Compliance": 5,
+                    "Sanity_Resolve": 5
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Respect": 4
+                    },
+                    "lam_duc": {
+                      "Trust": 2
+                    }
+                  },
+                  "setFlags": {
+                    "S05_KEYBOARD_SALT_PURIFIED": true
+                  },
+                  "conditions": null,
+                  "outcomeNodeIds": [
+                    "ch14.s01.n023"
+                  ],
+                  "nextNodeId": null
+                }
+              ],
               "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
@@ -8666,7 +9663,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8685,7 +9684,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8697,14 +9698,19 @@
               "sceneId": "ch14.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh A: Nét bút chì hiện lên hình ảnh một chiếc đồng hồ cát bị gãy đôi-biểu tượng trùng khớp với mặt dây chuyền mà Tống Yến luôn giấu trong túi áo gile. Anh ta thoáng sững người khi nhìn bản sao trên tay bạn. (+15 Manh Mối Phòng 404 | +10 Hảo Cảm (Tống Yến / Lâm Dực))",
+              "text": "Nét bút chì hiện lên hình ảnh một chiếc đồng hồ cát bị gãy đôi-biểu tượng trùng khớp với mặt dây chuyền mà Tống Yến luôn giấu trong túi áo gile. Anh ta thoáng sững người khi nhìn bản sao trên tay bạn. (+15 Manh Mối Phòng 404 | +10 Hảo Cảm (Tống Yến / Lâm Dực))",
               "bgId": "BG_S05_03",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch14.s01.n018",
+                  "optionId": "ch14.s01.n018.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8716,14 +9722,19 @@
               "sceneId": "ch14.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh B: Lâm Dực nhanh chóng ghi lại hình ảnh sắc nét trước khi ký hiệu mờ dần. Anh ta nhíu mày nhận ra đây là dấu hiệu từng xuất hiện trong một vụ cháy khách sạn bị bưng bít nhiều năm trước. (+15 Manh Mối Phòng 404 | +10 Hảo Cảm (Tống Yến / Lâm Dực))",
+              "text": "Lâm Dực nhanh chóng ghi lại hình ảnh sắc nét trước khi ký hiệu mờ dần. Anh ta nhíu mày nhận ra đây là dấu hiệu từng xuất hiện trong một vụ cháy khách sạn bị bưng bít nhiều năm trước. (+15 Manh Mối Phòng 404 | +10 Hảo Cảm (Tống Yến / Lâm Dực))",
               "bgId": "BG_S05_03",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch14.s01.n018",
+                  "optionId": "ch14.s01.n018.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8735,14 +9746,19 @@
               "sceneId": "ch14.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Nhánh C: Toàn bộ tầng bốn trở nên sạch sẽ và an toàn tuyệt đối. Tống Yến khẽ gật đầu hài lòng trước sự cẩn trọng của bạn, giúp tinh thần của cả nhóm hồi phục đáng kể. (+15 Chỉ Số Tỉnh Táo (Sanity) | +10 Tuân Thủ Nội Quy)",
+              "text": "Toàn bộ tầng bốn trở nên sạch sẽ và an toàn tuyệt đối. Tống Yến khẽ gật đầu hài lòng trước sự cẩn trọng của bạn, giúp tinh thần của cả nhóm hồi phục đáng kể. (+15 Chỉ Số Tỉnh Táo (Sanity) | +10 Tuân Thủ Nội Quy)",
               "bgId": "BG_S05_03",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch14.s01.n018",
+                  "optionId": "ch14.s01.n018.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

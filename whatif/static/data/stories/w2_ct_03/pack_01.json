@@ -3396,7 +3396,7 @@
               "sceneId": "ch03.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "ĐIỀU TRA MẬT THƯ THƯ PHÒNG VƯƠNG PHỦ",
+              "text": "Ánh trăng lạnh hắt qua song cửa thư phòng Vương phủ. Trước khi tiếng bước chân tuần tra quay lại, tôi rà soát nhanh chiếc án thư gỗ trắc của Tiêu Yến để tìm manh mối vụ án Tạ gia năm năm trước.",
               "bgId": "BG_CT03_09_REGENT_STUDY_NIGHT",
               "bgmId": "BGM_CT03_SECRET_INVESTIGATION",
               "cgId": null,
@@ -3407,7 +3407,73 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "ct03_gp_ch03_secret_letter",
+                "modalType": "evidence_board",
+                "selectionMode": "multi",
+                "requireAll": true,
+                "bgId": "BG_CT03_09_REGENT_STUDY_NIGHT",
+                "title": "Khám Xét Thư Phòng Nhiếp Chính Vương",
+                "prompt": "Kiểm tra và chọn đủ 4 vật chứng trên án thư rồi hơ bức mật thư dấu sáp đen trên ngọn đèn dầu để hiện chữ phèn chua.",
+                "items": [
+                  {
+                    "id": "study_border_reports",
+                    "correct": true,
+                    "label": "Chồng quân báo biên ải Bắc Cương phê chú mực chu sa",
+                    "detail": "Nét chữ Tiêu Yến sắc như đao, đang âm thầm truy vết đường vận lương bị đánh tráo từ năm Cảnh Hòa thứ Năm.",
+                    "statDeltas": {
+                      "Case_Evidence": 1
+                    }
+                  },
+                  {
+                    "id": "study_inkstone_turtle",
+                    "correct": true,
+                    "label": "Con rùa đồng góc nghiên mực đá Đoan Khê",
+                    "detail": "Ấn nhẹ cơ quan rùa đồng mở ra ngăn kéo ẩn: bên trong cất danh sách Ảnh Môn và nửa mảnh lệnh bài Nội Đình!",
+                    "statDeltas": {
+                      "Case_Evidence": 1,
+                      "Court_Power": 2
+                    }
+                  },
+                  {
+                    "id": "study_alum_scent",
+                    "correct": true,
+                    "label": "Tờ thơ phong hoa tuyết nguyệt thoảng mùi phèn chua",
+                    "detail": "Bề mặt chỉ là mấy câu thơ vô nghĩa, nhưng chất giấy Tuyên Thành thấm nước phèn chua chỉ hiện chữ khi gặp hơi nóng vừa đủ.",
+                    "statDeltas": {
+                      "Desire_Trust": 2
+                    }
+                  },
+                  {
+                    "id": "study_lamp_decode",
+                    "correct": true,
+                    "label": "Hơ nhẹ tờ mật thư phía trên ngọn đèn dầu để giải mã trọn vẹn dòng chữ ẩn",
+                    "detail": "Dòng chữ nâu sẫm hiện lên rõ mồn một: kẻ tráo quân lương và hạ lệnh diệt khẩu Tạ gia mang Ấn tín Nội Đình - còn Tiêu Yến dâng sớ năm xưa để giữ mạng sống cho nhánh thứ Tạ phủ!",
+                    "statDeltas": {
+                      "Case_Evidence": 2,
+                      "Suspicion": -5,
+                      "Desire_Trust": 4
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Trust": 5,
+                      "Respect": 3
+                    }
+                  },
+                  "setFlags": {
+                    "CH03_DECODED_SECRET_LETTER": true
+                  }
+                },
+                "failEffects": {
+                  "setFlags": {
+                    "CH03_PARTIAL_LETTER": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch03.s03.n001",
@@ -3422,7 +3488,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3441,7 +3509,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3460,7 +3530,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3479,7 +3551,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3498,7 +3572,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3517,7 +3593,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3536,7 +3614,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3555,7 +3635,9 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "CH03_DECODED_SECRET_LETTER"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3578,7 +3660,9 @@
                 "expression": "cold"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "CH03_DECODED_SECRET_LETTER"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3597,7 +3681,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3616,7 +3702,9 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "CH03_PARTIAL_LETTER"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -8300,6 +8388,70 @@
                 "expression": "cold",
                 "partnerActor": "mc",
                 "partnerExpression": "cold"
+              },
+              "gameplay": {
+                "id": "ct03_gp_ch06_assassin_autopsy",
+                "modalType": "timed_hotspot",
+                "selectionMode": "single",
+                "timerSec": 10,
+                "cgId": "CG_CT03_02_SECRET_CHAMBER_TENSION",
+                "bgId": "BG_CT03_06_SECRET_CHAMBER",
+                "title": "Khám Nghiệm Tang Vật Thích Khách Trong 10 Giây",
+                "prompt": "Trước khi độc khí làm mờ dấu vết trên thi thể thích khách trong mật thất, chọn điểm khả nghi nhất để bóc trần chủ mưu!",
+                "items": [
+                  {
+                    "id": "autopsy_bow_callus",
+                    "x": 28,
+                    "y": 58,
+                    "correct": true,
+                    "label": "Vết chai cứng ở khớp ngón cái và ngón trỏ bàn tay phải",
+                    "detail": "Không phải vết chai dùng đoản đao giang hồ mà là vết kéo cung sắt hạng nặng tiêu chuẩn của Cấm Vệ Quân Hoàng thành!",
+                    "statDeltas": {
+                      "Case_Evidence": 1,
+                      "Court_Power": 3
+                    }
+                  },
+                  {
+                    "id": "autopsy_palace_incense",
+                    "x": 52,
+                    "y": 42,
+                    "correct": true,
+                    "label": "Lớp phấn hương mịn ánh kim vương trên cổ áo đen",
+                    "detail": "Mùi Ngự Hương Long Não chỉ cấp riêng cho các cung viện Nội Đình - thích khách xuất phát trực tiếp từ hậu cung!",
+                    "statDeltas": {
+                      "Case_Evidence": 1,
+                      "Court_Power": 3
+                    }
+                  },
+                  {
+                    "id": "autopsy_bamboo_dart",
+                    "x": 74,
+                    "y": 64,
+                    "correct": true,
+                    "label": "Phi tiêu lá trúc xanh thẫm xẻ rãnh chứa độc Tê Cốt Thảo",
+                    "detail": "Độc Tê Cốt Thảo làm tê liệt kinh mạch trong nửa canh giờ - và một mũi tiêu giống hệt đã sượt qua vai trái Tiêu Yến khi hắn chắn cho bạn!",
+                    "statDeltas": {
+                      "Desire_Trust": 5,
+                      "Suspicion": -4
+                    }
+                  }
+                ],
+                "timeoutFallback": {
+                  "statDeltas": {
+                    "Suspicion": 2
+                  }
+                },
+                "successEffects": {
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Respect": 4,
+                      "Affection": 3
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_CH06_FORENSIC_SHARP": true
+                  }
+                }
               }
             },
             {
@@ -8308,7 +8460,7 @@
               "sceneId": "ch06.s02",
               "type": "choice",
               "speakerId": "mc",
-              "text": "KHÁM NGHIỆM TANG VẬT THÍCH KHÁCH TRONG 10 GIÂY Mục tiêu: Quan sát kỹ thi thể và vật tùy thân của tên thích khách trên bàn đá để thu thập đủ 3 manh mối quan trọng trước khi ám vệ xử lý hiện trường.",
+              "text": "Trước ánh mắt dò xét của Tiêu Yến dưới ngọn nến mật thất, bạn nhấn mạnh bằng chứng nào để khóa chặt hướng điều tra?",
               "bgId": "BG_CT03_06_SECRET_CHAMBER",
               "bgmId": "BGM_CT03_INVESTIGATION_TENSE",
               "cgId": null,
@@ -8323,9 +8475,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Court_Power": 4,
+                    "Case_Evidence": 1
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Respect": 4
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_FOCUS_IMPERIAL_GUARD": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -8337,9 +8498,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Case_Evidence": 2,
+                    "Suspicion": -3
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Trust": 4
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_FOCUS_INNER_PALACE_INCENSE": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -8351,9 +8521,19 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Desire_Trust": 5,
+                    "Suspicion": -4
+                  },
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 5,
+                      "Trust": 2
+                    }
+                  },
+                  "setFlags": {
+                    "CT03_FOCUS_POISON_DART_SHIELD": true
+                  },
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
@@ -22365,7 +22545,64 @@
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
-              "nextNodeId": null
+              "nextNodeId": null,
+              "gameplay": {
+                "id": "ct03_gp_ch15_highway_map",
+                "modalType": "tactical_map",
+                "selectionMode": "deduction",
+                "mapId": "BG_CT03_16_SNOWY_HIGHWAY_FORK",
+                "title": "Bản Đồ Hành Quân Biên Ải Bắc Cương",
+                "prompt": " Trinh sát cả 3 mũi địa hình trên bản đồ da dê để phát hiện bẫy mai phục và chốt lộ trình hộ tống tối ưu.",
+                "items": [
+                  {
+                    "id": "fork_gorge_trap",
+                    "x": 28,
+                    "y": 38,
+                    "label": "Hẻm Núi Đoạn Hồn (Đường tắt rút ngắn 1 canh giờ)",
+                    "detail": "Hai vách đá dựng đứng phủ tuyết dày bất thường - thế đất cực dễ bị lăn đá nhân tạo khóa chết cả đầu lẫn đuôi đoàn xe.",
+                    "statDeltas": {
+                      "Court_Power": 2
+                    }
+                  },
+                  {
+                    "id": "fork_ice_bridge",
+                    "x": 62,
+                    "y": 68,
+                    "label": "Cầu Đá Đen ven sông đóng băng",
+                    "detail": "Mặt cầu hẹp trơn trượt không có điểm che chắn cung nỏ tầm xa, lại khiến nhóm tùy tùng Nội Vụ Phủ dễ ra ám hiệu.",
+                    "statDeltas": {
+                      "Case_Evidence": 1
+                    }
+                  },
+                  {
+                    "id": "fork_maple_woods",
+                    "x": 76,
+                    "y": 34,
+                    "correct": true,
+                    "label": "Đường vòng Rừng Phong Khô -> Khách Điếm Hắc Phong",
+                    "detail": "Rừng thưa tầm nhìn thoáng, cho phép kẹp xe ngựa chính vào giữa đội hình Huyền Giáp và cô lập nhóm tùy tùng khả nghi ra hậu đội!",
+                    "statDeltas": {
+                      "Court_Power": 4,
+                      "Desire_Trust": 3
+                    }
+                  }
+                ],
+                "successEffects": {
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Respect": 5,
+                      "Trust": 4
+                    },
+                    "luc_suong": {
+                      "Trust": 3
+                    }
+                  },
+                  "setFlags": {
+                    "MAP_SUSPECT_ISOLATED": true,
+                    "MAP_CT03_03_CLEARED": true
+                  }
+                }
+              }
             },
             {
               "nodeId": "ch15.s02.n004",
@@ -22373,7 +22610,7 @@
               "sceneId": "ch15.s02",
               "type": "choice",
               "speakerId": "mc",
-              "text": "Bản đồ hành quân biên ải:",
+              "text": "Sau khi phân tích địa thế ba ngã rẽ tuyết phủ, bạn hạ lệnh triển khai đội hình hộ tống theo chiến thuật nào?",
               "bgId": "BG_CT03_16_SNOWY_HIGHWAY_FORK",
               "bgmId": "BGM_CT03_TACTICAL_MARCH",
               "cgId": null,
@@ -22383,100 +22620,74 @@
               "choices": [
                 {
                   "id": "ch15.s02.n004.c_1",
-                  "branch": "1",
-                  "label": "A (Chọn đường vòng qua Rừng Phong Khô - địa hình thưa cây, tầm nhìn rộng.",
+                  "branch": "A",
+                  "label": "Vòng qua Rừng Phong Khô tầm nhìn rộng, kẹp xe chính vào trung quân và tách nhóm tùy tùng Nội Vụ Phủ ra sau",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Tactical_Wit": 4,
-                    "Trust_XiaoYan": 3
+                    "Court_Power": 5,
+                    "Desire_Trust": 3,
+                    "Suspicion": -3
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
-                  "conditions": null,
-                  "outcomeNodeIds": [],
-                  "nextNodeId": null
-                },
-                {
-                  "id": "ch15.s02.n004.c_1_b",
-                  "branch": "B",
-                  "label": "B (Đi thẳng Hẻm Núi Đoạn Hồn để rút ngắn 1 canh giờ): Bị lở đá nhân tạo chặn đường.",
-                  "brief": "",
-                  "coinCost": 0,
-                  "unlockCgId": null,
-                  "statDeltas": {
-                    "Tactical_Wit": 1
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Respect": 5,
+                      "Trust": 3
+                    },
+                    "luc_suong": {
+                      "Trust": 3
+                    }
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
-                  "conditions": null,
-                  "outcomeNodeIds": [],
-                  "nextNodeId": null
-                },
-                {
-                  "id": "ch15.s02.n004.c_1_c",
-                  "branch": "C",
-                  "label": "C (Đi qua Cầu Đá Đen ven sông): Mặt cầu đóng băng trơn trượt, xe ngựa suýt lật, buộc phải bỏ lại một xe hành lý.",
-                  "brief": "",
-                  "coinCost": 0,
-                  "unlockCgId": null,
-                  "statDeltas": {
-                    "Tactical_Wit": 1
+                  "setFlags": {
+                    "CT03_ROUTE_MAPLE_FORMATION": true
                   },
-                  "relDeltas": {},
-                  "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
                 },
                 {
                   "id": "ch15.s02.n004.c_2",
-                  "branch": "2",
-                  "label": "A (Đổi vị trí xe ngựa chính vào giữa đội hình, đồng thời tách riêng nhóm tùy tùng Nội Vụ Phủ sang đi áp chót dưới…",
+                  "branch": "B",
+                  "label": "Cho xe trống đi mồi nhử qua Hẻm Núi Đoạn Hồn để dụ phục binh lộ diện, còn đại quân bọc sườn tiến về Khách Điếm Hắc Phong",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Tactical_Wit": 3,
-                    "Trust_LuShuang": 3
+                    "Court_Power": 4,
+                    "Case_Evidence": 1
                   },
-                  "relDeltas": {},
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Affection": 4,
+                      "Respect": 4
+                    }
+                  },
                   "setFlags": {
-                    "MAP_SUSPECT_ISOLATED": true
+                    "CT03_ROUTE_DECOY_CARRIAGE": true
                   },
-                  "conditions": null,
-                  "outcomeNodeIds": [],
-                  "nextNodeId": null
-                },
-                {
-                  "id": "ch15.s02.n004.c_2_b",
-                  "branch": "E",
-                  "label": "B (Tăng tốc phóng nhanh không nghỉ): Ngựa kiệt sức sớm trước khi tới trạm dừng.",
-                  "brief": "",
-                  "coinCost": 0,
-                  "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [],
                   "nextNodeId": null
                 },
                 {
                   "id": "ch15.s02.n004.c_3",
-                  "branch": "3",
-                  "label": "A (Bắt buộc tiến về Khách Điếm Hắc Phong dưới chân núi trước giờ Dậu - dù địa thế phức tạp nhưng có tường gạch…",
+                  "branch": "C",
+                  "label": "Tăng cường kỵ binh Huyền Giáp khóa chặt hai cánh, hành quân thần tốc chiếm Khách Điếm Hắc Phong trước giờ Dậu",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Tactical_Wit": 3,
-                    "Trust_XiaoYan": 2
+                    "Court_Power": 3,
+                    "Desire_Trust": 4
                   },
-                  "relDeltas": {},
+                  "relDeltas": {
+                    "tieu_yen": {
+                      "Trust": 4
+                    }
+                  },
                   "setFlags": {
-                    "MAP_CT03_03_CLEARED": true
+                    "CT03_ROUTE_SWIFT_VANGUARD": true
                   },
                   "conditions": null,
                   "outcomeNodeIds": [],

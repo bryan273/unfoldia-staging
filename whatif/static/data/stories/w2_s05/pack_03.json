@@ -1572,13 +1572,22 @@
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Affection_SongYan": 10
+                    "Sanity_Resolve": 5,
+                    "Truth_Progress": 5
                   },
-                  "relDeltas": {},
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Affection": 10,
+                      "Trust": 5
+                    }
+                  },
                   "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [
-                    "ch35.s01.n008"
+                    "ch35.s01.n008",
+                    "ch35.s01.n011",
+                    "ch35.s01.n012",
+                    "ch35.s01.n013"
                   ],
                   "nextNodeId": null
                 },
@@ -1590,13 +1599,21 @@
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Truth_Uncovered": 10
+                    "Truth_Progress": 10
                   },
-                  "relDeltas": {},
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Affection": 10,
+                      "Trust": 5
+                    }
+                  },
                   "setFlags": {},
                   "conditions": null,
                   "outcomeNodeIds": [
-                    "ch35.s01.n009"
+                    "ch35.s01.n009",
+                    "ch35.s01.n011",
+                    "ch35.s01.n012",
+                    "ch35.s01.n013"
                   ],
                   "nextNodeId": null
                 },
@@ -1608,7 +1625,8 @@
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {
-                    "Sanity_Resolve": 10
+                    "Court_Power": 10,
+                    "Sanity_Resolve": 6
                   },
                   "relDeltas": {},
                   "setFlags": {},
@@ -1713,12 +1731,7 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": {
-                "branchOf": {
-                  "choiceId": "ch35.s01.n007",
-                  "optionId": "ch35.s01.n007.c_c"
-                }
-              },
+              "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
@@ -1749,12 +1762,7 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": {
-                "branchOf": {
-                  "choiceId": "ch35.s01.n007",
-                  "optionId": "ch35.s01.n007.c_c"
-                }
-              },
+              "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
@@ -1773,12 +1781,7 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": {
-                "branchOf": {
-                  "choiceId": "ch35.s01.n007",
-                  "optionId": "ch35.s01.n007.c_c"
-                }
-              },
+              "conditions": null,
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": [],
@@ -2112,11 +2115,26 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 5,
+                    "Truth_Progress": 3
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Affection": 4
+                    },
+                    "tong_yen": {
+                      "Affection": 4
+                    }
+                  },
+                  "setFlags": {
+                    "CH36_S01_EPILOGUE_A": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch36.s01.n009",
+                    "ch36.s01.n010"
+                  ],
                   "nextNodeId": null
                 },
                 {
@@ -2126,11 +2144,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 4,
+                    "Court_Power": 4
+                  },
                   "relDeltas": {},
-                  "setFlags": {},
+                  "setFlags": {
+                    "CH36_S01_EPILOGUE_B": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch36.s01.n010"
+                  ],
                   "nextNodeId": null
                 }
               ],
@@ -2149,7 +2174,7 @@
               "sceneId": "ch36.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "Tôi nhẹ nhàng đặt nhành hoa bách hợp trắng tinh khôi lên mặt gỗ nơi trang sổ vừa khép lại. Hương hoa thanh khiết lan nhẹ trong nắng sớm như lời tiễn biệt dịu dàng nhất gửi tới những vị khách cuối cùng của tầng 4.",
               "bgId": "BG_S05_20",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -2157,8 +2182,18 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 1
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch36.s01.n008",
+                      "optionId": "ch36.s01.n008.c_a"
+                    }
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2381,7 +2416,7 @@
               "chapter": 36,
               "sceneId": "ch36.s02",
               "type": "dialogue",
-              "speakerId": "toi",
+              "speakerId": "mc",
               "text": "(mỉm cười xoay nhẹ chiếc chìa khóa đồng trên ngón tay) \"Tốt lắm, Tống Yến. Hãy chuẩn bị đèn ấm - đêm nay chúng ta lại lắng nghe thêm một câu chuyện mới.\"",
               "bgId": "BG_S05_02",
               "bgmId": "BGM_S05_MAIN",
@@ -2419,11 +2454,24 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Court_Power": 6,
+                    "Rules_Compliance": 5
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Respect": 5,
+                      "Affection": 4
+                    }
+                  },
+                  "setFlags": {
+                    "CH36_S02_EPILOGUE_A": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch36.s02.n009",
+                    "ch36.s02.n010"
+                  ],
                   "nextNodeId": null
                 },
                 {
@@ -2433,11 +2481,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 4,
+                    "Court_Power": 4
+                  },
                   "relDeltas": {},
-                  "setFlags": {},
+                  "setFlags": {
+                    "CH36_S02_EPILOGUE_B": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch36.s02.n010"
+                  ],
                   "nextNodeId": null
                 }
               ],
@@ -2456,7 +2511,7 @@
               "sceneId": "ch36.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "Tống Yến khẽ cúi đầu mỉm cười, ghi trang trọng điều luật đầu tiên của bạn lên trang mở đầu cuốn sổ chủ quản mới bằng nét mực vàng đồng sắc nét.",
               "bgId": "BG_S05_02",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -2464,8 +2519,18 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch36.s02.n008",
+                      "optionId": "ch36.s02.n008.c_a"
+                    }
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2748,11 +2813,24 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Truth_Progress": 6,
+                    "Sanity_Resolve": 5
+                  },
+                  "relDeltas": {
+                    "lam_duc": {
+                      "Affection": 6,
+                      "Trust": 5
+                    }
+                  },
+                  "setFlags": {
+                    "CH36_S03_EPILOGUE_A": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch36.s03.n010",
+                    "ch36.s03.n011"
+                  ],
                   "nextNodeId": null
                 },
                 {
@@ -2762,11 +2840,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 4,
+                    "Court_Power": 4
+                  },
                   "relDeltas": {},
-                  "setFlags": {},
+                  "setFlags": {
+                    "CH36_S03_EPILOGUE_B": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch36.s03.n011"
+                  ],
                   "nextNodeId": null
                 }
               ],
@@ -2785,7 +2870,7 @@
               "sceneId": "ch36.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "Lâm Dực siết chặt bàn tay bạn trong nắng sớm, đôi mắt sáng rực niềm vui khi nâng máy ảnh ghi lại khoảnh khắc khởi đầu mới của hai người.",
               "bgId": "BG_S05_EXTERIOR_DAWN",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -2793,8 +2878,18 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch36.s03.n009",
+                      "optionId": "ch36.s03.n009.c_a"
+                    }
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -3030,7 +3125,7 @@
               "chapter": 36,
               "sceneId": "ch36.s04",
               "type": "dialogue",
-              "speakerId": "toi",
+              "speakerId": "mc",
               "text": "(mỉm cười đặt tay lên má anh, truyền hơi ấm sang) \"Bởi vì suốt đêm dài tăm tối vừa qua, người luôn âm thầm che chở cho tôi trong bóng tối chính là anh. Từ hôm nay, ranh giới này sẽ có hai người cùng giữ ấm.\"",
               "bgId": "BG_S05_20",
               "bgmId": "BGM_S05_MAIN",
@@ -3068,11 +3163,23 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
-                  "relDeltas": {},
-                  "setFlags": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 6
+                  },
+                  "relDeltas": {
+                    "tong_yen": {
+                      "Affection": 8,
+                      "Trust": 5
+                    }
+                  },
+                  "setFlags": {
+                    "CH36_S04_EPILOGUE_A": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch36.s04.n009",
+                    "ch36.s04.n010"
+                  ],
                   "nextNodeId": null
                 },
                 {
@@ -3082,11 +3189,18 @@
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
-                  "statDeltas": {},
+                  "statDeltas": {
+                    "Sanity_Resolve": 4,
+                    "Court_Power": 4
+                  },
                   "relDeltas": {},
-                  "setFlags": {},
+                  "setFlags": {
+                    "CH36_S04_EPILOGUE_B": true
+                  },
                   "conditions": null,
-                  "outcomeNodeIds": [],
+                  "outcomeNodeIds": [
+                    "ch36.s04.n010"
+                  ],
                   "nextNodeId": null
                 }
               ],
@@ -3105,7 +3219,7 @@
               "sceneId": "ch36.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "Hương trà hoa nhài ấm áp quyện cùng ánh nắng bình minh dịu nhẹ ngoài khung cửa sổ, xóa tan hoàn toàn cái lạnh hai mươi năm của tầng 4.",
               "bgId": "BG_S05_20",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -3113,8 +3227,18 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 4
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch36.s04.n008",
+                      "optionId": "ch36.s04.n008.c_a"
+                    }
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -3439,7 +3563,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "flag": "ENDING",
+                  "eq": 5
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3458,7 +3587,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "flag": "ENDING",
+                  "eq": 5
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3477,7 +3611,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "flag": "ENDING",
+                  "eq": 5
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3496,7 +3635,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "not": {
+                  "flag": "ENDING",
+                  "eq": 5
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3527,7 +3671,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3546,7 +3692,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3565,7 +3713,9 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3584,7 +3734,9 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3603,7 +3755,9 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3622,7 +3776,9 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3641,7 +3797,9 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3660,7 +3818,9 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3679,7 +3839,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3698,7 +3860,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3717,7 +3881,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3736,7 +3902,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3755,7 +3923,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3774,7 +3944,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3793,7 +3965,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3812,7 +3986,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3831,7 +4007,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3850,7 +4028,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3869,7 +4049,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3888,7 +4070,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3907,7 +4091,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3926,7 +4112,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3945,7 +4133,9 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
