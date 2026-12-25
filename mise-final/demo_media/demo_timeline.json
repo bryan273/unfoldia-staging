@@ -1,6 +1,6 @@
 {
-  "duration_sec": 144.5,
-  "video_url": "./demo_media/mise_real_camera_edit.mp4",
+  "duration_sec": 146.0,
+  "video_url": "demo_media/mise_real_camera_edit.mp4",
   "ingredients": [
     "Cooked Rice",
     "Salt",
@@ -25,7 +25,7 @@
       "text": "Welcome to Mise AI. Show your ingredients or ask for today's menu."
     },
     {
-      "t": 4.8,
+      "t": 4.7,
       "type": "chat",
       "role": "user",
       "text": "Show me the menu."
@@ -47,7 +47,7 @@
       "text": "Here is today's menu."
     },
     {
-      "t": 10.1,
+      "t": 9.9,
       "type": "chat",
       "role": "user",
       "text": "Let's make a carrot egg fried rice."
@@ -87,8 +87,8 @@
       "type": "ing",
       "name": "Salt",
       "note": "Seen",
-      "x": 66.5,
-      "y": 31.0,
+      "x": 66.8,
+      "y": 47.0,
       "lcd": [
         "2/8 Salt",
         "Auto-Detected"
@@ -96,7 +96,11 @@
       "ai": "Salt confirmed. (2/8)"
     },
     {
-      "t": 33.3,
+      "t": 29.3,
+      "type": "spot_clear"
+    },
+    {
+      "t": 34.8,
       "type": "ing",
       "name": "Eggs",
       "note": "2 Eggs (Scaled)",
@@ -110,7 +114,7 @@
       "ai": "Two eggs detected in prep tray, scaling portion automatically. (3/8)"
     },
     {
-      "t": 43.4,
+      "t": 44.8,
       "type": "ing",
       "name": "Soy Sauce",
       "note": "Seen",
@@ -123,7 +127,7 @@
       "ai": "Soy sauce confirmed. (4/8)"
     },
     {
-      "t": 46.2,
+      "t": 47.7,
       "type": "ing",
       "name": "Cooking Oil",
       "note": "Seen",
@@ -136,7 +140,7 @@
       "ai": "Cooking oil confirmed. (5/8)"
     },
     {
-      "t": 50.2,
+      "t": 51.7,
       "type": "ing",
       "name": "Garlic",
       "note": "Seen",
@@ -149,7 +153,7 @@
       "ai": "Minced garlic detected. (6/8)"
     },
     {
-      "t": 54.2,
+      "t": 55.7,
       "type": "ing",
       "name": "Scallions",
       "note": "Seen",
@@ -162,7 +166,7 @@
       "ai": "Chopped scallions detected. (7/8)"
     },
     {
-      "t": 57.7,
+      "t": 59.2,
       "type": "ing",
       "name": "Diced Carrots",
       "note": "Seen",
@@ -175,7 +179,7 @@
       "ai": "And diced carrots! All 8 ingredients ready. Let's start cooking!"
     },
     {
-      "t": 62.0,
+      "t": 63.5,
       "type": "step",
       "phase": "cooking",
       "idx": 1,
@@ -192,17 +196,17 @@
       "ai": "Step 1: Crack and beat the eggs. Starting your 15-second prep timer."
     },
     {
-      "t": 67.7,
+      "t": 69.2,
       "type": "timer_start",
       "start_sec": 15,
-      "end_t": 82.7,
+      "end_t": 84.2,
       "lcd": [
         "Step 1: Eggs",
         "Timer 00:15"
       ]
     },
     {
-      "t": 82.7,
+      "t": 84.2,
       "type": "timer_done",
       "label": "00:00 DONE!",
       "lcd": [
@@ -212,7 +216,11 @@
       "ai": "Timer done! Move to the skillet for aromatics."
     },
     {
-      "t": 85.0,
+      "t": 84.3,
+      "type": "spot_clear"
+    },
+    {
+      "t": 86.75,
       "type": "step",
       "phase": "cooking",
       "idx": 2,
@@ -229,10 +237,10 @@
       "ai": "Step 2: Saute minced garlic and scallions in hot oil, then add diced carrots."
     },
     {
-      "t": 94.5,
+      "t": 96.0,
       "type": "timer_start",
       "start_sec": 24,
-      "end_t": 118.5,
+      "end_t": 120.0,
       "spot": {
         "x": 35.0,
         "y": 41.0,
@@ -246,7 +254,7 @@
       "ai": "25-second stir-fry timer synced to the Arduino display."
     },
     {
-      "t": 103.5,
+      "t": 106.3,
       "type": "safety_stop",
       "phase": "stopped",
       "frozen_sec": 6,
@@ -264,19 +272,14 @@
       "ai": "Emergency STOP latched from physical button D2! Outputs inhibited and timers frozen."
     },
     {
-      "t": 112.5,
+      "t": 114.0,
       "type": "safety_recover_and_step",
       "phase": "cooking",
       "idx": 3,
       "total": 4,
       "title": "Combine Eggs, Cooked Rice & Soy Sauce",
       "desc": "Scramble beaten eggs with carrots, fold in cooked rice, and season with soy sauce.",
-      "spot": {
-        "x": 53.0,
-        "y": 65.0,
-        "label": "Step 3: Stir-Fry Rice",
-        "danger": false
-      },
+      "spot": null,
       "lcd": [
         "Mise AI ARMED",
         "Step 3: Fry Rice"
@@ -284,45 +287,30 @@
       "ai": "Local 2-step reset and re-arm verified. Step 3: Scramble eggs, fold in rice, and season with soy sauce."
     },
     {
-      "t": 125.0,
-      "type": "spot",
-      "spot": {
-        "x": 46.0,
-        "y": 54.0,
-        "label": "Add Soy Sauce",
-        "danger": false
-      },
-      "ai": "Season with soy sauce and toss until golden."
+      "t": 126.7,
+      "type": "chat",
+      "role": "ai",
+      "text": "Season with soy sauce and toss until golden."
     },
     {
-      "t": 129.5,
+      "t": 131.2,
       "type": "step",
       "phase": "cooking",
       "idx": 4,
       "total": 4,
       "title": "Plate Finished Carrot Egg Fried Rice",
       "desc": "Scoop golden Carrot Egg Fried Rice into the serving bowl.",
-      "spot": {
-        "x": 56.0,
-        "y": 74.0,
-        "label": "Step 4: Plating",
-        "danger": false
-      },
+      "spot": null,
       "timer": null,
       "ai": "Step 4: Plate your finished Carrot Egg Fried Rice."
     },
     {
-      "t": 134.6,
+      "t": 136.3,
       "type": "complete",
       "phase": "completed",
       "title": "DISH COMPLETE - Carrot Egg Fried Rice",
       "desc": "All 8 ingredients verified, hardware timers completed, and safety interlock validated.",
-      "spot": {
-        "x": 40.0,
-        "y": 66.0,
-        "label": "Dish Complete!",
-        "danger": false
-      },
+      "spot": null,
       "lcd": [
         "Dish Complete!",
         "Enjoy Your Meal"

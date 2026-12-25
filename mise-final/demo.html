@@ -1892,6 +1892,8 @@
         } else if (et === "spot") {
           spot = ev.spot ? { visible: true, x_pct: ev.spot.x, y_pct: ev.spot.y, label: ev.spot.label, danger: Boolean(ev.spot.danger) } : null;
           if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        } else if (et === "spot_clear") {
+          spot = null;
         } else if (et === "complete") {
           phase = "completed";
           curStep = {
