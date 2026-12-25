@@ -109,6 +109,12 @@ const COPY = {
     zh: "完整越南语剧本",
     id: "Naskah lengkap Bahasa Vietnam",
   },
+  viIdBadge: {
+    vi: "VI · ID đầy đủ",
+    en: "VI · ID full script",
+    zh: "越语 · 印尼语完整版",
+    id: "Naskah lengkap ID · VI",
+  },
   quadBadge: {
     vi: "VI · EN · ZH · ID + Giọng đọc",
     en: "VI · EN · ZH · ID + Voiced",
@@ -200,7 +206,7 @@ function renderShelf(host, idx, lang, snap) {
   tabs.append(allBtn);
 
   for (const [gIdx, g] of (idx.genres || []).entries()) {
-    const label = lang === "vi" ? g.labelVi : g.labelEn;
+    const label = lang === "vi" ? g.labelVi : lang === "id" ? (g.labelId || g.labelEn) : g.labelEn;
     const b = el("button", `${gIdx + 1}. ${label} (${g.count})`, "w2-genre-pill");
     b.type = "button";
     b.dataset.w2Tab = String(g.tabNum);
@@ -221,7 +227,7 @@ function renderShelf(host, idx, lang, snap) {
     const filtered = stories.filter((s) => {
       if (activeTabFilter && s.tabNum !== activeTabFilter) return false;
       if (!q) return true;
-      const hay = `${s.code} ${s.title?.vi || ""} ${s.title?.en || ""} ${s.trope || ""} ${s.premise?.vi || ""}`.toLowerCase();
+      const hay = `${s.code} ${s.title?.vi || ""} ${s.title?.en || ""} ${s.title?.id || ""} ${s.trope || ""} ${s.premise?.vi || ""} ${s.premise?.id || ""}`.toLowerCase();
       return hay.includes(q);
     });
 
@@ -257,19 +263,38 @@ function renderShelf(host, idx, lang, snap) {
       const codeBadge = el("span", s.code, "w2-code-badge");
       const langBadge = el(
         "span",
-        s.supportedLangs?.length >= 4 ? ctext("quadBadge", lang) : ctext("viBadge", lang),
+        s.supportedLangs?.length >= 4
+          ? ctext("quadBadge", lang)
+          : s.supportedLangs?.includes("id")
+            ? ctext("viIdBadge", lang)
+            : ctext("viBadge", lang),
         "w2-lang-badge",
       );
       artWrap.append(codeBadge, langBadge);
 
       const body = el("div", null, "w2-card-body");
-      const primaryTitle = lang === "vi" ? (s.title?.vi || s.title?.en) : (s.title?.en || s.title?.vi);
-      const subTitle = lang === "vi" ? s.title?.en : s.title?.vi;
+      const primaryTitle =
+        lang === "vi"
+          ? (s.title?.vi || s.title?.en)
+          : lang === "id"
+            ? (s.title?.id || s.title?.en || s.title?.vi)
+            : (s.title?.en || s.title?.vi);
+      const subTitle =
+        lang === "vi"
+          ? s.title?.en
+          : lang === "id"
+            ? (s.title?.en || s.title?.vi)
+            : s.title?.vi;
       body.append(el("h3", primaryTitle));
       if (subTitle && subTitle !== primaryTitle) {
         body.append(el("p", subTitle, "w2-card-sub"));
       }
-      const desc = (lang === "vi" ? s.premise?.vi : (s.trope || s.premise?.vi)) || "";
+      const desc =
+        (lang === "vi"
+          ? s.premise?.vi
+          : lang === "id"
+            ? (s.premise?.id || s.trope || s.premise?.vi)
+            : (s.trope || s.premise?.vi)) || "";
       if (desc) body.append(el("p", desc.slice(0, 145) + (desc.length > 145 ? "..." : ""), "w2-card-premise"));
 
       const foot = el("div", null, "w2-card-foot");
@@ -303,10 +328,12 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
   ensureW2CatalogueCss();
   const lang = activeLang(ctx);
   const signal = ctx.signal;
-  const bundle = await loadW2StoryBundle(storyId, 1, signal);
+  const bundle = await loadW2StoryBundle(storyId, 1, signal, lang);
   if (signal?.aborted || !root.isConnected) return;
 
   const { meta, graph, manifest, localeMap } = bundle;
+  const ov = bundle.localeOverlays?.[lang] || null;
+  const ovStrings = ov?.strings || null;
   let view = null;
   try {
     view = (await ctx.store?.s03Seed?.()) || (await ctx.store?.read?.()) || null;
@@ -317,9 +344,9 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
   const t = baseL.t;
   const L = {
     ...baseL,
-    text: (k) => localeMap[k] ?? baseL.text(k),
-    has: (k) => k in localeMap || baseL.has(k),
-    name: (npcId) => localeMap[`${npcId}.name`] || npcId,
+    text: (k) => (ovStrings && Object.hasOwn(ovStrings, k) ? ovStrings[k] : localeMap[k] ?? baseL.text(k)),
+    has: (k) => (!!ovStrings && Object.hasOwn(ovStrings, k)) || k in localeMap || baseL.has(k),
+    name: (npcId) => (ovStrings && Object.hasOwn(ovStrings, `${npcId}.name`) ? ovStrings[`${npcId}.name`] : localeMap[`${npcId}.name`] || npcId),
   };
 
   const run = view?.s03?.runs?.[storyId];
@@ -342,8 +369,9 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
 
   const copy = el("div", null, "copy");
   const metaRow = el("div", null, "s03-hub-meta-row");
+  const genreLabel = ov?.meta?.genre || (lang === "vi" ? meta.genreVi : meta.genreEn);
   metaRow.append(
-    el("p", `${meta.code} · ${lang === "vi" ? meta.genreVi : meta.genreEn} · ${meta.totalChapters} ch`, "meta"),
+    el("p", `${meta.code} · ${genreLabel} · ${meta.totalChapters} ${lang === "id" ? "bab" : "ch"}`, "meta"),
   );
   if (view) {
     const a = s03Allowance(view, view.zone || Intl.DateTimeFormat().resolvedOptions().timeZone, Date.now());
@@ -358,7 +386,9 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
     "p",
     lang === "vi"
       ? `Kịch bản gốc tiếng Việt đầy đủ (${meta.totalChapters} chương, đa nhánh & ${endTotal} kết cục).`
-      : `Authored in Vietnamese (${meta.totalChapters}-chapter branching script, ${endTotal} endings); HUD & controls follow your chosen language.`,
+      : lang === "id" && ov
+        ? `Naskah lengkap Bahasa Indonesia (${meta.totalChapters} bab bercabang & ${endTotal} akhir).`
+        : `Authored in Vietnamese (${meta.totalChapters}-chapter branching script, ${endTotal} endings); HUD & controls follow your chosen language.`,
     "w2-hub-lang-note",
   );
 
@@ -371,12 +401,16 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
     swatchBar.append(sw);
   }
 
-  const cleanStyleBadge = `${lang === "vi" ? meta.genreVi : meta.genreEn} · ${meta.totalChapters} ${lang === "vi" ? "chương" : "chapters"}`;
+  const chWord = lang === "vi" ? "chương" : lang === "id" ? "bab" : "chapters";
+  const cleanStyleBadge = `${genreLabel} · ${meta.totalChapters} ${chWord}`;
+  const hubTitle = ov?.meta?.title || (lang === "id" ? meta.title?.id : null) || meta.title?.vi || meta.code;
+  const hubSubTitle = ov?.meta?.subtitle || meta.title?.en || "";
+  const hubPremise = ov?.meta?.premise || (lang === "id" ? meta.premise?.id : null) || meta.premise?.vi || meta.trope || "";
   copy.append(
     el("small", cleanStyleBadge, "badge"),
-    el("h1", meta.title?.vi || meta.code),
-    ...(meta.title?.en && meta.title.en !== meta.title?.vi ? [el("p", meta.title.en, "w2-hub-en-title")] : []),
-    el("p", meta.premise?.vi || meta.trope || "", "s03-hub-premise"),
+    el("h1", hubTitle),
+    ...(hubSubTitle && hubSubTitle !== hubTitle ? [el("p", hubSubTitle, "w2-hub-en-title")] : []),
+    el("p", hubPremise, "s03-hub-premise"),
     langNote,
     swatchBar,
     metaRow,
@@ -425,16 +459,18 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
       li.dataset.npc = npc.id;
       const face = el("span", null, "face");
       const src = assetUrl(manifest, `${npc.id}_neutral`, null, "thumb");
+      const npcName = L.name(npc.id);
+      const npcRole = L.has(`${npc.id}.role`) ? L.text(`${npc.id}.role`) : (npc.role || npc.title || "");
       if (src) {
         const img = el("img");
         img.alt = "";
         img.src = src;
         face.append(img);
       } else {
-        face.textContent = Array.from(npc.name || "?")[0];
+        face.textContent = Array.from(npcName || "?")[0];
       }
-      li.append(face, el("strong", npc.name));
-      if (npc.role || npc.title) li.append(el("small", npc.role || npc.title));
+      li.append(face, el("strong", npcName));
+      if (npcRole) li.append(el("small", npcRole));
       list.append(li);
     }
     court.append(list);

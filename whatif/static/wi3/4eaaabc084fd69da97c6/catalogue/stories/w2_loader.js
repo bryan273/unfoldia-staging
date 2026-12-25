@@ -2286,7 +2286,31 @@ async function applyPass5Overlay(state, signal) {
   }
 }
 
-export async function loadW2StoryBundle(storyId, chapterNum = 1, signal) {
+export async function ensureW2LocaleOverlay(state, lang, signal) {
+  if (!state || !lang || lang === "vi") return null;
+  if (!state.localeOverlays) state.localeOverlays = {};
+  if (Object.hasOwn(state.localeOverlays, lang)) {
+    return state.localeOverlays[lang];
+  }
+  const supported = Array.isArray(state.meta?.supportedLangs) ? state.meta.supportedLangs : [];
+  if (!supported.includes(lang)) {
+    state.localeOverlays[lang] = null;
+    return null;
+  }
+  try {
+    const overlay = await fetchJson(`${state.meta.storyId}/i18n_${lang}.json`, signal);
+    if (overlay && typeof overlay === "object" && overlay.strings && typeof overlay.strings === "object") {
+      state.localeOverlays[lang] = overlay;
+      return overlay;
+    }
+  } catch {
+    // Graceful fallback to base Vietnamese script if locale file is unavailable
+  }
+  state.localeOverlays[lang] = null;
+  return null;
+}
+
+export async function loadW2StoryBundle(storyId, chapterNum = 1, signal, lang = null) {
   const pass5On = isPass5EnabledForStory(storyId);
   const cacheKey = `${storyId}:${pass5On ? "p5" : "base"}`;
   let state = bundleCache.get(cacheKey);
@@ -2297,6 +2321,7 @@ export async function loadW2StoryBundle(storyId, chapterNum = 1, signal) {
     state = {
       meta,
       localeMap,
+      localeOverlays: {},
       extraStatLabels: {},
       manifest,
       primaryMapId,
@@ -2317,6 +2342,9 @@ export async function loadW2StoryBundle(storyId, chapterNum = 1, signal) {
   const lastPack = state.meta.packs?.at(-1);
   if (lastPack && chapterNum >= (state.meta.crossroadsChapter || state.meta.totalChapters - 3)) {
     await ensureW2PackForChapter(state, lastPack.toChapter, signal);
+  }
+  if (lang && lang !== "vi") {
+    await ensureW2LocaleOverlay(state, lang, signal);
   }
   if (!state.graph) rebuildGraphObject(state);
   return state;

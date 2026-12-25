@@ -303,7 +303,7 @@ export function finale(box, { L, graph, run, art, thumbFor, portrait, gallery, r
     ? new Set((unlocked || []).filter((id) => graph.cgIds.includes(id))).size
     : unlocked.length;
   const statEntries = [
-    ...statKeys.map(k => [graph.statLabels?.[k] || t(k), run.stats?.[k] ?? 0, true]),
+    ...statKeys.map(k => [L.statLabel ? L.statLabel(k) : (graph.statLabels?.[k] || t(k)), run.stats?.[k] ?? 0, true]),
     [t("Gallery"), galleryUnlockedCount + " / " + totalCgs, true],
   ];
   for (const [labelText, value] of statEntries) {

@@ -32,7 +32,7 @@ import { CgGallery, snow, crossfade, isDramatic, shake, flash, preload } from ".
 import { DIRECTOR_CUES, resolveComposition, applyLayerCalibration } from "./s03_director.js";
 import { EXTRA_S03_ASSETS, NODE_EXPRESSION_CUES, resolveMcExpressionAsset } from "./s03_expressions.js";
 import { createCinematicStage } from "./s03_cinematic_media.js";
-import { isW2StoryId, loadW2StoryBundle, ensureW2PackForChapter } from "../catalogue/stories/w2_loader.js";
+import { isW2StoryId, loadW2StoryBundle, ensureW2PackForChapter, ensureW2LocaleOverlay } from "../catalogue/stories/w2_loader.js";
 import { ensureW2CatalogueCss } from "../catalogue/stories/w2_hub.js";
 import { applyStoryVisualIdentity } from "./w2_art_director.js";
 import { createW2PerformanceDirector } from "./w2_character_performance.js";
@@ -358,15 +358,42 @@ export async function mountS03(host, route, ctx) {
   const storySlot = () => (isW2 ? view?.s03?.byStory?.[activeStoryId] || {} : view?.s03 || {});
   function wrapL(baseL) {
     if (!w2State) return baseL;
+    const ov = w2State.localeOverlays?.[baseL.lang] || null;
+    const ovStrings = ov?.strings || null;
+    const ovStats = ov?.statLabels || null;
     return {
       ...baseL,
-      t(key, vars) {
-        if (key && !vars && graph?.statLabels && Object.hasOwn(graph.statLabels, key)) {
+      statLabel(key) {
+        if (key && ovStats && Object.hasOwn(ovStats, key)) return ovStats[key];
+        if (key && baseL.lang === "vi" && graph?.statLabels && Object.hasOwn(graph.statLabels, key)) {
           return graph.statLabels[key];
         }
-        return baseL.t(key, vars);
+        const fromCopy = baseL.t(key);
+        if (fromCopy && fromCopy !== key) return fromCopy;
+        if (key && graph?.statLabels && Object.hasOwn(graph.statLabels, key)) {
+          return graph.statLabels[key];
+        }
+        return fromCopy;
+      },
+      t(key, vars) {
+        if (key && !vars) {
+          if (ovStats && Object.hasOwn(ovStats, key)) return ovStats[key];
+          if (baseL.lang === "vi" && graph?.statLabels && Object.hasOwn(graph.statLabels, key)) {
+            return graph.statLabels[key];
+          }
+        }
+        const out = baseL.t(key, vars);
+        if (!vars && out === key && graph?.statLabels && Object.hasOwn(graph.statLabels, key)) {
+          return graph.statLabels[key];
+        }
+        return out;
       },
       text(key, vars) {
+        if (key && ovStrings && Object.hasOwn(ovStrings, key)) {
+          let out = ovStrings[key];
+          const merged = { ...baseL.vars, ...vars };
+          return out.replace(/\{(\w+)\}/g, (m, k) => merged[k] ?? m);
+        }
         if (key && Object.hasOwn(w2State.localeMap, key)) {
           let out = w2State.localeMap[key];
           const merged = { ...baseL.vars, ...vars };
@@ -375,10 +402,15 @@ export async function mountS03(host, route, ctx) {
         return baseL.text(key, vars);
       },
       has(key) {
-        return (!!key && Object.hasOwn(w2State.localeMap, key)) || baseL.has(key);
+        return (
+          (!!key && !!ovStrings && Object.hasOwn(ovStrings, key)) ||
+          (!!key && Object.hasOwn(w2State.localeMap, key)) ||
+          baseL.has(key)
+        );
       },
       name(npcId, g) {
         const k = `${npcId}.name`;
+        if (ovStrings && Object.hasOwn(ovStrings, k)) return ovStrings[k];
         return Object.hasOwn(w2State.localeMap, k) ? w2State.localeMap[k] : baseL.name(npcId, g);
       },
     };
@@ -506,7 +538,7 @@ export async function mountS03(host, route, ctx) {
   function unavailable(detail) {
     const box = el("div", null, "s03-unavailable");
     box.append(
-      el("h1", w2State?.meta?.title?.vi || pick(META.title, lang)),
+      el("h1", w2State?.localeOverlays?.[lang]?.meta?.title || w2State?.meta?.title?.[lang] || w2State?.meta?.title?.vi || pick(META.title, lang)),
       el("p", s03t(lang)("Story data unavailable")),
       ...(detail ? [el("small", detail)] : []),
       btn(s03t(lang)("Retry"), () => boot(), "s03-btn primary"),
@@ -544,7 +576,7 @@ export async function mountS03(host, route, ctx) {
       if (isW2) {
         ensureW2CatalogueCss();
         const savedCh = view?.s03?.runs?.[activeStoryId]?.chapter || 1;
-        w2State = await loadW2StoryBundle(activeStoryId, savedCh, signal);
+        w2State = await loadW2StoryBundle(activeStoryId, savedCh, signal, lang);
         if (signal.aborted) return;
         graph = w2State.graph;
         manifest = w2State.manifest;
@@ -638,6 +670,9 @@ export async function mountS03(host, route, ctx) {
     const task = (async () => {
       let nextL;
       try {
+        if (isW2 && w2State) {
+          await ensureW2LocaleOverlay(w2State, next, signal);
+        }
         nextL = wrapL(await localize(next, { vars: {}, flags: () => run?.flags }));
       } catch {
         if (signal.aborted || seq !== langSeq) return;
@@ -1412,7 +1447,7 @@ export async function mountS03(host, route, ctx) {
       for (const k of statKeys) {
         const wrap = el("div", null, "s03-stat-pill");
         const dt = el("dt", null);
-        dt.append(imperialIcon(k), el("span", graph.statLabels?.[k] || t(k)));
+        dt.append(imperialIcon(k), el("span", L.statLabel ? L.statLabel(k) : (graph.statLabels?.[k] || t(k))));
         const dd = el("dd", String(run.stats[k] ?? 0), "amount");
         dd.dataset.stat = k;
         wrap.append(dt, dd);
@@ -1565,7 +1600,7 @@ export async function mountS03(host, route, ctx) {
   function deltas(effects) {
     const parts = [];
     for (const e of effects || []) {
-      for (const [k, v] of Object.entries(e.stats || {})) parts.push((graph?.statLabels?.[k] || L.t(k)) + " " + (v > 0 ? "+" : "") + v);
+      for (const [k, v] of Object.entries(e.stats || {})) parts.push((L.statLabel ? L.statLabel(k) : (graph?.statLabels?.[k] || L.t(k))) + " " + (v > 0 ? "+" : "") + v);
       for (const [npc, axes] of Object.entries(e.rels || {}))
         for (const [axis, v] of Object.entries(axes))
           parts.push(L.name(npc, graph) + " · " + L.t(axis) + " " + (v > 0 ? "+" : "") + v);
@@ -1819,7 +1854,7 @@ export async function mountS03(host, route, ctx) {
     for (const k of menuStatKeys) {
       const card = el("div", null, "s03-menu-stat");
       const dt = el("dt", null);
-      dt.append(imperialIcon(k), el("span", graph?.statLabels?.[k] || t(k)));
+      dt.append(imperialIcon(k), el("span", L.statLabel ? L.statLabel(k) : (graph?.statLabels?.[k] || t(k))));
       const dd = el("dd", String(run?.stats?.[k] ?? 0), "amount");
       dd.dataset.stat = k;
       card.append(dt, dd);
