@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mise AI - Final AIoT Project Presentation / 期末项目展示</title>
+  <style>
+    :root {
+      --bg: #f7f6f0;
+      --ink: #153e30;
+      --muted: #49665a;
+      --green: #267955;
+      --mint: #e3efe4;
+      --sand: #f1dfc9;
+      --line: #c7d5c9;
+      --white: #ffffff;
+      --surface: #e9eee7;
+      --danger: #b91c1c;
+      --danger-soft: #f8e4e2;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0e251d;
+      color: var(--ink);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    }
+    button, a, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #dcac5b; outline-offset: 3px; }
+
+    .topbar {
+      height: 60px;
+      background: #0e2a21;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 24px;
+      gap: 12px;
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+    .brand small {
+      font-weight: 400;
+      color: #a8c8b8;
+      font-size: 12px;
+      letter-spacing: 0;
+      margin-left: 8px;
+    }
+    .toolbar { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+    .toolbar button, .toolbar a.btn-link, .nav button {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 9px;
+      color: #fff;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .toolbar button:hover, .toolbar a.btn-link:hover, .nav button:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .toolbar button.selected {
+      background: #d4ead8;
+      color: #133b2b;
+      border-color: #d4ead8;
+      font-weight: 700;
+    }
+    .toolbar a.btn-accent {
+      background: #267955;
+      border-color: #46a87d;
+      font-weight: 700;
+    }
+    .toolbar .divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 3px;
+    }
+
+    .viewer {
+      height: calc(100dvh - 112px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .stage {
+      position: relative;
+      width: 1440px;
+      height: 810px;
+      transform-origin: center center;
+      flex: none;
+    }
+    .slide {
+      width: 1440px;
+      height: 810px;
+      padding: 34px 54px 22px;
+      background: radial-gradient(ellipse at 100% 0%, #e5efe4 0, transparent 32%), var(--bg);
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+    .slide.dark {
+      background: radial-gradient(ellipse at 8% 10%, #2d6048 0, transparent 48%), #123d30;
+      color: #f7f7ee;
+    }
+
+    .slide-head { margin-bottom: 16px; flex: none; }
+    .section {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #36744e;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .dark .section { color: #b6d7bf; }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    .slide-head h2 {
+      font-size: 38px;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      font-weight: 800;
+    }
+    .slide-head h2 .zh {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: 0;
+      margin-top: 4px;
+      color: var(--green);
+    }
+    .dark .slide-head h2 .zh { color: #b6d7bf; }
+    .slide-head > p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 18.5px;
+      line-height: 1.24;
+    }
+    .slide-head > p .zh { font-size: 15.5px; }
+    .dark .slide-head > p { color: #d6e9dd; }
+
+    .bi > .en, .bi > .zh { display: block; }
+    .bi > .zh { margin-top: 3px; }
+    .bi > .zh:empty, .bi > .en:empty { display: none; }
+    .lang-en .zh, .lang-zh .en { display: none !important; }
+    .lang-zh .slide-head h2 .zh { font-size: 38px; color: var(--ink); margin-top: 0; }
+    .lang-zh .dark .slide-head h2 .zh { color: #fff; }
+    .lang-zh .slide-head > p .zh { font-size: 20px; }
+
+    .slide main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 14px;
+    }
+    .slide footer {
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      flex: none;
+    }
+    .dark footer { color: #d6e9dd; border-color: #527267; }
+    .slide-number { font-weight: 800; }
+
+    /* Cover Layout */
+    .cover { padding: 0 !important; flex-direction: row !important; align-items: stretch; gap: 0; }
+    .cover-copy {
+      flex: 0 0 47%;
+      padding: 68px 54px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    .cover h1 { font-size: 98px; line-height: 0.98; letter-spacing: -0.06em; }
+    .cover .tagline { font-size: 31px; font-weight: 650; line-height: 1.16; color: #d9eee0; }
+    .cover .tagline .zh { font-size: 22px; line-height: 1.3; color: #a7d0b7; margin-top: 6px; }
+    .cover-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      color: #e6faee;
+    }
+    .team-caption { display: block; font-size: 13px; letter-spacing: 0.12em; font-weight: 800; color: #b8dac1; margin-bottom: 8px; }
+    .team-names { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .team-names span {
+      border: 1px solid #adccb2;
+      color: #e8f6e7;
+      border-radius: 8px;
+      padding: 7px 15px;
+      font-size: 20px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .cover-date { font-size: 15.5px; color: #c0dcc8; }
+    .cover-photo { width: 53%; height: 100%; position: relative; background: #0a2019; }
+    .cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .cover-photo small {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(10, 28, 22, 0.82);
+      border: 1px solid rgba(182, 215, 191, 0.35);
+      padding: 8px 14px;
+      color: #eef8f1;
+      border-radius: 7px;
+      font-size: 12.5px;
+    }
+
+    /* Grids & Cards */
+    .grid { display: grid; gap: 14px; flex: 1; min-height: 0; }
+    .c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .split-60-40 { display: grid; grid-template-columns: 1.42fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+    .split-55-45 { display: grid; grid-template-columns: 1.22fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+
+    .card, .metric {
+      border: 1px solid var(--line);
+      background: var(--white);
+      padding: 16px 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      min-width: 0;
+      box-shadow: 0 5px 18px rgba(27, 63, 42, 0.06);
+    }
+    .card.accent { background: linear-gradient(145deg, #e6f2e5, #d4e8d7); border-color: #9ec4a8; }
+    .card.warn { background: var(--sand); border-color: #d4b18d; }
+    .card.danger { background: var(--danger-soft); border-color: #d99b93; }
+    .card.dark-card { background: #143a2d; border-color: #2f6853; color: #eef7f1; }
+    .card h3, .metric h3 { font-size: 21px; line-height: 1.15; font-weight: 750; }
+    .card h3 .zh, .metric h3 .zh { font-size: 16px; color: var(--green); }
+    .card.dark-card h3 .zh { color: #a7d8b9; }
+    .card p, .metric p { font-size: 16px; line-height: 1.3; color: #294b40; }
+    .card p .zh, .metric p .zh { font-size: 14px; color: var(--muted); }
+    .card.dark-card p, .card.dark-card p .zh { color: #d1e7da; }
+
+    .metric strong {
+      font-size: 42px;
+      letter-spacing: -0.04em;
+      color: var(--green);
+      line-height: 1;
+    }
+    .note {
+      padding: 12px 17px;
+      border-left: 5px solid #2d7a4b;
+      background: #dae9dc;
+      border-radius: 0 8px 8px 0;
+      line-height: 1.25;
+      font-size: 15.5px;
+      flex: none;
+    }
+    .note .zh { font-size: 14px; color: #355f47; }
+    .note.danger-note { border-left-color: var(--danger); background: #f5dfdc; color: #581515; }
+    .note.danger-note .zh { color: #742222; }
+
+    /* Media Frames & Embedded Video Players */
+    .media-frame {
+      background: #0d1a15;
+      border: 1px solid #27483b;
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+      box-shadow: 0 8px 24px rgba(15, 38, 28, 0.16);
+    }
+    .media-frame.light-frame {
+      background: #eef2ec;
+      border-color: var(--line);
+    }
+    .media-frame img, .media-frame video {
+      width: 100%;
+      height: 0;
+      flex: 1;
+      min-height: 0;
+      object-fit: contain;
+      display: block;
+      background: #07100d;
+    }
+    .media-frame.cover-fit img {
+      object-fit: cover;
+    }
+    .media-frame.light-frame img {
+      background: #f4f3ec;
+    }
+    .media-cap {
+      padding: 9px 14px;
+      background: #132c23;
+      color: #e4f3ea;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+    .media-frame.light-frame .media-cap {
+      background: #ffffff;
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+    }
+    .tag-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: #267955;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .tag-chip.red { background: #dc2626; }
+    .tag-chip.amber { background: #d97706; }
+
+    /* Tables */
+    .table-wrap { flex: 1; min-height: 0; overflow: auto; border-radius: 10px; border: 1px solid #bac9bd; background: #fff; }
+    table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.2; background: #fff; }
+    td, th { padding: 9px 12px; text-align: left; border-bottom: 1px solid #d5e0d6; vertical-align: middle; }
+    th { color: #fff; background: #194536; font-size: 14.5px; font-weight: 700; }
+    th .zh { font-size: 12.5px; color: #cde6d5; }
+    td .zh { font-size: 13px; color: #4d675b; }
+    tr:nth-child(even) td { background: #f2f6f1; }
+
+    /* Closed-Loop 4-Step Flow */
+    .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+    .loop-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      position: relative;
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(21, 62, 48, 0.06);
+    }
+    .loop-item > span.step-num { font-size: 30px; font-weight: 800; color: var(--green); line-height: 1; }
+    .loop-item h3 { font-size: 21px; }
+    .loop-item h3 .zh { font-size: 16px; color: var(--green); }
+    .loop-item p { font-size: 15.5px; line-height: 1.28; color: #2b4d41; }
+    .loop-item p .zh { font-size: 13.5px; color: var(--muted); }
+
+    /* Architecture 3-Column Pipeline */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr 36px 1.15fr 36px 1fr;
+      gap: 6px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+    .arch-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--green);
+    }
+    .bullet-list {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 15px;
+      line-height: 1.26;
+      color: #25473b;
+    }
+    .bullet-list li .zh { font-size: 13px; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .nav {
+      height: 52px;
+      background: #0e2a21;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 20;
+    }
+    .nav button { font-size: 14px; min-width: 84px; }
+    .nav button:disabled { opacity: 0.35; cursor: default; }
+    .progress { width: 240px; height: 6px; background: rgba(255, 255, 255, 0.22); border-radius: 10px; overflow: hidden; }
+    .progress i { height: 100%; display: block; background: #8ce0b1; transition: width 0.2s ease; }
+    .count { font-size: 14px; font-variant-numeric: tabular-nums; min-width: 72px; text-align: center; font-weight: 700; }
+
+    /* Slide Overview Overlay */
+    .overview {
+      position: fixed;
+      inset: 60px 0 52px;
+      z-index: 30;
+      background: rgba(14, 38, 30, 0.96);
+      color: #fff;
+      display: none;
+      flex-direction: column;
+      padding: 24px 32px;
+      overflow: auto;
+    }
+    .overview.open { display: flex; }
+    .overview header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .overview header h2 { font-size: 26px; }
+    .overview header button {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 8px;
+      padding: 8px 16px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 11px;
+    }
+    .overview-grid button {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      text-align: left;
+      padding: 13px 15px;
+      min-height: 92px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .overview-grid button:hover { background: rgba(255, 255, 255, 0.16); }
+    .overview-grid button.active { background: #d9eee0; color: #143d2d; border-color: #d9eee0; }
+    .overview-num { font-size: 22px; font-weight: 800; color: #80d8a8; }
+    .overview-grid button.active .overview-num { color: #1f6d4a; }
+    .overview-grid small { display: block; margin-top: 4px; opacity: 0.82; font-size: 12.5px; }
+
+    @media (max-width: 820px) {
+      html, body { height: auto; min-height: 100%; overflow: auto; }
+      .topbar { height: auto; padding: 10px 12px; flex-wrap: wrap; position: sticky; top: 0; }
+      .brand small { display: none; }
+      .viewer { height: auto; display: block; overflow: visible; }
+      .stage { width: 100% !important; height: auto !important; transform: none !important; }
+      .slide { position: relative; width: 100%; height: auto; min-height: calc(100dvh - 120px); padding: 22px 16px 76px; overflow: visible; }
+      .cover { flex-direction: column !important; }
+      .cover-copy { padding: 36px 22px 26px; }
+      .cover h1 { font-size: 62px; }
+      .cover-photo { width: 100%; height: 320px; }
+      .c2, .c3, .c4, .split-60-40, .split-55-45, .loop, .arch-flow { grid-template-columns: 1fr; }
+      .arch-arrow { transform: rotate(90deg); height: 24px; }
+      .media-frame img, .media-frame video { height: auto; max-height: 52vh; flex: none; }
+      .nav { position: fixed; bottom: 0; left: 0; right: 0; }
+    }
+
+    @media print {
+      @page { size: 15in 8.4375in; margin: 0; }
+      html, body { height: auto !important; background: #fff !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topbar, .nav, .overview { display: none !important; }
+      .viewer, .stage { height: auto !important; width: auto !important; display: block !important; overflow: visible !important; transform: none !important; }
+      .slide { display: flex !important; position: relative !important; inset: auto !important; break-after: page; page-break-after: always; width: 1440px !important; height: 810px !important; }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">MISE AI <small>Tsinghua SIGS · AIID · AIoT Final Project</small></div>
+    <div class="toolbar">
+      <button data-lang="en">English</button>
+      <button data-lang="zh">中文</button>
+      <button data-lang="both" class="selected">EN + 中</button>
+      <span class="divider"></span>
+      <button id="jumpDemoBtn" title="Jump directly to Full Video Demo (Slide 12)">Demo Video / 演示视频</button>
+      <a class="btn-link btn-accent" href="./demo.html" target="_blank" rel="noopener">Open Web App / 打开系统</a>
+      <span class="divider"></span>
+      <button id="overviewBtn">Slides / 目录</button>
+      <button id="fullscreenBtn">Full Screen / 全屏</button>
+      <button id="printBtn">PDF / 打印</button>
+    </div>
+  </div>
+
+  <div class="viewer">
+    <div class="stage" id="stage">
+
+      <!-- SLIDE 01: COVER -->
+      <section class="slide cover dark active" data-title="Cover · Mise AI Final Project">
+        <div class="cover-copy">
+          <div class="section">TSINGHUA SIGS · AIID · AIoT FINAL PROJECT</div>
+          <h1>Mise AI</h1>
+          <div class="tagline">
+            <span class="bi">
+              <span class="en">Closed-Loop Spatial &amp; Multisensory Cooking Co-Pilot</span>
+              <span class="zh" lang="zh-CN">基于空间感知与多模态硬件联锁的闭环智能烹饪副驾</span>
+            </span>
+          </div>
+          <div class="cover-badges">
+            <span class="badge-pill">Gemini Live Multimodal</span>
+            <span class="badge-pill">Arduino Uno Hardware Interlock</span>
+            <span class="badge-pill">237/237 Tests · 60.5m Soak</span>
+          </div>
+          <div>
+            <span class="team-caption">PROJECT TEAM / 项目团队</span>
+            <div class="team-names">
+              <span>ChiChi</span>
+              <span>Bryan</span>
+              <span>Citra</span>
+            </div>
+            <span class="cover-date">December 2026 / 2026年12月 · Shenzhen</span>
+          </div>
+        </div>
+        <div class="cover-photo">
+          <img src="presentation_assets/proto_hero_industrial.jpg" alt="Mise AI Industrial Retrofit Prototype">
+          <small>Industrial Retrofit Prototype Render · Paired with Real Arduino &amp; Kitchen Validation</small>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: PROBLEM & MOTIVATION -->
+      <section class="slide" data-title="Problem · Why Kitchen Chatbots Fail">
+        <div class="slide-head">
+          <div class="section">01 · Motivation / 研究背景与痛点</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Why ordinary voice &amp; phone chatbots fail in real kitchens</span>
+              <span class="zh" lang="zh-CN">为什么普通手机语音助手难以胜任真实厨房备餐？</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Cooking is hands-busy, time-critical, and spatially crowded with look-alike ingredients.</span>
+              <span class="zh" lang="zh-CN">烹饪场景双手沾湿忙碌、节奏紧凑，且台面上常有外观相似的多种备料容器。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-60-40">
+            <div class="media-frame cover-fit">
+              <img src="presentation_assets/proto_handsfree_comparison.jpg" alt="Wet hands on phone vs hands-free Mise AI spotlight guidance">
+              <div class="media-cap">
+                <span>Left: Touching screens with messy hands · Right: Hands-free spatial spotlight &amp; tabletop timer</span>
+                <span class="tag-chip">UX Contrast</span>
+              </div>
+            </div>
+            <div class="grid" style="grid-template-rows: repeat(3, 1fr);">
+              <div class="card warn">
+                <h3><span class="bi"><span class="en">1. Wet-Hand Screen Friction</span><span class="zh">1. 湿手触屏交互受阻</span></span></h3>
+                <p><span class="bi"><span class="en">Tapping a phone mid-prep breaks hygiene and rhythm while oil heats up on the pan.</span><span class="zh">备菜或热油时频繁触碰手机既不卫生，也打断烹饪节奏。</span></span></p>
+              </div>
+              <div class="card">
+                <h3><span class="bi"><span class="en">2. Spatial &amp; Quantity Blindness</span><span class="zh">2. 缺乏空间指向与用量感知</span></span></h3>
+                <p><span class="bi"><span class="en">Pure text LLMs cannot point to which bowl holds salt vs. sugar or verify grams removed.</span><span class="zh">纯文本大模型无法指向具体备料碗，也无法核验实际取用量。</span></span></p>
+              </div>
+              <div class="card danger">
+                <h3><span class="bi"><span class="en">3. Zero Fail-Safe Authority</span><span class="zh">3. 缺乏确定性硬件安全联锁</span></span></h3>
+                <p><span class="bi"><span class="en">Cloud voice models suffer network jitter and must never hold authority over safety stops.</span><span class="zh">云端语音存在网络延迟，绝不能替代本地物理急停与看门狗保护。</span></span></p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Tsinghua SIGS AIID · AIoT</span>
+          <span class="slide-number">02 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 03: CLOSED-LOOP PHYSICAL AI SOLUTION -->
+      <section class="slide" data-title="Concept · Closed-Loop Physical AI">
+        <div class="slide-head">
+          <div class="section">02 · Core Concept / 核心闭环机制</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Closed-loop Physical AI: perceive, guide, verify, and protect</span>
+              <span class="zh" lang="zh-CN">闭环物理 AI：空间感知、主动引导、传感验证与独立保护</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Mise AI couples multimodal Gemini Live dialogue with deterministic local vision, timers, and Arduino hardware safety.</span>
+              <span class="zh" lang="zh-CN">将 Gemini Live 多模态语音视觉对话与本地确定性状态机、硬件计时及物理急停严格融合与解耦。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="loop">
+            <div class="loop-item">
+              <span class="step-num">01</span>
+              <h3><span class="bi"><span class="en">Perceive</span><span class="zh">多模态感知</span></span></h3>
+              <p><span class="bi"><span class="en">Proactive overhead camera scans all 8 real ingredients + container tags + delta scale &amp; hardware inputs.</span><span class="zh">俯拍视觉主动识别 8 种真实食材与容器标记，结合差值称重与按键输入。</span></span></p>
+            </div>
+            <div class="loop-item">
+              <span class="step-num">02</span>
+              <h3><span class="bi"><span class="en">Reason &amp; Adapt</span><span class="zh">情境推理与自适应</span></span></h3>
+              <p><span class="bi"><span class="en">Detects 2 eggs instead of 3 and scales recipe portions automatically; supports mid-cook noodle pivots.</span><span class="zh">发现仅 2 个鸡蛋时自动按比例调整食谱用量，支持中途更换食材。</span></span></p>
+            </div>
+            <div class="loop-item">
+              <span class="step-num">03</span>
+              <h3><span class="bi"><span class="en">Act &amp; Guide</span><span class="zh">空间与硬件反馈</span></span></h3>
+              <p><span class="bi"><span class="en">Projects safe Virtual/LED Spotlight cues, drives 16x2 I2C LCD countdowns, LED pulses, and piezo chimes.</span><span class="zh">提供无激光安全光圈指引，驱动本地 1602 液晶屏倒计时、状态灯与蜂鸣提示。</span></span></p>
+            </div>
+            <div class="loop-item">
+              <span class="step-num">04</span>
+              <h3><span class="bi"><span class="en">Verify &amp; Interlock</span><span class="zh">证据核验与安全锁存</span></span></h3>
+              <p><span class="bi"><span class="en">750 ms watchdog + physical D2 STOP button immediately latch outputs OFF; requires local 2-step Reset + Re-Arm.</span><span class="zh">750 毫秒看门狗与实体 D2 急停键瞬间锁存断电，仅允许本地两步复位解锁。</span></span></p>
+            </div>
+          </div>
+          <div class="grid c4">
+            <div class="metric">
+              <strong>8 / 8</strong>
+              <h3><span class="bi"><span class="en">Real Ingredients</span><span class="zh">真实食材主动识别</span></span></h3>
+              <p><span class="bi"><span class="en">Hands-free proactive visual scan on kitchen counter</span><span class="zh">备餐台免唤醒词主动视觉清点</span></span></p>
+            </div>
+            <div class="metric">
+              <strong>750 ms</strong>
+              <h3><span class="bi"><span class="en">Hardware Watchdog</span><span class="zh">独立心跳看门狗</span></span></h3>
+              <p><span class="bi"><span class="en">&lt;250 ms priority STOP even under 1.1 s video load</span><span class="zh">视频高负载下急停响应仍低于 250 毫秒</span></span></p>
+            </div>
+            <div class="metric">
+              <strong>237 / 237</strong>
+              <h3><span class="bi"><span class="en">Automated Tests</span><span class="zh">自动化测试全通过</span></span></h3>
+              <p><span class="bi"><span class="en">+ 60.49 min soak test (22,039 HTTP reqs, 0 errors)</span><span class="zh">含 60.49 分钟长稳压测零故障</span></span></p>
+            </div>
+            <div class="metric">
+              <strong>RMB 0</strong>
+              <h3><span class="bi"><span class="en">Extra Kit Spend</span><span class="zh">复用现有套件零额外开支</span></span></h3>
+              <p><span class="bi"><span class="en">100% built from CLB Arduino Super Kit + smartphone</span><span class="zh">完全复用课程 CLB 套件与手机/笔记本</span></span></p>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Closed-Loop Physical AI</span>
+          <span class="slide-number">03 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 04: INDUSTRIAL PROTOTYPE DESIGN -->
+      <section class="slide" data-title="Prototype · Retrofit Industrial Design">
+        <div class="slide-head">
+          <div class="section">03 · Product Prototype / 工业造型与加装式原型</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Product prototype: retrofit cantilever co-pilot for any counter</span>
+              <span class="zh" lang="zh-CN">产品化原型：适配任意现有厨房台面的加装式悬臂副驾</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Clamps onto existing prep tables with overhead vision, safe diffused green LED ring, weighing pad, and front safety console.</span>
+              <span class="zh" lang="zh-CN">通过 C 型夹固定于现有备餐台，集成俯拍视觉、安全柔光绿环、差值称重台与前置急停控制台。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-60-40">
+            <div class="media-frame cover-fit">
+              <img src="presentation_assets/proto_hero_industrial.jpg" alt="Mise AI Industrial Prototype on Marble Counter">
+              <div class="media-cap">
+                <span>Mise AI Retrofit Prototype v1.0 · Overhead Vision + Safe LED Ring + 16x2 LCD + Hardware STOP</span>
+                <span class="tag-chip">Prototype Design</span>
+              </div>
+            </div>
+            <div class="grid" style="grid-template-rows: repeat(4, 1fr); gap: 10px;">
+              <div class="card accent" style="padding: 12px 16px;">
+                <h3><span class="bi"><span class="en">Overhead RGB + Safe LED Ring</span><span class="zh">顶部俯拍视觉与安全柔光环</span></span></h3>
+                <p><span class="bi"><span class="en">Replaces hazardous open lasers (#16 excluded) with eye-safe diffused emerald spotlighting.</span><span class="zh">彻底摒弃危险裸露激光头，采用护眼柔光绿环指示目标碗位。</span></span></p>
+              </div>
+              <div class="card" style="padding: 12px 16px;">
+                <h3><span class="bi"><span class="en">Angled 16x2 Local Console</span><span class="zh">倾角式 16x2 实体液晶屏</span></span></h3>
+                <p><span class="bi"><span class="en">Glanceable ingredient count (1/8..8/8), gram deltas, and monotonic task countdowns.</span><span class="zh">无需低头滑手机，直观显示食材清点进度、克数差值与倒计时。</span></span></p>
+              </div>
+              <div class="card" style="padding: 12px 16px;">
+                <h3><span class="bi"><span class="en">Delta-Weighing Prep Pad</span><span class="zh">差值称重备料台</span></span></h3>
+                <p><span class="bi"><span class="en">Measures mass removed between pre-lift baseline and return without changing user bowls.</span><span class="zh">通过拿起前后重量差值计算实际取用量，兼容用户自有餐碗。</span></span></p>
+              </div>
+              <div class="card danger" style="padding: 12px 16px;">
+                <h3><span class="bi"><span class="en">Dedicated Physical STOP Button</span><span class="zh">独立实体急停按钮</span></span></h3>
+                <p><span class="bi"><span class="en">Direct GPIO interrupt latches all outputs OFF in &lt;50 ms; zero stove/mains AC coupling.</span><span class="zh">硬件中断级瞬间锁存并冻结计时，且绝不直连高压市电或燃气灶。</span></span></p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Industrial Prototype Vision</span>
+          <span class="slide-number">04 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 05: EXPLODED HARDWARE ARCHITECTURE -->
+      <section class="slide" data-title="Hardware · Modular Exploded Architecture">
+        <div class="slide-head">
+          <div class="section">04 · Hardware Architecture / 模块化硬件解构</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Four modular layers built around standard off-the-shelf electronics</span>
+              <span class="zh" lang="zh-CN">四层模块化硬件架构：基于标准开源电子模块的工程集成</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Every industrial subsystem maps 1-to-1 onto verifiable classroom microcontroller, sensor, and actuator interfaces.</span>
+              <span class="zh" lang="zh-CN">工业原型中的每一层结构均与标准 Arduino 控制板、传感器和低压执行器一一对应。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-55-45">
+            <div class="media-frame light-frame">
+              <img src="presentation_assets/proto_exploded_modules.jpg" alt="Exploded Isometric View of Mise AI Hardware">
+              <div class="media-cap">
+                <span>Exploded Assembly: Vision/LED Head · Uno R3 PCB · LCD/Buzzer/STOP Console · 1kg Load-Cell Base</span>
+                <span class="tag-chip">Exploded CAD View</span>
+              </div>
+            </div>
+            <div class="grid" style="grid-template-rows: repeat(4, 1fr); gap: 10px;">
+              <div class="card" style="padding: 12px 16px;">
+                <h3><span class="bi"><span class="en">Layer 1 · Optical Head</span><span class="zh">第一层 · 光学感知与指示头</span></span></h3>
+                <p><span class="bi"><span class="en">Smartphone / USB RGB camera (1080p) + low-voltage visible LED cue + optional MLX90614 IR port.</span><span class="zh">手机或 USB 高清俯拍镜头 + 低压可见光指示灯 + 可选红外测温窗口。</span></span></p>
+              </div>
+              <div class="card accent" style="padding: 12px 16px;">
+                <h3><span class="bi"><span class="en">Layer 2 · ATmega328P Safety Core</span><span class="zh">第二层 · Arduino Uno R3 安全主控</span></span></h3>
+                <p><span class="bi"><span class="en">Runs Contract v1 serial protocol (115200 baud), 750 ms watchdog timer, and non-blocking cue sequencer.</span><span class="zh">运行 115200 波特率串口协议、750 毫秒心跳看门狗与非阻塞声光队列。</span></span></p>
+              </div>
+              <div class="card" style="padding: 12px 16px;">
+                <h3><span class="bi"><span class="en">Layer 3 · Tactile &amp; Acoustic Front Panel</span><span class="zh">第三层 · 人机交互前操控面板</span></span></h3>
+                <p><span class="bi"><span class="en">I2C 1602 backlit LCD (A4/A5), status LED (D5), active-low buzzer (D10), and D2 emergency STOP switch.</span><span class="zh">集成 I2C 1602 背光液晶屏、D5 状态灯、D10 蜂鸣器与 D2 物理急停开关。</span></span></p>
+              </div>
+              <div class="card" style="padding: 12px 16px;">
+                <h3><span class="bi"><span class="en">Layer 4 · 1 kg Strain-Gauge Base</span><span class="zh">第四层 · 1kg 应变片称重底座</span></span></h3>
+                <p><span class="bi"><span class="en">4-wire load cell + 24-bit HX711 DT/SCK adapter with tare, stability median filter, and disconnect guard.</span><span class="zh">四线称重传感器与 HX711 适配器，支持去皮、中值滤波与断线检测。</span></span></p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Modular Hardware Engineering</span>
+          <span class="slide-number">05 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 06: BENCH MVP TO ENCLOSURE EVOLUTION -->
+      <section class="slide" data-title="Evolution · CLB Kit Bench to Enclosure">
+        <div class="slide-head">
+          <div class="section">05 · Kit Reuse &amp; Safety Policy / 套件复用与安全边界</div>
+          <h2>
+            <span class="bi">
+              <span class="en">From Tsinghua CLB IoT Kit breadboard MVP to 3D-printable enclosure</span>
+              <span class="zh" lang="zh-CN">从课程 CLB 面包板实验台架到一体化桌面外壳的平滑演进</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">We reconciled all 50 CLB kit entries, reused verified safe low-voltage modules, and permanently blocked hazardous parts.</span>
+              <span class="zh" lang="zh-CN">完整清点 50 项套件模块，优先复用低压安全器件，并在代码与硬件层面永久禁用高危模块。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-60-40">
+            <div class="media-frame light-frame">
+              <img src="presentation_assets/proto_bench_to_enclosure.jpg" alt="Arduino Breadboard MVP next to Forest-Green Enclosure">
+              <div class="media-cap">
+                <span>Left: Exact CLB Arduino Uno R3 Breadboard Build · Right: Direct Drop-In Desktop Enclosure</span>
+                <span class="tag-chip">1:1 Module Fit</span>
+              </div>
+            </div>
+            <div class="grid" style="grid-template-rows: auto auto 1fr; gap: 12px;">
+              <div class="card accent">
+                <h3><span class="bi"><span class="en">Reused from CLB Kit (RMB 0)</span><span class="zh">直接复用的 CLB 套件模块（¥0 采购）</span></span></h3>
+                <p><span class="bi"><span class="en">Arduino Uno R3 + USB cable, 400-tie breadboard, I2C 16x2 blue LCD, oRobot diffused green LED, MH-FMD active-low buzzer, tactile push button.</span><span class="zh">Arduino Uno R3 主控板、面包板、I2C 1602 蓝屏液晶、oRobot 绿光 LED 模块、低电平触发蜂鸣器与轻触按键。</span></span></p>
+              </div>
+              <div class="card danger">
+                <h3><span class="bi"><span class="en">Permanently Blocked Modules</span><span class="zh">永久禁用的高危套件模块</span></span></h3>
+                <p><span class="bi"><span class="en">#16 650nm Laser (eye hazard), #24 Mains AC Relay, #25 400W Heater MOSFET, #39 MQ Gas Heater, #42 Flame Sensor. Enforced in Python hardware_adapters.py.</span><span class="zh">#16 激光头（视网膜风险）、#24 市电继电器、#25 大功率场效应管、#39 气敏加热模块均在适配器代码中硬性拦截。</span></span></p>
+              </div>
+              <div class="note">
+                <span class="bi">
+                  <span class="en"><strong>2x-Press Local Hardware Reset:</strong> Single press on D2 latches emergency STOP; fast double-press (within 1.5 s) performs local operator reset &amp; re-arm without re-flashing firmware.</span>
+                  <span class="zh"><strong>D2 双击本地硬件复位：</strong>单击 D2 立即触发急停锁存；1.5 秒内快速双击即可在本地完成硬件复位与重新布防。</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Hardware Reuse &amp; Safety Governance</span>
+          <span class="slide-number">06 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 07: REAL HARDWARE BENCH & WIRING -->
+      <section class="slide" data-title="Implementation · Real Kitchen Bench & Pinout">
+        <div class="slide-head">
+          <div class="section">06 · Physical Bench Verification / 真实厨房台架与引脚接线</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Actual assembled hardware on the kitchen counter (COM8 · 115200 baud)</span>
+              <span class="zh" lang="zh-CN">真实厨房台面实装硬件与 Arduino Uno 引脚分配（COM8 实测）</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Verified live with 8 real ingredients for Carrot Egg Fried Rice, bidirectional USB serial telemetry, and paced I2C/GPIO cues.</span>
+              <span class="zh" lang="zh-CN">在真实厨房大理石台面上配合胡萝卜蛋炒饭 8 种食材完成双向串口通信与声光显示联调。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-55-45">
+            <div class="media-frame cover-fit">
+              <img src="presentation_assets/real_8_ingredients_ready.jpg" alt="Real Arduino Uno and 8 Ingredients on Kitchen Counter">
+              <div class="media-cap">
+                <span>Real Bench Photo: Uno R3 + Green LED + Buzzer + I2C LCD ("8/8 Carrots OK! / All Items Ready")</span>
+                <span class="tag-chip">Real Hardware</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="bi"><span class="en">Module</span><span class="zh">硬件模块</span></span></th>
+                    <th><span class="bi"><span class="en">Uno Pin</span><span class="zh">引脚</span></span></th>
+                    <th><span class="bi"><span class="en">Verified Behavior &amp; Safeguard</span><span class="zh">实测功能与电气保护</span></span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Physical STOP / Reset</strong></td>
+                    <td><code>D2 (INT0)</code></td>
+                    <td><span class="bi"><span class="en"><code>INPUT_PULLUP</code>; 1x press latches <code>BTN:STOP</code>; 2x press (&lt;1.6s) local Reset+Arm</span><span class="zh">内置上拉；单击急停锁存，1.6 秒内双击本地复位</span></span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>oRobot Status LED</strong></td>
+                    <td><code>D5</code></td>
+                    <td><span class="bi"><span class="en">Onboard 220 Ohm resistor; Solid=Armed, Pulse=Detected, Blink=STOP Latched</span><span class="zh">板载限流电阻；常亮=布防，脉冲=识别确认，闪烁=急停</span></span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>MH-FMD Piezo Buzzer</strong></td>
+                    <td><code>D10</code></td>
+                    <td><span class="bi"><span class="en">Active-LOW trigger; 1x chirp on scan, 3x alarm on timer expiry &amp; STOP</span><span class="zh">低电平触发；识别单声提示，计时结束与急停三声报警</span></span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>1602A Blue I2C LCD</strong></td>
+                    <td><code>A4 / A5</code></td>
+                    <td><span class="bi"><span class="en"><code>0x27</code> PCF8574 backpack; 60-180 ms serial pacing prevents bus collision</span><span class="zh">SDA/SCL 总线，加入指令间隔节流消除字符乱码</span></span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>HX711 Scale (Ready)</strong></td>
+                    <td><code>D3 / D4</code></td>
+                    <td><span class="bi"><span class="en">Mock-backed 24-bit delta adapter &amp; 7 calibration workflows tested</span><span class="zh">已完成差值适配器与 7 项标定流程单元测试</span></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Verified Pin Allocation &amp; Physical Bench</span>
+          <span class="slide-number">07 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 08: SYSTEM & SOFTWARE ARCHITECTURE -->
+      <section class="slide" data-title="Architecture · 3-Tier Decoupled AIoT Stack">
+        <div class="slide-head">
+          <div class="section">07 · System Architecture / 三层解耦软硬件架构</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Decoupling cloud multimodal intelligence from deterministic local safety</span>
+              <span class="zh" lang="zh-CN">三层解耦架构：多模态云端语义推理与本地确定性安全控制分离</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Slow video decoding or cloud latency never starves the 750 ms heartbeat ticker or delays priority STOP requests.</span>
+              <span class="zh" lang="zh-CN">独立线程隔离确保慢速视频解码或云端波动绝不阻塞 750 毫秒安全心跳与高优先级急停通道。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="arch-flow">
+            <div class="card">
+              <h3><span class="bi"><span class="en">1. Multimodal Edge UI (Phone + Laptop)</span><span class="zh">1. 多端实时交互前端（手机 + 电脑）</span></span></h3>
+              <ul class="bullet-list">
+                <li><span class="en"><strong>AudioWorklet 48k-&gt;16k Resampler:</strong> Off-main-thread low-pass capture + -66 dBFS dither.</span><span class="zh">AudioWorklet 硬件采样率实时降采样至 16kHz PCM16。</span></li>
+                <li><span class="en"><strong>2-Stage Soft-Duck Barge-In:</strong> Ducks at 120 ms speech, flushes at 280 ms (ignores breaths).</span><span class="zh">双阶段智能打断：120ms 压低音量，280ms 瞬时切断旧语音。</span></li>
+                <li><span class="en"><strong>Virtual Spotlight &amp; QR Sync:</strong> Real-time SSE sync across smartphone camera &amp; projector.</span><span class="zh">手机扫码即连，SSE 实时同步虚拟聚光灯、清单与急停状态。</span></li>
+              </ul>
+            </div>
+            <div class="arch-arrow">&harr;</div>
+            <div class="card accent">
+              <h3><span class="bi"><span class="en">2. Authoritative Python Controller (FastAPI)</span><span class="zh">2. 本地权威状态机与桥接中枢</span></span></h3>
+              <ul class="bullet-list">
+                <li><span class="en"><strong>Gemini Live Tool Gatekeeper:</strong> 16 validated tools with <code>SILENT</code> scheduling (zero duplicate speech).</span><span class="zh">16 项受控工具调用，采用 SILENT 调度彻底消除重复播报。</span></li>
+                <li><span class="en"><strong>Worker Thread Isolation:</strong> Dedicated <code>mise-host-ticker</code> (ABOVE_NORMAL priority) isolated from <code>mise-video</code> OpenCV mutex.</span><span class="zh">心跳线程与 OpenCV 视频解码线程物理隔离，互不抢占锁。</span></li>
+                <li><span class="en"><strong>Deterministic Replay:</strong> Redacted JSONL event log reproduces exact SHA-256 state digest.</span><span class="zh">全事件脱敏日志支持确定性回放与 SHA-256 状态哈希校验。</span></li>
+              </ul>
+            </div>
+            <div class="arch-arrow">&harr;</div>
+            <div class="card dark-card">
+              <h3><span class="bi"><span class="en">3. Arduino Uno Safety Node (COM8)</span><span class="zh">3. Arduino 本地硬件执行与联锁节点</span></span></h3>
+              <ul class="bullet-list">
+                <li><span class="en"><strong>Ordered Non-Blocking Serial Queue:</strong> Background TX queue + continuous RX listener for <code>BTN:STOP</code>.</span><span class="zh">后台有序发送队列 + 非阻塞串口监听实体按键事件。</span></li>
+                <li><span class="en"><strong>750 ms Unsigned Watchdog:</strong> Automatically latches outputs OFF if host heartbeat stalls.</span><span class="zh">750 毫秒无符号时钟看门狗，主机断连时自动切断输出。</span></li>
+                <li><span class="en"><strong>Zero AI Reset Privilege:</strong> LLM tools have no endpoint to reset or re-arm a latched fault.</span><span class="zh">AI 模型无权调用任何复位接口，必须人工两步确认。</span></li>
+              </ul>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Three-Tier AIoT Architecture</span>
+          <span class="slide-number">08 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 09: DEMO PART 1 - VOICE MENU & PROACTIVE 8-INGREDIENT VISION -->
+      <section class="slide" data-title="Demo 1 · Proactive 8-Ingredient Spatial Vision">
+        <div class="slide-head">
+          <div class="section">08 · Real-World Demo Part 1 / 实机演示（一）：语音点单与主动视觉清点</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Hands-free menu voice control &amp; proactive 8-ingredient spatial scan</span>
+              <span class="zh" lang="zh-CN">免触控语音点单与 8 种真实备餐食材主动空间识别</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">No pointing or repetitive prompts required: place bowls on the marble counter and Mise AI tracks, spotlights, and updates the Uno LCD.</span>
+              <span class="zh" lang="zh-CN">无需手指或反复追问：将食材依次放上台面，系统自动定位虚拟光圈、同步液晶屏并自动缩减鸡蛋配比。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-60-40">
+            <div class="media-frame">
+              <video controls preload="metadata" poster="presentation_assets/real_8_ingredients_ready.jpg">
+                <source src="presentation_assets/clip_01_proactive_8_ingredients.mp4" type="video/mp4">
+              </video>
+              <div class="media-cap">
+                <span>Clip 1 (00:58) · Real Spoken Menu Command + Proactive 1/8 to 8/8 Detection + Uno Beeps</span>
+                <span class="tag-chip">Play Real Clip</span>
+              </div>
+            </div>
+            <div class="grid" style="grid-template-rows: repeat(3, 1fr); gap: 11px;">
+              <div class="card accent">
+                <h3><span class="bi"><span class="en">Voice Menu -&gt; Non-Blocking Drawer</span><span class="zh">语音呼出侧边菜单抽屉</span></span></h3>
+                <p><span class="bi"><span class="en">Saying <em>"Show me the menu"</em> &amp; <em>"Carrot Egg Fried Rice"</em> updates both the web sidebar and Uno LCD (<code>Carrot &amp; Egg Fri</code>) without covering the camera view.</span><span class="zh">说出“打开菜单”与菜名，右侧非遮挡抽屉与硬件液晶屏同步切换，始终保持俯拍视野清晰。</span></span></p>
+              </div>
+              <div class="card">
+                <h3><span class="bi"><span class="en">All 8 Real Items Auto-Spotlit</span><span class="zh">8 项食材逐一自动聚光确认</span></span></h3>
+                <p><span class="bi"><span class="en">Cooked Rice -&gt; Salt -&gt; 2 Eggs -&gt; Soy Sauce -&gt; Cooking Oil -&gt; Garlic -&gt; Scallions -&gt; Diced Carrots, each confirmed with an emerald ring &amp; piezo chirp.</span><span class="zh">米饭、盐、鸡蛋、酱油、油、蒜末、葱花、胡萝卜丁依次自动落锁，光圈精准跟随。</span></span></p>
+              </div>
+              <div class="card warn">
+                <h3><span class="bi"><span class="en">Proactive Portion Scaling (2 Eggs)</span><span class="zh">食材数量不足自动比例缩放</span></span></h3>
+                <p><span class="bi"><span class="en">Recognizing 2 eggs in the bento tray instead of 3 flags <code>2/3 Scaled (2 Eggs)</code> so rice and seasoning stay balanced.</span><span class="zh">视觉检测到托盘内仅有 2 个鸡蛋，自动标记 2/3 份量缩放建议，防止咸淡失衡。</span></span></p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Real Hardware &amp; Kitchen Video Evidence (1/3)</span>
+          <span class="slide-number">09 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 10: DEMO PART 2 - LIVE HARDWARE TIMERS & D2 EMERGENCY STOP -->
+      <section class="slide" data-title="Demo 2 · Hardware Timers & D2 Safety STOP">
+        <div class="slide-head">
+          <div class="section">09 · Real-World Demo Part 2 / 实机演示（二）：硬件同步计时与物理 D2 急停</div>
+          <h2>
+            <span class="bi">
+              <span class="en">1:1 synchronized LCD countdowns &amp; instant physical D2 emergency latch</span>
+              <span class="zh" lang="zh-CN">液晶屏秒级同步倒计时与实体 D2 急停按钮瞬间锁存</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Pressing physical button D2 mid-stir-fry immediately latches <code>!! STOP PRESSED</code>, blinks the hardware LED, and freezes all timers.</span>
+              <span class="zh" lang="zh-CN">翻炒途中按下实体 D2 按键，液晶屏瞬间切换 <code>!! STOP PRESSED</code>、指示灯高频闪烁并冻结所有计时器。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-60-40">
+            <div class="media-frame">
+              <video controls preload="metadata" poster="presentation_assets/real_d2_stop_pressed.jpg">
+                <source src="presentation_assets/clip_02_live_timer_and_d2_stop.mp4" type="video/mp4">
+              </video>
+              <div class="media-cap">
+                <span>Clip 2 (00:50) · 15s Egg-Beating LCD Countdown + Wok Stir-Fry + Physical D2 STOP Press</span>
+                <span class="tag-chip red">Safety Interlock Proof</span>
+              </div>
+            </div>
+            <div class="grid" style="grid-template-rows: 1.15fr 1fr 1fr; gap: 10px;">
+              <div class="media-frame cover-fit">
+                <img src="presentation_assets/real_d2_stop_pressed.jpg" alt="Hand pressing physical D2 button next to sizzling wok">
+                <div class="media-cap">
+                  <span>Physical D2 Press -&gt; Uno LCD Latches &amp; UI Freezes at 00:06</span>
+                  <span class="tag-chip red">D2 Interrupt</span>
+                </div>
+              </div>
+              <div class="card">
+                <h3><span class="bi"><span class="en">Live Monotonic Hardware Timers</span><span class="zh">本地单调时钟实体倒计时</span></span></h3>
+                <p><span class="bi"><span class="en">Step 1 ticks <code>00:15 -&gt; 00:00</code> with a real 3-beep completion chime while beating eggs; Step 2 tracks carrot stir-fry.</span><span class="zh">打蛋阶段实体屏从 00:15 逐秒倒数至 00:00 并鸣响提示音，断网亦不丢失。</span></span></p>
+              </div>
+              <div class="card danger">
+                <h3><span class="bi"><span class="en">Hard Safety Invariant Enforced</span><span class="zh">严格执行安全不可越权原则</span></span></h3>
+                <p><span class="bi"><span class="en">Voice commands cannot clear STOP. Recovery requires local 2-step UI (<code>Reset -&gt; Re-Arm</code>) or physical D2 double-press.</span><span class="zh">语音绝对无法解除急停，必须通过本地屏幕两步确认或实体按键双击复位。</span></span></p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Real Hardware &amp; Kitchen Video Evidence (2/3)</span>
+          <span class="slide-number">10 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 11: DEMO PART 3 - CLOSED-LOOP COOKING TO DISH COMPLETE -->
+      <section class="slide" data-title="Demo 3 · Closed-Loop Stir-Fry to Dish Complete">
+        <div class="slide-head">
+          <div class="section">10 · Real-World Demo Part 3 / 实机演示（三）：恢复烹饪至菜品完成</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Safe re-arm, multi-ingredient stir-fry, and verified dish completion</span>
+              <span class="zh" lang="zh-CN">安全解锁恢复、多食材闭环翻炒与成品装盘确认</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">After local reset and re-arm, Mise AI guides egg scrambling, rice folding, soy seasoning, and celebrates completion on both UI and LCD.</span>
+              <span class="zh" lang="zh-CN">完成本地解锁后，系统继续引导蛋液翻炒、米饭混合与酱油调味，最终在网页与硬件屏同步宣告完成。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-60-40">
+            <div class="media-frame">
+              <video controls preload="metadata" poster="presentation_assets/real_dish_complete_hero.jpg">
+                <source src="presentation_assets/clip_03_stirfry_to_dish_complete.mp4" type="video/mp4">
+              </video>
+              <div class="media-cap">
+                <span>Clip 3 (00:32) · Safe Re-Arm -&gt; Egg, Rice &amp; Soy Stir-Fry -&gt; Plating -&gt; "Dish Complete!"</span>
+                <span class="tag-chip">Closed-Loop Finish</span>
+              </div>
+            </div>
+            <div class="grid" style="grid-template-rows: 1.25fr 1fr; gap: 12px;">
+              <div class="media-frame cover-fit">
+                <img src="presentation_assets/real_dish_complete_hero.jpg" alt="Finished Carrot Egg Fried Rice next to Arduino Dish Complete LCD">
+                <div class="media-cap">
+                  <span>Finished Carrot Egg Fried Rice + Uno LCD: "Dish Complete! / Enjoy Your Meal"</span>
+                  <span class="tag-chip">Hero Close-Up</span>
+                </div>
+              </div>
+              <div class="card accent">
+                <h3><span class="bi"><span class="en">End-to-End Culinary &amp; IoT Continuity</span><span class="zh">从备菜清点到出锅装盘的完整闭环</span></span></h3>
+                <p><span class="bi"><span class="en">Demonstrates the complete lifecycle on real food and real electronics while keeping stove heating 100% human-operated (zero mains relay risk).</span><span class="zh">以真实食材与真实硬件跑通完整烹饪生命周期，同时保持电磁炉火力完全由人工掌控，杜绝市电控制风险。</span></span></p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Real Hardware &amp; Kitchen Video Evidence (3/3)</span>
+          <span class="slide-number">11 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 12: FULL MASTER DEMO VIDEO (02:24) -->
+      <section class="slide dark" data-title="Master Video · Full 02:24 Synchronized Walkthrough">
+        <div class="slide-head">
+          <div class="section">11 · Complete Integrated Walkthrough / 完整合成主视频（02:24）</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Full end-to-end Mise AI demonstration (UI + Real Kitchen + Arduino + Voiceover)</span>
+              <span class="zh" lang="zh-CN">全流程一体化实机演示：实时界面、虚拟光圈、真实厨房硬件与 AI 语音导引</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Play the complete 2m 24s demo directly inside this slide, or click "Open Web App" in the top bar to test interactive synced playback live.</span>
+              <span class="zh" lang="zh-CN">可直接在幻灯片内播放 2 分 24 秒完整演示，或点击顶部“打开系统”体验支持任意拖拽进度同步的交互网页版。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="media-frame" style="border-color: #46a87d;">
+            <video id="masterDemoVideo" controls preload="metadata" poster="presentation_assets/real_step1_egg_timer.jpg">
+              <source src="presentation_assets/mise_full_demo_composite.mp4" type="video/mp4">
+            </video>
+            <div class="media-cap" style="background: #0b241c;">
+              <span>00:00 Menu Voice -&gt; 00:20 8/8 Proactive Scan -&gt; 01:02 15s Egg Timer -&gt; 01:25 Stir-Fry -&gt; 01:43 D2 Hardware STOP -&gt; 02:14 Dish Complete!</span>
+              <span class="tag-chip">02:24 Master Cut</span>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Full Synchronized Presentation Video</span>
+          <span class="slide-number">12 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 13: SPATIAL TRACKING & DELTA WEIGHING ALGORITHMS -->
+      <section class="slide" data-title="Algorithms · Spatial Vision & Delta Weighing">
+        <div class="slide-head">
+          <div class="section">12 · Sensing &amp; Calibration / 空间视觉定位与差值称重算法</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Dual-mode vision grounding &amp; baseline-to-return delta weighing</span>
+              <span class="zh" lang="zh-CN">双模视觉空间定位与“拿起前-放回后”差值称重核验机制</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Combines Gemini Live semantic food recognition with deterministic OpenCV ArUco container tracking and 7 bench calibration workflows.</span>
+              <span class="zh" lang="zh-CN">结合多模态食材识别与确定性 OpenCV ArUco 容器追踪，并内置 7 项实验室标定工作流。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="grid c2">
+            <div class="card">
+              <h3><span class="bi"><span class="en">Spatial Container Tracking (OpenCV + Spotlight)</span><span class="zh">容器级空间追踪与三帧稳定锁存</span></span></h3>
+              <ul class="bullet-list">
+                <li><span class="en"><strong>Container vs. Content Honesty:</strong> ArUco 4x4 tags (01-06) disambiguate identical white powders (Salt vs. Sugar) after initial operator confirmation.</span><span class="zh">严格区分容器 ID 与内容物，解决盐、糖等外观相似调料的混淆问题。</span></li>
+                <li><span class="en"><strong>3-Frame Lock &amp; Occlusion Blank:</strong> Requires 3 consecutive clean frames (150 ms) before lighting a cue; hand occlusion blanks the cue instead of guessing.</span><span class="zh">连续 3 帧稳定检测才点亮光圈；手部遮挡时立即熄灭提示而非盲目猜测。</span></li>
+                <li><span class="en"><strong>Letterbox-Accurate Rect Mapping:</strong> Virtual Spotlight accounts for aspect ratio letterboxing and front/rear camera mirror transforms.</span><span class="zh">虚拟聚光灯精确映射视频渲染矩形，自适应前后摄像头镜像翻转。</span></li>
+              </ul>
+            </div>
+            <div class="card accent">
+              <h3><span class="bi"><span class="en">Delta Weighing &amp; 7 Calibration Workflows</span><span class="zh">差值称重状态机与 7 项标定流程</span></span></h3>
+              <ul class="bullet-list">
+                <li><span class="en"><strong>Pre-Lift to Return Delta:</strong> Locks stable median baseline (e.g. <code>35.0 g</code>), ignores mid-air noise, and measures returned bowl (<code>31.0 g -&gt; 4.0 g used, take 6.0 g more</code>).</span><span class="zh">锁定拿起前稳定基线（35.0g），过滤悬空抖动，放回后计算精确取用量（如已取 4g，提示再取 6g）。</span></li>
+                <li><span class="en"><strong>Wrong-Bowl Interception:</strong> Lifting Salt during a Garlic step invalidates stale baselines and enters crimson <code>RECOVERY</code> hold.</span><span class="zh">拿错备料碗时自动作废旧基线并进入红色纠错驻留状态。</span></li>
+                <li><span class="en"><strong>7 Ready Bench Calibrations:</strong> Tare, 10g/100g Reference Masses, P2P Stability, Sensor Disconnect, 40mm Marker Alignment, 50-70cm Homography, Duplicate Tag Guard.</span><span class="zh">代码内置去皮、砝码线性度、断线保护、单应性矩阵等 7 项标定测试。</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="note">
+            <span class="bi">
+              <span class="en"><strong>Measured Synthetic Vision Benchmark:</strong> <code>102</code> scenarios · <code>1,440</code> frames · <code>1,056 / 1,056</code> eligible cues locked · <code>0</code> wrong-bowl cues · <code>13 / 13</code> starter OpenCV fixtures passed.</span>
+              <span class="zh"><strong>视觉基准实测（仿真测试集）：</strong>覆盖 102 个干扰场景、1440 帧图像，1056 次有效指引零误指，13 组基础测试帧全部通过。</span>
+            </span>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Spatial Grounding &amp; Metrology</span>
+          <span class="slide-number">13 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 14: MULTI-DEVICE MOBILE & DESKTOP UX -->
+      <section class="slide" data-title="UI/UX · Mobile Glass Co-Pilot & Projector View">
+        <div class="slide-head">
+          <div class="section">13 · Multi-Device Interface / 手机与投影大屏多端协同体验</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Full-bleed mobile camera glass UI paired with bilingual classroom console</span>
+              <span class="zh" lang="zh-CN">手机端全屏毛玻璃相机界面与大屏中英双语控制台实时同步</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Scan the offline SVG QR code on any smartphone over LAN/Hotspot: phone rear camera streams vision while laptop USB drives the Arduino Uno.</span>
+              <span class="zh" lang="zh-CN">手机扫描本地离线生成的 SVG 二维码即可作为俯拍无线机位，笔记本 USB 同步驱动 Arduino 硬件反馈。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-55-45">
+            <div class="media-frame">
+              <img src="presentation_assets/ui_desktop_live.png" alt="Desktop Mise AI Live Co-Pilot Interface">
+              <div class="media-cap">
+                <span>Desktop / Projector Live View (1280x840) · Non-Blocking Menu, Live Checklist &amp; Persistent STOP</span>
+                <span class="tag-chip">Laptop + Projector</span>
+              </div>
+            </div>
+            <div class="split-55-45" style="grid-template-columns: 0.92fr 1.08fr; gap: 14px;">
+              <div class="media-frame">
+                <img src="presentation_assets/ui_mobile_glass.png" alt="Mobile Full-Bleed Camera Glass UI 390x844">
+                <div class="media-cap">
+                  <span>Phone Glass UI (390x844)</span>
+                  <span class="tag-chip">Mobile QR</span>
+                </div>
+              </div>
+              <div class="grid" style="grid-template-rows: repeat(3, 1fr); gap: 10px;">
+                <div class="card accent" style="padding: 12px 14px;">
+                  <h3><span class="bi"><span class="en">Zero-Clutter Phone HUD</span><span class="zh">无遮挡全屏手机取景</span></span></h3>
+                  <p><span class="bi"><span class="en">Single-row floating icon bar + horizontal confirmed-ingredient chip strip keeps 85%+ of the camera view clear.</span><span class="zh">单行悬浮图标栏与横向半透明食材胶囊条，留出 85% 以上纯净取景画面。</span></span></p>
+                </div>
+                <div class="card" style="padding: 12px 14px;">
+                  <h3><span class="bi"><span class="en">EN / 简体中文 State-Safe</span><span class="zh">中英双语无损实时切换</span></span></h3>
+                  <p><span class="bi"><span class="en">Switch languages mid-recipe or mid-fault without losing active timers, scale baselines, or safety latches.</span><span class="zh">烹饪或故障锁存中途切换中英文，计时器与安全状态零丢失。</span></span></p>
+                </div>
+                <div class="card" style="padding: 12px 14px;">
+                  <h3><span class="bi"><span class="en">1-Click Offline Bundle</span><span class="zh">Windows 一键离线启动包</span></span></h3>
+                  <p><span class="bi"><span class="en">16 SHA-256 verified cp312 wheels install and launch offline in folders with spaces.</span><span class="zh">内置 16 个哈希校验离线依赖包，无网环境双击即用。</span></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Responsive Multi-Device UX</span>
+          <span class="slide-number">14 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 15: RELIABILITY ENGINEERING & 60-MIN SOAK TEST -->
+      <section class="slide" data-title="Validation · 237 Tests & 60.5-Minute Soak Test">
+        <div class="slide-head">
+          <div class="section">14 · Reliability &amp; QA Verification / 工程可靠性与 60 分钟长稳压测</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Hardened through adversarial fault injection &amp; 60.49-minute continuous soak</span>
+              <span class="zh" lang="zh-CN">通过对抗性故障注入与 60.49 分钟真实长稳压力测试验证</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">When an early 60-minute soak exposed a heartbeat stall under heavy video I/O, we isolated the workers and proved zero failures over 22,039 requests.</span>
+              <span class="zh" lang="zh-CN">针对早期长稳测试发现的视频解码抢占心跳缺陷，重构双工作线程隔离并完成 22,039 次请求零故障实测。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="grid c4" style="flex: none;">
+            <div class="metric">
+              <strong>237 / 237</strong>
+              <h3><span class="bi"><span class="en">Pytest Suite</span><span class="zh">全量单元与集成测试</span></span></h3>
+              <p><span class="bi"><span class="en">226 Phase 4C+ core + 11 Live Co-Pilot V2 tests</span><span class="zh">覆盖协议、状态机、音频重采样与硬件串口</span></span></p>
+            </div>
+            <div class="metric">
+              <strong>60.49 min</strong>
+              <h3><span class="bi"><span class="en">Wall-Clock Soak</span><span class="zh">真实时钟连续压测</span></span></h3>
+              <p><span class="bi"><span class="en">3,629.3 s continuous run · 785 full cycles · 0 errors</span><span class="zh">750ms 看门狗全程开启，785 轮循环零异常</span></span></p>
+            </div>
+            <div class="metric">
+              <strong>22,039</strong>
+              <h3><span class="bi"><span class="en">HTTP Actions</span><span class="zh">高并发请求零失败</span></span></h3>
+              <p><span class="bi"><span class="en">0 failed statuses · stable handles, threads &amp; RAM</span><span class="zh">无内存泄漏、无孤儿线程、无死锁</span></span></p>
+            </div>
+            <div class="metric">
+              <strong>&lt; 250 ms</strong>
+              <h3><span class="bi"><span class="en">Priority STOP</span><span class="zh">阻塞下急停响应时间</span></span></h3>
+              <p><span class="bi"><span class="en">Verified during deliberate 1.1 s video decode stall</span><span class="zh">在人为注入 1.1 秒解码卡顿下依然瞬时急停</span></span></p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="bi"><span class="en">Verification Gate</span><span class="zh">验证门禁项</span></span></th>
+                  <th><span class="bi"><span class="en">Test Scope &amp; Stress Condition</span><span class="zh">测试范围与压力条件</span></span></th>
+                  <th><span class="bi"><span class="en">Measured Result</span><span class="zh">实测结果</span></span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Video-Heartbeat Isolation</strong></td>
+                  <td>1.1 s synthetic video decode stall + 1.1 s NTFS checkpoint stall with 750 ms watchdog active</td>
+                  <td><strong>PASS</strong> (0 false watchdog trips; real heartbeat drop still latches OFF)</td>
+                </tr>
+                <tr>
+                  <td><strong>AudioWorklet &amp; Multi-Tool Live</strong></td>
+                  <td>48 kHz / 44.1 kHz -&gt; 16 kHz pitch accuracy + multi-tool <code>SILENT</code> scheduling + <code>BTN:STOP</code> mock</td>
+                  <td><strong>PASS</strong> (11/11 V2 tests; single spoken turn; instant D2 latch)</td>
+                </tr>
+                <tr>
+                  <td><strong>Negative Control Fault Audit</strong></td>
+                  <td>8 injected safety/invariant violations (auto-rearm, wrong-bowl bypass, stale epoch mutation)</td>
+                  <td><strong>8 / 8 Caught</strong> (soak validator rejects every safety violation)</td>
+                </tr>
+                <tr>
+                  <td><strong>C++ &amp; AVR Firmware Parity</strong></td>
+                  <td>Host C++ <code>protocol.cpp</code> bit-for-bit parity + <code>avr-g++</code> ATmega328P compile</td>
+                  <td><strong>PASS</strong> (0 errors, 0 warnings; deterministic SHA-256 replay match)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Quantitative QA &amp; Reliability Evidence</span>
+          <span class="slide-number">15 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 16: HONEST MEASURED VS SIMULATED BOUNDARY -->
+      <section class="slide" data-title="Transparency · Measured vs Simulated Scope">
+        <div class="slide-head">
+          <div class="section">15 · Engineering Honesty &amp; Budget / 实测与仿真边界声明及成本清单</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Transparent academic boundary: what is physically proven vs. simulated</span>
+              <span class="zh" lang="zh-CN">严谨的学术诚信边界：实物实测能力与软件仿真模块清晰划分</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">We report exact physical evidence without exaggerating sensor claims, and provide an RMB 76 BOM for full load-cell completion.</span>
+              <span class="zh" lang="zh-CN">如实报告每一项实物验证证据，绝不夸大未采购传感器指标，并附 ¥76 完整称重扩展清单。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-60-40">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><span class="bi"><span class="en">Subsystem</span><span class="zh">子系统</span></span></th>
+                    <th><span class="bi"><span class="en">Final Status</span><span class="zh">完成状态</span></span></th>
+                    <th><span class="bi"><span class="en">Concrete Evidence</span><span class="zh">实证依据</span></span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Arduino Uno + 1602 LCD + LED + Buzzer</strong></td>
+                    <td><span class="tag-chip">PHYSICALLY PROVEN</span></td>
+                    <td>Filmed live on COM8 driving 1/8..8/8 cues, 15s/25s countdowns &amp; chimes</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Physical D2 STOP &amp; 2x-Press Reset</strong></td>
+                    <td><span class="tag-chip">PHYSICALLY PROVEN</span></td>
+                    <td>Filmed live mid-cook latching <code>!! STOP PRESSED</code> + blinking LED</td>
+                  </tr>
+                  <tr>
+                    <td><strong>8-Ingredient Prep &amp; Cooking Flow</strong></td>
+                    <td><span class="tag-chip">PHYSICALLY PROVEN</span></td>
+                    <td>Real Carrot Egg Fried Rice prepared &amp; cooked end-to-end on camera</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Gemini Live + Phone/Laptop Sync</strong></td>
+                    <td><span class="tag-chip">VERIFIED LIVE</span></td>
+                    <td>Real WebSocket tool calls, QR phone pairing, synced web replay</td>
+                  </tr>
+                  <tr>
+                    <td><strong>HX711 1kg Scale &amp; MLX90614 IR</strong></td>
+                    <td><span class="tag-chip amber">SIMULATED + ADAPTER READY</span></td>
+                    <td>Delta state machine, disconnected drivers &amp; 7 calibration tests ready</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stove / Mains AC Switching</strong></td>
+                    <td><span class="tag-chip red">EXCLUDED BY DESIGN</span></td>
+                    <td>Human controls induction cooktop; zero hazardous mains relay</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid" style="grid-template-rows: auto 1fr; gap: 12px;">
+              <div class="card accent">
+                <h3><span class="bi"><span class="en">Actual Expenditure: RMB 0</span><span class="zh">当前实物原型实际花费：¥0</span></span></h3>
+                <p><span class="bi"><span class="en">Achieved by reusing the Tsinghua CLB Arduino IoT Super Kit, laptop, smartphone camera, and real kitchen ingredients.</span><span class="zh">完全通过复用课程 CLB 套件、个人笔记本与手机相机完成。</span></span></p>
+              </div>
+              <div class="card">
+                <h3><span class="bi"><span class="en">Optional Next-Step Hardware BOM (~RMB 76)</span><span class="zh">下一阶段完整称重支架扩展预算（约 ¥76）</span></span></h3>
+                <ul class="bullet-list">
+                  <li><span class="en">1 kg 4-wire Load Cell + HX711 + Acrylic Plates: <strong>~RMB 12</strong></span><span class="zh">1kg 四线称重传感器 + HX711 + 亚克力秤盘套装：约 ¥12</span></li>
+                  <li><span class="en">3 Color-Coded 12x12 Tactile Buttons + Resistors: <strong>~RMB 9</strong></span><span class="zh">三色独立实体急停/复位/布防按键与电阻包：约 ¥9</span></li>
+                  <li><span class="en">Rigid Metal C-Clamp Overhead Phone Arm: <strong>~RMB 35</strong></span><span class="zh">桌面金属悬臂俯拍手机支架（C型夹）：约 ¥35</span></li>
+                  <li><span class="en">Shipping &amp; Contingency Reserve: <strong>~RMB 20</strong></span><span class="zh">运费与备用金：约 ¥20</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Honest Engineering Accounting</span>
+          <span class="slide-number">16 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 17: FUTURE ROADMAP (MISE AI V2.0) -->
+      <section class="slide" data-title="Roadmap · Under-Cabinet Spatial AR v2.0">
+        <div class="slide-head">
+          <div class="section">16 · Future Roadmap / 未来演进路线（Mise AI v2.0）</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Next evolution: under-cabinet spatial projection &amp; multi-dish orchestration</span>
+              <span class="zh" lang="zh-CN">下一代演进：橱柜底置空间投影光环与多菜品并行调度</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">Moving from a clamp-on bench unit to an invisible under-cabinet kitchen bar with projected optical rings and a wireless STOP puck.</span>
+              <span class="zh" lang="zh-CN">从桌面夹具形态升级为隐藏式橱柜底置感知条，直接在台面投射光学指引环并配备无线急停旋钮。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-60-40">
+            <div class="media-frame cover-fit">
+              <img src="presentation_assets/proto_future_spatial_ar.jpg" alt="Mise AI v2.0 Under-Cabinet Spatial AR Concept">
+              <div class="media-cap">
+                <span>Mise AI v2.0 Concept · Under-Cabinet Sensor Bar + Countertop Projected Optical Rings + Wireless STOP Puck</span>
+                <span class="tag-chip">Future Vision</span>
+              </div>
+            </div>
+            <div class="grid" style="grid-template-rows: repeat(3, 1fr); gap: 11px;">
+              <div class="card accent">
+                <h3><span class="bi"><span class="en">1. Countertop Optical AR Rings</span><span class="zh">1. 台面直接光学增强投影</span></span></h3>
+                <p><span class="bi"><span class="en">Projects target bowl rings, gram progress arcs, and countdowns straight onto matte stone countertops without screens.</span><span class="zh">直接在台面上投射目标碗光环与克数进度弧，彻底告别屏幕视线转移。</span></span></p>
+              </div>
+              <div class="card">
+                <h3><span class="bi"><span class="en">2. Multi-Dish Dependency Graph</span><span class="zh">2. 多菜品并行关键路径调度</span></span></h3>
+                <p><span class="bi"><span class="en">Coordinates soup simmering, rice steaming, and stir-fry prep across 3-4 parallel monotonic task timers.</span><span class="zh">统筹煲汤、蒸饭与爆炒的并行计时与先后依赖，让新手从容备齐一桌菜。</span></span></p>
+              </div>
+              <div class="card">
+                <h3><span class="bi"><span class="en">3. Culinary Skill Transfer &amp; Memory</span><span class="zh">3. 家庭食谱数字化传承</span></span></h3>
+                <p><span class="bi"><span class="en">Records experienced cooks' real gram deltas and timing rhythms to turn family dishes into reproducible guided sessions.</span><span class="zh">记录长辈烹饪时的真实调料克数与火候节奏，转化为可复现的交互式食谱。</span></span></p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Future Research &amp; Product Roadmap</span>
+          <span class="slide-number">17 / 18</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 18: CONCLUSION & Q&A -->
+      <section class="slide dark" data-title="Conclusion · Summary & Team Q&A">
+        <div class="slide-head">
+          <div class="section">17 · Conclusion &amp; Defense / 总结与答辩致谢</div>
+          <h2>
+            <span class="bi">
+              <span class="en">Making the kitchen responsive, verifiable, and fail-safe</span>
+              <span class="zh" lang="zh-CN">让智能厨房兼具空间感知、证据核验与硬件级安全可靠</span>
+            </span>
+          </h2>
+          <p>
+            <span class="bi">
+              <span class="en">A complete AIoT engineering prototype uniting multimodal Gemini Live, real Arduino hardware feedback, and rigorous software reliability.</span>
+              <span class="zh" lang="zh-CN">融合多模态大模型交互、真实 Arduino 硬件闭环与工业级软件长稳验证的完整 AIoT 期末作品。</span>
+            </span>
+          </p>
+        </div>
+        <main>
+          <div class="split-55-45">
+            <div class="grid" style="grid-template-rows: repeat(3, 1fr); gap: 12px;">
+              <div class="card dark-card">
+                <h3><span class="bi"><span class="en">Spatial &amp; Multimodal Co-Pilot</span><span class="zh">多模态空间引导交互</span></span></h3>
+                <p><span class="bi"><span class="en">Hands-free voice menu, proactive 8-ingredient recognition, portion adaptation, and Virtual/LED Spotlight cues across laptop &amp; phone.</span><span class="zh">免触控语音点单、8 种真实食材主动清点、份量自适应与手机/电脑多端聚光灯协同。</span></span></p>
+              </div>
+              <div class="card dark-card">
+                <h3><span class="bi"><span class="en">Hardware-Grounded Safety Loop</span><span class="zh">硬件落地的独立安全回路</span></span></h3>
+                <p><span class="bi"><span class="en">Real Arduino Uno R3 driving 16x2 I2C LCD timers, LED, buzzer, 750 ms watchdog, and physical D2 STOP with zero AI reset privilege.</span><span class="zh">实体 Arduino 驱动液晶倒计时与声光提示，750ms 看门狗与 D2 物理急停严守安全底线。</span></span></p>
+              </div>
+              <div class="card dark-card">
+                <h3><span class="bi"><span class="en">Verified Software Freeze</span><span class="zh">高标准工程测试冻结</span></span></h3>
+                <p><span class="bi"><span class="en">237/237 automated tests, 60.49-minute continuous soak test (22,039 requests, 0 failures), SHA-256 replay, and 1-click offline package.</span><span class="zh">237 项自动化测试全通过，60.49 分钟长稳压测零失败，支持一键离线部署演示。</span></span></p>
+              </div>
+            </div>
+            <div class="media-frame cover-fit" style="border-color: #46a87d;">
+              <img src="presentation_assets/real_dish_complete_hero.jpg" alt="Finished Carrot Egg Fried Rice and Arduino Dish Complete">
+              <div class="media-cap" style="background: #0d281f;">
+                <span>Team: ChiChi · Bryan · Citra (Tsinghua SIGS AIID) · Thank You &amp; Q&amp;A!</span>
+                <span class="tag-chip">Thank You / 谢谢</span>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer>
+          <span>MISE AI · Tsinghua SIGS AIID · ChiChi · Bryan · Citra</span>
+          <span class="slide-number">18 / 18</span>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="nav">
+    <button id="prevBtn">&larr; Prev</button>
+    <div class="progress"><i id="progBar" style="width: 5.5%"></i></div>
+    <span class="count" id="slideCount">1 / 18</span>
+    <button id="nextBtn">Next &rarr;</button>
+  </div>
+
+  <div class="overview" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide Directory">
+    <header>
+      <h2>Slide Directory / 幻灯片目录 (18 Slides)</h2>
+      <button id="closeOverviewBtn">Close / 关闭 (Esc)</button>
+    </header>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const stage = document.getElementById("stage");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const progBar = document.getElementById("progBar");
+    const slideCount = document.getElementById("slideCount");
+    const overviewModal = document.getElementById("overviewModal");
+    const overviewGrid = document.getElementById("overviewGrid");
+    let currentIdx = 0;
+
+    function fitStage() {
+      if (window.innerWidth <= 820) {
+        stage.style.transform = "none";
+        return;
+      }
+      const vw = window.innerWidth - 24;
+      const vh = window.innerHeight - 124;
+      const scale = Math.min(vw / 1440, vh / 810);
+      stage.style.transform = `scale(${Math.max(0.3, scale)})`;
+    }
+
+    function pauseAllVideosExcept(activeSlide) {
+      document.querySelectorAll("video").forEach((v) => {
+        if (!activeSlide || !activeSlide.contains(v)) {
+          try { v.pause(); } catch (_e) {}
+        }
+      });
+    }
+
+    function goToSlide(idx) {
+      const next = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === next));
+      currentIdx = next;
+      pauseAllVideosExcept(slides[currentIdx]);
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === slides.length - 1;
+      slideCount.textContent = `${currentIdx + 1} / ${slides.length}`;
+      progBar.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+      Array.from(overviewGrid.children).forEach((btn, i) => btn.classList.toggle("active", i === currentIdx));
+      try { history.replaceState(null, "", `#slide-${currentIdx + 1}`); } catch (_e) {}
+    }
+
+    slides.forEach((s, i) => {
+      const btn = document.createElement("button");
+      const title = s.dataset.title || `Slide ${i + 1}`;
+      const parts = title.split("·");
+      btn.innerHTML = `<span class="overview-num">${String(i + 1).padStart(2, "0")}</span><div><strong>${(parts[0] || "").trim()}</strong><small>${(parts.slice(1).join("·") || "").trim()}</small></div>`;
+      btn.onclick = () => {
+        overviewModal.classList.remove("open");
+        goToSlide(i);
+      };
+      overviewGrid.appendChild(btn);
+    });
+
+    prevBtn.onclick = () => goToSlide(currentIdx - 1);
+    nextBtn.onclick = () => goToSlide(currentIdx + 1);
+    document.getElementById("jumpDemoBtn").onclick = () => goToSlide(11);
+    document.getElementById("overviewBtn").onclick = () => overviewModal.classList.toggle("open");
+    document.getElementById("closeOverviewBtn").onclick = () => overviewModal.classList.remove("open");
+    document.getElementById("printBtn").onclick = () => window.print();
+    document.getElementById("fullscreenBtn").onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("selected", b === btn));
+        document.body.classList.remove("lang-en", "lang-zh");
+        if (btn.dataset.lang === "en") document.body.classList.add("lang-en");
+        if (btn.dataset.lang === "zh") document.body.classList.add("lang-zh");
+      };
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT", "TEXTAREA", "VIDEO"].includes(e.target.tagName)) return;
+      if (e.key === "Escape") {
+        overviewModal.classList.remove("open");
+        return;
+      }
+      if (overviewModal.classList.contains("open")) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        goToSlide(currentIdx + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        goToSlide(currentIdx - 1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        goToSlide(slides.length - 1);
+      } else if (e.key === "o" || e.key === "O") {
+        overviewModal.classList.toggle("open");
+      } else if (e.key === "f" || e.key === "F") {
+        document.getElementById("fullscreenBtn").click();
+      }
+    });
+
+    window.addEventListener("resize", fitStage);
+    fitStage();
+    const hashMatch = (location.hash || "").match(/slide-(\d+)/);
+    goToSlide(hashMatch ? Math.max(0, parseInt(hashMatch[1], 10) - 1) : 0);
+  </script>
+</body>
+</html>

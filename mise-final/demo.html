@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mise AI - Interactive Synced Hardware Demo</title>
+  <style>
+    :root {
+      --bg: #0b110f;
+      --panel: #131c19;
+      --panel-2: #192521;
+      --border: #253630;
+      --text: #edf5f1;
+      --muted: #8ea59b;
+      --accent: #34d399;
+      --accent-dark: #059669;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --danger-bg: rgba(127, 29, 29, 0.92);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    header.safety-latched {
+      background: #450a0a;
+      border-bottom-color: var(--danger);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #475569; flex-shrink: 0; }
+    .dot.live { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .dot.stopped { background: var(--danger); box-shadow: 0 0 12px var(--danger); animation: pulseRed 1s infinite; }
+    @keyframes pulseRed { 0%,100%{opacity:1} 50%{opacity:0.45} }
+    .brand h1 { font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .brand span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; display: block; }
+    header.safety-latched .brand span { color: #fecaca; font-weight: 700; }
+
+    .controls { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #052e1e; }
+    .btn-live-active { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--accent); }
+    .btn-secondary { background: #1e2d28; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; font-weight: 800; }
+    .btn-warn { background: var(--warn); color: #1f1300; font-weight: 700; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
+    .hidden { display: none !important; }
+
+    .mic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #17231f;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .mic-pill.active { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.45); }
+    .mic-pill.speaking { color: #fef08a; border-color: var(--warn); background: rgba(245, 158, 11, 0.16); }
+    .mic-dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
+    .mic-pill.active .mic-dot { background: var(--accent); }
+    .mic-pill.speaking .mic-dot { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+
+    .uno-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #17231f;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .uno-pill.connected {
+      color: #93c5fd;
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(14, 116, 144, 0.18);
+    }
+    .uno-dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
+    .uno-pill.connected .uno-dot { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+
+    /* Safety Recovery Banner (2-step local reset -> re-arm) */
+    .safety-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--danger-bg);
+      border-bottom: 1px solid #f87171;
+      color: #fff;
+      flex-wrap: wrap;
+    }
+    .safety-banner.visible { display: flex; }
+    .safety-banner-text { font-size: 13px; line-height: 1.35; }
+    .safety-banner-text strong { color: #fef08a; }
+    .safety-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+      min-height: 0;
+    }
+    .video-stage {
+      position: relative;
+      background: #040706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 220px;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+    video.mirrored { transform: scaleX(-1); }
+
+    /* Safe Virtual Spotlight Ring positioned against exact video content rect */
+    .spotlight-ring {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18), 0 0 26px rgba(52, 211, 153, 0.8);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
+      transition: left 0.22s ease, top 0.22s ease;
+      z-index: 6;
+    }
+    .spotlight-ring.danger {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.25), 0 0 30px rgba(239, 68, 68, 0.92);
+    }
+    .spotlight-ring.danger .spotlight-label {
+      background: rgba(127, 29, 29, 0.95);
+      border-color: var(--danger);
+      color: #fee2e2;
+    }
+    .spotlight-label {
+      position: absolute;
+      bottom: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(5, 46, 30, 0.94);
+      border: 1px solid var(--accent);
+      color: #d1fae5;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Step & Completion Overlay (top-left compact card, never hides center ROI) */
+    .step-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      max-width: min(440px, calc(100% - 24px));
+      background: rgba(11, 17, 15, 0.90);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      border-radius: 12px;
+      padding: 11px 14px;
+      backdrop-filter: blur(8px);
+      display: none;
+      z-index: 8;
+    }
+    .step-overlay.visible { display: block; }
+    .step-overlay.completed {
+      border-color: #34d399;
+      background: rgba(6, 52, 36, 0.94);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .step-kicker { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+    .step-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .step-desc { font-size: 12.5px; color: #d5e5de; line-height: 1.4; }
+
+    /* Step Timer Bar */
+    .timer-row {
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .timer-row.visible { display: flex; }
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid var(--warn);
+      color: #fde68a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .timer-badge.stopped {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+    .timer-badge.expired {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: var(--accent);
+      color: #a7f3d0;
+    }
+
+    .hud-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .badge {
+      background: rgba(11, 17, 15, 0.82);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #cfe4db;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Right Panel: Checklist + Menu Drawer + Transcript */
+    .sidebar {
+      position: relative;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .checklist-box {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #101916;
+      max-height: 44%;
+      overflow-y: auto;
+    }
+    .checklist-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .checklist-hdr h2 {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+    .portion-tag {
+      font-size: 11px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .ing-list { display: flex; flex-direction: column; gap: 5px; }
+    .ing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #16221e;
+      border: 1px solid #22332d;
+    }
+    .ing-row.found { border-color: #10b981; background: rgba(16, 185, 129, 0.12); }
+    .ing-row.missing { border-color: #ef4444; background: rgba(239, 68, 68, 0.12); }
+    .ing-row.substituted { border-color: #f59e0b; background: rgba(245, 158, 11, 0.13); }
+    .ing-row.extra { border-color: #38bdf8; background: rgba(56, 189, 248, 0.10); }
+    .ing-pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #263832; color: #d5e5de; white-space: nowrap; }
+    .ing-row.found .ing-pill { background: #059669; color: #fff; }
+    .ing-row.missing .ing-pill { background: #b91c1c; color: #fff; }
+    .ing-row.substituted .ing-pill { background: #d97706; color: #fff; }
+    .ing-row.extra .ing-pill { background: #0284c7; color: #fff; }
+    .ing-note { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* Non-blocking Menu Drawer inside Sidebar (never blocks camera ROI!) */
+    .menu-drawer {
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 22, 19, 0.98);
+      z-index: 15;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      border-left: 2px solid var(--accent);
+    }
+    .menu-drawer.visible { display: flex; }
+    .menu-drawer-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-drawer-hdr h3 { font-size: 14px; color: var(--accent); }
+    .menu-card {
+      background: #172420;
+      border: 1px solid #2b423a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .menu-card:hover { border-color: var(--accent); background: #1d2f29; }
+    .menu-card h4 { font-size: 13.5px; color: #fff; margin-bottom: 3px; }
+    .menu-card p { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .msg {
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12.8px;
+      line-height: 1.42;
+      max-width: 96%;
+      word-break: break-word;
+    }
+    .msg.ai { background: #152b23; border: 1px solid #23473a; align-self: flex-start; }
+    .msg.user { background: #1c2432; border: 1px solid #2e3d56; align-self: flex-end; }
+    .msg.sys { background: #191f1d; border: 1px dashed #2e3f38; color: var(--muted); font-size: 11.5px; align-self: center; text-align: center; }
+    .msg .tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--accent); margin-bottom: 3px; display: block; }
+    .msg.user .tag { color: #93c5fd; }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: #0f1714;
+    }
+    .composer input {
+      flex: 1;
+      background: #17231f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .composer input:focus { border-color: var(--accent); }
+
+    /* Phone QR Pairing Modal */
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 6, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .qr-modal.visible { display: flex; }
+    .qr-card {
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      max-width: 390px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .qr-card h3 { font-size: 16px; color: var(--accent); }
+    .qr-card p { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .qr-svg-wrap {
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-url-box {
+      width: 100%;
+      background: #0d1512;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #a7f3d0;
+      word-break: break-all;
+    }
+
+    .icon-svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .btn-icon-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mobile-label { display: none; }
+    .desktop-label { display: inline; }
+    .ing-count-badge {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.24);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      border-radius: 999px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 880px) {
+      .desktop-label { display: none !important; }
+      .mobile-label { display: inline !important; }
+      body {
+        background: #000;
+        position: relative;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      /* Full-bleed edge-to-edge camera background */
+      main {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 100dvh;
+      }
+      .video-stage {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        min-height: 0;
+        z-index: 1;
+        background: #000;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      body.filmed-demo-mode video {
+        object-fit: contain !important;
+      }
+
+      /* Ultra-slim floating icon-driven top bar */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        padding: calc(8px + env(safe-area-inset-top)) 10px 10px;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 65%, rgba(0, 0, 0, 0) 100%);
+        border-bottom: none;
+        gap: 6px;
+        flex-wrap: nowrap;
+        align-items: center;
+      }
+      header.safety-latched {
+        background: linear-gradient(180deg, rgba(127, 29, 29, 0.88) 0%, rgba(69, 10, 10, 0.35) 100%);
+      }
+      .brand {
+        flex: 0 0 auto;
+        min-width: 0;
+        gap: 0;
+      }
+      .brand > div { display: none; }
+      .dot { width: 9px; height: 9px; }
+
+      .controls {
+        flex: 1 1 auto;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        align-items: center;
+        padding: 1px 0;
+      }
+      .controls::-webkit-scrollbar { display: none; }
+      #startBtn { order: 1; }
+      #disconnectBtn { order: 2; }
+      #stopBtn { order: 3; }
+      #unoPill { order: 4; }
+      #micPill { order: 5; }
+      #scanCardsBtn { order: 6; }
+      #flipCamBtn { order: 7; }
+      #menuBtn { order: 8; }
+      #newSessionBtn { order: 9; }
+      #phoneQrBtn { display: none; }
+
+      .controls button, .mic-pill, .uno-pill {
+        flex-shrink: 0;
+        padding: 6px 9px;
+        font-size: 11px;
+        border-radius: 999px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .controls .btn-secondary {
+        background: rgba(15, 23, 20, 0.68);
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+      .controls .mic-pill {
+        background: rgba(15, 23, 20, 0.68);
+        border-color: rgba(255, 255, 255, 0.16);
+        padding: 6px 8px;
+      }
+      .controls .uno-pill {
+        background: rgba(14, 116, 144, 0.34);
+        border-color: rgba(56, 189, 248, 0.45);
+      }
+      .controls .btn-danger {
+        padding: 6px 10px;
+        letter-spacing: 0.4px;
+        box-shadow: 0 2px 10px rgba(239, 68, 68, 0.45);
+      }
+      .controls .btn-primary {
+        padding: 6px 11px;
+        box-shadow: 0 2px 10px rgba(52, 211, 153, 0.35);
+      }
+
+      /* Slim single-row floating Safety Stop strip (never blocks camera) */
+      .safety-banner {
+        position: fixed;
+        top: calc(48px + env(safe-area-inset-top));
+        left: 10px;
+        right: 10px;
+        z-index: 22;
+        border-radius: 12px;
+        padding: 6px 10px;
+        gap: 8px;
+        background: rgba(127, 29, 29, 0.86);
+        border: 1px solid rgba(248, 113, 113, 0.75);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-wrap: nowrap;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      }
+      .safety-banner-text {
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .safety-banner-text span { display: none; }
+      .safety-banner-actions {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        gap: 5px;
+      }
+      .safety-banner-actions button {
+        padding: 5px 9px;
+        font-size: 10.5px;
+        border-radius: 999px;
+      }
+
+      /* Step card sits cleanly under header/toast */
+      .step-overlay {
+        top: calc(52px + env(safe-area-inset-top));
+        left: 10px;
+        right: 10px;
+        max-width: none;
+        padding: 8px 11px;
+        border-radius: 12px;
+        background: rgba(11, 17, 15, 0.68);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .step-title { font-size: 13px; }
+      .step-desc { font-size: 11.5px; }
+
+      /* Hide redundant bottom camera HUD badges on mobile */
+      .hud-bottom { display: none !important; }
+
+      /* Translucent floating glass bottom dock over camera */
+      .sidebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 15;
+        border: none;
+        background: linear-gradient(0deg, rgba(4, 7, 6, 0.90) 0%, rgba(4, 7, 6, 0.60) 58%, rgba(4, 7, 6, 0) 100%);
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      /* Scrollable horizontal confirmed-ingredient chip strip */
+      .checklist-box {
+        pointer-events: auto;
+        background: transparent;
+        border: none;
+        padding: 4px 10px 6px;
+        max-height: none;
+        overflow: visible;
+      }
+      .checklist-box.is-empty {
+        display: none;
+      }
+      .checklist-hdr {
+        margin-bottom: 4px;
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      .checklist-hdr h2 {
+        font-size: 10.5px;
+        letter-spacing: 0.6px;
+        color: #d1fae5;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+      }
+      .ing-count-badge.visible {
+        display: inline-block;
+      }
+      .ing-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+      .ing-list::-webkit-scrollbar { display: none; }
+      .ing-row {
+        flex: 0 0 auto;
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        gap: 6px;
+        background: rgba(15, 23, 20, 0.66);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .ing-row.found {
+        background: rgba(6, 78, 59, 0.78);
+        border-color: rgba(52, 211, 153, 0.85);
+      }
+      .ing-row.substituted {
+        background: rgba(120, 53, 15, 0.78);
+        border-color: rgba(245, 158, 11, 0.85);
+      }
+      .ing-row.extra {
+        background: rgba(12, 74, 110, 0.78);
+        border-color: rgba(56, 189, 248, 0.85);
+      }
+      .ing-row.missing {
+        background: rgba(127, 29, 29, 0.75);
+        border-color: rgba(248, 113, 113, 0.8);
+      }
+      .ing-note { display: none; }
+      .ing-pill {
+        font-size: 9.5px;
+        padding: 1px 5px;
+      }
+
+      /* Floating scrollable chat bubbles (zero empty gap when idle) */
+      .feed {
+        pointer-events: auto;
+        flex: 0 1 auto;
+        max-height: 22dvh;
+        overflow-y: auto;
+        padding: 2px 10px 4px;
+        gap: 5px;
+        scrollbar-width: none;
+      }
+      .feed::-webkit-scrollbar { display: none; }
+      .feed .msg.sys.idle-placeholder { display: none; }
+      .msg {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .msg.ai {
+        background: rgba(16, 44, 34, 0.74);
+        border-color: rgba(52, 211, 153, 0.36);
+      }
+      .msg.user {
+        background: rgba(24, 34, 52, 0.74);
+        border-color: rgba(147, 197, 253, 0.32);
+      }
+      .msg.sys {
+        background: rgba(15, 23, 20, 0.65);
+        border-color: rgba(255, 255, 255, 0.14);
+        font-size: 11px;
+      }
+
+      /* Bottom-sheet frosted Menu drawer */
+      .menu-drawer {
+        position: fixed;
+        inset: auto 0 0 0;
+        max-height: 62dvh;
+        border-left: none;
+        border-top: 2px solid var(--accent);
+        border-radius: 18px 18px 0 0;
+        z-index: 30;
+        background: rgba(12, 20, 17, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        pointer-events: auto;
+        padding-bottom: calc(18px + env(safe-area-inset-bottom));
+      }
+
+      /* Compact rounded floating composer bar */
+      .composer {
+        pointer-events: auto;
+        background: transparent;
+        border-top: none;
+        padding: 6px 10px calc(10px + env(safe-area-inset-bottom));
+        gap: 6px;
+        align-items: center;
+      }
+      .composer input {
+        font-size: 13.5px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: rgba(17, 26, 23, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .composer button[type="submit"] {
+        border-radius: 999px;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent);
+        color: #052e1e;
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="topHeader">
+    <div class="brand">
+      <div id="liveDot" class="dot"></div>
+      <div>
+        <h1>Mise AI Live Co-Pilot</h1>
+        <span id="statusText">Ready. Tap Start Camera + Gemini Live.</span>
+      </div>
+    </div>
+    <div class="controls">
+      <span id="micPill" class="mic-pill" title="Always-on hands-free AudioWorklet voice with soft-duck barge-in">
+        <span class="mic-dot"></span>
+        <span id="micPillText" class="desktop-label">Mic: Hands-Free</span>
+        <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </span>
+      <button id="unoPill" class="uno-pill" title="Click to test Arduino Uno LCD + LED + Buzzer (synced from laptop USB)">
+        <span class="uno-dot"></span>
+        <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+        <span id="unoPillText" class="desktop-label">Uno: Checking</span>
+        <span id="unoPillShort" class="mobile-label">Uno</span>
+      </button>
+      <button id="flipCamBtn" class="btn-secondary hidden" title="Switch front or rear camera">
+        <span class="btn-icon-label">
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span class="desktop-label">Flip Cam</span>
+        </span>
+      </button>
+      <button id="scanCardsBtn" class="btn-secondary hidden" title="Scan ingredient cards on camera right now">
+        <span class="btn-icon-label">
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+          <span class="desktop-label">Scan Cards</span>
+        </span>
+      </button>
+      <button id="menuBtn" class="btn-secondary" title="Open non-blocking recipe menu drawer">
+        <span class="btn-icon-label">
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <span class="desktop-label">Menu</span>
+        </span>
+      </button>
+      <button id="newSessionBtn" class="btn-secondary" title="Clear recipe, seen ingredients, steps, and chat">
+        <span class="btn-icon-label">
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="desktop-label">New Session</span>
+        </span>
+      </button>
+      <button id="phoneQrBtn" class="btn-secondary" title="Return to 18-Slide Presentation Deck">&larr; Slides</button>
+      <button id="filmedDemoBtn" class="btn-secondary" title="Play recorded kitchen + Arduino hardware demo synced with live UI">
+        <span class="btn-icon-label">
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span class="desktop-label">Filmed Demo</span>
+          <span class="mobile-label">Demo</span>
+        </span>
+      </button>
+      <button id="startBtn" class="btn-primary" title="Start Camera + Gemini Live">
+        <span class="btn-icon-label">
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4V7c0-.55-.45-1-1-1z"/></svg>
+          <span class="desktop-label">Start Camera + Gemini Live</span>
+          <span class="mobile-label">Live</span>
+        </span>
+      </button>
+      <button id="disconnectBtn" class="btn-secondary hidden" title="Disconnect">
+        <span class="btn-icon-label">
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span class="desktop-label">Disconnect</span>
+          <span class="mobile-label">End</span>
+        </span>
+      </button>
+      <button id="stopBtn" class="btn-danger" title="Emergency STOP">
+        <span class="btn-icon-label">
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          <span>STOP</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <div id="safetyBanner" class="safety-banner" role="alert">
+    <div class="safety-banner-text">
+      <strong>SAFETY STOP LATCHED</strong>
+      <span id="safetyReasonText">All outputs inhibited and timers frozen. Voice cannot reset safety.</span>
+    </div>
+    <div class="safety-banner-actions">
+      <button id="localResetBtn" class="btn-warn"><span class="desktop-label">1. Local Reset</span><span class="mobile-label">Reset</span></button>
+      <button id="localArmBtn" class="btn-primary" disabled><span class="desktop-label">2. Re-Arm Outputs</span><span class="mobile-label">Re-Arm</span></button>
+    </div>
+  </div>
+
+  <main>
+    <section class="video-stage" id="videoStage">
+      <video id="camVideo" class="mirrored" autoplay playsinline muted></video>
+      <canvas id="captureCanvas" style="display:none;"></canvas>
+      <canvas id="motionCanvas" width="160" height="90" style="display:none;"></canvas>
+
+      <div id="spotlightRing" class="spotlight-ring">
+        <div id="spotlightLabel" class="spotlight-label">Ingredient</div>
+      </div>
+
+      <div id="stepOverlay" class="step-overlay">
+        <div class="step-top">
+          <div id="stepKicker" class="step-kicker">Step 1 of 4</div>
+          <button id="nextStepBtn" class="btn-secondary btn-sm">Next Step</button>
+        </div>
+        <div id="stepTitle" class="step-title">Prepare Ingredients</div>
+        <div id="stepDesc" class="step-desc">Hold up your ingredients or tell Mise AI what you want to cook.</div>
+        <div id="timerRow" class="timer-row">
+          <div id="timerBadge" class="timer-badge">Timer: 00:00</div>
+          <button id="timerPauseBtn" class="btn-secondary btn-sm">Pause</button>
+          <button id="timerExtendBtn" class="btn-secondary btn-sm">+30s</button>
+          <button id="timerDoneBtn" class="btn-secondary btn-sm">Done</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="badge" id="mediaHud">Camera: Off | Gemini Live: Idle</div>
+        <div class="badge" id="hintHud">Say: "Here are my ingredients" or "Show me the menu"</div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="checklistBox" class="checklist-box is-empty">
+        <div class="checklist-hdr">
+          <h2 id="recipeHeading">Ingredients Checklist</h2>
+          <span id="ingCountBadge" class="ing-count-badge">0/0</span>
+          <span id="portionTag" class="portion-tag hidden"></span>
+        </div>
+        <div id="ingList" class="ing-list">
+          <div class="ing-row">
+            <span>Hold up ingredient cards or say a dish name</span>
+            <span class="ing-pill">Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Non-blocking Recipe Menu Drawer (stays inside right sidebar, never covers camera!) -->
+      <div id="menuDrawer" class="menu-drawer">
+        <div class="menu-drawer-hdr">
+          <h3>Today's Menu</h3>
+          <button id="closeMenuBtn" class="btn-secondary btn-sm">Close</button>
+        </div>
+        <div id="menuCards"></div>
+      </div>
+
+      <div class="feed" id="chatFeed">
+        <div class="msg sys idle-placeholder">Tap "Start Camera + Gemini Live". Speak naturally anytime, or pair your phone via Phone QR.</div>
+      </div>
+
+      <form class="composer" id="textForm">
+        <input id="textInput" type="text" placeholder="Ask or speak hands-free..." autocomplete="off" />
+        <button type="submit" class="btn-secondary" aria-label="Send">
+          <span class="desktop-label">Send</span>
+          <svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </form>
+    </aside>
+  </main>
+
+  <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-label="Pair Smartphone">
+    <div class="qr-card">
+      <h3>Open on Smartphone</h3>
+      <p>Scan this QR code on your phone (same Wi-Fi, Hotspot, or WireGuard). Camera, checklist, steps, and STOP sync automatically with this laptop.</p>
+      <div id="qrSvgWrap" class="qr-svg-wrap">Loading QR...</div>
+      <div id="qrUrlBox" class="qr-url-box">...</div>
+      <div style="display:flex;gap:8px;width:100%;justify-content:center;">
+        <button id="copyQrUrlBtn" class="btn-primary">Copy Link</button>
+        <button id="closeQrBtn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // Core session & sync state
+    let csrfToken = "";
+    let activeSessionId = "s01";
+    let sseSource = null;
+    let latestState = null;
+
+    // Live WebSocket & media state
+    let ws = null;
+    let connected = false;
+    let camStream = null;
+    let micStream = null;
+    let capCtx = null;
+    let capNode = null;
+    let playCtx = null;
+    let playNode = null;
+    let fallbackPlayNextTime = 0;
+
+    // Camera facing & mirror policy (MISE-08: Default front/laptop mirrored ON; rear camera unmirrored; outgoing ALWAYS unmirrored)
+    let useRearCamera = false;
+    let previewMirrored = true;
+    let videoInterval = null;
+    let frameCount = 0;
+
+    // On-demand Scan Cards debounce (replaces auto motion-settle that collided with live voice turns)
+    let observeBusy = false;
+
+    // Two-Stage Soft-Duck Barge-In with Adaptive Noise Floor & Turn-Fenced Drop (LAT-04)
+    let aiPlaying = false;
+    let playbackGen = 1;
+    let activeServerTurnSeq = 0;
+    let droppedTurnSeq = 0;
+    let voicedMs = 0;
+    let softDucked = false;
+    let noiseFloorRms = 0.015;
+    const MIN_SPEECH_RMS = 0.055;
+    const NOISE_FLOOR_MULTIPLIER = 3.2;
+    const CAPTURE_FRAME_MS = 40;
+    const SOFT_DUCK_MS = 120;
+    const HARD_INTERRUPT_MS = 280;
+
+    // Turn-scoped transcript merging (MISE-01)
+    let activeAiTurnSeq = -1;
+    let activeAiBubbleEl = null;
+    let activeUserBubbleEl = null;
+    let activeUserText = "";
+
+    // Client-side smooth timer display ticker (authoritative value always synced from server SSE)
+    let displayTimerInt = null;
+    let serverStepTimer = null;
+    let serverTimerReceivedAt = 0;
+
+    function addBubble(role, text, turnSeq = null) {
+      if (!text) return null;
+      const feed = $("chatFeed");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      if (role !== "sys") {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = role === "ai" ? "Gemini Live" : "Voice";
+        div.appendChild(tag);
+      }
+      const body = document.createElement("span");
+      body.className = "body";
+      body.textContent = text;
+      div.appendChild(body);
+      if (turnSeq !== null) div.dataset.turnSeq = String(turnSeq);
+      feed.appendChild(div);
+      while (feed.children.length > 60) feed.removeChild(feed.firstChild);
+      feed.scrollTop = feed.scrollHeight;
+      return div;
+    }
+
+    function appendAiTranscript(chunk, turnSeq) {
+      if (!chunk) return;
+      flushUserBubble();
+      if (activeAiBubbleEl && activeAiTurnSeq === turnSeq) {
+        const body = activeAiBubbleEl.querySelector(".body");
+        body.textContent = (body.textContent + chunk).replace(/\s{2,}/g, " ");
+        $("chatFeed").scrollTop = $("chatFeed").scrollHeight;
+      } else {
+        activeAiTurnSeq = turnSeq;
+        activeAiBubbleEl = addBubble("ai", chunk.trimStart(), turnSeq);
+      }
+    }
+
+    function appendUserTranscript(chunk) {
+      if (!chunk) return;
+      activeUserText += chunk;
+      if (activeUserBubbleEl) {
+        activeUserBubbleEl.querySelector(".body").textContent = activeUserText.trim();
+      } else {
+        activeUserBubbleEl = addBubble("user", activeUserText.trim());
+      }
+      $("chatFeed").scrollTop = $("chatFeed").scrollHeight;
+    }
+
+    function flushUserBubble() {
+      activeUserBubbleEl = null;
+      activeUserText = "";
+    }
+
+    function updateMediaHud() {
+      const camTxt = camStream ? (useRearCamera ? "Rear Cam" : "Front Cam") : "Off";
+      const liveTxt = connected ? `Connected (${frameCount}f)` : "Idle";
+      $("mediaHud").textContent = `Camera: ${camTxt} | Gemini Live: ${liveTxt}`;
+    }
+
+    function updateDynamicHint(lc, latched) {
+      const el = $("hintHud");
+      if (latched || (lc && lc.phase === "stopped")) {
+        el.textContent = "SAFETY STOP: Press Local Reset then Re-Arm on screen";
+      } else if (!lc || lc.phase === "idle" || lc.phase === "scanning") {
+        el.textContent = "Hold up ingredient cards or say: \"Show me the menu\"";
+      } else if (lc.phase === "menu") {
+        el.textContent = "Pick a dish from the drawer or say its name";
+      } else if (lc.phase === "cooking") {
+        el.textContent = "Say \"Next step\", \"I have noodles instead\", or \"Pause timer\"";
+      } else if (lc.phase === "completed") {
+        el.textContent = "Dish complete! Say \"Show me the menu\" to cook another dish";
+      }
+    }
+
+    // Exact video content rect for #spotlightRing (MISE-16: accounts for object-fit: contain letterboxing & mirror)
+    function positionSpotlight(sp) {
+      const ring = $("spotlightRing");
+      if (!sp || !sp.visible) {
+        ring.style.display = "none";
+        return;
+      }
+      const stage = $("videoStage");
+      const video = $("camVideo");
+      const sw = stage.clientWidth || 1;
+      const sh = stage.clientHeight || 1;
+      const vw = video.videoWidth || sw;
+      const vh = video.videoHeight || sh;
+
+      const stageRatio = sw / sh;
+      const videoRatio = vw / vh;
+      let renderW = sw, renderH = sh, offX = 0, offY = 0;
+      if (videoRatio > stageRatio) {
+        renderW = sw;
+        renderH = sw / videoRatio;
+        offY = (sh - renderH) / 2;
+      } else {
+        renderH = sh;
+        renderW = sh * videoRatio;
+        offX = (sw - renderW) / 2;
+      }
+
+      const rawX = Math.max(5, Math.min(95, Number(sp.x_pct ?? 50)));
+      const rawY = Math.max(5, Math.min(95, Number(sp.y_pct ?? 50)));
+      const displayX = previewMirrored ? (100 - rawX) : rawX;
+      const px = offX + (displayX / 100) * renderW;
+      const py = offY + (rawY / 100) * renderH;
+
+      ring.style.display = "block";
+      ring.classList.toggle("danger", Boolean(sp.danger));
+      ring.style.left = `${px}px`;
+      ring.style.top = `${py}px`;
+      $("spotlightLabel").textContent = sp.label || "Ingredient";
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function renderTimerBadge() {
+      const row = $("timerRow");
+      const badge = $("timerBadge");
+      const pauseBtn = $("timerPauseBtn");
+      if (!serverStepTimer) {
+        row.classList.remove("visible");
+        return;
+      }
+      row.classList.add("visible");
+      const st = serverStepTimer.status;
+      let remS = Number(serverStepTimer.remaining_s || 0);
+      if (st === "running") {
+        const elapsed = (Date.now() - serverTimerReceivedAt) / 1000.0;
+        remS = Math.max(0, Math.ceil(Number(serverStepTimer.remaining_ms || remS * 1000) / 1000.0 - elapsed));
+      }
+      badge.classList.remove("stopped", "expired");
+      if (st === "stopped") {
+        badge.classList.add("stopped");
+        badge.textContent = `${serverStepTimer.label}: ${formatMMSS(remS)} (STOPPED)`;
+        pauseBtn.textContent = "Frozen";
+        pauseBtn.disabled = true;
+      } else if (st === "expired" || (st === "running" && remS <= 0)) {
+        badge.classList.add("expired");
+        badge.textContent = `${serverStepTimer.label}: 00:00 (DONE)`;
+        pauseBtn.textContent = "Pause";
+        pauseBtn.disabled = true;
+      } else if (st === "paused") {
+        badge.textContent = `${serverStepTimer.label}: ${formatMMSS(remS)} (PAUSED)`;
+        pauseBtn.textContent = "Resume";
+        pauseBtn.disabled = false;
+      } else {
+        badge.textContent = `${serverStepTimer.label}: ${formatMMSS(remS)}`;
+        pauseBtn.textContent = "Pause";
+        pauseBtn.disabled = false;
+      }
+    }
+
+    function renderLiveCopilotState(snap) {
+      if (!snap) return;
+      if (typeof filmedDemoActive !== "undefined" && filmedDemoActive && !snap._fromFilmedDemo) {
+        if (snap.csrf_token) csrfToken = snap.csrf_token;
+        if (snap.session_id) activeSessionId = snap.session_id;
+        return;
+      }
+      latestState = snap;
+      if (snap.csrf_token) csrfToken = snap.csrf_token;
+      if (snap.session_id) activeSessionId = snap.session_id;
+
+      const safety = snap.safety || {};
+      const latched = Boolean(safety.latched);
+      const armed = Boolean(safety.armed);
+      const lc = snap.live_copilot || {};
+
+      // 1. Header & Safety Banner (MISE-12)
+      const hdr = $("topHeader");
+      const dot = $("liveDot");
+      const banner = $("safetyBanner");
+      if (latched || !armed) {
+        hdr.classList.toggle("safety-latched", latched);
+        dot.className = "dot " + (latched ? "stopped" : (connected ? "live" : ""));
+        banner.classList.add("visible");
+        $("safetyReasonText").textContent = latched
+          ? ` (${lc.stop_reason || safety.reason || "Manual STOP"}). Timers frozen. Press Local Reset, then Re-Arm.`
+          : " Local Reset complete. Press Step 2: Re-Arm Outputs to resume.";
+        $("localResetBtn").disabled = !latched;
+        $("localArmBtn").disabled = latched || armed;
+        if (latched) {
+          $("statusText").textContent = "SAFETY STOP LATCHED - Outputs OFF & Timers Frozen";
+        } else {
+          $("statusText").textContent = "Reset done - Click Re-Arm Outputs to resume";
+        }
+      } else {
+        hdr.classList.remove("safety-latched");
+        banner.classList.remove("visible");
+        dot.className = "dot " + (connected ? "live" : "");
+        if (connected) {
+          $("statusText").textContent = lc.recipe_title
+            ? `Cooking: ${lc.recipe_title} (Hands-Free Live)`
+            : "Connected! Hold up ingredients or ask for the menu.";
+        } else {
+          $("statusText").textContent = lc.recipe_title
+            ? `Ready (${lc.recipe_title}). Tap Start Camera + Gemini Live.`
+            : "Ready. Tap Start Camera + Gemini Live.";
+        }
+      }
+
+      // 2. Checklist & Recipe Title (MISE-04, MISE-05)
+      $("recipeHeading").textContent = lc.recipe_title || "Ingredients Checklist";
+      if (lc.portion_note) {
+        $("portionTag").textContent = lc.portion_note;
+        $("portionTag").classList.remove("hidden");
+      } else {
+        $("portionTag").classList.add("hidden");
+      }
+      const list = $("ingList");
+      const items = lc.checklist || [];
+      const chkBox = $("checklistBox");
+      const cntBadge = $("ingCountBadge");
+      if (chkBox) chkBox.classList.toggle("is-empty", items.length === 0);
+      if (cntBadge) {
+        const doneCount = items.filter((x) => ["found", "substituted", "extra"].includes(x.status)).length;
+        cntBadge.textContent = `${doneCount}/${items.length}`;
+        cntBadge.classList.toggle("visible", items.length > 0);
+      }
+      list.innerHTML = "";
+      if (items.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "ing-row";
+        empty.innerHTML = `<span>Hold up ingredient cards or pick a dish</span><span class="ing-pill">Ready</span>`;
+        list.appendChild(empty);
+      } else {
+        for (const it of items) {
+          const row = document.createElement("div");
+          row.className = "ing-row " + (it.status || "waiting");
+          const left = document.createElement("div");
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = it.name;
+          left.appendChild(titleSpan);
+          if (it.note) {
+            const noteSpan = document.createElement("span");
+            noteSpan.className = "ing-note";
+            noteSpan.textContent = it.note;
+            left.appendChild(noteSpan);
+          }
+          const pill = document.createElement("span");
+          pill.className = "ing-pill";
+          const stMap = {
+            found: "Seen",
+            substituted: "Backup",
+            missing: "Missing",
+            extra: "Extra",
+            waiting: "Check",
+          };
+          pill.textContent = stMap[it.status] || "Check";
+          row.appendChild(left);
+          row.appendChild(pill);
+          list.appendChild(row);
+        }
+      }
+
+      // 3. Non-blocking Menu Drawer (MISE-02)
+      const drawer = $("menuDrawer");
+      drawer.classList.toggle("visible", Boolean(lc.menu_visible));
+      const menuWrap = $("menuCards");
+      if (menuWrap.childElementCount === 0 && Array.isArray(lc.menu)) {
+        lc.menu.forEach((m, idx) => {
+          const card = document.createElement("div");
+          card.className = "menu-card";
+          card.innerHTML = `<h4>${idx + 1}. ${m.title}</h4><p>${m.ingredients.join(", ")}</p>`;
+          card.onclick = () => pickMenuRecipe(m);
+          menuWrap.appendChild(card);
+        });
+      }
+
+      // 4. Step Card & Dish Complete (MISE-10, MISE-11)
+      const stepOv = $("stepOverlay");
+      const curStep = lc.current_step;
+      if (curStep) {
+        stepOv.classList.add("visible");
+        const isDone = Boolean(curStep.completed) || lc.phase === "completed";
+        stepOv.classList.toggle("completed", isDone);
+        $("stepKicker").textContent = isDone
+          ? "DISH COMPLETE"
+          : `Step ${curStep.step_number} of ${curStep.total_steps}`;
+        $("stepTitle").textContent = curStep.title || "Cooking";
+        $("stepDesc").textContent = curStep.instruction || "";
+        const nextBtn = $("nextStepBtn");
+        nextBtn.classList.toggle("hidden", isDone || latched);
+        nextBtn.textContent = curStep.step_number >= curStep.total_steps ? "Finish Dish" : "Next Step";
+      } else {
+        stepOv.classList.remove("visible", "completed");
+      }
+
+      // 5. Step Timer (authoritative server timer, freezes immediately on STOP)
+      serverStepTimer = lc.step_timer || null;
+      serverTimerReceivedAt = Date.now();
+      renderTimerBadge();
+
+      // 6. Spotlight Ring (MISE-16)
+      const allowDangerSpot = lc.spotlight && lc.spotlight.danger;
+      positionSpotlight((latched && !allowDangerSpot) ? null : lc.spotlight);
+
+      // 7. Dynamic Footer Hint (MISE-19)
+      updateDynamicHint(lc, latched);
+    }
+
+    async function dispatchAction(name, args = {}) {
+      if (!csrfToken) {
+        const r = await fetch("/state", { cache: "no-store" });
+        if (r.ok) {
+          const s = await r.json();
+          csrfToken = s.csrf_token || "";
+          activeSessionId = s.session_id || activeSessionId;
+        }
+      }
+      const res = await fetch("/actions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Mise-CSRF": csrfToken,
+        },
+        body: JSON.stringify({
+          id: `liveui_${name}_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+          session: activeSessionId,
+          expected_rev: null,
+          name,
+          args,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.state) renderLiveCopilotState(data.state);
+        return data;
+      }
+      return null;
+    }
+
+    async function pickMenuRecipe(menuItem) {
+      await dispatchAction("live_select_recipe", {
+        recipe_id: menuItem.recipe_id,
+        title: menuItem.title,
+        ingredients: menuItem.ingredients,
+      });
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({
+          type: "text",
+          text: `I chose ${menuItem.title} from the menu. Please review what ingredients we already have and tell me what is next.`,
+        }));
+      }
+    }
+
+    // ---- SSE Multi-Device Sync ----
+    function connectSse() {
+      if (sseSource) {
+        try { sseSource.close(); } catch (_e) {}
+      }
+      sseSource = new EventSource("/api/stream");
+      sseSource.onmessage = (ev) => {
+        try {
+          const snap = JSON.parse(ev.data);
+          renderLiveCopilotState(snap);
+        } catch (_e) {}
+      };
+      sseSource.onerror = () => {
+        // Browser auto-reconnects SSE
+      };
+    }
+
+    // ---- AudioWorklet Helpers (MISE-06, MISE-07, MISE-14) ----
+    function int16BufToBase64(arrayBuf) {
+      const bytes = new Uint8Array(arrayBuf);
+      let bin = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function base64Pcm24kToFloat32(b64) {
+      const bin = atob(b64);
+      const validBytes = bin.length - (bin.length % 2); // Odd-byte RangeError guard
+      const numSamples = validBytes / 2;
+      if (numSamples <= 0) return new Float32Array(0);
+      const bytes = new Uint8Array(validBytes);
+      for (let i = 0; i < validBytes; i++) bytes[i] = bin.charCodeAt(i);
+      const view = new DataView(bytes.buffer);
+      const f32 = new Float32Array(numSamples);
+      for (let i = 0; i < numSamples; i++) {
+        f32[i] = view.getInt16(i * 2, true) / 32768.0;
+      }
+      return f32;
+    }
+
+    function handlePlaybackFlush(reason = "", droppedTurn = null) {
+      playbackGen += 1;
+      if (typeof droppedTurn === "number" && droppedTurn > droppedTurnSeq) {
+        droppedTurnSeq = droppedTurn;
+      } else if (activeServerTurnSeq > droppedTurnSeq) {
+        droppedTurnSeq = activeServerTurnSeq;
+      }
+      aiPlaying = false;
+      softDucked = false;
+      voicedMs = 0;
+      if (playNode && playNode.port) {
+        playNode.port.postMessage({ type: "flush", gen: playbackGen });
+      }
+      if (playCtx) {
+        fallbackPlayNextTime = playCtx.currentTime;
+      }
+      if (reason) addBubble("sys", reason);
+    }
+
+    function enqueueAiAudio(b64, turnSeq = 0) {
+      if (turnSeq > 0) {
+        if (turnSeq <= droppedTurnSeq) {
+          return; // Drop late audio chunks belonging to an already-interrupted turn
+        }
+        if (turnSeq > activeServerTurnSeq) {
+          activeServerTurnSeq = turnSeq;
+        }
+      }
+      const f32 = base64Pcm24kToFloat32(b64);
+      if (f32.length === 0) return;
+      if (playNode && playNode.port) {
+        aiPlaying = true;
+        playNode.port.postMessage({ type: "push", gen: playbackGen, samples: f32 }, [f32.buffer]);
+      } else if (playCtx) {
+        // Fallback path if AudioWorklet unavailable
+        aiPlaying = true;
+        const buf = playCtx.createBuffer(1, f32.length, 24000);
+        buf.getChannelData(0).set(f32);
+        const src = playCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(playCtx.destination);
+        const startAt = Math.max(playCtx.currentTime + 0.02, fallbackPlayNextTime);
+        src.start(startAt);
+        fallbackPlayNextTime = startAt + buf.duration;
+      }
+    }
+
+    function handleCapturedPcmFrame(pcmBuf, rms) {
+      const pill = $("micPill");
+      const dynamicThreshold = Math.max(MIN_SPEECH_RMS, noiseFloorRms * NOISE_FLOOR_MULTIPLIER);
+      const isVoice = rms >= dynamicThreshold;
+      if (!isVoice && !aiPlaying) {
+        // Track ambient room/fan noise floor slowly so AGC drift never causes phantom yellow mic
+        noiseFloorRms = noiseFloorRms * 0.96 + rms * 0.04;
+      }
+      pill.classList.toggle("speaking", isVoice);
+
+      // Two-Stage Soft-Duck Barge-In (LAT-04: 40 ms frames, adaptive noise floor, turn-fenced flush)
+      if (aiPlaying) {
+        if (isVoice) {
+          voicedMs += CAPTURE_FRAME_MS;
+          if (voicedMs >= HARD_INTERRUPT_MS) {
+            handlePlaybackFlush("(Interrupted - listening to you)");
+          } else if (voicedMs >= SOFT_DUCK_MS && !softDucked) {
+            softDucked = true;
+            if (playNode && playNode.port) {
+              playNode.port.postMessage({ type: "duck", gain: 0.15 });
+            }
+          }
+        } else {
+          // Transient breath/click (< 280 ms): release ducking smoothly without flushing AI
+          if (softDucked && voicedMs < HARD_INTERRUPT_MS) {
+            softDucked = false;
+            if (playNode && playNode.port) {
+              playNode.port.postMessage({ type: "unduck" });
+            }
+          }
+          voicedMs = 0;
+        }
+      } else {
+        voicedMs = 0;
+        softDucked = false;
+      }
+
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: "audio", data: int16BufToBase64(pcmBuf) }));
+      }
+    }
+
+    // ---- Camera & Unmirrored Frame Capture + Proactive Motion-Settle Watcher ----
+    async function detectMultiCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const devs = await navigator.mediaDevices.enumerateDevices();
+        const cams = devs.filter((d) => d.kind === "videoinput");
+        $("flipCamBtn").classList.toggle("hidden", cams.length < 2);
+      } catch (_e) {}
+    }
+
+    async function startCameraStream() {
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
+      }
+      const facing = useRearCamera ? "environment" : "user";
+      // Default mirror ON for front/laptop camera; OFF for mobile rear camera (MISE-08)
+      previewMirrored = !useRearCamera;
+      $("camVideo").classList.toggle("mirrored", previewMirrored);
+
+      const constraints = {
+        video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false,
+      };
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (_e) {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
+      $("camVideo").srcObject = camStream;
+      await $("camVideo").play();
+      await detectMultiCamera();
+      updateMediaHud();
+      if (latestState && latestState.live_copilot) {
+        positionSpotlight(latestState.live_copilot.spotlight);
+      }
+    }
+
+    function captureUnmirroredJpegBlob(maxDim = 896, quality = 0.78) {
+      return new Promise((resolve) => {
+        const video = $("camVideo");
+        if (!video.videoWidth || !video.videoHeight) return resolve(null);
+        const canvas = $("captureCanvas");
+        const scale = Math.min(1, maxDim / Math.max(video.videoWidth, video.videoHeight));
+        canvas.width = Math.max(2, Math.round(video.videoWidth * scale));
+        canvas.height = Math.max(2, Math.round(video.videoHeight * scale));
+        const ctx = canvas.getContext("2d");
+        // ALWAYS draw unmirrored so Gemini reads printed card labels normally!
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => resolve(blob), "image/jpeg", quality);
+      });
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const dataUrl = String(reader.result || "");
+          const idx = dataUrl.indexOf(",");
+          resolve(idx >= 0 ? dataUrl.slice(idx + 1) : "");
+        };
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function sendVideoFrame(msgType = "video") {
+      if (!ws || ws.readyState !== WebSocket.OPEN || !camStream) return;
+      const blob = await captureUnmirroredJpegBlob(msgType === "vision_observe" ? 896 : 640, 0.72);
+      if (!blob) return;
+      const b64 = await blobToBase64(blob);
+      if (!b64 || !ws || ws.readyState !== WebSocket.OPEN) return;
+      ws.send(JSON.stringify({ type: msgType, data: b64 }));
+      frameCount += 1;
+      updateMediaHud();
+    }
+
+    function triggerManualCardScan() {
+      if (!connected || !camStream || observeBusy) return;
+      observeBusy = true;
+      const btn = $("scanCardsBtn");
+      btn.disabled = true;
+      btn.textContent = "Scanning...";
+      sendVideoFrame("vision_observe").finally(() => {
+        setTimeout(() => {
+          observeBusy = false;
+          btn.disabled = false;
+          btn.textContent = "Scan Cards";
+        }, 1200);
+      });
+    }
+
+    async function startLiveSession() {
+      const startBtn = $("startBtn");
+      startBtn.disabled = true;
+      $("statusText").textContent = "Starting camera, AudioWorklets & Gemini 4 Live...";
+
+      // MISE-14: Unlock BOTH AudioContexts synchronously inside the user tap/click gesture (iOS Safari & Android Chrome)
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!capCtx) capCtx = new AC();
+        if (!playCtx) playCtx = new AC({ sampleRate: 24000 });
+        if (capCtx.state === "suspended") capCtx.resume();
+        if (playCtx.state === "suspended") playCtx.resume();
+      } catch (e) {
+        addBubble("sys", "AudioContext init warning: " + e.message);
+      }
+
+      try {
+        const stRes = await fetch("/state", { cache: "no-store" });
+        if (stRes.ok) {
+          const s = await stRes.json();
+          renderLiveCopilotState(s);
+        }
+        await startCameraStream();
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: false,
+        });
+
+        // Register AudioWorklet processors
+        if (capCtx && capCtx.audioWorklet && playCtx && playCtx.audioWorklet) {
+          await Promise.all([
+            capCtx.audioWorklet.addModule("/static/live_audio_worklets.js"),
+            playCtx.audioWorklet.addModule("/static/live_audio_worklets.js"),
+          ]);
+          const micSrc = capCtx.createMediaStreamSource(micStream);
+          capNode = new AudioWorkletNode(capCtx, "mise-capture-processor");
+          capNode.port.onmessage = (ev) => {
+            if (ev.data && ev.data.type === "pcm") {
+              handleCapturedPcmFrame(ev.data.pcm, ev.data.rms || 0);
+            }
+          };
+          micSrc.connect(capNode);
+          // Connect capture worklet through a 0-gain sink so Chrome/Safari never throttles process()
+          const silentSink = capCtx.createGain();
+          silentSink.gain.value = 0.0;
+          capNode.connect(silentSink);
+          silentSink.connect(capCtx.destination);
+
+          playNode = new AudioWorkletNode(playCtx, "mise-playback-processor");
+          playNode.port.onmessage = (ev) => {
+            if (ev.data && ev.data.type === "playback_state") {
+              aiPlaying = Boolean(ev.data.playing);
+              if (!aiPlaying) {
+                softDucked = false;
+                voicedMs = 0;
+              }
+            }
+          };
+          playNode.connect(playCtx.destination);
+        }
+
+        const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+        ws = new WebSocket(`${proto}//${window.location.host}/ws/live?csrf=${encodeURIComponent(csrfToken)}`);
+        ws.onopen = () => {
+          $("statusText").textContent = "Authenticating Gemini 4 Live...";
+        };
+        ws.onmessage = (ev) => {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "ready") {
+            connected = true;
+            startBtn.textContent = "Live Active";
+            startBtn.className = "btn-live-active";
+            startBtn.disabled = true;
+            $("disconnectBtn").classList.remove("hidden");
+            $("scanCardsBtn").classList.remove("hidden");
+            $("micPill").classList.add("active");
+            $("micPillText").textContent = "Mic: Live";
+            $("liveDot").className = "dot live";
+            $("statusText").textContent = "Connected! Hold up ingredients or ask for the menu.";
+            activeServerTurnSeq = 0;
+            droppedTurnSeq = 0;
+            if (msg.live_copilot && latestState) {
+              latestState.live_copilot = msg.live_copilot;
+              renderLiveCopilotState(latestState);
+            }
+            addBubble("sys", `Connected to ${msg.model} (${msg.tools_count} tools).`);
+
+            videoInterval = setInterval(() => sendVideoFrame("video"), 1000);
+            updateMediaHud();
+
+            // Natural opening greeting
+            ws.send(JSON.stringify({
+              type: "text",
+              text: "Greet the cook warmly in 1 short sentence, ask what we are cooking today, and invite them to show ingredients or ask for the menu. Do NOT open the menu yet.",
+            }));
+          } else if (msg.type === "audio" && msg.data) {
+            enqueueAiAudio(msg.data, Number(msg.turn_seq || 0));
+          } else if (msg.type === "output_transcript" && msg.text) {
+            appendAiTranscript(msg.text, msg.turn_seq || 0);
+          } else if (msg.type === "input_transcript" && msg.text) {
+            appendUserTranscript(msg.text);
+          } else if (msg.type === "turn_complete") {
+            flushUserBubble();
+            activeAiBubbleEl = null;
+          } else if (msg.type === "interrupted") {
+            handlePlaybackFlush("(AI paused - listening)", Math.max(activeServerTurnSeq, Number(msg.turn_seq || 1) - 1));
+          } else if (msg.type === "ui_event" || msg.type === "tool_event") {
+            if (msg.live_copilot && latestState) {
+              latestState.live_copilot = msg.live_copilot;
+              renderLiveCopilotState(latestState);
+            }
+          } else if (msg.type === "error") {
+            addBubble("sys", "Error: " + (msg.message || "Unknown error"));
+          }
+        };
+        ws.onclose = () => {
+          stopLiveSession(false);
+        };
+      } catch (err) {
+        addBubble("sys", "Failed to start: " + (err.message || err));
+        stopLiveSession(false);
+      }
+    }
+
+    function stopLiveSession(sendClose = true) {
+      connected = false;
+      if (videoInterval) { clearInterval(videoInterval); videoInterval = null; }
+      handlePlaybackFlush("");
+      if (ws) {
+        try {
+          if (sendClose && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ type: "close" }));
+          }
+          ws.close();
+        } catch (_e) {}
+        ws = null;
+      }
+      if (capNode) { try { capNode.disconnect(); } catch (_e) {} capNode = null; }
+      if (playNode) { try { playNode.disconnect(); } catch (_e) {} playNode = null; }
+      if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
+      if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
+      $("startBtn").innerHTML = `<span class="btn-icon-label"><svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4V7c0-.55-.45-1-1-1z"/></svg><span class="desktop-label">Start Camera + Gemini Live</span><span class="mobile-label">Live</span></span>`;
+      $("startBtn").className = "btn-primary";
+      $("startBtn").disabled = false;
+      $("disconnectBtn").classList.add("hidden");
+      $("scanCardsBtn").classList.add("hidden");
+      $("micPill").classList.remove("active", "speaking");
+      $("micPillText").textContent = "Mic: Hands-Free";
+      if (!latestState || !(latestState.safety && latestState.safety.latched)) {
+        $("liveDot").className = "dot";
+        $("statusText").textContent = "Disconnected. Tap Start Camera + Gemini Live to reconnect.";
+      }
+      updateMediaHud();
+    }
+
+    // ---- Phone QR Pairing Modal ----
+    async function openPhoneQrModal() {
+      $("qrModal").classList.add("visible");
+      $("qrSvgWrap").textContent = "Generating QR...";
+      try {
+        const res = await fetch("/api/live/network", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          $("qrSvgWrap").innerHTML = data.qr_svg || "";
+          const url = data.primary_phone_url || data.laptop_url || window.location.href;
+          $("qrUrlBox").textContent = url;
+          $("copyQrUrlBtn").dataset.url = url;
+        }
+      } catch (e) {
+        $("qrSvgWrap").textContent = "Unable to load network info.";
+      }
+    }
+
+    // ---- Filmed Real-Hardware Synced Demo Player (?demo=1 or #filmedDemoBtn) ----
+    let filmedDemoActive = false;
+    let filmedTimeline = null;
+    let filmedSyncTimer = null;
+    let lastRenderedChatCount = -1;
+
+    async function loadFilmedTimeline() {
+      if (filmedTimeline) return filmedTimeline;
+      const res = await fetch("./demo_media/demo_timeline.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("Filmed demo media not built yet");
+      filmedTimeline = await res.json();
+      return filmedTimeline;
+    }
+
+    function buildFilmedSnapshotAt(t) {
+      const tl = filmedTimeline;
+      const allIngs = tl.ingredients || [];
+      let status = "Filmed Hardware Demo · Real Kitchen + Arduino Uno (COM8)";
+      let phase = "idle";
+      let menuVisible = false;
+      let recipeTitle = "";
+      let portionNote = "";
+      const foundMap = {};
+      let spot = null;
+      let curStep = null;
+      let activeTimer = null;
+      let stepTimer = null;
+      let latched = false;
+      let stopReason = "";
+      let lcd = ["Mise AI READY", "Waiting Live AI"];
+      const chats = [];
+
+      for (const ev of (tl.events || [])) {
+        if (ev.t > t) break;
+        const et = ev.type;
+        if (et === "init") {
+          status = ev.status;
+          phase = ev.phase;
+        } else if (et === "chat") {
+          chats.push({ role: ev.role, text: ev.text });
+        } else if (et === "menu") {
+          menuVisible = Boolean(ev.open);
+          phase = ev.phase;
+          if (ev.lcd) lcd = ev.lcd;
+        } else if (et === "recipe") {
+          menuVisible = Boolean(ev.menu_open);
+          recipeTitle = ev.recipe || "";
+          phase = ev.phase;
+          if (ev.lcd) lcd = ev.lcd;
+        } else if (et === "ing") {
+          foundMap[ev.name] = ev.note || "Seen";
+          if (ev.portion) portionNote = ev.portion;
+          spot = { visible: true, x_pct: ev.x, y_pct: ev.y, label: ev.name, danger: false };
+          if (ev.lcd) lcd = ev.lcd;
+          if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        } else if (et === "step") {
+          phase = ev.phase;
+          curStep = {
+            step_number: ev.idx,
+            total_steps: ev.total,
+            title: ev.title,
+            instruction: ev.desc,
+            completed: false,
+          };
+          spot = ev.spot ? { visible: true, x_pct: ev.spot.x, y_pct: ev.spot.y, label: ev.spot.label, danger: Boolean(ev.spot.danger) } : null;
+          activeTimer = null;
+          stepTimer = null;
+          if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        } else if (et === "timer_start") {
+          activeTimer = { t0: ev.t, sec: ev.start_sec };
+          if (ev.spot) spot = { visible: true, x_pct: ev.spot.x, y_pct: ev.spot.y, label: ev.spot.label, danger: false };
+          if (ev.lcd) lcd = ev.lcd;
+          if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        } else if (et === "timer_done") {
+          activeTimer = null;
+          stepTimer = { label: "Timer", remaining_s: 0, remaining_ms: 0, status: "expired" };
+          if (ev.lcd) lcd = ev.lcd;
+          if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        } else if (et === "safety_stop") {
+          latched = true;
+          phase = "stopped";
+          stopReason = ev.reason;
+          activeTimer = null;
+          stepTimer = { label: "Timer", remaining_s: ev.frozen_sec, remaining_ms: ev.frozen_sec * 1000, status: "stopped" };
+          spot = ev.spot ? { visible: true, x_pct: ev.spot.x, y_pct: ev.spot.y, label: ev.spot.label, danger: true } : null;
+          if (ev.lcd) lcd = ev.lcd;
+          if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        } else if (et === "safety_recover_and_step") {
+          latched = false;
+          phase = ev.phase;
+          curStep = {
+            step_number: ev.idx,
+            total_steps: ev.total,
+            title: ev.title,
+            instruction: ev.desc,
+            completed: false,
+          };
+          spot = ev.spot ? { visible: true, x_pct: ev.spot.x, y_pct: ev.spot.y, label: ev.spot.label, danger: false } : null;
+          stepTimer = null;
+          if (ev.lcd) lcd = ev.lcd;
+          if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        } else if (et === "spot") {
+          spot = ev.spot ? { visible: true, x_pct: ev.spot.x, y_pct: ev.spot.y, label: ev.spot.label, danger: Boolean(ev.spot.danger) } : null;
+          if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        } else if (et === "complete") {
+          phase = "completed";
+          curStep = {
+            step_number: 4,
+            total_steps: 4,
+            title: ev.title,
+            instruction: ev.desc,
+            completed: true,
+          };
+          spot = ev.spot ? { visible: true, x_pct: ev.spot.x, y_pct: ev.spot.y, label: ev.spot.label, danger: false } : null;
+          stepTimer = null;
+          if (ev.lcd) lcd = ev.lcd;
+          if (ev.ai) chats.push({ role: "ai", text: ev.ai });
+        }
+      }
+
+      if (activeTimer) {
+        const remS = Math.max(0, Math.ceil(activeTimer.sec - (t - activeTimer.t0)));
+        stepTimer = { label: "Timer", remaining_s: remS, remaining_ms: remS * 1000, status: "paused" };
+      }
+
+      const checklist = recipeTitle
+        ? allIngs.map((nm) => ({
+            name: nm,
+            status: foundMap[nm] ? "found" : "waiting",
+            note: foundMap[nm] || "",
+          }))
+        : [];
+
+      return {
+        snap: {
+          _fromFilmedDemo: true,
+          csrf_token: csrfToken,
+          session_id: activeSessionId,
+          safety: { latched, armed: !latched, reason: stopReason },
+          live_copilot: {
+            phase,
+            menu_visible: menuVisible,
+            menu: [
+              { recipe_id: "carrot_egg_fried_rice", title: "Carrot Egg Fried Rice", ingredients: allIngs },
+              { recipe_id: "egg_fried_rice", title: "Classic Egg Fried Rice", ingredients: ["Cooked Rice", "Eggs", "Garlic", "Scallions", "Salt", "Soy Sauce", "Cooking Oil"] },
+              { recipe_id: "garlic_eggs", title: "Garlic Scrambled Eggs", ingredients: ["Eggs", "Garlic", "Scallions", "Salt", "Cooking Oil"] },
+              { recipe_id: "soy_scallion_rice", title: "Soy-Scallion Rice Bowl", ingredients: ["Cooked Rice", "Scallions", "Soy Sauce", "Garlic", "Cooking Oil"] },
+            ],
+            recipe_title: recipeTitle,
+            portion_note: portionNote,
+            checklist,
+            current_step: curStep,
+            step_timer: stepTimer,
+            spotlight: spot,
+            stop_reason: stopReason,
+          },
+        },
+        chats,
+        lcd,
+        status,
+      };
+    }
+
+    function syncFilmedDemoTick() {
+      if (!filmedDemoActive || !filmedTimeline) return;
+      const vid = $("camVideo");
+      const t = Number(vid.currentTime || 0);
+      const { snap, chats, lcd } = buildFilmedSnapshotAt(t);
+      renderLiveCopilotState(snap);
+      $("mediaHud").textContent = `Filmed Hardware Demo | Uno LCD: ${lcd[0]} / ${lcd[1]}`;
+      if (chats.length !== lastRenderedChatCount) {
+        lastRenderedChatCount = chats.length;
+        const feed = $("chatFeed");
+        feed.innerHTML = "";
+        for (const c of chats) {
+          addBubble(c.role === "ai" ? "ai" : "user", c.text);
+        }
+      }
+    }
+
+    async function startFilmedDemo(fromGesture = true) {
+      try {
+        stopLiveSession(true);
+        await loadFilmedTimeline();
+        filmedDemoActive = true;
+        document.body.classList.add("filmed-demo-mode");
+        connected = true;
+        previewMirrored = false;
+        lastRenderedChatCount = -1;
+
+        const vid = $("camVideo");
+        vid.srcObject = null;
+        vid.classList.remove("mirrored");
+        vid.src = filmedTimeline.video_url || "./demo_media/mise_real_camera_edit.mp4";
+        vid.controls = true;
+        vid.loop = false;
+        vid.muted = !fromGesture;
+
+        $("filmedDemoBtn").textContent = "Exit Demo";
+        $("filmedDemoBtn").className = "btn-live-active";
+        $("unoPill").classList.add("connected");
+        setUnoLabel("Uno: COM8 (Filmed)", "COM8");
+
+        $("chatFeed").innerHTML = "";
+        syncFilmedDemoTick();
+
+        try {
+          await vid.play();
+        } catch (_playErr) {
+          vid.muted = true;
+          try { await vid.play(); } catch (_e2) {}
+          addBubble("sys", "Autoplay started muted. Click speaker icon on video to hear voiceover and Arduino beeps.");
+        }
+
+        if (filmedSyncTimer) clearInterval(filmedSyncTimer);
+        filmedSyncTimer = setInterval(syncFilmedDemoTick, 90);
+        vid.ontimeupdate = syncFilmedDemoTick;
+        vid.onseeked = () => { lastRenderedChatCount = -1; syncFilmedDemoTick(); };
+      } catch (err) {
+        addBubble("sys", "Filmed demo unavailable: " + (err.message || err));
+      }
+    }
+
+    function stopFilmedDemo() {
+      if (!filmedDemoActive) return;
+      filmedDemoActive = false;
+      document.body.classList.remove("filmed-demo-mode");
+      connected = false;
+      if (filmedSyncTimer) { clearInterval(filmedSyncTimer); filmedSyncTimer = null; }
+      const vid = $("camVideo");
+      vid.pause();
+      vid.ontimeupdate = null;
+      vid.onseeked = null;
+      vid.removeAttribute("src");
+      vid.controls = false;
+      vid.muted = true;
+      previewMirrored = !useRearCamera;
+      vid.classList.toggle("mirrored", previewMirrored);
+      vid.load();
+      $("filmedDemoBtn").innerHTML = `<span class="btn-icon-label"><svg class="icon-svg mobile-label" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="desktop-label">Filmed Demo</span><span class="mobile-label">Demo</span></span>`;
+      $("filmedDemoBtn").className = "btn-secondary";
+      $("spotlightRing").style.display = "none";
+      refreshUnoStatus();
+      fetch("/state", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((s) => { if (s) renderLiveCopilotState(s); })
+        .catch(() => {});
+      updateMediaHud();
+    }
+
+    $("filmedDemoBtn").onclick = () => {
+      if (filmedDemoActive) {
+        stopFilmedDemo();
+      } else {
+        startFilmedDemo(true);
+      }
+    };
+
+    // ---- Wire UI Event Handlers ----
+    $("startBtn").onclick = () => {
+      if (filmedDemoActive) stopFilmedDemo();
+      startLiveSession();
+    };
+    $("disconnectBtn").onclick = () => stopLiveSession(true);
+
+    $("flipCamBtn").onclick = async () => {
+      useRearCamera = !useRearCamera;
+      if (camStream) await startCameraStream();
+    };
+    $("scanCardsBtn").onclick = triggerManualCardScan;
+
+    $("menuBtn").onclick = () => {
+      const open = !$("menuDrawer").classList.contains("visible");
+      dispatchAction("live_menu_toggle", { visible: open });
+    };
+    $("closeMenuBtn").onclick = () => dispatchAction("live_menu_toggle", { visible: false });
+    $("newSessionBtn").onclick = async () => {
+      const res = await dispatchAction("live_reset", {});
+      if (res && res.ok) {
+        const feed = $("chatFeed");
+        feed.innerHTML = "";
+        addBubble("sys", "Session cleared. Ready for a fresh start.");
+      }
+    };
+
+    $("phoneQrBtn").onclick = () => { window.location.href = "./index.html"; };
+    $("closeQrBtn").onclick = () => $("qrModal").classList.remove("visible");
+    $("copyQrUrlBtn").onclick = async () => {
+      const u = $("copyQrUrlBtn").dataset.url || $("qrUrlBox").textContent;
+      try {
+        await navigator.clipboard.writeText(u);
+        $("copyQrUrlBtn").textContent = "Copied!";
+        setTimeout(() => { $("copyQrUrlBtn").textContent = "Copy Link"; }, 1400);
+      } catch (_e) {}
+    };
+
+    $("nextStepBtn").onclick = () => dispatchAction("live_next_step", {});
+    $("timerPauseBtn").onclick = () => {
+      const op = serverStepTimer && serverStepTimer.status === "paused" ? "resume" : "pause";
+      dispatchAction("live_timer_control", { op });
+    };
+    $("timerExtendBtn").onclick = () => dispatchAction("live_timer_control", { op: "extend", seconds: 30 });
+    $("timerDoneBtn").onclick = () => dispatchAction("live_timer_control", { op: "done" });
+
+    // Emergency STOP + 2-step Local Reset -> Re-Arm (MISE-12)
+    $("stopBtn").onclick = async () => {
+      handlePlaybackFlush("(Safety STOP triggered)");
+      await dispatchAction("safety_stop", { reason: "Live Vision emergency STOP button" });
+    };
+    $("localResetBtn").onclick = async () => {
+      await dispatchAction("safety_reset", { actor: "local_operator" });
+    };
+    $("localArmBtn").onclick = async () => {
+      await dispatchAction("safety_arm", { actor: "local_operator" });
+    };
+
+    $("textForm").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = $("textInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+      addBubble("user", text);
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: "text", text }));
+      } else {
+        addBubble("sys", "Connect Gemini Live first to send live messages.");
+      }
+    };
+
+    window.addEventListener("resize", () => {
+      if (latestState && latestState.live_copilot) {
+        positionSpotlight(latestState.live_copilot.spotlight);
+      }
+    });
+
+    // ---- Arduino Uno Status Poll & Test Button ----
+    function setUnoLabel(full, shortLabel) {
+      const txt = $("unoPillText");
+      const shortEl = $("unoPillShort");
+      if (txt) txt.textContent = full;
+      if (shortEl) shortEl.textContent = shortLabel;
+    }
+
+    async function refreshUnoStatus() {
+      try {
+        const res = await fetch("/api/live/status", { cache: "no-store" });
+        if (!res.ok) return;
+        const st = await res.json();
+        const pill = $("unoPill");
+        if (st.arduino_connected || st.arduino_port) {
+          pill.classList.add("connected");
+          const port = st.arduino_port || "OK";
+          setUnoLabel(`Uno: ${port}`, port);
+        } else {
+          pill.classList.remove("connected");
+          setUnoLabel("Uno: Offline", "Off");
+        }
+      } catch (_e) {}
+    }
+
+    $("unoPill").onclick = async () => {
+      const txt = $("unoPillText");
+      const shortEl = $("unoPillShort");
+      const prevFull = txt ? txt.textContent : "";
+      const prevShort = shortEl ? shortEl.textContent : "";
+      setUnoLabel("Uno: Testing...", "...");
+      try {
+        const res = await fetch("/api/live/arduino/test", {
+          method: "POST",
+          headers: csrfToken ? { "X-Mise-CSRF": csrfToken } : {},
+        });
+        const d = await res.json();
+        if (d.ok) {
+          $("unoPill").classList.add("connected");
+          const port = d.port || "OK";
+          setUnoLabel(`Uno: ${port}`, port);
+          addBubble("sys", `Arduino Uno (${d.port}) linked: LCD + LED + Buzzer tested OK.`);
+        } else {
+          setUnoLabel("Uno: Offline", "Off");
+          addBubble("sys", "Arduino Uno test: " + (d.error || "Not detected on laptop USB."));
+        }
+      } catch (_e) {
+        setUnoLabel(prevFull, prevShort);
+      }
+    };
+
+    // Static Cloud Showcase Boot: zero backend polling, instant interactive synced playback
+    (async function bootStaticShowcase() {
+      $("startBtn").classList.add("hidden");
+      $("newSessionBtn").onclick = () => {
+        const vid = $("camVideo");
+        vid.currentTime = 0;
+        lastRenderedChatCount = -1;
+        syncFilmedDemoTick();
+        vid.play().catch(() => {});
+      };
+      $("stopBtn").onclick = () => {
+        const vid = $("camVideo");
+        vid.currentTime = 103.6;
+        vid.pause();
+        syncFilmedDemoTick();
+      };
+      $("localResetBtn").onclick = () => {
+        $("localResetBtn").disabled = true;
+        $("localArmBtn").disabled = false;
+        $("statusText").textContent = "Local Reset complete - Click 2. Re-Arm Outputs to resume";
+      };
+      $("localArmBtn").onclick = () => {
+        const vid = $("camVideo");
+        vid.currentTime = 112.6;
+        syncFilmedDemoTick();
+        vid.play().catch(() => {});
+      };
+      $("menuBtn").onclick = () => {
+        $("menuDrawer").classList.toggle("visible");
+      };
+      $("closeMenuBtn").onclick = () => {
+        $("menuDrawer").classList.remove("visible");
+      };
+      $("unoPill").classList.add("connected");
+      setUnoLabel("Uno: COM8 (Filmed)", "COM8");
+      $("unoPill").onclick = () => {
+        addBubble("sys", "Real Arduino Uno R3 (COM8) recorded live with I2C 1602 LCD, Green LED, Piezo Buzzer, and D2 Safety STOP.");
+      };
+      displayTimerInt = setInterval(renderTimerBadge, 250);
+      await startFilmedDemo(false);
+    })();
+  </script>
+</body>
+</html>
