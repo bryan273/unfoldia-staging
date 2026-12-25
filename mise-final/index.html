@@ -221,13 +221,29 @@
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: clamp(14px, 1.6vw, 22px);
+      padding: clamp(10px, 1.35vh, 18px) clamp(14px, 1.4vw, 20px);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 6px 20px rgba(16, 53, 41, 0.05);
       min-height: 0;
+      overflow: hidden;
     }
+    .card-stack-4 {
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: clamp(6px, 0.9vh, 10px);
+      min-height: 0;
+      height: 100%;
+    }
+    .card-stack-4 .card {
+      padding: clamp(7px, 0.9vh, 13px) clamp(12px, 1.25vw, 18px);
+      gap: 3px;
+      justify-content: center;
+    }
+    .card-stack-4 .card .kicker { font-size: clamp(9.5px, 1.15vh, 11.5px); }
+    .card-stack-4 .card h3 { font-size: clamp(13px, 1.75vh, 17.5px); line-height: 1.16; }
+    .card-stack-4 .card p { font-size: clamp(11px, 1.42vh, 14px); line-height: 1.26; }
     .card.mint { background: var(--mint); border-color: #b7d3be; }
     .card.sand { background: var(--sand); border-color: #e4caa7; }
     .card.danger { background: var(--danger-soft); border-color: #f2b4b4; }
@@ -388,12 +404,14 @@
       color: #f0fdf4;
       padding: 10px 14px;
       border-radius: 12px;
-      font-size: clamp(12px, 1vw, 14px);
+      font-size: clamp(11px, 0.92vw, 13px);
       font-weight: 650;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      white-space: nowrap;
+      overflow: hidden;
     }
 
     /* Visual Icon Box */
@@ -518,23 +536,18 @@
       height: 100%;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
     }
-    .phone-bezel img { width: 100%; flex: 1; min-height: 0; object-fit: contain; background: #0b110f; display: block; }
+    .phone-bezel img { width: 100%; flex: 1; min-height: 0; object-fit: cover; background: #0b110f; display: block; }
   </style>
 </head>
-<body class="lang-both">
+<body class="lang-en">
   <header class="topbar">
     <div class="brand">
       MISE AI
       <small>Tsinghua SIGS · AIID · AIoT Final Presentation</small>
     </div>
     <div class="toolbar">
-      <button id="btnLangEn" onclick="setLang('en')">English</button>
-      <button id="btnLangZh" onclick="setLang('zh')">中文</button>
-      <button id="btnLangBoth" class="selected" onclick="setLang('both')">EN + 中</button>
-      <span class="divider"></span>
       <button onclick="toggleDir()">Slides (15)</button>
       <button onclick="toggleFullscreen()">Fullscreen</button>
-      <a class="btn-link btn-accent" href="demo.html" target="_blank" rel="noopener">Open Web App</a>
     </div>
   </header>
 
@@ -562,10 +575,10 @@
               </div>
             </div>
             <div class="cover-hero">
-              <img src="presentation_assets/proto_hero_industrial.jpg" alt="Mise AI Target Cantilever Prototype">
+              <img src="presentation_assets/proto_hero_industrial.jpg?v=4" alt="Mise AI Target Cantilever Prototype">
               <div class="cover-hero-tag">
-                <span>Target Retrofit Product Form Factor (Aiming For)</span>
-                <span style="color:#86efac;">Overhead Pointer + 16x2 LCD + Physical STOP + Scale</span>
+                <span>Target Product Form Factor</span>
+                <span style="color:#86efac;">Overhead Pointer · 16x2 LCD · Physical STOP</span>
               </div>
             </div>
           </div>
@@ -579,7 +592,7 @@
       <!-- ==================== SLIDE 2: THE KITCHEN PROBLEM ==================== -->
       <section class="slide" data-title="02. The Everyday Kitchen Problem">
         <div class="slide-head">
-          <div class="section">01 · THE KITCHEN PROBLEM / 厨房痛点</div>
+          <div class="section">01 · THE KITCHEN PROBLEM</div>
           <h2 class="bi">
             <span class="en">Cooking Is Hands-Busy, Time-Sensitive, and Easy to Get Wrong</span>
             <span class="zh">下厨时双手忙碌、节奏紧凑，手机菜谱并不好用</span>
@@ -592,13 +605,13 @@
         <main>
           <div class="split-60-40">
             <div class="media-frame">
-              <img src="presentation_assets/proto_v3_handsfree_split.jpg" alt="Messy phone tapping vs Mise AI cantilever hands-free spotlight">
+              <img src="presentation_assets/proto_v3_handsfree_split.jpg?v=4" alt="Messy phone tapping vs Mise AI cantilever hands-free spotlight">
               <div class="media-cap">
                 <span>Left: Messy wet-hand phone tapping &amp; look-alike bowls</span>
                 <span style="color:#86efac;">Right: Hands-free Mise AI cantilever + emerald pointer</span>
               </div>
             </div>
-            <div style="display:grid; grid-template-rows:repeat(4, minmax(0, 1fr)); gap:10px; min-height:0;">
+            <div class="card-stack-4">
               <div class="card">
                 <div class="kicker">01 · Messy Hands</div>
                 <h3 class="bi"><span class="en">Wet &amp; Floury Hands vs. Touchscreens</span><span class="zh">湿手与面粉无法顺畅触屏</span></h3>
@@ -631,7 +644,7 @@
       <!-- ==================== SLIDE 3: GRADUAL SOLUTION BRIDGE ==================== -->
       <section class="slide" data-title="03. From Problem to Everyday Solution">
         <div class="slide-head">
-          <div class="section">02 · OUR SOLUTION / 循序渐进的解决思路</div>
+          <div class="section">02 · OUR SOLUTION</div>
           <h2 class="bi">
             <span class="en">How Mise AI Turns Any Counter into a Guided Workspace</span>
             <span class="zh">三步把普通厨房台面变成免手引导的智能烹饪台</span>
@@ -729,7 +742,7 @@
       <!-- ==================== SLIDE 4: CLOSED-LOOP EXPERIENCE DIAGRAM ==================== -->
       <section class="slide" data-title="04. Closed-Loop Experience">
         <div class="slide-head">
-          <div class="section">03 · CLOSED-LOOP EXPERIENCE / 闭环交互机制</div>
+          <div class="section">03 · CLOSED-LOOP EXPERIENCE</div>
           <h2 class="bi">
             <span class="en">One Continuous Closed Loop Between Eyes, Voice, and Hardware</span>
             <span class="zh">视觉、语音与桌面硬件协同构成的完整闭环</span>
@@ -826,7 +839,7 @@
       <!-- ==================== SLIDE 5: TARGET INDUSTRIAL PRODUCT VISION ==================== -->
       <section class="slide" data-title="05. Target Product Vision">
         <div class="slide-head">
-          <div class="section">04 · TARGET PRODUCT FORM FACTOR / 目标产品形态</div>
+          <div class="section">04 · TARGET PRODUCT FORM FACTOR</div>
           <h2 class="bi">
             <span class="en">What We Aim For: A Retrofit Desk-Clamped Cantilever Unit</span>
             <span class="zh">目标产品形态：免改造夹持式厨房悬臂主机</span>
@@ -839,13 +852,13 @@
         <main>
           <div class="split-60-40">
             <div class="media-frame">
-              <img src="presentation_assets/proto_hero_industrial.jpg" alt="Mise AI Target Cantilever Industrial Prototype">
+              <img src="presentation_assets/proto_hero_industrial.jpg?v=4" alt="Mise AI Target Cantilever Industrial Prototype">
               <div class="media-cap">
                 <span>TARGET INDUSTRIAL PROTOTYPE (AIMING FOR)</span>
                 <span style="color:#86efac;">Matte Forest-Green Cantilever + Smart Scale Pad</span>
               </div>
             </div>
-            <div style="display:grid; grid-template-rows:repeat(4, minmax(0, 1fr)); gap:10px; min-height:0;">
+            <div class="card-stack-4">
               <div class="card mint">
                 <div class="kicker">Overhead Vision &amp; Pointer Head</div>
                 <h3 class="bi"><span class="en">Downward Camera + Emerald Ring</span><span class="zh">顶部下视相机 + 绿光指引环</span></h3>
@@ -878,7 +891,7 @@
       <!-- ==================== SLIDE 6: UNIFIED MODULAR HARDWARE ARCHITECTURE ==================== -->
       <section class="slide" data-title="06. Modular Product Architecture">
         <div class="slide-head">
-          <div class="section">05 · MODULAR HARDWARE ARCHITECTURE / 模块化工业结构</div>
+          <div class="section">05 · MODULAR HARDWARE ARCHITECTURE</div>
           <h2 class="bi">
             <span class="en">Inside the Cantilever Unit: Four Clean Functional Modules</span>
             <span class="zh">悬臂主机内部拆解：四大清晰功能模块</span>
@@ -891,13 +904,13 @@
         <main>
           <div class="split-60-40">
             <div class="media-frame light-frame light-contain">
-              <img src="presentation_assets/proto_v3_exploded_cantilever.jpg" alt="Exploded Isometric View of Mise AI Green Cantilever Unit">
+              <img src="presentation_assets/proto_v3_exploded_cantilever.jpg?v=4" alt="Exploded Isometric View of Mise AI Green Cantilever Unit">
               <div class="media-cap">
                 <span>Unified Cantilever Exploded View (Same Target Unit)</span>
                 <span style="color:#86efac;">Optical Head · Main Console · C-Clamp · Scale Pad</span>
               </div>
             </div>
-            <div style="display:grid; grid-template-rows:repeat(4, minmax(0, 1fr)); gap:10px; min-height:0;">
+            <div class="card-stack-4">
               <div class="card">
                 <div class="kicker">Module 01 · Overhead Arm</div>
                 <h3 class="bi"><span class="en">Camera Lens + Emerald LED Ring</span><span class="zh">俯拍镜头与绿光灯环模组</span></h3>
@@ -930,7 +943,7 @@
       <!-- ==================== SLIDE 7: WORKING BENCH MVP vs TARGET PROTOTYPE ==================== -->
       <section class="slide" data-title="07. Working MVP Today vs Target Prototype">
         <div class="slide-head">
-          <div class="section">06 · HARDWARE REALITY / 今日实物原型 vs 目标产品形态</div>
+          <div class="section">06 · HARDWARE REALITY</div>
           <h2 class="bi">
             <span class="en">Validated Today on Real Hardware, Designed for Tomorrow's Enclosure</span>
             <span class="zh">今天用真实硬件闭环验证，面向明天的完整产品外壳</span>
@@ -943,7 +956,7 @@
         <main>
           <div class="split-60-40">
             <div class="media-frame light-frame light-contain">
-              <img src="presentation_assets/proto_v3_bench_to_cantilever.jpg" alt="Arduino Bench MVP vs Target Green Cantilever Prototype">
+              <img src="presentation_assets/proto_v3_bench_to_cantilever.jpg?v=4" alt="Arduino Bench MVP vs Target Green Cantilever Prototype">
               <div class="media-cap">
                 <span>Left: Working Physical Bench MVP (Today)</span>
                 <span style="color:#86efac;">Right: Target Cantilever Enclosure (Aiming For)</span>
@@ -960,7 +973,7 @@
                 </ul>
               </div>
               <div class="media-frame" style="flex:1.05;">
-                <img src="presentation_assets/real_8_ingredients_ready.jpg" alt="Real kitchen bench with 8 ingredients and glowing Arduino LCD">
+                <img src="presentation_assets/real_8_ingredients_ready.jpg?v=4" alt="Real kitchen bench with 8 ingredients and glowing Arduino LCD">
                 <div class="media-cap">
                   <span>Actual Filmed Kitchen Counter Setup (8/8 Ready on LCD)</span>
                 </div>
@@ -977,7 +990,7 @@
       <!-- ==================== SLIDE 8: CORE TECHNOLOGIES (HIGH CONTRAST) ==================== -->
       <section class="slide" data-title="08. Core Technologies & System Stack">
         <div class="slide-head">
-          <div class="section">07 · SYSTEM ARCHITECTURE / 核心技术栈</div>
+          <div class="section">07 · SYSTEM ARCHITECTURE</div>
           <h2 class="bi">
             <span class="en">Three Cooperative Layers: Cloud Intelligence + Local Hardware Safety</span>
             <span class="zh">三层协同架构：云端多模态大脑 + 本地确定性安全硬件</span>
@@ -1059,7 +1072,7 @@
       <!-- ==================== SLIDE 9: LIVE DEMO 1 (CLIP 1) ==================== -->
       <section class="slide" data-title="09. Live Demo 1 - Proactive 8-Ingredient Scan">
         <div class="slide-head">
-          <div class="section">08 · REAL KITCHEN DEMO 1 / 实拍演示一：语音选菜与主动识材</div>
+          <div class="section">08 · REAL KITCHEN DEMO 1</div>
           <h2 class="bi">
             <span class="en">Voice Menu Selection &amp; Proactive 8-Ingredient Detection</span>
             <span class="zh">免手语音点菜，主动识别台面8种真实食材</span>
@@ -1072,8 +1085,8 @@
         <main>
           <div class="split-65-35">
             <div class="media-frame contain">
-              <video controls preload="metadata" playsinline poster="presentation_assets/clip_01_poster.jpg">
-                <source src="presentation_assets/clip_01_proactive_8_ingredients.mp4" type="video/mp4">
+              <video controls preload="metadata" playsinline poster="presentation_assets/clip_01_poster.jpg?v=4">
+                <source src="presentation_assets/clip_01_proactive_8_ingredients.mp4?v=4" type="video/mp4">
               </video>
               <div class="media-cap">
                 <span>Clip 1 · Voice Menu + Proactive 8/8 Ingredient Scan (Real Kitchen + Arduino)</span>
@@ -1108,7 +1121,7 @@
       <!-- ==================== SLIDE 10: LIVE DEMO 2 (CLIP 2) ==================== -->
       <section class="slide" data-title="10. Live Demo 2 - Timers & Emergency STOP">
         <div class="slide-head">
-          <div class="section">09 · REAL KITCHEN DEMO 2 / 实拍演示二：实时计时与物理急停</div>
+          <div class="section">09 · REAL KITCHEN DEMO 2</div>
           <h2 class="bi">
             <span class="en">Synchronized Cooking Timers &amp; 1-Press Kitchen Emergency STOP</span>
             <span class="zh">双端同步烹饪倒计时，遇险一按物理急停</span>
@@ -1121,8 +1134,8 @@
         <main>
           <div class="split-65-35">
             <div class="media-frame contain">
-              <video controls preload="metadata" playsinline poster="presentation_assets/real_d2_stop_pressed.jpg">
-                <source src="presentation_assets/clip_02_live_timer_and_d2_stop.mp4" type="video/mp4">
+              <video controls preload="metadata" playsinline poster="presentation_assets/real_d2_stop_pressed.jpg?v=4">
+                <source src="presentation_assets/clip_02_live_timer_and_d2_stop.mp4?v=4" type="video/mp4">
               </video>
               <div class="media-cap">
                 <span>Clip 2 · 15s Egg Timer, 25s Stir-Fry Timer &amp; Physical D2 STOP Latch</span>
@@ -1157,7 +1170,7 @@
       <!-- ==================== SLIDE 11: LIVE DEMO 3 (CLIP 3) ==================== -->
       <section class="slide" data-title="11. Live Demo 3 - Stir-Fry to Dish Complete">
         <div class="slide-head">
-          <div class="section">10 · REAL KITCHEN DEMO 3 / 实拍演示三：翻炒出锅与完成反馈</div>
+          <div class="section">10 · REAL KITCHEN DEMO 3</div>
           <h2 class="bi">
             <span class="en">From Resumed Stir-Fry to Plated Carrot Egg Fried Rice</span>
             <span class="zh">恢复烹饪、顺畅翻炒直至美味出锅</span>
@@ -1170,8 +1183,8 @@
         <main>
           <div class="split-65-35">
             <div class="media-frame contain">
-              <video controls preload="metadata" playsinline poster="presentation_assets/real_dish_complete_hero.jpg">
-                <source src="presentation_assets/clip_03_stirfry_to_dish_complete.mp4" type="video/mp4">
+              <video controls preload="metadata" playsinline poster="presentation_assets/real_dish_complete_hero.jpg?v=4">
+                <source src="presentation_assets/clip_03_stirfry_to_dish_complete.mp4?v=4" type="video/mp4">
               </video>
               <div class="media-cap">
                 <span>Clip 3 · Clean Stovetop Guidance to Plated Dish Complete</span>
@@ -1180,7 +1193,7 @@
             </div>
             <div style="display:flex; flex-direction:column; gap:12px; min-height:0;">
               <div class="media-frame" style="flex:1.15;">
-                <img src="presentation_assets/real_dish_complete_hero.jpg" alt="Plated Carrot Egg Fried Rice next to Arduino LCD reading Dish Complete">
+                <img src="presentation_assets/real_dish_complete_hero.jpg?v=4" alt="Plated Carrot Egg Fried Rice next to Arduino LCD reading Dish Complete">
                 <div class="media-cap"><span>Real Finished Dish + "Dish Complete!" LCD</span></div>
               </div>
               <div class="card mint" style="flex:1;">
@@ -1200,7 +1213,7 @@
       <!-- ==================== SLIDE 12: UNDER THE HOOD (VISUAL STORYBOARD) ==================== -->
       <section class="slide" data-title="12. How Vision, Scaling & Weighing Work">
         <div class="slide-head">
-          <div class="section">11 · SMART CAPABILITIES / 核心智能体验拆解</div>
+          <div class="section">11 · SMART CAPABILITIES</div>
           <h2 class="bi">
             <span class="en">How Vision, Portion Adaptation, and Smart Weighing Prevent Mistakes</span>
             <span class="zh">视觉识别、自动缩放与差值称重如何避免下厨出错</span>
@@ -1296,7 +1309,7 @@
       <!-- ==================== SLIDE 13: MULTI-DEVICE EXPERIENCE ==================== -->
       <section class="slide" data-title="13. Seamless Multi-Device Experience">
         <div class="slide-head">
-          <div class="section">12 · MULTI-DEVICE CO-PILOT / 手机与桌面多端同步</div>
+          <div class="section">12 · MULTI-DEVICE CO-PILOT</div>
           <h2 class="bi">
             <span class="en">Use Any Phone as the Counter Camera, Synced Live to Desktop &amp; Arduino</span>
             <span class="zh">手机即刻变身台面相机，与桌面端及硬件实时同步</span>
@@ -1310,11 +1323,11 @@
           <div class="split-65-35">
             <div class="device-showcase">
               <div class="media-frame contain">
-                <img src="presentation_assets/ui_desktop_populated.png" alt="Populated Desktop Mise AI Live Co-Pilot showing 8/8 real ingredients">
+                <img src="presentation_assets/ui_desktop_populated.png?v=4" alt="Populated Desktop Mise AI Live Co-Pilot showing 8/8 real ingredients">
                 <div class="media-cap"><span>Desktop Counter Console (Live 8/8 Kitchen View)</span></div>
               </div>
               <div class="phone-bezel">
-                <img src="presentation_assets/ui_mobile_populated.png" alt="Populated Mobile Mise AI Glass UI showing real kitchen counter">
+                <img src="presentation_assets/ui_mobile_populated.png?v=4" alt="Populated Mobile Mise AI Glass UI showing real kitchen counter">
                 <div class="media-cap" style="justify-content:center; padding:6px 8px; font-size:11px;"><span>Mobile Glass UI</span></div>
               </div>
             </div>
@@ -1346,7 +1359,7 @@
       <!-- ==================== SLIDE 14: FUTURE PROTOTYPING ROADMAP ==================== -->
       <section class="slide" data-title="14. Future Prototyping Roadmap">
         <div class="slide-head">
-          <div class="section">13 · PROTOTYPING ROADMAP / 产品演进路线</div>
+          <div class="section">13 · PROTOTYPING ROADMAP</div>
           <h2 class="bi">
             <span class="en">From Working Bench MVP to Seamless Under-Cabinet Spatial AI</span>
             <span class="zh">从桌面硬件验证原型，走向橱柜嵌入式空间投影助手</span>
@@ -1359,7 +1372,7 @@
         <main>
           <div class="split-60-40">
             <div class="media-frame">
-              <img src="presentation_assets/proto_future_spatial_ar.jpg" alt="Future Mise AI v2.0 Under-Cabinet Spatial Optical Projection">
+              <img src="presentation_assets/proto_future_spatial_ar.jpg?v=4" alt="Future Mise AI v2.0 Under-Cabinet Spatial Optical Projection">
               <div class="media-cap">
                 <span>Future Vision (v2.0): Under-Cabinet Optical Countertop Projection</span>
                 <span style="color:#86efac;">Zero-Screen Spatial Cooking</span>
@@ -1393,7 +1406,7 @@
       <!-- ==================== SLIDE 15: CONCLUSION & TEAM SHOWCASE ==================== -->
       <section class="slide dark" data-title="15. Conclusion & Team Showcase">
         <div class="slide-head">
-          <div class="section">14 · CONCLUSION / 总结与致谢</div>
+          <div class="section">14 · CONCLUSION</div>
           <h2 class="bi">
             <span class="en">Mise AI: Bringing Sight, Voice, and Physical Safety to Every Kitchen</span>
             <span class="zh">Mise AI：把视觉理解、自然语音与物理安全带进每个厨房</span>
@@ -1406,14 +1419,14 @@
         <main>
           <div class="grid-2 fill-h" style="flex:1.35;">
             <div class="media-frame" style="border-color:rgba(134,239,172,0.35);">
-              <img src="presentation_assets/proto_hero_industrial.jpg" alt="Mise AI Target Cantilever Prototype">
+              <img src="presentation_assets/proto_hero_industrial.jpg?v=4" alt="Mise AI Target Cantilever Prototype">
               <div class="media-cap">
                 <span>Target Retrofit Product Vision</span>
                 <span style="color:#86efac;">Desk-Clamped Cantilever + Scale</span>
               </div>
             </div>
             <div class="media-frame" style="border-color:rgba(134,239,172,0.35);">
-              <img src="presentation_assets/real_dish_complete_hero.jpg" alt="Real Cooked Carrot Egg Fried Rice and Arduino Hardware">
+              <img src="presentation_assets/real_dish_complete_hero.jpg?v=4" alt="Real Cooked Carrot Egg Fried Rice and Arduino Hardware">
               <div class="media-cap">
                 <span>Validated Real-Kitchen MVP</span>
                 <span style="color:#86efac;">Cooked Live with Working Arduino</span>
