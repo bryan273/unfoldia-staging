@@ -1383,7 +1383,7 @@ export async function mountS03(host, route, ctx) {
     }
     const cgIdEffective = node.cgId || (isW2 ? node.stageCgId : null);
     const cgSource = illustration(node) || (isW2 && node.stageCgId ? art(node.stageCgId) : null);
-    if (playerSpeaking || (!cgSource && !cur.choices.length && !cur.gameplay)) reader.append(speaker);
+    if (playerSpeaking || (isW2 && cgSource && who) || (!cgSource && !cur.choices.length && !cur.gameplay)) reader.append(speaker);
     // The opening slates are visual, so include the place in the spoken text alternative.
     if (node.stageCue?.captionKey) speaker.setAttribute("aria-label", L.text(node.stageCue.captionKey));
     if (node.stageCue?.look && ["Jade","Teacups","WinterAir","SpringAir","Promise","DistantBell"].includes(node.sfxId))

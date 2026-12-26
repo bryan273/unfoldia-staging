@@ -162,17 +162,271 @@ export function openStore(identity, config) {
       typeof BroadcastChannel === "function"
         ? new BroadcastChannel("wi3")
         : null;
-  let view, db, timer, off;
+  let view, db, timer, off, cloudTimer = null, cloudPulled = false, cloudDirty = false, cloudInFlight = false;
+  const cloudConfig = () => {
+    const api = window.UnfoldiaAccountV2;
+    if (!api) return null;
+    const enabled =
+      window.__wiCloudSyncEnabled === true ||
+      Boolean(api.cachedConfig?.()?.whatif_cloud_sync === true);
+    if (!enabled || !api.ACCOUNT_URL) return null;
+    return api;
+  };
+  const canCloudSync = () =>
+    Boolean(
+      local &&
+        owner.startsWith("u:") &&
+        me.verified === true &&
+        navigator.onLine &&
+        cloudConfig(),
+    );
+  async function cloudApi(op, payload, keepalive = false) {
+    const api = cloudConfig();
+    const tok = token();
+    if (!api || !tok) return null;
+    const visitor = api.getVisitorId ? api.getVisitorId() : "wi_user";
+    const res = await fetch(api.ACCOUNT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-visitor-id": visitor,
+        "x-session": tok,
+      },
+      body: JSON.stringify({ op, visitor, namespace: ns, ...payload }),
+      keepalive: Boolean(keepalive),
+      cache: "no-store",
+      credentials: "omit",
+    });
+    if (!res.ok) return null;
+    return res.json().catch(() => null);
+  }
+  function runProgressScore(r) {
+    if (!r || typeof r !== "object") return 0;
+    const ch = Number(r.chapter || 0);
+    const comp = Array.isArray(r.completed) ? r.completed.length : 0;
+    const seq = Number(r.seq || 0);
+    return ch * 10000 + comp * 1000 + seq;
+  }
+  function mergeCloudData(localData, cloudData) {
+    if (!cloudData || typeof cloudData !== "object") return null;
+    if (cloudData.owner !== localData.owner) return null;
+    const merged = structuredClone(localData);
+    const localRev = Number(localData.revision || 0);
+    const cloudRev = Number(cloudData.revision || 0);
+    const cloudWinsMeta = cloudRev > localRev;
+    let changed = false;
+
+    // Union runs by runId, preferring higher progress score
+    const runMap = new Map();
+    for (const r of merged.runs || []) runMap.set(r.runId, r);
+    for (const cr of cloudData.runs || []) {
+      if (!cr?.runId) continue;
+      const lr = runMap.get(cr.runId);
+      if (!lr || runProgressScore(cr) > runProgressScore(lr)) {
+        runMap.set(cr.runId, structuredClone(cr));
+        changed = true;
+      }
+    }
+    if (changed) merged.runs = Array.from(runMap.values());
+
+    // Merge active map per storyId
+    merged.active = { ...(merged.active || {}) };
+    for (const [sid, rid] of Object.entries(cloudData.active || {})) {
+      if (!merged.active[sid] || cloudWinsMeta) {
+        if (merged.active[sid] !== rid && runMap.has(rid)) {
+          merged.active[sid] = rid;
+          changed = true;
+        }
+      }
+    }
+
+    // Union unlocks by storyId + chapterId
+    const unlockKeys = new Set((merged.unlocks || []).map((u) => `${u.storyId}:${u.chapterId}`));
+    for (const u of cloudData.unlocks || []) {
+      const uk = `${u.storyId}:${u.chapterId}`;
+      if (!unlockKeys.has(uk)) {
+        merged.unlocks.push(structuredClone(u));
+        unlockKeys.add(uk);
+        changed = true;
+      }
+    }
+
+    // Union owned SKUs
+    const ownedSet = new Set(merged.owned || []);
+    for (const sku of cloudData.owned || []) {
+      if (!ownedSet.has(sku)) {
+        merged.owned.push(sku);
+        ownedSet.add(sku);
+        changed = true;
+      }
+    }
+
+    // Union ledger receipts
+    const receiptIds = new Set((merged.ledger || []).map((x) => x.receiptId));
+    for (const entry of cloudData.ledger || []) {
+      if (entry?.receiptId && !receiptIds.has(entry.receiptId)) {
+        merged.ledger.push(structuredClone(entry));
+        receiptIds.add(entry.receiptId);
+        changed = true;
+      }
+    }
+
+    // Merge s03 state (runs, opened, cgs, purchases, days, byStory)
+    if (cloudData.s03 && typeof cloudData.s03 === "object") {
+      const cs = cloudData.s03;
+      const ls = (merged.s03 =
+        merged.s03 && typeof merged.s03 === "object"
+          ? merged.s03
+          : { runs: {}, active: null, opened: [], days: {}, cgs: [], purchases: [], starter: false });
+      ls.runs = ls.runs && typeof ls.runs === "object" ? ls.runs : {};
+      for (const [sid, cRun] of Object.entries(cs.runs || {})) {
+        if (cRun && runProgressScore(cRun) > runProgressScore(ls.runs[sid])) {
+          ls.runs[sid] = structuredClone(cRun);
+          changed = true;
+        }
+      }
+      if (cs.active && (!ls.active || cloudWinsMeta)) {
+        if (ls.active !== cs.active) {
+          ls.active = cs.active;
+          changed = true;
+        }
+      }
+      for (const key of ["opened", "cgs"]) {
+        if (Array.isArray(cs[key])) {
+          ls[key] = Array.isArray(ls[key]) ? ls[key] : [];
+          for (const item of cs[key]) {
+            if (!ls[key].includes(item)) {
+              ls[key].push(item);
+              changed = true;
+            }
+          }
+        }
+      }
+      if (Array.isArray(cs.purchases)) {
+        ls.purchases = Array.isArray(ls.purchases) ? ls.purchases : [];
+        const pIds = new Set(ls.purchases.map((p) => p?.receiptId));
+        for (const p of cs.purchases) {
+          if (p?.receiptId && !pIds.has(p.receiptId)) {
+            ls.purchases.push(structuredClone(p));
+            pIds.add(p.receiptId);
+            changed = true;
+          }
+        }
+      }
+      if (cs.days && typeof cs.days === "object") {
+        ls.days = ls.days && typeof ls.days === "object" ? ls.days : {};
+        for (const [day, toks] of Object.entries(cs.days)) {
+          if (!Array.isArray(toks)) continue;
+          ls.days[day] = Array.isArray(ls.days[day]) ? ls.days[day] : [];
+          for (const tok of toks) {
+            if (!ls.days[day].includes(tok)) {
+              ls.days[day].push(tok);
+              changed = true;
+            }
+          }
+        }
+      }
+      if (cs.byStory && typeof cs.byStory === "object") {
+        ls.byStory = ls.byStory && typeof ls.byStory === "object" ? ls.byStory : {};
+        for (const [sid, cSlot] of Object.entries(cs.byStory)) {
+          if (!cSlot || typeof cSlot !== "object") continue;
+          const lSlot = (ls.byStory[sid] ??= { opened: [], cgs: [], endings: [] });
+          for (const key of ["opened", "cgs", "endings"]) {
+            if (Array.isArray(cSlot[key])) {
+              lSlot[key] = Array.isArray(lSlot[key]) ? lSlot[key] : [];
+              for (const item of cSlot[key]) {
+                if (!lSlot[key].includes(item)) {
+                  lSlot[key].push(item);
+                  changed = true;
+                }
+              }
+            }
+          }
+          if (cSlot.vow && !lSlot.vow) {
+            lSlot.vow = structuredClone(cSlot.vow);
+            changed = true;
+          }
+        }
+      }
+      if (cs.starter && !ls.starter) {
+        ls.starter = true;
+        changed = true;
+      }
+    }
+
+    if (cloudWinsMeta) {
+      if (typeof cloudData.balance === "number" && cloudData.balance !== merged.balance) {
+        merged.balance = cloudData.balance;
+        changed = true;
+      }
+      if (cloudData.profile && typeof cloudData.profile === "object") {
+        merged.profile = { ...(merged.profile || {}), ...cloudData.profile };
+        changed = true;
+      }
+    }
+
+    if (!changed) return null;
+    merged.revision = Math.max(localRev, cloudRev) + 1;
+    merged.cursor = Math.max(Number(merged.cursor || 0), Number(cloudData.cursor || 0), merged.revision);
+    return merged;
+  }
+  async function pullCloudOnce() {
+    if (cloudPulled || !canCloudSync()) return;
+    cloudPulled = true;
+    try {
+      const out = await cloudApi("whatif_state_get", {});
+      const remote = out && out.state ? out.state : null;
+      if (!remote || signal.aborted) return;
+      const updated = await tx((box, s, save) => {
+        const merged = mergeCloudData(box.data, remote);
+        if (!merged) return null;
+        save(merged);
+        return merged;
+      });
+      if (updated && !signal.aborted) {
+        publish(updated, []);
+        emit();
+      }
+    } catch {
+      // Graceful offline / unprovisioned fallback to IndexedDB
+    }
+  }
+  async function flushCloudPush(keepalive = false) {
+    if (!cloudDirty || !canCloudSync() || (cloudInFlight && !keepalive)) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = null;
+    cloudDirty = false;
+    cloudInFlight = true;
+    try {
+      const snap = await tx((box) => structuredClone(box.data));
+      if (!snap || signal.aborted) return;
+      await cloudApi("whatif_state_put", { state: snap }, keepalive);
+    } catch {
+      cloudDirty = true;
+    } finally {
+      cloudInFlight = false;
+    }
+  }
+  function scheduleCloudPush() {
+    if (!canCloudSync()) return;
+    cloudDirty = true;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(() => {
+      flushCloudPush(false);
+    }, 1500);
+  }
   function emit() {
     for (const fn of listeners) fn(view);
   }
   function close() {
     if (signal.aborted) return;
+    if (cloudDirty) flushCloudPush(true);
     view = null;
     abort.abort();
     db?.close();
     channel?.close();
     clearTimeout(timer);
+    clearTimeout(cloudTimer);
     off?.();
     emit();
     listeners.clear();
@@ -316,8 +570,8 @@ export function openStore(identity, config) {
     return true;
   }
   async function read() {
-    if (local || !navigator.onLine)
-      return tx((box, s, save) => {
+    if (local || !navigator.onLine) {
+      const snap = await tx((box, s, save) => {
         const { data, pending } = box;
         if (local) {
           calendar(data, zone, Date.now(), dailyLimit.device);
@@ -327,7 +581,13 @@ export function openStore(identity, config) {
           if (a || g) save();
         }
         return { data, pending };
-      }).then((x) => publish(x.data, x.pending, !local));
+      });
+      const out = publish(snap.data, snap.pending, !local);
+      if (local && canCloudSync() && !cloudPulled) {
+        pullCloudOnce().catch(() => {});
+      }
+      return out;
+    }
     const d = await request(
       "/snapshot?after=" +
         (view?.cursor || 0) +
@@ -492,6 +752,7 @@ export function openStore(identity, config) {
       if (commit.d) {
         publish(commit.d, []);
         notify();
+        scheduleCloudPush();
       }
       return freeze(commit.result);
     } catch (e) {
@@ -635,6 +896,7 @@ export function openStore(identity, config) {
       if (commit.d) {
         publish(commit.d, []);
         notify();
+        scheduleCloudPush();
       }
       return freeze(commit.result);
     } catch (e) {
@@ -683,7 +945,15 @@ export function openStore(identity, config) {
   document.addEventListener(
     "visibilitychange",
     () => {
-      if (!document.hidden) refresh();
+      if (document.hidden) flushCloudPush(true);
+      else refresh();
+    },
+    { signal },
+  );
+  window.addEventListener(
+    "pagehide",
+    () => {
+      flushCloudPush(true);
     },
     { signal },
   );
