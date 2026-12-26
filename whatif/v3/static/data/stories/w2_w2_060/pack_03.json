@@ -398,7 +398,7 @@
                 {
                   "id": "ch32.s01.n003.c_d",
                   "branch": "D",
-                  "label": "Nếu từng chiếm quyền Admin từ thiết bị Lâm Triết (Server_Purge < 60, Countdown_Remaining >= 45) - Quản Trị Viên Mới bị kẹt lại trong hệ thống! (Khóa KẾT CỤC 4)",
+                  "label": "Nếu từng chiếm quyền Admin từ thiết bị Lâm Triết (Server_Purge < 60, Countdown_Remaining >= 45) - Quản Trị Viên Mới bị kẹt lại trong hệ thống!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -643,7 +643,7 @@
               "sceneId": "ch33.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Qu_n_c__ph__c_ng_ngh__ng_p_tr_n__nh_n_ng_ban_mai_b_n___i_l__th_nh_ph___m_n_h_nh__i_n_tho_i___t_tr_n_b_n_hi_n_th__gi__07_30_b_nh_th__ng_kh_ng_c_n___ng_h____m_ng__c",
               "bgmId": "Bản hòa tấu guitar acoustic hòa cùng tiếng piano tươi sáng, rạng rỡ khởi đầu mới",
               "cgId": null,
@@ -651,8 +651,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -673,8 +672,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 1
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s01.n006",
+                          "optionId": "ch33.s01.n006.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s01.n006",
+                          "optionId": "ch33.s01.n006.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -707,8 +726,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s01.n006",
+                          "optionId": "ch33.s01.n006.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s01.n006",
+                          "optionId": "ch33.s01.n006.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -861,7 +900,7 @@
               "sceneId": "ch33.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Tr__s__C_c_C_nh_S_t_H_nh_S____An_Ninh_M_ng_th_nh_ph__ng_p_n_ng_s_m__tr_n_b_n_l_m_vi_c___t_hu_n_ch__ng_danh_d__v__h__s__kh_p_l_i_v___n_L_m_Tri_t",
               "bgmId": "Nhạc nền giao hưởng nhẹ nhàng, trang nghiêm và ấm áp tình đồng đội chuyển hóa thành tình yêu",
               "cgId": null,
@@ -869,8 +908,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -891,8 +929,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s02.n005",
+                          "optionId": "ch33.s02.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s02.n005",
+                          "optionId": "ch33.s02.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -925,8 +983,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s02.n005",
+                          "optionId": "ch33.s02.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s02.n005",
+                          "optionId": "ch33.s02.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1057,7 +1135,7 @@
               "sceneId": "ch33.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Ph_ng_m_y_ch__ng_m_t_i_om_im_l_m_sau_khi_ng_t_ngu_n__tr_n_b_n_ph_m_ch__c_n_l_i_c_p_k_nh_g_ng_m_ng_quen_thu_c_c_a_Tr_n_Kha_n_m_c____c_d__i__nh___n_pin",
               "bgmId": "Tiếng đàn piano chậm rãi, man mác buồn và đầy dư vị tiếc nuối",
               "cgId": null,
@@ -1065,8 +1143,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1087,8 +1164,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s03.n004",
+                          "optionId": "ch33.s03.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s03.n004",
+                          "optionId": "ch33.s03.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1121,8 +1218,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 4
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s03.n004",
+                          "optionId": "ch33.s03.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s03.n004",
+                          "optionId": "ch33.s03.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},

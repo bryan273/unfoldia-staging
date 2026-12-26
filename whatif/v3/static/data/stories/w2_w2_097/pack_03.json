@@ -593,14 +593,16 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Hết Chương 31 - Đón đọc Chương 32: \"Nghi Thức Phá Nguyền & Bến Đỗ Bình Minh\")",
+              "text": "",
               "bgId": "BG_MAELSTROM_CORE_FINAL_BATTLE",
               "bgmId": "BGM_DESTINY_ALTAR_ARRIVAL",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1148,14 +1150,16 @@
               "sceneId": "ch33.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A",
+              "text": "",
               "bgId": "BG_BLACKWOOD_SHIP_MAIN_DECK_STORM",
               "bgmId": "BGM_HEART_OF_OCEAN_RECLAIM",
-              "cgId": "CG_W2097_07",
-              "sfxId": "SFX_CHAIN_SNAP_CRYSTAL_RESONANCE",
+              "cgId": null,
+              "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1170,11 +1174,16 @@
               "text": "Bạn không chần chừ một phần giây nào, đạp mạnh lên thành thùng gỗ rồi bật nhảy vút lên không trung giữa cơn mưa tầm tã.",
               "bgId": "BG_BLACKWOOD_SHIP_MAIN_DECK_STORM",
               "bgmId": "BGM_HEART_OF_OCEAN_RECLAIM",
-              "cgId": null,
-              "sfxId": null,
+              "cgId": "CG_W2097_07",
+              "sfxId": "SFX_CHAIN_SNAP_CRYSTAL_RESONANCE",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch33.s01.n006",
+                  "optionId": "ch33.s01.n006.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1197,7 +1206,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch33.s01.n006",
+                  "optionId": "ch33.s01.n006.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2271,14 +2285,16 @@
               "sceneId": "ch36.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Hệ thống tổng kết các chỉ số Hàng Hải, Chiến Đấu, Mưu Trí, Tình Cảm và lựa chọn tại Chương 36 để mở ra 1 trong 5 Kết Cục Đầy Đủ dưới đây.)",
+              "text": "",
               "bgId": "B_i_C_t_V_ng_V_nh_B_nh_Minh_l_c_ho_ng_h_n",
               "bgmId": "Nhạc violin dân gian và trống nhịp sôi động, ấm áp",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2551,7 +2567,7 @@
               "sceneId": "ch37.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn B tại Chương 36, Mưu Trí >= 13, Tình Cảm >= 13)",
+              "text": "",
               "bgId": "M_i_T_u_Bu_m_Tr_ng_M_i_V__n_Ra_Bi_n_L_n_l_c_b_nh_minh",
               "bgmId": "Nhạc giao hưởng phiêu lưu lãng mạn, rộn ràng và đầy tự do",
               "cgId": null,
@@ -2559,8 +2575,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2717,7 +2732,7 @@
               "sceneId": "ch37.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn C tại Chương 36, Hàng Hải >= 15, Chiến Đấu >= 13)",
+              "text": "",
               "bgId": "Boong_K__H_m_Ho_ng_Gia_T_i_C_ng_Th",
               "bgmId": "Nhạc hành khúc hải quân trang trọng, ấm áp và hào hùng",
               "cgId": null,
@@ -2725,8 +2740,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2861,7 +2875,7 @@
               "sceneId": "ch37.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn D tại Chương 36 nhưng Mưu Trí < 11 hoặc Chiến Đấu < 11)",
+              "text": "",
               "bgId": "V_ng_Bi_n_C_c_Nam___y_B_ng_Tr_i_L_p_L_nh",
               "bgmId": "Nhạc sáo và đàn dây hùng vĩ, tự tại",
               "cgId": null,
@@ -2869,8 +2883,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2949,7 +2962,7 @@
               "sceneId": "ch37.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "[Quay lại Chương 36]",
+              "text": "",
               "bgId": "y_V_c_Xo_y_N__c_C____i",
               "bgmId": "Nhạc nền bi tráng, sâu lắng rồi tan vào tiếng sóng",
               "cgId": null,
@@ -2957,8 +2970,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2983,7 +2995,7 @@
               "sceneId": "ch37.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn D tại Chương 36 với Hàng Hải >= 13, Mưu Trí >= 13, Chiến Đấu >= 12)",
+              "text": "",
               "bgId": "y_V_c_Xo_y_N__c_C____i",
               "bgmId": "Nhạc nền bi tráng, sâu lắng rồi tan vào tiếng sóng",
               "cgId": null,
@@ -2991,8 +3003,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 5
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},

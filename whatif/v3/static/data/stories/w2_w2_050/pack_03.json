@@ -4229,14 +4229,16 @@
               "sceneId": "ch40.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Mở Khóa",
+              "text": "",
               "bgId": "BG_W2_050_01",
               "bgmId": "BGM_W2_050_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4286,14 +4288,16 @@
               "sceneId": "ch40.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Lựa chọn miễn phí (Nhánh B)",
+              "text": "",
               "bgId": "BG_W2_050_01",
               "bgmId": "BGM_W2_050_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4717,8 +4721,8 @@
                 {
                   "id": "ch42.s01.n003.c_d",
                   "branch": "D",
-                  "label": "Đứng cạnh Tống Dục - Lời Thề Giữa Cơn Mưa! Nhánh E: Kích hoạt đặc quyền Trái Tim Cộng Hưởng Toàn Phần - Cứu Thế Giới & Cả 4 Người luôn đồng hành hạnh phúc bên bạn! (Khóa KẾT CỤC 5 - Yêu cầu World_Stability >= 95, Heart_Sincerity >= 85 và cả 4 chỉ số thiện cảm >= 80)",
-                  "brief": "Đứng cạnh Tống Dục - Lời Thề Giữa Cơn Mưa! (Khóa KẾT CỤC 4 - Yêu cầu Affection_SongYu >= 85) Nhánh E: Kích hoạt đặc quyền Trái Tim Cộng Hưởng Toàn Phần - Cứu Thế Giới & Cả 4 Người luôn đồng hành hạnh phúc bên bạn! (Khóa KẾT CỤC 5 - Yêu cầu World_Stability >= 95, Heart_Sincerity >= 85 và cả 4 chỉ số thiện cảm >= 80) (Lưu ý: Nếu chỉ số chân thành quá thấp Heart_Sincerity < 45 hoặc để thế giới bất ổn World_Stability < 50, kích hoạt KẾT...",
+                  "label": "Đứng cạnh Tống Dục - Lời Thề Giữa Cơn Mưa! Nhánh E: Kích hoạt đặc quyền Trái Tim Cộng Hưởng Toàn Phần - Cứu Thế Giới & Cả 4 Người luôn đồng hành hạnh phúc bên bạn!",
+                  "brief": "Đứng cạnh Tống Dục - Lời Thề Giữa Cơn Mưa! Nhánh E: Kích hoạt đặc quyền Trái Tim Cộng Hưởng Toàn Phần - Cứu Thế Giới & Cả 4 Người luôn đồng hành hạnh phúc bên bạn! (Lưu ý: Nếu chỉ số chân thành quá thấp Heart_Sincerity < 45 hoặc để thế giới bất ổn World_Stability < 50, kích hoạt KẾT...",
                   "coinCost": 0,
                   "unlockCgId": null,
                   "statDeltas": {},
@@ -5864,7 +5868,7 @@
               "sceneId": "ch43.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "BG_W2_050_01",
               "bgmId": "BGM_W2_050_MAIN",
               "cgId": null,
@@ -5872,8 +5876,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 5
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -5894,8 +5897,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 5
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 5
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch43.s05.n008",
+                          "optionId": "ch43.s05.n008.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch43.s05.n008",
+                          "optionId": "ch43.s05.n008.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -5927,8 +5950,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 6
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 6
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch43.s05.n008",
+                          "optionId": "ch43.s05.n008.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch43.s05.n008",
+                          "optionId": "ch43.s05.n008.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},

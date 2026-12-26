@@ -403,7 +403,7 @@
                 {
                   "id": "ch32.s01.n004.c_c",
                   "branch": "C",
-                  "label": "Thoát ra ngoài ánh sáng nhưng cuộc điểm danh chỉ còn lại vài người - Sống Sót Đơn Độc, mang theo nỗi ám ảnh những thành viên mất tích! (Khóa KẾT CỤC 3 - Yêu cầu Group_Survival < 65 nhưng Doppelganger_Detection >= 50)",
+                  "label": "Thoát ra ngoài ánh sáng nhưng cuộc điểm danh chỉ còn lại vài người - Sống Sót Đơn Độc, mang theo nỗi ám ảnh những thành viên mất tích!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -419,7 +419,7 @@
                 {
                   "id": "ch32.s01.n004.c_d",
                   "branch": "D",
-                  "label": "Nếu mắc bẫy nhầm lẫn ở cổng rào (Doppelganger_Detection < 50, Group_Survival >= 45) - Người Thứ 13 Mới, kẻ mạo danh thế chỗ bạn bước ra khỏi rừng! (Khóa KẾT CỤC 4)",
+                  "label": "Nếu mắc bẫy nhầm lẫn ở cổng rào (Doppelganger_Detection < 50, Group_Survival >= 45) - Người Thứ 13 Mới, kẻ mạo danh thế chỗ bạn bước ra khỏi rừng!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -664,7 +664,7 @@
               "sceneId": "ch33.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "nh___i_ng_p_tr_n_n_ng_v_ng_b_nh_minh_nh_n_xu_ng_con____ng_nh_a_u_n_l__n_b_n_ngo_i_r_ng_th_ng__chi_c_xe_bu_t_tr_i_h___ang_n__m_y_ch__s_n__c__12_th_nh_vi_n__m_nhau_reo_h__h_nh_ph_c",
               "bgmId": "Bản hòa tấu đàn dây hòa cùng guitar acoustic vỡ òa niềm vui chiến thắng và đoàn tụ",
               "cgId": null,
@@ -672,8 +672,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -694,8 +693,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 1
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s01.n007",
+                          "optionId": "ch33.s01.n007.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s01.n007",
+                          "optionId": "ch33.s01.n007.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -860,7 +879,7 @@
               "sceneId": "ch33.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Tr_m_ki_m_l_m_ch_n_n_i_ng_p_tr_n__nh_n_ng_s_m__xung_quanh_l__h_ng_c_y_xanh_m_t_v__l_n_gi__n_i_trong_l_nh__tr_n_b_c_th_m_g____t_hai_ly_tr__g_ng_n_ng_h_i",
               "bgmId": "Tiếng đàn piano dịu dàng, ấm áp và tràn ngập sự nhẹ nhõm sau cơn sinh tử",
               "cgId": null,
@@ -868,8 +887,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -890,8 +908,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s02.n005",
+                          "optionId": "ch33.s02.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s02.n005",
+                          "optionId": "ch33.s02.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -924,8 +962,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s02.n005",
+                          "optionId": "ch33.s02.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s02.n005",
+                          "optionId": "ch33.s02.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1034,7 +1092,7 @@
               "sceneId": "ch33.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Con____ng_nh_a_v_ng_l_ng_d__i_ch_n_n_i_l_c_s_ng_s_m__b_u_tr_i_x_m_b_c_l_nh_l_o__b_n___ng_m_t_m_nh_b_n_c_nh_m_t_hai_ng__i_s_ng_s_t_ki_t_s_c_ch__xe_c_u_h__t_i",
               "bgmId": "Tiếng cello chậm rãi, man mác buồn và đầy dư âm mất mát",
               "cgId": null,
@@ -1042,8 +1100,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1064,8 +1121,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s03.n004",
+                          "optionId": "ch33.s03.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s03.n004",
+                          "optionId": "ch33.s03.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1098,8 +1175,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 4
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s03.n004",
+                          "optionId": "ch33.s03.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch33.s03.n004",
+                          "optionId": "ch33.s03.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},

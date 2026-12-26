@@ -5483,14 +5483,16 @@
               "sceneId": "ch04.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "WHAT IF?\n(W2 DREAMLIFE) - STORY CT-04: BẢY NGÀY TRƯỚC KHI MA TÔN ĐỒ TÔNG",
+              "text": "",
               "bgId": "BG_CT04_05_DUNGEON_OUTSIDE_NIGHT_SNOW",
               "bgmId": "BGM_CT04_SNAKE_IN_GRASS",
               "cgId": "CT04_CH04_S16#q2",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5502,14 +5504,16 @@
               "sceneId": "ch04.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "KỊCH BẢN CHƠI CHI TIẾT - CHƯƠNG 5 ĐẾN CHƯƠNG 8 (NGÀY 2:\nĐÊM TRĂNG HẬU SƠN, NGHI KỊ & ÂM MƯU RÚT LINH CỐT)",
+              "text": "",
               "bgId": "BG_CT04_05_DUNGEON_OUTSIDE_NIGHT_SNOW",
               "bgmId": "BGM_CT04_SNAKE_IN_GRASS",
               "cgId": "CT04_CH04_S16#q3",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -9868,14 +9872,16 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 9.1:",
+              "text": "",
               "bgId": "BG_OUTER_SECT_PATH_DUSK",
               "bgmId": "BGM_MYSTERY_COUNTDOWN",
               "cgId": "CT04_CH09_S04#q2",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -9944,14 +9950,19 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh A) MC: (bước lên hai bước, hạ thấp giọng chỉ đủ để hai người nghe rõ) Ta không tới tìm cổ thư.\nTa tới tìm mật thất nằm bên dưới...",
+              "text": "MC: (bước lên hai bước, hạ thấp giọng chỉ đủ để hai người nghe rõ) Ta không tới tìm cổ thư.\nTa tới tìm mật thất nằm bên dưới...",
               "bgId": "BG_OUTER_SECT_PATH_DUSK",
               "bgmId": "BGM_MYSTERY_COUNTDOWN",
               "cgId": "CT04_CH09_S05#q2",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n015",
+                  "optionId": "ch09.s01.n015.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -9970,7 +9981,12 @@
               "sfxId": null,
               "spriteExpression": "angry",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n015",
+                  "optionId": "ch09.s01.n015.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -9982,14 +9998,19 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh B) MC:\n(lấy từ trong tay áo ra một lá bùa Tịnh Âm màu xanh nhạt) Trưởng lão thủ các tuy đi vắng...",
+              "text": "MC:\n(lấy từ trong tay áo ra một lá bùa Tịnh Âm màu xanh nhạt) Trưởng lão thủ các tuy đi vắng...",
               "bgId": "BG_OUTER_SECT_PATH_DUSK",
               "bgmId": "BGM_MYSTERY_COUNTDOWN",
               "cgId": "CT04_CH09_S06#q0",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n015",
+                  "optionId": "ch09.s01.n015.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -10008,7 +10029,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n015",
+                  "optionId": "ch09.s01.n015.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -10020,14 +10046,19 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh C) MC: (bước nhanh tới khe đá góc hiên,\ngiả vờ trượt chân làm rơi tấm lệnh bài đồng lăn thẳng vào đúng điểm giao nhau của hai...)",
+              "text": "MC: (bước nhanh tới khe đá góc hiên,\ngiả vờ trượt chân làm rơi tấm lệnh bài đồng lăn thẳng vào đúng điểm giao nhau của hai...)",
               "bgId": "BG_OUTER_SECT_PATH_DUSK",
               "bgmId": "BGM_MYSTERY_COUNTDOWN",
               "cgId": "CT04_CH09_S06#q2",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n015",
+                  "optionId": "ch09.s01.n015.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -10046,7 +10077,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n015",
+                  "optionId": "ch09.s01.n015.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -10065,7 +10101,12 @@
               "sfxId": "SFX_WOODEN_DOOR_CREAK - Tiếng cánh cửa gỗ nặng nề khẽ mở ra một khe hẹp vừa đủ hai người lách vào",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n015",
+                  "optionId": "ch09.s01.n015.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -11331,14 +11372,16 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 10.1:",
+              "text": "",
               "bgId": "BG_SACRIFICE_ARCHIVE_CHAMBER",
               "bgmId": "BGM_SILENT_RAGE",
               "cgId": "CT04_CH10_S10#q3",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -11407,14 +11450,19 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh A) MC:\n(bất chấp luồng hàn khí và Ma khí lạnh buốt tỏa ra từ người Yến Quy Trần...)",
+              "text": "MC:\n(bất chấp luồng hàn khí và Ma khí lạnh buốt tỏa ra từ người Yến Quy Trần...)",
               "bgId": "BG_SACRIFICE_ARCHIVE_CHAMBER",
               "bgmId": "BGM_SILENT_RAGE",
               "cgId": "CT04_CH10_S11#q3",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n040",
+                  "optionId": "ch10.s01.n040.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -11426,14 +11474,19 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh B) MC: (cẩn thận cuộn tờ da dê lại, nhét vào tay Yến Quy Trần) Tờ hồ sơ này là bằng chứng thép.\nĐa số đệ tử trong tông môn cũng...",
+              "text": "MC: (cẩn thận cuộn tờ da dê lại, nhét vào tay Yến Quy Trần) Tờ hồ sơ này là bằng chứng thép.\nĐa số đệ tử trong tông môn cũng...",
               "bgId": "BG_SACRIFICE_ARCHIVE_CHAMBER",
               "bgmId": "BGM_SILENT_RAGE",
               "cgId": "CT04_CH10_S12#q0",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n040",
+                  "optionId": "ch10.s01.n040.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -11445,14 +11498,19 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh C) MC: (lùi nhẹ nửa bước, ánh mắt cảnh giác nhìn lên trần đá) Huynh thu lại khí tức đi!\nTrên trần hầm có gắn đá cảm ứng linh...",
+              "text": "MC: (lùi nhẹ nửa bước, ánh mắt cảnh giác nhìn lên trần đá) Huynh thu lại khí tức đi!\nTrên trần hầm có gắn đá cảm ứng linh...",
               "bgId": "BG_SACRIFICE_ARCHIVE_CHAMBER",
               "bgmId": "BGM_SILENT_RAGE",
               "cgId": "CT04_CH10_S12#q1",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n040",
+                  "optionId": "ch10.s01.n040.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -12832,14 +12890,16 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 12.1:",
+              "text": "",
               "bgId": "BG_BAMBOO_BOULDER_HIDE",
               "bgmId": "BGM_BREATHLESS_PROXIMITY",
               "cgId": "CT04_CH12_S07#q1",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -12908,14 +12968,19 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh A) MC:\n(siết chặt tấm ngọc bội Ảnh Ma Tộc ấm áp trong lòng bàn tay...)",
+              "text": "MC:\n(siết chặt tấm ngọc bội Ảnh Ma Tộc ấm áp trong lòng bàn tay...)",
               "bgId": "BG_BAMBOO_BOULDER_HIDE",
               "bgmId": "BGM_BREATHLESS_PROXIMITY",
               "cgId": "CT04_CH12_S08#q1",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n026",
+                  "optionId": "ch12.s01.n026.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -12927,14 +12992,19 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh B) MC: (cẩn thận đeo tấm ngọc bội vào bên trong lớp áo lót,\nánh mắt lóe lên tia sắc bén) Miệng thì bảo không muốn dính dáng...",
+              "text": "MC: (cẩn thận đeo tấm ngọc bội vào bên trong lớp áo lót,\nánh mắt lóe lên tia sắc bén) Miệng thì bảo không muốn dính dáng...",
               "bgId": "BG_BAMBOO_BOULDER_HIDE",
               "bgmId": "BGM_BREATHLESS_PROXIMITY",
               "cgId": "CT04_CH12_S08#q2",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n026",
+                  "optionId": "ch12.s01.n026.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -12946,14 +13016,19 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Xử lý kết quả nhánh C) MC: (cất gọn ngọc bội vào túi Càn Khôn,\nhít sâu điều hòa hơi thở) Hắn là Ma Tôn tương lai...",
+              "text": "MC: (cất gọn ngọc bội vào túi Càn Khôn,\nhít sâu điều hòa hơi thở) Hắn là Ma Tôn tương lai...",
               "bgId": "BG_BAMBOO_BOULDER_HIDE",
               "bgmId": "BGM_BREATHLESS_PROXIMITY",
               "cgId": "CT04_CH12_S08#q3",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n026",
+                  "optionId": "ch12.s01.n026.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -13710,7 +13785,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n010",
+                  "optionId": "ch13.s01.n010.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14137,7 +14217,12 @@
               "sfxId": null,
               "spriteExpression": "angry",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s02.n007",
+                  "optionId": "ch13.s02.n007.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

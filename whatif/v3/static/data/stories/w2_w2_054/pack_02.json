@@ -643,14 +643,16 @@
               "sceneId": "ch17.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Lựa chọn A :",
+              "text": "",
               "bgId": "BG_W2054_DARKROOM_CABIN",
               "bgmId": "BGM_TRUTH_IN_RED_LIGHT",
-              "cgId": "CG_W2054_04",
+              "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -665,7 +667,7 @@
               "text": "Tôi không chần chừ gật đầu ngay lập tức: \"Tráng phim ngay đi! Tôi giúp anh pha nước rửa và giữ nhiệt độ khay thuốc.\"",
               "bgId": "BG_W2054_DARKROOM_CABIN",
               "bgmId": "BGM_TRUTH_IN_RED_LIGHT",
-              "cgId": null,
+              "cgId": "CG_W2054_04",
               "sfxId": null,
               "spriteExpression": null,
               "stageCue": {
@@ -673,7 +675,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch17.s01.n009",
+                  "optionId": "ch17.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -692,7 +699,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch17.s01.n009",
+                  "optionId": "ch17.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1803,14 +1815,19 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A: Tôi kéo tay áo Hạ Tầm rẽ gấp xuống bờ mương khô ráo phủ đầy cỏ dại. Con đường tuy gồ ghề nhưng khuất hoàn toàn khỏi tầm mắt đội tuần tra, giữ nguyên được nhịp chạy ổn định và an toàn cho ngọn đèn bão.",
+              "text": "Tôi kéo tay áo Hạ Tầm rẽ gấp xuống bờ mương khô ráo phủ đầy cỏ dại. Con đường tuy gồ ghề nhưng khuất hoàn toàn khỏi tầm mắt đội tuần tra, giữ nguyên được nhịp chạy ổn định và an toàn cho ngọn đèn bão.",
               "bgId": "BG_W2054_FOGGY_VILLAGE_ALLEY",
               "bgmId": "BGM_URGENT_HEARTBEAT_FOG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n005",
+                  "optionId": "ch20.s01.n005.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1822,14 +1839,19 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B: Tôi dẫn Hạ Tầm lao thẳng vào con hẻm giữa dãy nhà bỏ hoang. Tiếng gió rít qua mái ngói vỡ cùng những cái bóng xám lờ mờ lướt qua bức tường đất khiến tim cả hai đập thình thịch, nhưng chúng tôi đã vượt qua được đoạn đường đầu tiên chỉ trong năm phút.",
+              "text": "Tôi dẫn Hạ Tầm lao thẳng vào con hẻm giữa dãy nhà bỏ hoang. Tiếng gió rít qua mái ngói vỡ cùng những cái bóng xám lờ mờ lướt qua bức tường đất khiến tim cả hai đập thình thịch, nhưng chúng tôi đã vượt qua được đoạn đường đầu tiên chỉ trong năm phút.",
               "bgId": "BG_W2054_FOGGY_VILLAGE_ALLEY",
               "bgmId": "BGM_URGENT_HEARTBEAT_FOG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n005",
+                  "optionId": "ch20.s01.n005.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1841,14 +1863,19 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C: Tôi vặn nhỏ ngọn đèn bão rồi ép sát vào bức tường rêu. Từ khoảng cách vài mét, tôi nghe lỏm được hai tên tuần tra thì thầm với nhau rằng Ông Bùi đã cho người khóa cổng kho trung tâm đêm nay-chứng minh trạm gác phía Đông chính là hy vọng duy nhất!",
+              "text": "Tôi vặn nhỏ ngọn đèn bão rồi ép sát vào bức tường rêu. Từ khoảng cách vài mét, tôi nghe lỏm được hai tên tuần tra thì thầm với nhau rằng Ông Bùi đã cho người khóa cổng kho trung tâm đêm nay-chứng minh trạm gác phía Đông chính là hy vọng duy nhất!",
               "bgId": "BG_W2054_FOGGY_VILLAGE_ALLEY",
               "bgmId": "BGM_URGENT_HEARTBEAT_FOG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n005",
+                  "optionId": "ch20.s01.n005.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1974,14 +2001,19 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A: Tôi đưa sát đèn bão xuống thành giếng phủ rêu, gạt lớp bụi đất để lộ mũi tên khắc chìm chỉ hướng trạm gác cũ của ông ngoại. Hóa ra ông ngoại đã để lại ký hiệu chỉ đường ngay trên đá từ hàng chục năm trước!",
+              "text": "Tôi đưa sát đèn bão xuống thành giếng phủ rêu, gạt lớp bụi đất để lộ mũi tên khắc chìm chỉ hướng trạm gác cũ của ông ngoại. Hóa ra ông ngoại đã để lại ký hiệu chỉ đường ngay trên đá từ hàng chục năm trước!",
               "bgId": "BG_W2054_FOGGY_VILLAGE_ALLEY",
               "bgmId": "BGM_URGENT_HEARTBEAT_FOG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n012",
+                  "optionId": "ch20.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1993,14 +2025,19 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B: Tôi giơ tay ướt sương lên đón luồng gió buốt đang thổi dọc sườn đồi. Gió từ rừng thông thổi chếch xuống thung lũng-tôi lập tức chỉ tay về hướng chếch bên phải luồng gió, dẫn Hạ Tầm thoát khỏi vòng sương mù quẩn quanh bãi giếng.",
+              "text": "Tôi giơ tay ướt sương lên đón luồng gió buốt đang thổi dọc sườn đồi. Gió từ rừng thông thổi chếch xuống thung lũng-tôi lập tức chỉ tay về hướng chếch bên phải luồng gió, dẫn Hạ Tầm thoát khỏi vòng sương mù quẩn quanh bãi giếng.",
               "bgId": "BG_W2054_FOGGY_VILLAGE_ALLEY",
               "bgmId": "BGM_URGENT_HEARTBEAT_FOG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n012",
+                  "optionId": "ch20.s01.n012.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2145,14 +2182,19 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A: Tôi giữ chặt đèn bão soi sáng khe gỗ còn Hạ Tầm dồn toàn lực lên cánh tay lành lặn, bẩy bật chiếc đinh sắt gỉ dài cả gang tay. Tấm ván lật tung để lộ cầu thang gạch dẫn xuống căn hầm khô ráo-nơi hai can sắt dầu hỏa nguyên chất nặng trịch vẫn nằm nguyên vẹn dưới lớp bạt phủ bụi!",
+              "text": "Tôi giữ chặt đèn bão soi sáng khe gỗ còn Hạ Tầm dồn toàn lực lên cánh tay lành lặn, bẩy bật chiếc đinh sắt gỉ dài cả gang tay. Tấm ván lật tung để lộ cầu thang gạch dẫn xuống căn hầm khô ráo-nơi hai can sắt dầu hỏa nguyên chất nặng trịch vẫn nằm nguyên vẹn dưới lớp bạt phủ bụi!",
               "bgId": "BG_W2054_ABANDONED_WATCHPOST",
               "bgmId": "BGM_URGENT_HEARTBEAT_FOG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n021",
+                  "optionId": "ch20.s01.n021.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2164,14 +2206,19 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B: Tôi sờ dọc theo viên gạch lỏng phía sau bệ gỗ và kéo ra một ngăn bí mật chứa chiếc chìa khóa đồng mở nắp hầm sàn cùng một cuốn sổ ghi chép cũ mang chữ ký của ông ngoại! Không chỉ tìm thấy hai can dầu dự trữ, tôi còn thu được danh sách các hộ gia đình từng bị Ông Bùi cắt dầu trong mười năm qua.",
+              "text": "Tôi sờ dọc theo viên gạch lỏng phía sau bệ gỗ và kéo ra một ngăn bí mật chứa chiếc chìa khóa đồng mở nắp hầm sàn cùng một cuốn sổ ghi chép cũ mang chữ ký của ông ngoại! Không chỉ tìm thấy hai can dầu dự trữ, tôi còn thu được danh sách các hộ gia đình từng bị Ông Bùi cắt dầu trong mười năm qua.",
               "bgId": "BG_W2054_ABANDONED_WATCHPOST",
               "bgmId": "BGM_URGENT_HEARTBEAT_FOG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n021",
+                  "optionId": "ch20.s01.n021.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2183,14 +2230,19 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C: Tôi đứng sát khung cửa sổ nứt nẻ canh chừng con đường mòn trong sương, liên tục báo giờ cho Hạ Tầm. Chỉ mất chưa đầy bốn phút, anh ấy đã kéo được hai can dầu năm lít từ dưới hầm lên, mặt lấm lem bụi nhưng ánh mắt sáng rực niềm vui.",
+              "text": "Tôi đứng sát khung cửa sổ nứt nẻ canh chừng con đường mòn trong sương, liên tục báo giờ cho Hạ Tầm. Chỉ mất chưa đầy bốn phút, anh ấy đã kéo được hai can dầu năm lít từ dưới hầm lên, mặt lấm lem bụi nhưng ánh mắt sáng rực niềm vui.",
               "bgId": "BG_W2054_ABANDONED_WATCHPOST",
               "bgmId": "BGM_URGENT_HEARTBEAT_FOG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n021",
+                  "optionId": "ch20.s01.n021.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2723,7 +2775,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch21.s01.n013",
+                  "optionId": "ch21.s01.n013.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2761,7 +2818,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch21.s01.n013",
+                  "optionId": "ch21.s01.n013.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2838,7 +2900,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch21.s01.n013",
+                  "optionId": "ch21.s01.n013.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2891,7 +2958,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch21.s01.n024",
+                  "optionId": "ch21.s01.n024.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2929,7 +3001,12 @@
               "sfxId": null,
               "spriteExpression": "vulnerable",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch21.s01.n024",
+                  "optionId": "ch21.s01.n024.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3119,7 +3196,12 @@
               "sfxId": null,
               "spriteExpression": "angry",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch22.s01.n009",
+                  "optionId": "ch22.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3157,7 +3239,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch22.s01.n009",
+                  "optionId": "ch22.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3177,7 +3264,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch22.s01.n009",
+                  "optionId": "ch22.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3268,7 +3360,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch22.s01.n019",
+                  "optionId": "ch22.s01.n019.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3306,7 +3403,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch22.s01.n019",
+                  "optionId": "ch22.s01.n019.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3588,7 +3690,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch23.s01.n011",
+                  "optionId": "ch23.s01.n011.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3626,7 +3733,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch23.s01.n011",
+                  "optionId": "ch23.s01.n011.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3776,7 +3888,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch23.s01.n024",
+                  "optionId": "ch23.s01.n024.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3813,7 +3930,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch23.s01.n024",
+                  "optionId": "ch23.s01.n024.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4171,7 +4293,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch24.s01.n016",
+                  "optionId": "ch24.s01.n016.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4209,7 +4336,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch24.s01.n016",
+                  "optionId": "ch24.s01.n016.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4339,7 +4471,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch24.s01.n027",
+                  "optionId": "ch24.s01.n027.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4382,7 +4519,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch24.s01.n027",
+                  "optionId": "ch24.s01.n027.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4732,14 +4874,16 @@
               "sceneId": "ch25.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A:",
+              "text": "",
               "bgId": "BG_W2054_VILLAGE_LANTERN_PROCESSION_NIGHT",
               "bgmId": "BGM_FOLK_RITUAL_DRUM_MYSTERY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4758,7 +4902,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch25.s01.n009",
+                  "optionId": "ch25.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4777,7 +4926,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch25.s01.n009",
+                  "optionId": "ch25.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4796,7 +4950,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch25.s01.n009",
+                  "optionId": "ch25.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4808,14 +4967,16 @@
               "sceneId": "ch25.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B:",
+              "text": "",
               "bgId": "BG_W2054_VILLAGE_LANTERN_PROCESSION_NIGHT",
               "bgmId": "BGM_FOLK_RITUAL_DRUM_MYSTERY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4834,7 +4995,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch25.s01.n009",
+                  "optionId": "ch25.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4846,14 +5012,16 @@
               "sceneId": "ch25.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C:",
+              "text": "",
               "bgId": "BG_W2054_VILLAGE_LANTERN_PROCESSION_NIGHT",
               "bgmId": "BGM_FOLK_RITUAL_DRUM_MYSTERY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4872,7 +5040,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch25.s01.n009",
+                  "optionId": "ch25.s01.n009.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4891,7 +5064,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch25.s01.n009",
+                  "optionId": "ch25.s01.n009.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5150,14 +5328,16 @@
               "sceneId": "ch26.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A (Hoàn hảo - Giải Mã Chính Xác):",
+              "text": "",
               "bgId": "BG_W2054_BAMBOO_FOREST_FOG_SHRINE",
               "bgmId": "BGM_ANCESTRAL_PUZZLE_MYSTERY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5176,7 +5356,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch26.s01.n009",
+                  "optionId": "ch26.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5195,7 +5380,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch26.s01.n009",
+                  "optionId": "ch26.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5214,7 +5404,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch26.s01.n009",
+                  "optionId": "ch26.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5233,7 +5428,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch26.s01.n009",
+                  "optionId": "ch26.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5245,14 +5445,16 @@
               "sceneId": "ch26.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B (Phản chấn nhẹ):",
+              "text": "",
               "bgId": "BG_W2054_BAMBOO_FOREST_FOG_SHRINE",
               "bgmId": "BGM_ANCESTRAL_PUZZLE_MYSTERY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5271,7 +5473,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch26.s01.n009",
+                  "optionId": "ch26.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5283,14 +5490,16 @@
               "sceneId": "ch26.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C (Cảnh báo tế đàn):",
+              "text": "",
               "bgId": "BG_W2054_BAMBOO_FOREST_FOG_SHRINE",
               "bgmId": "BGM_ANCESTRAL_PUZZLE_MYSTERY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5309,7 +5518,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch26.s01.n009",
+                  "optionId": "ch26.s01.n009.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5328,7 +5542,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch26.s01.n009",
+                  "optionId": "ch26.s01.n009.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5693,14 +5912,16 @@
               "sceneId": "ch27.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A:",
+              "text": "",
               "bgId": "BG_W2054_ANCIENT_TEMPLE_COURTYARD_NIGHT",
               "bgmId": "BGM_VILLAGE_BETRAYAL_TENSE",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5719,7 +5940,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch27.s01.n018",
+                  "optionId": "ch27.s01.n018.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5731,14 +5957,16 @@
               "sceneId": "ch27.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B:",
+              "text": "",
               "bgId": "BG_W2054_ANCIENT_TEMPLE_COURTYARD_NIGHT",
               "bgmId": "BGM_VILLAGE_BETRAYAL_TENSE",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5757,7 +5985,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch27.s01.n018",
+                  "optionId": "ch27.s01.n018.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5769,14 +6002,16 @@
               "sceneId": "ch27.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C:",
+              "text": "",
               "bgId": "BG_W2054_ANCIENT_TEMPLE_COURTYARD_NIGHT",
               "bgmId": "BGM_VILLAGE_BETRAYAL_TENSE",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5799,7 +6034,12 @@
                 "expression": "vulnerable"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch27.s01.n018",
+                  "optionId": "ch27.s01.n018.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5818,7 +6058,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch27.s01.n018",
+                  "optionId": "ch27.s01.n018.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6012,14 +6257,16 @@
               "sceneId": "ch28.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A :",
+              "text": "",
               "bgId": "BG_W2054_DARK_COURTYARD_CORNER_SIEGE",
               "bgmId": "BGM_DESPERATE_STAND_ORCHESTRA",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6038,7 +6285,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6057,7 +6309,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6076,7 +6333,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6095,7 +6357,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6114,7 +6381,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6133,7 +6405,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6152,7 +6429,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6171,7 +6453,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6183,14 +6470,16 @@
               "sceneId": "ch28.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B :",
+              "text": "",
               "bgId": "BG_W2054_DARK_COURTYARD_CORNER_SIEGE",
               "bgmId": "BGM_DESPERATE_STAND_ORCHESTRA",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6209,7 +6498,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6228,7 +6522,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6247,7 +6546,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch28.s01.n008",
+                  "optionId": "ch28.s01.n008.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

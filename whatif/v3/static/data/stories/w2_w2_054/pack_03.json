@@ -1106,14 +1106,16 @@
               "sceneId": "ch34.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Mở Khóa",
+              "text": "",
               "bgId": "C_n_ph_ng_t_i_r_a__nh_nh__b__n_m___g_c_x_p_nh__H__T_m___nh_s_ng____d_u_t__chi_c___n_ph_ng_t_i_soi_l_n_nh_ng_khay_thu_c_r_a__nh_v__d_y_ph_i___y__nh_phim_tr_ng__en",
               "bgmId": "Tiếng piano chậm rãi, sâu lắng mang theo dư vị hoài niệm và tình cảm chớm nở",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1205,14 +1207,16 @@
               "sceneId": "ch34.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Lựa chọn miễn phí (Nhánh B)",
+              "text": "",
               "bgId": "C_n_ph_ng_t_i_r_a__nh_nh__b__n_m___g_c_x_p_nh__H__T_m___nh_s_ng____d_u_t__chi_c___n_ph_ng_t_i_soi_l_n_nh_ng_khay_thu_c_r_a__nh_v__d_y_ph_i___y__nh_phim_tr_ng__en",
               "bgmId": "Tiếng piano chậm rãi, sâu lắng mang theo dư vị hoài niệm và tình cảm chớm nở",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1542,7 +1546,7 @@
                 {
                   "id": "ch36.s01.n002.c_a",
                   "branch": "A",
-                  "label": "Quay lại dùng toàn bộ sức mạnh gia phả và kỷ vật để Phá Giải Lời Nguyền Trăm Năm tận gốc, giải phóng vĩnh viễn vùng đất này! (Khóa KẾT CỤC 1 - Yêu cầu Curse_Break >= 80, Family_Closure >= 75)",
+                  "label": "Quay lại dùng toàn bộ sức mạnh gia phả và kỷ vật để Phá Giải Lời Nguyền Trăm Năm tận gốc, giải phóng vĩnh viễn vùng đất này!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -1574,7 +1578,7 @@
                 {
                   "id": "ch36.s01.n002.c_c",
                   "branch": "C",
-                  "label": "Quay trở lại sân đình cầm lấy ngọn đèn lớn nhất - Kế Thừa Thủ Hộ Đèn Làng, ở lại giữ gìn sự bình yên cho dân làng suốt đời! (Khóa KẾT CỤC 3 - Yêu cầu Family_Closure >= 80, Curse_Break < 80)",
+                  "label": "Quay trở lại sân đình cầm lấy ngọn đèn lớn nhất - Kế Thừa Thủ Hộ Đèn Làng, ở lại giữ gìn sự bình yên cho dân làng suốt đời!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -1813,7 +1817,7 @@
               "sceneId": "ch37.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "To_n_c_nh_Ng_i_L_ng_Kh_ng_Bao_Gi__T_t___n_nh_n_t____nh___i_l_c_ho_ng_h_n_r_c_r___nh_ng_ng_n___n_l_ng____cu_i_c_ng___ng_lo_t_tan_th_nh__nh_sao_v_ng_bay_l_n_b_u_tr_i_quang___ng",
               "bgmId": "Bản hòa tấu giao hưởng hùng tráng, vỡ òa niềm tự hào và giải thoát hoàn toàn",
               "cgId": null,
@@ -1821,8 +1825,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1843,8 +1846,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 1
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s01.n005",
+                          "optionId": "ch37.s01.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s01.n005",
+                          "optionId": "ch37.s01.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1877,8 +1900,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s01.n005",
+                          "optionId": "ch37.s01.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s01.n005",
+                          "optionId": "ch37.s01.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2053,7 +2096,7 @@
               "sceneId": "ch37.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Con____ng_nh_a_ven_bi_n_ng_p_tr_n__nh_n_ng_chi_u_r_c_r___m_t_chi_c_xe_h_i_nh__ch_y_d_c_b__bi_n_xanh_ng_t__b_n_trong_xe_treo_t_m__nh_ch_p_chung_c_a_b_n_v__H__T_m",
               "bgmId": "Tiếng đàn guitar acoustic rộn ràng, tươi sáng và ngập tràn hạnh phúc tự do",
               "cgId": null,
@@ -2061,8 +2104,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2083,8 +2125,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s02.n006",
+                          "optionId": "ch37.s02.n006.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s02.n006",
+                          "optionId": "ch37.s02.n006.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2117,8 +2179,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s02.n006",
+                          "optionId": "ch37.s02.n006.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s02.n006",
+                          "optionId": "ch37.s02.n006.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2271,7 +2353,7 @@
               "sceneId": "ch37.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "S_n___nh_c__k_nh_l_c_ch_ng_v_ng_t_i__b_n___ng_tr__c_chi_c___n_l_ng___ng_kh_ng_l__t_a__nh_s_ng_v_ng__m__p_d_u_m_t__xung_quanh_l__nh_ng_m_i_nh__c__b_nh_y_n",
               "bgmId": "Tiếng sáo trúc trầm buồn nhưng trang nghiêm, gợi sự hy sinh thầm lặng đầy cao thượng",
               "cgId": null,
@@ -2279,8 +2361,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2301,8 +2382,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s03.n005",
+                          "optionId": "ch37.s03.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s03.n005",
+                          "optionId": "ch37.s03.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2335,8 +2436,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 4
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s03.n005",
+                          "optionId": "ch37.s03.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch37.s03.n005",
+                          "optionId": "ch37.s03.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},

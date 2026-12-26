@@ -295,14 +295,16 @@
               "sceneId": "ch01.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A:",
+              "text": "",
               "bgId": "BG_W2034_01_BACKSTAGE_FASHION_WEEK",
               "bgmId": "BGM_SILENCE_TENSION_SHARP",
-              "cgId": "CG_W2034_01_RUNWAY_TORN_HEM",
-              "sfxId": "SFX_SCISSORS_CUT_SILK",
+              "cgId": null,
+              "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -317,15 +319,20 @@
               "text": "Tiếng kéo thép bén ngọt rạch qua lớp lụa bạc vang lên \"xoẹt\" một tiếng dứt khoát giữa hậu trường đang nín thở. Tiểu Mạch che miệng kinh hãi, còn Kiều Nhược mở to mắt chờ xem Lục Thần nổi cơn thịnh nộ. Thế nhưng, nhà thiết kế lập dị kia chỉ khẽ nheo mắt nhìn đường cắt chéo sắc lẹm vừa lộ ra đôi chân thon dài đầy uy lực của bạn, khóe môi lạnh lùng bỗng nhếch lên một độ cong đầy phấn khích.",
               "bgId": "BG_W2034_01_BACKSTAGE_FASHION_WEEK",
               "bgmId": "BGM_SILENCE_TENSION_SHARP",
-              "cgId": null,
-              "sfxId": null,
+              "cgId": "CG_W2034_01_RUNWAY_TORN_HEM",
+              "sfxId": "SFX_SCISSORS_CUT_SILK",
               "spriteExpression": null,
               "stageCue": {
                 "actor": "mc",
                 "expression": "cold"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n011",
+                  "optionId": "ch01.s01.n011.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -344,7 +351,12 @@
               "sfxId": null,
               "spriteExpression": "angry",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n011",
+                  "optionId": "ch01.s01.n011.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -356,14 +368,16 @@
               "sceneId": "ch01.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B:",
+              "text": "",
               "bgId": "BG_W2034_01_BACKSTAGE_FASHION_WEEK",
               "bgmId": "BGM_SILENCE_TENSION_SHARP",
               "cgId": null,
-              "sfxId": "SFX_SILK_FLUTTER_SPOTLIGHT",
+              "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -379,10 +393,15 @@
               "bgId": "BG_W2034_01_BACKSTAGE_FASHION_WEEK",
               "bgmId": "BGM_SILENCE_TENSION_SHARP",
               "cgId": null,
-              "sfxId": null,
+              "sfxId": "SFX_SILK_FLUTTER_SPOTLIGHT",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n011",
+                  "optionId": "ch01.s01.n011.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -401,7 +420,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n011",
+                  "optionId": "ch01.s01.n011.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -413,14 +437,19 @@
               "sceneId": "ch01.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C: Lời dẫn: Bạn điều chỉnh lại hơi thở, giữ lưng thẳng tắp bước ra sàn catwalk dài hun hút. Từng bước chân chậm rãi nhưng vững vàng như nữ hoàng bóng đêm giúp bạn hoàn thành trọn vẹn sải bước mà không hề vấp ngã, dù đôi gót giày phải căng mình giữ thăng bằng từng giây.",
+              "text": "Lời dẫn: Bạn điều chỉnh lại hơi thở, giữ lưng thẳng tắp bước ra sàn catwalk dài hun hút. Từng bước chân chậm rãi nhưng vững vàng như nữ hoàng bóng đêm giúp bạn hoàn thành trọn vẹn sải bước mà không hề vấp ngã, dù đôi gót giày phải căng mình giữ thăng bằng từng giây.",
               "bgId": "BG_W2034_01_BACKSTAGE_FASHION_WEEK",
               "bgmId": "BGM_SILENCE_TENSION_SHARP",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n011",
+                  "optionId": "ch01.s01.n011.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -439,7 +468,12 @@
               "sfxId": "SFX_CAMERA_SHUTTER_STORM",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n011",
+                  "optionId": "ch01.s01.n011.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -458,7 +492,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n011",
+                  "optionId": "ch01.s01.n011.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -848,14 +887,16 @@
               "sceneId": "ch02.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A:",
+              "text": "",
               "bgId": "BG_W2034_03_LUC_THAN_ATELIER_DAY",
               "bgmId": "BGM_PLAYFUL_TENSION_STRINGS",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -874,7 +915,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch02.s01.n011",
+                  "optionId": "ch02.s01.n011.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -886,14 +932,16 @@
               "sceneId": "ch02.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B:",
+              "text": "",
               "bgId": "BG_W2034_03_LUC_THAN_ATELIER_DAY",
               "bgmId": "BGM_PLAYFUL_TENSION_STRINGS",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -912,7 +960,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch02.s01.n011",
+                  "optionId": "ch02.s01.n011.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -924,14 +977,16 @@
               "sceneId": "ch02.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C:",
+              "text": "",
               "bgId": "BG_W2034_03_LUC_THAN_ATELIER_DAY",
               "bgmId": "BGM_PLAYFUL_TENSION_STRINGS",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -950,7 +1005,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch02.s01.n011",
+                  "optionId": "ch02.s01.n011.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -969,7 +1029,12 @@
               "sfxId": "SFX_PHONE_NOTIFICATION",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch02.s01.n011",
+                  "optionId": "ch02.s01.n011.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1875,14 +1940,16 @@
               "sceneId": "ch04.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A []:",
+              "text": "",
               "bgId": "BG_W2034_06_ATELIER_NIGHT_SPOTLIGHT",
               "bgmId": "BGM_INTIMATE_CELLO_AND_SILK",
-              "cgId": "CG_W2034_03_LIVE_DRAPING_ATELIER",
-              "sfxId": "SFX_SCISSORS_TRIM_CLOSE",
+              "cgId": null,
+              "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1897,11 +1964,16 @@
               "text": "(hít nhẹ một hơi, giữ thẳng lưng dưới ánh đèn vàng ấm) \"Cứ làm theo cách của anh đi, Lục Thần. Tôi tin đôi tay của anh.\"",
               "bgId": "BG_W2034_06_ATELIER_NIGHT_SPOTLIGHT",
               "bgmId": "BGM_INTIMATE_CELLO_AND_SILK",
-              "cgId": null,
-              "sfxId": null,
+              "cgId": "CG_W2034_03_LIVE_DRAPING_ATELIER",
+              "sfxId": "SFX_SCISSORS_TRIM_CLOSE",
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1924,7 +1996,12 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1943,7 +2020,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1962,7 +2044,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1981,7 +2068,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2000,7 +2092,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2012,14 +2109,16 @@
               "sceneId": "ch04.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B [ - Miễn Phí]:",
+              "text": "",
               "bgId": "BG_W2034_06_ATELIER_NIGHT_SPOTLIGHT",
               "bgmId": "BGM_CALM_ATELIER_WORK",
               "cgId": null,
-              "sfxId": "SFX_FABRIC_RUSTLE_CLEAN",
+              "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2035,10 +2134,15 @@
               "bgId": "BG_W2034_06_ATELIER_NIGHT_SPOTLIGHT",
               "bgmId": "BGM_CALM_ATELIER_WORK",
               "cgId": null,
-              "sfxId": null,
+              "sfxId": "SFX_FABRIC_RUSTLE_CLEAN",
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2057,7 +2161,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2076,7 +2185,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2095,7 +2209,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2114,7 +2233,12 @@
               "sfxId": "SFX_PHONE_BUZZ_TABLE",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2133,7 +2257,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2152,7 +2281,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2476,7 +2610,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch05.s01.n013",
+                  "optionId": "ch05.s01.n013.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2533,7 +2672,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch05.s01.n013",
+                  "optionId": "ch05.s01.n013.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2590,7 +2734,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch05.s01.n013",
+                  "optionId": "ch05.s01.n013.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2918,7 +3067,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n013",
+                  "optionId": "ch06.s01.n013.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2937,7 +3091,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n013",
+                  "optionId": "ch06.s01.n013.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2994,7 +3153,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n013",
+                  "optionId": "ch06.s01.n013.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3013,7 +3177,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n013",
+                  "optionId": "ch06.s01.n013.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3070,7 +3239,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n013",
+                  "optionId": "ch06.s01.n013.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3368,7 +3542,12 @@
               "sfxId": null,
               "spriteExpression": "vulnerable",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n010",
+                  "optionId": "ch07.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3387,7 +3566,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n010",
+                  "optionId": "ch07.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3444,7 +3628,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n010",
+                  "optionId": "ch07.s01.n010.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3501,7 +3690,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n010",
+                  "optionId": "ch07.s01.n010.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3841,7 +4035,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n014",
+                  "optionId": "ch08.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3864,7 +4063,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n014",
+                  "optionId": "ch08.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3921,7 +4125,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n014",
+                  "optionId": "ch08.s01.n014.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3978,7 +4187,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n014",
+                  "optionId": "ch08.s01.n014.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4446,14 +4660,16 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 9.1:",
+              "text": "",
               "bgId": "BG_W2_034_01",
               "bgmId": "bgm_atelier_chaos",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4716,14 +4932,16 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_034_01",
               "bgmId": "bgm_atelier_chaos",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5267,14 +5485,16 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_034_01",
               "bgmId": "bgm_high_fashion_transcendence",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5628,14 +5848,16 @@
               "sceneId": "ch11.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 11.1:",
+              "text": "",
               "bgId": "BG_W2_034_01",
               "bgmId": "bgm_bribe_tension",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5875,14 +6097,16 @@
               "sceneId": "ch11.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_034_01",
               "bgmId": "bgm_bribe_tension",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6202,14 +6426,16 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 12.1:",
+              "text": "",
               "bgId": "BG_W2_034_01",
               "bgmId": "bgm_luc_than_heartbreak",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6449,14 +6675,16 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_034_01",
               "bgmId": "bgm_luc_than_heartbreak",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7465,7 +7693,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch14.s02.n005",
+                  "optionId": "ch14.s02.n005.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

@@ -250,14 +250,19 @@
               "sceneId": "ch01.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A: Lời dẫn: Dưới ánh nắng vàng hắt qua cửa sổ hành lang, bạn nhận ra nét chữ trong bức thư viết bằng ngòi bút máy cỡ nhỏ, lực ấn tay đầu dòng rất dứt khoát nhưng nét móc cuối lại hơi lệch sang trái - dấu hiệu của người viết rất có kỷ luật hoặc thói quen cầm bút đặc biệt.",
+              "text": "Lời dẫn: Dưới ánh nắng vàng hắt qua cửa sổ hành lang, bạn nhận ra nét chữ trong bức thư viết bằng ngòi bút máy cỡ nhỏ, lực ấn tay đầu dòng rất dứt khoát nhưng nét móc cuối lại hơi lệch sang trái - dấu hiệu của người viết rất có kỷ luật hoặc thói quen cầm bút đặc biệt.",
               "bgId": "BG_W2037_01_OLD_WING_CORRIDOR_SUNLIGHT",
               "bgmId": "BGM_KODAK_MORNING_ACOUSTIC",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n008",
+                  "optionId": "ch01.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -275,7 +280,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n008",
+                  "optionId": "ch01.s01.n008.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -431,14 +441,19 @@
               "sceneId": "ch01.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A: Lời dẫn: Trên túi áo sơ mi trắng của Lục Minh Triết cài một cây bút máy vỏ kim loại đen bóng, và trên đầu ngón tay giữa bên phải có một vết mực xanh đen rất nhạt chưa kịp rửa sạch.",
+              "text": "Lời dẫn: Trên túi áo sơ mi trắng của Lục Minh Triết cài một cây bút máy vỏ kim loại đen bóng, và trên đầu ngón tay giữa bên phải có một vết mực xanh đen rất nhạt chưa kịp rửa sạch.",
               "bgId": "BG_W2037_02_CLASSROOM_WINDOW_SEAT",
               "bgmId": "BGM_CLASSROOM_NOON_BREEZE",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n016",
+                  "optionId": "ch01.s01.n016.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -456,7 +471,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n016",
+                  "optionId": "ch01.s01.n016.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -469,14 +489,19 @@
               "sceneId": "ch01.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C: Lời dẫn: Lục Minh Triết thu xong phiếu rồi quay lên bục giảng, nhưng bạn vẫn có cảm giác ánh mắt điềm tĩnh của cậu ấy đã kịp ghi nhận toàn bộ cử chỉ của bạn.",
+              "text": "Lời dẫn: Lục Minh Triết thu xong phiếu rồi quay lên bục giảng, nhưng bạn vẫn có cảm giác ánh mắt điềm tĩnh của cậu ấy đã kịp ghi nhận toàn bộ cử chỉ của bạn.",
               "bgId": "BG_W2037_02_CLASSROOM_WINDOW_SEAT",
               "bgmId": "BGM_CLASSROOM_NOON_BREEZE",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n016",
+                  "optionId": "ch01.s01.n016.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1223,14 +1248,16 @@
               "sceneId": "ch03.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A:",
+              "text": "",
               "bgId": "BG_W2037_04_ROOFTOP_KODAK_SUNSET",
               "bgmId": "BGM_WARM_KODAK_AFTERNOON_GUITAR",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": "shocked",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1249,7 +1276,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch03.s01.n007",
+                  "optionId": "ch03.s01.n007.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1261,14 +1293,16 @@
               "sceneId": "ch03.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B:",
+              "text": "",
               "bgId": "BG_W2037_04_ROOFTOP_KODAK_SUNSET",
               "bgmId": "BGM_WARM_KODAK_AFTERNOON_GUITAR",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1287,7 +1321,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch03.s01.n007",
+                  "optionId": "ch03.s01.n007.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1305,7 +1344,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch03.s01.n007",
+                  "optionId": "ch03.s01.n007.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1488,14 +1532,19 @@
               "sceneId": "ch03.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C: Lời dẫn: Bạn vẫy tay chào Tô Thần Vũ rồi bước nhanh xuống cầu thang. Nhưng khi vừa xuống tới tầng trệt thì những hạt mưa nặng hạt đầu tiên đã bắt đầu trút xuống sân trường ào ạt.",
+              "text": "Lời dẫn: Bạn vẫy tay chào Tô Thần Vũ rồi bước nhanh xuống cầu thang. Nhưng khi vừa xuống tới tầng trệt thì những hạt mưa nặng hạt đầu tiên đã bắt đầu trút xuống sân trường ào ạt.",
               "bgId": "BG_W2037_04_ROOFTOP_KODAK_SUNSET",
               "bgmId": "BGM_SOFT_WIND_CLOUDY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch03.s01.n017",
+                  "optionId": "ch03.s01.n017.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1728,14 +1777,16 @@
               "sceneId": "ch04.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A:",
+              "text": "",
               "bgId": "BG_W2037_05_OLD_BIKE_SHED_RAIN",
               "bgmId": "BGM_SUMMER_RAIN_PIANO_COOL",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1754,7 +1805,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n007",
+                  "optionId": "ch04.s01.n007.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1773,7 +1829,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n007",
+                  "optionId": "ch04.s01.n007.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1972,14 +2033,19 @@
               "sceneId": "ch04.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A: Lời dẫn: Bạn chạy nhanh tới đầu cầu thang khu B, nhưng hành lang dưới tầng trệt đã trống không. Chỉ có tiếng bước chân rất nhẹ vừa khuất sau khúc cua dẫn sang khu phòng giáo vụ, cùng mùi gỗ thông thoang thoảng còn vương lại trong làn gió sau mưa.",
+              "text": "Lời dẫn: Bạn chạy nhanh tới đầu cầu thang khu B, nhưng hành lang dưới tầng trệt đã trống không. Chỉ có tiếng bước chân rất nhẹ vừa khuất sau khúc cua dẫn sang khu phòng giáo vụ, cùng mùi gỗ thông thoang thoảng còn vương lại trong làn gió sau mưa.",
               "bgId": "BG_W2037_01_OLD_WING_CORRIDOR_SUNLIGHT",
               "bgmId": "BGM_TWILIGHT_MYSTERY_PIANO",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n018",
+                  "optionId": "ch04.s01.n018.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1991,14 +2057,19 @@
               "sceneId": "ch04.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B: Lời dẫn: Đặt hai bức thư cạnh nhau dưới ánh nắng hoàng hôn, bạn nhận ra Bức thư #2 vẫn dùng giấy kem mùi gỗ thông và mực xanh đen, nhưng nét chữ lần này lại thẳng đứng và sắc sảo hơn hẳn bức đầu tiên - như thể có hai người khác nhau cùng chia sẻ một xấp giấy viết thư bí mật này!",
+              "text": "Lời dẫn: Đặt hai bức thư cạnh nhau dưới ánh nắng hoàng hôn, bạn nhận ra Bức thư #2 vẫn dùng giấy kem mùi gỗ thông và mực xanh đen, nhưng nét chữ lần này lại thẳng đứng và sắc sảo hơn hẳn bức đầu tiên - như thể có hai người khác nhau cùng chia sẻ một xấp giấy viết thư bí mật này!",
               "bgId": "BG_W2037_01_OLD_WING_CORRIDOR_SUNLIGHT",
               "bgmId": "BGM_TWILIGHT_MYSTERY_PIANO",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n018",
+                  "optionId": "ch04.s01.n018.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2010,14 +2081,19 @@
               "sceneId": "ch04.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C: Lời dẫn: Bạn cất kỹ Bức thư #2 vào ngăn trong của quyển sổ tay. Ngoài sân trường, ánh nắng vàng sau mưa phủ lên mặt đất ướt đẫm một vẻ đẹp lấp lánh đầy hoài niệm, mở ra màn đầu tiên cho bí ẩn của bảy bức thư không địa chỉ tại Học viện này.",
+              "text": "Lời dẫn: Bạn cất kỹ Bức thư #2 vào ngăn trong của quyển sổ tay. Ngoài sân trường, ánh nắng vàng sau mưa phủ lên mặt đất ướt đẫm một vẻ đẹp lấp lánh đầy hoài niệm, mở ra màn đầu tiên cho bí ẩn của bảy bức thư không địa chỉ tại Học viện này.",
               "bgId": "BG_W2037_01_OLD_WING_CORRIDOR_SUNLIGHT",
               "bgmId": "BGM_TWILIGHT_MYSTERY_PIANO",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n018",
+                  "optionId": "ch04.s01.n018.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2284,7 +2360,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch05.s01.n010",
+                  "optionId": "ch05.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2322,7 +2403,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch05.s01.n010",
+                  "optionId": "ch05.s01.n010.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2360,7 +2446,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch05.s01.n010",
+                  "optionId": "ch05.s01.n010.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2722,7 +2813,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n016",
+                  "optionId": "ch06.s01.n016.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3042,7 +3138,12 @@
               "sfxId": null,
               "spriteExpression": "shocked",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n010",
+                  "optionId": "ch07.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3080,7 +3181,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n010",
+                  "optionId": "ch07.s01.n010.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3176,7 +3282,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n018",
+                  "optionId": "ch07.s01.n018.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3511,14 +3622,16 @@
               "sceneId": "ch08.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 8.1:",
+              "text": "",
               "bgId": "BG_W2_037_01",
               "bgmId": "bgm_after_school_empty_hall",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4081,14 +4194,16 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 9.1:",
+              "text": "",
               "bgId": "BG_W2_037_01",
               "bgmId": "bgm_secret_plan_cafe",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4697,14 +4812,16 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 10.1:",
+              "text": "",
               "bgId": "BG_W2_037_01",
               "bgmId": "bgm_paper_crane_mystery",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4963,14 +5080,16 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 10.2:",
+              "text": "",
               "bgId": "BG_W2_037_01",
               "bgmId": "bgm_act1_suspense_ending",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5442,7 +5561,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch11.s01.n007",
+                  "optionId": "ch11.s01.n007.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6976,7 +7100,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s02.n005",
+                  "optionId": "ch13.s02.n005.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7741,14 +7870,16 @@
               "sceneId": "ch14.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "(KẾT THÚC CHƯƠNG 14 - BÍ MẬT DƯỚI BẦU TRỜI SAO RỪNG THÔNG)",
+              "text": "",
               "bgId": "BG_W2037_14A",
               "bgmId": "BGM_NIGHT_MYSTERY_TEASE",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

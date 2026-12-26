@@ -555,14 +555,16 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Hết Chương 31 - Đón đọc Chương 32: \"Giao Ước Mới Trên Đỉnh Pantheon & Hồi Kết Khu Vườn\")",
+              "text": "",
               "bgId": "BG_PANTHEON_GRAND_JUDGMENT_HALL",
               "bgmId": "BGM_NEW_PANTHEON_ORDER",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1125,14 +1127,16 @@
               "sceneId": "ch33.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A",
+              "text": "",
               "bgId": "BG_OLYMPUS_COUNCIL_ARENA_CLIMAX",
               "bgmId": "BGM_TRUTH_REVELATION_CHORUS",
-              "cgId": "CG_W2099_07",
-              "sfxId": "SFX_STAFF_SHATTER_LIGHT_EXPLOSION",
+              "cgId": null,
+              "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1147,11 +1151,16 @@
               "text": "Bạn bước lên đặt cả hai bàn tay lên tấm lưng vững chãi của Aetherion. Ngay lập tức, Hạt Giống Chân Lý tan vào huyết mạch của anh, biến những dây leo ánh sáng xung quanh thành một con phượng hoàng khổng lồ bằng hào quang xanh lục tinh khiết.",
               "bgId": "BG_OLYMPUS_COUNCIL_ARENA_CLIMAX",
               "bgmId": "BGM_TRUTH_REVELATION_CHORUS",
-              "cgId": null,
-              "sfxId": null,
+              "cgId": "CG_W2099_07",
+              "sfxId": "SFX_STAFF_SHATTER_LIGHT_EXPLOSION",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch33.s01.n006",
+                  "optionId": "ch33.s01.n006.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1174,7 +1183,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch33.s01.n006",
+                  "optionId": "ch33.s01.n006.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2273,14 +2287,16 @@
               "sceneId": "ch36.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Hệ thống tổng kết các chỉ số Thần Lực, Trí Tuệ, Cảnh Giác, Tình Cảm và lựa chọn tại Chương 36 để mở ra 1 trong 5 Kết Cục Đầy Đủ dưới đây.)",
+              "text": "",
               "bgId": "M_m____C_m_Th_ch_Nh_n_Ra_Bi_n_Aegean_l_c_b_nh_minh",
               "bgmId": "Nhạc piano và đàn hạc dạt dào cảm xúc, thiêng liêng và lãng mạn",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2553,7 +2569,7 @@
               "sceneId": "ch37.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn B tại Chương 36, Tình Cảm >= 13, Trí Tuệ >= 12)",
+              "text": "",
               "bgId": "Trung_T_m_Khu_V__n_C__D__i_V_m_Hoa_Nguy_t_Qu__V_ng",
               "bgmId": "Nhạc đàn hạc và giao hưởng lãng mạn, thiêng liêng và bất tận",
               "cgId": null,
@@ -2561,8 +2577,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2719,7 +2734,7 @@
               "sceneId": "ch37.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn C tại Chương 36, Cảnh Giác >= 14, Trí Tuệ >= 14)",
+              "text": "",
               "bgId": "B_n_Thuy_n____Tr_ng_B_n_B__Bi_n_Aegean",
               "bgmId": "Nhạc guitar và sáo Hy Lạp tươi sáng, ấm áp và lãng mạn",
               "cgId": null,
@@ -2727,8 +2742,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2863,7 +2877,7 @@
               "sceneId": "ch37.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn D tại Chương 36 nhưng Cảnh Giác < 11 hoặc Thần Lực < 11)",
+              "text": "",
               "bgId": "B_o_T_ng_Kh_o_C__H_c_Ven_Bi_n_Athens",
               "bgmId": "Nhạc piano trầm lắng, trí tuệ và tự tại",
               "cgId": null,
@@ -2871,8 +2885,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2973,7 +2986,7 @@
               "sceneId": "ch37.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "[Quay lại Chương 36]",
+              "text": "",
               "bgId": "nh___o_C__Ch_m_Trong___m_B_o_T",
               "bgmId": "Nhạc nền bi tráng, sâu lắng rồi tan vào tiếng gió",
               "cgId": null,
@@ -2981,8 +2994,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -3007,7 +3019,7 @@
               "sceneId": "ch37.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn D tại Chương 36 với Cảnh Giác >= 12, Thần Lực >= 13, Trí Tuệ >= 13)",
+              "text": "",
               "bgId": "nh___o_C__Ch_m_Trong___m_B_o_T",
               "bgmId": "Nhạc nền bi tráng, sâu lắng rồi tan vào tiếng gió",
               "cgId": null,
@@ -3015,8 +3027,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 5
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},

@@ -517,14 +517,16 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[Chỉ số: Bản Lĩnh +2 | Tình Cảm (Valen) +2]",
+              "text": "",
               "bgId": "BG_VICTOR_FORTRESS_SANCTUM",
               "bgmId": "BGM_FINAL_ASSAULT_SYNC",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -593,14 +595,16 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[Chỉ số: Thuyết Phục +2 | Bản Lĩnh +1]",
+              "text": "",
               "bgId": "BG_VICTOR_FORTRESS_SANCTUM",
               "bgmId": "BGM_FINAL_ASSAULT_SYNC",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -650,14 +654,16 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[Chỉ số: Bản Lĩnh +2 | Huyết Ấn +1]",
+              "text": "",
               "bgId": "BG_VICTOR_FORTRESS_SANCTUM",
               "bgmId": "BGM_FINAL_ASSAULT_SYNC",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -764,14 +770,16 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Hết Chương 31 - Đón đọc Chương 32: \"Phán Quyết Dưới Ánh Bình Minh\")",
+              "text": "",
               "bgId": "BG_VICTOR_FORTRESS_SANCTUM",
               "bgmId": "BGM_VICTOR_FINAL_CONFRONTATION",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1093,14 +1101,19 @@
               "sceneId": "ch32.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH A] Tôi nâng cổ tay trái lên, đọc khẽ lời triệu hồi Giao Ước Máu! Một quầng sáng đỏ vàng rực rỡ bung ra bao bọc lấy tôi và Julian, chặn đứng luồng gió hắc khí vừa ập tới làm vỡ tan các bức tượng đá xung quanh! (Chỉ số: Huyết Ấn +4, Tình Cảm +3)",
+              "text": "Tôi nâng cổ tay trái lên, đọc khẽ lời triệu hồi Giao Ước Máu! Một quầng sáng đỏ vàng rực rỡ bung ra bao bọc lấy tôi và Julian, chặn đứng luồng gió hắc khí vừa ập tới làm vỡ tan các bức tượng đá xung quanh! (Chỉ số: Huyết Ấn +4, Tình Cảm +3)",
               "bgId": "BG_W2091_CASTLE_TOWER_ROOF_BLOOD_MOON_ECLIPSE",
               "bgmId": "BGM_BLOOD_MOON_GOTHIC_ORCHESTRA",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch32.s01.n012",
+                  "optionId": "ch32.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1112,7 +1125,7 @@
               "sceneId": "ch32.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] Tôi ném nhanh lọ tinh dầu bạc cho Valen. Anh bắt gọn giữa không trung và rưới thẳng lên lưỡi kiếm - ngọn lửa xanh lam lập tức bùng cháy dọc theo thân kiếm bạc sáng lòa! Valen: \"Đa tạ! Giờ thì lớp da giáp của hắn không còn bất khả xâm phạm nữa đâu!\" (Chỉ số: Quyền Năng +4, Tín Nhiệm +3)",
+              "text": "Tôi ném nhanh lọ tinh dầu bạc cho Valen. Anh bắt gọn giữa không trung và rưới thẳng lên lưỡi kiếm - ngọn lửa xanh lam lập tức bùng cháy dọc theo thân kiếm bạc sáng lòa! Valen: \"Đa tạ! Giờ thì lớp da giáp của hắn không còn bất khả xâm phạm nữa đâu!\" (Chỉ số: Quyền Năng +4, Tín Nhiệm +3)",
               "bgId": "BG_W2091_CASTLE_TOWER_ROOF_BLOOD_MOON_ECLIPSE",
               "bgmId": "BGM_BLOOD_MOON_GOTHIC_ORCHESTRA",
               "cgId": null,
@@ -1123,7 +1136,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch32.s01.n012",
+                  "optionId": "ch32.s01.n012.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1135,14 +1153,19 @@
               "sceneId": "ch32.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] Ánh mắt tôi xuyên qua màn sương hắc khí, phát hiện ngay chính giữa lồng ngực Victor có một lõi năng lượng tím đang đập lệch nhịp - đó chính là điểm yếu chí mạng duy nhất của Huyết Thanh Cấm! (Chỉ số: Huyết Ấn +3, Quyền Năng +4)",
+              "text": "Ánh mắt tôi xuyên qua màn sương hắc khí, phát hiện ngay chính giữa lồng ngực Victor có một lõi năng lượng tím đang đập lệch nhịp - đó chính là điểm yếu chí mạng duy nhất của Huyết Thanh Cấm! (Chỉ số: Huyết Ấn +3, Quyền Năng +4)",
               "bgId": "BG_W2091_CASTLE_TOWER_ROOF_BLOOD_MOON_ECLIPSE",
               "bgmId": "BGM_BLOOD_MOON_GOTHIC_ORCHESTRA",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch32.s01.n012",
+                  "optionId": "ch32.s01.n012.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1540,14 +1563,19 @@
               "sceneId": "ch33.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH A] Tôi không hề lùi bước! Dấu ấn trên cổ tay tôi bỗng bùng cháy một ngọn lửa vàng rực rỡ chưa từng thấy, đẩy lùi móng vuốt của Victor lùi lại nửa bước trong tiếng gầm kinh hãi của hắn! (Chỉ số: Huyết Ấn +5, Quyền Năng +3)",
+              "text": "Tôi không hề lùi bước! Dấu ấn trên cổ tay tôi bỗng bùng cháy một ngọn lửa vàng rực rỡ chưa từng thấy, đẩy lùi móng vuốt của Victor lùi lại nửa bước trong tiếng gầm kinh hãi của hắn! (Chỉ số: Huyết Ấn +5, Quyền Năng +3)",
               "bgId": "BG_W2091_TOWER_BATTLE_JULIAN_VALEN_TEAMWORK",
               "bgmId": "BGM_DUAL_VAMPIRE_HUNTER_CLIMAX_STRINGS",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch33.s01.n014",
+                  "optionId": "ch33.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1559,14 +1587,19 @@
               "sceneId": "ch33.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] Tôi chộp gọn thanh kiếm bạc còn cháy lửa xanh của Valen, gồng hết sức bình sinh gạt lệch cánh tay quái vật sang một bên, tạo khoảng trống cho Julian bật dậy! (Chỉ số: Quyền Năng +4, Tín Nhiệm +3)",
+              "text": "Tôi chộp gọn thanh kiếm bạc còn cháy lửa xanh của Valen, gồng hết sức bình sinh gạt lệch cánh tay quái vật sang một bên, tạo khoảng trống cho Julian bật dậy! (Chỉ số: Quyền Năng +4, Tín Nhiệm +3)",
               "bgId": "BG_W2091_TOWER_BATTLE_JULIAN_VALEN_TEAMWORK",
               "bgmId": "BGM_DUAL_VAMPIRE_HUNTER_CLIMAX_STRINGS",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch33.s01.n014",
+                  "optionId": "ch33.s01.n014.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1578,14 +1611,19 @@
               "sceneId": "ch33.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] Tôi gọi tên Julian qua huyết ấn! Một tia chớp đỏ lóe lên, Julian lập tức xuất hiện ngay trước mặt tôi dùng thân kiếm đỡ trọn đòn đánh chí mạng thay cho tôi! (Chỉ số: Tình Cảm +5, Huyết Ấn +2)",
+              "text": "Tôi gọi tên Julian qua huyết ấn! Một tia chớp đỏ lóe lên, Julian lập tức xuất hiện ngay trước mặt tôi dùng thân kiếm đỡ trọn đòn đánh chí mạng thay cho tôi! (Chỉ số: Tình Cảm +5, Huyết Ấn +2)",
               "bgId": "BG_W2091_TOWER_BATTLE_JULIAN_VALEN_TEAMWORK",
               "bgmId": "BGM_DUAL_VAMPIRE_HUNTER_CLIMAX_STRINGS",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch33.s01.n014",
+                  "optionId": "ch33.s01.n014.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1850,14 +1888,19 @@
               "sceneId": "ch34.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] Tôi quăng sợi dây xích bạc thánh hóa cho Valen, cả hai cùng ghì chặt khóa cứng hai chân Victor xuống bệ đá chuông! Ngay tích tắc ấy, Julian lao vọt tới như tia chớp, đâm ngập thanh kiếm gia tộc xuyên qua lõi tim tím trước ngực Victor! (Chỉ số: Quyền Năng +5, Tín Nhiệm +4)",
+              "text": "Tôi quăng sợi dây xích bạc thánh hóa cho Valen, cả hai cùng ghì chặt khóa cứng hai chân Victor xuống bệ đá chuông! Ngay tích tắc ấy, Julian lao vọt tới như tia chớp, đâm ngập thanh kiếm gia tộc xuyên qua lõi tim tím trước ngực Victor! (Chỉ số: Quyền Năng +5, Tín Nhiệm +4)",
               "bgId": "BG_W2091_BLOOD_MOON_AWAKENING_RED_GOLD_SKY",
               "bgmId": "BGM_BLOOD_PACT_AWAKENING_CHORAL_ORCHESTRA",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch34.s01.n006",
+                  "optionId": "ch34.s01.n006.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1869,14 +1912,19 @@
               "sceneId": "ch34.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] Tôi châm lửa bùng cháy chiếc đuốc tẩm tinh dầu bạc và ném chuẩn xác vào đúng vết nứt hở trước ngực Victor! Ngọn lửa xanh lam bùng nổ dữ dội từ bên trong cơ thể con quái vật, phá hủy hoàn toàn sức mạnh Huyết Thanh Cấm! (Chỉ số: Quyền Năng +4, Huyết Ấn +4)",
+              "text": "Tôi châm lửa bùng cháy chiếc đuốc tẩm tinh dầu bạc và ném chuẩn xác vào đúng vết nứt hở trước ngực Victor! Ngọn lửa xanh lam bùng nổ dữ dội từ bên trong cơ thể con quái vật, phá hủy hoàn toàn sức mạnh Huyết Thanh Cấm! (Chỉ số: Quyền Năng +4, Huyết Ấn +4)",
               "bgId": "BG_W2091_BLOOD_MOON_AWAKENING_RED_GOLD_SKY",
               "bgmId": "BGM_BLOOD_PACT_AWAKENING_CHORAL_ORCHESTRA",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch34.s01.n006",
+                  "optionId": "ch34.s01.n006.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2217,7 +2265,7 @@
               "sceneId": "ch35.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH A] Tôi đặt giọt máu nóng ấm của mình chạm nhẹ lên đôi môi lạnh giá của Julian rồi kéo tấm áo choàng che rợp lên cả hai người! Dấu ấn Giao Ước Máu trên cổ tay tôi bùng sáng một lần cuối cùng, chuyển hóa thành lớp màn bảo hộ màu vàng nhạt đẩy lùi tia nắng chết người vừa chạm tới vai anh! Julian khẽ rùng mình mở mắt ra giữa bóng râm, bàn tay anh siết chặt lấy tay tôi không rời: \"Cậu… thực sự không chịu buông tha cho số phận của ta sao?\" (Chỉ số: Tình Cảm +6, Huyết Ấn +5)",
+              "text": "Tôi đặt giọt máu nóng ấm của mình chạm nhẹ lên đôi môi lạnh giá của Julian rồi kéo tấm áo choàng che rợp lên cả hai người! Dấu ấn Giao Ước Máu trên cổ tay tôi bùng sáng một lần cuối cùng, chuyển hóa thành lớp màn bảo hộ màu vàng nhạt đẩy lùi tia nắng chết người vừa chạm tới vai anh! Julian khẽ rùng mình mở mắt ra giữa bóng râm, bàn tay anh siết chặt lấy tay tôi không rời: \"Cậu… thực sự không chịu buông tha cho số phận của ta sao?\" (Chỉ số: Tình Cảm +6, Huyết Ấn +5)",
               "bgId": "BG_W2091_CASTLE_ROOF_FIRST_DAWN_SILENCE",
               "bgmId": "BGM_DAWN_SACRIFICE_TRAGIC_CELLO_PIANO",
               "cgId": null,
@@ -2228,7 +2276,12 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch35.s01.n010",
+                  "optionId": "ch35.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2240,14 +2293,19 @@
               "sceneId": "ch35.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] Tôi và Valen hợp sức buộc dây cáp quanh vai Julian rồi thả anh trượt nhanh xuống giếng tối của tháp chuông chỉ một giây trước khi ánh nắng rực rỡ tràn ngập mặt sàn đỉnh tháp! Bên dưới bóng tối mát lạnh, nhịp tim của Julian bắt đầu đập trở lại ổn định hơn! (Chỉ số: Tín Nhiệm +5, Quyền Năng +3)",
+              "text": "Tôi và Valen hợp sức buộc dây cáp quanh vai Julian rồi thả anh trượt nhanh xuống giếng tối của tháp chuông chỉ một giây trước khi ánh nắng rực rỡ tràn ngập mặt sàn đỉnh tháp! Bên dưới bóng tối mát lạnh, nhịp tim của Julian bắt đầu đập trở lại ổn định hơn! (Chỉ số: Tín Nhiệm +5, Quyền Năng +3)",
               "bgId": "BG_W2091_CASTLE_ROOF_FIRST_DAWN_SILENCE",
               "bgmId": "BGM_DAWN_SACRIFICE_TRAGIC_CELLO_PIANO",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch35.s01.n010",
+                  "optionId": "ch35.s01.n010.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2259,14 +2317,19 @@
               "sceneId": "ch35.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] Tôi ôm chặt lấy Julian, ghé sát tai anh thì thầm lời hứa chưa kịp thực hiện của hai người. Giữa khoảnh khắc ranh giới sinh tử, trái tim Công tước khẽ rung lên một nhịp mạnh mẽ - anh dùng chút sức lực cuối cùng kéo tôi lăn gọn vào bóng tối sau bức tượng đá cổ ngay khi mặt trời nhô lên khỏi đỉnh núi! (Chỉ số: Tình Cảm +5, Huyết Ấn +4)",
+              "text": "Tôi ôm chặt lấy Julian, ghé sát tai anh thì thầm lời hứa chưa kịp thực hiện của hai người. Giữa khoảnh khắc ranh giới sinh tử, trái tim Công tước khẽ rung lên một nhịp mạnh mẽ - anh dùng chút sức lực cuối cùng kéo tôi lăn gọn vào bóng tối sau bức tượng đá cổ ngay khi mặt trời nhô lên khỏi đỉnh núi! (Chỉ số: Tình Cảm +5, Huyết Ấn +4)",
               "bgId": "BG_W2091_CASTLE_ROOF_FIRST_DAWN_SILENCE",
               "bgmId": "BGM_DAWN_SACRIFICE_TRAGIC_CELLO_PIANO",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch35.s01.n010",
+                  "optionId": "ch35.s01.n010.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2430,7 +2493,7 @@
               "sceneId": "ch36.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "A. Giải phóng luồng Ma Lực từ Giao Ước Máu cùng Julian, đóng băng ngay lập tức viên huyết thạch trước khi búa sắt giáng xuống. [Ma Lực +3, Tình Cảm +2] B. Phối hợp cùng Valen dùng mũi tên bạc xuyên phá vòng tròn ma thuật, cắt đứt nguồn năng lượng của tàn dư Victor. [Cảnh Giác +3, Mưu Trí +1] C. Dùng chiến thuật tâm lý gọi tên thật của những cận vệ bị Victor thao túng, buộc chúng buông vũ khí đầu hàng. [Mưu Trí +3, Tình Cảm +1]",
+              "text": "A. Giải phóng luồng Ma Lực từ Giao Ước Máu cùng Julian, đóng băng ngay lập tức viên huyết thạch trước khi búa sắt giáng xuống. [Ma Lực +3, Tình Cảm +2] B. Phối hợp cùng Valen dùng mũi tên bạc xuyên phá vòng tròn ma thuật, cắt đứt nguồn năng lượng của tàn dư Victor. [Cảnh Giác +3, Mưu Trí +1] C. Dùng chiến thuật tâm lý gọi tên thật của những cận vệ bị Victor thao túng, buộc chúng buông vũ khí đầu hàng.",
               "bgId": "L_u___i_c____i____l_c_ch_p_t_i",
               "bgmId": "Nhạc giao hưởng gothic trầm hùng, tiết tấu dồn dập",
               "cgId": null,
@@ -2639,7 +2702,7 @@
               "sceneId": "ch37.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "A. Đưa ra bằng chứng về sự diệt vong của Victor, chứng minh chỉ có hòa bình mới giúp Huyết Tộc tồn tại lâu dài. [Mưu Trí +3, Cảnh Giác +1] B. Dùng uy áp của Giao Ước Máu đứng ra bảo lãnh trực tiếp cho tính công bằng của bản hiệp ước. [Ma Lực +3, Tình Cảm +1] C. Đề xuất thành lập Hội đồng Giám sát Chung gồm cả đại diện Huyết Tộc lẫn Thợ Săn để không bên nào chèn ép bên nào. [Mưu Trí +2, Tình Cảm +2]",
+              "text": "A. Đưa ra bằng chứng về sự diệt vong của Victor, chứng minh chỉ có hòa bình mới giúp Huyết Tộc tồn tại lâu dài. [Mưu Trí +3, Cảnh Giác +1] B. Dùng uy áp của Giao Ước Máu đứng ra bảo lãnh trực tiếp cho tính công bằng của bản hiệp ước. [Ma Lực +3, Tình Cảm +1] C. Đề xuất thành lập Hội đồng Giám sát Chung gồm cả đại diện Huyết Tộc lẫn Thợ Săn để không bên nào chèn ép bên nào.",
               "bgId": "i_s_nh_Ngh__vi_n_Trung_l_p",
               "bgmId": "Nhạc cổ điển trang nghiêm, sâu lắng và đầy uy nghi",
               "cgId": null,
@@ -2981,7 +3044,7 @@
               "sceneId": "ch39.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "A. Đan tay vào tay Julian, thú nhận rằng bạn không hề sợ sự bất tử nếu được ở bên anh. [Tình Cảm +3, Ma Lực +2] B. Mỉm cười dịu dàng nhưng nhắc rằng bạn vẫn muốn giữ bản chất con người và sự tự do của riêng mình. [Cảnh Giác +2, Tình Cảm +2] C. Xin anh thêm một đêm suy nghĩ trước bình minh để đưa ra quyết định không hối tiếc. [Mưu Trí +2, Tình Cảm +1]",
+              "text": "A. Đan tay vào tay Julian, thú nhận rằng bạn không hề sợ sự bất tử nếu được ở bên anh. [Tình Cảm +3, Ma Lực +2] B. Mỉm cười dịu dàng nhưng nhắc rằng bạn vẫn muốn giữ bản chất con người và sự tự do của riêng mình. [Cảnh Giác +2, Tình Cảm +2] C. Xin anh thêm một đêm suy nghĩ trước bình minh để đưa ra quyết định không hối tiếc.",
               "bgId": "Ban_c_ng_V__n_H_ng__en_c_a_L_u___i_Julian",
               "bgmId": "Nhạc violon và piano lãng mạn, da diết",
               "cgId": null,
@@ -3195,14 +3258,16 @@
               "sceneId": "ch40.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "(Hệ thống tổng kết các chỉ số Ma Lực, Cảnh Giác, Mưu Trí, Tình Cảm và lựa chọn tại Chương 40 để mở ra 1 trong 5 Kết Cục Đầy Đủ dưới đây.)",
+              "text": "",
               "bgId": "Ng__t__c_u____n_i_li_n_L_u___i___i____v__Th_nh_ph___nh_S_ng",
               "bgmId": "Nhạc nền sâu lắng, huyền ảo và đầy cảm xúc",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3519,7 +3584,7 @@
               "sceneId": "ch41.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn B tại Chương 40, Tình Cảm >= 12, Cảnh Giác >= 12)",
+              "text": "",
               "bgId": "Th_p_cao_nh_t_c_a_L_u___i___i",
               "bgmId": "Nhạc giao hưởng lãng mạn, trang trọng và vĩnh cửu",
               "cgId": null,
@@ -3527,8 +3592,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -3685,7 +3749,7 @@
               "sceneId": "ch41.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn C tại Chương 40, Ma Lực >= 15, Mưu Trí >= 14)",
+              "text": "",
               "bgId": "C_ng_Th_nh____ng__nh_S_ng",
               "bgmId": "Nhạc piano và sáo ấm áp, trong trẻo",
               "cgId": null,
@@ -3693,8 +3757,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -3807,7 +3870,7 @@
               "sceneId": "ch41.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn D tại Chương 40 với Cảnh Giác >= 10 và Mưu Trí >= 10)",
+              "text": "",
               "bgId": "i_s_nh_Ngai_____en_c_a_H_i___ng_Huy_t_T_c",
               "bgmId": "Nhạc giao hưởng quyền lực, hùng tráng và bí ẩn",
               "cgId": null,
@@ -3815,8 +3878,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -3951,7 +4013,7 @@
               "sceneId": "ch41.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "(Điều kiện: Chọn D tại Chương 40 nhưng Cảnh Giác < 10 hoặc Ma Lực < 8)",
+              "text": "",
               "bgId": "Ga_t_u_c__ngo_i___Th_nh_ph___nh_S_ng",
               "bgmId": "Nhạc cello buồn man mác nhưng thanh thản",
               "cgId": null,
@@ -3959,8 +4021,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 5
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},

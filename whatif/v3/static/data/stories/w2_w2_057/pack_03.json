@@ -176,14 +176,16 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Mở Khóa",
+              "text": "",
               "bgId": "H_nh_lang_t_ng_h_m_khu_B_B_nh_Vi_n_T_m_Th_n_B__Hoang_l_c_04_00_s_ng___nh___n_pin_qu_t_ngang_qua_nh_ng_c_nh_c_a_s_t_r__s_t__ti_ng_b__c_ch_n_b_o_v__ng_m_r_m_r_p_vang_v_ng_t__c_u_thang_b__ph_a_tr_n",
               "bgmId": "Nhạc nền điện tử dồn dập, căng thẳng đến nghẹt thở hòa cùng tiếng tim đập",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -252,14 +254,16 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Lựa chọn miễn phí (Nhánh B)",
+              "text": "",
               "bgId": "H_nh_lang_t_ng_h_m_khu_B_B_nh_Vi_n_T_m_Th_n_B__Hoang_l_c_04_00_s_ng___nh___n_pin_qu_t_ngang_qua_nh_ng_c_nh_c_a_s_t_r__s_t__ti_ng_b__c_ch_n_b_o_v__ng_m_r_m_r_p_vang_v_ng_t__c_u_thang_b__ph_a_tr_n",
               "bgmId": "Nhạc nền điện tử dồn dập, căng thẳng đến nghẹt thở hòa cùng tiếng tim đập",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -878,7 +882,7 @@
                 {
                   "id": "ch34.s01.n002.c_a",
                   "branch": "A",
-                  "label": "Đứng ra làm nhân chứng tối cao tại tòa án - Phơi Bày Thí Nghiệm, đưa toàn bộ đường dây phi pháp ra trước công lý! (Khóa KẾT CỤC 1 - Yêu cầu Evidence_Exposure >= 80, Mental_Stability >= 75)",
+                  "label": "Đứng ra làm nhân chứng tối cao tại tòa án - Phơi Bày Thí Nghiệm, đưa toàn bộ đường dây phi pháp ra trước công lý!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -910,7 +914,7 @@
                 {
                   "id": "ch34.s01.n002.c_c",
                   "branch": "C",
-                  "label": "Khép lại tập bệnh án cũ, Chấp Nhận Sự Thật Đau Lòng và lặng lẽ bắt đầu cuộc sống mới độc lập sau biến cố! (Khóa KẾT CỤC 3 - Yêu cầu Memory_Recovery >= 75, Evidence_Exposure < 80)",
+                  "label": "Khép lại tập bệnh án cũ, Chấp Nhận Sự Thật Đau Lòng và lặng lẽ bắt đầu cuộc sống mới độc lập sau biến cố!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -926,7 +930,7 @@
                 {
                   "id": "ch34.s01.n002.c_d",
                   "branch": "D",
-                  "label": "Nếu ký ức bị xáo trộn khiến bạn quay lại tìm kiếm lời giải trong vô vọng (Mental_Stability < 50, Memory_Recovery < 60) - Vòng Lặp Bệnh Án! (Khóa KẾT CỤC 4)",
+                  "label": "Nếu ký ức bị xáo trộn khiến bạn quay lại tìm kiếm lời giải trong vô vọng (Mental_Stability < 50, Memory_Recovery < 60) - Vòng Lặp Bệnh Án!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -1105,7 +1109,7 @@
               "sceneId": "ch35.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Ph_ng_x___n_T_a__n_T_i_Cao_Th_nh_Ph__ng_p_tr_n__nh_s_ng__m_n_h_nh_tr_nh_chi_u_l_n_hi_n_th__to_n_b__n_m_t_p_h__s__m_t_v__ph___m_thanh_g_c_t__m_y_ghi__m_c_a_Ph_ng_09",
               "bgmId": "Bản giao hưởng hùng tráng, trang nghiêm và vỡ òa cảm xúc công lý chiến thắng",
               "cgId": null,
@@ -1113,8 +1117,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1135,8 +1138,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 1
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s01.n004",
+                          "optionId": "ch35.s01.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s01.n004",
+                          "optionId": "ch35.s01.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1169,8 +1192,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s01.n004",
+                          "optionId": "ch35.s01.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s01.n004",
+                          "optionId": "ch35.s01.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1301,7 +1344,7 @@
               "sceneId": "ch35.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Ph_ng_kh_m_t_m_l__t__nh_n_ng_p_tr_n_n_ng__m_b_n_b__h__y_n_t_nh__gi__s_ch_g____y_c_y_xanh__hai_t_ch_tr__hoa_c_c_b_c_kh_i_nh__tr_n_b_n_g__s_i",
               "bgmId": "Tiếng đàn piano hòa cùng guitar acoustic dịu dàng, ấm áp và chữa lành",
               "cgId": null,
@@ -1309,8 +1352,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1331,8 +1373,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s02.n005",
+                          "optionId": "ch35.s02.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s02.n005",
+                          "optionId": "ch35.s02.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1365,8 +1427,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s02.n005",
+                          "optionId": "ch35.s02.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s02.n005",
+                          "optionId": "ch35.s02.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1475,7 +1557,7 @@
               "sceneId": "ch35.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Ga_t_u_h_a_ngo_i___l_c_s_ng_s_m__s__ng_m_ng_tan_d_n_tr_n____ng_ray_d_i__tr_n_gh__ch____t_chi_c_vali_nh__v__t_p__nh_k__ni_m_c",
               "bgmId": "Tiếng đàn cello trầm lắng, sâu sắc mang nét man mác buồn nhưng thanh thản",
               "cgId": null,
@@ -1483,8 +1565,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1505,8 +1586,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s03.n004",
+                          "optionId": "ch35.s03.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s03.n004",
+                          "optionId": "ch35.s03.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1539,8 +1640,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 4
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s03.n004",
+                          "optionId": "ch35.s03.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s03.n004",
+                          "optionId": "ch35.s03.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},

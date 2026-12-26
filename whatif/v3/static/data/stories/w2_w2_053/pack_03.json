@@ -456,14 +456,16 @@
               "sceneId": "ch32.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Mở Khóa",
+              "text": "",
               "bgId": "Ph_a___u_khoang_xe_bu_t_s__0__t_m_b_ng_n_i_quy_kim_lo_i_n_t_to_c____l__d_ng_ch_____r_c_ph_t_s_ng___v__tr__s__10__xung_quanh_l__nh_ng_b_ng_h_nh_kh_ch_m___o__ang_run_r_y_nh_n_l_n",
               "bgmId": "Nhạc giao hưởng kinh dị pha bi tráng dâng cao, tiếng đồng hồ đếm ngược dồn dập",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -551,14 +553,16 @@
               "sceneId": "ch32.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Lựa chọn miễn phí (Nhánh B)",
+              "text": "",
               "bgId": "Ph_a___u_khoang_xe_bu_t_s__0__t_m_b_ng_n_i_quy_kim_lo_i_n_t_to_c____l__d_ng_ch_____r_c_ph_t_s_ng___v__tr__s__10__xung_quanh_l__nh_ng_b_ng_h_nh_kh_ch_m___o__ang_run_r_y_nh_n_l_n",
               "bgmId": "Nhạc giao hưởng kinh dị pha bi tráng dâng cao, tiếng đồng hồ đếm ngược dồn dập",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -932,7 +936,7 @@
                 {
                   "id": "ch34.s01.n002.c_b",
                   "branch": "B",
-                  "label": "Quay lại rút chìa khóa chính thức xóa sổ hoàn toàn lõi tuyến xe - Phá Vòng Lặp Tuyến Xe Số 0 vĩnh viễn! (Khóa KẾT CỤC 2 - Yêu cầu Loop_Break >= 80, Rule_Composure >= 75)",
+                  "label": "Quay lại rút chìa khóa chính thức xóa sổ hoàn toàn lõi tuyến xe - Phá Vòng Lặp Tuyến Xe Số 0 vĩnh viễn!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -948,7 +952,7 @@
                 {
                   "id": "ch34.s01.n002.c_c",
                   "branch": "C",
-                  "label": "Bước trở lại khoang lái cầm lấy vô lăng thay thế người tài xế già - Trở Thành Tài Xế Mới giữ bình yên cho tuyến xe đêm! (Khóa KẾT CỤC 3 - Yêu cầu Rule_Composure >= 75, Loop_Break < 80)",
+                  "label": "Bước trở lại khoang lái cầm lấy vô lăng thay thế người tài xế già - Trở Thành Tài Xế Mới giữ bình yên cho tuyến xe đêm!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -964,7 +968,7 @@
                 {
                   "id": "ch34.s01.n002.c_d",
                   "branch": "D",
-                  "label": "Đẩy Lục Tầm và những hành khách cuối cùng qua vạch an toàn khi sương mù phản chấn - Hy Sinh Cứu Hành Khách! (Khóa KẾT CỤC 4 - Yêu cầu Passenger_Salvation >= 80, Loop_Break < 75)",
+                  "label": "Đẩy Lục Tầm và những hành khách cuối cùng qua vạch an toàn khi sương mù phản chấn - Hy Sinh Cứu Hành Khách!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -1187,7 +1191,7 @@
               "sceneId": "ch35.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "i_l__th_nh_ph__ng_p_tr_n__nh_n_ng_v_ng_r_c_r__l_c_06_00_s_ng__m_t_qu_n__n_s_ng_ven____ng_t_a_kh_i_th_m_nghi_ng_t__hai_chi_c_xe_bu_t_tuy_n_th__ng_ch_y_qua_nh_n_nh_p",
               "bgmId": "Bản nhạc guitar acoustic hòa cùng tiếng đàn dây ấm áp, tràn ngập niềm hạnh phúc sống sót",
               "cgId": null,
@@ -1195,8 +1199,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1217,8 +1220,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 1
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s01.n005",
+                          "optionId": "ch35.s01.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s01.n005",
+                          "optionId": "ch35.s01.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1231,7 +1254,7 @@
               "sceneId": "ch35.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"XUỐNG XE AN TOÀN CÙNG LỤC TẦM\" - True/Good Ending Unlocked!]",
+              "text": "",
               "bgId": "i_l__th_nh_ph__ng_p_tr_n__nh_n_ng_v_ng_r_c_r__l_c_06_00_s_ng__m_t_qu_n__n_s_ng_ven____ng_t_a_kh_i_th_m_nghi_ng_t__hai_chi_c_xe_bu_t_tuy_n_th__ng_ch_y_qua_nh_n_nh_p",
               "bgmId": "Bản nhạc guitar acoustic hòa cùng tiếng đàn dây ấm áp, tràn ngập niềm hạnh phúc sống sót",
               "cgId": null,
@@ -1239,8 +1262,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1449,7 +1471,7 @@
               "sceneId": "ch35.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Kho_nh_s_n_b_n_xe_bu_t_v_ng_l_ng_ng_p__nh_s_ng_tr_ng_x_a__to_n_b__chi_c_xe_bu_t_s__0__ang_v__tan_th_nh_h_ng_ng_n_m_nh__nh_s_ng_v_ng_kim_bay_l_n_tr_i_cao",
               "bgmId": "Nhạc giao hưởng hùng tráng, vỡ òa cảm xúc chiến thắng và giải thoát toàn diện",
               "cgId": null,
@@ -1457,8 +1479,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1479,8 +1500,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s02.n006",
+                          "optionId": "ch35.s02.n006.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s02.n006",
+                          "optionId": "ch35.s02.n006.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1493,7 +1534,7 @@
               "sceneId": "ch35.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"NGƯỜI PHÁ VỠ VÒNG LẶP SỐ 0\" - True/Master Ending Unlocked!]",
+              "text": "",
               "bgId": "Kho_nh_s_n_b_n_xe_bu_t_v_ng_l_ng_ng_p__nh_s_ng_tr_ng_x_a__to_n_b__chi_c_xe_bu_t_s__0__ang_v__tan_th_nh_h_ng_ng_n_m_nh__nh_s_ng_v_ng_kim_bay_l_n_tr_i_cao",
               "bgmId": "Nhạc giao hưởng hùng tráng, vỡ òa cảm xúc chiến thắng và giải thoát toàn diện",
               "cgId": null,
@@ -1501,8 +1542,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1667,7 +1707,7 @@
               "sceneId": "ch35.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Khoang_l_i_xe_bu_t_s__0_ch_m_trong__nh___n_b_ng__i_u_khi_n_xanh_m__l_c_02_00_s_ng_h_m_sau__tr_n_gh__l_i___t_chi_c_m__l__i_trai_t_i_m_u_v____i_g_ng_tay_tr_ng",
               "bgmId": "Tiếng đàn piano chậm rãi, cô độc pha lẫn sự trầm mặc đầy ám ảnh",
               "cgId": null,
@@ -1675,8 +1715,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1697,8 +1736,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s03.n004",
+                          "optionId": "ch35.s03.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s03.n004",
+                          "optionId": "ch35.s03.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1711,7 +1770,7 @@
               "sceneId": "ch35.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"NGƯỜI CẦM LÁI TRONG SƯƠNG ĐÊM\" - Dark/Bittersweet Ending Unlocked!]",
+              "text": "",
               "bgId": "Khoang_l_i_xe_bu_t_s__0_ch_m_trong__nh___n_b_ng__i_u_khi_n_xanh_m__l_c_02_00_s_ng_h_m_sau__tr_n_gh__l_i___t_chi_c_m__l__i_trai_t_i_m_u_v____i_g_ng_tay_tr_ng",
               "bgmId": "Tiếng đàn piano chậm rãi, cô độc pha lẫn sự trầm mặc đầy ám ảnh",
               "cgId": null,
@@ -1719,8 +1778,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1933,7 +1991,7 @@
               "sceneId": "ch35.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "C_a_tho_t_hi_m_xe_bu_t_s__0_rung_chuy_n_d__d_i_tr__c_lu_ng_s__ng_x_m_ph_n_ch_n__b_n_ngo_i_l__b_n_xe_th_t_ng_p_n_ng_s_m_n_i_L_c_T_m_v__c_c_h_nh_kh_ch_v_a_ng__xu_ng_an_to_n",
               "bgmId": "Nhạc giao hưởng bi tráng, xúc động đến nghẹt thở với tiếng đàn dây dâng trào",
               "cgId": null,
@@ -1941,8 +1999,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1963,8 +2020,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 4
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s04.n006",
+                          "optionId": "ch35.s04.n006.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch35.s04.n006",
+                          "optionId": "ch35.s04.n006.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1977,7 +2054,7 @@
               "sceneId": "ch35.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"NGƯỜI HÙNG TRẠM CUỐI\" - Heroic Ending Unlocked!]",
+              "text": "",
               "bgId": "C_a_tho_t_hi_m_xe_bu_t_s__0_rung_chuy_n_d__d_i_tr__c_lu_ng_s__ng_x_m_ph_n_ch_n__b_n_ngo_i_l__b_n_xe_th_t_ng_p_n_ng_s_m_n_i_L_c_T_m_v__c_c_h_nh_kh_ch_v_a_ng__xu_ng_an_to_n",
               "bgmId": "Nhạc giao hưởng bi tráng, xúc động đến nghẹt thở với tiếng đàn dây dâng trào",
               "cgId": null,
@@ -1985,8 +2062,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2191,7 +2267,7 @@
               "sceneId": "ch35.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"LẠC LỐI TẠI TRẠM 4\" - Bad Ending Unlocked!]",
+              "text": "",
               "bgId": "Bi_n_b_o_r__s_t__TR_M_4__ch_m_trong_m_n_s__ng_x_m___c_qu_nh_kh_ng_nh_n_th_y_b_n_tay___nh___n____ng_v_ng_v_t_ch_p_t_t_c____c_gi_a_kh_ng_gian_t_nh_l_ng___ng_s",
               "bgmId": "Âm thanh trầm đục rùng rợn hòa cùng tiếng đồng hồ ngừng đập và tiếng gió hú",
               "cgId": null,
@@ -2199,8 +2275,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 5
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},

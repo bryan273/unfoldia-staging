@@ -6029,7 +6029,7 @@
               "chapter": 5,
               "sceneId": "ch05.s05",
               "type": "dialogue",
-              "text": "(Đoạn kết chung Chương 5 - Khép lại Vụ Án 1) Ánh nắng bình minh ngày Mười Tám tháng Giêng cuối cùng cũng xuyên qua tầng sương mù, trải một lớp vàng rực rỡ lên toàn bộ trăm lẻ tám phường của kinh thành Trường An hoa lệ.",
+              "text": "Ánh nắng bình minh ngày Mười Tám tháng Giêng cuối cùng cũng xuyên qua tầng sương mù, trải một lớp vàng rực rỡ lên toàn bộ trăm lẻ tám phường của kinh thành Trường An hoa lệ.",
               "bgId": "BG_CT08_14_DALISI_STEPS_FROSTY_DAWN",
               "bgmId": "BGM_CT08_DAWN_CLOAK_WARMTH",
               "cgId": null,
@@ -6126,7 +6126,7 @@
               "sceneId": "ch05.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "(Hết Chương 5 - Hoàn tất trọn vẹn Hồi 1 / Vụ Án 1: Tân Nương Giấy Đêm Nguyên Tiêu!)",
+              "text": "",
               "bgId": "BG_CT08_14_DALISI_STEPS_FROSTY_DAWN",
               "bgmId": "BGM_CT08_DAWN_CLOAK_WARMTH",
               "cgId": null,
@@ -6134,10 +6134,7 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch05.s05.n000",
-                  "optionId": "ch05.s05.n000.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -6150,7 +6147,7 @@
               "sceneId": "ch05.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "WHAT IF? (W2 DREAMLIFE) - STORY CT-08: TRƯỜNG AN BÁCH QUỶ ÁN",
+              "text": "",
               "bgId": "BG_CT08_14_DALISI_STEPS_FROSTY_DAWN",
               "bgmId": "BGM_CT08_DAWN_CLOAK_WARMTH",
               "cgId": null,
@@ -6158,10 +6155,7 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch05.s05.n000",
-                  "optionId": "ch05.s05.n000.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -6174,7 +6168,7 @@
               "sceneId": "ch05.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "KỊCH BẢN CHƠI CHI TIẾT - CHƯƠNG 6 ĐẾN CHƯƠNG 10 (VỤ ÁN 2: HỌA BÌ THƯ SINH QUỐC TỬ GIÁM)",
+              "text": "",
               "bgId": "BG_CT08_14_DALISI_STEPS_FROSTY_DAWN",
               "bgmId": "BGM_CT08_DAWN_CLOAK_WARMTH",
               "cgId": null,
@@ -6182,10 +6176,7 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch05.s05.n000",
-                  "optionId": "ch05.s05.n000.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -16474,7 +16465,7 @@
               "sceneId": "ch13.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh C Miễn Phí",
+              "text": "",
               "bgId": "BG_CT08_22_HIDDEN_MISTY_COVE_RAIN",
               "bgmId": "BGM_CRIMSON_UMBRELLA_MEMORY",
               "cgId": null,
@@ -16482,10 +16473,7 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch13.s03.n005",
-                  "optionId": "ch13.s03.n005.c_free_b"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -17816,14 +17804,16 @@
               "sceneId": "ch14.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Hội tụ Khúc Vĩ Thanh Kết Hồi 1)",
+              "text": "",
               "bgId": "BG_CT08_25_CHANGAN_DAWN_PANORAMA",
               "bgmId": "BGM_ACT1_FINALE_HUNDRED_GHOSTS",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -17842,7 +17832,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch14.s04.n014",
+                      "optionId": "ch14.s04.n014.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch14.s04.n014",
+                      "optionId": "ch14.s04.n014.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch14.s04.n014",
+                      "optionId": "ch14.s04.n014.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -17861,7 +17872,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch14.s04.n014",
+                      "optionId": "ch14.s04.n014.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch14.s04.n014",
+                      "optionId": "ch14.s04.n014.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch14.s04.n014",
+                      "optionId": "ch14.s04.n014.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

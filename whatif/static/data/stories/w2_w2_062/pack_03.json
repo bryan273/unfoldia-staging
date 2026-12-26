@@ -556,7 +556,7 @@
                 {
                   "id": "ch33.s01.n002.c_a",
                   "branch": "A",
-                  "label": "Phá án hoàn hảo 100%, cứu trọn cả chuyến tàu và sánh bước đồng hành cùng Thẩm Hàn - Sự Thật Trước Ga Cuối! (Khóa KẾT CỤC 1 - Yêu cầu Deduction_Accuracy >= 80, Affection_ShenHan >= 75, Train_Safety >= 75)",
+                  "label": "Phá án hoàn hảo 100%, cứu trọn cả chuyến tàu và sánh bước đồng hành cùng Thẩm Hàn - Sự Thật Trước Ga Cuối!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -572,7 +572,7 @@
                 {
                   "id": "ch33.s01.n002.c_b",
                   "branch": "B",
-                  "label": "Giải oan trọn vẹn cho Bạch Vi, cùng cô rời khỏi nhà ga tuyết trắng - Bí Mật Khoang Số 1! (Khóa KẾT CỤC 2 - Yêu cầu Affection_BaiWei >= 75, Deduction_Accuracy >= 70)",
+                  "label": "Giải oan trọn vẹn cho Bạch Vi, cùng cô rời khỏi nhà ga tuyết trắng - Bí Mật Khoang Số 1!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -588,7 +588,7 @@
                 {
                   "id": "ch33.s01.n002.c_c",
                   "branch": "C",
-                  "label": "Bắt được hung thủ nhưng tàu gặp sự cố làm thất lạc một phần chứng cứ (Train_Safety < 65, Deduction_Accuracy >= 60) - Bản Án Dang Dở! (Khóa KẾT CỤC 3)",
+                  "label": "Bắt được hung thủ nhưng tàu gặp sự cố làm thất lạc một phần chứng cứ (Train_Safety < 65, Deduction_Accuracy >= 60) - Bản Án Dang Dở!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -604,7 +604,7 @@
                 {
                   "id": "ch33.s01.n002.c_d",
                   "branch": "D",
-                  "label": "Nếu quyết định che giấu một phần sự thật vì công lý cá nhân của các nạn nhân cũ (Deduction_Accuracy < 60, Train_Safety >= 50) - Thỏa Hiệp Trong Bão Tuyết! (Khóa KẾT CỤC 4) (Lưu ý: Nếu suy luận sai lầm chỉ nhầm hung thủ với Deduction_Accuracy < 45, kích hoạt KẾT CỤC 5 - Bad Ending: Khoang Khóa Trái Cuối Cùng)",
+                  "label": "Nếu quyết định che giấu một phần sự thật vì công lý cá nhân của các nạn nhân cũ (Deduction_Accuracy < 60, Train_Safety >= 50) - Thỏa Hiệp Trong Bão Tuyết!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -827,7 +827,7 @@
               "sceneId": "ch34.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "S_n_ga_Ph__ng___ng_ng_p_tr_n_n_ng_v_ng_bu_i_s_m_r_i_xu_ng_l_p_tuy_t_tr_ng_tinh_kh_i__hai_b_ng_ng__i_s_nh_b__c_b_n_nhau_mang_theo_vali_nh__r_i_kh_i_c_ng_ga",
               "bgmId": "Bản hòa tấu đàn dây và dương cầm ấm áp, tràn ngập niềm tự hào và hạnh phúc",
               "cgId": null,
@@ -835,8 +835,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -857,8 +856,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 1
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch34.s01.n006",
+                          "optionId": "ch34.s01.n006.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch34.s01.n006",
+                          "optionId": "ch34.s01.n006.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -871,7 +890,7 @@
               "sceneId": "ch34.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"THÁM TỬ HOÀN MỸ TRƯỚC GA CUỐI\" - True/Golden Ending Unlocked!]",
+              "text": "",
               "bgId": "S_n_ga_Ph__ng___ng_ng_p_tr_n_n_ng_v_ng_bu_i_s_m_r_i_xu_ng_l_p_tuy_t_tr_ng_tinh_kh_i__hai_b_ng_ng__i_s_nh_b__c_b_n_nhau_mang_theo_vali_nh__r_i_kh_i_c_ng_ga",
               "bgmId": "Bản hòa tấu đàn dây và dương cầm ấm áp, tràn ngập niềm tự hào và hạnh phúc",
               "cgId": null,
@@ -879,8 +898,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1045,7 +1063,7 @@
               "sceneId": "ch34.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Con____ng_l_t____r_p_h_ng_th_ng_ph__tuy_t_tr_ng_b_n_ngo_i_Nh__Ga_Ph__ng___ng___nh_n_ng_s_m_chi_u_l_p_l_nh_tr_n_nh_ng_m_i_nh__g__c__k_nh",
               "bgmId": "Tiếng đàn guitar acoustic hòa cùng piano dịu dàng, thanh thoát và ấm áp",
               "cgId": null,
@@ -1053,8 +1071,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1075,8 +1092,28 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 2
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch34.s02.n005",
+                          "optionId": "ch34.s02.n005.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch34.s02.n005",
+                          "optionId": "ch34.s02.n005.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1089,7 +1126,7 @@
               "sceneId": "ch34.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"NGƯỜI BẢO VỆ BÍ MẬT KHOANG SỐ 1\" - Bạch Vi Route Ending Unlocked!]",
+              "text": "",
               "bgId": "Con____ng_l_t____r_p_h_ng_th_ng_ph__tuy_t_tr_ng_b_n_ngo_i_Nh__Ga_Ph__ng___ng___nh_n_ng_s_m_chi_u_l_p_l_nh_tr_n_nh_ng_m_i_nh__g__c__k_nh",
               "bgmId": "Tiếng đàn guitar acoustic hòa cùng piano dịu dàng, thanh thoát và ấm áp",
               "cgId": null,
@@ -1097,8 +1134,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1241,16 +1277,15 @@
               "sceneId": "ch34.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Ph_ng_l_m_vi_c_c_nh_s_t___a_ph__ng_l_c_chi_u_mu_n__tr_n_b_n___t_t_p_h__s__v___n_b__ch_y_s_m_m_t_g_c_v__v_i_m_nh_k_nh_v__t__khoang_t_u",
               "bgmId": "Tiếng đàn cello trầm lắng, mang âm hưởng tiếc nuối của công lý chưa trọn vẹn",
-              "cgId": "CG_W2062_06",
+              "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1266,13 +1301,33 @@
               "text": "Chuyến tàu dừng lại rồi, nhưng bóng ma của bản án dang dở vẫn còn âm ỉ cháy trong tâm trí người điều tra.",
               "bgId": "Ph_ng_l_m_vi_c_c_nh_s_t___a_ph__ng_l_c_chi_u_mu_n__tr_n_b_n___t_t_p_h__s__v___n_b__ch_y_s_m_m_t_g_c_v__v_i_m_nh_k_nh_v__t__khoang_t_u",
               "bgmId": "Tiếng đàn cello trầm lắng, mang âm hưởng tiếc nuối của công lý chưa trọn vẹn",
-              "cgId": null,
+              "cgId": "CG_W2062_06",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 3
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch34.s03.n004",
+                          "optionId": "ch34.s03.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch34.s03.n004",
+                          "optionId": "ch34.s03.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1285,7 +1340,7 @@
               "sceneId": "ch34.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"BẢN ÁN CHÁY DỞ TRƯỚC SÂN GA\" - Incomplete Justice Ending Unlocked!]",
+              "text": "",
               "bgId": "Ph_ng_l_m_vi_c_c_nh_s_t___a_ph__ng_l_c_chi_u_mu_n__tr_n_b_n___t_t_p_h__s__v___n_b__ch_y_s_m_m_t_g_c_v__v_i_m_nh_k_nh_v__t__khoang_t_u",
               "bgmId": "Tiếng đàn cello trầm lắng, mang âm hưởng tiếc nuối của công lý chưa trọn vẹn",
               "cgId": null,
@@ -1293,8 +1348,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1437,16 +1491,15 @@
               "sceneId": "ch34.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A & B",
+              "text": "",
               "bgId": "Toa_t_u_t_i___n_v_ng_l_ng_ngay_tr__c_khi_c_nh_s_t_b__c_l_n__l__s__i_nh____g_c_toa__n_b_ng_ch_y_thi_u_h_y_m_t_t__gi_y_ghi_ch__quan_tr_ng",
               "bgmId": "Tiếng dương cầm trầm đục, giằng xé nội tâm giữa lý trí pháp luật và lòng trắc ẩn",
-              "cgId": "CG_W2062_FINGERPRINT_MATCH",
+              "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1462,13 +1515,33 @@
               "text": "Bão tuyết bên ngoài phủ trắng xóa dấu vết của sự thỏa hiệp - một bí mật chỉ có tôi, Thẩm Hàn và màn đêm Phương Đông biết.",
               "bgId": "Toa_t_u_t_i___n_v_ng_l_ng_ngay_tr__c_khi_c_nh_s_t_b__c_l_n__l__s__i_nh____g_c_toa__n_b_ng_ch_y_thi_u_h_y_m_t_t__gi_y_ghi_ch__quan_tr_ng",
               "bgmId": "Tiếng dương cầm trầm đục, giằng xé nội tâm giữa lý trí pháp luật và lòng trắc ẩn",
-              "cgId": null,
+              "cgId": "CG_W2062_FINGERPRINT_MATCH",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "all": [
+                  {
+                    "flag": "ENDING",
+                    "eq": 4
+                  },
+                  {
+                    "any": [
+                      {
+                        "branchOf": {
+                          "choiceId": "ch34.s04.n004",
+                          "optionId": "ch34.s04.n004.c_a"
+                        }
+                      },
+                      {
+                        "branchOf": {
+                          "choiceId": "ch34.s04.n004",
+                          "optionId": "ch34.s04.n004.c_b"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1481,7 +1554,7 @@
               "sceneId": "ch34.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"THỎA HIỆP TRONG BÃO TUYẾT\" - Gray Justice Ending Unlocked!]",
+              "text": "",
               "bgId": "Toa_t_u_t_i___n_v_ng_l_ng_ngay_tr__c_khi_c_nh_s_t_b__c_l_n__l__s__i_nh____g_c_toa__n_b_ng_ch_y_thi_u_h_y_m_t_t__gi_y_ghi_ch__quan_tr_ng",
               "bgmId": "Tiếng dương cầm trầm đục, giằng xé nội tâm giữa lý trí pháp luật và lòng trắc ẩn",
               "cgId": null,
@@ -1489,8 +1562,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -1669,7 +1741,7 @@
               "sceneId": "ch34.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"NẠN NHÂN PHÒNG KÍN CUỐI CÙNG\" - Bad Ending Unlocked!]",
+              "text": "",
               "bgId": "Khoang_t_u_h_ng_nh_t_t_i_om_kh_a_tr_i_t__b_n_trong___nh___n_tr_n_ch_p_ch_n_t_t_h_n__b_n_ngo_i_c_a_s__ch__c_n_b_o_tuy_t_tr_ng_x_a_g_m_r",
               "bgmId": "Âm thanh trầm đục rùng rợn hòa cùng tiếng kim tiêm rơi leng keng trên sàn gỗ",
               "cgId": null,
@@ -1677,8 +1749,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 5
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},

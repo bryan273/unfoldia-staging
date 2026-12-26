@@ -276,14 +276,19 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH A] Tôi giơ cao chiếc chìa khóa đồng lấp lánh dưới ánh đèn hành lang. Tống Yến khẽ mỉm cười gật đầu, bóng dáng anh dần hòa vào ánh sáng dịu nhẹ trước khi biến mất hẳn cho tới đêm quyết định. (Chỉ số: Manh Mối Phòng 404 +4, Hảo Cảm (Tống Yến / Lâm Dực) +3)",
+              "text": "Tôi giơ cao chiếc chìa khóa đồng lấp lánh dưới ánh đèn hành lang. Tống Yến khẽ mỉm cười gật đầu, bóng dáng anh dần hòa vào ánh sáng dịu nhẹ trước khi biến mất hẳn cho tới đêm quyết định. (Chỉ số: Manh Mối Phòng 404 +4, Hảo Cảm (Tống Yến / Lâm Dực) +3)",
               "bgId": "BG_S05_08",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch31.s01.n014",
+                  "optionId": "ch31.s01.n014.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -295,7 +300,7 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] Lâm Dực khẽ thở phào, đưa tay vỗ nhẹ lên lưng tôi trấn an: \"Đừng nói cảm ơn. Chỉ cần cậu còn bước vào những cánh cửa nguy hiểm đó, tôi sẽ luôn là người giữ dây kéo cậu về.\" (Chỉ số: Chỉ Số Tỉnh Táo (Sanity) +4, Hảo Cảm (Tống Yến / Lâm Dực) +3)",
+              "text": "Lâm Dực khẽ thở phào, đưa tay vỗ nhẹ lên lưng tôi trấn an: \"Đừng nói cảm ơn. Chỉ cần cậu còn bước vào những cánh cửa nguy hiểm đó, tôi sẽ luôn là người giữ dây kéo cậu về.\" (Chỉ số: Chỉ Số Tỉnh Táo (Sanity) +4, Hảo Cảm (Tống Yến / Lâm Dực) +3)",
               "bgId": "BG_S05_08",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -306,7 +311,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch31.s01.n014",
+                  "optionId": "ch31.s01.n014.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -318,14 +328,19 @@
               "sceneId": "ch31.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] Tôi rọi đèn pin lên bảng nội quy bằng gỗ cạnh cầu thang - điều luật số 7 về Phòng 404 đã tự động mờ đi và biến mất hoàn toàn, thay bằng một dòng chữ mới chỉ dẫn xuống tầng hầm tòa nhà! (Chỉ số: Tuân Thủ Nội Quy +3, Manh Mối Phòng 404 +4)",
+              "text": "Tôi rọi đèn pin lên bảng nội quy bằng gỗ cạnh cầu thang - điều luật số 7 về Phòng 404 đã tự động mờ đi và biến mất hoàn toàn, thay bằng một dòng chữ mới chỉ dẫn xuống tầng hầm tòa nhà! (Chỉ số: Tuân Thủ Nội Quy +3, Manh Mối Phòng 404 +4)",
               "bgId": "BG_S05_08",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch31.s01.n014",
+                  "optionId": "ch31.s01.n014.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1065,14 +1080,16 @@
               "sceneId": "ch34.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Mở Khóa",
+              "text": "",
               "bgId": "BG_S05_18",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1176,14 +1193,16 @@
               "sceneId": "ch34.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Lựa chọn miễn phí (Nhánh B)",
+              "text": "",
               "bgId": "BG_S05_20",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1545,7 +1564,7 @@
                 {
                   "id": "ch35.s01.n014.c_a",
                   "branch": "A",
-                  "label": "Đóng dấu \"HOÀN TẤT SIÊU THOÁT\" lên toàn bộ tầng 4, tiễn biệt bình yên mọi linh hồn và đón Bình Minh Trên Tầng 4 trọn vẹn! (Khóa KẾT CỤC 1 - Yêu cầu Soul_Liberation >= 80, Sanity_Resolve >= 75)",
+                  "label": "Đóng dấu \"HOÀN TẤT SIÊU THOÁT\" lên toàn bộ tầng 4, tiễn biệt bình yên mọi linh hồn và đón Bình Minh Trên Tầng 4 trọn vẹn!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -1561,7 +1580,7 @@
                 {
                   "id": "ch35.s01.n014.c_b",
                   "branch": "B",
-                  "label": "Giữ lại chiếc chìa khóa đồng 404, ký tên tiếp quản toàn bộ tòa nhà - Trở Thành Chủ Khách Sạn Bạch Dương! (Khóa KẾT CỤC 2 - Yêu cầu Hotel_Authority >= 80, Sanity_Resolve >= 70)",
+                  "label": "Giữ lại chiếc chìa khóa đồng 404, ký tên tiếp quản toàn bộ tòa nhà - Trở Thành Chủ Khách Sạn Bạch Dương!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -1577,7 +1596,7 @@
                 {
                   "id": "ch35.s01.n014.c_c",
                   "branch": "C",
-                  "label": "Nắm chặt tay Lâm Dực lao qua cánh cửa ánh sáng - Trốn Thoát Bình Minh, đưa toàn bộ sự thật vụ án ra trước công lý! (Khóa KẾT CỤC 3 - Yêu cầu Affection_LinYi >= 75, Truth_Uncovered >= 80)",
+                  "label": "Nắm chặt tay Lâm Dực lao qua cánh cửa ánh sáng - Trốn Thoát Bình Minh, đưa toàn bộ sự thật vụ án ra trước công lý!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -1593,7 +1612,7 @@
                 {
                   "id": "ch35.s01.n014.c_d",
                   "branch": "D",
-                  "label": "Ở lại ranh giới bình minh dịu êm, nắm tay Tống Yến - Đồng Hành Vị Khách Bí Ẩn bảo vệ những ký ức chưa phai! (Khóa KẾT CỤC 4 - Yêu cầu Affection_SongYan >= 80, Soul_Liberation >= 70) (Lưu ý: Nếu để mất kiểm soát tinh thần với Sanity_Resolve < 45 hoặc bỏ lỡ cơ hội trước khi mặt trời mọc, kích hoạt KẾT CỤC 5 - Bad Ending: Mắc Kẹt Vĩnh Viễn Trong Phòng 404)",
+                  "label": "Ở lại ranh giới bình minh dịu êm, nắm tay Tống Yến - Đồng Hành Vị Khách Bí Ẩn bảo vệ những ký ức chưa phai!",
                   "brief": "",
                   "coinCost": 0,
                   "unlockCgId": null,
@@ -1925,7 +1944,7 @@
               "sceneId": "ch36.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"NGƯỜI ĐƯA ĐÒ BÌNH MINH TẦNG 4\" - True Ending Unlocked!]",
+              "text": "",
               "bgId": "BG_S05_20",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -1933,8 +1952,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 1
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2218,7 +2236,7 @@
               "sceneId": "ch36.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"CHỦ NHÂN KHÁCH SẠN BẠCH DƯƠNG\" - Master Ending Unlocked!]",
+              "text": "",
               "bgId": "BG_S05_02",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -2226,8 +2244,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 2
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2533,7 +2550,7 @@
               "sceneId": "ch36.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"ÁNH SÁNG CÔNG LÝ LÚC BÌNH MINH\" - Dawn Escape Ending Unlocked!]",
+              "text": "",
               "bgId": "BG_S05_EXTERIOR_DAWN",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -2541,8 +2558,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 3
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -2838,7 +2854,7 @@
               "sceneId": "ch36.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "[SYSTEM_BADGE_UNLOCKED - Huy hiệu: \"TRI KỶ CỦA VỊ KHÁCH BÍ ẨN\" - Companion Ending Unlocked!]",
+              "text": "",
               "bgId": "BG_S05_20",
               "bgmId": "BGM_S05_MAIN",
               "cgId": null,
@@ -2846,8 +2862,7 @@
               "spriteExpression": null,
               "choices": [],
               "conditions": {
-                "flag": "ENDING",
-                "eq": 4
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},

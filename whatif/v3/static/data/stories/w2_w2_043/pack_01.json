@@ -238,14 +238,19 @@
               "sceneId": "ch01.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn B: Lời dẫn: Bạn sải bước đi theo Lục Thanh dọc hành lang lát đá cẩm thạch rộng lớn, tim đập thình thịch như đánh trống trận khi nhìn thấy cánh cửa đại sảnh uy nghiêm phía trước.",
+              "text": "Lời dẫn: Bạn sải bước đi theo Lục Thanh dọc hành lang lát đá cẩm thạch rộng lớn, tim đập thình thịch như đánh trống trận khi nhìn thấy cánh cửa đại sảnh uy nghiêm phía trước.",
               "bgId": "BG_W2043_01_ANCIENT_MANOR_MORNING",
               "bgmId": "BGM_COMEDIC_SYSTEM_GLITCH_GUZHENG",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n006",
+                  "optionId": "ch01.s01.n006.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -264,7 +269,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch01.s01.n006",
+                  "optionId": "ch01.s01.n006.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1377,14 +1387,16 @@
               "sceneId": "ch03.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn C:",
+              "text": "",
               "bgId": "BG_W2043_04_SECRET_ARCHIVE_DUSK",
               "bgmId": "BGM_ARCHIVE_MYSTERY_GUZHENG",
-              "cgId": "CG_W2043_02_REGENT_LISTENING_MIND",
+              "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1399,7 +1411,7 @@
               "text": "Nghe thấy hai chữ \"bẫy của Thái phó nhằm gài tội tham ô\", ngón tay Tạ Uyên khẽ siết chặt cán bút lông. Hắn nhìn sâu vào bóng dáng đang cúi đầu cầm đèn của bạn - chẳng còn chút nghi ngờ nào nữa, con người kỳ lạ này không chỉ thật thà đến mức buồn cười, mà còn nắm giữ những bí mật có thể xoay chuyển cả cục diện triều chính!",
               "bgId": "BG_W2043_04_SECRET_ARCHIVE_DUSK",
               "bgmId": "BGM_ARCHIVE_MYSTERY_GUZHENG",
-              "cgId": null,
+              "cgId": "CG_W2043_02_REGENT_LISTENING_MIND",
               "sfxId": null,
               "spriteExpression": null,
               "stageCue": {
@@ -1407,7 +1419,12 @@
                 "expression": "vulnerable"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch03.s01.n007",
+                  "optionId": "ch03.s01.n007.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1426,7 +1443,12 @@
               "sfxId": "SFX_SYSTEM_GLITCH_WARNING",
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch03.s01.n007",
+                  "optionId": "ch03.s01.n007.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1873,14 +1895,16 @@
               "sceneId": "ch04.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn A:",
+              "text": "",
               "bgId": "BG_W2043_05_REGENT_DINING_CANDLELIGHT",
               "bgmId": "BGM_COMEDIC_REVELATION_STRINGS",
-              "cgId": "CG_W2043_03_CANDLELIGHT_TEASING_SMILE",
+              "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1895,11 +1919,16 @@
               "text": "(bật cười thành tiếng - một tiếng cười trầm ấm hiếm có vang lên giữa thư phòng) \"Đẹp trai và tài giỏi? Xem ra ánh mắt thẩm mỹ của ngươi cũng không tệ. Vậy bổn vương tạm tha cho tội dám nghi ngờ bổn vương hạ độc.\"",
               "bgId": "BG_W2043_05_REGENT_DINING_CANDLELIGHT",
               "bgmId": "BGM_COMEDIC_REVELATION_STRINGS",
-              "cgId": null,
+              "cgId": "CG_W2043_03_CANDLELIGHT_TEASING_SMILE",
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1918,7 +1947,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch04.s01.n009",
+                  "optionId": "ch04.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2489,14 +2523,16 @@
               "sceneId": "ch05.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Acting_Composure +3] [Villain_Trust +2] [Affection_TaUyen +2]",
+              "text": "",
               "bgId": "BG_TA_MANOR_STUDY_AFTERNOON",
               "bgmId": "BGM_GLITCH_ELEGANT_VILLAIN",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2874,7 +2910,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n010",
+                  "optionId": "ch06.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2893,7 +2934,12 @@
               "sfxId": null,
               "spriteExpression": "shocked",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n010",
+                  "optionId": "ch06.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2924,14 +2970,16 @@
               "sceneId": "ch06.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Acting_Composure +3] [Villain_Trust +2]",
+              "text": "",
               "bgId": "BG_LAM_GARDEN_TEA_PARTY_DAY",
               "bgmId": "BGM_HIGH_SOCIETY_RIVALRY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2950,7 +2998,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n010",
+                  "optionId": "ch06.s01.n010.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -2969,7 +3022,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n010",
+                  "optionId": "ch06.s01.n010.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3000,14 +3058,16 @@
               "sceneId": "ch06.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Plot_Deviation +3] [Acting_Composure +2]",
+              "text": "",
               "bgId": "BG_LAM_GARDEN_TEA_PARTY_DAY",
               "bgmId": "BGM_HIGH_SOCIETY_RIVALRY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3026,7 +3086,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n010",
+                  "optionId": "ch06.s01.n010.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3141,7 +3206,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n023",
+                  "optionId": "ch06.s01.n023.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3172,14 +3242,16 @@
               "sceneId": "ch06.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Acting_Composure +3] [Villain_Trust +1]",
+              "text": "",
               "bgId": "BG_LAM_GARDEN_TEA_PARTY_DAY",
               "bgmId": "BGM_HIGH_SOCIETY_RIVALRY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3198,7 +3270,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch06.s01.n023",
+                  "optionId": "ch06.s01.n023.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3229,14 +3306,16 @@
               "sceneId": "ch06.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Affection_TaUyen +2] [Plot_Deviation +2]",
+              "text": "",
               "bgId": "BG_LAM_GARDEN_TEA_PARTY_DAY",
               "bgmId": "BGM_HIGH_SOCIETY_RIVALRY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3502,7 +3581,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n009",
+                  "optionId": "ch07.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3533,14 +3617,16 @@
               "sceneId": "ch07.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Villain_Trust +3] [System_Glitch +2]",
+              "text": "",
               "bgId": "BG_LAM_MANOR_FOUNTAIN_CROWD",
               "bgmId": "BGM_GLITCH_BATTLE_SYMPHONY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3559,7 +3645,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n009",
+                  "optionId": "ch07.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3590,14 +3681,16 @@
               "sceneId": "ch07.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Acting_Composure +3] [Plot_Deviation +1]",
+              "text": "",
               "bgId": "BG_LAM_MANOR_FOUNTAIN_CROWD",
               "bgmId": "BGM_GLITCH_BATTLE_SYMPHONY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3616,7 +3709,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch07.s01.n009",
+                  "optionId": "ch07.s01.n009.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3876,7 +3974,12 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n009",
+                  "optionId": "ch08.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3907,14 +4010,16 @@
               "sceneId": "ch08.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [System_Glitch +3] [Affection_TaUyen +3]",
+              "text": "",
               "bgId": "BG_MANOR_BACK_CORRIDOR_SUNSET",
               "bgmId": "BGM_SUNSET_VILLAIN_CONFESSION",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3933,7 +4038,12 @@
               "sfxId": null,
               "spriteExpression": "shocked",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n009",
+                  "optionId": "ch08.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3964,14 +4074,16 @@
               "sceneId": "ch08.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Plot_Deviation +3] [Villain_Trust +3] [Acting_Composure +2]",
+              "text": "",
               "bgId": "BG_MANOR_BACK_CORRIDOR_SUNSET",
               "bgmId": "BGM_SUNSET_VILLAIN_CONFESSION",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -3990,7 +4102,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n009",
+                  "optionId": "ch08.s01.n009.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4104,7 +4221,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n020",
+                  "optionId": "ch08.s01.n020.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4135,14 +4257,16 @@
               "sceneId": "ch08.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Affection_TaUyen +3] [System_Glitch +1]",
+              "text": "",
               "bgId": "BG_MANOR_BACK_CORRIDOR_SUNSET",
               "bgmId": "BGM_SUNSET_VILLAIN_CONFESSION",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4161,7 +4285,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n020",
+                  "optionId": "ch08.s01.n020.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4192,14 +4321,16 @@
               "sceneId": "ch08.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "* [Acting_Composure +3] [Plot_Deviation +2]",
+              "text": "",
               "bgId": "BG_MANOR_BACK_CORRIDOR_SUNSET",
               "bgmId": "BGM_SUNSET_VILLAIN_CONFESSION",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4218,7 +4349,12 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch08.s01.n020",
+                  "optionId": "ch08.s01.n020.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4439,14 +4575,16 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 9.1:",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_royal_hunt_ambush",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4515,14 +4653,19 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH A] Bạn không nghĩ ngợi lấy nửa giây, thúc mạnh gót giày vào bụng ngựa lao vọt lên ngang hàng với Tạ Uyên rồi vươn tay giật phắt dây cương con tuấn mã trắng lệch sang trái đúng ba tấc!",
+              "text": "Bạn không nghĩ ngợi lấy nửa giây, thúc mạnh gót giày vào bụng ngựa lao vọt lên ngang hàng với Tạ Uyên rồi vươn tay giật phắt dây cương con tuấn mã trắng lệch sang trái đúng ba tấc!",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_royal_hunt_ambush",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n009",
+                  "optionId": "ch09.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4541,7 +4684,12 @@
               "sfxId": "sfx_arrow_impact_wood",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n009",
+                  "optionId": "ch09.s01.n009.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4553,7 +4701,7 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] BẠN: \"Đại Đô Đốc! Sườn đá phía Đông - ba giờ cao!\"",
+              "text": "BẠN: \"Đại Đô Đốc! Sườn đá phía Đông - ba giờ cao!\"",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_royal_hunt_ambush",
               "cgId": null,
@@ -4564,7 +4712,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n009",
+                  "optionId": "ch09.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4583,7 +4736,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n009",
+                  "optionId": "ch09.s01.n009.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4595,14 +4753,19 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] Bạn vung tay giật mạnh cổ áo choàng của Tạ Uyên kéo ngửa về phía mình, xoay tấm khiên săn bằng sắt gắn bên hông yên ngựa chắn ngang lồng ngực anh!",
+              "text": "Bạn vung tay giật mạnh cổ áo choàng của Tạ Uyên kéo ngửa về phía mình, xoay tấm khiên săn bằng sắt gắn bên hông yên ngựa chắn ngang lồng ngực anh!",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_royal_hunt_ambush",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n009",
+                  "optionId": "ch09.s01.n009.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4621,7 +4784,12 @@
               "sfxId": "sfx_arrow_clang_metal",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch09.s01.n009",
+                  "optionId": "ch09.s01.n009.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4633,14 +4801,16 @@
               "sceneId": "ch09.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_royal_hunt_ambush",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5036,14 +5206,16 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 10.1:",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_tent_interrogation_chill",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5112,14 +5284,19 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH A] Bạn không né tránh ánh nhìn sắc như dao của Tạ Uyên, hít một hơi thật sâu rồi ngẩng đầu lên.",
+              "text": "Bạn không né tránh ánh nhìn sắc như dao của Tạ Uyên, hít một hơi thật sâu rồi ngẩng đầu lên.",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_tent_interrogation_chill",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5138,7 +5315,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5157,7 +5339,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5176,7 +5363,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5188,7 +5380,7 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] BẠN: \"Đại Đô Đốc thông minh tuyệt đỉnh, chắc cũng biết trên đời này có những cuốn mật thư ghi chép vận số triều đình truyền qua nhiều đời. Tôi vô tình đọc được một phần trong đó - và trong những dòng chữ ấy, hôm nay anh lẽ ra phải trúng tên độc ở hẻm Hắc Phong.\"",
+              "text": "BẠN: \"Đại Đô Đốc thông minh tuyệt đỉnh, chắc cũng biết trên đời này có những cuốn mật thư ghi chép vận số triều đình truyền qua nhiều đời. Tôi vô tình đọc được một phần trong đó - và trong những dòng chữ ấy, hôm nay anh lẽ ra phải trúng tên độc ở hẻm Hắc Phong.\"",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_tent_interrogation_chill",
               "cgId": null,
@@ -5199,7 +5391,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5222,7 +5419,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5234,14 +5436,19 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] Bạn bất ngờ cong môi cười nhẹ, nhìn thẳng vào đôi mắt phượng đen thẫm của vị phản diện khét tiếng.",
+              "text": "Bạn bất ngờ cong môi cười nhẹ, nhìn thẳng vào đôi mắt phượng đen thẫm của vị phản diện khét tiếng.",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_tent_interrogation_chill",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5260,7 +5467,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5279,7 +5491,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch10.s01.n012",
+                  "optionId": "ch10.s01.n012.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5291,14 +5508,16 @@
               "sceneId": "ch10.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_tent_interrogation_chill",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5748,14 +5967,16 @@
               "sceneId": "ch11.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_cg_villain_truth",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6014,14 +6235,16 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 12.1:",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_court_intrigue_day",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6090,14 +6313,19 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH A] Bạn bước lên nửa bước, chắp tay cúi đầu thật thấp theo đúng lễ nghi triều đình nhưng giọng nói lại rõ ràng không chút dao động.",
+              "text": "Bạn bước lên nửa bước, chắp tay cúi đầu thật thấp theo đúng lễ nghi triều đình nhưng giọng nói lại rõ ràng không chút dao động.",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_court_intrigue_day",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n012",
+                  "optionId": "ch12.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6116,7 +6344,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n012",
+                  "optionId": "ch12.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6139,7 +6372,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n012",
+                  "optionId": "ch12.s01.n012.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6151,14 +6389,19 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] Bạn lập tức thu vai lại, làm bộ mặt còn chưa hoàn hồn sau cơn sợ hãi chiều qua, giọng hơi run giả vờ ngây ngô.",
+              "text": "Bạn lập tức thu vai lại, làm bộ mặt còn chưa hoàn hồn sau cơn sợ hãi chiều qua, giọng hơi run giả vờ ngây ngô.",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_court_intrigue_day",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n012",
+                  "optionId": "ch12.s01.n012.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6177,7 +6420,12 @@
               "sfxId": null,
               "spriteExpression": "shocked",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n012",
+                  "optionId": "ch12.s01.n012.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6196,7 +6444,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n012",
+                  "optionId": "ch12.s01.n012.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6208,7 +6461,7 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] BẠN: \"Ý tốt của Điện hạ tại hạ xin ghi lòng tạc dạ. Chỉ là Đại Đô Đốc bình thường tuy nghiêm khắc nhưng lại rất biết cách bảo vệ người của mình - ở lại phủ Đô Đốc, tại hạ cảm thấy an toàn hơn nhiều ạ.\"",
+              "text": "BẠN: \"Ý tốt của Điện hạ tại hạ xin ghi lòng tạc dạ. Chỉ là Đại Đô Đốc bình thường tuy nghiêm khắc nhưng lại rất biết cách bảo vệ người của mình - ở lại phủ Đô Đốc, tại hạ cảm thấy an toàn hơn nhiều ạ.\"",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_court_intrigue_day",
               "cgId": null,
@@ -6219,7 +6472,12 @@
                 "expression": "cold"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n012",
+                  "optionId": "ch12.s01.n012.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6238,7 +6496,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch12.s01.n012",
+                  "optionId": "ch12.s01.n012.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6250,14 +6513,16 @@
               "sceneId": "ch12.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_court_intrigue_day",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6592,14 +6857,16 @@
               "sceneId": "ch13.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "LỰA CHỌN NHÁNH 13.1:",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_secret_alliance_finale",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6668,14 +6935,19 @@
               "sceneId": "ch13.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH A] Bạn không chút chần chừ, đặt mạnh quân cờ ngọc bích xuống thẳng vị trí Cảng Lạc Thủy bên cạnh quân cờ đen của Tạ Uyên.",
+              "text": "Bạn không chút chần chừ, đặt mạnh quân cờ ngọc bích xuống thẳng vị trí Cảng Lạc Thủy bên cạnh quân cờ đen của Tạ Uyên.",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_secret_alliance_finale",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6694,7 +6966,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6717,7 +6994,12 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6729,7 +7011,7 @@
               "sceneId": "ch13.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH B] BẠN: \"Một giao kèo công bằng nhé, Đại Đô Đốc: tôi dùng toàn bộ tri thức vượt thời gian để giúp anh bẻ gãy mọi hào quang của Lục Thanh Huyền, còn anh phải đảm bảo không để bất kỳ kẻ nào chạm tới mạng sống của tôi khi 'luật lệ thế giới' bắt đầu phản kháng.\"",
+              "text": "BẠN: \"Một giao kèo công bằng nhé, Đại Đô Đốc: tôi dùng toàn bộ tri thức vượt thời gian để giúp anh bẻ gãy mọi hào quang của Lục Thanh Huyền, còn anh phải đảm bảo không để bất kỳ kẻ nào chạm tới mạng sống của tôi khi 'luật lệ thế giới' bắt đầu phản kháng.\"",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_secret_alliance_finale",
               "cgId": null,
@@ -6740,7 +7022,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6759,7 +7046,12 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_b"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6771,7 +7063,7 @@
               "sceneId": "ch13.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[NHÁNH C] BẠN: \"Bắt đầu từ ngày mai, trước mặt người ngoài và cả Tô Vãn, tôi vẫn chỉ là một phụ tá bình thường của phủ Đô Đốc. Càng ít người biết mối liên minh này, đòn phản công ở Cảng Lạc Thủy càng chí mạng.\"",
+              "text": "BẠN: \"Bắt đầu từ ngày mai, trước mặt người ngoài và cả Tô Vãn, tôi vẫn chỉ là một phụ tá bình thường của phủ Đô Đốc. Càng ít người biết mối liên minh này, đòn phản công ở Cảng Lạc Thủy càng chí mạng.\"",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_secret_alliance_finale",
               "cgId": null,
@@ -6782,7 +7074,12 @@
                 "expression": "neutral"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6801,7 +7098,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch13.s01.n015",
+                  "optionId": "ch13.s01.n015.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -6813,14 +7115,16 @@
               "sceneId": "ch13.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "[KẾT THÚC NHÁNH]",
+              "text": "",
               "bgId": "BG_W2_043_01",
               "bgmId": "bgm_secret_alliance_finale",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -7418,7 +7722,12 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch14.s02.n002",
+                  "optionId": "ch14.s02.n002.c_c"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

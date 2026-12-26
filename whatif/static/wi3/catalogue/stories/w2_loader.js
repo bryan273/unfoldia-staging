@@ -1673,9 +1673,10 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
             !allNodes[nextBulOrEnd].choices?.length &&
             !parseDocxOptionBullet(allNodes[nextBulOrEnd]._rawDocxText) &&
             !detectW2DocxBranchMarker(allNodes[nextBulOrEnd]._rawDocxText, allNodes[nextBulOrEnd]._rawDocxSpeaker) &&
-            !/^Dù\s+chọn/iu.test(String(localeMap[allNodes[nextBulOrEnd].textKey] || ""))
+            !/^Dù\s+chọn/iu.test(String(localeMap[allNodes[nextBulOrEnd].textKey] || "")) &&
+            allNodes[nextBulOrEnd].conditions?.flag !== "__W2_SKIP_PURE_STAGE_CUE__"
           ) {
-            if (allNodes[nextBulOrEnd].speakerId && allNodes[nextBulOrEnd].type === "dialogue") {
+            if (!allNodes[nextBulOrEnd].conditions && allNodes[nextBulOrEnd].speakerId && allNodes[nextBulOrEnd].type === "dialogue") {
               allNodes[nextBulOrEnd].conditions = { branchOf: { choiceId: cNode.nodeId, optionId: cid } };
               allNodes[nextBulOrEnd]._inlineAttached = true;
               nextBulOrEnd++;
@@ -1957,9 +1958,10 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
   let pendingStats = {};
   for (let i = 0; i < allNodes.length; i++) {
     const n = allNodes[i];
-    const hasLaterVisible = allNodes.slice(i + 1).some((m) => !m._pureStageCue);
+    const isSkipMeta = n._pureStageCue || n.conditions?.flag === "__W2_SKIP_PURE_STAGE_CUE__";
+    const hasLaterVisible = allNodes.slice(i + 1).some((m) => !m._pureStageCue && m.conditions?.flag !== "__W2_SKIP_PURE_STAGE_CUE__");
     const canSkip =
-      n._pureStageCue &&
+      isSkipMeta &&
       hasLaterVisible &&
       !(n.choices && n.choices.length) &&
       !n.gameplay &&

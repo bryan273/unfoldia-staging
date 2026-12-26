@@ -4694,14 +4694,16 @@
               "sceneId": "ch04.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh Miễn Phí A",
+              "text": "",
               "bgId": "BG_W2019_11_NINE_NEEDLES_MERIDIAN_MAP",
               "bgmId": "BGM_W2019_BLOOD_DROP_AND_ICE_MEMORY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -4755,14 +4757,16 @@
               "sceneId": "ch04.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh Miễn Phí B",
+              "text": "",
               "bgId": "BG_W2019_11_NINE_NEEDLES_MERIDIAN_MAP",
               "bgmId": "BGM_W2019_BLOOD_DROP_AND_ICE_MEMORY",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -5192,7 +5196,7 @@
               "sceneId": "ch04.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "(Hết Chương 4 - Hoàn tất cụm Mở màn Hồi 1: Y Nữ Ngự Tiền & Độc Hoàng Tử!)",
+              "text": "",
               "bgId": "BG_W2019_12_JADE_CHAMBER_GOLDEN_MORNING",
               "bgmId": "BGM_W2019_MORNING_AFTER_STORM",
               "cgId": null,
@@ -5200,10 +5204,7 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch04.s05.n008",
-                  "optionId": "ch04.s05.n008.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -5216,7 +5217,7 @@
               "sceneId": "ch04.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "WHAT IF? (W2 DREAMLIFE) - STORY W2-019: Y NỮ NGỰ TIỀN & ĐỘC HOÀNG TỬ",
+              "text": "",
               "bgId": "BG_W2019_12_JADE_CHAMBER_GOLDEN_MORNING",
               "bgmId": "BGM_W2019_MORNING_AFTER_STORM",
               "cgId": null,
@@ -5224,10 +5225,7 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch04.s05.n008",
-                  "optionId": "ch04.s05.n008.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -5240,7 +5238,7 @@
               "sceneId": "ch04.s05",
               "type": "narration",
               "speakerId": null,
-              "text": "KỊCH BẢN CHƠI CHI TIẾT - CHƯƠNG 5 ĐẾN CHƯƠNG 9 (HỒI 1: TRUY VẾT NỘI GIÁN THÁI Y VIỆN & NƯỚC CỜ TỪ NINH CUNG)",
+              "text": "",
               "bgId": "BG_W2019_12_JADE_CHAMBER_GOLDEN_MORNING",
               "bgmId": "BGM_W2019_MORNING_AFTER_STORM",
               "cgId": null,
@@ -5248,10 +5246,7 @@
               "spriteExpression": "neutral",
               "choices": [],
               "conditions": {
-                "branchOf": {
-                  "choiceId": "ch04.s05.n008",
-                  "optionId": "ch04.s05.n008.c_c"
-                }
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
               },
               "statDeltas": {},
               "relDeltas": {},
@@ -12268,14 +12263,16 @@
               "sceneId": "ch10.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Cả Tuyên Chính Điện chấn động!)",
+              "text": "",
               "bgId": "BG_W2019_15_XUANZHENG_HALL_CONFRONTATION",
               "bgmId": "BGM_IMPERIAL_MEDICAL_TRIAL",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -12294,7 +12291,28 @@
               "sfxId": null,
               "spriteExpression": "angry",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch10.s02.n009",
+                      "optionId": "ch10.s02.n009.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch10.s02.n009",
+                      "optionId": "ch10.s02.n009.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch10.s02.n009",
+                      "optionId": "ch10.s02.n009.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -12313,7 +12331,28 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch10.s02.n009",
+                      "optionId": "ch10.s02.n009.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch10.s02.n009",
+                      "optionId": "ch10.s02.n009.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch10.s02.n009",
+                      "optionId": "ch10.s02.n009.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -12670,14 +12709,16 @@
               "sceneId": "ch10.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Khoảnh khắc sinh tử ba phần mười giây!)",
+              "text": "",
               "bgId": "BG_W2019_15_XUANZHENG_HALL_CHAOS",
               "bgmId": "BGM_CORNERED_PAWN_DANGER",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -13576,14 +13617,16 @@
               "sceneId": "ch11.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Bước ra khỏi Hoàng Cung trong ánh nắng chiến thắng!)",
+              "text": "",
               "bgId": "BG_W2019_15_XUANZHENG_HALL_VERDICT",
               "bgmId": "BGM_ROYAL_VERDICT_TRIUMPH",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -13602,7 +13645,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n003",
+                      "optionId": "ch11.s04.n003.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n003",
+                      "optionId": "ch11.s04.n003.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n003",
+                      "optionId": "ch11.s04.n003.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -13621,7 +13685,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n003",
+                      "optionId": "ch11.s04.n003.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n003",
+                      "optionId": "ch11.s04.n003.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n003",
+                      "optionId": "ch11.s04.n003.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -13725,14 +13810,16 @@
               "sceneId": "ch11.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C",
+              "text": "",
               "bgId": "BG_W2019_15_XUANZHENG_HALL_VERDICT",
               "bgmId": "BGM_ROYAL_VERDICT_TRIUMPH",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -13751,7 +13838,28 @@
               "sfxId": null,
               "spriteExpression": "warm",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n008",
+                      "optionId": "ch11.s04.n008.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n008",
+                      "optionId": "ch11.s04.n008.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch11.s04.n008",
+                      "optionId": "ch11.s04.n008.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14204,14 +14312,16 @@
               "sceneId": "ch12.s02",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Bữa ăn ấm áp nhất mùa đông Kinh Đô)",
+              "text": "",
               "bgId": "BG_W2019_18_JINGWANG_PAVILION_DINNER",
               "bgmId": "BGM_PEACEFUL_NEW_MOON_NIGHT",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14230,7 +14340,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s02.n009",
+                      "optionId": "ch12.s02.n009.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s02.n009",
+                      "optionId": "ch12.s02.n009.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s02.n009",
+                      "optionId": "ch12.s02.n009.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14249,7 +14380,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s02.n009",
+                      "optionId": "ch12.s02.n009.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s02.n009",
+                      "optionId": "ch12.s02.n009.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s02.n009",
+                      "optionId": "ch12.s02.n009.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14595,14 +14747,16 @@
               "sceneId": "ch12.s03",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Lời thề che chắn của Hoàng Tử và Viện Phán!)",
+              "text": "",
               "bgId": "BG_W2019_19_SNOW_PAVILION_SECRET_TALK",
               "bgmId": "BGM_MEDICINE_VALLEY_RECOGNITION",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14621,7 +14775,28 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s03.n012",
+                      "optionId": "ch12.s03.n012.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s03.n012",
+                      "optionId": "ch12.s03.n012.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s03.n012",
+                      "optionId": "ch12.s03.n012.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14640,7 +14815,28 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s03.n012",
+                      "optionId": "ch12.s03.n012.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s03.n012",
+                      "optionId": "ch12.s03.n012.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s03.n012",
+                      "optionId": "ch12.s03.n012.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14814,14 +15010,16 @@
               "sceneId": "ch12.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C",
+              "text": "",
               "bgId": "BG_W2019_18_JINGWANG_CORRIDOR_SNOW_FAREWELL",
               "bgmId": "BGM_QUIET_SNOW_HEARTSTRINGS",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -14840,7 +15038,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s04.n004",
+                      "optionId": "ch12.s04.n004.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s04.n004",
+                      "optionId": "ch12.s04.n004.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch12.s04.n004",
+                      "optionId": "ch12.s04.n004.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15131,14 +15350,16 @@
               "sceneId": "ch13.s01_2",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Lập tức lên ngựa lao thẳng về phía Cổng Nam Kinh Thành!)",
+              "text": "",
               "bgId": "BG_W2019_20_IMPERIAL_PHARMACY_COURTYARD",
               "bgmId": "BGM_IMPERIAL_PHYSICIAN_HONOR",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15157,7 +15378,28 @@
               "sfxId": null,
               "spriteExpression": "cold",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s01_2.n008",
+                      "optionId": "ch13.s01_2.n008.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s01_2.n008",
+                      "optionId": "ch13.s01_2.n008.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s01_2.n008",
+                      "optionId": "ch13.s01_2.n008.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15188,7 +15430,28 @@
               "sfxId": "Tiếng đám đông la hét hoảng loạn, tiếng một cơ thể nặng nề đổ sập xuống mặt tuyết trắng kêu \"BỊCH - XÈO!!\"",
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s01_2.n008",
+                      "optionId": "ch13.s01_2.n008.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s01_2.n008",
+                      "optionId": "ch13.s01_2.n008.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s01_2.n008",
+                      "optionId": "ch13.s01_2.n008.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15696,14 +15959,16 @@
               "sceneId": "ch13.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Ba bóng người hiên ngang bước thẳng vào tâm bão!)",
+              "text": "",
               "bgId": "BG_W2019_23_SOUTH_WARD_PLAGUE_SMOKE_HORIZON",
               "bgmId": "BGM_ACT1_FINALE_IMPERIAL_HEALER_OATH",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15722,7 +15987,28 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n006",
+                      "optionId": "ch13.s04.n006.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n006",
+                      "optionId": "ch13.s04.n006.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n006",
+                      "optionId": "ch13.s04.n006.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15741,7 +16027,28 @@
               "sfxId": null,
               "spriteExpression": "neutral",
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n006",
+                      "optionId": "ch13.s04.n006.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n006",
+                      "optionId": "ch13.s04.n006.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n006",
+                      "optionId": "ch13.s04.n006.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15833,14 +16140,16 @@
               "sceneId": "ch13.s04",
               "type": "narration",
               "speakerId": null,
-              "text": "Nếu chọn Nhánh A / B / C (Hội tụ Đại Kết Cục Khép Lại Hồi 1!)",
+              "text": "",
               "bgId": "BG_W2019_23_SOUTH_WARD_PLAGUE_SMOKE_HORIZON",
               "bgmId": "BGM_ACT1_FINALE_IMPERIAL_HEALER_OATH",
               "cgId": null,
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15859,7 +16168,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n010",
+                      "optionId": "ch13.s04.n010.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n010",
+                      "optionId": "ch13.s04.n010.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n010",
+                      "optionId": "ch13.s04.n010.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -15878,7 +16208,28 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "any": [
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n010",
+                      "optionId": "ch13.s04.n010.c_a"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n010",
+                      "optionId": "ch13.s04.n010.c_b"
+                    }
+                  },
+                  {
+                    "branchOf": {
+                      "choiceId": "ch13.s04.n010",
+                      "optionId": "ch13.s04.n010.c_c"
+                    }
+                  }
+                ]
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},

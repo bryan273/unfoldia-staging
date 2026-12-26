@@ -1832,14 +1832,16 @@
               "sceneId": "ch20.s01",
               "type": "narration",
               "speakerId": null,
-              "text": "Kết quả Lựa chọn A",
+              "text": "",
               "bgId": "BG_W2069_SAFEHOUSE_LAPTOP_NIGHT",
               "bgmId": "BGM_TRAN_VI_FINAL_TESTAMENT",
               "cgId": "CG_W2069_05",
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "flag": "__W2_SKIP_PURE_STAGE_CUE__"
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1862,7 +1864,12 @@
                 "expression": "warm"
               },
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n010",
+                  "optionId": "ch20.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
@@ -1881,7 +1888,12 @@
               "sfxId": null,
               "spriteExpression": null,
               "choices": [],
-              "conditions": null,
+              "conditions": {
+                "branchOf": {
+                  "choiceId": "ch20.s01.n010",
+                  "optionId": "ch20.s01.n010.c_a"
+                }
+              },
               "statDeltas": {},
               "relDeltas": {},
               "setFlags": {},
