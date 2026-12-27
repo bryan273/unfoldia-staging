@@ -331,8 +331,8 @@ function sanitizeW2MetaInPlace(meta) {
   if (!meta || meta._sanitizedW2Meta) return meta;
   meta._sanitizedW2Meta = true;
 
-  // 0. Replace leaked literal MC tokens in logline / synopsis / summary metadata
-  for (const field of ["logline", "synopsis", "summary"]) {
+  // 0. Replace leaked literal MC tokens in premise / logline / synopsis / summary metadata
+  for (const field of ["premise", "logline", "synopsis", "summary"]) {
     if (typeof meta[field] === "string") {
       meta[field] = replaceW2McToken(meta[field], false);
     } else if (meta[field] && typeof meta[field] === "object") {
@@ -581,6 +581,17 @@ export async function loadW2Index() {
   if (!indexPromise) {
     indexPromise = fetchJson("w2_index.json")
       .then((data) => {
+        for (const item of data?.stories || []) {
+          for (const field of ["premise", "logline", "synopsis", "summary"]) {
+            if (typeof item[field] === "string") {
+              item[field] = replaceW2McToken(item[field], false);
+            } else if (item[field] && typeof item[field] === "object") {
+              for (const [langKey, val] of Object.entries(item[field])) {
+                if (typeof val === "string") item[field][langKey] = replaceW2McToken(val, false);
+              }
+            }
+          }
+        }
         indexData = data;
         return data;
       })
