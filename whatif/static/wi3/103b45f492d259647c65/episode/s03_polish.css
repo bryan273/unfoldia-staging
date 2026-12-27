@@ -1776,22 +1776,41 @@ html[data-motion="off"] .wi3.s03-episode[data-w2="true"] .s03-stage .w2-perf-clo
   min-height: 42px;
   padding: 8px 16px;
 }
+.wi3.s03-episode[data-w2="true"][data-cg="true"] .s03-hud {
+  z-index: 5;
+  flex-shrink: 0;
+}
 .wi3.s03-episode[data-w2="true"][data-cg="true"][data-state="decision"] .s03-reader[data-type="cg"] {
   z-index: 4;
-  max-height: 58dvh;
+  max-height: min(68dvh, calc(100dvh - var(--s03-hud-height, 56px) - 24px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.wi3.s03-episode[data-w2="true"][data-cg="true"][data-state="decision"] .s03-reader[data-type="cg"] > * {
+  flex: 0 0 auto;
 }
 .wi3.s03-episode[data-w2="true"][data-cg="true"][data-state="decision"] .s03-reader[data-type="cg"] .s03-text {
   color: #f3d394;
   font-weight: 600;
   line-height: 1.42;
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow-y: visible;
 }
 .wi3.s03-episode[data-w2="true"][data-cg="true"][data-state="decision"] .s03-reader[data-type="cg"] .s03-choices {
   margin: 0;
+  display: grid;
   gap: 8px;
+  flex: 0 0 auto;
+}
+.wi3.s03-episode[data-w2="true"][data-cg="true"][data-state="decision"] .s03-reader[data-type="cg"] .s03-choice {
+  height: auto;
+  overflow-wrap: break-word;
 }
 @media (max-width: 759px) {
   .wi3.s03-episode[data-w2="true"][data-cg="true"] > .s03-cg[data-cg] > img {
@@ -1801,7 +1820,7 @@ html[data-motion="off"] .wi3.s03-episode[data-w2="true"] .s03-stage .w2-perf-clo
     width: calc(100% - 16px);
     margin: 0 auto max(10px, env(safe-area-inset-bottom));
     padding: 12px 14px;
-    max-height: 44dvh;
+    max-height: min(44dvh, calc(100dvh - var(--s03-hud-height, 56px) - 80px));
     overflow-y: auto;
     overscroll-behavior: contain;
     display: flex;
@@ -1812,19 +1831,25 @@ html[data-motion="off"] .wi3.s03-episode[data-w2="true"] .s03-stage .w2-perf-clo
   .wi3.s03-episode[data-w2="true"][data-cg="true"] .s03-reader[data-type="cg"] .s03-speaker {
     font-size: 13.5px;
     margin: 0;
+    flex: 0 0 auto;
   }
   .wi3.s03-episode[data-w2="true"][data-cg="true"] .s03-reader[data-type="cg"] .s03-text {
     font-size: 14.8px;
     line-height: 1.48;
+    flex: 0 0 auto;
+    min-height: auto;
+    overflow-y: visible;
   }
   .wi3.s03-episode[data-w2="true"][data-cg="true"] .s03-reader[data-type="cg"] .s03-continue {
     align-self: flex-end;
+    flex: 0 0 auto;
     min-height: 40px;
     padding: 6px 14px;
     margin-top: 2px;
   }
   .wi3.s03-episode[data-w2="true"][data-cg="true"][data-state="decision"] .s03-reader[data-type="cg"] {
-    max-height: 64dvh;
+    max-height: min(72dvh, calc(100dvh - var(--s03-hud-height, 56px) - 20px));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 }
 @keyframes w2ComicKenBurns {

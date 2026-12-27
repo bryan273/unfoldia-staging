@@ -390,15 +390,25 @@ export async function mountS03(host, route, ctx) {
         return out;
       },
       text(key, vars) {
+        const customName = run?.name ? String(run.name).trim() : "";
+        const mcVars = {
+          w2_mc: customName || "bạn",
+          w2_mc_cap: customName || "Bạn",
+        };
+        const replaceMcFallback = (str) =>
+          typeof str === "string" && /(?<![\p{L}\p{N}_])(?:MC|mc|Mc)(?![\p{L}\p{N}_])/u.test(str)
+            ? str.replace(/(^|[.!?:;\n"“‘(\[]\s*)?(?<![\p{L}\p{N}_])(?:MC|mc|Mc)(?![\p{L}\p{N}_])/gu, (_, lead, offset) =>
+                (lead || "") + (offset === 0 || lead ? mcVars.w2_mc_cap : mcVars.w2_mc))
+            : str;
         if (key && ovStrings && Object.hasOwn(ovStrings, key)) {
           let out = ovStrings[key];
-          const merged = { ...baseL.vars, ...vars };
-          return out.replace(/\{(\w+)\}/g, (m, k) => merged[k] ?? m);
+          const merged = { ...baseL.vars, ...mcVars, ...vars };
+          return replaceMcFallback(out.replace(/\{(\w+)\}/g, (m, k) => merged[k] ?? m));
         }
         if (key && Object.hasOwn(w2State.localeMap, key)) {
           let out = w2State.localeMap[key];
-          const merged = { ...baseL.vars, ...vars };
-          return out.replace(/\{(\w+)\}/g, (m, k) => merged[k] ?? m);
+          const merged = { ...baseL.vars, ...mcVars, ...vars };
+          return replaceMcFallback(out.replace(/\{(\w+)\}/g, (m, k) => merged[k] ?? m));
         }
         return baseL.text(key, vars);
       },
@@ -1651,6 +1661,9 @@ export async function mountS03(host, route, ctx) {
       return;
     }
     const nextState = cur.gameplay ? "gameplay" : cur.choices.length ? "decision" : "reading";
+    if (isW2 && root.dataset.state !== nextState && typeof window !== "undefined" && window.scrollY > 0) {
+      window.scrollTo(0, 0);
+    }
     root.dataset.state = nextState;
     reading(cur);
     syncStageBounds();

@@ -299,9 +299,48 @@ function inferViGender(npc) {
   return npc?.gender === "female" ? "female" : "male";
 }
 
+const W2_MC_TOKEN_RE = /(^|[.!?:;\n"“‘(\[]\s*)?(?<![\p{L}\p{N}_])(?:MC|mc|Mc)(?![\p{L}\p{N}_])/gu;
+
+function replaceW2McToken(text, usePlaceholder = false) {
+  if (typeof text !== "string" || !text) return text;
+  if (!/(?<![\p{L}\p{N}_])(?:MC|mc|Mc)(?![\p{L}\p{N}_])/u.test(text)) return text;
+  return text.replace(W2_MC_TOKEN_RE, (match, lead, offset) => {
+    const isStart = offset === 0 || Boolean(lead);
+    const repl = usePlaceholder ? (isStart ? "{w2_mc_cap}" : "{w2_mc}") : (isStart ? "Bạn" : "bạn");
+    return (lead || "") + repl;
+  });
+}
+
+function escapeRegExp(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function normalizeCastCapitalization(text, castList) {
+  if (typeof text !== "string" || !text || !Array.isArray(castList) || !castList.length) return text;
+  let out = text;
+  for (const c of castList) {
+    const name = typeof c?.name === "string" ? c.name.trim() : "";
+    if (name.length < 4 || !name.includes(" ")) continue;
+    const rx = new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRegExp(name)}(?![\\p{L}\\p{N}_])`, "giu");
+    out = out.replace(rx, (m) => (m === name ? m : name));
+  }
+  return out;
+}
+
 function sanitizeW2MetaInPlace(meta) {
   if (!meta || meta._sanitizedW2Meta) return meta;
   meta._sanitizedW2Meta = true;
+
+  // 0. Replace leaked literal MC tokens in logline / synopsis / summary metadata
+  for (const field of ["logline", "synopsis", "summary"]) {
+    if (typeof meta[field] === "string") {
+      meta[field] = replaceW2McToken(meta[field], false);
+    } else if (meta[field] && typeof meta[field] === "object") {
+      for (const [langKey, val] of Object.entries(meta[field])) {
+        if (typeof val === "string") meta[field][langKey] = replaceW2McToken(val, false);
+      }
+    }
+  }
 
   // 1. Clean markdown asterisks and enum prefixes in statsSchema, endingRoutes, chaptersIndex, and BG titles
   if (Array.isArray(meta.statsSchema)) {
@@ -695,11 +734,33 @@ function inferW2DialogueExpression(cleanText) {
 }
 
 function sanitizeW2NodeText(rawText, castList) {
-  if (typeof rawText !== "string") return { text: rawText, stageCue: null, sfxId: null, hasExplicitSpriteCue: false };
+  if (typeof rawText !== "string") return { text: rawText, stageCue: null, sfxId: null, hasExplicitSpriteCue: false, isInnerThought: false };
   let s = rawText;
   let stageCue = null;
   let sfxId = null;
   let hasExplicitSpriteCue = false;
+  let isInnerThought = false;
+
+  // 0. Strip [INNER THOUGHT - MC] / [INNER THOUGHT] and [SFX: ...] / [BGM: ...] / [CG: ...] colon tags
+  if (/\[\s*INNER\s+THOUGHT[^\]]*\]/iu.test(s)) {
+    isInnerThought = true;
+    s = s.replace(/\[\s*INNER\s+THOUGHT[^\]]*\]\s*[-:]?\s*/giu, "");
+  }
+  s = s.replace(/\[\s*(?:SFX|BGM|VFX)\s*:[^\]]*\]\s*/giu, "");
+  s = s.replace(/\[\s*(?:CG|BG)\s*:\s*([^\]]*)\]/giu, (_, desc) => {
+    const clean = String(desc || "").trim();
+    return /^[A-Z0-9_]+$/i.test(clean) ? "" : clean;
+  });
+
+  // 0b. Clean raw English MINI-GAME: outline headers
+  if (/^\s*MINI[-\s]?GAME\s*:/iu.test(s)) {
+    const goalMatch = /\bMục\s+tiêu\s*:\s*([\s\S]+)$/iu.exec(s);
+    if (goalMatch && goalMatch[1].trim().length >= 8) {
+      s = goalMatch[1].trim();
+    } else {
+      s = s.replace(/^\s*MINI[-\s]?GAME\s*:\s*/iu, "").trim();
+    }
+  }
 
   // 1. Preserve atmospheric prose inside `[BG_XXXX_NN: <scene description>]`, `[CG_XXXX_NN - <ending description>]`,
   //    or `[CAPTION: <narrative description>]` (while stripping editorial act-break `[CAPTION: KẾT THÚC HỒI...]`).
@@ -782,9 +843,11 @@ function sanitizeW2NodeText(rawText, castList) {
   s = s.replace(/\s*,?\s*\bFlag\s*:\s*[A-Z0-9_]+\s*=\s*(?:true|false)\.?/gi, "");
   s = s.replace(/\s*,?\s*\b[A-Z][A-Z0-9_]{3,}\s*=\s*(?:true|false)\b\.?/gi, "");
   s = s.replace(/\*+/g, "");
+  s = replaceW2McToken(s, true);
+  s = normalizeCastCapitalization(s, castList);
 
   s = s.replace(/\s{2,}/g, " ").trim();
-  return { text: s, stageCue, sfxId, hasExplicitSpriteCue };
+  return { text: s, stageCue, sfxId, hasExplicitSpriteCue, isInnerThought };
 }
 
 function detectW2DocxBranchMarker(rawText, rawSpeaker) {
@@ -923,7 +986,7 @@ function tryPromoteSpeakerPrefixLine(cleanText, castList, localeMap, textKey, nd
   return nd;
 }
 
-function cleanChoiceDisplayText(raw) {
+function cleanChoiceDisplayText(raw, castList = []) {
   if (typeof raw !== "string") return raw;
   let s = raw;
   // Strip bracketed coin/choice headers while preserving narrative bracketed speech if any
@@ -931,11 +994,18 @@ function cleanChoiceDisplayText(raw) {
     /^\s*\[\s*(?:LỰA\s+CHỌN\s+COIN[^\]]*|HIGH-VALUE\s+COIN[^\]]*|COIN\s+CHOICE[^\]]*|\d+\s*COINS?[^\]]*|MIỄN\s+PHÍ[^\]]*|FREE[^\]]*)\]\s*[-:]?\s*/giu,
     "",
   );
+  s = s.replace(/\[\s*INNER\s+THOUGHT[^\]]*\]\s*[-:]?\s*/giu, "");
+  s = s.replace(/\[\s*(?:SFX|BGM|VFX|CG|BG)\s*:[^\]]*\]\s*/giu, "");
   s = s.replace(PURE_TAG_RE, "");
   s = s.replace(/\*?\s*\[\s*[^\]\n]{2,80}?[+-]\d+%?(?:\s*[,|]\s*[^\]\n]{2,80}?[+-]\d+%?)*\s*\]/gu, "");
   // Strip parenthetical stat/flag/prop/requirement formulas at end or inline
   s = s.replace(
-    /\s*\((?:[^)]*\b(?:Flag\s*:|set_flag|Prop_|CG_|BG_|MAP_|Yêu\s+cầu\s+[A-Za-z_]+|Affection_|Trust_|Respect_|Suspicion_|Court_Power|Truth_Progress|[A-Za-z]+_[A-Za-z0-9_]+\s*[+-=><])[^)]*)\)/giu,
+    /\s*\((?:[^)]*\b(?:Flag\s*:|set_flag|Prop_|CG_|BG_|MAP_|Yêu\s+cầu\s+[A-Za-z_]+|Affection_|Trust_|Respect_|Suspicion_|Dao_Heart|Spiritual_Power|Demon_Qi|Court_Power|Truth_Progress|[A-Za-z]+_[A-Za-z0-9_]+\s*[+-=><])[^)]*)\)/giu,
+    "",
+  );
+  // Also strip parenthetical pure stat-delta lists with single-word English keys e.g. (Karma +3, Sanity -2)
+  s = s.replace(
+    /\s*\(\s*(?:[A-Za-z][A-Za-z0-9_]*\s*[+-]\d+%?(?:\s*[,;|]\s*|\s*$))+\)/g,
     "",
   );
   // Strip trailing developer mechanic summary blocks & route spoilers
@@ -948,6 +1018,8 @@ function cleanChoiceDisplayText(raw) {
   s = cleanDeltaUnderscores(s);
   s = s.replace(/\b([A-Za-z]+(?:_[A-Za-z0-9]+){1,8})\b/g, (tok) => tok.replaceAll("_", " "));
   s = s.replace(/^\*+|\*+$/g, "").replace(/\*+/g, "");
+  s = replaceW2McToken(s, true);
+  s = normalizeCastCapitalization(s, castList);
   s = s.replace(/^[-\u2013\u2014:\s]+/, "").replace(/\s{2,}/g, " ").trim();
   return s || raw.replaceAll("_", " ").trim();
 }
@@ -1467,6 +1539,9 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       let stageCue = nd.stageCue || sanitized.stageCue;
       let sfxId = nd.sfxId || sanitized.sfxId;
       let cleanText = sanitized.text;
+      if (!nd.speakerId && sanitized.isInnerThought) {
+        nd = { ...nd, type: "thought", speakerId: "mc" };
+      }
       if (!nd.speakerId && typeof cleanText === "string" && /^\s*(?:Suy\s+nghĩ\s+của\s+bạn|Nội\s+tâm(?:\s+của)?\s+bạn)\s*:\s*/iu.test(cleanText)) {
         cleanText = cleanText.replace(/^\s*(?:Suy\s+nghĩ\s+của\s+bạn|Nội\s+tâm(?:\s+của)?\s+bạn)\s*:\s*/iu, "").trim();
         nd = { ...nd, type: "thought", speakerId: "mc" };
@@ -1500,9 +1575,9 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       const choices = (nd.choices || []).map((rawChoice) => {
         const c = normalizeChoiceEffects(rawChoice, meta, extraStatLabels);
         const labelKey = c.labelKey || `${c.id}.lbl`;
-        const cleanLabel = typeof c.label === "string" ? cleanChoiceDisplayText(c.label) : c.label;
+        const cleanLabel = typeof c.label === "string" ? cleanChoiceDisplayText(c.label, castList) : c.label;
         if (typeof cleanLabel === "string") localeMap[labelKey] = cleanLabel;
-        const cleanBrief = typeof c.brief === "string" ? cleanChoiceDisplayText(c.brief) : c.brief;
+        const cleanBrief = typeof c.brief === "string" ? cleanChoiceDisplayText(c.brief, castList) : c.brief;
         const hasBrief = typeof cleanBrief === "string" && cleanBrief.length > 0 && cleanBrief !== cleanLabel;
         const briefKey = hasBrief ? (c.briefKey || `${c.id}.brf`) : undefined;
         if (hasBrief) localeMap[briefKey] = cleanBrief;
@@ -1525,7 +1600,7 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
         _rawDocxText: nd.text,
         _rawDocxSpeaker: spk,
         _explicitSpriteCue: Boolean(sanitized.hasExplicitSpriteCue),
-        _pureStageCue: typeof nd.text === "string" && nd.text.trim().length > 0 && cleanText === "",
+        _pureStageCue: typeof nd.text === "string" && cleanText === "",
       };
     });
     return {
@@ -1928,6 +2003,83 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
         } else {
           target.conditions = { all: [target.conditions, branchCond] };
         }
+      }
+    }
+  }
+
+  // Deterministic Choice Branch Isolation Pass (all 89 W2 stories):
+  // Ensure every branch's outcomeNodeIds is gated by branchOf and its tail node jumps cleanly
+  // to the chapter mergeNodeId so picking Branch A can NEVER fall through into Branch B or C.
+  const nodeIndexById = new Map(allNodes.map((n, idx) => [n.nodeId, idx]));
+  const hasBranchOfForChoice = (cond, choiceNodeId) => {
+    if (!cond || typeof cond !== "object") return false;
+    if (cond.branchOf && cond.branchOf.choiceId === choiceNodeId) return true;
+    if (Array.isArray(cond.all)) return cond.all.some((sub) => hasBranchOfForChoice(sub, choiceNodeId));
+    if (Array.isArray(cond.any)) return cond.any.some((sub) => hasBranchOfForChoice(sub, choiceNodeId));
+    return false;
+  };
+  for (let i = 0; i < allNodes.length; i++) {
+    const cNode = allNodes[i];
+    const choices = cNode.choices || [];
+    if (!choices.length) continue;
+    const outcomeOwners = new Map();
+    let maxOutcomeIdx = -1;
+    for (const c of choices) {
+      for (const oid of c.outcomeNodeIds || []) {
+        const idx = nodeIndexById.get(oid);
+        if (idx == null || idx <= i) continue;
+        if (idx > maxOutcomeIdx) maxOutcomeIdx = idx;
+        let set = outcomeOwners.get(oid);
+        if (!set) {
+          set = new Set();
+          outcomeOwners.set(oid, set);
+        }
+        set.add(c.id);
+      }
+    }
+    if (maxOutcomeIdx <= i) continue;
+    let mergeNodeId = null;
+    for (let k = maxOutcomeIdx + 1; k < allNodes.length; k++) {
+      const cand = allNodes[k];
+      const isSkip = cand._pureStageCue || cand.conditions?.flag === "__W2_SKIP_PURE_STAGE_CUE__";
+      if (!isSkip) {
+        mergeNodeId = cand.nodeId;
+        break;
+      }
+    }
+    const mergeIdx = mergeNodeId ? nodeIndexById.get(mergeNodeId) : -1;
+    for (const c of choices) {
+      const outs = Array.isArray(c.outcomeNodeIds) ? c.outcomeNodeIds : [];
+      if (outs.length) {
+        for (const oid of outs) {
+          const idx = nodeIndexById.get(oid);
+          if (idx == null || idx <= i) continue;
+          const target = allNodes[idx];
+          const owners = [...(outcomeOwners.get(oid) || [])];
+          if (owners.length > 0 && owners.length < choices.length && !hasBranchOfForChoice(target.conditions, cNode.nodeId)) {
+            const bc =
+              owners.length === 1
+                ? { branchOf: { choiceId: cNode.nodeId, optionId: owners[0] } }
+                : { any: owners.map((optId) => ({ branchOf: { choiceId: cNode.nodeId, optionId: optId } })) };
+            target.conditions = target.conditions ? { all: [target.conditions, bc] } : bc;
+          }
+        }
+        const lastOid = outs[outs.length - 1];
+        const lastIdx = nodeIndexById.get(lastOid);
+        const lastNode = lastIdx != null ? allNodes[lastIdx] : null;
+        if (
+          lastNode &&
+          mergeNodeId &&
+          lastIdx < mergeIdx &&
+          !lastNode.nextNodeId &&
+          !(lastNode.choices && lastNode.choices.length) &&
+          !lastNode.gameplay &&
+          !lastNode.chapterEnd
+        ) {
+          lastNode.nextNodeId = mergeNodeId;
+        }
+      } else if (!c.nextNodeId && mergeNodeId) {
+        c.nextNodeId = mergeNodeId;
       }
     }
   }
