@@ -52,6 +52,9 @@ html[data-motion=off] .wi3 * {animation:none!important;transition:none!important
 .threshold .court-entry {position:absolute;z-index:4;bottom:max(8dvh,56px);left:50%;transform:translateX(-50%);width:min(400px,92%)}
 
 /* Persistent V2-Style Bright Glass Top Bar (#wi3-mast) */
+html[data-owner=wi3] {scroll-padding-top:calc(84px + var(--safe-t))}
+html[data-owner=wi3] .w3-cat:is([data-view=lobby],[data-view=library],[data-view=collection]) {padding-top:calc(28px + var(--safe-t))}
+html[data-owner=wi3] .w3-cat .w2-campaign-shelf {scroll-margin-top:calc(84px + var(--safe-t))}
 #wi3-header {position:sticky;top:0;z-index:30}
 .wi3.mast {
   position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;
@@ -548,6 +551,9 @@ html[data-world=tm] .w1-dim.on .w1-dim-name::before {content:"✓ "}
   .hub-tl-grid {grid-template-columns:1fr}
 }
 @media (max-width:759px) {
+  html[data-owner=wi3] {scroll-padding-top:calc(74px + var(--safe-t))}
+  html[data-owner=wi3] .w3-cat:is([data-view=lobby],[data-view=library],[data-view=collection]) {padding-top:calc(20px + var(--safe-t))}
+  html[data-owner=wi3] .w3-cat .w2-campaign-shelf {scroll-margin-top:calc(74px + var(--safe-t))}
   .wi3.mast {min-height:calc(58px + var(--safe-t));padding-inline:14px}
   .mast .brand-name {font-size:17px}
   .mast .brand-sub {display:none}

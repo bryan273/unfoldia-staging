@@ -1,6 +1,23 @@
 import {template} from "./scenes.js";
 import {words,allowanceLines} from "../catalogue/quota.js";
 import {firstClass,languageNames,langQuick,hubCopy} from "./locale.js";
+import {getCachedW2Index,loadW2Index} from "../catalogue/stories/w2_loader.js";
+
+function formatNavDl(h, idx) {
+  const base = h("navDl");
+  const count = Array.isArray(idx?.stories) ? idx.stories.length : 0;
+  if (count > 0 && idx?.stagingFiltered) {
+    return String(base).replace(/\b90\b/g, String(count));
+  }
+  return base;
+}
+
+function applyNavDl(bar, h, idx) {
+  const label = formatNavDl(h, idx);
+  for (const node of bar.querySelectorAll('[data-nav="dreamlife"], [data-nav-dl]')) {
+    node.textContent = label;
+  }
+}
 
 function el(tag,text) {
   const node=document.createElement(tag);
@@ -68,6 +85,13 @@ export function syncMast(host, hash, vm, storePromise) {
     else a.removeAttribute("aria-current");
   }
 
+  const cachedW2 = getCachedW2Index();
+  applyNavDl(bar, h, cachedW2);
+  loadW2Index().then(idx => {
+    if (!bar.isConnected) return;
+    applyNavDl(bar, h, idx);
+  }).catch(() => {});
+
   const coinsEl = bar.querySelector("[data-mast-coins]");
   if (coinsEl) {
     if (!coinsEl.textContent) coinsEl.textContent = h("navCoins");
@@ -103,10 +127,12 @@ export function mast(host,vm,ctx,storePromise) {
   const langSlot=find(".mast-lang-slot");
   if(langSlot) langSlot.append(langQuick(vm.lang,l=>vm.setLang(l),t("language")));
 
+  const mobileDl = action(formatNavDl(h, getCachedW2Index()), "#/dreamlife/library");
+  mobileDl.dataset.navDl = "";
   mobile.append(
     action(h("navHome"),"#/"),
     action(h("navTm"),"#/world1"),
-    action(h("navDl"),"#/dreamlife/library"),
+    mobileDl,
     action(h("navCg"),"#/dreamlife/collection?tab=cg"),
     action(h("navExplore"),"#/explore"),
     el("hr"),
@@ -131,11 +157,13 @@ export function mast(host,vm,ctx,storePromise) {
     return b;
   };
 
+  const panelDl = action(formatNavDl(h, getCachedW2Index()), "#/dreamlife/library");
+  panelDl.dataset.navDl = "";
   panel.append(
     action(name||t("account"),"#/account"),
     sign(vm,ctx),
     el("hr"),
-    action(h("navDl"),"#/dreamlife/library"),
+    panelDl,
     action(h("navSavedCg"),"#/dreamlife/collection?tab=cg"),
     action(t("timelines"),"#/saves"),
     action(t("pricing"),"#/pricing"),
