@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "storyId": "w2_ct_03",
+  "titleVi": "Đêm Tân Hôn Với Kẻ Thù",
+  "mode": "non_destructive_3stage_consequence_overlay",
+  "designPattern": "Immediate emotional reaction -> Mid-chapter character memory callback -> Multi-chapter payoff",
+  "arcs": [
+    {
+      "arcId": "ct03_bridal_gate_stance",
+      "summary": "Connects the Chapter 1 bridal-palanquin entrance before Regent Tieu Yen's gate to his Chapter 2 palace rules and the Chapter 16 narrow-room trap.",
+      "stage1_immediate": {
+        "chapter": 1,
+        "sceneId": "ch01.s01",
+        "choiceNodeId": "ch01.s01.n009",
+        "options": [
+          {
+            "optionId": "ch01.s01.n009.c_a",
+            "addFlags": { "CT03_GATE_SHARP_RETORT": true },
+            "addRelDeltas": { "tieu_yen": { "Respect": 5, "Rivalry": 3 } },
+            "reactionNode": {
+              "speakerId": "tieu_yen",
+              "spriteExpression": "cold",
+              "textVi": "Tiêu Yến dừng bước bên thềm đá, khóe môi nhếch lên một đường lạnh sắc: \"Lời lẽ sắc bén lắm. Bản vương rất muốn xem vào phủ rồi, Vương phi còn giữ nổi khẩu khí này được bao lâu.\"",
+              "textId": "Xiao Yan berhenti di tepi tangga batu, sudut bibirnya terangkat membentuk lengkung dingin nan tajam: \"Kata-kata yang sungguh tajam. Aku ingin melihat seberapa lama Putri dapat mempertahankan nada bicara seperti ini setelah masuk ke kediaman.\"",
+              "textEn": "Xiao Yan halts by the stone steps, the corner of his mouth lifting in a razor-cold smirk: \"Sharp words indeed. I look forward to seeing how long my Consort can keep that tone once inside these walls.\"",
+              "textZh": "萧晏在石阶旁停步，唇角勾起一抹冷锐弧度：“好一张利口。本王倒要看看，进了府之后，王妃还能撑着这副口气多久。”"
+            }
+          },
+          {
+            "optionId": "ch01.s01.n009.c_b",
+            "addFlags": { "CT03_GATE_SILENT_VEIL": true },
+            "addRelDeltas": { "tieu_yen": { "Trust": 3, "Respect": 2 } },
+            "reactionNode": {
+              "speakerId": "tieu_yen",
+              "spriteExpression": "neutral",
+              "textVi": "Sự im lặng sau tấm khăn voan đỏ khiến ánh mắt dò xét của Tiêu Yến trầm xuống một phân. Chàng phất tay áo ra hiệu mở cổng chính: \"Biết nhẫn nhịn hơn lời đồn ngoài kinh thành.\"",
+              "textId": "Keheningan di balik kerudung merah membuat tatapan menyelidik Xiao Yan sedikit meredup. Ia mengibaskan lengan bajunya memberi isyarat agar gerbang utama dibuka: \"Ternyata lebih pandai menahan diri daripada rumor di ibu kota.\"",
+              "textEn": "The stillness behind the red bridal veil deepens Xiao Yan's probing gaze. He flicks his sleeve to signal the main gate open: \"More composed than the capital rumors claimed.\"",
+              "textZh": "红盖头下的沉静让萧晏审视的目光微微一沉。他拂袖示意开启正门：“比京中传言更懂得隐忍。”"
+            }
+          },
+          {
+            "optionId": "ch01.s01.n009.c_c",
+            "addFlags": { "CT03_GATE_SCOUTED_GUARDS": true },
+            "addRelDeltas": { "tieu_yen": { "Rivalry": 4 } },
+            "reactionNode": {
+              "speakerId": "tieu_yen",
+              "spriteExpression": "shocked",
+              "textVi": "Ánh mắt bạn vừa lướt qua đội thị vệ đổi ca bên hành lang tây, Tiêu Yến đã đứng chắn ngay khe rèm kiệu: \"Vương phi mới tới cửa đã vội nhớ đường rút lui rồi sao?\"",
+              "textId": "Begitu pandanganmu melirik barisan pengawal yang berganti jaga di koridor barat, Xiao Yan sudah berdiri menghalangi celah tirai tandu: \"Baru tiba di gerbang, apakah Putri sudah buru-buru menghafal jalur melarikan diri?\"",
+              "textEn": "The moment your gaze sweeps past the changing guards along the west corridor, Xiao Yan steps straight across the palanquin curtain gap: \"Barely at the gate, and my Consort is already memorizing escape routes?\"",
+              "textZh": "你的视线刚扫过西廊换防的侍卫，萧晏已一步挡在轿帘缝隙前：“王妃才刚到府门，便急着记退路了？”"
+            }
+          }
+        ]
+      },
+      "stage2_callback": {
+        "chapter": 2,
+        "sceneId": "ch02.s01",
+        "anchorNodeId": "ch02.s01.n002",
+        "insertPosition": "after",
+        "variants": [
+          {
+            "conditions": { "flag": "CT03_GATE_SHARP_RETORT" },
+            "speakerId": "tieu_yen",
+            "spriteExpression": "cold",
+            "textVi": "\"Quy tắc thứ nhất: trước mặt Bệ hạ, hãy thu lại lưỡi dao trong lời nói hôm qua ở cổng phủ. Nếu không, cả hai chúng ta đều khó toàn thân trở về.\"",
+            "textId": "\"Aturan pertama: di hadapan Yang Mulia, simpan kembali ketajaman ucapanmu kemarin di gerbang kediaman. Jika tidak, kita berdua akan sulit kembali dengan selamat.\"",
+            "textEn": "\"Rule one: before His Majesty, sheathe the blade you used in your words at the gate yesterday. Otherwise neither of us walks out whole.\"",
+            "textZh": "“第一条规矩：在陛下面前，收起你昨日在府门前的锋芒言辞。否则，你我二人都难全身而退。”"
+          },
+          {
+            "conditions": { "flag": "CT03_GATE_SILENT_VEIL" },
+            "speakerId": "tieu_yen",
+            "spriteExpression": "warm",
+            "textVi": "\"Hôm qua nàng giữ im lặng rất khéo dưới khăn voan. Vào điện hôm nay cứ giữ nguyên vẻ bình tĩnh đó, mọi mũi nhọn để bản vương đón.\"",
+            "textId": "\"Kemarin kau menjaga keheningan dengan sangat cerdas di balik kerudung. Saat masuk istana hari ini, pertahankan ketenangan itu, biar aku yang menangkis setiap serangan.\"",
+            "textEn": "\"You kept your silence shrewdly beneath the veil yesterday. Hold that same composure in the hall today, and leave the blades aimed at us to me.\"",
+            "textZh": "“昨日你在盖头下沉得住气。今日入殿便保持这份镇定，所有明枪暗箭，由本王来接。”"
+          },
+          {
+            "conditions": { "flag": "CT03_GATE_SCOUTED_GUARDS" },
+            "speakerId": "tieu_yen",
+            "spriteExpression": "cold",
+            "textVi": "Tiêu Yến gõ nhẹ ngón tay lên thành xe ngựa: \"Cửa hông hành lang tây nàng nhìn hôm qua đã đổi mật khẩu rồi. Đừng phí công thử.\"",
+            "textId": "Xiao Yan mengetukkan jarinya perlahan pada dinding kereta kuda: \"Pintu samping koridor barat yang kau amati kemarin sudah diganti kata sandinya. Jangan buang tenaga untuk mencobanya.\"",
+            "textEn": "Xiao Yan taps his fingers lightly against the carriage frame: \"The west-corridor side gate you studied yesterday already has a new watchword. Do not waste your effort testing it.\"",
+            "textZh": "萧晏指尖轻叩车壁：“你昨日盯着看的西廊角门，已经换了口令。莫费心思去试。”"
+          }
+        ]
+      },
+      "stage3_payoff": {
+        "chapter": 16,
+        "sceneId": "ch16.s01",
+        "anchorNodeId": "ch16.s01.n011",
+        "insertPosition": "before",
+        "variants": [
+          {
+            "conditions": { "flag": "CT03_GATE_SHARP_RETORT" },
+            "speakerId": "tieu_yen",
+            "spriteExpression": "warm",
+            "statDeltas": { "Court_Power": 5 },
+            "textVi": "Giữa căn phòng hẹp đầy sát khí, Tiêu Yến nghiêng người đứng sát vai bạn: \"Hôm mới vào phủ nàng dám đối đáp giữa cổng lớn, hôm nay hai ta cùng lật ván cờ này ngay tại đây.\"",
+            "textId": "Di tengah ruangan sempit yang sarat hawa pembunuh, Xiao Yan mencondongkan tubuh berdiri rapat di bahumu: \"Pada hari pertama masuk kediaman kau berani membalas di depan gerbang utama, hari ini kita berdua akan membalik papan catur ini tepat di sini.\"",
+            "textEn": "Inside the cramped room thick with killing intent, Xiao Yan leans in shoulder to shoulder with you: \"On your first day you dared trade barbs at the front gate. Today we overturn this board right here together.\"",
+            "textZh": "杀意四伏的狭室之中，萧晏微倾身形与你并肩而立：“初入王府那日你便敢在正门与本王针锋相对，今日这局棋，你我便在此处一同掀翻。”"
+          },
+          {
+            "conditions": { "flag": "CT03_GATE_SILENT_VEIL" },
+            "speakerId": "tieu_yen",
+            "spriteExpression": "warm",
+            "statDeltas": { "Desire_Trust": 6 },
+            "textVi": "Tiêu Yến khẽ siết cổ tay bạn, nhớ lại sự trầm tĩnh ngày đại hôn: \"Nàng luôn biết chờ đúng nhịp để ra tay. Lần này bản vương tin nàng hoàn toàn.\"",
+            "textId": "Xiao Yan menggenggam pergelangan tanganmu perlahan, teringat ketenanganmu pada hari pernikahan: \"Kau selalu tahu kapan saat yang tepat untuk bertindak. Kali ini aku percaya sepenuhnya padamu.\"",
+            "textEn": "Xiao Yan squeezes your wrist gently, recalling your calm on the wedding day: \"You always know the exact heartbeat to strike. This time I trust you completely.\"",
+            "textZh": "萧晏轻握住你的手腕，想起大婚那日你的从容沉静：“你向来懂得等最恰当的一刻出手。这一次，本王全盘信你。”"
+          },
+          {
+            "conditions": { "flag": "CT03_GATE_SCOUTED_GUARDS" },
+            "speakerId": "mc",
+            "spriteExpression": "cold",
+            "statDeltas": { "Case_Evidence": 6 },
+            "textVi": "Ký ức về nhịp đổi gác hành lang tây mà bạn ghi nhớ từ đêm tân hôn bỗng khớp hoàn toàn với tiếng bước chân ngoài hành lang mật thất: đây không phải lính của Tiêu Yến, mà là người cài vào.",
+            "textId": "Ingatan tentang ritme pergantian jaga di koridor barat yang kau hafal sejak malam pernikahan tiba-tiba cocok sepenuhnya dengan langkah kaki di luar koridor ruang rahasia: mereka bukan prajurit Xiao Yan, melainkan penyusup yang ditanam.",
+            "textEn": "The west-corridor guard cadence you memorized on your wedding night clicks instantly against the footsteps outside the hidden corridor: these are not Xiao Yan's men, they are planted infiltrators.",
+            "textZh": "新婚夜你默记下的西廊换防节奏，此刻与密室外走廊的脚步声彻底对上：外面不是萧晏的人，而是被安插进来的暗桩。"
+          }
+        ]
+      }
+    }
+  ]
+}

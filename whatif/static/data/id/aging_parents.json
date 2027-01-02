@@ -1,0 +1,5702 @@
+{
+  "id": "aging_parents",
+  "cat": "life",
+  "order": 27,
+  "category": "Kehidupan & Keluarga",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": true,
+  "title": "Orang Tuamu Butuh Kamu Pulang. Pasanganmu Tak Bisa Pindah.",
+  "question": "Orang Tuamu Butuh Kamu Pulang. Pasanganmu Tak Bisa Pindah.",
+  "blurb": "Masalah kesehatan mendadak menarikmu pulang ke kampung halaman sementara hidup yang sudah kamu bangun menanti jauh di kota lain.",
+  "anim": [
+    "hearth",
+    {
+      "time": "dusk",
+      "obj": "family_bridge"
+    }
+  ],
+  "queries": [
+    "独生子女 父母变老 回老家陪伴 还是 留在大城市 真实"
+  ],
+  "indicators": [
+    {
+      "id": "financial_buffer",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Bantalan Finansial",
+      "hint": "Tabungan dan kestabilan pendapatan untuk menanggung biaya perawatan atau pindah tempat tinggal."
+    },
+    {
+      "id": "care_access",
+      "icon": "heart",
+      "start": 50,
+      "label": "Akses Perawatan",
+      "hint": "Kualitas dukungan medis dan bantuan harian yang tersedia bagi orang tuamu."
+    },
+    {
+      "id": "partner_alignment",
+      "icon": "users",
+      "start": 50,
+      "label": "Keselarasan Pasangan",
+      "hint": "Seberapa sejalan kamu dan pasanganmu dalam rencana serta linimasa yang sama."
+    },
+    {
+      "id": "career_momentum",
+      "icon": "trending",
+      "start": 50,
+      "label": "Momentum Karier",
+      "hint": "Daya dorong pekerjaan, jejaring, dan lintasan gajimu saat ini."
+    },
+    {
+      "id": "time_pressure",
+      "icon": "clock",
+      "start": 50,
+      "label": "Tekanan Waktu",
+      "hint": "Seberapa mendesak keputusan harus diambil sebelum pilihan makin menyempit."
+    }
+  ],
+  "profile": [
+    {
+      "id": "parent_condition",
+      "label": "Seberapa mendesak kondisi kesehatan orang tuamu?",
+      "type": "select",
+      "why": "Tingkat kedaruratan menentukan apakah kamu bisa merencanakan perlahan atau harus bertindak dalam hitungan minggu.",
+      "options": [
+        [
+          "stable",
+          "Stabil tetapi perlu pemantauan"
+        ],
+        [
+          "episodic",
+          "Sesekali ada krisis mendadak, masih bisa ditangani saat ini"
+        ],
+        [
+          "critical",
+          "Kritis, segera membutuhkan dukungan harian"
+        ]
+      ],
+      "pillar": "have"
+    },
+    {
+      "id": "partner_stance",
+      "label": "Bagaimana sikap pasanganmu soal pindah tempat tinggal?",
+      "type": "select",
+      "why": "Rencana bersama akan bertahan; rencana yang terbelah akan retak di bawah tekanan.",
+      "options": [
+        [
+          "open",
+          "Terbuka untuk pindah atau mencoba skema hibrida"
+        ],
+        [
+          "rooted",
+          "Sudah berakar di kota, enggan untuk pindah"
+        ],
+        [
+          "undecided",
+          "Belum memutuskan, ingin informasi lebih lanjut"
+        ]
+      ],
+      "pillar": "protect"
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Pindah dalam Jarak Dua Jam",
+      "summary": "Pindah cukup dekat untuk merawat di akhir pekan dan hadir di hari kerja, dengan konsekuensi menata ulang karier.",
+      "prologue": "Kamu melingkari sebuah kota kecil berjarak dua jam dari rumah orang tuamu di peta. Sewanya lebih murah, perjalanan ke rumah mereka hanya berkendara singkat. Pasanganmu membaca lowongan kerja lewat balik bahumu dan terdiam cukup lama.",
+      "best": [
+        "Bisa hadir saat jadwal kontrol dokter dan kondisi darurat tanpa perlu naik pesawat",
+        "Biaya hidup lebih rendah sehingga uang tunai bisa dialihkan untuk perawatan dan tabungan"
+      ],
+      "costs": [
+        "Momentum karier melambat atau mulai ulang di pasar kerja yang lebih kecil",
+        "Pasanganmu mungkin merasa tercabut dari jejaringnya sendiri"
+      ],
+      "assumptions": [
+        "Pekerjaan lokal atau jarak jauh mampu menopang pendapatanmu",
+        "Pasanganmu bisa menemukan pekerjaan atau tujuan hidup di sekitar sana"
+      ],
+      "zone": "transit_bridge",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "suitcase",
+      "start_event": "a1",
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "family_bridge"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Bertahan dan Danai Perawatan Terbaik",
+      "summary": "Pertahankan gaji di pusat karier dan bayar layanan perawatan premium, koordinasi, serta kunjungan rutin.",
+      "prologue": "Kamu menyusun lembar kerja berisi daftar agen perawat, perawat pribadi, dan jadwal penerbangan. Angka-angkanya kejam, tapi gajimu tetap utuh. Pasanganmu mengangguk setuju, lega kamu tidak pergi, dan kamu bertanya-tanya apakah rasa lega sama artinya dengan kesepakatan.",
+      "best": [
+        "Cakupan perawatan profesional tanpa mencabut akar rumah tanggamu",
+        "Pertumbuhan gaji terus berlanjut, melindungi tabungan jangka panjang"
+      ],
+      "costs": [
+        "Biaya perawatan menggerus tabungan dan keamanan masa depan",
+        "Kamu melewatkan tanda-tanda kecil penurunan kesehatan mereka sehari-hari"
+      ],
+      "assumptions": [
+        "Uang benar-benar bisa membeli perawatan yang dapat dipercaya di kota asal mereka",
+        "Orang tuamu mau menerima bantuan pihak luar tanpa rasa kesal"
+      ],
+      "zone": "office_tower",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "start_event": "b1",
+      "anim": [
+        "harbor",
+        {
+          "time": "day",
+          "obj": "boarding_pass"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Tinggal Dekat Sebagian Tahun",
+      "summary": "Undang orang tuamu tinggal di dekatmu selama beberapa bulan dalam setahun, bergantian dengan bulan-bulan di kampung halaman.",
+      "prologue": "Kamu mencoretkan kalender di pintu kulkas: tiga bulan di sini, sisanya di kampung. Pasanganmu bertanya siapa yang memasak, siapa yang mengantar kontrol dokter, dan apa jadinya saat orang tuamu bosan di kamar tamu. Kamu belum punya satu pun jawabannya.",
+      "best": [
+        "Menjaga karier dan hubungan di kota tetap utuh",
+        "Orang tua mendapat waktu intensif bersamamu dan cucu-cucu"
+      ],
+      "costs": [
+        "Dua rumah berarti logistik dan gangguan berlipat ganda",
+        "Keadaan darurat kesehatan tetap bisa terjadi saat mereka jauh"
+      ],
+      "assumptions": [
+        "Orang tuamu bersedia dan mampu melakukan perjalanan pulang pergi",
+        "Pasanganmu menerima rumah tangga bersama yang bersifat musiman"
+      ],
+      "zone": "cafe_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "start_event": "c1",
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "mortgage_house"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Truk Pindahan dan Hal yang Tak Terucap",
+      "narrative": "Kardus-kardus menumpuk di lorong. Pasanganmu merekatkan selotip di kardus bertuliskan 'dapur' dan bertanya apakah kamu yakin dengan pekerjaan barumu. Kamu mendengar pertanyaan di balik kalimat itu: apakah kita yakin dengan hidup seperti ini?",
+      "prompt": "Bagaimana kamu menangani ketegangan di hari kepindahan?",
+      "scene": {
+        "caption": "Cahaya pagi menyiram kardus-kardus yang setengah terkemas, pasanganmu membelakangimu saat merekatkan kardus lainnya."
+      },
+      "zone": "night_apartment",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "suitcase",
+      "why": {
+        "text": "Kepindahan ini nyata, tapi biaya emosionalnya sudah mencuat ke permukaan. Ini persimpangan pertama: merangkul kemitraan atau membiarkan kebisuan mengeras.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Duduk di lantai dan tanyakan apa yang sebenarnya dia takutkan.",
+          "tradeoff": "Kamu mengambil risiko percakapan berat sekarang, tapi bisa menjernihkan suasana sebelum truk datang.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 0,
+            "partner_alignment": 8,
+            "career_momentum": -2,
+            "time_pressure": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ketakutan Mendapat Suara",
+              "text": "Dia mengaku takut berubah menjadi perawat cadangan secara otomatis. Kamu mendengarkan, dan kardus bertuliskan 'dapur' itu tak lagi terasa seperti tembok.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "time_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Ketakutan Mengeras",
+              "text": "Dia menyambar bahwa kamu selalu memutuskan dulu baru minta maaf belakangan. Kata-kata itu menyengat karena sebagian memang benar. Kalian berdua terdiam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -8,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ],
+          "delayedEffects": [
+            {
+              "afterSteps": 2,
+              "deltas": {
+                "partner_alignment": -6,
+                "time_pressure": -5
+              },
+              "title": "Kekesalan pasangan yang terpendam mencuat",
+              "text": "Memasuki bulan kedua, memikul logistik perawatan tak berbayar sendirian membebani malam hari dan fokus karier."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Teruskan berkemas dan berjanji bicara setelah pindahan selesai.",
+          "tradeoff": "Kamu membeli ketenangan sekarang, tapi kata-kata yang tak terucap ikut pindah bersamamu.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 0,
+            "partner_alignment": -5,
+            "career_momentum": 0,
+            "time_pressure": 5
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Keheningan Mengendap",
+              "text": "Truk selesai dimuat. Senyum pasanganmu tipis, tapi dia menggenggam tanganmu sepanjang perjalanan. Kamu meyakinkan diri itu sudah cukup untuk saat ini.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 3,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Retakan Melebar",
+              "text": "Dia berhenti bertanya. Saat kalian tiba di tempat baru, dia sudah membicarakan rencana pulang akhir pekan ke kota sendirian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "time_pressure": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ],
+          "flags": [
+            "care_audit_done"
+          ],
+          "threatens": [
+            "relationship_trust",
+            "family_time"
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Telepon orang tuamu dan minta mereka berkunjung di hari pindahan.",
+          "tradeoff": "Kamu berharap kehadiran mereka menjembatani jarak, tapi itu bisa menambah tekanan.",
+          "deltas": {
+            "financial_buffer": -5,
+            "care_access": 5,
+            "partner_alignment": -3,
+            "career_momentum": 0,
+            "time_pressure": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jembatan Tak Terduga",
+              "text": "Orang tuamu datang membawa roti lapis dan cerita-cerita. Hati pasanganmu melunak melihat sosok di balik kekhawatiranmu. Hari itu tak lagi terasa seperti pemakaman.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 8,
+                "care_access": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "care_access": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Terlalu Banyak Sekaligus",
+              "text": "Pasanganmu merasa sesak dan menyingkir ke kamar tidur. Ibumu berbisik bahwa pasanganmu tampak menjaga jarak. Jurang pun melebar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -5,
+                "care_access": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "if": {
+            "any": [
+              {
+                "flag": "p_runway_strong"
+              },
+              {
+                "flag": "p_network_strong"
+              }
+            ]
+          },
+          "label": "Sewa koordinator pindahan sementara agar kamu dan pasanganmu mendapat waktu luang malam ini.",
+          "tradeoff": "Mengeluarkan uang tunai dari cadangan untuk melindungi energi pasangan dan ketenangan orang tua.",
+          "lockReason": "Requires strong financial cushion or reliable local support.",
+          "deltas": {
+            "partner_alignment": 6,
+            "care_access": 4,
+            "career_momentum": 2
+          },
+          "artObj": "family_bridge",
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "title": "Ruang bernapas mengubah ketegangan menjadi kerja sama",
+              "text": "Menyerahkan pekerjaan berat kepada jasa luar membuatmu dan pasanganmu bisa berjalan santai keliling kompleks dan menyelaraskan rencana dengan tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 8,
+                "financial_buffer": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_network_strong"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o4_2",
+              "title": "Biaya sedikit melampaui perkiraan",
+              "text": "Malam itu menyelamatkan suasana hati kalian, meski tagihan bongkar muat sedikit menggerus bantalan dana.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": 5,
+                "financial_buffer": -7
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_runway_tight"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ],
+          "next": "a2a"
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ],
+      "mechanic": [
+        "resource_allocation",
+        "conflict_resolution"
+      ],
+      "deadline": "Rencana Perawatan",
+      "variants": [
+        {
+          "id": "v_crit",
+          "if": {
+            "profile": {
+              "parent_condition": "critical"
+            }
+          },
+          "title": "Pindah Dikejar Waktu Medis",
+          "narrative": "Karena orang tuamu segera membutuhkan bantuan harian, setiap kardus yang diselotip hari ini terasa seperti berkejaran dengan kalender rumah sakit. Pasanganmu bertanya pelan apakah kalian berdua benar-benar memilih kota ini atau sekadar bereaksi karena takut."
+        },
+        {
+          "id": "v_root",
+          "if": {
+            "profile": {
+              "partner_stance": "rooted"
+            }
+          },
+          "title": "Mencabut Akar Pasangan yang Enggan",
+          "narrative": "Pasanganmu meninggalkan jejaring kotanya hanya demi kesetiaan padamu. Berdiri di antara kardus dapur yang setengah penuh, kekesalan tak terucap mengendap tepat di balik setiap pertanyaan praktis."
+        }
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Ritme Dua Jam",
+      "narrative": "Kalian menemukan ritme: akhir pekan bersama orang tuamu, hari kerja bersama pasanganmu. Tapi pekerjaan yang kamu ambil adalah langkah mundur, sementara karier pasanganmu justru melesat. Keseimbangan ini terasa rapuh.",
+      "prompt": "Bagaimana kamu menyikapi ketimpangan yang makin terasa?",
+      "scene": {
+        "caption": "Minggu malam, mobil berbau rumah orang tuamu. Pasanganmu menatap ke luar jendela dalam diam."
+      },
+      "zone": "transit_bridge",
+      "action": "headwind",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kepindahan ini membawamu lebih dekat ke orang tuamu tapi lebih jauh dari ambisi pasanganmu. Kamu harus memutuskan apakah akan terus menancapkan diri di hidup ini atau membenahi jarak yang tercipta.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Usulkan sesi obrolan bulanan tentang mimpi masing-masing, bukan sekadar urusan logistik.",
+          "tradeoff": "Kamu menyisihkan waktu untuk hubungan, tapi mungkin terasa dipaksakan.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 0,
+            "partner_alignment": 10,
+            "career_momentum": -3,
+            "time_pressure": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kejujuran Baru",
+              "text": "Pasanganmu mengaku sempat merasa kesal. Kamu pun berbagi ketakutanmu soal karier yang mandek. Obrolan bulanan itu menjadi tali penyelamat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "time_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Obrolan Terasa Seperti Terapi",
+              "text": "Dia memutar mata dan bilang tidak butuh obrolan terjadwal. Kamu mundur teratur, namun jarak makin melebar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -5,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Fokus pada kariermu sendiri dan biarkan hubungan menyesuaikan diri.",
+          "tradeoff": "Kamu berinvestasi pada dirimu sendiri, tapi kemitraan kalian bisa terdampak.",
+          "deltas": {
+            "financial_buffer": 5,
+            "care_access": 0,
+            "partner_alignment": -8,
+            "career_momentum": 8,
+            "time_pressure": -5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Rasa Hormat Tak Terduga",
+              "text": "Pasanganmu melihat semangatmu dan mengaku selama ini terlalu pasif. Dia mulai mengejar tujuannya sendiri, dan keseimbangan bergeser membaik.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 5,
+                "career_momentum": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Jarak Mengeras",
+              "text": "Kamu mendapat promosi, tapi pasanganmu mulai menghabiskan akhir pekan di luar kota. Jarak itu menjadi jarak fisik yang nyata.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "career_momentum": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pasanganmu mengambil alih kepemimpinan atas sesuatu yang bermakna.",
+          "tradeoff": "Kamu melepas kendali, berharap itu membangun tujuan bersama.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 0,
+            "partner_alignment": 5,
+            "career_momentum": -2,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia Maju Mengambil Peran",
+              "text": "Pasanganmu mengambil alih rencana liburan akhir pekan khusus untuk kalian berdua. Kamu melihat kembali percikan sosok yang dulu kamu cintai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "time_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia Merasa Diuji",
+              "text": "Dia menuduhmu melimpahkan tanggung jawab kepadanya. Liburan akhir pekan itu tak pernah terwujud.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -5,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "label": "Padukan perawat pendamping paruh waktu dengan rotasi keluarga terjadwal",
+          "tradeoff": "Memanfaatkan bantalan dana dengan cermat untuk melindungi perawatan orang tua sekaligus ketenangan pasangan.",
+          "if": {
+            "any": [
+              {
+                "flag": "care_audit_done"
+              },
+              {
+                "min": {
+                  "financial_buffer": 54
+                }
+              }
+            ]
+          },
+          "deltas": {
+            "care_access": 7,
+            "partner_alignment": 5
+          },
+          "zone": "transit_bridge",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "compass",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "baseWeight": 100,
+              "band": "high",
+              "title": "Rotasi perawatan bersama menurunkan beban harian",
+              "text": "Jam pendampingan profesional mengembalikan ruang bernapas bagi karier dan pernikahan kalian.",
+              "deltas": {},
+              "next": "a3a"
+            }
+          ],
+          "next": "a3a"
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ],
+      "mechanic": [
+        "negotiation",
+        "multi_stage"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Pertengkaran di Dapur",
+      "narrative": "Kepindahan ini membuat segalanya tegang. Pasanganmu menuduhmu mengorbankan hubungan demi orang tuamu. Kamu kelelahan, dan pekerjaan yang kamu ambil terasa seperti jalan buntu.",
+      "prompt": "Bagaimana kamu merespons titik didih ini?",
+      "scene": {
+        "caption": "Dapur di malam hari, piring menumpuk belum dicuci. Suara pasanganmu tajam, matanya lelah."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Konflik sudah terbuka lebar. Kamu bisa mencoba memperbaiki keretakan atau membiarkannya mendefinisikan hubungan kalian.",
+        "evidence": [
+          "e1",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta maaf karena terlambat melihat pengorbanannya.",
+          "tradeoff": "Kamu mengakui bagianmu, tapi itu mungkin belum cukup.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 0,
+            "partner_alignment": 8,
+            "career_momentum": 0,
+            "time_pressure": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Celah Cahaya",
+              "text": "Bahu pasanganmu turun. Dia mengaku merasa tidak dianggap ada. Kalian berpelukan, dan pertengkaran berubah menjadi percakapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "time_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Terlalu Sedikit, Terlalu Terlambat",
+              "text": "Dia menggelengkan kepala. 'Maaf saja bukan sebuah rencana.' Dia melangkah keluar ke beranda, meninggalkanmu sendirian bersama piring kotor.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -5,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Sarankan konseling pasangan, meski harus meregangkan anggaran.",
+          "tradeoff": "Kamu menginvestasikan uang dan keterbukaan, berharap bisa membangun ulang.",
+          "deltas": {
+            "financial_buffer": -10,
+            "care_access": 0,
+            "partner_alignment": 5,
+            "career_momentum": 0,
+            "time_pressure": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Ruang Netral",
+              "text": "Konselor membantu kalian saling mendengar. Masalahnya belum beres, tapi kalian pulang membawa rencana dan sedikit harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "financial_buffer": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia Menolak",
+              "text": "Pasanganmu bilang tidak mau membayar orang asing untuk memperbaiki apa yang kamu rusak. Saran itu malah menjadi pemisah baru.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -8,
+                "financial_buffer": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pergi keluar dan menginap di rumah orang tuamu.",
+          "tradeoff": "Kamu kabur dari ketegangan, tapi mungkin tak punya rumah untuk pulang.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 5,
+            "partner_alignment": -12,
+            "career_momentum": 0,
+            "time_pressure": 5
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Semalam Terpisah",
+              "text": "Jarak itu memberi kalian berdua perspektif. Pasanganmu mengirim pesan di pagi hari: 'Kita perlu bicara.' Itu sebuah awal.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 5,
+                "time_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pintu Tertutup",
+              "text": "Saat kamu kembali, mobil pasanganmu sudah tiada. Dia mengemasi tas dan meninggalkan catatan: 'Aku tidak sanggup lagi menjalani ini.'",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -12,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Kalender Sang Perawat",
+      "narrative": "Kesehatan orang tuamu mulai stabil, tapi rutinitasnya tak mengenal ampun. Kamu menyetir dua jam sekali jalan sebanyak dua kali seminggu. Pasanganmu berhenti mengeluh, dan itu justru membuatmu lebih cemas daripada pertengkaran dulu.",
+      "prompt": "Bagaimana kamu menjaga ritme ini tetap bertahan?",
+      "scene": {
+        "caption": "Jam dasbor mobilmu menunjukkan pukul 06.47 pagi. Kamu sudah di jalan, kopi mendingin di tempat gelas."
+      },
+      "zone": "transit_bridge",
+      "action": "headwind",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Logistiknya berjalan, tapi beban emosionalnya terus menumpuk. Kamu harus memutuskan apa yang ingin dilindungi: rutinitas atau hubungan.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta pasanganmu ikut berbagi jadwal menyetir dan kunjungan.",
+          "tradeoff": "Kamu mengundangnya masuk lebih dalam ke beban ini, berharap berubah menjadi tujuan bersama.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 5,
+            "partner_alignment": 10,
+            "career_momentum": -5,
+            "time_pressure": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Beban Bersama, Hati Bersama",
+              "text": "Pasanganmu mulai ikut serta. Dia melihat kebahagiaan kecil: lelucon ayahmu, kebun ibumu. Kunjungan tak lagi terasa sekadar kewajiban berat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "care_access": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia Menolak Balik",
+              "text": "Dia bilang tidak pernah mendaftar untuk hal ini. Permintaanmu terasa seperti tuntutan lain yang tak sanggup dia penuhi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -5,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Sewa perawat paruh waktu untuk meringankan beban.",
+          "tradeoff": "Kamu mengeluarkan uang untuk membeli waktu, tapi mungkin terasa seperti mengalihdayakan kasih sayang.",
+          "deltas": {
+            "financial_buffer": -12,
+            "care_access": 10,
+            "partner_alignment": 5,
+            "career_momentum": 0,
+            "time_pressure": -10
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Beban Terangkat",
+              "text": "Perawat itu ramah dan cakap. Kamu dan pasanganmu akhirnya mendapat akhir pekan bebas pertama setelah berbulan-bulan. Rasanya seperti memulai ulang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "care_access": 10,
+                "partner_alignment": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Biaya Terus Menumpuk",
+              "text": "Perawat itu sering izin sakit, sementara tagihan terus berdatangan. Kamu tetap menyetir sendiri, hanya saja dengan tabungan lebih tipis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -10,
+                "care_access": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Kurangi kunjungan menjadi seminggu sekali dan lindungi pernikahanmu.",
+          "tradeoff": "Kamu memasang batasan, tapi rasa bersalah mungkin menyusul.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": -10,
+            "partner_alignment": 8,
+            "career_momentum": 5,
+            "time_pressure": -5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Batasan yang Diperlukan",
+              "text": "Pasanganmu menghela napas lega. Kalian berdua mengakui adanya batas kapasitas, dan pernikahan tak lagi terasa seperti korban.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "care_access": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Rasa Bersalah Menyusup",
+              "text": "Kamu melewatkan satu telepon dari ibumu dan langsung kalut. Pasanganmu mencoba menenangkan, tapi kamu menepisnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -5,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ],
+      "mechanic": [
+        "delayed_consequence"
+      ],
+      "variants": [
+        {
+          "id": "a3a_v1",
+          "if": {
+            "flag": "care_audit_done"
+          },
+          "title": "Kalender Sang Perawat (Sudah Bersiap)"
+        }
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Bulan 12: Perhitungan",
+      "title": "Setahun di Kaca Spion",
+      "narrative": "Satu tahun sejak pindah. Orang tuamu stabil, tapi kariermu mandek. Pasanganmu kadang terasa seperti orang asing, kadang seperti batu karang, tergantung harinya. Kamu berdiri di tepi kota yang kamu pilih, bertanya-tanya apa yang sebenarnya sudah kamu bangun.",
+      "prompt": "Apa yang kamu lakukan menghadapi perhitungan akhir tahun ini?",
+      "scene": {
+        "caption": "Kamu berdiri di atas bukit memandang kota kecil itu, dengan jalan tol membentang kembali menuju kehidupan lamamu."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Inilah saatnya menentukan apakah kepindahan itu pengorbanan yang sepadan atau jalan memutar yang harus diperbaiki. Jawabannya terletak pada apa yang paling kamu hargai.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetap tinggal dan lipatgandakan usaha membangun hidup di sini.",
+          "tradeoff": "Kamu berkomitmen pada kota ini dan perawatannya, tapi mimpi karier mungkin tetap tertahan.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 10,
+            "partner_alignment": 5,
+            "career_momentum": -5,
+            "time_pressure": 0
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Hidup yang Berakar",
+              "text": "Kamu mendapat pekerjaan lokal yang maknanya lebih kecil tapi cukup membiayai hidup. Pasanganmu menemukan komunitas. Kota kecil ini menjadi rumah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "care_access": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kekesalan Sunyi",
+              "text": "Pasanganmu setuju bertahan, tapi kamu memergokinya mencari lowongan kerja di kota besar larut malam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "career_momentum": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pindah kembali ke kota dan cari cara membiayai perawatan dari jauh.",
+          "tradeoff": "Kamu merebut kembali kariermu, tapi jarak dari orang tuamu kembali muncul.",
+          "deltas": {
+            "financial_buffer": 10,
+            "care_access": -12,
+            "partner_alignment": 5,
+            "career_momentum": 10,
+            "time_pressure": -5
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Keseimbangan Baru",
+              "text": "Kamu mendapat pekerjaan jarak jauh dan terbang pulang setiap bulan. Pasanganmu lega. Rasa bersalah masih bisa dikendalikan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 10,
+                "partner_alignment": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa Bersalah Kembali",
+              "text": "Orang tuamu terjatuh, dan kamu berada dua jam jauhnya. Panggilan telepon itu terasa seperti vonis hakim.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "care_access": -10,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan skema paruh waktu: separuh tahun di sini, separuhnya di kota.",
+          "tradeoff": "Kamu mencoba merengkuh keduanya, tapi mungkin tak satu pun mendapat kehadiranmu secara utuh.",
+          "deltas": {
+            "financial_buffer": -5,
+            "care_access": 5,
+            "partner_alignment": -5,
+            "career_momentum": 5,
+            "time_pressure": 5
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kompromi yang Berjalan",
+              "text": "Kamu menemukan sewa apartemen berperabot dan pekerjaan fleksibel. Perjalanannya melelahkan, tapi kedua dunia terasa terurus.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 5,
+                "career_momentum": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Hidup yang Terbelah",
+              "text": "Pasanganmu bilang merasa seperti pasangan paruh waktu. Kamu kelelahan, dan pengaturan itu mulai retak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Lembar Kerja dan Keheningan",
+      "narrative": "Kamu membentangkan penawaran dari agen perawat di meja dapur. Pasanganmu membaca setiap barisnya dengan rahang mengeras. 'Ini uang yang sangat besar,' katanya. 'Dan banyak sekali uang rasa bersalah.' Kamu mendengar getaran di suaranya sebelum sempat membela diri.",
+      "prompt": "Pasanganmu mempertanyakan biaya dan motif di balik membiayai perawatan dari jauh.",
+      "scene": {
+        "caption": "Meja dapur penuh cetakan penawaran harga dan cangkir kopi yang tersisa separuh."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Angka-angkanya kejam tapi gajimu tetap utuh. Pasanganmu mengangguk ikut, lega kamu tidak pergi, dan kamu bertanya-tanya apakah lega itu sama dengan setuju.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ajak dia menelusuri setiap baris biaya dan akui rasa bersalahmu",
+          "tradeoff": "Kerentanan mengundang kemitraan tapi menelanjangi ketakutanmu yang paling mentah.",
+          "deltas": {
+            "partner_alignment": 8,
+            "financial_buffer": -5,
+            "time_pressure": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia menarik kursinya lebih dekat",
+              "text": "Pasanganmu menelusuri anggaran itu dengan jarinya, lalu menutupi tanganmu. 'Kita jalani ini bersama,' katanya. Rasa bersalah itu tak lenyap, tapi kini dipikul berdua.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 12,
+                "financial_buffer": -3,
+                "time_pressure": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia mendengar rasa bersalah, bukan kemitraan",
+              "text": "'Kamu tidak mendengarkan,' katanya sambil mendorong kursinya menjauh dari meja. 'Aku bertanya apa kita sanggup bayar, bukan minta pengakuan dosa.' Lembar penawaran itu tergeletak di antara kalian bagai tembok.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "financial_buffer": 0,
+                "time_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b2a"
+            }
+          ],
+          "threatens": [
+            "family_time",
+            "financial_floor"
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bela rencana itu sebagai satu-satunya pilihan yang bertanggung jawab",
+          "tradeoff": "Kepastian menenangkan ruangan tapi bisa melindas keraguannya.",
+          "deltas": {
+            "partner_alignment": -5,
+            "career_momentum": 5,
+            "financial_buffer": 5
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia mengalah, tapi dengan dingin",
+              "text": "'Baiklah. Kamu sudah memikirkannya matang-matang.' Dia merapikan kertas-kertas itu dan meninggalkan ruangan. Rencana tetap berjalan, tapi kehangatan menguap dari apartemen.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": -8,
+                "career_momentum": 8,
+                "financial_buffer": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia membalas dengan keras",
+              "text": "'Bertanggung jawab? Maksudmu praktis buatmu.' Suaranya pecah. Kamu sadar lembar kerja itu tak pernah semata soal uang, dan kini keheningan lebih nyaring daripada angka-angka.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -12,
+                "time_pressure": 10,
+                "financial_buffer": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b2b"
+            }
+          ],
+          "threatens": [
+            "family_time"
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Sarankan agar dia yang mengambil alih koordinasi perawatan",
+          "tradeoff": "Berbagi kerja membangun kepercayaan tapi menambah beban di minggunya.",
+          "deltas": {
+            "partner_alignment": 5,
+            "time_pressure": -5,
+            "career_momentum": -3
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia menerima, dengan hati-hati",
+              "text": "'Aku bisa menelepon mereka,' katanya, 'tapi kamu yang urus tagihannya.' Sebuah pembagian tugas, sebuah jembatan kecil. Kamu merasakan beban bergeser, sedikit saja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "time_pressure": -8,
+                "career_momentum": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 8
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia merasa terbebani",
+              "text": "'Jadi sekarang aku juga harus jadi perawat?' Dia memijat pelipisnya. Tawaranmu mendarat sebagai tugas tambahan, bukan kemitraan. Jurang di antara kalian melebar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -12,
+                "time_pressure": 5,
+                "career_momentum": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "if": {
+            "flag": "p_runway_strong"
+          },
+          "label": "Bayar di muka jasa koordinator perawatan enam bulan dengan jadwal kontrol klinik lokal.",
+          "tradeoff": "Mengunci pengawasan mingguan yang andal bagi orang tuamu sembari mengikat dana tunai di awal.",
+          "lockReason": "Requires strong financial runway (10+ months).",
+          "deltas": {
+            "care_access": 6,
+            "financial_buffer": -6
+          },
+          "artObj": "boarding_pass",
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "title": "Koordinator mendeteksi kekeliruan obat sejak dini",
+              "text": "Kontrol klinik mingguan menstabilkan rutinitas orang tuamu dan meredakan kecemasan malam hari pasanganmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "care_access": 10,
+                "partner_alignment": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_network_strong"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o4_2",
+              "title": "Orang tua awalnya menolak rutinitas dari luar",
+              "text": "Lapisan klinisnya bekerja baik, meski butuh tiga minggu panggilan sabar agar orang tuamu luluh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "care_access": 6,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_runway_tight"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ],
+          "next": "b2a"
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ],
+      "variants": [
+        {
+          "id": "v_tight",
+          "if": {
+            "flag": "p_runway_tight"
+          },
+          "title": "Biaya Perawatan vs Tabungan Tipis",
+          "narrative": "Perawat pribadi dan penerbangan rutin tampak rapi di lembar kerja sampai kamu membandingkannya dengan bantalan tabunganmu yang terbatas. Satu rawat inap tak terduga bisa menyapu bersih cadangan berbulan-bulan."
+        },
+        {
+          "id": "v_strong",
+          "if": {
+            "flag": "p_runway_strong"
+          },
+          "title": "Membeli Waktu dengan Likuiditas",
+          "narrative": "Bantalan tabunganmu yang kuat sanggup menyerap biaya agen perawat tanpa mengganggu uang sewa bulanan. Tetap saja, pasanganmu memperhatikan betapa besar energi emosionalmu yang terus terpaku pada ponsel."
+        }
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Ritme yang Bertahan",
+      "narrative": "Tim perawatan mengirim laporan mingguan. Pasanganmu mulai menambahkan catatan ke kalender bersama. Pada telepon hari Kamis, ibumu tertawa mendengar candaan perawatnya. Kamu memergoki pasanganmu tersenyum menatap ponsel. Sesuatu berjalan dengan baik.",
+      "prompt": "Sistemnya bertahan. Apakah kamu melindungi ritme ini atau mendorong lebih jauh?",
+      "scene": {
+        "caption": "Laptop terbuka di meja dapur, kalender bersama menyala dengan kode warna jadwal kunjungan."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Angka-angkanya kejam tapi gajimu tetap utuh. Pasanganmu mengangguk ikut, lega kamu tidak pergi, dan kamu bertanya-tanya apakah lega itu sama dengan setuju.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Kunci jadwalnya dan lindungi jam kerjamu",
+          "tradeoff": "Stabilitas di rumah, tapi fleksibilitas berkurang jika ada yang mendadak rusak.",
+          "deltas": {
+            "financial_buffer": 8,
+            "career_momentum": 8,
+            "time_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ritme berubah menjadi rutinitas",
+              "text": "Kamu mengejar tenggat tepat waktu dan kabar perawatan tiba sepresisi jam. Pasanganmu berkata, 'Ini terasa bisa dikelola.' Kamu hampir memercayainya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 10,
+                "career_momentum": 10,
+                "time_pressure": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Satu telepon terlewat meretakkan ketenangan",
+              "text": "Ibumu terjatuh dan pihak agen menelepon saat kamu presentasi. Kamu melewatkannya. Pesan suaranya tenang, tapi wajah pasanganmu tidak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": 12,
+                "career_momentum": -5,
+                "partner_alignment": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tambahkan satu kunjungan ekstra dan pendamping pribadi",
+          "tradeoff": "Lebih tenang di pikiran, tapi anggaran makin mengetat.",
+          "deltas": {
+            "care_access": 10,
+            "financial_buffer": -10,
+            "time_pressure": -5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Tangan tambahan meredakan cemas",
+              "text": "Pendamping itu mengirim foto ibumu di taman. Pasanganmu menghela napas. 'Ini sepadan,' katanya. Biayanya memang perih, tapi kelegaannya nyata.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "care_access": 12,
+                "financial_buffer": -8,
+                "partner_alignment": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 55
+                    }
+                  },
+                  "add": 8
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Anggaran berdecit",
+              "text": "Kamu memeriksa rekening dua kali. Pasanganmu menyadarinya. 'Kita tidak bisa terus menambah,' katanya. Perawatan ekstra memang membantu, tapi obrolan soal uang kembali datang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -12,
+                "partner_alignment": -8,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Gunakan stabilitas ini untuk menegosiasikan minggu kerja jarak jauh",
+          "tradeoff": "Lebih banyak waktu di dekat keluarga, tapi visibilitas karier bisa merosot.",
+          "deltas": {
+            "career_momentum": -5,
+            "care_access": 8,
+            "time_pressure": -8
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Atasanmu mengiyakan",
+              "text": "'Asal pekerjaan tetap beres,' ujarnya. Kamu memesan tiket untuk dua minggu sebulan di kampung. Pasanganmu tersenyum. Jarak menyusut, sedikit demi sedikit.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": -3,
+                "care_access": 10,
+                "time_pressure": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Permintaan ditolak",
+              "text": "'Kami butuh kamu di kantor,' kata atasanmu. Stabilitas yang kamu bangun kini terasa seperti sangkar. Wajah pasanganmu murung saat kamu menceritakannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -8,
+                "partner_alignment": -8,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "career_momentum": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Retakan dalam Rencana",
+      "narrative": "Pasanganmu mulai tidur di kamar tamu. Tagihan perawatan lunas semua, tapi keheningan di meja makan punya harganya sendiri. 'Kamu ada di sini,' katanya, 'tapi kamu tidak benar-benar hadir.' Lembar kerja tak pernah menghitung pos pengeluaran ini.",
+      "prompt": "Rencananya berhasil di atas kertas, tapi hubungan kalian meregang. Bagaimana kamu merespons?",
+      "scene": {
+        "caption": "Dua piring di meja, satu tak tersentuh. Pintu kamar tamu tertutup rapat."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Angka-angkanya kejam tapi gajimu tetap utuh. Pasanganmu mengangguk ikut, lega kamu tidak pergi, dan kamu bertanya-tanya apakah lega itu sama dengan setuju.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanyakan apa yang dia butuhkan, dan dengarkan tanpa membela diri",
+          "tradeoff": "Kamu mungkin mendengar kebenaran pahit, tapi keretakan bisa pulih.",
+          "deltas": {
+            "partner_alignment": 10,
+            "time_pressure": 5,
+            "career_momentum": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia mengatakan yang sebenarnya",
+              "text": "'Aku butuh kamu jadi pasangan, bukan manajer proyek.' Kamu mengangguk. Kata-kata itu perih, tapi membuka pintu. Kamu menjadwalkan akhir pekan pergi berdua saja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 12,
+                "time_pressure": 3,
+                "career_momentum": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia tak sanggup merangkainya",
+              "text": "'Aku tidak tahu aku butuh apa,' katanya kelelahan. Percakapan berputar di tempat. Kalian pergi tidur masing-masing, dengan jarak yang tetap utuh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -5,
+                "time_pressure": 8,
+                "career_momentum": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Usulkan konseling pasangan",
+          "tradeoff": "Bantuan profesional memakan biaya dan waktu, tapi bisa membangun ulang kepercayaan.",
+          "deltas": {
+            "financial_buffer": -8,
+            "partner_alignment": 8,
+            "time_pressure": 8
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Konselornya mengerti",
+              "text": "Di sesi ketiga, pasanganmu menangis. 'Aku merasa seperti sekadar pos anggaran.' Kamu menggenggam tangannya. Konselor mengangguk. Ini sebuah awal.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "financial_buffer": -5,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 8
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia menolak",
+              "text": "'Aku tidak mau membayar orang untuk mendengarkan kita.' Usulan itu mendarat sebagai kegagalan lain. Pintu kamar tamu tetap tertutup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "financial_buffer": -3,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Perkuat rencananya dan berharap waktu yang memperbaiki",
+          "tradeoff": "Kamu menghindari kerja emosional, tapi keretakan bisa mengeras.",
+          "deltas": {
+            "financial_buffer": 5,
+            "partner_alignment": -10,
+            "career_momentum": 5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Keheningan menjadi biasa",
+              "text": "Berminggu-minggu berlalu. Perawatan berjalan sempurna, pernikahan berjalan sunyi. Kamu meyakinkan diri beginilah wajah kedewasaan. Pasanganmu berhenti menanyakan harimu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 5,
+                "partner_alignment": -12,
+                "career_momentum": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia mengemasi koper",
+              "text": "'Aku butuh ruang,' katanya. Koper itu kecil. Kamu melihatnya pergi, sementara lembar kerja masih terbuka di layar. Angka-angkanya tak berkedip.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -12,
+                "financial_buffer": 0,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 35
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Harga dari Bertahan",
+      "narrative": "Perawatannya sangat baik. Kesehatan ibumu stabil. Tapi pasanganmu mulai membicarakan kepindahan seorang teman ke kota lebih kecil, hidup yang lebih pelan. 'Kita bisa melakukannya,' katanya. Kamu merasakan tanah di bawah kakimu bergeser.",
+      "prompt": "Pasanganmu memberi sinyal ingin meninggalkan pusat karier. Apakah kamu menjajakinya atau langsung mematahkannya?",
+      "scene": {
+        "caption": "Meja kafe di dekat jendela, hujan menggaris kaca, dua cangkir yang sudah dingin."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Angka-angkanya kejam tapi gajimu tetap utuh. Pasanganmu mengangguk ikut, lega kamu tidak pergi, dan kamu bertanya-tanya apakah lega itu sama dengan setuju.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jelajahi seperti apa wujud nyata hidup yang lebih pelan",
+          "tradeoff": "Kamu membuka pintu yang mungkin tak bisa kamu tutup lagi.",
+          "deltas": {
+            "partner_alignment": 10,
+            "career_momentum": -10,
+            "financial_buffer": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Percakapan nyata dimulai",
+              "text": "Kamu mencoretkan angka di atas serbet. Mata pasanganmu berbinar. Belum ada yang diputuskan, tapi untuk pertama kalinya dalam berbulan-bulan, kalian merencanakan masa depan bersama, bukan sekadar jadwal perawatan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 12,
+                "career_momentum": -8,
+                "financial_buffer": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Angka membunuh mimpi itu",
+              "text": "Kamu menghitungnya dan selisih gajinya terlalu lebar. 'Jadi kita terjebak,' kata pasanganmu. Suara hujan mengisi keheningan. Kalian berdua menatap kopi yang mendingin.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -8,
+                "career_momentum": 0,
+                "financial_buffer": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tegaskan kembali rencana saat ini dan minta kesabarannya",
+          "tradeoff": "Kamu membeli waktu, tapi kesabarannya mungkin sudah menipis.",
+          "deltas": {
+            "career_momentum": 8,
+            "partner_alignment": -5,
+            "time_pressure": 8
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia setuju menunggu, untuk saat ini",
+              "text": "'Enam bulan lagi,' katanya. Kamu mengangguk. Tenggat itu menggantung di atas kepalamu. Kalian berdua tahu itu penangguhan eksekusi, bukan solusi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 5,
+                "partner_alignment": -3,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 60
+                    }
+                  },
+                  "add": 8
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia sudah pernah mendengar ini",
+              "text": "'Kamu selalu bilang begitu.' Dia berdiri. Percakapan berakhir. Kamu ditinggal bersama tagihan dan kopi dingin, rencana tetap utuh tapi kemitraan mulai terurai.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -12,
+                "career_momentum": 3,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan uji coba pindah dalam dua tahun",
+          "tradeoff": "Kompromi yang tak memuaskan salah satu pihak pun secara penuh.",
+          "deltas": {
+            "partner_alignment": 5,
+            "career_momentum": -5,
+            "financial_buffer": -3
+          },
+          "zone": "cafe_table",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia menerima linimasanya",
+              "text": "'Dua tahun,' ulangnya. Itu bukan jawaban iya, tapi bukan pula tidak. Kalian meninggalkan kafe dengan membawa peta, meski tujuannya masih buram.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 8,
+                "career_momentum": -3,
+                "financial_buffer": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia menyebutnya taktik mengulur waktu",
+              "text": "'Dua tahun itu cuma mengulang hal yang sama.' Dia berjalan keluar. Kamu duduk sendirian, kaki langit kelabu di balik hujan. Rencananya bertahan, tapi masa depan terasa hampa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "career_momentum": 0,
+                "time_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 40
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Setahun di Timbangan",
+      "narrative": "Setahun perawatan, tagihan, dan kompromi sunyi. Ibumu stabil. Kariermu bertahan. Namun pasanganmu duduk di seberangmu dengan koper di dekat pintu. 'Aku perlu tahu,' katanya. 'Apakah ini hidup kita sekarang?'",
+      "prompt": "Setahun ini telah menuntut lebih dari sekadar uang. Apa yang kamu pilih?",
+      "scene": {
+        "caption": "Ruang tamu saat fajar, sebuah koper di dekat pintu, kalender perawatan masih menyala di dinding."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "why": {
+        "text": "Angka-angkanya kejam tapi gajimu tetap utuh. Pasanganmu mengangguk ikut, lega kamu tidak pergi, dan kamu bertanya-tanya apakah lega itu sama dengan setuju.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta dia bertahan dan bangun ulang bersama",
+          "tradeoff": "Kamu mempertaruhkan satu tahun ketegangan lagi, tapi kamu memilih hubungan.",
+          "deltas": {
+            "partner_alignment": 10,
+            "career_momentum": -5,
+            "financial_buffer": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia menurunkan kopernya",
+              "text": "'Satu tahun lagi,' katanya. 'Tapi kita lakukan dengan cara berbeda.' Kamu mengangguk dengan mata berkaca-kaca. Rencana berubah. Kemitraan bertahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 12,
+                "career_momentum": -3,
+                "financial_buffer": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 60
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia tetap butuh ruang",
+              "text": "'Aku tidak bisa,' katanya. Pintu menutup pelan. Kamu berdiri dalam senyap, kalender perawatan masih menyala. Kamu mempertahankan rencananya, tapi kehilangan orangnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -12,
+                "career_momentum": 0,
+                "financial_buffer": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 40
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan dia pergi dan teguhkan kembali komitmen pada rencana perawatan",
+          "tradeoff": "Kamu memilih orang tua dan karier, dan menerima kesepiannya.",
+          "deltas": {
+            "career_momentum": 10,
+            "financial_buffer": 5,
+            "partner_alignment": -12
+          },
+          "zone": "airport_gate",
+          "action": "headwind",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pekerjaan menjadi jangkarmu",
+              "text": "Kamu menenggelamkan diri dalam pekerjaan dan jadwal perawatan. Angka-angkanya tetap hijau. Apartemen tetap sunyi. Kamu meyakinkan diri itu sudah cukup.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 12,
+                "financial_buffer": 8,
+                "partner_alignment": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 65
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keheningan tak tertahankan",
+              "text": "Sebulan kemudian, kamu duduk sendirian di apartemen. Perawatannya sempurna. Kariermu utuh. Namun keheningan itu menjadi beban yang tak pernah kamu anggarkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": 5,
+                "financial_buffer": 3,
+                "partner_alignment": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan penyeimbangan radikal: pindah lebih dekat, pertahankan kerja jarak jauh",
+          "tradeoff": "Kamu bertaruh pada cara hidup baru, mempertaruhkan stabilitas demi kedekatan.",
+          "deltas": {
+            "partner_alignment": 12,
+            "career_momentum": -10,
+            "financial_buffer": -10
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia mengiyakan pertaruhan itu",
+              "text": "'Mari kita coba,' bisiknya. Kalian berdua menatap cakrawala. Rencana lama sirna, digantikan sesuatu yang lebih berantakan namun lebih hidup. Kamu merasakan pijakan bergeser, dan itu tak apa-apa.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 12,
+                "career_momentum": -8,
+                "financial_buffer": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 60
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia tak bisa memercayai perubahan itu",
+              "text": "'Sudah terlambat,' katanya. Roda koper berderit di lantai. Kamu melihatnya pergi, cakrawala terang namun kosong. Penyeimbangan itu tak pernah terjadi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -12,
+                "career_momentum": -5,
+                "financial_buffer": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Pengakuan di Kalender",
+      "narrative": "Kamu menempelkan jadwal tinggal sebagian tahun di kulkas. Pasanganmu membacanya dua kali, lalu bertanya, 'Jadi saat mereka di sini, aku masih boleh merasa capek tidak?' Kunjungan pertama tinggal tiga minggu lagi.",
+      "prompt": "Bagaimana kamu menangani masa tinggal pertama?",
+      "scene": {
+        "caption": "Kalender kulkas dengan tiga bulan yang dilingkari."
+      },
+      "zone": "home_desk",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kalender adalah sebuah janji, tapi aturan rumahnya masih kosong.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Adakan rapat rumah sebelum mereka tiba",
+          "tradeoff": "Kamu menyebut aturan canggung dengan lantang, berisiko melukai perasaan tapi membeli kejelasan.",
+          "deltas": {
+            "partner_alignment": 8,
+            "time_pressure": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Aturan yang Bertahan",
+              "text": "Pasanganmu menghela napas lega. Kamu menuliskan tiga tugas rumah dan dua jalur darurat di atas serbet. Rasanya tak lagi seperti beban, melainkan seperti rencana.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "time_pressure": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Aturan yang Terpeleset",
+              "text": "Orang tuamu menertawakan aturan serbet itu. Pasanganmu langsung membisu. Makan malam pertama punya ketegangan tajam yang tak bisa kamu kikis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -8,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Jalani saja apa adanya dan berharap kehangatan menang",
+          "tradeoff": "Kamu menghindari konflik sekarang, tapi aturan tak terucap menumpuk seperti surat tak dibuka.",
+          "deltas": {
+            "time_pressure": 8,
+            "partner_alignment": -3
+          },
+          "zone": "night_apartment",
+          "action": "wait_luggage",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Malam Pertama yang Baik",
+              "text": "Orang tuamu menceritakan kisah yang membuat pasanganmu tertawa. Untuk satu malam, rumah terasa lebih luas, bukan lebih sempit.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 5,
+                "time_pressure": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Helahan Napas Kamar Tamu",
+              "text": "Orang tuamu menghela napas melihat ranjang kamar tamu. Pasanganmu mendengarnya. Keheningan saat sarapan terasa lebih berat daripada koper.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "time_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 35
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta orang tuamu memimpin rencana kegiatan",
+          "tradeoff": "Kamu memberi mereka kendali, tapi pasanganmu bertanya-tanya siapa sebenarnya tuan rumah di sini.",
+          "deltas": {
+            "care_access": 6,
+            "partner_alignment": -4
+          },
+          "zone": "transit_bridge",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Mereka Mengejutkanmu",
+              "text": "Orang tuamu menyusun jadwal sederhana dan menanyakan apa yang pasanganmu butuhkan. Sikap itu tepat sasaran. Kalender kulkas mendapat kolom kedua.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 7,
+                "care_access": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "care_access": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Rencana Melampaui Batas",
+              "text": "Orang tuamu mengisi setiap hari dengan aktivitas padat. Rahang pasanganmu mengeras. Kamu sadar kamu sudah mengalihdayakan ketenangan rumah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -9,
+                "time_pressure": 9
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ],
+      "variants": [
+        {
+          "id": "v_open",
+          "if": {
+            "profile": {
+              "partner_stance": "open"
+            }
+          },
+          "title": "Eksperimen Bersama di Kulkas",
+          "narrative": "Karena pasanganmu terbuka mencoba rotasi hibrida, sketsa kalender itu terasa penuh harap alih-alih dipaksakan. Meski begitu, belum ada yang pernah menguji bagaimana empat orang dewasa berbagi satu dapur."
+        },
+        {
+          "id": "v_dep",
+          "if": {
+            "flag": "p_has_dependents"
+          },
+          "title": "Himpitan Generasi Sandwich",
+          "narrative": "Dengan tanggungan yang sudah mengandalkan rumah tanggamu, menambah rotasi perawatan lansia meregangkan ruang kamar maupun jam malam. Setiap detail di kalender kulkas membawa bobot nyata."
+        }
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Ritme Bertahan",
+      "narrative": "Memasuki bulan ketiga, rumah punya ritme. Orang tuamu memasak tiap Selasa. Pasanganmu rutin jalan pagi bersama mereka tiap Minggu. Lalu jadwal janji dokter spesialis jatuh tepat di minggu kerjamu yang paling padat.",
+      "prompt": "Ritmenya bagus, tapi jadwalnya hampir retak.",
+      "scene": {
+        "caption": "Meja dapur dengan dua kalender dan kotak pengatur obat."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kamu sudah membangun sesuatu yang rapuh tapi nyata. Kini ia butuh tulang punggung.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta pasanganmu menggantikan mengantar janji dokter itu",
+          "tradeoff": "Kamu bersandar padanya, berisiko memicu kekesalan tapi membuktikan tim kalian nyata.",
+          "deltas": {
+            "partner_alignment": 6,
+            "career_momentum": -5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia Hadir",
+              "text": "Pasanganmu mengambil cuti setengah hari dan mengirimimu foto orang tuamu tersenyum di ruang tunggu. Kamu berutang budi padanya, dan kalian berdua tahu itu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 12,
+                "career_momentum": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia Menolak Balik",
+              "text": "Pasanganmu berkata, 'Aku juga punya pekerjaan.' Dia tetap pergi, tapi keheningan di dalam mobil setelahnya adalah tagihan yang harus kamu bayar nanti.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -8,
+                "time_pressure": 7
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Sewa sopir dan pendamping rumah untuk minggu itu",
+          "tradeoff": "Uang membeli ketenangan, tapi bantalan finansialmu terkena dampaknya.",
+          "deltas": {
+            "financial_buffer": -10,
+            "care_access": 10
+          },
+          "zone": "transit_bridge",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Berjalan Mulus",
+              "text": "Pendampingnya baik hati. Orang tuamu menyukainya. Pasanganmu bisa rileks. Kamu tidur nyenyak semalaman untuk pertama kalinya dalam berminggu-minggu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "care_access": 12,
+                "time_pressure": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Biayanya Terasa Berat",
+              "text": "Tagihannya datang. Pasanganmu melihat angkanya dan terdiam. Kalian berdua mulai menghitung apa saja yang tak sanggup lagi kalian beli.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -12,
+                "partner_alignment": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 40
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Jadwalkan ulang janji dokter agar sesuai dengan pekerjaanmu",
+          "tradeoff": "Kamu melindungi kariermu, tapi kesehatan orang tuamu harus menunggu.",
+          "deltas": {
+            "career_momentum": 8,
+            "care_access": -6
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Berhasil Diatur",
+              "text": "Dokter spesialis punya slot kosong dua minggu kemudian. Orang tuamu bilang tidak apa-apa. Kamu memercayainya, setidaknya sebagian besar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 6,
+                "care_access": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kepanikan Kembali",
+              "text": "Orang tuamu mengalami pusing hebat malam sebelum jadwal baru. Pasanganmu menatapmu seolah kamu telah salah memilih.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "care_access": -10,
+                "partner_alignment": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Retakan di Dinding",
+      "narrative": "Masa tinggal pertama berakhir dengan pintu terbanting. Pasanganmu bilang rumah ini tak lagi terasa seperti miliknya. Orang tuamu menelepon menanyakan kapan mereka bisa datang lagi. Kamu terjepit di tengah.",
+      "prompt": "Rencana sebagian tahun mulai goyah. Apa yang kamu lakukan?",
+      "scene": {
+        "caption": "Dinding yang retak di dekat pintu kamar tamu."
+      },
+      "zone": "night_apartment",
+      "action": "look_horizon",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Gesekannya nyata. Kamu tak bisa berpura-pura masalah itu hilang.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta maaf dan bangun ulang aturannya dari nol",
+          "tradeoff": "Kamu mengakui kekacauannya, tapi berarti mengakui rencana awal memang setengah matang.",
+          "deltas": {
+            "partner_alignment": 10,
+            "time_pressure": -6
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kesepakatan Baru",
+              "text": "Kali ini kamu dan pasanganmu menulis kontrak yang sesungguhnya. Orang tuamu menandatanganinya sambil bercanda. Retakan di dinding pun didempul ulang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 12,
+                "time_pressure": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Terlalu Sedikit, Terlalu Terlambat",
+              "text": "Pasanganmu mendengarkan tapi hatinya tak melunak. Dia bilang butuh ruang. Kamu sadar retakan itu mungkin sudah mengenai struktur utama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -6,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 40
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta orang tuamu tinggal di kampung lebih lama",
+          "tradeoff": "Kamu melindungi hubunganmu, tapi orang tuamu merasa disingkirkan.",
+          "deltas": {
+            "partner_alignment": 6,
+            "care_access": -8
+          },
+          "zone": "transit_bridge",
+          "action": "wait_luggage",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Ruang Bernapas",
+              "text": "Pasanganmu tampak rileks. Suara orang tuamu di telepon terdengar mengecil. Kamu meyakinkan diri ini hanya sementara.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 8,
+                "care_access": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Sikap Dingin",
+              "text": "Orang tuamu berkata, 'Bapak dan Ibu mengerti.' Mereka tak menelepon selama dua minggu. Pasanganmu bertanya ada apa, dan kamu tak bisa menjelaskannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "care_access": -12,
+                "partner_alignment": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Bertahan keras dan bawa mereka kembali lebih cepat",
+          "tradeoff": "Kamu menunjukkan bakti pada orang tuamu, tapi pasanganmu merasa dilindas.",
+          "deltas": {
+            "care_access": 8,
+            "partner_alignment": -10
+          },
+          "zone": "airport_gate",
+          "action": "headwind",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia Bertahan",
+              "text": "Orang tuamu tiba membawa belanjaan dan senyum. Pasanganmu tetap bersikap sopan. Seisi rumah menahan napas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "care_access": 10,
+                "partner_alignment": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "care_access": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Titik Pecah",
+              "text": "Pasanganmu mengemasi tas. 'Aku tidak sanggup lagi,' katanya. Kamu menatap pintu menutup lalu mendengar orang tuamu bertanya apa yang barusan terjadi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -12,
+                "care_access": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 35
+                    }
+                  },
+                  "add": 20
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Rotasi Kedua",
+      "narrative": "Masa tinggal kedua berjalan lebih mulus. Orang tuamu sudah punya kedai kopi favorit. Pasanganmu punya kata sandi khusus jika butuh waktu jeda. Lalu orang tuamu meminta izin tinggal satu bulan lebih lama.",
+      "prompt": "Orang tuamu ingin waktu lebih lama. Pasanganmu sedang mengawasi reaksimu.",
+      "scene": {
+        "caption": "Teras kedai kopi dengan tiga cangkir di atas meja."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Sistemnya bekerja, tapi fleksibilitas adalah ujian yang sesungguhnya.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Setuju tapi negosiasikan ulang pembagian tugas rumah",
+          "tradeoff": "Kamu meraih niat baik dari orang tuamu, tapi pasanganmu perlu melihatmu menjaga keseimbangan.",
+          "deltas": {
+            "care_access": 6,
+            "partner_alignment": 4
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Perpanjangan yang Adil",
+              "text": "Orang tuamu mengambil porsi memasak lebih banyak. Pasanganmu tersenyum pada kesepakatan baru ini. Sebulan tambahan terasa seperti hadiah, bukan beban.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "care_access": 8,
+                "partner_alignment": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Beban Tugas Merembet",
+              "text": "Orang tuamu melupakan kesepakatan baru di minggu kedua. Pasanganmu mulai mencatat skor. Kamu kembali harus menjadi wasit.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -8,
+                "time_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Katakan tidak dan patuhi kalender",
+          "tradeoff": "Kamu melindungi rencana, tapi orang tuamu mendengarnya sebagai penolakan.",
+          "deltas": {
+            "partner_alignment": 8,
+            "care_access": -10
+          },
+          "zone": "transit_bridge",
+          "action": "wait_luggage",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kalender Tetap Utuh",
+              "text": "Pasanganmu berterima kasih. Orang tuamu bilang mereka mengerti. Sebulan tambahan itu diganti dengan panggilan telepon rutin saja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "care_access": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Luka Sunyi",
+              "text": "Orang tuamu berhenti meminta apa-apa lagi. Keheningan di telepon terasa sopan namun jauh. Pasanganmu sadar kamu sedang memperhatikannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "care_access": -12,
+                "partner_alignment": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pasanganmu yang memutuskan",
+          "tradeoff": "Kamu menyerahkan kendali padanya, tapi dia bisa membenci beban keputusan itu.",
+          "deltas": {
+            "partner_alignment": -4,
+            "time_pressure": 6
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia Maju Memutuskan",
+              "text": "Pasanganmu berkata iya dengan syarat. Dia merasa dipercaya. Kamu merasa lega. Sebulan tambahan mendapat masa uji coba.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 6,
+                "care_access": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia Kesal Dilempari Bola Panas",
+              "text": "Pasanganmu berkata, 'Kamu yang menginginkan ini.' Keputusan itu jatuh kembali ke pangkuanmu, terasa lebih berat dari sebelumnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -10,
+                "time_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Bulan 12",
+      "title": "Kilas Balik Setahun",
+      "narrative": "Setahun penuh tinggal sebagian tahun. Kasur di kamar tamu sudah punya lekukan permanen. Pasanganmu bertanya, 'Apakah kita terus begini?' Kesehatan orang tuamu stabil, tapi kalender itu berubah menjadi tali kekang.",
+      "prompt": "Kamu harus menentukan seperti apa rupa tahun depan.",
+      "scene": {
+        "caption": "Kalender kulkas dengan dua belas bulan yang dicoret silang."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kamu sudah bertahan melewati satu tahun. Kini kamu butuh sebuah putusan.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berkomitmen untuk setahun lagi, dengan perjanjian tertulis",
+          "tradeoff": "Kamu membangun di atas apa yang berhasil, tapi mengunci diri kalian sendiri.",
+          "deltas": {
+            "partner_alignment": 8,
+            "care_access": 6,
+            "time_pressure": -4
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kemitraan Sejati",
+              "text": "Kalian menandatangani perjanjian satu halaman bersama pasanganmu dan orang tuamu. Terasa dewasa dan penuh hormat. Kalender kulkas mendapat lembaran tahun baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 10,
+                "care_access": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tinta yang Luntur",
+              "text": "Perjanjian itu hanya bertahan tiga bulan. Pola lama kembali. Kamu bertanya-tanya apakah kertas sanggup menahan hal yang tak sanggup ditahan hati.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "partner_alignment": -6,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_alignment": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Kurangi menjadi dua kunjungan setahun saja",
+          "tradeoff": "Kamu merebut kembali rumahmu, tapi orang tuamu lebih jarang bertemu denganmu.",
+          "deltas": {
+            "partner_alignment": 10,
+            "care_access": -8
+          },
+          "zone": "transit_bridge",
+          "action": "wait_luggage",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kualitas di Atas Kuantitas",
+              "text": "Kunjungan berubah menjadi masa liburan. Pasanganmu rileks. Orang tuamu merencanakan aktivitas berminggu-minggu sebelumnya. Waktu bersama kembali terasa berharga.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "partner_alignment": 12,
+                "care_access": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Jarak Makin Lebar",
+              "text": "Telepon orang tuamu makin singkat. Pasanganmu tampak lebih bahagia. Kamu merasakan ngilu sebuah pintu yang perlahan menutup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "care_access": -12,
+                "partner_alignment": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pindah ke rumah lebih besar yang punya paviliun mertua",
+          "tradeoff": "Kamu menyelesaikan masalah ruang, tapi bantalan finansialmu terpukul.",
+          "deltas": {
+            "financial_buffer": -12,
+            "care_access": 10,
+            "partner_alignment": 4
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Ruang untuk Bernapas",
+              "text": "Tempat baru punya pintu masuk terpisah. Orang tuamu tetap punya martabat. Pasanganmu tetap punya privasi. Cicilan rumahnya menakutkan tapi masih terkelola.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "care_access": 12,
+                "partner_alignment": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Lubang Penguras Uang",
+              "text": "Renovasi membengkak melampaui anggaran. Pasanganmu stres soal tagihan. Orang tuamu merasa jadi beban. Rumah memang lebih besar, tapi udaranya terasa sesak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -12,
+                "partner_alignment": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_buffer": 40
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    "ap_sh_hosp": {
+      "id": "ap_sh_hosp",
+      "chapter": "Kejadian Dunia · Telepon Klinik",
+      "title": "Klinik Kontrol Orang Tua Mengubah Jadwal",
+      "narrative": "Klinik spesialis menelepon untuk memindahkan jadwal pemeriksaan diagnostik bulan depan tepat ke minggu tenggat kerja terbesarmu.",
+      "prompt": "Bagaimana kamu mengoordinasikan benturan jadwal ini?",
+      "scene": {
+        "caption": "Meja dapur hangat dengan kalender dinding yang ditandai dengan dua warna tinta."
+      },
+      "why": {
+        "text": "Krisis perawatan bertabrakan dengan puncak beban kerja ketika jadwal tidak punya ruang longgar sama sekali.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "mechanic": [
+        "time_pressure",
+        "risk_management"
+      ],
+      "shock": true,
+      "stress": true,
+      "zone": "transit_bridge",
+      "action": "look_horizon",
+      "mood": "storm",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pesan layanan pendamping profesional dan beri tahu pasanganmu secara terbuka",
+          "tradeoff": "Melindungi tenggat kerja sambil menggunakan bantalan dana secara bersih.",
+          "deltas": {
+            "financial_buffer": -5,
+            "care_access": 5,
+            "partner_alignment": 4
+          },
+          "outcomes": [
+            {
+              "id": "c1_1",
+              "title": "Kunjungan spesialis berjalan lancar",
+              "text": "Koordinasi terbuka mencegah saling menyalahkan dalam diam antara rumah dan kantor.",
+              "baseWeight": 65,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c1_2",
+              "title": "Kunjungan spesialis berjalan lancar.",
+              "text": "Koordinasi terbuka mencegah saling menyalahkan dalam diam antara rumah dan kantor.",
+              "baseWeight": 35,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        },
+        {
+          "id": "c2",
+          "label": "Jadwal ulang tugas kantor dan antar sendiri orang tuamu",
+          "tradeoff": "Menunjukkan bakti dan kehadiran penuh, memperlambat momentum karier.",
+          "deltas": {
+            "career_momentum": -6,
+            "care_access": 6,
+            "time_pressure": -4
+          },
+          "outcomes": [
+            {
+              "id": "c2_1",
+              "title": "Orang tuamu merasa sangat didukung",
+              "text": "Catatan dokter tetap jelas di tanganmu sendiri, meski pekerjaan kantor menumpuk.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c2_2",
+              "title": "Orang tuamu merasa sangat didukung.",
+              "text": "Catatan dokter tetap jelas di tanganmu sendiri, meski pekerjaan kantor menumpuk.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        }
+      ]
+    },
+    "a3b": {
+      "id": "a3b",
+      "chapter": "Bulan 8",
+      "title": "Membangun Ulang di Tengah Kelelahan",
+      "narrative": "Empat bulan setelah pertengkaran di dapur soal pindah lebih dekat, kamu dan pasanganmu masih tidur di bawah atap yang sama, tapi permintaan maaf itu baru berjalan separuh jalan. Perjalanan tol dua kali seminggu ke rumah orang tuamu terus menumpuk sementara pekerjaan lokalmu tetap datar.",
+      "prompt": "Bisakah pernikahanmu pulih di dalam rutinitas tempat kamu pindah sekarang?",
+      "scene": {
+        "caption": "Kunci mobil di samping catatan konseling di meja, dua struk tol masih tertempel di dasbor."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "overcast",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Pindah lebih dekat menyelesaikan akses fisik, tapi meninggalkan utang emosional dalam pernikahan jika kedua pasangan merasa terjebak di kota baru ini.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jadwalkan satu akhir pekan terlindungi tiap bulan dengan menyewa perawatan pengganti",
+          "tradeoff": "Mengeluarkan biaya ekstra tiap bulan, tapi memberi pernikahanmu ruang bernapas jauh dari urusan perawatan.",
+          "deltas": {
+            "financial_buffer": -5,
+            "care_access": 6,
+            "partner_alignment": 10,
+            "career_momentum": 0,
+            "time_pressure": -4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ruang Bernapas",
+              "text": "Satu akhir pekan tanpa gangguan mengingatkan kalian alasan dulu membangun hidup bersama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": -5,
+                "care_access": 6,
+                "partner_alignment": 10,
+                "career_momentum": 0,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Rasa Bersalah Merawat",
+              "text": "Kamu mengecek ponsel setiap jam selama akhir pekan libur itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": -4,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta saudaramu bergantian menyetir tiap Selasa kedua",
+          "tradeoff": "Menguji keadilan di keluarga besar sekaligus berisiko memicu perdebatan dengan kerabat.",
+          "deltas": {
+            "financial_buffer": 2,
+            "care_access": 4,
+            "partner_alignment": 6,
+            "career_momentum": 4,
+            "time_pressure": -4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Beban Terbagi",
+              "text": "Saudaramu turun tangan di minggu bergantian, meringankan perjalananmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 2,
+                "care_access": 4,
+                "partner_alignment": 6,
+                "career_momentum": 4,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penolakan Saudara",
+              "text": "Saudaramu beralasan sibuk mengurus anak-anaknya dan menolak, meninggalkan jalan tol itu tetap untukmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": -4,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mulai melamar pekerjaan jarak jauh agar kepindahan ini berhenti merusak kariermu",
+          "tradeoff": "Menambah stres persiapan malam hari sekarang, tapi menyelamatkan daya penghasilan jangka panjang.",
+          "deltas": {
+            "financial_buffer": 4,
+            "care_access": 0,
+            "partner_alignment": 4,
+            "career_momentum": 10,
+            "time_pressure": 4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Peluang Kerja Jarak Jauh",
+              "text": "Sebuah peran jarak jauh tingkat regional memulihkan rasa percaya dirimu akan masa depan di sini.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 4,
+                "care_access": 0,
+                "partner_alignment": 4,
+                "career_momentum": 10,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kelelahan Malam Hari",
+              "text": "Menambah persiapan kerja di atas perjalanan perawatan membuatmu terkuras habis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": -4,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "family_bridge"
+        }
+      ],
+      "tags": [
+        "family",
+        "aging_parents"
+      ]
+    },
+    "b3b": {
+      "id": "b3b",
+      "chapter": "Bulan 8",
+      "title": "Membayar Tanpa Hadir",
+      "narrative": "Setelah berminggu-minggu keheningan di sekitar kamar tamu memaksa kejujuran keras tanpa menghapus jarak, kondisi ibumu stabil di bawah perawatan berbayar, tapi pasanganmu melontarkan gagasan tak terduga: pindah bersama ke kota menengah yang lebih tenang.",
+      "prompt": "Anggaran perawatan bertahan, sementara pernikahan menginginkan ritme berbeda. Bagaimana kamu menjawab?",
+      "scene": {
+        "caption": "Faktur agen perawat yang sudah lunas di meja, sementara peta kota lebih kecil terbuka di ponsel pasanganmu."
+      },
+      "zone": "hearth",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Membiayai perawatan dari jauh menjaga kesinambungan karier, tapi sering mengungkap betapa hampanya hidup yang serba transaksional.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Hitung biaya kedua kota dengan jujur bersama-sama alih-alih langsung menepis gagasannya",
+          "tradeoff": "Berisiko mengguncang rencana kariermu, tapi menunjukkan kepada pasanganmu bahwa keinginannya diperhitungkan.",
+          "deltas": {
+            "financial_buffer": 2,
+            "care_access": 4,
+            "partner_alignment": 10,
+            "career_momentum": -2,
+            "time_pressure": -2
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Sketsa Bersama",
+              "text": "Menelaah angka nyata bersama-sama mengubah kebisuan kembali menjadi kemitraan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 2,
+                "care_access": 4,
+                "partner_alignment": 10,
+                "career_momentum": -2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Angka yang Menggigit",
+              "text": "Penurunan gaji di kota yang lebih kecil membuat kalian berdua gentar di atas kertas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": 2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta satu tahun lagi di kota pusat karier agar tabunganmu mengunci dana perawatan",
+          "tradeoff": "Melindungi arus kas dan momentum karier, sembari menguji kesabaran pasanganmu.",
+          "deltas": {
+            "financial_buffer": 8,
+            "care_access": 4,
+            "partner_alignment": -2,
+            "career_momentum": 6,
+            "time_pressure": 2
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kesabaran Tenang",
+              "text": "Dia menyetujui tenggat ketat 12 bulan di kalender.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 8,
+                "care_access": 4,
+                "partner_alignment": -2,
+                "career_momentum": 6,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Menjauh dalam Diam",
+              "text": "Dia mengangguk sopan, dan kamu merasakan tembok kamar tamu kembali berdiri.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": 2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Kurangi jam kerja sedikit dan terbang pulang tiap bulan agar kehadiranmu bukan sekadar uang",
+          "tradeoff": "Mengurangi penghasilan tambahan sekarang, tapi membangun ulang kehangatan di kedua sisi.",
+          "deltas": {
+            "financial_buffer": -4,
+            "care_access": 8,
+            "partner_alignment": 6,
+            "career_momentum": -2,
+            "time_pressure": 0
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kehadiran Lebih Hangat",
+              "text": "Kunjungan bulanan meredakan rasa bersalahmu dan membawamu kembali ke meja makan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 8,
+                "partner_alignment": 6,
+                "career_momentum": -2,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kelelahan Ganda",
+              "text": "Penerbangan larut malam membuatmu terkuras baik di kantor maupun di rumah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": 2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "family_bridge"
+        }
+      ],
+      "tags": [
+        "family",
+        "aging_parents"
+      ]
+    },
+    "c3b": {
+      "id": "c3b",
+      "chapter": "Bulan 8",
+      "title": "Menegosiasikan Ulang Atap Rumah",
+      "narrative": "Setelah dampak dari masa tinggal pertama, berminggu-minggu menjaga jarak mendinginkan amarah paling tajam tanpa menyembuhkan keretakan. Kini rotasi berikutnya menjelang, dan orang tuamu menguji apakah pintu terbuka untuk satu bulan tambahan.",
+      "prompt": "Setelah satu ledakan konflik pernah terjadi di bawah atap ini, bagaimana kamu menjawab permintaan satu bulan ekstra itu?",
+      "scene": {
+        "caption": "Kalender di kulkas penuh bekas penghapus pensil, sebuah koper masih setengah terbuka."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "overcast",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Tinggal sebagian tahun hanya tetap layak dijalani ketika kedua belah pihak menghormati tanggal pulang setelah konflik.",
+        "evidence": [
+          "e1",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan tanggal pulang awal dan atur perawatan di kampung untuk bulan tambahan itu",
+          "tradeoff": "Mengecewakan orang tuamu sekarang, tapi membuktikan batasan rumah pasanganmu tetap berarti.",
+          "deltas": {
+            "financial_buffer": -4,
+            "care_access": 4,
+            "partner_alignment": 10,
+            "career_momentum": 2,
+            "time_pressure": -4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Batasan Terjaga",
+              "text": "Pasanganmu menghela napas lega dengan jelas saat tanggal di kalender tetap tegas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 4,
+                "partner_alignment": 10,
+                "career_momentum": 2,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Luka Hati Sunyi",
+              "text": "Orang tuamu berkemas dengan diam, terluka oleh betapa kakunya aturan itu terasa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -2,
+                "care_access": 0,
+                "partner_alignment": -6,
+                "career_momentum": 0,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Setujui dua minggu tambahan saja, dengan tugas rumah jelas dan malam yang terpisah",
+          "tradeoff": "Mengambil jalan tengah agar tak ada yang merasa diabaikan, berisiko melonggar perlahan.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 6,
+            "partner_alignment": 4,
+            "career_momentum": 0,
+            "time_pressure": 2
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kompromi Terukur",
+              "text": "Dua minggu tambahan berlalu mulus tanpa membuka kembali pertengkaran lama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 0,
+                "care_access": 6,
+                "partner_alignment": 4,
+                "career_momentum": 0,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rutinitas Merayap",
+              "text": "Memasuki minggu kedua, pasanganmu berhenti pulang makan malam tepat waktu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -2,
+                "care_access": 0,
+                "partner_alignment": -6,
+                "career_momentum": 0,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Biarkan pasanganmu dan orang tuamu menegosiasikan minggu tambahan sementara kamu bersikap netral",
+          "tradeoff": "Menghindari peran wasit, tapi berisiko mengulang kebisuan persis seperti yang memicu ledakan dulu.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 2,
+            "partner_alignment": -6,
+            "career_momentum": 0,
+            "time_pressure": 4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Gencatan Canggung",
+              "text": "Mereka sepakat di sepuluh hari, meski keduanya tampak terkuras.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 0,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": 0,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Ledakan Baru",
+              "text": "Percakapan mandek dalam hitungan menit, menarikmu langsung kembali ke tengah pusaran.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -2,
+                "care_access": 0,
+                "partner_alignment": -6,
+                "career_momentum": 0,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "family_bridge"
+        }
+      ],
+      "tags": [
+        "family",
+        "aging_parents"
+      ]
+    },
+    "a4b": {
+      "id": "a4b",
+      "chapter": "Bulan 12",
+      "title": "Setelah Pertengkaran di Dapur",
+      "narrative": "Setahun penuh sejak pindah dalam jarak dua jam dari orang tuamu, dan delapan bulan sejak pertengkaran yang hampir mematahkan pernikahanmu. Kamu menjaga orang tuamu tetap aman, tapi kamu dan pasanganmu sama-sama tahu betapa mahal kepindahan itu membebani rumah kalian sendiri.",
+      "prompt": "Sekarang setelah kamu tahu harga nyata tinggal dua jam jauhnya, apa yang berubah di tahun kedua?",
+      "scene": {
+        "caption": "Meja yang tenang dengan kunci mobil jalan tol di samping kalender pasanganmu, masih berbekas luka tapi tetap berbicara."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Merawat orang tua dalam jarak berkendara hanya bertahan jika kedua pasangan memulihkan ruang untuk hidup mereka sendiri.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan rumah di kota kecil, kunci layanan perawatan pengganti berbayar, dan bangun ulang karier dari jauh",
+          "tradeoff": "Berkomitmen bersih pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "financial_buffer": -2,
+            "care_access": 8,
+            "partner_alignment": 10,
+            "career_momentum": 6,
+            "time_pressure": -4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Penataan Ulang Berkelanjutan",
+              "text": "Bantuan perawatan bersama memberi udara bagi pernikahanmu lagi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": -2,
+                "care_access": 8,
+                "partner_alignment": 10,
+                "career_momentum": 6,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Anggaran Ketat",
+              "text": "Membayar layanan pengganti meregangkan uang tunai bulanan, tapi menyelamatkan kedamaian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": -2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pindah kembali ke pusat karier sambil mempertahankan satu kunjungan akhir pekan terjadwal tiap bulan",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "financial_buffer": 8,
+            "care_access": -4,
+            "partner_alignment": 8,
+            "career_momentum": 10,
+            "time_pressure": 0
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kembali ke Pusat Karier",
+              "text": "Pasanganmu bernapas lega lagi saat kedua karier kembali menemukan traksi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 8,
+                "care_access": -4,
+                "partner_alignment": 8,
+                "career_momentum": 10,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa Bersalah Merawat",
+              "text": "Menyetir keluar kota terasa makin berat setiap Minggu saat meninggalkan orang tuamu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": -2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Terima bahwa kamu dan pasanganmu menginginkan tumpuan hidup yang tak sejalan lalu berpisah dengan baik",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "financial_buffer": 0,
+            "care_access": 4,
+            "partner_alignment": -10,
+            "career_momentum": 0,
+            "time_pressure": -4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kebenaran Menyakitkan",
+              "text": "Menghentikan tarik-ulur membebaskan kalian berdua dari kekesalan harian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 0,
+                "care_access": 4,
+                "partner_alignment": -10,
+                "career_momentum": 0,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Duka Mendalam",
+              "text": "Mengemasi kardus untuk kedua kalinya dalam dua belas bulan meninggalkan rasa ngilu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": -2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "family_bridge"
+        }
+      ],
+      "tags": [
+        "family",
+        "aging_parents"
+      ]
+    },
+    "b4b": {
+      "id": "b4b",
+      "chapter": "Bulan 12",
+      "title": "Setelah Keheningan Kamar Tamu",
+      "narrative": "Dua belas bulan membiayai perawatan dari jauh, dan empat bulan sejak pasanganmu mengungkapkan keinginan hidup yang lebih kecil dan tenang. Rutinitas medis orang tuamu berjalan mulus di atas kertas, tapi keheningan kamar tamu meninggalkan bekas pada kalian berdua.",
+      "prompt": "Kamu menjaga aliran uang tetap lancar dan krisis tetap tenang. Kini bagaimana nasib pernikahanmu?",
+      "scene": {
+        "caption": "Struk perawatan tersimpan rapi di laci di samping dua tas terkemas di dekat pintu."
+      },
+      "zone": "hearth",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "suitcase",
+      "why": {
+        "text": "Menyelesaikan pengasuhan semata dengan gaji menjaga produktivitas kerja sekaligus menguji apakah dua orang masih berbagi satu kehidupan.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berkomitmen pindah bersama dalam setahun begitu dana cadangan perawatan mencapai target",
+          "tradeoff": "Berkomitmen bersih pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "financial_buffer": 4,
+            "care_access": 6,
+            "partner_alignment": 10,
+            "career_momentum": -2,
+            "time_pressure": -2
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Cakrawala Bersama",
+              "text": "Memberikan tanggal yang konkret menarik pasanganmu keluar dari kamar tamu lagi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 4,
+                "care_access": 6,
+                "partner_alignment": 10,
+                "career_momentum": -2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Panjatan Lebih Lambat",
+              "text": "Keluar dari kota megapolitan memangkas batas atas gaji di masa depan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 0,
+                "partner_alignment": -6,
+                "career_momentum": 2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pertahankan karier di kota pusat dan bangun ulang keintiman lewat kencan mingguan yang terlindungi",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "financial_buffer": 8,
+            "care_access": 4,
+            "partner_alignment": 4,
+            "career_momentum": 8,
+            "time_pressure": 0
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Perbaikan Hati-Hati",
+              "text": "Tetap bertahan membiayai perawatan terbaik sekaligus menguji apakah kehadiran mingguan sudah cukup.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 8,
+                "care_access": 4,
+                "partner_alignment": 4,
+                "career_momentum": 8,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa Ngilu Tersisa",
+              "text": "Pasanganmu bertahan, namun masih diam-diam mengecek lowongan di kota yang lebih kecil.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 0,
+                "partner_alignment": -6,
+                "career_momentum": 2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Lepaskan satu sama lain dengan baik jika kalian menginginkan kota dan ritme hidup yang berlawanan",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "financial_buffer": 2,
+            "care_access": 2,
+            "partner_alignment": -10,
+            "career_momentum": 4,
+            "time_pressure": -4
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perpisahan Bersih",
+              "text": "Berpisah menghentikan tagihan perawatan berubah menjadi pencatatan skor diam-diam dalam pernikahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": 2,
+                "care_access": 2,
+                "partner_alignment": -10,
+                "career_momentum": 4,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Apartemen Kosong",
+              "text": "Apartemen terasa luas dan dingin setelah roda koper menggelinding keluar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 0,
+                "partner_alignment": -6,
+                "career_momentum": 2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "family_bridge"
+        }
+      ],
+      "tags": [
+        "family",
+        "aging_parents"
+      ]
+    },
+    "c4b": {
+      "id": "c4b",
+      "chapter": "Bulan 12",
+      "title": "Setelah Negosiasi Atap Rumah",
+      "narrative": "Setahun tinggal sebagian tahun setelah membangun ulang aturan dari ledakan konflik awal. Rotasi kedua menguji apakah batasan mampu bertahan menghadapi permintaan keluarga untuk tinggal 'sedikit lebih lama lagi.' Pasanganmu berdiri di samping kalender menanti syarat tahun kedua.",
+      "prompt": "Setelah satu ledakan dan satu perbaikan, bagaimana kamu merancang tahun kedua?",
+      "scene": {
+        "caption": "Kalender dapur yang ditandai di samping jadwal penerbangan orang tuamu dan secangkir teh."
+      },
+      "zone": "night_apartment",
+      "action": "read_contract",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Pengaturan tinggal sebagian tahun hanya selamat melewati tahun pertama bila aturan tertulis melindungi baik pernikahan maupun orang tua.",
+        "evidence": [
+          "e1",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan tinggal sebagian tahun dengan batas tertulis yang ketat dan pendamping lokal berbayar",
+          "tradeoff": "Berkomitmen bersih pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "financial_buffer": -2,
+            "care_access": 8,
+            "partner_alignment": 8,
+            "career_momentum": 2,
+            "time_pressure": -4
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Keseimbangan Tertulis",
+              "text": "Batas yang jelas memberi kepastian bagi pasanganmu maupun orang tuamu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": -2,
+                "care_access": 8,
+                "partner_alignment": 8,
+                "career_momentum": 2,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Gesekan Ketat",
+              "text": "Menahan batas kalender dengan tegas sesekali masih menyengat perasaan keluarga.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": 0,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Perkecil kunjungan menjadi liburan singkat saja dan bangun tim pendamping kuat di kampung halaman",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "financial_buffer": -4,
+            "care_access": 2,
+            "partner_alignment": 10,
+            "career_momentum": 6,
+            "time_pressure": -2
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pernikahan Terlindungi",
+              "text": "Rumah kalian kembali jelas menjadi milik kalian berdua saja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": 10,
+                "career_momentum": 6,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kesepian Orang Tua",
+              "text": "Orang tuamu menerima masa tinggal yang lebih singkat, namun terdengar lebih pendiam saat telepon hari Minggu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": 0,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Sewa studio kecil di dekat rumah untuk kunjungan orang tua agar dua rumah tangga tetap terpisah",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "financial_buffer": -8,
+            "care_access": 8,
+            "partner_alignment": 10,
+            "career_momentum": 2,
+            "time_pressure": -2
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dua Pintu, Satu Jalan",
+              "text": "Berjalan kaki lima menit jauh lebih baik daripada berbagi satu dapur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_buffer": -8,
+                "care_access": 8,
+                "partner_alignment": 10,
+                "career_momentum": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_buffer": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Sewa Berat",
+              "text": "Membayar satu unit kecil tambahan menekan tabungan bulanan dengan sangat ketat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_buffer": -4,
+                "care_access": 2,
+                "partner_alignment": -6,
+                "career_momentum": 0,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "care_access": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "family_bridge"
+        }
+      ],
+      "tags": [
+        "family",
+        "aging_parents"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "rooted_together",
+      "title": "Berakar Bersama",
+      "summary": "Kamu pindah dekat ke rumah asal dan pasanganmu menemukan ritme baru bersamamu. Karier melambat, tapi rumah tangga bertahan.",
+      "if": {
+        "min": {
+          "partner_alignment": 65,
+          "care_access": 60
+        }
+      },
+      "uncertain": [
+        "Apakah penataan ulang karier ini tetap bisa diterima setelah tahun pertama",
+        "Apakah jejaring lokal baru pasanganmu semakin dalam atau tetap tipis"
+      ],
+      "conclusion": {
+        "headline": "Kedekatan membeli kehadiran, dan kehadiran membeli kedamaian.",
+        "fitWhen": "Your partner is genuinely open and a viable local role exists.",
+        "watchOut": "Resentment can build quietly if one career stalls while the other thrives.",
+        "takeaways": [
+          "Set a two-year review date for the career trade-off",
+          "Protect one weekly evening that is only for the two of you",
+          "Keep a separate emergency fund for care costs"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "funded_distance",
+      "title": "Jarak yang Terdanai",
+      "summary": "Perawatan terbayar dan dapat diandalkan, namun jarak emosional melebar. Kamu berkunjung tiap bulan dan menelepon tiap hari, dan rasanya tetap tidak sama.",
+      "if": {
+        "min": {
+          "financial_buffer": 65,
+          "career_momentum": 60
+        }
+      },
+      "uncertain": [
+        "Apakah perawatan berbayar tetap dapat dipercaya bertahun-tahun ke depan",
+        "Apakah orang tuamu mau berkata jujur tentang apa yang sebenarnya mereka rasakan"
+      ],
+      "conclusion": {
+        "headline": "Uang menyelesaikan logistik, bukan kesepian.",
+        "fitWhen": "Your income is strong and your parents accept professional help.",
+        "watchOut": "Savings can drain fast if care needs escalate suddenly.",
+        "takeaways": [
+          "Schedule fixed monthly visits and keep them non-negotiable",
+          "Build a direct line to a local coordinator or relative",
+          "Review care costs against savings every six months"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "seasonal_strain",
+      "title": "Ketegangan Musiman",
+      "summary": "Rencana tinggal sebagian tahun berhasil di atas kertas dan terurai dalam praktik. Pasanganmu merasa seperti tuan rumah, orang tuamu merasa seperti tamu.",
+      "if": {
+        "max": {
+          "partner_alignment": 55
+        }
+      },
+      "uncertain": [
+        "Apakah pengaturan ini sanggup bertahan melewati tahun kedua",
+        "Apakah orang tuamu mau mengakui mereka lebih suka tinggal di rumah sendiri"
+      ],
+      "conclusion": {
+        "headline": "Dua rumah, dua perangkat ekspektasi, satu pasangan yang lelah.",
+        "fitWhen": "Both households are flexible and health is stable.",
+        "watchOut": "Guests who never feel at home stop visiting.",
+        "takeaways": [
+          "Give parents a room they can truly call theirs",
+          "Agree on chores and boundaries before each stay",
+          "Keep a fallback plan for sudden health decline"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "split_under_pressure",
+      "title": "Terbelah di Bawah Tekanan",
+      "summary": "Kamu dan pasanganmu tak bisa bersepakat soal bentuk perawatan. Keretakan melebar hingga hubungan pun patah.",
+      "if": {
+        "max": {
+          "partner_alignment": 40,
+          "financial_buffer": 45
+        }
+      },
+      "uncertain": [
+        "Apakah perpisahan itu soal perawatan atau soal masalah lama yang sudah ada",
+        "Apakah salah satu dari kalian menyesali waktunya"
+      ],
+      "conclusion": {
+        "headline": "Krisis kesehatan itu menyingkap garis patahan yang memang sudah ada di sana.",
+        "fitWhen": "You and your partner hold incompatible obligations and cannot bridge them.",
+        "watchOut": "Decisions made in panic rarely survive calm review.",
+        "takeaways": [
+          "Seek a mediator or counselor before final decisions",
+          "Separate the care question from the relationship question",
+          "Write down what each of you can and cannot accept"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "slow_unraveling",
+      "title": "Keteruraian Perlahan",
+      "summary": "Tak ada satu pun pilihan yang menang. Kamu terombang-ambing di antara rencana, dan ketidakpastian itu sendiri berubah menjadi keputusan.",
+      "if": {},
+      "uncertain": [
+        "Apakah keputusan yang tertunda menutup opsi-opsi terbaik",
+        "Apakah orang tuamu mau meminta bantuan sebelum krisis terjadi"
+      ],
+      "conclusion": {
+        "headline": "Keraguan juga merupakan sebuah pilihan, dan ada harganya.",
+        "fitWhen": "The situation is stable enough to wait, but not stable forever.",
+        "watchOut": "Waiting can turn a manageable scare into an emergency.",
+        "takeaways": [
+          "Set a hard deadline for choosing a primary plan",
+          "Assign one person to monitor health weekly",
+          "Revisit the decision every three months with your partner"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Anak tunggal menghadapi tekanan berlapis, dan sebagian justru pulang meminta bantuan orang tua alih-alih memberikannya.",
+      "detail": "Tulisan ini berargumen bahwa gambaran nyatanya jauh lebih rumit daripada sekadar bakti kepada orang tua. Banyak anak dewasa yang pindah pulang bukan hanya untuk merawat orang tua, melainkan juga bergantung pada mereka untuk mengasuh anak, koneksi kerja, atau melunasi utang. Tekanan terberat menimpa mereka yang terjebak di tengah, tidak cukup sukses untuk membeli kebebasan namun tidak cukup miskin untuk mendapat bantuan.",
+      "context": "Only-child eldercare pressure",
+      "limitations": "Assumes a middle-class urban only child",
+      "source_title": "Seberapa Besar Tekanan Anak Tunggal Mengurus Orang Tua Lansia dari Jauh?",
+      "excerpt": "上面四大问题背后都需要人帮一把，所以现在的情况也不如以前，回来你说给父母养老没错，但也有很多人，实际上是寻求父母帮助的： 例如父母帮忙找工作，离异后回老家让父母帮忙带娃，或者因为负债，“啃老”父母，帮忙缓解经济危机的。 总而言之，问题的现实背景复杂得多， 也严峻不少。 二、独生子女给异地父母养老的压力有多大？ 出现这个问题的人群，其实也是卡在中间不上不下的人群。 如果已经混得好，房子够大够住，或者",
+      "source_url": "https://www.zhihu.com/question/2083872104076796514/answer/2087596157845378504",
+      "author_name": "粥不多",
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Bertahan di kota besar bisa berarti menguras tabungan pensiun orang tua demi membeli properti.",
+      "detail": "Penulis mengisahkan keputusannya meninggalkan Nanjing alih-alih memakai tabungan orang tuanya sebagai uang muka rumah. Dia menyebutnya daya ungkit finansial berbahaya yang akan menghabiskan dana perawatan serta biaya medis mereka di masa depan. Baginya, mempertaruhkan keamanan orang tua demi masa depan kota yang tak pasti tak dapat diterima secara moral, sehingga dia memilih kota yang lebih kecil.",
+      "context": "Housing versus parental savings",
+      "limitations": "One person's moral framing, not universal",
+      "source_title": "Seberapa Besar Tekanan Anak Tunggal Mengurus Orang Tua Lansia dari Jauh?",
+      "excerpt": "显而易见，小城市的人，最爽的活法是大城市挣钱、小城市花，这叫降维打击；但最要命、最危险的，恰恰是“小城攒钱，大城市买房”。 这本质上是在给自己加极高的财务杠杆。 如果我强行留在南京，就意味着我父母的“棺材本”、他们未来的养老钱、看病钱，全部都要填进这套房子的无底洞里。 加上我未来结婚、生育的成本，我丝毫看不到希望。 掏空父母的养老钱去赌一个不确定的未来。在我看来这是非常不道德的。我根本看不到这条路",
+      "source_url": "https://www.zhihu.com/question/2083872104076796514/answer/2086262678901864337",
+      "author_name": "篝火夜谈",
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Teman masa kecil di kota kecil berpencar ke kota besar, dan reuni menyusut dari tahun ke tahun.",
+      "detail": "Sebuah kisah nostalgia tentang tumbuh besar di kabupaten kecil di mana satu sepeda bisa mengelilingi kota dalam setengah jam. Teman-teman pergi ke Beijing, Shanghai, Hangzhou, dan Chengdu selepas kuliah. Pertemuan saat hari libur makin mengecil hingga satu meja penuh pun tak lagi mungkin terisi. Jarak itu bersifat emosional sama besarnya dengan geografis.",
+      "context": "Small-town friends dispersed",
+      "limitations": "Nostalgia may soften the practical trade-offs",
+      "source_title": "Seberapa Besar Tekanan Anak Tunggal Mengurus Orang Tua Lansia dari Jauh?",
+      "excerpt": "我生在一座小小的县城，地方不大，小时候骑上自行车，半小时就能绕城一圈。夏日傍晚，晚风裹着路边草木的香气，车轮碾过柏油路，所有的烦恼，都能被这阵风吹走。 儿时一同长大的玩伴，从考上大学起便各奔东西，见面越来越难。北京、上海、杭州、成都，一个比一个远，回家一趟也越来越不容易。 往年过年的聚会，到场的人一年比一年少，到后来，连凑齐一桌人相聚都成了奢望。 大家得知这件事的时候，恰逢中秋。 本该万家团圆的夜",
+      "source_url": "https://www.zhihu.com/question/2083872104076796514/answer/2087888730975625747",
+      "author_name": "写故事的老宋",
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Seorang putri tunggal berusia tiga puluh tahun menyaksikan ayahnya menua dan hanya bisa meringankan beban hariannya.",
+      "detail": "Tulisan ini menggambarkan seorang ayah yang bangun pagi, berat badannya turun sejak sakit, dan lebih sering menghela napas seiring tubuhnya menjadi beban bagi dirinya sendiri. Sang putri tak dapat menghilangkan rasa sakit ayahnya, maka dia berfokus berbagi pekerjaan rumah dan perawatan harian. Ini adalah catatan jujur tentang realitas penuaan yang tak terhindarkan dan terbatasnya daya seorang anak.",
+      "context": "Aging parent, daily care",
+      "limitations": "Personal account, not a general prescription",
+      "source_title": "Putri Tunggal Usia 30 Tahun Menghadapi Orang Tua yang Menua: Haruskah Pulang ke Kampung Halaman?",
+      "excerpt": "而且，老年人睡眠差，我爸每天总是早醒，他又躺不住，因为上次生病后急剧消瘦，怎么吃也不长肉，全是大骨头，没肉包着总躺着也不舒服。 他叹气增多，因为这一百来斤的身体反而成了累赘，没有了年轻时的活力和弹性了，衰老之后处处不得劲，一天天地熬着很辛苦。 这就是老年人无法避开的现实。 作为亲人眼睁睁看着他们衰老受罪，又不能消除他们身体上的痛苦，那只能在日常多分担一点家务劳动，减轻他们的负担。 谁又忍心看着老人",
+      "source_url": "https://www.zhihu.com/question/1915400739884365397/answer/1916053296470300485",
+      "author_name": "鲜薇净",
+      "tags": [
+        "life",
+        "aging_parents"
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "event": "ap_sh_hosp",
+      "before": "a3a"
+    },
+    {
+      "event": "ap_sh_hosp",
+      "before": "b3a"
+    }
+  ],
+  "sharedEvents": [
+    {
+      "id": "se_ap_sh_hosp",
+      "eventId": "ap_sh_hosp",
+      "shock": true,
+      "before": [
+        "a3a",
+        "b3a"
+      ],
+      "baseChance": 0.22,
+      "modifiers": [
+        {
+          "if": {
+            "world": {
+              "market_climate": "tight"
+            }
+          },
+          "add": 0.14
+        }
+      ]
+    }
+  ],
+  "profileEffects": [
+    {
+      "if": {
+        "profile": {
+          "parent_condition": "critical"
+        }
+      },
+      "deltas": {
+        "time_pressure": 10,
+        "care_access": -8
+      },
+      "flags": [
+        "urgent_care_needed"
+      ]
+    },
+    {
+      "if": {
+        "profile": {
+          "partner_stance": "rooted"
+        }
+      },
+      "deltas": {
+        "partner_alignment": -10
+      },
+      "flags": [
+        "partner_city_rooted"
+      ]
+    },
+    {
+      "if": {
+        "profile": {
+          "partner_stance": "open"
+        }
+      },
+      "deltas": {
+        "partner_alignment": 10
+      }
+    },
+    {
+      "if": {
+        "flag": "p_runway_tight"
+      },
+      "deltas": {
+        "financial_buffer": -10,
+        "time_pressure": 5
+      }
+    },
+    {
+      "if": {
+        "flag": "p_runway_strong"
+      },
+      "deltas": {
+        "financial_buffer": 10
+      }
+    }
+  ]
+}

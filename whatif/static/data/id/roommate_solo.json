@@ -1,0 +1,3720 @@
+{
+  "id": "roommate_solo",
+  "cat": "money",
+  "order": 21,
+  "category": "Money & Living",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": false,
+  "title": "Bayar Dua Kali Lipat demi Kamar Tenang Sendiri?",
+  "question": "Bayar Dua Kali Lipat demi Kamar Tenang Sendiri?",
+  "blurb": "Malam tanpa tidur bersama teman sekamar yang berisik merusak fokusmu, namun tinggal sendiri memangkas rasio tabunganmu hingga setengahnya.",
+  "anim": [
+    "apartment",
+    {
+      "time": "day",
+      "obj": "keycard_lease"
+    }
+  ],
+  "queries": [
+    "合租省钱 还是 整租独居 幸福感 真实体验"
+  ],
+  "indicators": [
+    {
+      "id": "sleep_quality",
+      "icon": "heart",
+      "start": 50,
+      "label": "Kualitas Tidur",
+      "hint": "Seberapa segar perasaanmu setiap pagi."
+    },
+    {
+      "id": "monthly_cash_flow",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Arus Kas Bulanan",
+      "hint": "Sisa uang setelah membayar sewa dan tagihan."
+    },
+    {
+      "id": "commute_time",
+      "icon": "clock",
+      "start": 50,
+      "label": "Waktu Perjalanan",
+      "hint": "Menit yang habis di perjalanan setiap hari."
+    },
+    {
+      "id": "social_connection",
+      "icon": "users",
+      "start": 50,
+      "label": "Koneksi Sosial",
+      "hint": "Rasa kebersamaan dan interaksi harian."
+    },
+    {
+      "id": "housing_stability",
+      "icon": "door",
+      "start": 50,
+      "label": "Stabilitas Hunian",
+      "hint": "Seberapa aman dan terprediksi kontrak sewamu."
+    }
+  ],
+  "profile": [
+    {
+      "id": "income_share",
+      "label": "Berapa porsi penghasilan bulananmu yang habis untuk sewa saat ini?",
+      "type": "select",
+      "why": "Ini menentukan seberapa besar biaya ekstra yang sanggup kamu tanggung demi ketenangan.",
+      "options": [
+        [
+          "low",
+          "Di bawah 30%"
+        ],
+        [
+          "mid",
+          "30% hingga 45%"
+        ],
+        [
+          "high",
+          "Di atas 45%"
+        ]
+      ]
+    },
+    {
+      "id": "noise_tolerance",
+      "label": "Seberapa besar kebisingan malam hari benar-benar mengganggumu?",
+      "type": "select",
+      "why": "Ini membentuk seberapa bernilai tempat tinggal sendiri bagimu.",
+      "options": [
+        [
+          "low",
+          "Aku bisa tidur melewati hampir segala suara"
+        ],
+        [
+          "mid",
+          "Mengganggu, tapi masih bisa kutahan"
+        ],
+        [
+          "high",
+          "Aku terbangun dan tak bisa tidur lagi"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Studio Sendiri, Blok yang Sama",
+      "summary": "Bayar sewa hampir dua kali lipat demi studio tenang beberapa menit dari tempatmu sekarang.",
+      "prologue": "Kamu meninjau studio seluas 28 meter persegi dua jalan dari sini. Dindingnya kokoh, jalannya sunyi, dan pemilik rumah meminta sewa bulan pertama plus deposit dua bulan. Sewamu saat ini 2.800; yang ini 5.200. Kamu berdiri di ruangan kosong itu dan tak mendengar apa pun selain bus yang melintas jauh.",
+      "best": [
+        "Tidur membaik sejak minggu pertama, tanpa perubahan waktu tempuh",
+        "Kendali penuh atas ruang dan jadwalmu sendiri"
+      ],
+      "costs": [
+        "Sewa menggerus sekitar 55% penghasilan bersihmu",
+        "Uang deposit menguras separuh dana daruratmu"
+      ],
+      "assumptions": [
+        "Pekerjaanmu stabil selama 12 bulan ke depan",
+        "Kamu bisa memangkas pengeluaran lain minimal 1.500 per bulan"
+      ],
+      "zone": "night_apartment",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "contract",
+      "start_event": "a1",
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Apartemen 1 Kamar Terjangkau, Lebih Jauh",
+      "summary": "Pindah 40 menit lebih jauh demi unit satu kamar tidur utuh seharga 3.400, menukar waktu tempuh dengan ruang dan ketenangan.",
+      "prologue": "Iklannya menampilkan apartemen satu kamar yang terang di dekat ujung jalur metro. Sewanya 3.400, sudah termasuk utilitas. Kendalanya: perjalanan pintu ke pintu membengkak dari 25 menjadi 65 menit. Kamu membayangkan satu jam tambahan di kereta yang sesak, lalu membayangkan pintu kamar tidur yang benar-benar tertutup rapat.",
+      "best": [
+        "Pintu kamar tidur sejati dan tanpa dinding bersama teman sekamar",
+        "Harga sewa tetap dekat dengan anggaranmu sekarang"
+      ],
+      "costs": [
+        "Sekitar 80 menit perjalanan ekstra setiap hari kerja",
+        "Berkurangnya waktu kumpul spontan bersama teman di pusat kota"
+      ],
+      "assumptions": [
+        "Perusahaanmu menerapkan jam kerja kantor standar",
+        "Jalur metro tetap andal saat jam sibuk"
+      ],
+      "zone": "transit_bridge",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "suitcase",
+      "start_event": "b1",
+      "anim": [
+        "viaduct",
+        {
+          "time": "day",
+          "obj": "mortgage_house"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Satu Teman Serumah Tenang Hasil Seleksi Ketat",
+      "summary": "Cari satu teman serumah sefrekuensi lewat wawancara dan malam uji coba, berbagi unit dua kamar tidur.",
+      "prologue": "Kamu memasang iklan terperinci: jam tenang setelah pukul 10 malam, tanpa pesta, jadwal bersih-bersih bersama. Dua belas balasan masuk. Kamu menjadwalkan obrolan kopi, menanyakan jadwal kerja dan kebiasaan tidur, lalu mengundang kandidat teratas untuk uji coba akhir pekan. Pembagian sewanya menjadi 1.900 per orang.",
+      "best": [
+        "Sewa turun di bawah porsimu sekarang sekaligus mendapat ruang tamu",
+        "Teman serumah yang cocok bisa menjadi sahabat sejati"
+      ],
+      "costs": [
+        "Berminggu-minggu waktu wawancara dan pengecekan referensi",
+        "Risiko teman serumah yang tampak tenang berubah setelah pindah masuk"
+      ],
+      "assumptions": [
+        "Kamu bisa menyaring kandidat secara menyeluruh sebelum tanda tangan",
+        "Kontrak sewa mengizinkan penambahan atau penggantian penyewa"
+      ],
+      "zone": "cafe_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "laptop",
+      "start_event": "c1",
+      "anim": [
+        "cafe",
+        {
+          "time": "dusk",
+          "obj": "handshake_split"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Menandatangani Kontrak Sunyi",
+      "narrative": "Penamu melayang di atas lembar kontrak. Pemilik rumah mengetukkan kakinya. Aplikasi bankmu menunjukkan 5.200 keluar dan hanya tersisa 3.100 untuk segala kebutuhan lain. Kesunyiannya nyata, tetapi hitungannya juga nyata.",
+      "prompt": "Apakah kamu menandatangani kontrak sewa untuk studio tenang itu?",
+      "scene": {
+        "caption": "Studio kosong, cahaya sore hari, selembar kontrak di atas lantai."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Deposit dan sewa akan membuat keuanganmu tipis, tetapi keheningan itu sudah mulai menenangkan sarafmu.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanda tangani kontrak sewa",
+          "tradeoff": "Tekanan finansial demi ketenangan instan.",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": 12,
+            "housing_stability": 12
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Malam Sunyi, Dompet Tipis",
+              "text": "Kamu tidur lelap untuk pertama kalinya dalam berbulan-bulan. Kesunyian ini kemewahan yang nyaris tak sanggup kamu beli, tetapi pikiranmu terasa jauh lebih jernih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 12,
+                "monthly_cash_flow": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Cengkeraman Pemilik Rumah",
+              "text": "Pemilik rumah meminta deposit tambahan untuk 'biaya keausan'. Kamu membayar, tetapi kekesalan tumbuh. Kesunyian kini dibayangi kecemasan finansial.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 1000
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Negosiasikan uang deposit",
+          "tradeoff": "Berisiko kehilangan studio demi bantalan keuangan yang lebih baik.",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": 10,
+            "housing_stability": 10
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pemilik Rumah Melunak",
+              "text": "Dia menggerutu tetapi menerima deposit satu bulan. Kamu pindah masuk dengan sedikit ruang napas, meski dinding kini terasa lebih tipis.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "housing_stability": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Deposit Tetap Tinggi, Kamu Tetap Tanda Tangan",
+              "text": "Dia menolak menurunkan deposit, namun kelelahan mendorongmu tetap meneken demi ketenangan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -10,
+                "housing_stability": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ambil subsewa studio jangka pendek enam bulan dengan tarif lebih mahal",
+          "tradeoff": "Menghindari ikatan satu tahun penuh sambil menguras kas bulanan lebih cepat lagi.",
+          "deltas": {
+            "monthly_cash_flow": 0,
+            "sleep_quality": -5,
+            "housing_stability": -10
+          },
+          "zone": "home_desk",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Ruang Tenang, Dompet Menipis",
+              "text": "Kamu pindah akhir pekan itu; tidur lelap cepat kembali sementara tabungan menyusut lebih cepat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "commute_time": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "commute_time": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Sewa Melahap Tabungan dengan Cepat",
+              "text": "Selisih harga jangka pendek langsung menggigit, hampir tak menyisakan ruang gerak setelah minggu pertama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -12,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum Ketenangan",
+      "narrative": "Tiga bulan berjalan, tidurmu nyenyak dan pikiranmu jernih. Namun saldo bankmu mendekati nol, dan seorang rekan kerja mengajak makan malam mahal. Ketenangannya bekerja, tetapi angka-angkanya tidak.",
+      "prompt": "Bagaimana kamu menyikapi undangan sosial tersebut?",
+      "scene": {
+        "caption": "Studio di malam hari, laptop terbuka pada lembar anggaran, ponsel bergetar dengan pesan undangan."
+      },
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Tidurmu membaik, tetapi arus kasmu sangat rendah. Koneksi sosial mulai merenggang.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tolak dan atur anggaran",
+          "tradeoff": "Menghemat uang tetapi berisiko terisolasi.",
+          "deltas": {
+            "monthly_cash_flow": 12,
+            "social_connection": -10
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ruang Napas Finansial",
+              "text": "Kamu melewatkan makan malam itu dan memasak di rumah. Dompetmu berterima kasih, tetapi ada rasa sepi yang menyelinap.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Rekan Kerja Menyadari",
+              "text": "Rekan kerjamu bertanya apakah kamu menghindarinya. Kamu menjelaskan anggaranmu, dan dia menawarkan nongkrong gratis lain kali.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": -5,
+                "monthly_cash_flow": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Ikut tetapi belanjakan sedikit",
+          "tradeoff": "Menjaga koneksi sambil membatasi pengeluaran.",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "social_connection": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Malam yang Seimbang",
+              "text": "Kamu hanya memesan satu minuman dan menikmati obrolan. Kamu pulang merasa terhubung tanpa menjebol anggaran.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "social_connection": 12,
+                "monthly_cash_flow": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tekanan Teman",
+              "text": "Teman-teman mendesak patungan makanan pembuka dan minuman. Kamu luluh dan mengeluarkan lebih dari rencana.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "social_connection": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan pertemuan gratis",
+          "tradeoff": "Membangun kedekatan tanpa keluar biaya.",
+          "deltas": {
+            "monthly_cash_flow": 0,
+            "social_connection": 12
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jalan Kaki di Taman",
+              "text": "Kamu mengajak rekan kerjamu berjalan di taman. Dia setuju, dan kalian menghabiskan waktu menyenangkan tanpa biaya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "social_connection": 12,
+                "monthly_cash_flow": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Mereka Menolak",
+              "text": "Mereka tampak kurang antusias dan membatalkan di menit terakhir. Kamu menghabiskan malam sendirian, merasa sedikit tertolak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": -5,
+                "monthly_cash_flow": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Gesekan dan Keraguan",
+      "narrative": "Studionya sunyi, tetapi dompetmu menjerit. Kamu mulai melewatkan makan dan menghindari teman. Pemilik rumah mengirim email soal kenaikan sewa. Kamu bertanya-tanya apakah ketenangan ini sepadan dengan biayanya.",
+      "prompt": "Bagaimana kamu merespons kenaikan sewa itu?",
+      "scene": {
+        "caption": "Meja studio dipenuhi tagihan, laptop menampilkan email dari pemilik rumah."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "storm",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Tekanan finansial kian menumpuk, dan kesunyian tak lagi terasa seperti kemenangan.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Lakukan penolakan",
+          "tradeoff": "Berisiko pengusiran demi keringanan finansial.",
+          "deltas": {
+            "monthly_cash_flow": 12,
+            "housing_stability": -12
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pemilik Rumah Mundur",
+              "text": "Kamu mengutip klausul kontrak, dan pemilik rumah membatalkan kenaikan. Kamu merasakan kemenangan kecil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "housing_stability": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Balasan Keras",
+              "text": "Pemilik rumah menjadi dingin dan mengancam pengusiran. Stres itu merusak tidurmu lagi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -12,
+                "housing_stability": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bayar dan pangkas biaya lain",
+          "tradeoff": "Terima kenaikan dan kencangkan ikat pinggang.",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Hidup Hemat",
+              "text": "Kamu membatalkan langganan dan memasak di rumah. Berat, tapi kamu berhasil bertahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 800
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Utang Merayap",
+              "text": "Kamu membebankan kenaikan itu ke kartu kredit. Saldonya membengkak, dan kecemasan membuatmu terjaga.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Cari tempat baru",
+          "tradeoff": "Mulai dari awal dengan harapan mendapat kesepakatan lebih baik.",
+          "deltas": {
+            "housing_stability": -10,
+            "monthly_cash_flow": -12
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Menemukan Opsi Lebih Murah",
+              "text": "Kamu melihat iklan studio lebih jauh seharga 4.000. Perjalanan lebih lama, tapi penghematannya nyata.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "commute_time": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "commute_time": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tidak Ada yang Lebih Baik",
+              "text": "Semua tempat lain entah berisik atau mahal. Kamu sadar pilihanmu sekarang sudah baik dan menyesal sempat meragukannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "housing_stability": -12,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "housing_stability": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Menemukan Keseimbangan",
+      "narrative": "Kamu sudah kerasan di studio, dan tekanan finansial sedikit mereda. Kamu belajar memasak, menemukan hobi gratis, bahkan mendapat teman di perpustakaan. Tetap saja, tagihan sewa terus membayang.",
+      "prompt": "Peluang uang tambahan muncul: kerja lepas yang memakan malam-malam tenangmu.",
+      "scene": {
+        "caption": "Studio saat senja, laptop terbuka pada kontrak kerja lepas, ruangan damai namun pikiranmu gelisah."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Tidur dan kehidupan sosialmu membaik, tetapi arus kas tetap ketat. Proyek ini bisa membantu.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ambil proyeknya",
+          "tradeoff": "Lebih banyak uang tetapi tidur dan waktu tenang berkurang.",
+          "deltas": {
+            "monthly_cash_flow": 12,
+            "sleep_quality": -10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Uang Tambahan",
+              "text": "Pekerjaannya menuntut, tetapi tambahan 800 sebulan memberimu ruang napas. Kamu mengorbankan sebagian waktu tidur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "sleep_quality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kelelahan",
+              "text": "Kamu kewalahan mengejar tenggat, dan tidurmu anjlok. Uang ekstra itu tak sebanding dengan keletihannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "sleep_quality": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tolak dan fokus beristirahat",
+          "tradeoff": "Melindungi tidurmu tetapi tetap ketat secara finansial.",
+          "deltas": {
+            "monthly_cash_flow": 0,
+            "sleep_quality": 10
+          },
+          "zone": "night_apartment",
+          "action": "look_horizon",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Malam yang Damai",
+              "text": "Kamu menikmati studio tenangmu dan tidur nyenyak. Anggaran ketat, tetapi kamu merasa sehat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 12,
+                "monthly_cash_flow": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 65
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Cemas Soal Uang",
+              "text": "Tanpa pemasukan tambahan, kamu terbaring terjaga memikirkan tagihan. Kesunyian tak banyak membantu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -5,
+                "monthly_cash_flow": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 600
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan paruh waktu",
+          "tradeoff": "Menyeimbangkan pemasukan dan waktu istirahat.",
+          "deltas": {
+            "monthly_cash_flow": 12,
+            "sleep_quality": -5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pengaturan Fleksibel",
+              "text": "Klien setuju jam kerja lebih sedikit. Kamu mendapat uang tambahan tanpa kehilangan terlalu banyak tidur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Klien Pergi",
+              "text": "Mereka butuh bantuan penuh waktu dan menarik tawarannya. Kamu kembali ke titik nol.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": 0,
+                "sleep_quality": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 700
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Bulan 12",
+      "title": "Perhitungan Satu Tahun",
+      "narrative": "Satu tahun di studio tenang. Tidurmu lebih baik, tetapi tabunganmu habis. Lembar perpanjangan sewa tergeletak di meja. Kamu harus memutuskan: bertahan, negosiasi ulang, atau pergi.",
+      "prompt": "Apa yang kamu lakukan di akhir masa kontrak sewa?",
+      "scene": {
+        "caption": "Studio saat fajar, kertas perpanjangan sewa di atas meja, sinar matahari masuk menyinari ruangan."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Kesunyian baik bagi tidurmu, tetapi biaya finansialnya nyata. Kamu butuh rencana yang berkelanjutan.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Perpanjang kontrak sewa",
+          "tradeoff": "Melanjutkan hidup tenang namun menguras kantong.",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": 10,
+            "housing_stability": 12
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Stabil dan Tentram",
+              "text": "Kamu menandatangani perpanjangan, menerima tekanan finansial demi kewarasanmu. Kesunyian adalah tempat perlindunganmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 10,
+                "housing_stability": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tekanan Finansial",
+              "text": "Sewa melahap tabunganmu. Kamu terjaga memikirkan uang, dan kesunyian terasa seperti jebakan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Negosiasikan sewa lebih rendah",
+          "tradeoff": "Berisiko kehilangan studio demi keringanan biaya.",
+          "deltas": {
+            "monthly_cash_flow": 12,
+            "housing_stability": -10
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pemilik Rumah Setuju",
+              "text": "Kamu memaparkan alasanmu dan pemilik rumah menurunkan sewa sebesar 300. Kamu bertahan dengan lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "housing_stability": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Negosiasi Gagal",
+              "text": "Pemilik rumah menolak. Kamu harus memilih bertahan atau pergi, dan ketidakpastian membuatmu stres.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": 0,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pindah keluar",
+          "tradeoff": "Melepaskan kesunyian demi kelegaan finansial.",
+          "deltas": {
+            "monthly_cash_flow": 12,
+            "sleep_quality": -12,
+            "housing_stability": -12
+          },
+          "zone": "transit_bridge",
+          "action": "wait_luggage",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Awal Baru",
+              "text": "Kamu menemukan tempat lebih murah dengan perjalanan lebih jauh. Suara bising kembali, tetapi dompetmu bernapas lebih lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "commute_time": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 1000
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Menyesal",
+              "text": "Tempat baru bising dan jauh. Kamu merindukan studio sunyi itu dan sadar sempat menganggapnya remeh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -12,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Alarm Pukul 5:30 Pagi Pertama",
+      "narrative": "Kamu meneken kontrak apartemen satu kamar itu. Pagi pertama, alarm berbunyi pukul 5:30. Apartemen sunyi damai, tetapi perjalanan panjang menanti. Kamu menyeret langkah ke stasiun sambil memeluk termos, bertanya-tanya apakah ketenangan ini sepadan dengan bangun sepagi itu.",
+      "prompt": "Bagaimana kamu menghadapi rutinitas perjalanan barumu?",
+      "scene": {
+        "caption": "Kamu berdiri di peron stasiun, kopi di tangan, saat kereta mendekat."
+      },
+      "zone": "transit_bridge",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "suitcase",
+      "why": {
+        "text": "Pertukaran antara tidur dan ruang pribadi dimulai sekarang.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Nikmati bangun pagi: pakai waktu di kereta untuk membaca",
+          "tradeoff": "Tidur berkurang, tetapi waktu pribadi bertambah",
+          "deltas": {
+            "sleep_quality": -5,
+            "commute_time": 5,
+            "social_connection": 2
+          },
+          "zone": "transit_bridge",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ritual Baru",
+              "text": "Kamu menamatkan dua buku dalam sebulan dan merasa cukup produktif, meski kelopak matamu berat pukul 9 malam.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": -5,
+                "social_connection": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kelelahan Menang",
+              "text": "Kamu ketiduran dan kelewatan stasiun, tiba di kantor terlambat dan kesal. Apartemen tenang terasa seperti hadiah yang terlalu jauh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -10,
+                "commute_time": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tidur singkat di kereta untuk menambal kurang tidur",
+          "tradeoff": "Waktu produktif berkurang, tetapi istirahat bertambah",
+          "deltas": {
+            "sleep_quality": 5,
+            "commute_time": 0,
+            "social_connection": -2
+          },
+          "zone": "transit_bridge",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Tenaga Pulih",
+              "text": "Kamu tiba di kantor lebih segar, meski pernah sekali kelewatan stasiun dan harus putar balik.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 5,
+                "commute_time": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa Bersalah",
+              "text": "Kamu merasa malas dan kurang produktif, lalu atasanmu memperhatikan keterlambatanmu setelah kelewatan perhentian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": 0,
+                "commute_time": 10,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Beli headphone peredam bising untuk perjalanan",
+          "tradeoff": "Mengeluarkan uang demi merebut kembali ketenangan",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": 2,
+            "commute_time": 0
+          },
+          "zone": "transit_bridge",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Suaka di Perjalanan",
+              "text": "Headphone meredam kebisingan kereta, dan kamu tiba lebih tenang meski dompet sedikit menipis.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 300
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Sesal Setelah Membeli",
+              "text": "Headphone itu memang bagus, tetapi kamu sadar uangnya bisa disimpan untuk dana darurat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 200
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Ritme yang Tenang",
+      "narrative": "Empat bulan berjalan, kamu sudah beradaptasi. Pagi buta menjadi rutinitas, dan apartemen damai menjadi tempat berlindung. Tidurmu membaik, dan kamu mulai mengundang teman makan malam. Namun perjalanan kantor tetap menyita dua jam setiap hari.",
+      "prompt": "Bagaimana kamu memanfaatkan momentum ini?",
+      "scene": {
+        "caption": "Kamu menjamu makan malam kecil di ruang tamumu yang terang dan tenang."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Ketenangan mulai terbayar, tetapi perjalanan jauh tetap menjadi beban.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Negosiasikan kerja jarak jauh dua hari seminggu",
+          "tradeoff": "Perjalanan berkurang, tetapi gangguan di rumah lebih banyak",
+          "deltas": {
+            "commute_time": -12,
+            "social_connection": -5,
+            "monthly_cash_flow": 12
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Keluwesan Diberikan",
+              "text": "Atasanmu menyetujui uji coba. Kamu hemat ongkos dan menikmati makan siang di rumah, meski rindu obrolan kantor.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "commute_time": -12,
+                "social_connection": -5,
+                "monthly_cash_flow": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Permintaan Ditolak",
+              "text": "Atasanmu bersikeras agar hadir di kantor. Perjalanan panjang berlanjut, dan semangatmu menurun.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "commute_time": 0,
+                "social_connection": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Gabung klub lokal untuk mengenal tetangga",
+          "tradeoff": "Komitmen waktu, tetapi komunitas lebih erat",
+          "deltas": {
+            "social_connection": 12,
+            "commute_time": 5,
+            "sleep_quality": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "diploma",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Teman Baru",
+              "text": "Kamu bergabung kelompok jalan kaki akhir pekan dan merasa lebih terhubung, meski mengorbankan sedikit tidur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "social_connection": 12,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kecewa dengan Lingkaran Tertutup",
+              "text": "Kelompok itu terasa eksklusif dan kamu merasa canggung. Kamu pulang lebih awal, bertanya-tanya mengapa repot datang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": -5,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mulai kerja sampingan dari rumah",
+          "tradeoff": "Pemasukan ekstra, tetapi waktu luang berkurang",
+          "deltas": {
+            "monthly_cash_flow": 12,
+            "sleep_quality": -10,
+            "social_connection": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Sampingan Menguntungkan",
+              "text": "Proyek lepasmu berjalan lancar dan membawa uang ekstra, tetapi begadang memangkas jam tidur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "sleep_quality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kelelahan",
+              "text": "Kerja sampingan meredup, dan kamu kelelahan tanpa hasil berarti.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": 12,
+                "sleep_quality": -12,
+                "social_connection": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Retakan Mulai Terlihat",
+      "narrative": "Perjalanan harian perlahan menggerusmu. Kamu terus-menerus lelah, dan kehidupan sosialmu menyusut. Suatu malam, kamu membentak seorang teman di telepon. Apartemen yang sunyi terasa lebih seperti isolasi daripada tempat berlindung.",
+      "prompt": "Bagaimana kamu mengatasi tekanan yang membesar?",
+      "scene": {
+        "caption": "Kamu duduk sendirian di sofa, menatap dinding, ponsel di genggaman."
+      },
+      "zone": "night_apartment",
+      "action": "look_horizon",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Pertukaran yang kamu pilih mulai membebani kesehatan mentalmu.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bicarakan jam kerja fleksibel dengan atasan",
+          "tradeoff": "Potensi kelegaan, tetapi berisiko memicu konflik",
+          "deltas": {
+            "commute_time": -10,
+            "social_connection": 5,
+            "monthly_cash_flow": -12
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Atasan Pengertian",
+              "text": "Atasanmu mengizinkan masuk lebih siang sehingga pagi tak terburu-buru, meski gajimu dipotong sedikit.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "commute_time": -10,
+                "monthly_cash_flow": -12,
+                "sleep_quality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Respons Dingin",
+              "text": "Atasanmu menepis permintaanmu, menyiratkan kamu harusnya bersyukur masih punya pekerjaan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": -10,
+                "monthly_cash_flow": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pindah lebih dekat ke pusat kota, meski ruang lebih kecil",
+          "tradeoff": "Perjalanan lebih singkat, tetapi ruang lebih sempit dan sewa lebih tinggi",
+          "deltas": {
+            "commute_time": -12,
+            "monthly_cash_flow": -12,
+            "housing_stability": -10
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Lebih Dekat dan Lebih Bahagia",
+              "text": "Kamu menemukan studio dekat kantor. Perjalanan jadi ringan, tetapi sewamu berlipat dua dan ruang menyusut.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "commute_time": -12,
+                "monthly_cash_flow": -12,
+                "housing_stability": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Stres Pindahan",
+              "text": "Pindahan berjalan kacau, dan kamu berakhir di gedung yang bising. Kamu menyesali keputusan itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "commute_time": -12,
+                "monthly_cash_flow": -12,
+                "sleep_quality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Temui terapis untuk mengelola stres",
+          "tradeoff": "Mengeluarkan biaya, tetapi memperbaiki kesehatan mental",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": 5,
+            "social_connection": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Penanganan Lebih Baik",
+              "text": "Terapi membantumu mengelola stres dan mulai tidur lebih baik, meski menjadi beban finansial.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": 5,
+                "social_connection": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 300
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tidak Cocok",
+              "text": "Kamu tidak klik dengan terapisnya dan merasa membuang uang serta waktu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 200
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Menemukan Keseimbangan",
+      "narrative": "Kamu sudah melakukan penyesuaian dan hidup terasa lebih terkendali. Apartemen tetap menjadi tempat berlindung, dan kamu menemukan cara menyiasati perjalanan. Namun tantangan baru muncul: pemilik rumah mengumumkan kenaikan sewa.",
+      "prompt": "Bagaimana kamu merespons kenaikan sewa?",
+      "scene": {
+        "caption": "Kamu membaca surat dari pemilik rumah dengan dahi berkerut."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Stabilitas hunian terancam oleh biaya yang meningkat.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Negosiasi dengan pemilik rumah",
+          "tradeoff": "Potensi penghematan, tetapi berisiko menimbulkan ketegangan",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "housing_stability": 10
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Negosiasi Berhasil",
+              "text": "Pemilik rumah menyetujui kenaikan lebih kecil, dan kamu merasa lega meski hubungan agak menegang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "housing_stability": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Negosiasi Gagal",
+              "text": "Pemilik rumah menolak bergeming, dan kamu merasa tak berdaya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "housing_stability": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "housing_stability": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Terima kenaikan dan pangkas pengeluaran lain",
+          "tradeoff": "Tekanan finansial, tetapi stabilitas terjaga",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": -5,
+            "social_connection": -5
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Anggaran Ketat",
+              "text": "Kamu memangkas makan di luar dan hiburan. Berat, tapi kamu mempertahankan tempat tinggalmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 200
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tabungan Tergerus",
+              "text": "Biaya ekstra menguras tabunganmu lebih cepat dari perkiraan, dan kamu mencemaskan masa depan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "monthly_cash_flow": -12,
+                "sleep_quality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 100
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pertimbangkan pindah lagi, mungkin ke area lebih murah",
+          "tradeoff": "Potensi hemat, tetapi merepotkan",
+          "deltas": {
+            "housing_stability": -12,
+            "commute_time": 10,
+            "monthly_cash_flow": 12
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Lembaran Baru",
+              "text": "Kamu menemukan tempat lebih murah agak ke pinggir, menghemat uang namun menambah waktu tempuh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "housing_stability": -12,
+                "commute_time": 10,
+                "monthly_cash_flow": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 200
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Mimpi Buruk Pindahan",
+              "text": "Proses pindah sangat menguras tenaga, dan tempat barunya punya masalah tersembunyi. Kamu menyesal.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "housing_stability": -12,
+                "commute_time": 12,
+                "sleep_quality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12",
+      "title": "Meninjau Satu Tahun",
+      "narrative": "Setahun berlalu sejak kamu memilih apartemen satu kamar yang terjangkau. Kamu telah melewati perjalanan jauh, kenaikan sewa, dan naik-turun pribadi. Kini kamu merenung apakah pertukaran ini sepadan.",
+      "prompt": "Menoleh ke belakang, apa yang kamu putuskan?",
+      "scene": {
+        "caption": "Kamu berdiri di balkon, memandang cakrawala kota saat senja."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Pengalaman setahun membentuk sudut pandangmu tentang rumah dan kebahagiaan.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bertahan setahun lagi",
+          "tradeoff": "Melanjutkan rutinitas yang sudah dikenal",
+          "deltas": {
+            "housing_stability": 10,
+            "commute_time": 0,
+            "social_connection": 0
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kepuasan",
+              "text": "Kamu sadar ketenangan dan ruang lega itu sepadan dengan perjalanannya. Kamu memperpanjang kontrak dengan rasa damai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "housing_stability": 10,
+                "sleep_quality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Gelisah",
+              "text": "Kamu merasa terjebak dalam rutinitas. Perjalanan masih melelahkanmu, dan kamu bertanya-tanya apakah harusnya pindah lebih dekat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "housing_stability": 5,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pindah kembali ke pusat kota",
+          "tradeoff": "Perjalanan lebih singkat, tetapi sewa lebih mahal dan ruang lebih sempit",
+          "deltas": {
+            "commute_time": -12,
+            "monthly_cash_flow": -12,
+            "housing_stability": -12
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Lampu Kota",
+              "text": "Kamu menemukan studio kecil di pusat kota. Perjalanannya singkat dan energinya menyenangkan, meski dompetmu terasa perih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "commute_time": -12,
+                "monthly_cash_flow": -12,
+                "social_connection": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penyesalan",
+              "text": "Pusat kota bising dan mahal. Kamu merindukan apartemen tenangmu dan bertanya-tanya apakah sudah keliru melangkah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "commute_time": -12,
+                "monthly_cash_flow": -12,
+                "sleep_quality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Cari jalan tengah: tempat dengan perjalanan lebih singkat namun tetap terjangkau",
+          "tradeoff": "Berkompromi di ruang sekaligus waktu tempuh",
+          "deltas": {
+            "commute_time": -12,
+            "monthly_cash_flow": -12,
+            "housing_stability": -10
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Hidup Seimbang",
+              "text": "Kamu menemukan apartemen satu kamar yang agak lebih dekat. Perjalanan membaik, dan kamu tetap punya ruang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "commute_time": -12,
+                "monthly_cash_flow": -12,
+                "housing_stability": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Lesu Kompromi",
+              "text": "Tempat barunya tidak murah dan tidak pula dekat. Kamu merasa tidak mendapat keuntungan nyata.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "commute_time": -10,
+                "monthly_cash_flow": -12,
+                "housing_stability": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 100
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Akhir Pekan Uji Coba",
+      "narrative": "Maya, seorang perawat shift malam, tiba membawa koper dan jadwal tidur cetak. Dia berjinjit pukul 6 pagi, tetapi suara mandinya pukul 3 pagi membangunkanmu. Saat minum kopi, dia bertanya, 'Tekanan airnya memang selalu sekeras itu?' Kalian sama-sama tertawa, namun kelopak matamu berkedut.",
+      "prompt": "Maya tenang tetapi jadwalnya berbenturan. Bagaimana kamu menangani masa uji coba ini?",
+      "scene": {
+        "caption": "Koper Maya di dekat pintu, penutup matamu tergeletak di meja dapur."
+      },
+      "zone": "home_desk",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "suitcase",
+      "why": {
+        "text": "Akhir pekan uji coba menyingkap gesekan sebelum kontrak sewa ditandatangani.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sarankan mesin white noise dan tirai antitembus cahaya.",
+          "tradeoff": "Keluar $120 sekarang untuk menyelamatkan kecocokan, tetapi dia mungkin merasa disalahkan.",
+          "deltas": {
+            "sleep_quality": 5,
+            "monthly_cash_flow": -12,
+            "housing_stability": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia setuju",
+              "text": "Maya membagi biayanya dan berterima kasih karena kamu langsung mencari solusi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 8,
+                "housing_stability": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia tersinggung",
+              "text": "Maya merasa terlalu diatur dan bertanya-tanya apakah kamu terlalu kaku.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -5,
+                "housing_stability": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta dia menyesuaikan jam mandi.",
+          "tradeoff": "Melindungi tidurmu, tetapi berisiko terkesan tak pengertian soal shift rumah sakitnya.",
+          "deltas": {
+            "sleep_quality": 10,
+            "social_connection": -5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia setuju dengan enggan",
+              "text": "Maya menggeser jam mandinya ke sepulang kerja, tetapi ketegangan masih tersisa.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 5,
+                "housing_stability": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia keberatan",
+              "text": "Maya bilang jadwal shiftnya tidak bisa ditawar dan mempertanyakan keluwesanmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -5,
+                "social_connection": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Putuskan dia bukan orang yang tepat.",
+          "tradeoff": "Hentikan lebih awal, tetapi ulangi pencarian dan hadapi sebulan lagi bayar sewa sendiri.",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "housing_stability": -10,
+            "sleep_quality": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Berpisah baik-baik",
+              "text": "Kalian berpisah secara baik-baik, dan kamu merasa lega sekaligus terbebani keharusan mencari lagi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 5,
+                "monthly_cash_flow": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 1000
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Keraguan muncul",
+              "text": "Kamu bertanya-tanya apakah tadi terlalu pemilih saat Maya melangkah pergi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": -10,
+                "housing_stability": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Mulai Menyesuaikan Diri",
+      "narrative": "Maya membayar sewa tepat waktu dan menjaga dapur tetap mengilap. Kamu tidur pulas hampir setiap malam. Namun ketika rekan kerja mengundangmu ke pesta ulang tahun, Maya mengerutkan kening melihatmu pulang larut. 'Kukira kita sepakat malam harus tenang,' katanya.",
+      "prompt": "Ketenangan Maya bisa diandalkan, tetapi ekspektasinya mulai merambah kehidupan sosialmu.",
+      "scene": {
+        "caption": "Jadwal piket Maya di pintu kulkas, mantelmu masih terpakai sepulang pesta."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Pasangan serumah yang baik tetap membutuhkan batasan soal bersosialisasi.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tegaskan ulang kesepakatan jam tenang.",
+          "tradeoff": "Mempertahankan batas pukul 10 malam, tetapi berisiko merasa seperti tamu di rumah sendiri.",
+          "deltas": {
+            "sleep_quality": 10,
+            "social_connection": -10
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia melunak",
+              "text": "Maya meminta maaf dan mengakui dirinya sudah melewati batas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 5,
+                "housing_stability": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia bersikeras",
+              "text": "Maya berargumen bahwa malam yang tenang adalah alasan utama dia memilihmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": -12,
+                "housing_stability": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Negosiasikan satu malam pulang larut per bulan.",
+          "tradeoff": "Fleksibilitas bisa meredakan ketegangan, tetapi bisa mengaburkan aturan jam tenang.",
+          "deltas": {
+            "social_connection": 10,
+            "sleep_quality": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia setuju",
+              "text": "Maya bilang selama kamu berkabar sebelumnya, dia tidak keberatan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "social_connection": 10,
+                "housing_stability": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia ragu-ragu",
+              "text": "Maya khawatir itu akan membuka jalan bagi kebisingan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": 5,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ajak Maya ikut bersamamu lain kali.",
+          "tradeoff": "Mengajaknya untuk meredakan curiga, tetapi berisiko hidup sosialmu selalu berdua.",
+          "deltas": {
+            "social_connection": 12,
+            "sleep_quality": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Matanya berbinar",
+              "text": "Maya mengaku dirinya juga kesepian dan senang sekali bisa ikut.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "social_connection": 12,
+                "housing_stability": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia menolak",
+              "text": "Maya bilang pesta bukan seleranya lalu masuk ke kamarnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": 5,
+                "housing_stability": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Gesekan",
+      "narrative": "Mandi pukul 3 pagi Maya berubah menjadi ritual tiap malam. Kamu bangun dengan kepala berat dan mudah membentak rekan kerja. Saat kamu memintanya pindah ke pagi hari, dia menghela napas. 'Aku perawat. Aku tidak bisa mengubah shiftku.' Kontrak sewa tertulis atas nama kalian berdua.",
+      "prompt": "Kebisingan terus menggerusmu, tetapi memutus kontrak memakan denda dua bulan sewa.",
+      "scene": {
+        "caption": "Lingkaran hitam di bawah matamu, seragam perawat Maya tersampir di kursi."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Utang tidur menumpuk, begitu pula biaya untuk pergi.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Usulkan pemisahan jadwal sementara.",
+          "tradeoff": "Memintanya mandi di gym selama sebulan, tetapi dia bisa menganggapnya memberatkan.",
+          "deltas": {
+            "sleep_quality": 10,
+            "social_connection": -5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia setuju mencoba",
+              "text": "Maya menggerutu namun bersedia memakai fasilitas mandi di gym rumah sakit selama sebulan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 10,
+                "housing_stability": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia menolak",
+              "text": "Maya bilang itu tidak adil dan mulai mencari iklan tempat tinggal baru.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -5,
+                "housing_stability": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Beli penyumbat telinga dan penutup mata, lalu bertahan.",
+          "tradeoff": "Keluar sedikit biaya untuk bertahan, tetapi kekesalan bisa menumpuk.",
+          "deltas": {
+            "sleep_quality": 5,
+            "monthly_cash_flow": -12
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Cukup membantu",
+              "text": "Tidurmu membaik, meski ketegangan di bawah permukaan tetap ada.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 5,
+                "housing_stability": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tetap kelelahan",
+              "text": "Penyumbat telinga tidak cukup, dan kamu mulai takut menghadapi malam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -10,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mulai mencari tempat tinggal baru.",
+          "tradeoff": "Memutus kontrak dan membayar penalti, tetapi merebut kembali tidurmu.",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": 12,
+            "housing_stability": -12
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kamu menemukan studio",
+              "text": "Kecil tetapi sunyi, dan kamu merasa lega meski biayanya mahal.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 12,
+                "monthly_cash_flow": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 1500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tidak ada yang kosong",
+              "text": "Pasar sewa sedang ketat, dan untuk sementara kamu terjebak di sini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "housing_stability": -10,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Kenormalan Baru",
+      "narrative": "Kamu dan Maya menemukan ritme: penyumbat telinga di nakasmu, keranjang mandinya di gym. Namun ketika kakak perempuanmu berkunjung, dia berbisik, 'Kamu kelihatan tegang.' Kamu sadar selama berbulan-bulan ini kamu berjalan mengendap-endap.",
+      "prompt": "Pengaturan ini berjalan, tetapi apa harganya bagi rasa nyaman di rumah sendiri?",
+      "scene": {
+        "caption": "Tas menginap kakakmu, penyumbat telingamu tergeletak di meja nakas."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_close",
+      "prop": "suitcase",
+      "why": {
+        "text": "Situasi tinggal yang tampak stabil tetap bisa terasa rapuh.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terbuka kepada Maya soal ketegangan ini.",
+          "tradeoff": "Kejujuran bisa menjernihkan udara, tetapi juga bisa mengguncang pengaturan yang sedang berjalan.",
+          "deltas": {
+            "social_connection": 10,
+            "housing_stability": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia mendengarkan",
+              "text": "Maya mengaku dirinya juga tertekan dan mengusulkan obrolan evaluasi mingguan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "social_connection": 10,
+                "housing_stability": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia bersikap defensif",
+              "text": "Maya merasa disalahkan dan menarik diri ke kamarnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": -10,
+                "housing_stability": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Putuskan pindah saat kontrak berakhir.",
+          "tradeoff": "Rencanakan jalan keluar sekarang, tetapi tahan enam bulan lagi ketegangan sunyi.",
+          "deltas": {
+            "housing_stability": -10,
+            "sleep_quality": 5
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kamu merasa lega",
+              "text": "Memiliki tanggal berakhir membuat keharusan mengendap-endap terasa lebih tertahankan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 5,
+                "housing_stability": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kamu merasa terjebak",
+              "text": "Enam bulan terasa seperti selamanya, dan kamu mulai kesal pada Maya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "social_connection": -10,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "social_connection": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan tukar teman sekamar dengan seorang kenalan.",
+          "tradeoff": "Menyelesaikan masalahmu dengan mencarikan tempat baru untuk Maya, tetapi berisiko dia merasa diusir.",
+          "deltas": {
+            "social_connection": 5,
+            "housing_stability": -12
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia terbuka",
+              "text": "Maya mengaku rindu tinggal bersama sesama perawat dan bersedia menjajaki opsi itu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "social_connection": 10,
+                "housing_stability": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia terluka",
+              "text": "Maya merasa ditolak dan bilang akan pindah keluar secepat yang dia bisa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "housing_stability": -12,
+                "social_connection": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Perpanjangan Kontrak Sewa",
+      "narrative": "Lembar perpanjangan kontrak sewa tergeletak di meja. Maya bertanya, 'Kita lanjut lagi?' Kamu menimbang setahun ini: malam-malam tenang, mandi pukul 3 pagi, langkah berjinjit. Tidurmu lebih baik, namun rumahmu masih terasa seperti lorong bersama.",
+      "prompt": "Apakah kamu menandatangani setahun lagi bersama Maya, atau tinggal sendiri?",
+      "scene": {
+        "caption": "Formulir perpanjangan kontrak, sebatang pena, wajah Maya yang menunggu jawaban."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Setahun hidup berdampingan dengan tenang tetap membawa pengorbanan.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanda tangani satu tahun lagi bersama Maya.",
+          "tradeoff": "Menjaga sewa terjangkau dan malam tenang, tetapi menerima berbagai kompromi.",
+          "deltas": {
+            "monthly_cash_flow": 12,
+            "sleep_quality": 5,
+            "housing_stability": 10
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kamu menandatangani",
+              "text": "Maya tersenyum, dan kalian berdua sepakat meninjau ulang batasan dalam enam bulan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "housing_stability": 10,
+                "sleep_quality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kamu ragu-ragu",
+              "text": "Kamu menandatangani, tetapi simpul di perutmu berbisik bahwa kamu hanya berkompromi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": -5,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tinggal sendiri di sebuah studio.",
+          "tradeoff": "Membayar lebih demi kesendirian, tetapi kehilangan bantalan finansial dan kehadiran tenang Maya.",
+          "deltas": {
+            "monthly_cash_flow": -12,
+            "sleep_quality": 10,
+            "social_connection": -10
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kamu menemukan studio",
+              "text": "Kecil, tetapi kamu tidur lelap untuk pertama kalinya dalam setahun.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 12,
+                "monthly_cash_flow": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "monthly_cash_flow": 1500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Biayanya terasa menyengat",
+              "text": "Kamu menikmati kesunyiannya namun meringis melihat saldo bank tiap bulan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": 5,
+                "monthly_cash_flow": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "monthly_cash_flow": 500
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan perpanjangan enam bulan dengan aturan baru.",
+          "tradeoff": "Membeli waktu untuk memutuskan, tetapi berisiko menunda hal yang tak terelakkan.",
+          "deltas": {
+            "housing_stability": 5,
+            "sleep_quality": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia setuju",
+              "text": "Maya bilang itu kompromi yang adil dan berterima kasih atas kejujuranmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "housing_stability": 10,
+                "social_connection": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "social_connection": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia frustrasi",
+              "text": "Maya menginginkan jawaban pasti dan merasa digantung.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "housing_stability": -10,
+                "social_connection": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "housing_stability": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "quiet_but_broke",
+      "title": "Malam Sunyi, Dompet Tipis",
+      "summary": "Kamu tidur pulas di studio pribadimu, tetapi setiap bulan terasa seperti berjalan di atas tali tipis.",
+      "if": {
+        "min": {
+          "sleep_quality": 75,
+          "monthly_cash_flow": 20
+        }
+      },
+      "uncertain": [
+        "Apakah kenaikan gaji atau pemasukan tambahan tiba sebelum tabungan mengering",
+        "Apakah pemilik rumah akan menaikkan sewa saat perpanjangan kontrak"
+      ],
+      "conclusion": {
+        "headline": "Ketenangan itu nyata, tetapi hitung-hitungannya juga nyata.",
+        "fitWhen": "You value sleep above all and have a clear plan to grow income.",
+        "watchOut": "One unexpected expense can push you into debt.",
+        "takeaways": [
+          "Track every expense for the first three months.",
+          "Build a 3,000 emergency buffer before the deposit clears.",
+          "Negotiate a 24-month lease to lock the rent."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "commute_grind",
+      "title": "Perjalanan Pulang yang Panjang",
+      "summary": "Apartemen satu kamarmu tenang dan terjangkau, tetapi perjalanan harian perlahan menggerus tenagamu.",
+      "if": {
+        "min": {
+          "commute_time": 70,
+          "housing_stability": 70
+        }
+      },
+      "uncertain": [
+        "Apakah pekerjaanmu akan beralih ke jadwal kerja hibrida",
+        "Apakah perluasan jalur metro akan memangkas rutemu"
+      ],
+      "conclusion": {
+        "headline": "Ruang dan ketenangan, dibayar dengan berjam-jam waktu.",
+        "fitWhen": "You can use commute time productively or work hybrid.",
+        "watchOut": "Social isolation creeps in when friends stop inviting you out.",
+        "takeaways": [
+          "Turn the commute into reading or podcast time.",
+          "Schedule one weeknight social plan in the city each week.",
+          "Reassess after six months if fatigue builds."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "housemate_lottery",
+      "title": "Pertaruhan Teman Serumah",
+      "summary": "Teman serumah hasil seleksimu tenang dan baik, tetapi kamu tetap berbagi dinding dan keputusan.",
+      "if": {
+        "min": {
+          "social_connection": 70,
+          "monthly_cash_flow": 60
+        }
+      },
+      "uncertain": [
+        "Apakah kebiasaan teman serumahmu tetap konsisten dalam jangka panjang",
+        "Apakah perubahan pekerjaan memaksa salah satu dari kalian pindah lebih awal"
+      ],
+      "conclusion": {
+        "headline": "Kecocokan yang baik sepadan dengan usaha menyaringnya.",
+        "fitWhen": "You want connection and savings without constant noise.",
+        "watchOut": "Small annoyances can grow if you avoid early conversations.",
+        "takeaways": [
+          "Write a simple roommate agreement on quiet hours.",
+          "Hold a monthly ten-minute check-in.",
+          "Keep a solo backup plan in case the lease breaks."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "sleepless_and_stuck",
+      "title": "Masih Kurang Tidur",
+      "summary": "Kamu sudah mencoba mengatasi kebisingan, tetapi kontrak sewa dan anggaran menahanmu di tempat yang sama.",
+      "if": {
+        "max": {
+          "sleep_quality": 40,
+          "housing_stability": 45
+        }
+      },
+      "uncertain": [
+        "Apakah teman sekamarmu mau berubah setelah pembicaraan serius",
+        "Apakah kenaikan sewa mendadak tetap akan memaksamu pindah"
+      ],
+      "conclusion": {
+        "headline": "Saat keadaan tak bergerak, perbaikan kecil menjadi sangat berarti.",
+        "fitWhen": "You are temporarily stuck and need damage control.",
+        "watchOut": "Chronic sleep loss affects health and work performance.",
+        "takeaways": [
+          "Buy earplugs and a white noise machine today.",
+          "Propose a written quiet-hours agreement to roommates.",
+          "Set a three-month deadline to revisit your options."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "balanced_compromise",
+      "title": "Titik Tengah yang Bisa Dijalani",
+      "summary": "Tak ada opsi yang sempurna, tetapi kamu menemukan kombinasi ketenangan, biaya, dan koneksi yang bertahan.",
+      "if": {},
+      "uncertain": [
+        "Apakah prioritasmu akan bergeser setelah setahun",
+        "Apakah pasar hunian akan mengubah harga sewamu saat perpanjangan"
+      ],
+      "conclusion": {
+        "headline": "Keseimbangan mengalahkan kesempurnaan dalam urusan menyewa rumah.",
+        "fitWhen": "You can tolerate some trade-offs for overall stability.",
+        "watchOut": "Complacency can let small issues grow into big ones.",
+        "takeaways": [
+          "Review your housing budget every six months.",
+          "Keep communication open with whoever shares your walls.",
+          "Save the difference between options as a buffer."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Iklan langsung dari pemilik rumah dan forum lokal mengalahkan biaya perantara bagi penyewa.",
+      "detail": "Pengunggah berbagi cara mereka menemukan apartemen langsung dari pemilik di forum distrik lokal, serta menyarankan mengobrol dengan penghuni, satpam, dan petugas kebersihan untuk mengetahui unit yang kosong. Mereka juga menekankan pentingnya arah hadap: unit menghadap barat bisa melipatgandakan tagihan listrik, jadi hindari meski sewanya tampak murah.",
+      "context": "Guangdong rental tips",
+      "limitations": "Forum availability varies by city",
+      "source_title": "Jika Memberi Kelas Menghindari Jebakan Hidup bagi Penyewa Baru, Apa yang Akan Kamu Bagikan dari Pengalamanmu?",
+      "excerpt": "有些城市有自己的论坛，这里很容易找到房东直租的帖子，比如我以前住番禺的房子就是在番禺168论坛上找到的，现在这个论坛也不知道还在不在。 当然，如果你社牛，可以找小区住户或者保安，保洁聊天，哪个房子在出租他们都知道，聊高兴了，说不定就把房东电话直接给你了。 再说说租什么样子的房子。 租房朝向很重要，朝向错了，电费翻N倍。 这里以广东为例，毕竟我租跟住都在这里，其他省不熟。 首先去掉西晒的房子，再便宜",
+      "source_url": "https://www.zhihu.com/question/2048081805849228419/answer/2056143256879097508",
+      "author_name": "德菈",
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Tinggal sendiri memang menarik, tetapi pengunggah tetap memilih berbagi tempat tinggal demi koneksi.",
+      "detail": "Setelah bertahun-tahun di rumah orang tua dan asrama, pengunggah mendambakan kebebasan tinggal sendiri namun takut kesepian. Mereka memilih berbagi rumah karena menawarkan ruang bersama lebih luas, ruang tamu besar, dapur, balkon, dan kontak manusia sehari-hari. Mereka mengakui repotnya membagi tagihan dan bersih-bersih, tetapi merasa kehangatan sosial lebih berat nilainya untuk saat ini.",
+      "context": "First-time renter debate",
+      "limitations": "Assumes compatible roommates",
+      "source_title": "Pertama Kali Menyewa Tempat Tinggal, Lebih Baik Berbagi Kamar Dulu atau Bayar Lebih untuk Apartemen Sendiri?",
+      "excerpt": "独居很好，但我选择合租 前十几年是在家里住，上大学有室友，刚毕业的我对独居有向往也有恐惧。 一个人下班回家刚进门就能脱掉衣服，瘫在客厅的地毯上。休息好再起来做饭或点外卖，养一只小猫陪着。 不用为了合租谁多用了水电，该谁打扫公共区域卫生 和合租室友是否脾气合得来而烦恼。 但我还是选择合租 我暂时还是喜欢能够和人有些连接 合租比一个人租好的方面 1，可以享受更大的空间，厅厨房阳台都可以很大很舒适 2，",
+      "source_url": "https://www.zhihu.com/question/12733180158/answer/2103428816064533907",
+      "author_name": "我很好",
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Empat perempuan dalam satu unit dua kamar mengungkap bagaimana jadwal tidur yang bentrok merusak istirahat.",
+      "detail": "Pengunggah menceritakan kondisi sempit ketika satu orang tambahan masuk ke kamar yang sudah penuh, membuat tiga ranjang berada dalam satu ruangan. Masalah sebenarnya bukan keamanan atau uang melainkan jadwal: dia butuh tidur pukul sembilan, sementara teman sekamar bermain gim dan menonton drama hingga larut. Dinding bersama dan ritme berbeda membuat istirahat nyaris mustahil.",
+      "context": "Overcrowded shared flat",
+      "limitations": "Small sample, one city",
+      "source_title": "Pertama Kali Menyewa Tempat Tinggal, Lebih Baik Berbagi Kamar Dulu atau Bayar Lebih untuk Apartemen Sendiri?",
+      "excerpt": "比如有一次，我们四个女生租了一个两室一厅，其实原来是三个女生的，我当时租期到了本来要搬走但是遇到点小问题没有马上搬，但是有一个急着过来的女生，是我同住的一个女生的朋友，然后，她就挤进来了。 没错，我们一个房间挤进了三张床，另外一个房间比较小，只有一个女生。 我想说的不是安全问题、人际关系，是相处起来的，作息问题。 我每天晚上很早就困了，不玩游戏也不追剧，9点钟左右就要睡觉了，但是，一个屋子的另外两",
+      "source_url": "https://www.zhihu.com/question/12733180158/answer/2054308127701464195",
+      "author_name": "夜空中最亮的星",
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Jika kamu tidak pernah memasak, berbagi apartemen terasa hampir sama seperti tinggal sendiri.",
+      "detail": "Setelah mencoba tinggal bersama maupun sendiri, pengunggah menyebut perbedaannya kecil bagi yang tidak memasak. Gesekan utamanya hanyalah giliran kamar mandi saat jam sibuk pagi. Selebihnya semua masuk ke kamar masing-masing dan ruang tamu hanya jadi lorong lewat. Membagi biaya utilitas dan internet membuat berbagi hunian jauh lebih murah dibanding tinggal sendiri.",
+      "context": "Shared vs solo comparison",
+      "limitations": "Ignores noise and sleep issues",
+      "source_title": "Pertama Kali Menyewa Tempat Tinggal, Lebih Baik Berbagi Kamar Dulu atau Bayar Lebih untuk Apartemen Sendiri?",
+      "excerpt": "我自己两种都住过。合租过，也自己住过，但没住过那种正儿八经的“单身公寓”。我说说我自己的感受。 合租，基本就是小区里几室一厅那种。我的经验是，只要你不做饭，合租和自己住的差别其实不大。唯一的麻烦就是洗澡要错开时间，早上赶着上班，卫生间被人占了，确实有点烦。其他时候，各回各屋，互不打扰，客厅基本就是个过道。你不做饭，就不会跟室友抢厨房，矛盾也就少了大半。水电燃气平摊，网费平摊，算下来比自己住划算不少",
+      "source_url": "https://www.zhihu.com/question/12733180158/answer/2051948488947131693",
+      "author_name": "Rita",
+      "tags": [
+        "money",
+        "roommate_solo"
+      ]
+    }
+  ],
+  "stress": []
+}

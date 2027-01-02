@@ -1,0 +1,3921 @@
+{
+  "id": "cofounder_split",
+  "cat": "startup",
+  "order": 24,
+  "category": "Venture",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": true,
+  "title": "Beranikah Kamu Mengeluarkan Rekan Pendiri Sendiri?",
+  "question": "Beranikah Kamu Mengeluarkan Rekan Pendiri Sendiri?",
+  "blurb": "Delapan bulan berjalan, rekan 50/50-mu selalu melewatkan tenggat sementara cadangan kas perusahaan menyusut tiap minggu.",
+  "anim": [
+    "boardroom",
+    {
+      "time": "overcast",
+      "obj": "handshake_split"
+    }
+  ],
+  "queries": [
+    "创业 合伙人划水 股权分配 散伙 真实经历"
+  ],
+  "indicators": [
+    {
+      "id": "runway_health",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Kesehatan Cadangan Kas",
+      "hint": "Berapa bulan uang tunai tersisa sebelum perusahaan harus berubah bentuk."
+    },
+    {
+      "id": "trust_index",
+      "icon": "heart",
+      "start": 50,
+      "label": "Indeks Kepercayaan",
+      "hint": "Seberapa aman perasaanmu menyerahkan tanggung jawab nyata kepada rekan pendirimu."
+    },
+    {
+      "id": "delivery_record",
+      "icon": "briefcase",
+      "start": 50,
+      "label": "Rekam Pengiriman",
+      "hint": "Janji yang berhasil dikirim dibanding tenggat waktu yang meleset selama beberapa bulan terakhir."
+    },
+    {
+      "id": "equity_clarity",
+      "icon": "book",
+      "start": 50,
+      "label": "Kejelasan Ekuitas",
+      "hint": "Apakah jadwal vesting, peran, dan ketentuan keluar tercatat hitam di atas putih."
+    },
+    {
+      "id": "team_morale",
+      "icon": "users",
+      "start": 50,
+      "label": "Semangat Tim",
+      "hint": "Apa yang dibaca oleh anggota tim lainnya dari dinamika kemitraan kalian."
+    }
+  ],
+  "profile": [
+    {
+      "id": "equity_state",
+      "label": "Apa yang sebenarnya tertulis dalam dokumen ekuitas kalian saat ini?",
+      "type": "select",
+      "why": "Dokumen hukum menentukan seberapa besar daya tawar yang diberikan setiap jalur kepadamu.",
+      "options": [
+        [
+          "equal_none",
+          "50/50 atas dasar kesepakatan lisan, tanpa vesting"
+        ],
+        [
+          "equal_vesting",
+          "50/50 dengan jadwal vesting tertulis"
+        ],
+        [
+          "uneven",
+          "Pembagian tidak merata, satu pendiri jelas memimpin"
+        ]
+      ]
+    },
+    {
+      "id": "miss_pattern",
+      "label": "Seperti apa pola keterlambatan penyerahan kerja yang terjadi?",
+      "type": "select",
+      "why": "Pola kejadian menunjukkan apakah masalahnya ada pada kapasitas, prioritas, atau niat.",
+      "options": [
+        [
+          "capacity",
+          "Kesenjangan keterampilan atau waktu, dan dia mengakuinya"
+        ],
+        [
+          "avoidance",
+          "Janji terus meleset diikuti serangkaian alasan"
+        ],
+        [
+          "drift",
+          "Dia tampak sudah tidak peduli lagi pada misi perusahaan"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Tulis Ulang Kesepakatan",
+      "summary": "Tuangkan vesting, batasan peran, dan tangga pencapaian target ke atas kertas lalu minta rekan pendirimu menandatanganinya.",
+      "prologue": "Kamu mencetak dua salinan, menggeser satu salinan ke seberang meja kafe, dan mengucapkan kalimat yang sudah kamu latih seminggu penuh: pembagian tetap 50/50, tetapi saham itu kini harus didapatkan secara bertahap kuartal demi kuartal.",
+      "best": [
+        "Pendiri yang masih ingin terus membangun perusahaan bersama",
+        "Mitra yang merespons struktur kerja lebih baik daripada pendekatan emosional"
+      ],
+      "costs": [
+        "Satu minggu penuh ketegangan ketika persahabatan terasa rapuh",
+        "Kamu menanggung rasa canggung sebagai pihak yang pertama kali mengangkat masalah ini"
+      ],
+      "assumptions": [
+        "Rekan pendirimu masih ingin perusahaan ini menang",
+        "Tim sanggup menyerap penataan ulang yang terbuka"
+      ],
+      "zone": "cafe_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "start_event": "a1",
+      "anim": [
+        "boardroom",
+        {
+          "time": "day",
+          "obj": "term_sheet"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Datangkan Penengah",
+      "summary": "Undang penasihat netral untuk menata ulang target dan mengikat kalian berdua pada papan skor bersama.",
+      "prologue": "Kamu memesan ruang rapat yang tenang, memberi ringkasan kepada penasihat yang kamu percaya, lalu membiarkan suara ketiga menanyakan hal yang selama ini terlalu sulit kamu tanyakan: apa sebenarnya komitmen masing-masing, dan apa konsekuensinya jika meleset lagi?",
+      "best": [
+        "Pasangan bisnis yang lebih mudah berkomunikasi melalui pihak ketiga",
+        "Situasi di mana kedua pendiri sama-sama merasa tidak didengarkan"
+      ],
+      "costs": [
+        "Uang dan berminggu-minggu waktu tercurah ke proses alih-alih produk",
+        "Penasihat mungkin mengangkat hal-hal yang lebih suka kamu kubur"
+      ],
+      "assumptions": [
+        "Kedua pendiri bersedia menerima penilaian pihak luar",
+        "Perselisihan inti bisa diperbaiki dengan aturan main yang lebih jelas"
+      ],
+      "zone": "office_tower",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "start_event": "b1",
+      "anim": [
+        "cafe",
+        {
+          "time": "dusk",
+          "obj": "shield_boundary"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Pisah Bersih, Pembukuan Rapi",
+      "summary": "Negosiasikan pembelian kembali saham secara adil sekarang, sebelum rasa kesal meracuni struktur kepemilikan dan tim.",
+      "prologue": "Kamu membuka lembar kerja tengah malam, mendaftar apa yang masing-masing bawa sejak awal, lalu menyusun angka yang memungkinkan kalian berdua pergi dengan bermartabat dan perusahaan tetap berjalan.",
+      "best": [
+        "Pendiri yang prioritas hidupnya memang sudah berseberangan",
+        "Perusahaan di mana masalah sejatinya adalah hilangnya arah bersama, bukan kurangnya keahlian"
+      ],
+      "costs": [
+        "Kehilangan sosok yang keunggulannya menutupi kekuranganmu",
+        "Reorganisasi terbuka yang menyakitkan bagi seluruh tim"
+      ],
+      "assumptions": [
+        "Pembelian kembali saham masih terjangkau dengan cadangan kas saat ini",
+        "Pendiri yang keluar lebih memilih jalan keluar bersih daripada pertikaian"
+      ],
+      "zone": "night_apartment",
+      "mood": "night",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "start_event": "c1",
+      "anim": [
+        "senate",
+        {
+          "time": "overcast",
+          "obj": "handshake_split"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Dua Salinan, Satu Bekas Cangkir Kopi",
+      "narrative": "Kamu menggeser lembar vesting melewati meja kafe. Priya membacanya dua kali, rahangnya mengeras, lalu berkata, 'Jadi menurutmu aku belum pantas mendapatkan ini?' Pena itu tergeletak tak tersentuh di samping latte-nya yang sudah dingin.",
+      "prompt": "Dia belum menandatangani. Bagaimana kamu menjaga momen ini?",
+      "scene": {
+        "caption": "Meja kafe, cahaya pagi, dua salinan dokumen di antara dua cangkir"
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Dokumen di atas meja adalah satu-satunya cara agar ekspektasi bertahan melewati pekan yang buruk.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bimbing dia menelusuri tangga pencapaian target baris demi baris",
+          "tradeoff": "Lambat dan sabar, berisiko terdengar seperti menggurui",
+          "deltas": {
+            "trust_index": 6,
+            "equity_clarity": 9,
+            "team_morale": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia Melihat Logikanya",
+              "text": "Priya menyusuri kolom kuartal dengan jarinya, mengangguk sekali, dan mengakui aturan ini lebih adil dari yang dia khawatirkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 8,
+                "equity_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Penjelasan Berbalik Arah",
+              "text": "Di tengah kuartal kedua dia mendorong kursinya ke belakang. 'Kamu melatih ini seperti presentasi investor,' katanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -7,
+                "team_morale": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a2b"
+            }
+          ],
+          "delayedEffects": [
+            {
+              "afterSteps": 2,
+              "deltas": {
+                "equity_clarity": -7,
+                "trust_index": -4
+              },
+              "title": "Ketidakjelasan vesting mencuat saat uji tuntas",
+              "text": "Dua sprint kemudian, calon investor awal mempermasalahkan kesepakatan lisan tanpa dokumen sejak hari pertama."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tanyakan apa yang sebenarnya dia inginkan sebelum menyodorkan kertas",
+          "tradeoff": "Kamu bisa kehilangan argumen soal vesting sepenuhnya",
+          "deltas": {
+            "trust_index": 10,
+            "team_morale": 5,
+            "equity_clarity": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia Menyebut Ketakutan Sebenarnya",
+              "text": "'Aku takut diturunkan pangkat di perusahaanku sendiri,' akunya. Kontrak itu mendadak terasa seperti masalah nomor dua.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "team_morale": 7
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia Menghindari Pertanyaan",
+              "text": "Priya mengangkat bahu dan berkata 'terserah kamu saja,' lalu memeriksa ponselnya. Kertas itu tetap kosong.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -4,
+                "equity_clarity": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "equity_clarity": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ],
+          "flags": [
+            "audited_vesting"
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Katakan pembagian saham berubah jika dia menolak tanda tangan",
+          "tradeoff": "Nada ultimatum yang bisa meretakkan kemitraan hingga terbuka lebar",
+          "deltas": {
+            "equity_clarity": 12,
+            "trust_index": -10,
+            "team_morale": -6
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia Mengalah Lebih Dulu",
+              "text": "Priya terdiam, lalu menarik kertas itu ke arahnya. 'Baik. Tapi aku ingat kejadian ini,' katanya dengan pena menggantung.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 10,
+                "trust_index": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_health": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Ruangan Membeku",
+              "text": "Dia melipat lembaran itu menjadi dua tanpa membacanya. 'Kalau begitu mungkin kita memang tidak seharusnya melakukan ini,' katanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ],
+      "mechanic": [
+        "negotiation",
+        "info_discovery"
+      ],
+      "deadline": "Tinjauan Vesting 48 Jam"
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Tangga Target Mulai Bertahan",
+      "narrative": "Priya merilis perombakan API dua hari lebih cepat dan mengumumkannya sendiri di kanal tim. Lembar vesting kini tertempel di dinding, dicentang spidol hijau. Untuk pertama kalinya setelah berbulan-bulan, kantor terdengar seperti tempat orang-orang yang bisa menang.",
+      "prompt": "Momentum ini nyata. Apa yang kamu lakukan dengannya?",
+      "scene": {
+        "caption": "Dinding kantor, tangga pencapaian target tercetak, centang hijau dari spidol"
+      },
+      "zone": "office_tower",
+      "action": "work_laptop",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Janji-janji kecil yang ditepati adalah satu-satunya mata uang yang sanggup membangun ulang kemitraan.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Kunci tangga target ke dalam daftar pemegang saham lewat pengacara",
+          "tradeoff": "Memakan biaya tunai dan mengirim sinyal ketidakpercayaan kepada Priya",
+          "deltas": {
+            "equity_clarity": 12,
+            "runway_health": -6,
+            "trust_index": -3
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ditandatangani dan Diarsipkan",
+              "text": "Revisi pengacara terbilang ringan. Priya menandatangani tanpa drama dan mengajak meninjau versi berikutnya bersama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "trust_index": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 60
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia Membacanya sebagai Jebakan",
+              "text": "'Kamu menyewa pengacara di belakangku,' kata Priya, dan centang hijau di dinding seketika kehilangan maknanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -10,
+                "team_morale": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Rayakan kemenangan ini dan simpan niat baiknya",
+          "tradeoff": "Tidak ada yang diresmikan selagi suasana sedang hangat",
+          "deltas": {
+            "trust_index": 10,
+            "team_morale": 9,
+            "equity_clarity": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Makan Malam Sungguhan Bersama",
+              "text": "Kalian memesan ramen enak dan mengobrol soal produk, bukan dokumen hukum. Priya tertawa untuk pertama kalinya dalam berminggu-minggu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "team_morale": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_morale": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Niat Baik Tanpa Pagar Pengaman",
+              "text": "Pekan hangat berlalu dan lembar target diam-diam berhenti dicentang. Tidak ada yang menjelaskan alasannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "equity_clarity": -8,
+                "team_morale": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "equity_clarity": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Dorong target lebih besar dan pacu tim lebih keras",
+          "tradeoff": "Momentum masih rapuh, memaksakan batas bisa mematahkannya",
+          "deltas": {
+            "delivery_record": 9,
+            "team_morale": -7,
+            "runway_health": -5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Taruhan Jarak Jauh Terbayar",
+              "text": "Tim menembus target agresif dan demo berhasil memukau. Priya tampak kelelahan tetapi bangga.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "delivery_record": 12,
+                "runway_health": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_health": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kelelahan Melanda Ruangan",
+              "text": "Dua insinyur mengundurkan diri dan Priya berhenti membalas pesan lewat pukul sembilan malam. Centang hijau pun terhenti.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "team_morale": -12,
+                "delivery_record": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "team_morale": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "label": "Usulkan jadwal vesting objektif berbasis pencapaian target",
+          "tradeoff": "Menggunakan metrik penyerahan kerja yang jelas untuk menyelaraskan kedua pendiri secara adil.",
+          "if": {
+            "any": [
+              {
+                "flag": "audited_vesting"
+              },
+              {
+                "min": {
+                  "equity_clarity": 54
+                }
+              }
+            ]
+          },
+          "deltas": {
+            "equity_clarity": 7,
+            "trust_index": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "baseWeight": 100,
+              "band": "high",
+              "title": "Vesting berbasis target membuka fokus yang tenang",
+              "text": "Gerbang pencapaian yang jelas menyingkirkan tebak-tebakan pribadi dari pembagian ekuitas.",
+              "deltas": {},
+              "next": "a3a"
+            }
+          ],
+          "next": "a3a"
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ],
+      "mechanic": [
+        "negotiation",
+        "conflict_resolution"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Lembaran di Dalam Laci",
+      "narrative": "Priya berhenti menghadiri rapat harian. Ketika kamu menanyakan target, dia menyebut lembaran itu 'proyekmu, bukan proyek kita.' Dua salinannya teronggok di laci mejanya, salah satunya masih belum diteken, dan kebisuan ini mulai membuat kalian kehilangan calon karyawan.",
+      "prompt": "Gesekan kini bersifat struktural. Bagaimana kamu melangkah?",
+      "scene": {
+        "caption": "Apartemen malam hari, cahaya layar laptop, kontrak tanpa tanda tangan di atas meja"
+      },
+      "zone": "night_apartment",
+      "action": "read_contract",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kekesalan yang tak terucap berlipat ganda lebih cepat daripada utang mana pun.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Undang penasihat netral untuk menata ulang target",
+          "tradeoff": "Kamu memberi pengaruh nyata kepada orang luar atas hubungan kalian berdua",
+          "deltas": {
+            "trust_index": 7,
+            "equity_clarity": 6,
+            "runway_health": -5
+          },
+          "zone": "transit_bridge",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Mediator Menembus Kebuntuan",
+              "text": "Penasihat meminta kalian berdua mengucapkan satu hal yang selama ini dihindari. Priya mengakui dirinya bersembunyi karena takut, bukan malas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "equity_clarity": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dua Melawan Satu",
+              "text": "Priya menganggap penasihat itu sekutumu dan membisu sepanjang sesi. Penataan ulang tidak pernah benar-benar terjadi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -8,
+                "team_morale": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tuliskan surat jujur untuknya dan minta balasan serupa",
+          "tradeoff": "Lambat dan rentan, tanpa jaminan dia mau menemuimu di tengah",
+          "deltas": {
+            "trust_index": 9,
+            "team_morale": 4,
+            "equity_clarity": -3
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia Membalas Suratmu",
+              "text": "Balasannya sepanjang tiga halaman dan jujur. Dia menamai ketakutannya akan terlihat tidak mampu, lalu meminta membangun ulang tangga target bersama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "team_morale": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tidak Ada Balasan",
+              "text": "Suratmu dibiarkan tanpa jawaban selama sembilan hari. Ketika akhirnya dia mengirim pesan, isinya hanya soal tagihan vendor.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -6,
+                "team_morale": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tingkatkan tekanan: katakan kemitraan ini berada di ujung tanduk",
+          "tradeoff": "Membakar sisa-sisa ruang kompromi yang tersisa",
+          "deltas": {
+            "equity_clarity": 8,
+            "trust_index": -9,
+            "team_morale": -7
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Akhirnya Dia Terlibat",
+              "text": "Priya muncul keesokan paginya membawa kopi dan usulan balasan. Ancaman itu bekerja, namun meninggalkan harga yang harus dibayar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 10,
+                "trust_index": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_health": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia Mengemas Barang",
+              "text": "'Kalau memang sudah berakhir, katakan saja,' ujarnya, lalu mulai memasukkan isi mejanya ke dalam kotak kardus.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "team_morale": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Penataan Ulang Bertahan, Sebagian Besar",
+      "narrative": "Tangga target baru sudah ditandatangani dan ditempel di dekat pintu. Priya menuntaskan tiga dari empat target dan memberitahumu lebih dulu sebelum ditanya saat target keempat bakal meleset. Belum sempurna. Namun akhirnya jujur, dan perbedaannya terasa di seluruh ruangan.",
+      "prompt": "Dengan penataan ulang yang bertahan, apa yang kamu lindungi selanjutnya?",
+      "scene": {
+        "caption": "Jendela menara perkantoran, tangga target bertanda tangan terpasang di dekat pintu"
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Akuntabilitas yang bertahan melewati pekan buruk jauh lebih berharga daripada satu kuartal sempurna.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Serahkan peran publik kepadanya dalam pemaparan laporan investor",
+          "tradeoff": "Membagi sorotan panggung sekaligus tanggung jawab jika gagal",
+          "deltas": {
+            "trust_index": 10,
+            "delivery_record": 6,
+            "team_morale": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia Menguasai Ruangan",
+              "text": "Priya membawakan laporan sendiri dan menjawab pertanyaan sulit tanpa berkedip. Para investor memperhatikannya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 10,
+                "delivery_record": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 60
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kebiasaan Lama Muncul Kembali",
+              "text": "Di bawah tekanan dia kembali menyalahkan para insinyur. Kamu turun tangan, dan seisi ruangan melihat celah retaknya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -6,
+                "team_morale": -7
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Diam-diam mulai mendokumentasikan jalur pembelian saham bersih",
+          "tradeoff": "Asuransi terhadap kemitraan yang justru sedang kamu coba selamatkan",
+          "deltas": {
+            "equity_clarity": 11,
+            "trust_index": -6,
+            "runway_health": -4
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Siap Jika Dibutuhkan",
+              "text": "Ketentuan pembelian saham itu tersimpan di laci tanpa terpakai. Mengetahui rencana cadangan itu ada membuatmu lebih tenang di ruangan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "trust_index": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "equity_clarity": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia Menemukan Berkasnya",
+              "text": "Priya membuka folder bersama dan melihat draf pembelian saham. 'Jadi ini maksud semuanya,' katanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Gunakan niat baik yang ada untuk membicarakan pembagian saham secara tegas",
+          "tradeoff": "Mempertaruhkan penataan ulang demi menuntaskan akar persoalan di bawahnya",
+          "deltas": {
+            "equity_clarity": 8,
+            "trust_index": 4,
+            "team_morale": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Angka Nyata Mulai Terbentuk",
+              "text": "Untuk pertama kalinya kalian berdua menyebut seperti apa pembagian adil setelah vesting. Angkanya tetap mendekati 50/50.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "trust_index": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Luka Lama Terbuka Lagi",
+              "text": "Yang dia dengar adalah 'kamu tidak pantas mendapat separuh', dan ketenangan sebulan penuh menguap dalam satu kalimat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -9,
+                "team_morale": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "equity_clarity": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ],
+      "mechanic": [
+        "multi_stage"
+      ],
+      "variants": [
+        {
+          "id": "a3a_v1",
+          "if": {
+            "flag": "audited_vesting"
+          },
+          "title": "Penataan Ulang Bertahan, Sebagian Besar (Siap)"
+        }
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Bulan 12",
+      "title": "Buku Kas Ditutup",
+      "narrative": "Dua belas bulan berjalan, lembar cadangan kas dan lembar vesting berdampingan di atas meja. Priya menatap keduanya, lalu menatapmu. Apa pun yang kamu putuskan sekarang, buku kas berhenti menjadi draf dan berubah menjadi catatan sejarah.",
+      "prompt": "Ini saat perhitungan akhir. Apa yang kamu tanda tangani?",
+      "scene": {
+        "caption": "Teras pandang cakrawala, dua kursi, kota di bawah sana, berkas dokumen di atas meja"
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kesepakatan yang kamu tanda tangani sekarang adalah tempat kamu akan hidup bertahun-tahun ke depan.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanda tangani kesepakatan tertulis ulang bersama-sama",
+          "tradeoff": "Kamu tetap terikat dengan seseorang yang dulu pernah bersembunyi darimu",
+          "deltas": {
+            "trust_index": 8,
+            "equity_clarity": 10,
+            "team_morale": 6
+          },
+          "zone": "horizon_overlook",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dua Tanda Tangan, Satu Perusahaan",
+              "text": "Priya menandatangani lebih dulu, lalu kamu. Katanya, 'Tanya aku lagi setahun lagi.' Kali ini kamu memercayainya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "equity_clarity": 10,
+                "team_morale": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Ditandatangani, Masih Waspada",
+              "text": "Tinta mengering tetapi kepercayaan belum sepenuhnya pulih. Kalian bekerja dengan baik, hati-hati, sambil tetap menjaga jarak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -4,
+                "team_morale": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Ambil pembelian saham bersih dan berpisah sebagai sekutu",
+          "tradeoff": "Kamu kehilangan separuh tenaga pembangun dan seluruh sejarah bersama",
+          "deltas": {
+            "equity_clarity": 12,
+            "runway_health": -8,
+            "trust_index": 4,
+            "team_morale": -6
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "day",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Jabat Tangan di Gerbang",
+              "text": "Priya menandatangani pembelian saham dan memelukmu sekali. 'Bangun sesuatu yang hebat,' katanya, lalu berjalan menuju gerbang keberangkatan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "trust_index": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "equity_clarity": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Serah Terima Dingin",
+              "text": "Dokumennya bersih, tetapi perpisahannya tidak. Dia pergi tanpa sepatah kata pun tentang tahun-tahun sebelumnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -8,
+                "team_morale": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Bubarkan kemitraan sepenuhnya",
+          "tradeoff": "Perusahaan berakhir, persahabatan mungkin juga tak selamat",
+          "deltas": {
+            "equity_clarity": 8,
+            "trust_index": -10,
+            "team_morale": -10,
+            "runway_health": -6
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Akhir yang Sunyi",
+              "text": "Kalian membagi aset, membatalkan sewa kantor, dan duduk di trotoar bersama kardus terakhir. Tak satu pun bersuara.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 10,
+                "trust_index": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_health": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Perpisahan Pahit",
+              "text": "Pengacara saling berkirim email selama enam minggu. Kamu tak pernah berbicara dengan Priya lagi, dan kisah kalian berakhir di dalam map arsip.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -12,
+                "runway_health": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Ruang Rapat yang Sunyi",
+      "narrative": "Kamu menyewa ruang rapat kecil berisi papan tulis dan dua kursi. Penasihat bernama Mara mendengarkan kalian berdua berbicara. Dia meminta daftar janji yang pernah dibuat. Rekan pendirimu, Alex, menatap permukaan meja, lalu berkata, 'Aku tidak ingat pernah menyetujui itu.'",
+      "prompt": "Bagaimana kamu merespons ketika Alex menyangkal komitmen tersebut?",
+      "scene": {
+        "caption": "Ruang rapat sunyi dengan papan tulis penuh target yang tintanya mulai memudar."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Mendatangkan penengah hanya berhasil jika kalian berdua menerima sejarah yang sama. Penyangkalan Alex adalah ujian pertama.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tunjukkan catatan tertulis soal tenggat yang terlewat.",
+          "tradeoff": "Kamu berisiko membuat Alex defensif, tetapi kamu menambatkan pembicaraan pada fakta.",
+          "deltas": {
+            "trust_index": -5,
+            "delivery_record": 10
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Fakta berbicara",
+              "text": "Mara mengangguk dan meminta Alex menanggapi tiap butir. Bahu Alex menurun. Suasana ruang bergeser dari penyangkalan ke pemecahan masalah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 5,
+                "delivery_record": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tembok pertahanan",
+              "text": "Alex menepis buku catatan itu dan menuduhmu mencatat skor layaknya bos, bukan mitra. Pertanyaan penasihat menjadi makin tajam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -10,
+                "team_morale": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta Alex menceritakan apa yang sebenarnya dia ingat.",
+          "tradeoff": "Kamu memberi panggung kepada Alex dengan harapan kejujuran muncul, tetapi berisiko kehilangan arah pembicaraan.",
+          "deltas": {
+            "trust_index": 5,
+            "delivery_record": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Celah yang jujur",
+              "text": "Alex mengakui dia melupakan beberapa janji karena merasa kewalahan. Mara mencatat kedua versi. Jembatan tipis mulai terlihat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 10,
+                "team_morale": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_morale": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kabut ingatan",
+              "text": "Alex memberi jawaban mengambang, dan penasihat kesulitan mengunci fakta. Kalian keluar ruangan tanpa catatan bersama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -5,
+                "delivery_record": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "delivery_record": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan jeda sebentar dan bicara berdua dengan Alex.",
+          "tradeoff": "Kamu keluar dari struktur penengah, yang bisa membangun kepercayaan atau terlihat seperti persekongkolan.",
+          "deltas": {
+            "trust_index": 10,
+            "delivery_record": -5
+          },
+          "zone": "transit_bridge",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kejelasan pribadi",
+              "text": "Di lorong, Alex mengakui dirinya memang menghindari pekerjaan. Dia setuju membiarkan Mara menetapkan target. Kamu merasakan secercah harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "delivery_record": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kesepakatan ruang belakang",
+              "text": "Alex tidak menyetujui apa pun dan menuduhmu mencoba memanipulasi penasihat. Obrolan pribadi itu justru memperdalam keretakan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Papan Skor",
+      "narrative": "Mara menyiapkan dasbor bersama: hasil kerja mingguan, cliff vesting, dan piagam peran. Alex menandatanganinya, tetapi dua minggu kemudian satu demo penting meleset. Kamu melihat pola lama kembali berulang.",
+      "prompt": "Alex melewatkan target pertama di bawah papan skor baru. Apa yang kamu lakukan?",
+      "scene": {
+        "caption": "Layar laptop menampilkan dasbor penuh tugas terlambat berwarna merah."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Papan skor penengah hanya bekerja jika kamu menegakkannya. Ini momen menguji apakah Alex menghormati proses.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Panggil sesi darurat bersama Mara.",
+          "tradeoff": "Kamu menaikkan eskalasi, yang bisa memaksa akuntabilitas tetapi berisiko mempermalukan Alex.",
+          "deltas": {
+            "delivery_record": 10,
+            "trust_index": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Akuntabilitas ditegakkan",
+              "text": "Mara menjabarkan konsekuensinya: target meleset memicu penundaan vesting. Alex yang malu akhirnya berkomitmen pada rencana pemulihan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "delivery_record": 12,
+                "equity_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "equity_clarity": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dipermalukan di depan orang",
+              "text": "Alex merasa disergap lalu menarik diri. Sesi berakhir dalam kesunyian dan celah yang lebih dalam di antara kalian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bicara empat mata dengan Alex terlebih dahulu.",
+          "tradeoff": "Kamu menunjukkan empati, tetapi berisiko membiarkan keterlambatan berlalu tanpa sanksi.",
+          "deltas": {
+            "trust_index": 10,
+            "delivery_record": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pengakuan jujur",
+              "text": "Alex mengaku konsentrasinya terpecah oleh masalah keluarga. Kalian menyepakati tenggat revisi dan melaporkannya ke Mara bersama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "delivery_record": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Alasan lagi",
+              "text": "Alex berjanji akan bekerja lebih baik tanpa rencana konkret. Dasbor tetap merah, dan kamu meragukan proses ini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -5,
+                "delivery_record": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "delivery_record": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Terapkan konsekuensi yang sudah disepakati secara diam-diam.",
+          "tradeoff": "Kamu mengikuti kontrak tanpa drama, tetapi Alex bisa menilaimu dingin.",
+          "deltas": {
+            "delivery_record": 5,
+            "trust_index": -10
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Penegakan senyap",
+              "text": "Kamu mencatat target yang meleset dan menyesuaikan jadwal vesting Alex sesuai perjanjian. Alex menyadarinya tetapi tidak berkata apa-apa.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "delivery_record": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "equity_clarity": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Sikap dingin",
+              "text": "Alex merasa dihukum tanpa diajak bicara. Kepercayaan terkikis, dan dia mulai absen dari rapat sama sekali.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Retakan di Meja Rapat",
+      "narrative": "Setelah pertemuan pertama yang tegang, Alex berhenti menghadiri sesi penasihat. Mara memberitahumu bahwa proses ini hanya berjalan jika kedua belah pihak hadir. Kamu menghadapi pilihan: mendesak lebih keras atau mencari cara lain.",
+      "prompt": "Alex memboikot penengah. Bagaimana kamu membawanya kembali?",
+      "scene": {
+        "caption": "Sebuah kursi kosong di meja konferensi, berkas-berkas berserakan."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "why": {
+        "text": "Penengah tanpa kedua pemain hanyalah penonton. Kamu harus memutuskan apakah akan memaksa partisipasi atau mengganti taktik.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Beri Alex ultimatum: hadir atau kita berpisah.",
+          "tradeoff": "Kamu menarik garis tegas, mempertaruhkan kemitraan demi memaksa satu keputusan.",
+          "deltas": {
+            "trust_index": -10,
+            "delivery_record": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Alex kembali",
+              "text": "Alex muncul dengan wajah marah namun tetap hadir. Dia menyetujui satu sesi lagi. Penengah kembali punya peluang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 5,
+                "delivery_record": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Alex pergi",
+              "text": "Alex berkata sudah muak dengan penengah lalu bergegas keluar. Kamu tertinggal bersama selembar kontrak dan kemitraan yang pecah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 35
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta Mara memediasi pertemuan empat mata dengan Alex.",
+          "tradeoff": "Kamu mendelegasikan pembicaraan berat, berharap suara netral sanggup menembus kebuntuan.",
+          "deltas": {
+            "trust_index": 5,
+            "delivery_record": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Terobosan",
+              "text": "Mara membuat Alex mengaku bahwa dia merasa tersisih. Dia setuju kembali jika peran didefinisikan ulang. Jalur baru terbuka.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 10,
+                "equity_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tidak datang",
+              "text": "Alex juga tidak hadir menemui Mara. Dia memberitahumu bahwa proses ini sudah mati kecuali ada sesuatu yang berubah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -10,
+                "delivery_record": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "delivery_record": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan pertukaran peran sementara untuk membangun ulang empati.",
+          "tradeoff": "Kamu mengacak tanggung jawab, yang bisa menyegarkan dinamika tetapi berisiko memicu kebingungan baru.",
+          "deltas": {
+            "trust_index": 10,
+            "delivery_record": -10
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Empati tumbuh",
+              "text": "Alex mengambil alih tugasmu selama seminggu dan merasakan sendiri tekanannya. Dia kembali ke meja rapat dengan rasa hormat baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "team_morale": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_morale": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kekacauan",
+              "text": "Pertukaran peran membingungkan klien dan menunda pekerjaan. Alex menyalahkanmu atas kekacauan ini, dan kredibilitas penengah merosot.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -10,
+                "delivery_record": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "delivery_record": 35
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Penataan Ulang",
+      "narrative": "Mara mengusulkan piagam baru: peran yang jelas, jadwal vesting 4 tahun dengan cliff 1 tahun, dan tinjauan bulanan. Alex membacanya perlahan, lalu menatapmu. 'Apa kamu benar-benar yakin ini bisa memperbaiki kita?'",
+      "prompt": "Bagaimana kamu menjawab pertanyaan Alex?",
+      "scene": {
+        "caption": "Piagam tercetak di atas meja, dua batang pena tergeletak di sampingnya."
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "contract",
+      "why": {
+        "text": "Penataan ulang dari penengah sudah di atas meja. Jawabanmu akan menentukan apakah Alex menandatangani atau pergi.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Katakan ya, tetapi hanya jika kita berdua berkomitmen penuh.",
+          "tradeoff": "Kamu menyatakan harapan tetapi menuntut usaha setara, berisiko memicu kebuntuan baru.",
+          "deltas": {
+            "trust_index": 10,
+            "equity_clarity": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Komitmen bersama",
+              "text": "Alex mengangguk lalu menandatangani. Kalian berdua menyetujui tinjauan bulanan. Piagam penengah menjadi fondasi baru kalian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "delivery_record": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keraguan",
+              "text": "Alex menandatangani tetapi dengan keengganan yang tampak jelas. Kamu bertanya-tanya apakah komitmen ini nyata atau sekadar di atas kertas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -5,
+                "delivery_record": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Akui kamu tidak yakin, tetapi kamu ingin mencoba.",
+          "tradeoff": "Kamu menunjukkan kerapuhan, yang bisa membangun kepercayaan atau membuka celah keraguanmu.",
+          "deltas": {
+            "trust_index": 12,
+            "delivery_record": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Ikatan yang jujur",
+              "text": "Alex menghargai kejujuranmu. Dia menandatangani dan mengusulkan pengecekan mingguan. Peran penengah menyusut seiring kalian terhubung kembali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 12,
+                "team_morale": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_morale": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keraguan tetap tinggal",
+              "text": "Alex menandatangani tetapi bilang keraguanmu menular. Piagam terasa rapuh, dan kalian berdua bertanya-tanya apakah sudah terlambat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -10,
+                "team_morale": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "team_morale": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tunjuk datanya: penengah terbukti memperbaiki pengiriman kerja kita.",
+          "tradeoff": "Kamu bersandar pada metrik, yang bisa meyakinkan Alex atau membuatnya merasa seperti angka statistik.",
+          "deltas": {
+            "delivery_record": 10,
+            "trust_index": -5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Data menang",
+              "text": "Alex memeriksa dasbor dan melihat peningkatannya. Dia menandatangani, diyakinkan oleh bukti nyata di atas emosi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "delivery_record": 12,
+                "equity_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "delivery_record": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Terasa seperti angka",
+              "text": "Alex menandatangani tetapi berkata kamu lebih peduli pada metrik daripada manusia. Jurang kepercayaan melebar meski piagam sudah diteken.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "team_morale": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12",
+      "title": "Perhitungan Akhir",
+      "narrative": "Setahun berjalan, Mara memanggil pertemuan terakhir. Piagam itu terbukti bekerja atau gagal total. Alex duduk di hadapanmu, tampak lelah. Penasihat menanyakan hal yang sama-sama kalian hindari: 'Apakah kalian masih ingin terus membangun bersama?'",
+      "prompt": "Apa jawabanmu?",
+      "scene": {
+        "caption": "Ruang rapat dengan papan tulis penuh target satu tahun, sebagian hijau, sebagian merah."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Satu tahun bersama penengah bermuara pada momen ini. Jawabanmu akan menentukan babak berikutnya atau mengakhirinya.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ya, tetapi penengah harus tetap mendampingi.",
+          "tradeoff": "Kamu berkomitmen ulang, tetapi tetap melibatkan pihak ketiga yang bisa terasa seperti kurangnya kepercayaan.",
+          "deltas": {
+            "trust_index": 5,
+            "delivery_record": 10
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kemitraan terstruktur",
+              "text": "Alex setuju, dan Mara bertahan sebagai penasihat triwulanan. Kalian berdua menandatangani piagam baru. Startup kembali stabil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 10,
+                "delivery_record": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "delivery_record": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Ya yang terpaksa",
+              "text": "Alex setuju tetapi merasa penengah adalah tali kekang. Kemitraan berlanjut, namun kehangatannya telah sirna.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -10,
+                "team_morale": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tidak, kurasa kita sebaiknya berpisah.",
+          "tradeoff": "Kamu mengakhiri kemitraan, yang mungkin paling bersih tetapi terasa seperti kegagalan.",
+          "deltas": {
+            "trust_index": -5,
+            "equity_clarity": 12
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Perpisahan bersih",
+              "text": "Alex setuju. Kalian bekerja bersama Mara membagi aset secara adil. Menyakitkan tetapi bersahabat. Kalian berdua melangkah pergi dengan kejelasan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "trust_index": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "equity_clarity": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Perpisahan pahit",
+              "text": "Alex melawan pemisahan itu, dan proses penengah berubah menjadi sengketa hukum. Kalian berdua kehilangan waktu dan uang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -12,
+                "runway_health": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 30
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Aku butuh waktu berpikir. Bisakah kita jeda sejenak?",
+          "tradeoff": "Kamu menunda keputusan, yang bisa menjaga opsi tetapi berisiko membuat segalanya mandek.",
+          "deltas": {
+            "trust_index": 0,
+            "delivery_record": -10
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jeda produktif",
+              "text": "Alex menyetujui jeda dua minggu. Kalian berdua merenung dan kembali dengan kepala lebih jernih. Penengah memfasilitasi awal yang baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 10,
+                "team_morale": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_morale": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kehilangan arah",
+              "text": "Jeda itu molor tanpa batas. Alex mulai melamar pekerjaan lain. Startup pun mandek.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -10,
+                "delivery_record": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "delivery_record": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Lembar Kerja Tengah Malam",
+      "narrative": "Kamu membentangkan buku kas di meja dapur pukul 1 dini hari, di samping dua cangkir yang sudah dingin. Setiap baris mencatat kontribusimu: kode, kontak, akhir pekan. Di hadapanmu, Priya menggulir ponselnya dengan rahang kaku. Kamu mengucapkan kata pembelian saham dengan lantang dan ruangan mendadak senyap.",
+      "prompt": "Bagaimana kamu membuka pembicaraan tentang perpisahan yang bersih?",
+      "scene": {
+        "caption": "Dua cangkir dingin, satu lembar kerja, dan kesunyian yang pekat."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kekesalan berlipat ganda lebih cepat daripada ekuitas. Menyebut perpisahan sejak dini menjaga daftar saham dan persahabatan tidak membusuk bersamaan.",
+        "evidence": [
+          "e1",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bimbing dia menelusuri buku kas baris demi baris",
+          "tradeoff": "Ketepatan membangun kepercayaan tetapi bisa terasa seperti audit terhadap nilainya.",
+          "deltas": {
+            "equity_clarity": 8,
+            "trust_index": 3,
+            "team_morale": -2
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia mencondongkan badan",
+              "text": "Priya meletakkan ponselnya dan mulai mengoreksi angka-angkamu. Untuk pertama kalinya setelah berminggu-minggu, kalian membangun hal yang sama: jalan keluar yang adil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 10,
+                "trust_index": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia mendengarnya sebagai tuduhan",
+              "text": "Suaranya meninggi: kamu menghitung kegagalannya bagai struk tagihan. Dia meninggalkan meja, dan lembar kerja itu tetap terbuka semalaman.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -8,
+                "team_morale": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tanyakan apa yang sebenarnya dia inginkan selanjutnya",
+          "tradeoff": "Mendengarkan lebih dulu bisa melunakkan perpisahan, tetapi menunda angka sulitnya.",
+          "deltas": {
+            "trust_index": 7,
+            "equity_clarity": -3,
+            "team_morale": 4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Jawaban yang nyata",
+              "text": "Dia mengaku lelah berpura-pura. Dia ingin keluar secara bersih tanpa pertengkaran. Kalian berdua menghela napas. Angkanya jadi lebih mudah diucapkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 9,
+                "equity_clarity": 5,
+                "team_morale": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia mengalihkan pembicaraan",
+              "text": "Dia bilang semuanya baik-baik saja, lalu memicu pertengkaran soal cucian piring. Pembicaraan sejati bergeser seminggu lagi, dan buku kas tetap terbuka.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -5,
+                "equity_clarity": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_health": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Geser draf lembar ketentuan pembelian saham ke seberang meja",
+          "tradeoff": "Tawaran konkret memaksa keputusan, tetapi dokumen hukum di tengah malam bisa terasa dingin.",
+          "deltas": {
+            "equity_clarity": 10,
+            "trust_index": -4,
+            "team_morale": -3
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia membacanya dua kali",
+              "text": "Priya terdiam, lalu mengajukan pertanyaan tajam dan tepat tentang vesting. Dia menanggapinya serius. Kebekuan mencair menjadi negosiasi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "trust_index": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "equity_clarity": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia mendorongnya kembali",
+              "text": "Kamu menyergapku, katanya, dan kertas-kertas itu berhamburan. Kepercayaan runtuh ke dasar lantai, dan perpisahan kini dibayangi pengacara.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -10,
+                "equity_clarity": -3,
+                "team_morale": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Jabat Tangan di Kafe",
+      "narrative": "Priya tiba di kafe membawa lembar kerjanya sendiri, lengkap dengan kode warna. Dia menggesernya dan berkata dia juga sudah menghitung angkanya. Kamu tertawa terpana. Selama satu jam kalian bertukar baris angka layaknya teman lama membagi tagihan, dan bentuk jalan keluar yang bersih mulai terwujud.",
+      "prompt": "Momentum ini nyata. Bagaimana kamu menguncinya?",
+      "scene": {
+        "caption": "Dua laptop, satu meja, dan kolom-kolom berkode warna yang serasi."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "contract",
+      "why": {
+        "text": "Ketika kedua pihak membawa angka masing-masing, kesepakatan sudah setengah jadi. Bentuk strukturnya sebelum kehangatan ini memudar.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Susun ketentuan pembelian saham bersama di tempat",
+          "tradeoff": "Bertindak cepat selagi sejalan, tetapi kesepakatan informal bisa menyisakan celah yang kelak diisi pengacara.",
+          "deltas": {
+            "equity_clarity": 10,
+            "trust_index": 5,
+            "delivery_record": -2
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tinta di atas serbet",
+              "text": "Kamu membuat sketsa vesting dan jadwal pembayaran di balik lembaran menu. Berantakan namun nyata, dan kalian berdua menandatanganinya dengan mantap.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "trust_index": 6,
+                "team_morale": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Celah muncul",
+              "text": "Kalian berselisih soal jadwal pembayaran dan meja yang hangat mendadak dingin. Kamu pergi membawa draf serta rasa ganjil baru di perutmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "equity_clarity": -4,
+                "trust_index": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_health": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Undang penasihat netral untuk mengesahkan ketentuan",
+          "tradeoff": "Penasihat menambah kredibilitas, tetapi memakan uang dan waktu yang mungkin tak tersisa di cadangan kas.",
+          "deltas": {
+            "trust_index": 6,
+            "equity_clarity": 6,
+            "runway_health": -5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "suitcase",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Penasihat mengangguk",
+              "text": "Seorang pendiri senior yang sudah pensiun membaca ketentuan, menandai satu pasal, dan menyebutnya adil. Priya lebih memercayai ruangan ini daripada memercayaimu sendirian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 9,
+                "trust_index": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_health": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tagihan terasa perih",
+              "text": "Penasihat itu bagus tetapi mahal, dan tagihannya datang di minggu yang sama dengan penggajian tim. Perpisahannya lebih adil; cadangan kas makin tipis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_health": -8,
+                "equity_clarity": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_health": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Beri tahu tim rencana ini sebelum dokumen resmi ditutup",
+          "tradeoff": "Transparansi menenangkan semangat tim, tetapi kebocoran sebelum kontrak diteken bisa membuat investor gentar.",
+          "deltas": {
+            "team_morale": 8,
+            "trust_index": 4,
+            "equity_clarity": -3
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Tim bersatu",
+              "text": "Kamu berbicara terus terang kepada mereka: Priya mundur, perusahaan terus berjalan. Bahu-bahu yang tegang menurun. Seseorang mengajukan pertanyaan cerdas soal ekuitas, dan kamu menjawabnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "team_morale": 10,
+                "trust_index": 5,
+                "delivery_record": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_morale": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kebocoran kabar",
+              "text": "Kabar sampai ke telinga investor sebelum tanda tangan dibubuhkan. Putaran pendanaan tersendat, dan kamu habis seminggu meredam krisis alih-alih menulis kode.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_health": -6,
+                "team_morale": -4,
+                "equity_clarity": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_health": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Meja yang Dingin",
+      "narrative": "Priya duduk di hadapanmu di kantor dengan tangan bersedekap. Draf pembelian saham terletak di antara kalian bagai tembok. Dia menuduhmu sudah berbulan-bulan menyusun bukti untuk melawannya. Kamu bilang kamu hanya membangun perusahaan. Tak satu pun dari kalian sepenuhnya salah.",
+      "prompt": "Pembicaraan menemui jalan buntu. Apa yang kamu lakukan?",
+      "scene": {
+        "caption": "Draf tercetak, dua kursi saling menjauh, kesunyian yang menggigit."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Gesekan adalah informasi, bukan vonis. Perbaiki suasananya atau akui bahwa ruangan ini tidak bisa lagi diperbaiki.",
+        "evidence": [
+          "e2",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta maaf atas cara penyampaiannya, bukan atas permintaannya",
+          "tradeoff": "Mengakui kekeliruan cara bicara bisa membuka ulang kepercayaan, tetapi menunda inti masalah.",
+          "deltas": {
+            "trust_index": 7,
+            "equity_clarity": -3,
+            "team_morale": 3
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Sedekap tangannya terbuka",
+              "text": "Priya menghela napas dan mengaku selama ini menghindari bagian pekerjaan yang berat. Kalian berdua sepakat perpisahan adalah langkah tepat, meski penyampaiannya sempat canggung.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 9,
+                "equity_clarity": 4,
+                "team_morale": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia tetap menutup diri",
+              "text": "Dia menerima permintaan maaf itu layaknya kuitansi lalu tak berkata apa-apa lagi. Draf tetap tak bertanda tangan, dan kantor terasa makin sempit tiap hari.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -4,
+                "team_morale": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Usulkan mediator dan tunda dulu pembicaraan pembelian saham",
+          "tradeoff": "Pihak netral bisa menata ulang suasana, tetapi penundaan membakar cadangan kas dan momentum.",
+          "deltas": {
+            "trust_index": 5,
+            "runway_health": -6,
+            "equity_clarity": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "suitcase",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kursi ketiga yang netral",
+              "text": "Mediator berhasil membuat Priya mengutarakan kebutuhannya yang sebenarnya: jalan keluar yang tidak terbaca seperti pemecatan. Kamu bisa bekerja dengan syarat itu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 8,
+                "equity_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Waktu terus berjalan",
+              "text": "Sesi mediasi molor berminggu-minggu. Hari gajian mendekat, dan tagihan mediator tiba lebih dulu daripada kesepakatan apa pun.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_health": -9,
+                "equity_clarity": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_health": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Katakan perpisahan pasti terjadi dan serahkan pena kepadanya",
+          "tradeoff": "Tegas dan bersih, tetapi bisa terasa seperti pintu yang dibanting di depan persahabatan.",
+          "deltas": {
+            "equity_clarity": 9,
+            "trust_index": -8,
+            "team_morale": -3
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia menandatangani",
+              "text": "Priya membacanya sekali, menandatangani, lalu berdiri. Tanpa pelukan, tanpa pertengkaran. Hanya goresan pena dan perusahaan yang kini memiliki satu nahkoda.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 12,
+                "trust_index": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "equity_clarity": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia melangkah keluar",
+              "text": "Dia mengambil draf itu, berkata akan menelepon pengacaranya, lalu pergi. Perpisahan tetap akan terjadi, tetapi kini lewat perantara dan tagihan hukum.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "equity_clarity": -6,
+                "trust_index": -10,
+                "runway_health": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 40
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Serah Terima",
+      "narrative": "Priya menemuimu di gerbang bandara, koper di kakinya dan perjanjian bertanda tangan di tangannya. Dia terbang menuju pekerjaan baru di kota lain. Dia menyerahkan kunci repositori kode terakhir dan berkata pelan, jangan sia-siakan.",
+      "prompt": "Ini adalah percakapan terakhir sebelum dia naik pesawat.",
+      "scene": {
+        "caption": "Lampu gerbang keberangkatan, koper beroda, dan map berisi halaman bertanda tangan."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "suitcase",
+      "why": {
+        "text": "Serah terima yang bersih melindungi perusahaan sekaligus kenangan mengapa kalian memulai. Perpisahan layak mendapat perhatian.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ucapkan terima kasih untuk tahun-tahun kemarin secara lantang",
+          "tradeoff": "Kehangatan menghormati kemitraan, tetapi bisa membuka kembali perasaan yang perlu kalian tutup.",
+          "deltas": {
+            "trust_index": 8,
+            "team_morale": 5,
+            "equity_clarity": -2
+          },
+          "zone": "airport_gate",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Perpisahan yang tulus",
+              "text": "Dia memelukmu erat dan menertawakan presentasi perdana kalian yang berantakan. Kalian berdua meninggalkan gerbang dengan hati lebih ringan daripada saat tiba.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 10,
+                "team_morale": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Terlalu banyak, terlalu terlambat",
+              "text": "Ucapan terima kasih itu jatuh canggung, dan dia melirik jam tangannya. Panggilan naik pesawat menyelamatkan kalian dari keharusan bicara lebih banyak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -3,
+                "team_morale": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bimbing dia menuntaskan serah terima repositori terakhir",
+          "tradeoff": "Penutupan profesional melindungi kelangsungan produk, tetapi melewatkan perpisahan manusiawi.",
+          "deltas": {
+            "delivery_record": 8,
+            "equity_clarity": 4,
+            "trust_index": -2
+          },
+          "zone": "airport_gate",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Akses bersih",
+              "text": "Kamu memverifikasi akses, memutar kredensial keamanan, dan menutup semua celah. Perusahaan aman. Dia mengangguk puas lalu naik pesawat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "delivery_record": 10,
+                "equity_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "delivery_record": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Repositori terlewat",
+              "text": "Kamu menemukan satu kredensial bersama masih aktif setelah dia naik pesawat. Penerbangan pulangmu habis untuk mengganti kunci sambil mengumpat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "delivery_record": -5,
+                "trust_index": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "delivery_record": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tanyakan apakah dia ingin menyimpan porsi saham kecil",
+          "tradeoff": "Menyisakan namanya di daftar pemegang saham menjaga niat baik, tetapi memperumit penggalangan dana nanti.",
+          "deltas": {
+            "trust_index": 6,
+            "equity_clarity": -6,
+            "team_morale": 4
+          },
+          "zone": "airport_gate",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Benang tipis tetap terjaga",
+              "text": "Dia mengambil potongan kecil itu dan tersenyum. Dalam kadar kecil, dia masih percaya pada mimpi ini. Investor akan menanyakannya nanti.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 8,
+                "team_morale": 5,
+                "equity_clarity": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia menolak",
+              "text": "Dia bilang butuh perpisahan yang tuntas, bukan ikatan tali. Kamu menghormatinya, dan daftar pemegang saham tetap sederhana.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "equity_clarity": 5,
+                "trust_index": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "equity_clarity": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Bulan 12: Perhitungan Akhir",
+      "title": "Buku Kas Ditutup",
+      "narrative": "Setahun berselang, daftar pemegang saham bersih dan nama Priya duduk di kolom yang sudah ditutup. Tim terus merilis produk tanpanya. Beberapa malam kamu masih meraih ponsel untuk menceritakan sesuatu kepadanya. Pembukuan sudah seimbang. Hatimu masih belajar menyeimbangkan diri.",
+      "prompt": "Bagaimana kamu menutup buku kas ini?",
+      "scene": {
+        "caption": "Atap gedung saat senja, kota di bawah sana, dan lembar kerja yang akhirnya tenang."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Perpisahan bersih adalah hadiah bagi perusahaan dan luka bagi manusianya. Keduanya bisa benar pada saat bersamaan.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Kirimi dia pesan singkat: perusahaan berhasil bertahan",
+          "tradeoff": "Penutupan dan kehangatan, tetapi bisa membuka kembali pintu yang sama-sama kalian tutup.",
+          "deltas": {
+            "trust_index": 6,
+            "team_morale": 4,
+            "equity_clarity": -2
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia membalas",
+              "text": "Hanya dua baris: bangga padamu, dan terima kasih sudah menyelesaikannya secara adil. Kamu membacanya dua kali lalu akhirnya melepaskan tahun itu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_index": 9,
+                "team_morale": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_index": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tak ada balasan",
+              "text": "Pesan itu terdiam belum terbaca selama seminggu. Kamu menerimanya. Sebagian buku kas ditutup tanpa tanda tangan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_index": -3,
+                "team_morale": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_index": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Arsipkan dokumen akhir dan jangan katakan apa-apa",
+          "tradeoff": "Bersih dan final, tetapi kesunyian menyisakan embusan dingin di dalam ruangan.",
+          "deltas": {
+            "equity_clarity": 8,
+            "delivery_record": 4,
+            "trust_index": -4
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_split",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Selesai dan rapi",
+              "text": "Tanda tangan terakhir beres. Kamu menutup map dan merasakan beban terangkat. Perusahaan kini sepenuhnya milikmu untuk dikemudikan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "equity_clarity": 10,
+                "delivery_record": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "equity_clarity": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Klausul yang menggantung",
+              "text": "Seorang pengacara menandai satu baris multitafsir berbulan-bulan kemudian. Kamu membayar untuk membereskannya, kesal pada dirimu di masa lalu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "equity_clarity": -4,
+                "runway_health": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "equity_clarity": 50
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ajak tim makan keluar dan bersulang untuk tahun ini",
+          "tradeoff": "Perayaan membangun semangat tim, tetapi tagihannya jatuh di atas cadangan kas yang masih tipis.",
+          "deltas": {
+            "team_morale": 9,
+            "runway_health": -5,
+            "trust_index": 3
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Gelas terangkat",
+              "text": "Tim bersulang untuk perjalanan setahun dan pembukuan yang bersih. Seseorang berpidato tentang selamat melewati perpecahan. Kamu tertawa, akhirnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "team_morale": 10,
+                "trust_index": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_morale": 55
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tagihan tiba",
+              "text": "Malamnya menyenangkan, tagihannya tidak. Keesokan paginya kamu menghabiskan waktu mencocokkan bon restoran dengan anggaran gaji.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_health": -7,
+                "team_morale": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_health": 45
+                    }
+                  },
+                  "add": 12
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    "cs_sh_diligence": {
+      "id": "cs_sh_diligence",
+      "chapter": "Peristiwa Dunia · Lembar Ketentuan",
+      "title": "Investor Utama Meminta Audit Struktur Kepemilikan Pendiri",
+      "narrative": "Calon investor malaikat meminta perjanjian pengalihan hak kekayaan intelektual dan jadwal vesting yang sudah ditandatangani kedua pendiri dalam 72 jam sebelum mencairkan dana jembatan.",
+      "prompt": "Bagaimana kamu menanggapi permintaan uji tuntas ini?",
+      "scene": {
+        "caption": "Dua laptop terbuka di seberang meja kafe dengan lembar struktur kepemilikan berdampingan."
+      },
+      "why": {
+        "text": "Uji tuntas investor selalu menyingkap setiap ketidakjelasan yang tersisa di antara para pendiri.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "mechanic": [
+        "time_pressure",
+        "risk_management"
+      ],
+      "shock": true,
+      "stress": true,
+      "zone": "office_tower",
+      "action": "look_horizon",
+      "mood": "storm",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Duduk bersama malam ini dan tanda tangani vesting yang bersih",
+          "tradeoff": "Menghapus keraguan investor dengan cepat, memaksa pembicaraan keadilan yang canggung.",
+          "deltas": {
+            "equity_clarity": 8,
+            "team_morale": 3
+          },
+          "outcomes": [
+            {
+              "id": "c1_1",
+              "title": "Struktur saham bersih lolos uji tuntas investor",
+              "text": "Menghadapi dokumen hukum bersama justru memperkuat keselarasan tim.",
+              "baseWeight": 65,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c1_2",
+              "title": "Struktur saham bersih lolos uji tuntas investor.",
+              "text": "Menghadapi dokumen hukum bersama justru memperkuat keselarasan tim.",
+              "baseWeight": 35,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        },
+        {
+          "id": "c2",
+          "label": "Minta perpanjangan waktu pada investor sambil mengulur pembicaraan",
+          "tradeoff": "Menghindari konflik seketika, sambil mengirim sinyal risiko tata kelola.",
+          "deltas": {
+            "runway_health": -5,
+            "trust_index": -4
+          },
+          "outcomes": [
+            {
+              "id": "c2_1",
+              "title": "Investor mendingin akibat tata kelola yang lambat",
+              "text": "Investor menahan pencairan dana sampai keselarasan pendiri terdokumentasi resmi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c2_2",
+              "title": "Investor mendingin akibat tata kelola yang lambat.",
+              "text": "Investor menahan pencairan dana sampai keselarasan pendiri terdokumentasi resmi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        }
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "E1",
+      "title": "Penataan Ulang yang Sah",
+      "summary": "Vesting dan batasan peran dituangkan di atas kertas, dan rentetan keterlambatan kerja berhenti dalam satu kuartal.",
+      "if": {
+        "min": {
+          "equity_clarity": 65,
+          "trust_index": 55
+        }
+      },
+      "uncertain": [
+        "Apakah ritme baru sanggup bertahan melewati bulan sulit pertama",
+        "Apakah tim membaca penataan ulang ini sebagai ketegasan atau kepanikan"
+      ],
+      "conclusion": {
+        "headline": "Struktur menyelamatkan kemitraan.",
+        "fitWhen": "Both founders still want the same company and just lacked rules.",
+        "watchOut": "Old habits return if you stop reviewing the scoreboard monthly.",
+        "takeaways": [
+          "Put vesting and roles in writing before the next sprint",
+          "Review deliverables together every two weeks",
+          "Say the hard sentence early, not at month twelve"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Putusan Sang Penengah",
+      "summary": "Penasihat netral menata ulang target, dan kemitraan stabil di bawah komitmen bersama yang terlihat jelas.",
+      "if": {
+        "min": {
+          "trust_index": 60,
+          "team_morale": 55
+        }
+      },
+      "uncertain": [
+        "Berapa lama wibawa penasihat bertahan setelah sesi selesai",
+        "Apakah rekan pendirimu tetap memegang komitmen baru tanpa pengawasan"
+      ],
+      "conclusion": {
+        "headline": "Suara ketiga memberimu kejelasan.",
+        "fitWhen": "Both founders talk better with a referee in the room.",
+        "watchOut": "Do not let the advisor become a permanent crutch.",
+        "takeaways": [
+          "Write every milestone the advisor helps define",
+          "Set a date to review without the advisor present",
+          "Keep the scoreboard visible to the whole team"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Pembelian Saham yang Tenang",
+      "summary": "Kalian menyepakati angka yang adil, menandatangani jalan keluar, dan melangkah pergi dengan perusahaan yang tetap berjalan.",
+      "if": {
+        "min": {
+          "runway_health": 55,
+          "equity_clarity": 50
+        }
+      },
+      "uncertain": [
+        "Apakah pendiri yang keluar tetap ramah setelah dana ditransfer",
+        "Apakah tim sanggup mengisi kekosongan lebih cepat dari perkiraan"
+      ],
+      "conclusion": {
+        "headline": "Perpisahan bersih lebih baik daripada pendarahan perlahan.",
+        "fitWhen": "Priorities have diverged and the paper allows a fair exit.",
+        "watchOut": "Rushed numbers invite resentment and lawyers.",
+        "takeaways": [
+          "Get the buyout terms reviewed before signing",
+          "Announce the change to the team the same day",
+          "Refocus the roadmap within one week of the split"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Pengikisan Perlahan",
+      "summary": "Tidak ada yang diputuskan, pengiriman kerja terus meleset, dan cadangan kas diam-diam mengambil keputusan untukmu.",
+      "if": {
+        "max": {
+          "equity_clarity": 40,
+          "trust_index": 45
+        }
+      },
+      "uncertain": [
+        "Apakah perusahaan selamat melewati jeda pendanaan berikutnya",
+        "Apakah tim memilih keluar lebih dulu daripada para pendiri"
+      ],
+      "conclusion": {
+        "headline": "Kebisuan adalah pilihan yang paling mahal.",
+        "fitWhen": "Neither founder wants conflict more than they want the company.",
+        "watchOut": "Missed deadlines compound faster than any plan can fix.",
+        "takeaways": [
+          "Name the problem out loud this week",
+          "Put any agreement in writing, even a rough one",
+          "Set a decision deadline and hold it"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Duet yang Dibangun Ulang",
+      "summary": "Apa pun mekanismenya, kedua pendiri keluar dengan peran lebih jelas dan kemitraan yang lebih kuat serta rendah hati.",
+      "if": {},
+      "uncertain": [
+        "Apakah kepercayaan baru mampu bertahan melewati krisis berikutnya",
+        "Apakah tim sepenuhnya memercayai rekonsiliasi ini"
+      ],
+      "conclusion": {
+        "headline": "Penataan ulang itulah produk yang sesungguhnya.",
+        "fitWhen": "Both founders value the relationship enough to endure the hard talk.",
+        "watchOut": "Goodwill fades without written rules behind it.",
+        "takeaways": [
+          "Convert every verbal agreement into a signed page",
+          "Schedule a monthly founders-only honesty hour",
+          "Celebrate the fix publicly so the team feels it"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Membagi ekuitas sama rata di awal adalah penyebab utama para rekan pendiri berselisih.",
+      "detail": "Penulis memperingatkan seorang penelepon yang berencana membagi saham 50/50 atau 51/49 bahwa kemurahan hati di awal menjadi jebakan terdalam di kemudian hari. Ekuitas yang setara menghilangkan pemecah kebuntuan, mengaburkan siapa yang memutuskan, dan mengubah setiap perbedaan pendapat menjadi jalan buntu. Sarannya adalah merancang pembagian saham berdasarkan kontribusi dan hak keputusan sebelum menandatangani apa pun.",
+      "context": "Early-stage equity split advice call",
+      "limitations": "Applies before launch, less to an eight-month operating team",
+      "source_title": "Di Awal Startup, Haruskah Rekan Pendiri Membagi Saham Sama Rata?",
+      "excerpt": "……（建议：不要均分） 李哲像是给自己鼓劲，“我们两个人一起创业，也没外人，股权也好分。要不就各占50%，或者我占51%、他占49%。这方面我也不想太小气，反正公司做好了，我们就把它卖掉变现。” 我在电话这头闭了一下眼睛。 完了。他已经踩进坑里了，而且一脚踩中最深的坑，股权平均。这是创业合伙人翻脸、公司夭折的头号原因。 “李哲，你现在这个‘不想太小气’，恰恰是以后最容易让你们俩都吃亏的地方。股权",
+      "source_url": "https://www.zhihu.com/question/2111053227240206484/answer/2112112224307365612",
+      "author_name": "大羽-创业者笔记",
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Tiga pendiri membagi saham 33-33-34 dan tim mereka bubar dalam waktu setengah tahun.",
+      "detail": "Seorang pendiri pemula bercerita tentang meninggalkan pekerjaan stabil bersama dua rekan, membagi ekuitas hampir merata, lalu runtuh dalam sekitar enam bulan. Satu mitra menangani produksi, satu lagi gagal membawa kesepakatan bisnis yang dijanjikan, dan perilaku tersembunyi pun terkuak. Pelajarannya adalah saham setara tanpa kepemilikan hasil yang jelas mengundang kelalaian dan kekesalan diam-diam.",
+      "context": "First startup, three partners, equal split",
+      "limitations": "Small outsourcing team, not a venture-scale company",
+      "source_title": "Pelajaran Berdarah dan Air Mata dalam Berbisnis: Tiga Rekan Membagi Saham Sama Rata, Akhirnya Bubar",
+      "excerpt": "2013年那年我第一次创业，三个合伙人，股权33-33-34三等分，干了半年多，散伙了。 今天把过程和教训讲出来，想创业的一定要看完。 为什么出来创业：那时候在公司上班工资4000提成很少，经常来接外包的哥们一个外包就一两千。我和同组的哥们们一合计，得，出来创业吧，自己接外包也饿不死。 合伙中的矛盾：一个人主内做项目制作经理，我和另一个主外。但那个主外的合伙人自己没怎么拉来单，后来还被我们知道他跑",
+      "source_url": "https://zhuanlan.zhihu.com/p/2080990195021882887",
+      "author_name": "老陈的重启日记",
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Lima tahun berjuang bersama berakhir ketika satu mitra mencairkan separuh perusahaan.",
+      "detail": "Seorang penasihat mengisahkan panggilan telepon larut malam dari seorang pendiri yang perusahaannya baru melampaui pendapatan tiga puluh juta. Mitra yang ikut membangun mengajukan pengunduran diri dan menuntut lima puluh persen penuh secara tunai sesuai kesepakatan awal. Kisah ini menunjukkan bahwa pembagian yang ditulis untuk hari-hari cerah dapat berubah menjadi senjata pada hari seseorang ingin keluar.",
+      "context": "Mature company, exit demand by partner",
+      "limitations": "Focuses on the payout fight, not the daily delivery problem",
+      "source_title": "Bisa Susah Senang Bersama Saat Merintis, Mengapa Saling Bermusuhan Saat Membagi Kue? (Wajib Baca untuk Bisnis Kemitraan)",
+      "excerpt": "嗨，我是雪锋，专注于股权设计辅导行业 我的初心：帮助1000家中小企业主，安心做合伙生意，通过股权激励解放自己，实现企业自动化运转！ 服务方式：线上直播、股权分配线下课程、一对一入企辅导 深夜1点，我接到一位老学员的电话，声音里全是疲惫。 他和哥们儿合伙做了5年，公司年产值刚破3000万，本来该是庆功的时候，结果对方提出了辞职，还要求按当初说好的50%股权拿走1500万现金。 这位学员声音沙哑地问",
+      "source_url": "https://zhuanlan.zhihu.com/p/2010651198718514072",
+      "author_name": "华一世纪股权设计",
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Aturan opsi saham tertulis, bukan janji lisan, menjaga keutuhan tim startup selama dua tahun.",
+      "detail": "Sebuah tim mencadangkan lima belas persen untuk kolam opsi inti dan menetapkan vesting empat tahun dengan ketentuan pencairan, retensi, dan penarikan kembali yang jelas. Setiap insentif dan aturan keluar masuk ke dalam perjanjian bertanda tangan. Hasilnya adalah nol pengunduran diri tim inti, pendapatan berlipat ganda, dan ekspansi stabil, membuktikan bahwa aturan tertulis jauh lebih ampuh mencegah sengketa daripada sekadar niat baik.",
+      "context": "Option pool and vesting design case",
+      "limitations": "Describes a healthy team, not a founder conflict already underway",
+      "source_title": "Logika Dasar Kemitraan Bisnis: 90% Perpecahan Bukan Kalah dalam Mencari Uang, Melainkan Kalah karena Tidak Mengerti Aturan",
+      "excerpt": "某互联网初创团队，创业初期预留15%核心期权池，设置4年逐年归属机制，明确业绩达标解锁、在岗持续绑定、中途离职作废、业绩不达标收回的完整规则，定向激励技术、运营核心骨干。 这套体系落地后，团队核心人员零流失，全员深度绑定公司发展，积极性与稳定性大幅提升，团队两年内稳步扩张，营收实现翻倍增长。 核心避坑准则：期权绝对不能口头承诺，所有激励、解锁、回收、退出规则，必须全部写入书面协议，从根源杜绝后期扯",
+      "source_url": "https://zhuanlan.zhihu.com/p/2051092542524072010",
+      "author_name": "职场精英汇",
+      "tags": [
+        "startup",
+        "cofounder_split"
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "event": "cs_sh_diligence",
+      "before": "a3a"
+    },
+    {
+      "event": "cs_sh_diligence",
+      "before": "b3a"
+    }
+  ],
+  "sharedEvents": [
+    {
+      "id": "se_cs_sh_diligence",
+      "eventId": "cs_sh_diligence",
+      "shock": true,
+      "before": [
+        "a3a",
+        "b3a"
+      ],
+      "baseChance": 0.22,
+      "modifiers": [
+        {
+          "if": {
+            "world": {
+              "market_climate": "tight"
+            }
+          },
+          "add": 0.14
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "storyId": "w2_ct_02",
+  "titleVi": "Phá Giới Cứu Sư Tôn",
+  "mode": "non_destructive_3stage_consequence_overlay",
+  "designPattern": "Immediate emotional reaction -> Mid-chapter character memory callback -> Multi-chapter payoff",
+  "arcs": [
+    {
+      "arcId": "ct02_sword_grip_imprint",
+      "summary": "Turns the Chapter 1 sword-posture grip with Ta Thanh Han into a 3-stage tracked bond and Dao Heart memory arc.",
+      "stage1_immediate": {
+        "chapter": 1,
+        "sceneId": "ch01.s02",
+        "choiceNodeId": "ch01.s02.n007",
+        "options": [
+          {
+            "optionId": "ch01.s02.n007.c_a",
+            "addFlags": { "CT02_CH01_GRIP_COMPOSED": true },
+            "addRelDeltas": { "ta_thanh_han": { "Respect": 4, "Trust": 2 } },
+            "reactionNode": {
+              "speakerId": "ta_thanh_han",
+              "spriteExpression": "warm",
+              "textVi": "Tạ Thanh Hàn khẽ thu tay lại, ánh mắt lạnh nhạt thoáng dừng trên cổ tay không hề run của bạn: \"Đạo tâm vững lắm. Kiếm thế hôm nay không uổng công mười năm trên Tuyết Phong.\"",
+              "textId": "Xie Qinghan menarik tangannya perlahan, tatapan dinginnya sempat singgah pada pergelangan tanganmu yang sama sekali tidak gemetar: \"Hati Daomu sangat teguh. Jurus pedang hari ini tidak menyia-nyiakan sepuluh tahun di Puncak Salju.\"",
+              "textEn": "Xie Qinghan withdraws his hand lightly, his cool gaze lingering for a moment on your steady, unshaking wrist: \"Your Dao heart is firm. Today's sword stance does justice to ten years on Snow Peak.\"",
+              "textZh": "谢清寒轻轻收回手，清冷的目光在你丝毫未颤的手腕上停顿片刻：“道心甚稳。今日这一剑，不负雪峰十年苦修。”"
+            }
+          },
+          {
+            "optionId": "ch01.s02.n007.c_b",
+            "addFlags": { "CT02_CH01_GRIP_INTIMATE": true },
+            "addRelDeltas": { "ta_thanh_han": { "Affection": 6 } },
+            "reactionNode": {
+              "speakerId": "ta_thanh_han",
+              "spriteExpression": "shocked",
+              "textVi": "Khoảng cách quá gần khiến hàng mi tuyết trắng của Tạ Thanh Hàn khẽ chao động. Bàn tay chàng siết nhẹ chuôi kiếm thêm nửa nhịp rồi mới chậm rãi rời đi: \"Tập trung nhìn mũi kiếm, đừng nhìn vi sư.\"",
+              "textId": "Jarak yang terlalu dekat membuat bulu mata seputih salju Xie Qinghan sedikit bergetar. Tangannya menggenggam gagang pedang setengah ketukan lebih lama sebelum perlahan melepaskannya: \"Fokuslah pada ujung pedang, jangan menatap gurumu.\"",
+              "textEn": "The sudden closeness makes Xie Qinghan's snow-white lashes quiver faintly. His fingers tighten on the hilt for half a beat before slowly letting go: \"Keep your eyes on the blade tip, not on your Master.\"",
+              "textZh": "骤然拉近的距离让谢清寒如雪的长睫微不可察地一颤。他的指尖在剑柄上多停留了半息才缓缓松开：“专心看剑尖，莫看为师。”"
+            }
+          },
+          {
+            "optionId": "ch01.s02.n007.c_c",
+            "addFlags": { "CT02_CH01_GRIP_DEMON_SPARK": true },
+            "addRelDeltas": { "ta_thanh_han": { "Trust": -2, "Affection": 3 } },
+            "reactionNode": {
+              "speakerId": "ta_thanh_han",
+              "spriteExpression": "cold",
+              "textVi": "Một tia hàn ý vụt lóe trong đáy mắt Tạ Thanh Hàn khi luồng dị khí va vào linh lực chàng. Chàng ấn nhẹ hai ngón tay lên huyệt đạo cổ tay bạn: \"Trong kinh mạch con có tạp khí. Xuống núi rồi không được tự ý vận công.\"",
+              "textId": "Secercah hawa dingin melintas di dasar mata Xie Qinghan saat aura asing itu berbenturan dengan energi spiritualnya. Ia menekan lembut dua jari pada titik meridian pergelangan tanganmu: \"Ada energi keruh di meridianmu. Setelah turun gunung, jangan sembarangan mengalirkan tenaga dalam.\"",
+              "textEn": "A flash of frost cuts through Xie Qinghan's eyes as the strange aura collides with his spiritual power. He presses two fingers lightly against the pulse point of your wrist: \"There is impure qi in your meridians. Once we descend the mountain, do not circulate your power on your own.\"",
+              "textZh": "异样气息撞上灵力的瞬间，谢清寒眼底掠过一抹寒芒。他两指轻点在你腕间穴位上：“你经脉中藏有杂气。下山之后，不可擅自运功。”"
+            }
+          }
+        ]
+      },
+      "stage2_callback": {
+        "chapter": 2,
+        "sceneId": "ch02.s01_2",
+        "anchorNodeId": "ch02.s01_2.n003",
+        "insertPosition": "after",
+        "variants": [
+          {
+            "conditions": { "flag": "CT02_CH01_GRIP_COMPOSED" },
+            "speakerId": "hu_khong_tu",
+            "spriteExpression": "warm",
+            "textVi": "Hư Không Tử liếc nhìn kiếm khí thuần tịnh quanh cổ tay bạn, bật cười: \"Mới tập một buổi sáng mà kiếm ý đã thu liễm thế này, xem ra Thanh Hàn sư đệ dạy dỗ nghiêm khắc thật.\"",
+            "textId": "Xukongzi melirik aura pedang murni di sekitar pergelangan tanganmu lalu tertawa: \"Baru berlatih satu pagi saja niat pedangmu sudah setenang ini, tampaknya Adik Seperguruan Qinghan sungguh ketat dalam mengajar.\"",
+            "textEn": "Master Xukong glances at the pure sword aura gathered around your wrist and chuckles: \"Only one morning of practice and your sword intent is already this composed. Junior Brother Qinghan is a strict teacher indeed.\"",
+            "textZh": "虚空子瞥见你腕间纯净内敛的剑气，朗声一笑：“才练了一早，剑意便已收放自如，看来清寒师弟教导得着实严苛。”"
+          },
+          {
+            "conditions": { "flag": "CT02_CH01_GRIP_INTIMATE" },
+            "speakerId": "ta_thanh_han",
+            "spriteExpression": "cold",
+            "textVi": "Tạ Thanh Hàn đứng nghiêng nửa bước chắn gió cho bạn trước ánh nhìn dò xét của Hư Không Tử, giọng hạ thấp chỉ đủ hai người nghe: \"Nhớ lời sáng nay trên kiếm đài. Xuống núi rồi giữ khoảng cách chừng mực.\"",
+            "textId": "Xie Qinghan melangkah miring setengah langkah untuk menghalangi angin bagimu dari tatapan menyelidik Xukongzi, suaranya direndahkan agar hanya kalian berdua yang mendengar: \"Ingat perkataanku pagi tadi di panggung pedang. Setelah turun gunung, jaga jarak dengan sepantasnya.\"",
+            "textEn": "Xie Qinghan shifts half a step to shield you from the wind and Master Xukong's probing gaze, lowering his voice so only you can hear: \"Remember what I said this morning on the sword terrace. Keep proper distance once we are down the mountain.\"",
+            "textZh": "谢清寒侧身半步，迎着虚空子审视的目光替你挡去山风，声线压低至仅两人可闻：“记住今早在剑台上的话。下了山，守好分寸。”"
+          },
+          {
+            "conditions": { "flag": "CT02_CH01_GRIP_DEMON_SPARK" },
+            "speakerId": "ta_thanh_han",
+            "spriteExpression": "cold",
+            "textVi": "Khi Hư Không Tử đưa tay định kiểm tra linh mạch bạn, Tạ Thanh Hàn lập tức đặt tách trà chắn ngang, giọng điềm tĩnh: \"Kinh mạch đồ nhi còn mệt sau buổi luyện sáng nay, sư huynh để dịp khác hãy chỉ điểm.\"",
+            "textId": "Saat Xukongzi mengulurkan tangan hendak memeriksa meridianmu, Xie Qinghan segera meletakkan cangkir teh untuk menghalanginya, nadanya tetap tenang: \"Meridian muridku masih lelah seusai latihan pagi tadi, Kakak Seperguruan sebaiknya memberi petunjuk di lain kesempatan.\"",
+            "textEn": "As Master Xukong reaches out to check your meridians, Xie Qinghan immediately sets a teacup in his path, his tone calm: \"My disciple's meridians are fatigued from this morning's drill. Senior Brother, save your guidance for another day.\"",
+            "textZh": "虚空子抬手欲探你灵脉，谢清寒立刻将茶盏轻搁在两人之间，语声平淡：“小徒今早练剑后经脉尚倦，师兄改日再指点不迟。”"
+          }
+        ]
+      },
+      "stage3_payoff": {
+        "chapter": 17,
+        "sceneId": "ch17.s02",
+        "anchorNodeId": "ch17.s02.n004",
+        "insertPosition": "before",
+        "variants": [
+          {
+            "conditions": { "flag": "CT02_CH01_GRIP_COMPOSED" },
+            "speakerId": "ta_thanh_han",
+            "spriteExpression": "warm",
+            "statDeltas": { "dao_heart": 6 },
+            "textVi": "Giữa vòng vây ma khí, Tạ Thanh Hàn nắm lấy tay bạn đúng tư thế cầm kiếm ngày đầu tiên trên Tuyết Phong: \"Con chưa từng run tay trước mặt vi sư. Lần này cũng đừng sợ.\"",
+            "textId": "Di tengah kepungan aura iblis, Xie Qinghan menggenggam tanganmu persis seperti posisi memegang pedang pada hari pertama di Puncak Salju: \"Tanganmu tidak pernah gemetar di hadapan gurumu. Kali ini pun jangan takut.\"",
+            "textEn": "Surrounded by surging demonic qi, Xie Qinghan clasps your hand in the exact sword grip from that first morning on Snow Peak: \"Your hand never trembled before your Master. Do not be afraid this time either.\"",
+            "textZh": "魔气翻涌的重围之中，谢清寒如雪峰初日执剑时那般握住你的手：“你在为师面前从未手颤。这一次，也莫要怕。”"
+          },
+          {
+            "conditions": { "flag": "CT02_CH01_GRIP_INTIMATE" },
+            "speakerId": "ta_thanh_han",
+            "spriteExpression": "vulnerable",
+            "relDeltas": { "ta_thanh_han": { "Affection": 8 } },
+            "textVi": "Lồng ngực Tạ Thanh Hàn phập phồng sát bên tai bạn, chàng khẽ thở dài: \"Từ sáng hôm đó trên kiếm đài, ánh mắt con đã không còn chỉ nhìn mũi kiếm nữa rồi. Vi sư cũng vậy.\"",
+            "textId": "Dada Xie Qinghan naik turun tepat di dekat telingamu, ia menghela napas pelan: \"Sejak pagi itu di panggung pedang, matamu tidak lagi hanya menatap ujung pedang. Gurumu ini pun sama.\"",
+            "textEn": "Xie Qinghan's chest rises and falls right beside your ear as he lets out a quiet sigh: \"Ever since that morning on the sword terrace, your eyes stopped looking only at the blade. So did mine.\"",
+            "textZh": "谢清寒的胸膛在你耳畔微微起伏，他极轻地叹了一声：“自那日剑台一早起，你的目光便不再只看剑尖了。为师亦然。”"
+          },
+          {
+            "conditions": { "flag": "CT02_CH01_GRIP_DEMON_SPARK" },
+            "speakerId": "ta_thanh_han",
+            "spriteExpression": "cold",
+            "statDeltas": { "demon_qi": 6, "spiritual_power": 4 },
+            "textVi": "Luồng dị khí từng bùng lên ở Chương 1 nay cộng hưởng dữ dội trước mặt Yến Cửu U. Tạ Thanh Hàn siết chặt cổ tay bạn: \"Dấu ấn trong kinh mạch con, hóa ra đã sớm liên kết với Ma Giới từ ngày đó.\"",
+            "textId": "Aura asing yang sempat menyala sejak awal kini beresonansi hebat di hadapan Yan Jiuyou. Xie Qinghan menggenggam erat pergelangan tanganmu: \"Segel di dalam meridianmu ternyata sudah terhubung dengan Alam Iblis sejak hari itu.\"",
+            "textEn": "The strange aura that first flared on Snow Peak now resonates violently before Yan Jiuyou. Xie Qinghan grips your wrist tightly: \"The mark in your meridians was already linked to the Demon Realm from that very day.\"",
+            "textZh": "初日曾闪现过的异气此刻在燕九幽面前剧烈共鸣。谢清寒紧扣住你的手腕：“你经脉中的印记，原来自那日起便已与魔界相连。”"
+          }
+        ]
+      }
+    }
+  ]
+}

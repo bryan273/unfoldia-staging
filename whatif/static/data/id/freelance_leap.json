@@ -1,0 +1,3719 @@
+{
+  "id": "freelance_leap",
+  "cat": "money",
+  "order": 19,
+  "category": "Money & Living",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": false,
+  "title": "Tinggalkan Gaji Tetap untuk Bekerja Mandiri Penuh?",
+  "question": "Tinggalkan Gaji Tetap untuk Bekerja Mandiri Penuh?",
+  "blurb": "Klien sampinganmu akhirnya menyamai gaji pekerjaan utama, namun satu kuartal sepi tanpa gaji bisa menyapu bersih momentummu.",
+  "anim": [
+    "studio",
+    {
+      "time": "day",
+      "obj": "laptop_build"
+    }
+  ],
+  "queries": [
+    "副业收入超过主业 辞职做自由职业 自媒体 真实体验"
+  ],
+  "indicators": [
+    {
+      "id": "runway_months",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Ketahanan Dana",
+      "hint": "Berapa bulan biaya hidup yang tertutupi oleh tabungan dan pemasukan stabil."
+    },
+    {
+      "id": "client_depth",
+      "icon": "users",
+      "start": 50,
+      "label": "Kedalaman Klien",
+      "hint": "Seberapa banyak klien tetap yang dapat diandalkan dan terus kembali."
+    },
+    {
+      "id": "energy_split",
+      "icon": "clock",
+      "start": 50,
+      "label": "Pembagian Energi",
+      "hint": "Seberapa baik kamu menyeimbangkan fokus pekerjaan utama dan hasil kerja lepas."
+    },
+    {
+      "id": "rate_power",
+      "icon": "trending",
+      "start": 50,
+      "label": "Daya Tawar Tarif",
+      "hint": "Kemampuanmu menaikkan tarif tanpa kehilangan permintaan pasar."
+    },
+    {
+      "id": "support_net",
+      "icon": "heart",
+      "start": 50,
+      "label": "Jaringan Dukungan",
+      "hint": "Keluarga, teman, dan rekan sejawat yang mendukung keputusanmu."
+    }
+  ],
+  "profile": [
+    {
+      "id": "current_buffer",
+      "label": "Berapa bulan biaya hidup yang bisa kamu tutupi hari ini?",
+      "type": "select",
+      "why": "Ketahanan dana menentukan seberapa besar risiko yang dibawa tiap jalur.",
+      "options": [
+        [
+          "under_3",
+          "Kurang dari 3 bulan"
+        ],
+        [
+          "3_to_8",
+          "3 hingga 8 bulan"
+        ],
+        [
+          "over_8",
+          "Lebih dari 8 bulan"
+        ]
+      ]
+    },
+    {
+      "id": "client_base",
+      "label": "Seperti apa basis klien kerjamu saat ini?",
+      "type": "select",
+      "why": "Kontrak bulanan yang stabil membuat lompatan jauh lebih aman dibanding proyek lepas sekali jadi.",
+      "options": [
+        [
+          "one_off",
+          "Sebagian besar proyek sekali jadi"
+        ],
+        [
+          "mixed",
+          "Campuran klien berulang dan klien baru"
+        ],
+        [
+          "retainers",
+          "Dua atau lebih kontrak bulanan yang stabil"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Resign Setelah Penyangga Siap",
+      "summary": "Kumpulkan penyangga kas 12 bulan, lalu ajukan pengunduran diri dan bekerja mandiri penuh waktu.",
+      "prologue": "Kamu menempelkan angka target di kertas catatan di atas meja kerjamu. Setiap tagihan yang dibayar mendekatkanmu pada tanggal itu. Ketika penyangga mencapai dua belas bulan, kamu melangkah ke ruang manajermu membawa surat pengunduran diri dan detak jantung yang tenang.",
+      "best": [
+        "Penyangga kas penuh 12 bulan di rekening terpisah",
+        "Setidaknya satu klien rutin yang membayar tepat waktu"
+      ],
+      "costs": [
+        "Kamu melepaskan gaji tetap, tunjangan, dan rutinitas yang terprediksi",
+        "Kamu memakai tabungan saat bulan-bulan sepi pekerjaan"
+      ],
+      "assumptions": [
+        "Permintaan kerja lepasmu tetap stabil selama setahun",
+        "Kamu sanggup hidup hemat tanpa merasa kesal"
+      ],
+      "zone": "home_desk",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "coin_stack",
+      "start_event": "a1",
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "laptop_build"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Pertahankan Pekerjaan, Naikkan Tarifmu",
+      "summary": "Tetap bekerja kantoran dan uji apakah klien mau membayar lebih untuk pekerjaan yang sama.",
+      "prologue": "Kamu tetap memakai kartu akses kantor dan menempuh perjalanan harian. Sebagai gantinya, kamu mengirim penawaran harga baru dengan angka lebih tinggi sambil menahan napas. Beberapa klien keberatan. Sebagian lagi langsung setuju tanpa berkedip. Selisih keuntungan ekstra itu memberitahumu nilai kerjamu yang sesungguhnya.",
+      "best": [
+        "Daftar tarif jelas yang bisa kamu pertahankan dalam negosiasi",
+        "Daftar singkat klien yang menerima harga barumu"
+      ],
+      "costs": [
+        "Kamu tetap harus membagi energi antara kantor dan klien",
+        "Beberapa klien lama mungkin memilih pergi"
+      ],
+      "assumptions": [
+        "Permintaan atas jasamu tidak semata-mata bergantung pada harga",
+        "Pekerjaan utamamu masih menyisakan ruang untuk jam kerja lepas"
+      ],
+      "zone": "office_tower",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "start_event": "b1",
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Amankan Dua Kontrak Bulanan, Lalu Kurangi Jam Kantor",
+      "summary": "Tandatangani dua kontrak pendampingan bulanan sebelum meminta pengurangan jam kerja kantor.",
+      "prologue": "Kamu menyusun perjanjian kontrak bulanan sederhana dan mengirimkannya ke dua klien tepercaya. Keduanya menandatangani. Dengan dokumen itu di tangan, kamu meminta manajermu bekerja empat hari seminggu. Jawabannya datang lebih lambat dari harapanmu, tetapi akhirnya tiba.",
+      "best": [
+        "Dua kontrak bulanan bertanda tangan dengan ruang lingkup yang jelas",
+        "Manajer yang terbuka terhadap pengurangan jam kerja atau cuti"
+      ],
+      "costs": [
+        "Negosiasi pengurangan jam kerja butuh kesabaran dan urusan administrasi",
+        "Kontrak bulanan kadang terasa seperti memiliki atasan baru yang tak terduga"
+      ],
+      "assumptions": [
+        "Dua kontrak bulanan sanggup menutup biaya pokok bulananmu",
+        "Perusahaanmu cukup menghargaimu untuk bersikap fleksibel"
+      ],
+      "zone": "cafe_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "laptop",
+      "start_event": "c1",
+      "anim": [
+        "office",
+        {
+          "time": "dusk",
+          "obj": "term_sheet"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Angka di Kertas Catatan",
+      "narrative": "Kertas catatan itu bertuliskan $18.000. Setiap faktur yang kamu kirim mendekatkan tanggal pengunduran diri. Manajermu, Priya, melihatmu tersenyum menatap laptop dan bertanya apakah kamu baik-baik saja. Kamu menjawab ya, sementara ibu jarimu melayang di atas tombol 'kirim faktur'.",
+      "prompt": "Bagaimana kamu membangun penyangga dana bulan ini?",
+      "scene": {
+        "caption": "Meja kerja di rumah saat fajar, kertas catatan berpendar di bawah lampu meja"
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Penyangga adalah landasan pacumu. Setiap dolar yang disimpan sekarang membeli kebebasan di masa depan.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ambil semua proyek lepas, bahkan yang bayarannya rendah",
+          "tradeoff": "Kamu mengorbankan tidur dan akhir pekan, tetapi penyangga tumbuh cepat.",
+          "deltas": {
+            "runway_months": 2,
+            "energy_split": -10,
+            "client_depth": 1
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Penyangga meningkat",
+              "text": "Kamu meraih tiga proyek cepat. Angka di kertas catatan berkurang $3.000. Kamu merasakan surat pengunduran diri terasa makin nyata di laci.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 3,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 6
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kelelahan mulai mengintai",
+              "text": "Kamu melewatkan satu tenggat dan seorang klien mengeluh. Jam kerja ekstra membuatmu terkuras. Penyangga memang naik, tetapi pembagian energimu terasa timpang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 1,
+                "energy_split": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "energy_split": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Naikkan tarifmu dan tawarkan ke klien premium",
+          "tradeoff": "Lebih sedikit proyek, tetapi masing-masing membayar lebih besar dan membangun reputasimu.",
+          "deltas": {
+            "rate_power": 2,
+            "client_depth": 2,
+            "runway_months": 1
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Klien premium setuju",
+              "text": "Sebuah agensi desain menerima tarif barumu. Gelombang percaya diri langsung mengalir. Penyangga naik perlahan, dan daya tawar tarifmu menguat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "rate_power": 1,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 5
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Prospek membisu",
+              "text": "Dua calon klien menghilang setelah mendengar tarifmu. Keraguan menyelinap. Kamu bertanya-tanya apakah mematok harga terlalu tinggi, tetapi kamu tetap teguh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "rate_power": 1,
+                "runway_months": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 4
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta rujukan dari jaringanmu",
+          "tradeoff": "Kamu mengandalkan teman dan mantan rekan kerja, mengambil risiko canggung demi prospek hangat.",
+          "deltas": {
+            "support_net": 2,
+            "client_depth": 1,
+            "runway_months": 1
+          },
+          "zone": "transit_bridge",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perkenalan hangat berhasil",
+              "text": "Seorang rekan lama menghubungkanmu dengan pendiri startup. Proyeknya dibayar layak dan terasa seperti bentuk kepercayaan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 2,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 4
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Permintaan canggung, tanpa balasan",
+              "text": "Dua teman bilang akan membantu namun tak pernah menindaklanjuti. Kamu merasakan perihnya penolakan dan mulai meragukan jaringanmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_net": -1,
+                "runway_months": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_net": 2
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum di Penyangga",
+      "narrative": "Penyanggamu mencapai delapan bulan. Pemasukan kerja lepas kini menyamai gajimu. Priya bertanya apakah kamu berniat keluar. Kamu mengelak, sementara layar laptopmu memancarkan draf surat pengunduran diri yang baru setengah jadi.",
+      "prompt": "Apakah kamu langsung melompat ke kerja mandiri penuh sekarang atau terus menumpuk kas?",
+      "scene": {
+        "caption": "Lift menara perkantoran, pantulan kaca memperlihatkan senyummu yang lelah"
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Momentumnya nyata, tetapi penyangganya belum benar-benar matang. Satu langkah keliru bisa merusaknya.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetapkan target resign pasti di bulan kedua belas dan jaga momentumnya",
+          "tradeoff": "Mengunci tanggal keluar sambil tetap mempertahankan bantalan gaji utama.",
+          "deltas": {
+            "runway_months": -2,
+            "energy_split": 5,
+            "client_depth": 1
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Momentum terjaga",
+              "text": "Memiliki tanggal tertulis di kalender mempertajam setiap penawaran ke klien tanpa kepanikan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 2,
+                "runway_months": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "client_depth": 4
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Ketidaksabaran menyelinap",
+              "text": "Menunggu sisa bulan terasa lebih lambat setelah pemasukan sampinganmu menyamai gaji.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -3,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 6
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pertahankan pekerjaan utama dan tumpuk lebih banyak kas",
+          "tradeoff": "Kamu menunda impian, tetapi penyangga tumbuh lebih aman.",
+          "deltas": {
+            "runway_months": 3,
+            "energy_split": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Penyangga mencapai dua belas bulan",
+              "text": "Kamu melewati angka target. Kertas catatan itu dicopot. Kamu merasakan getaran tenang tanda kesiapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 2,
+                "energy_split": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Peluang terlewat",
+              "text": "Klien impian datang mendekat, tetapi kamu terlalu sibuk dengan pekerjaan kantoran untuk membalas cepat. Mereka berlalu pergi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -1,
+                "runway_months": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "client_depth": 3
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan jam kerja paruh waktu di kantormu",
+          "tradeoff": "Kamu menukar gaji demi waktu, menguji medan kerja lepas sambil menjaga jaring pengaman.",
+          "deltas": {
+            "energy_split": 10,
+            "runway_months": -1,
+            "support_net": 1
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Priya setuju",
+              "text": "Manajermu menyetujui tiga hari kerja seminggu. Rasa lega langsung mengalir dan waktu ekstra itu kamu pakai menawarkan jasa ke lebih banyak klien.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 5,
+                "client_depth": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 4
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Priya ragu-ragu",
+              "text": "Dia bilang akan memikirkannya, namun berminggu-minggu berlalu. Ketidakpastian menggerogotimu dan energimu merosot.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -5,
+                "runway_months": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_net": 2
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Hambatan di Jalan",
+      "narrative": "Seorang klien terlambat membayar, dan penyanggamu tersendat di enam bulan. Priya menjadwalkan rapat tentang 'keterlibatanmu'. Kamu merasakan pijakan bergeser dan bertanya-tanya apakah lompatan ini terlalu dini.",
+      "prompt": "Bagaimana kamu menangani kemunduran ini?",
+      "scene": {
+        "caption": "Meja kafe, kopi dingin, laptop menampilkan faktur yang melewati jatuh tempo"
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "storm",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Kemunduran menguji tekadmu. Pemulihan menuntut kejujuran dan penyesuaian arah.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Lipatgandakan pencarian klien baru",
+          "tradeoff": "Kamu bekerja lebih keras, berisiko kelelahan tetapi menolak membiarkan penyangga mandek.",
+          "deltas": {
+            "client_depth": 2,
+            "energy_split": -10,
+            "runway_months": 1
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Klien baru meneken kontrak",
+              "text": "Kegigihanmu terbayar. Proyek baru masuk dan penyangga merangkak naik. Kamu mendapat napas kedua.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 2,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "client_depth": 5
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kelelahan menang",
+              "text": "Kamu melewatkan tenggat dan seorang klien pergi. Kemunduran makin dalam, dan kamu meragukan staminamu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -1,
+                "energy_split": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "energy_split": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Berhenti sejenak dan evaluasi ulang strategi penyanggamu",
+          "tradeoff": "Kamu melambat demi menghindari kelelahan total, tetapi penundaan itu terasa seperti kegagalan.",
+          "deltas": {
+            "energy_split": 10,
+            "runway_months": 0
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kejernihan muncul",
+              "text": "Kamu sadar selama ini mematok harga terlalu rendah. Kamu menaikkan tarif dan seorang klien setia menerimanya. Penyangga kembali stabil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "rate_power": 2,
+                "runway_months": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 4
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keraguan membayangi",
+              "text": "Jeda itu berubah menjadi penundaan. Berhari-hari kamu meragukan diri sendiri, sementara penyangga tetap datar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -5,
+                "runway_months": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "energy_split": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta izin cuti panjang kepada Priya",
+          "tradeoff": "Kamu menjaga keamanan kerja tetapi menunda lompatan penuh, mempertaruhkan momentummu.",
+          "deltas": {
+            "runway_months": -1,
+            "support_net": 2,
+            "energy_split": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Priya memberi izin cuti",
+              "text": "Dia menyetujui dua bulan cuti tanpa gaji. Kamu merasa lega sekaligus sadar bahwa penyangga menyusut tanpa pemasukan gaji.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "support_net": 1,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 5
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Priya menolak",
+              "text": "Dia menolak dengan alasan kebutuhan tim. Kamu merasa terjebak dan energimu makin merosot.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_net": -1,
+                "energy_split": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_net": 3
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Penyangga Bertahan",
+      "narrative": "Penyanggamu kembali ke jalur yang tepat, hampir sepuluh bulan. Pekerjaan lepas mengalir stabil. Namun seorang teman dekat memperingatkan bahwa kamu 'selalu bekerja'. Kamu merasakan tarikan antara ambisi dan koneksi sosial.",
+      "prompt": "Apakah kamu memacu diri demi tahap akhir penyangga atau melindungi hubunganmu?",
+      "scene": {
+        "caption": "Apartemen malam hari, ponsel bergetar oleh pesan klien, pesan teman terabaikan"
+      },
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Tahap akhir menguji batasanmu. Keseimbangan sama pentingnya dengan uang tunai.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Genjot habis-habisan demi mencapai dua belas bulan",
+          "tradeoff": "Kamu mengorbankan waktu sosial, tetapi target penyangga sudah di depan mata.",
+          "deltas": {
+            "runway_months": 2,
+            "energy_split": -10,
+            "support_net": -1
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Target tercapai",
+              "text": "Kamu menembus dua belas bulan. Rasa lega bercampur sepi, namun kamu merasa siap mengundurkan diri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 1,
+                "support_net": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kelelahan menghantam",
+              "text": "Kamu jatuh sakit dan kehilangan satu minggu. Penyangga turun, dan kamu sadar telah memaksa terlalu keras.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -1,
+                "energy_split": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "energy_split": 15
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tetapkan batasan dan jaga energimu",
+          "tradeoff": "Kamu berisiko memperlambat penyangga, tetapi menjaga kesehatan dan kewarasanmu.",
+          "deltas": {
+            "energy_split": 10,
+            "support_net": 2,
+            "runway_months": -1
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Persahabatan menguat",
+              "text": "Kamu menghabiskan akhir pekan tanpa layar. Seorang teman berterima kasih karena kamu hadir penuh. Penyangga melambat, tetapi kamu merasa kembali utuh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "support_net": 2,
+                "energy_split": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 5
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa bersalah menyelinap",
+              "text": "Kamu mengambil waktu istirahat tetapi malah mencemaskan pemasukan yang hilang. Jeda itu tidak terasa menenangkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -5,
+                "runway_months": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "energy_split": 25
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Rekrut asisten virtual untuk membebaskan waktu",
+          "tradeoff": "Kamu mengeluarkan uang untuk membeli waktu, bertaruh itu akan terbayar lewat lebih banyak proyek klien.",
+          "deltas": {
+            "runway_months": -1,
+            "energy_split": 5,
+            "client_depth": 1
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Asisten bekerja baik",
+              "text": "Asisten virtualmu menangani administrasi, dan kamu meraih dua klien baru dengan waktu luang tersebut. Penyangga pulih kembali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 2,
+                "runway_months": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "client_depth": 4
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Biaya melebihi hasil",
+              "text": "Asisten itu membuat kesalahan, dan waktumu habis untuk memperbaikinya. Penyangga ikut tergerus.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -2,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 8
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Lompatan atau Tepi Jurang",
+      "narrative": "Penyanggamu berada di sebelas bulan. Priya memanggilmu untuk evaluasi kinerja. Surat pengunduran diri sudah ada di sakumu. Momen ini terasa sekaligus menakutkan dan tak terelakkan.",
+      "prompt": "Apakah kamu mengundurkan diri sekarang atau menunggu satu bulan terakhir?",
+      "scene": {
+        "caption": "Jendela menara kantor, kota terbentang di bawah, surat di tangan"
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Pilihan terakhir menentukan jalanmu. Percayai persiapanmu atau berpegang pada rasa aman.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Serahkan surat pengunduran diri",
+          "tradeoff": "Kamu melompat dengan hampir dua belas bulan, bertaruh pada dirimu sendiri.",
+          "deltas": {
+            "runway_months": -1,
+            "energy_split": 10
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kebebasan",
+              "text": "Priya menerima pengunduran dirimu. Kamu melangkah keluar ke senja dengan perasaan lebih ringan daripada bertahun-tahun terakhir.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 5,
+                "client_depth": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Nyali ciut",
+              "text": "Di detik terakhir, kamu ragu. Priya menangkap keraguanmu dan bertanya apakah kamu yakin. Kamu tergagap.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -5,
+                "runway_months": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 8
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tunggu satu bulan lagi demi penyangga penuh",
+          "tradeoff": "Kamu menunda lompatan demi keamanan, tetapi berisiko kehilangan momentum.",
+          "deltas": {
+            "runway_months": 1,
+            "energy_split": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Penyangga lengkap",
+              "text": "Kamu mencapai dua belas bulan. Penantian terasa sepadan. Kamu mengundurkan diri dengan hati yang lebih mantap.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 2,
+                "energy_split": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 11
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Momentum memudar",
+              "text": "Seorang klien utama pergi selama bulan tambahan itu. Penyangga menyusut, dan kamu bertanya-tanya apakah menunggu adalah kesalahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -1,
+                "runway_months": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "client_depth": 3
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan masa transisi paruh waktu",
+          "tradeoff": "Kamu menahan satu kaki di pintu, menukar kebebasan penuh dengan keamanan.",
+          "deltas": {
+            "runway_months": -1,
+            "energy_split": 5,
+            "support_net": 1
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Priya setuju paruh waktu",
+              "text": "Kamu bekerja tiga hari seminggu selama enam bulan. Keamanannya terasa menenangkan, tetapi kamu bertanya-tanya apakah kamu hanya melompat setengah hati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 5,
+                "runway_months": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 4
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Priya menolak",
+              "text": "Dia bilang paruh waktu tidak memungkinkan. Kamu merasa terjebak dan kesal, tak yakin langkah berikutnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -10,
+                "support_net": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_net": 2
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Penawaran Harga Tinggi Pertama",
+      "narrative": "Kamu mengirim penawaran harga 30% lebih tinggi kepada klien rutin. Balasannya datang dua hari kemudian. Perutmu melilit. Lalu terbaca: 'Lumayan tinggi ya. Bisa kurang 15%?' Kamu menatap angka itu, jari-jari melayang di atas papan ketik.",
+      "prompt": "Bagaimana kamu merespons?",
+      "scene": {
+        "caption": "Meja kerja di rumah, cahaya fajar, laptop terbuka menampilkan draf email."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Kamu perlu menguji apakah tarif lebih tinggi bertahan tanpa kehilangan klien.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bertahan di tarif yang lebih tinggi",
+          "tradeoff": "Berisiko kehilangan klien tetapi meneguhkan nilai kerjamu.",
+          "deltas": {
+            "rate_power": 8,
+            "client_depth": -5,
+            "runway_months": 2
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Klien setuju",
+              "text": "Mereka menghela napas tetapi menerima. Gelombang lega mengalir. Tarif baru pun bertahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "rate_power": 10,
+                "client_depth": 5,
+                "runway_months": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Klien pergi",
+              "text": "Mereka membisu, lalu membatalkan. Kamu mempertanyakan nilaimu tetapi memetik pelajaran berharga.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -10,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "client_depth": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tawarkan diskon 10%",
+          "tradeoff": "Mempertahankan klien tetapi memberi sinyal keluwesan.",
+          "deltas": {
+            "rate_power": -3,
+            "client_depth": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Klien menerima",
+              "text": "Mereka langsung setuju. Pekerjaan tetap di tangan, namun kamu bertanya-tanya apakah tadi terlalu cepat mengalah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "rate_power": -2,
+                "client_depth": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Klien menawar lagi",
+              "text": "Mereka meminta potongan 20%. Kamu merasa karyamu kurang dihargai.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "rate_power": -5,
+                "client_depth": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "rate_power": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Lepaskan klien tersebut",
+          "tradeoff": "Membebaskan waktu untuk klien yang lebih baik.",
+          "deltas": {
+            "client_depth": -12,
+            "runway_months": -3,
+            "energy_split": 5
+          },
+          "zone": "home_desk",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Prospek baru muncul",
+              "text": "Sebuah rujukan masuk ke kotak suratmu. Kamu merasa keputusanmu tervalidasi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 5,
+                "rate_power": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Hening",
+              "text": "Berminggu-minggu berlalu tanpa proyek baru. Kamu mencemaskan kekosongan itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -5,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum Terbentuk",
+      "narrative": "Kini tiga klien membayar tarif barumu yang lebih tinggi. Pemasukan sampinganmu melonjak. Namun pekerjaan utamamu menuntut lebih banyak rapat, dan kamu terpaksa mencuri waktu menelepon klien di tangga darurat. Sesuatu harus mengalah.",
+      "prompt": "Bagaimana kamu mengelola pembagian waktu ini?",
+      "scene": {
+        "caption": "Tangga darurat kantor, ponsel menempel di telinga, tas laptop di bahu."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "laptop",
+      "why": {
+        "text": "Energimu terentang tipis; kamu harus memilih ke mana fokus diarahkan.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta pengurangan jam kerja di kantor",
+          "tradeoff": "Mempertaruhkan keamanan kerja demi lebih banyak waktu kerja lepas.",
+          "deltas": {
+            "energy_split": 10,
+            "runway_months": -5,
+            "client_depth": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Atasan setuju 4 hari kerja",
+              "text": "Manajermu melihat nilaimu dan memberi kelonggaran. Kamu bernapas lebih lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 8,
+                "runway_months": -3,
+                "client_depth": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Atasan menolak",
+              "text": "Mereka membutuhkanmu penuh waktu. Kamu mulai mempertimbangkan untuk keluar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -5,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Terus menyeimbangkan keduanya",
+          "tradeoff": "Menjaga pemasukan tetapi berisiko kelelahan total.",
+          "deltas": {
+            "energy_split": -8,
+            "runway_months": 3,
+            "client_depth": 3
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kamu berhasil mengatur",
+              "text": "Kopi seakan menjadi makanan pokok, tetapi semua tanggung jawab tetap terjaga.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": -5,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kualitas menurun",
+              "text": "Seorang klien mengeluhkan tenggat yang terlewat. Kamu merasakan tekanannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -8,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Lepas satu klien kerja lepas",
+          "tradeoff": "Mengurangi stres tetapi kehilangan sebagian pemasukan.",
+          "deltas": {
+            "client_depth": -10,
+            "energy_split": 5,
+            "runway_months": -2
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Lega",
+              "text": "Kamu merasa lebih ringan dan lebih fokus di pekerjaan kantor.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 5,
+                "client_depth": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Menyesal",
+              "text": "Kamu merindukan uang tambahan dan ruang berkarya di luar kantor.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -3,
+                "energy_split": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Penolakan dan Gesekan",
+      "narrative": "Dua klien menolak tarifmu. Satu meminta rincian biaya yang mendetail. Satu lagi memberi sinyal akan berhenti. Kotak masukmu terasa seperti ruang sidang. Kamu mulai meragukan strategi ini.",
+      "prompt": "Bagaimana kamu menghadapi penolakan tersebut?",
+      "scene": {
+        "caption": "Meja kafe, laptop terbuka, cangkir kopi setengah kosong, dahi berkerut."
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "storm",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Penolakan klien menguji keteguhan dan strategimu.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tawarkan ruang lingkup lebih kecil di tarif lebih tinggi",
+          "tradeoff": "Menjaga tarif tetapi mengurangi hasil serahan.",
+          "deltas": {
+            "rate_power": 5,
+            "client_depth": 3,
+            "energy_split": 3
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Klien setuju",
+              "text": "Mereka menerima ruang lingkup yang dirampingkan. Tarifmu tetap utuh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "rate_power": 5,
+                "client_depth": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Klien tetap tidak puas",
+              "text": "Mereka ingin hasil lebih dengan harga lebih murah. Hubungan pun memburuk.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -8,
+                "rate_power": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bertahan dan jelaskan nilai kerjamu",
+          "tradeoff": "Berisiko kehilangan klien tetapi membela nilai dirimu.",
+          "deltas": {
+            "rate_power": 8,
+            "client_depth": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Klien menghargainya",
+              "text": "Mereka mengapresiasi kejujuranmu dan memilih bertahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "rate_power": 5,
+                "client_depth": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Klien pergi",
+              "text": "Mereka melangkah pergi. Rasanya perih, tetapi kamu tetap teguh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -10,
+                "runway_months": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Kembali ke tarif lama untuk sementara",
+          "tradeoff": "Menyelamatkan relasi tetapi kehilangan daya tawar harga.",
+          "deltas": {
+            "rate_power": -10,
+            "client_depth": 8
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Klien bertahan",
+              "text": "Mereka bernapas lega. Pekerjaan tetap ada, tetapi kamu merasa kalah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "rate_power": -8,
+                "client_depth": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Klien menuntut lebih",
+              "text": "Mereka melihatmu mudah melunak dan mulai meminta pekerjaan tambahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "rate_power": -5,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Pemulihan dan Penyelarasan",
+      "narrative": "Kamu berhasil melewati gelombang penolakan. Sebagian klien pergi, tetapi klien baru datang dengan tarif barumu. Pemasukan sampinganmu stabil. Kini kamu bertanya-tanya: apakah ini berkelanjutan, atau sekadar puncak sementara?",
+      "prompt": "Apa langkahmu selanjutnya?",
+      "scene": {
+        "caption": "Apartemen malam hari, lampu meja menyala, kalender penuh pekan sibuk."
+      },
+      "zone": "night_apartment",
+      "action": "look_horizon",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Kamu perlu memutuskan apakah akan memperbesar skala atau menjaga ritme.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Kejar lebih banyak klien kontrak bulanan",
+          "tradeoff": "Menambah pemasukan tetapi memperberat beban kerja.",
+          "deltas": {
+            "client_depth": 8,
+            "runway_months": 5,
+            "energy_split": -5
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dua kontrak baru",
+              "text": "Kamu menandatangani dua klien dengan tarif barumu. Rasa percaya diri melambung.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 10,
+                "runway_months": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Satu teken kontrak, satu mengulur",
+              "text": "Hasilnya bercampur. Kamu merasa terentang terlalu tipis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": 5,
+                "energy_split": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Fokus pada kualitas dan rujukan",
+          "tradeoff": "Pertumbuhan lebih lambat tetapi relasi lebih kokoh.",
+          "deltas": {
+            "client_depth": 5,
+            "rate_power": 5,
+            "energy_split": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Rujukan berdatangan",
+              "text": "Klien yang puas merekomendasikanmu ke orang lain. Tarifmu bertahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 8,
+                "rate_power": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "client_depth": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Musim sepi",
+              "text": "Rujukan mengering. Kamu mencemaskan arus kas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Susun rencana serah terima 90 hari untuk menyiapkan kepindahanmu",
+          "tradeoff": "Mengubah rencana keluar menjadi jadwal nyata, meski melepas gaji tetap terasa makin dekat.",
+          "deltas": {
+            "runway_months": -10,
+            "energy_split": 10,
+            "client_depth": 5
+          },
+          "zone": "night_apartment",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Rencana keluar siap",
+              "text": "Mendokumentasikan transisi membuat lompatan mendatang terasa terukur, bukan nekat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 10,
+                "runway_months": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Nyali ciut",
+              "text": "Menuliskan daftar serah terima membuat rasa aman gaji tetap mendadak terasa berat dilepas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -12,
+                "client_depth": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12",
+      "title": "Saat Perhitungan",
+      "narrative": "Setahun berlalu dengan tarif lebih tinggi. Pemasukan sampinganmu kini substansial. Pekerjaan kantoranmu terasa seperti jangkar yang menahanmu. Kamu harus memutuskan: pertahankan rasa aman atau putus tali pengikatnya.",
+      "prompt": "Apa pilihanmu?",
+      "scene": {
+        "caption": "Titik pandang cakrawala, fajar menyingsing, siluet kota di kejauhan."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Kamu sudah membuktikan modelnya; sekarang putuskan apakah itu cukup untuk melompat.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Resign dan bekerja mandiri penuh waktu",
+          "tradeoff": "Mempertaruhkan stabilitas demi kebebasan.",
+          "deltas": {
+            "runway_months": -10,
+            "energy_split": 10,
+            "rate_power": 5
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kamu melesat",
+              "text": "Dengan basis klien yang solid dan tabungan yang cukup, kamu berkembang pesat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": -5,
+                "client_depth": 10,
+                "rate_power": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 70
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kamu berjuang keras",
+              "text": "Klien menyurut. Kamu terpaksa menyentuh tabungan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -12,
+                "client_depth": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pertahankan pekerjaan tetapi kurangi jam kerja",
+          "tradeoff": "Menyeimbangkan stabilitas dan pertumbuhan kerja lepas.",
+          "deltas": {
+            "energy_split": 5,
+            "runway_months": -3,
+            "client_depth": 5
+          },
+          "zone": "horizon_overlook",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Negosiasi berhasil",
+              "text": "Atasanmu menyetujui 3 hari seminggu. Kamu mendapatkan yang terbaik dari dua dunia.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 8,
+                "runway_months": -2,
+                "client_depth": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Atasan menolak",
+              "text": "Kamu bertahan penuh waktu, frustrasi dan kelelahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -5,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Bertahan di jalur ini, jalani kantor dan kerja lepas",
+          "tradeoff": "Aman tetapi berpotensi kurang memuaskan.",
+          "deltas": {
+            "runway_months": 5,
+            "energy_split": -5,
+            "client_depth": 3
+          },
+          "zone": "horizon_overlook",
+          "action": "wait_luggage",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kamu menemukan keseimbangan",
+              "text": "Kamu mengelola keduanya tanpa kelelahan total. Rasa tenang mulai menetap.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 5,
+                "energy_split": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "energy_split": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kelelahan membayangi",
+              "text": "Rutinitas keras perlahan menggerusmu. Kamu mulai mempertanyakan segalanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -10,
+                "client_depth": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Pertaruhan Kontrak Bulanan",
+      "narrative": "Kamu menggeser dua kontrak pendampingan bulanan melintasi meja kafe. Priya langsung menandatanganinya tanpa berkedip, namun Marcus ragu, penanya melayang. 'Terkunci enam bulan?' tanyanya. 'Itu permintaan besar ketika aku belum melihat hasil kerjamu selama satu kuartal penuh.'",
+      "prompt": "Bagaimana kamu mengunci kontrak bulanan kedua?",
+      "scene": {
+        "caption": "Meja kafe, kontrak terhampar, cangkir kopi dengan bekas espresso dingin."
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Dua kontrak bertanda tangan adalah tiketmu menuju empat hari kerja. Tanpanya, permintaanmu hanya angan-angan.",
+        "evidence": [
+          "e1",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tawarkan tarif uji coba tiga bulan",
+          "tradeoff": "Uang muka lebih kecil, tetapi Marcus menandatangani hari ini.",
+          "deltas": {
+            "runway_months": -2,
+            "client_depth": 12,
+            "rate_power": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Marcus melunak",
+              "text": "Dia membubuhkan tanda tangannya. 'Tiga bulan. Setelah itu kita bicara angka sebenarnya.' Kertas itu terasa hangat di tanganmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 8,
+                "rate_power": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "client_depth": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia menuntut lebih",
+              "text": "Marcus ingin bulan keempat gratis. Kamu menawar balik, namun negosiasi berlarut hingga pekan depan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -1,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bertahan pada komitmen enam bulan",
+          "tradeoff": "Berisiko kehilangan Marcus, tetapi menjaga tarifmu tetap utuh.",
+          "deltas": {
+            "rate_power": 8,
+            "client_depth": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia menghormati batasanmu",
+              "text": "Marcus mengamati dirimu, lalu mengangguk. 'Baiklah. Enam bulan. Tapi aku menuntut hasil.' Tanda tangannya tegas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 10,
+                "rate_power": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia pergi",
+              "text": "Marcus membereskan tas kerjanya. 'Terlalu kaku buatku.' Kamu pulang dengan satu kontrak dan perasaan hampa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -12,
+                "runway_months": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_net": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta Priya memberi kesaksian untukmu",
+          "tradeoff": "Mengandalkan jaringanmu, tetapi berisiko menimbulkan kecanggungan.",
+          "deltas": {
+            "support_net": 10,
+            "client_depth": 5,
+            "energy_split": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Priya angkat bicara",
+              "text": "Dia bercerita pada Marcus tentang malam-malam lembur yang dia saksikan sendiri. Marcus melunak dan menandatangani sambil menghela napas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 8,
+                "support_net": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Marcus merasa ditekan",
+              "text": "Dia tersinggung oleh tekanan bersama itu. 'Aku mengambil keputusan sendiri.' Kontrak tetap tak bertanda tangan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -5,
+                "energy_split": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Permintaan Empat Hari Kerja",
+      "narrative": "Manajermu, Lena, mendengarkan usulanmu dengan senyum tipis. 'Empat hari seminggu? Itu kepercayaan besar untuk seseorang yang mendadak punya klien sampingan.' Jarinya mengetuk meja. 'Yakinkan aku ini tidak akan merembes ke pekerjaan timmu.'",
+      "prompt": "Bagaimana kamu menyampaikan argumenmu?",
+      "scene": {
+        "caption": "Menara kantor, dinding kaca, meja Lena rapi kecuali satu bola pereda stres."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "laptop",
+      "why": {
+        "text": "Persetujuan Lena adalah gerbang utamanya. Tanpanya, kamu tetap kerja lima hari dan beban kontrak menumpuk di malam hari.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tunjukkan kontrak bulananmu kepadanya",
+          "tradeoff": "Transparansi membangun kepercayaan, tetapi membuka komitmen luar kantormu.",
+          "deltas": {
+            "client_depth": 5,
+            "energy_split": -5,
+            "rate_power": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Lena mengangguk",
+              "text": "Dia memindai kontrak itu. 'Ini solid. Baiklah, empat hari, tapi aku mau laporan mingguan.'",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 10,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "client_depth": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia ragu-ragu",
+              "text": "Lena mengerutkan kening. 'Aku harus cek dulu ke HR.' Penundaan itu menggerus rencanamu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -1,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_net": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Usulkan masa uji coba",
+          "tradeoff": "Risiko lebih kecil baginya, tetapi kamu kehilangan posisi tawar jika gagal.",
+          "deltas": {
+            "energy_split": 5,
+            "rate_power": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "laptop",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia setuju dua bulan",
+              "text": "Lena mengacungkan dua jari. 'Dua bulan. Lalu kita evaluasi.' Tidak sempurna, tapi ini awal yang baik.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 8,
+                "runway_months": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia melihatnya sebagai kurang komitmen",
+              "text": "'Kalau kamu tidak sepenuh hati, mungkin sebaiknya tidak usah di sini sama sekali.' Kata-katanya menyengat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -10,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "rate_power": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tawarkan pemotongan gaji proporsional",
+          "tradeoff": "Mengorbankan uang sekarang demi waktu, tetapi mempersempit ketahanan danamu.",
+          "deltas": {
+            "runway_months": -4,
+            "energy_split": 10,
+            "rate_power": -8
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Lena menerima",
+              "text": "Dia menghitung cepat. 'Bisa. Empat hari, gaji disesuaikan.' Kamu menghela napas lega, tetapi anggaranmu mengetat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 5,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia mempertanyakan keuanganmu",
+              "text": "'Kamu lagi kesulitan uang? Kami punya program bantuan.' Kini kamu harus menjelaskan pemasukan sampinganmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -5,
+                "rate_power": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Satu Kontrak Lepas",
+      "narrative": "Marcus tak pernah menandatangani. Kamu hanya tinggal memegang kontrak Priya dan pekerjaan kantoran yang mendadak terasa makin berat. Lena memanggilmu masuk. 'Aku dengar kamu kerja lepas di luar. Itu sebabnya laporan terakhirmu telat?'",
+      "prompt": "Bagaimana kamu menghadapi konfrontasi ini?",
+      "scene": {
+        "caption": "Menara kantor, ruang kerja Lena, pintu tertutup di belakangmu."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Dengan hanya satu kontrak, alasanmu meminta pengurangan jam melemah. Kecurigaan Lena bisa menenggelamkan segalanya.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Akui pekerjaan lepas tersebut",
+          "tradeoff": "Kejujuran bisa menjadi bumerang, tetapi berbohong terasa lebih buruk.",
+          "deltas": {
+            "client_depth": 5,
+            "energy_split": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Lena menghargai kejujuranmu",
+              "text": "Dia menghela napas. 'Andai kamu bilang lebih awal. Ayo atur jadwal yang cocok buat kita semua.'",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 8,
+                "support_net": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia menganggapnya benturan kepentingan",
+              "text": "'Aku butuh kamu fokus di sini.' Dia memberi pengawasan ekstra yang menghabiskan malam-malammu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -10,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Salahkan keterlambatan pada beban kerja",
+          "tradeoff": "Mengelak sekarang, tetapi kebohongan itu bisa terbongkar.",
+          "deltas": {
+            "energy_split": -5,
+            "rate_power": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia percaya untuk sementara",
+              "text": "Lena mengangguk pelan. 'Baik. Tapi aku mengawasi.' Kamu lolos, namun rasa bersalah tertinggal.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 2,
+                "support_net": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia memeriksa kalendermu",
+              "text": "Dia membuka kalender bersama dan melihat blok jam 'pribadi'. 'Bisa jelaskan ini?'",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -10,
+                "runway_months": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "client_depth": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tetap belokkan pembicaraan untuk meminta pengurangan jam",
+          "tradeoff": "Langkah berani, tetapi bisa terkesan tak peka situasi.",
+          "deltas": {
+            "energy_split": 5,
+            "rate_power": -3
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "compass",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia terkejut namun tertarik",
+              "text": "'Kamu minta jam kerja lebih sedikit setelah laporan telat?' Dia tertawa. 'Baik, buktikan.'",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 10,
+                "runway_months": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia langsung menutup pintu",
+              "text": "'Tidak mungkin. Bereskan dulu pekerjaanmu.' Pintu terasa lebih berat saat kamu melangkah keluar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "energy_split": -8,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Ritme Empat Hari",
+      "narrative": "Tiga bulan menjalani minggu kerja empat hari, kamu menyeimbangkan kontrak Priya dan satu prospek baru. Energimu mulai menipis. Priya mengirim email: 'Suka sekali dengan kiriman terakhir, tapi bisa kita bahas waktu pengerjaan?' Tekanannya nyata.",
+      "prompt": "Bagaimana kamu melindungi energimu dan klienmu?",
+      "scene": {
+        "caption": "Meja rumah, laptop terbuka, kopi dingin, email Priya berpendar tajam."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Minggu empat hari hanya berhasil jika kamu menjaga Priya tetap puas dan energimu utuh.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Naikkan tarif untuk mengerem permintaan",
+          "tradeoff": "Uang lebih besar per proyek, tetapi berisiko kehilangan Priya.",
+          "deltas": {
+            "rate_power": 10,
+            "client_depth": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Priya menerima tarif baru",
+              "text": "Dia membalas: 'Sepadan.' Kamu bernapas lebih lega, meski standarnya kini lebih tinggi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "rate_power": 5,
+                "runway_months": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia keberatan",
+              "text": "'Kenaikannya besar sekali.' Dia meminta diskon, dan waktumu habis seminggu untuk bernegosiasi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -8,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Rekrut subkontraktor",
+          "tradeoff": "Delegasi membebaskan waktu, tetapi memangkas laba dan kendali.",
+          "deltas": {
+            "energy_split": 10,
+            "runway_months": -2,
+            "client_depth": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Subkontraktor bekerja mulus",
+              "text": "Subkontraktormu menuntaskan batch pertama dengan gemilang. Priya tak menyadari perbedaannya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "energy_split": 8,
+                "client_depth": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_net": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kualitas merosot",
+              "text": "Subkontraktor melewatkan tenggat. Kepercayaan Priya goyah, dan akhir pekanmu habis memperbaikinya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -10,
+                "energy_split": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tetapkan batasan lebih tegas kepada Priya",
+          "tradeoff": "Ekspektasi jelas, tetapi dia mungkin merasa bukan lagi prioritas.",
+          "deltas": {
+            "energy_split": 8,
+            "client_depth": -3
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "compass",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia menghormati kejelasan",
+              "text": "'Aku menghargai jadwal yang jelas.' Priya menandatangani ketentuan baru tersebut.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "client_depth": 5,
+                "energy_split": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia merasa dipinggirkan",
+              "text": "'Kukira kita mitra.' Kehangatan itu mendingin, dan kamu mencemaskan perpanjangan kontrak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -8,
+                "energy_split": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Setahun di Atas Timbangan",
+      "narrative": "Setahun berlalu. Landasan danamu lebih panjang, tetapi minggu empat hari masih terus dinegosiasikan. Kontrak Priya diperpanjang bulan depan. Lena meminta keputusan soal jadwalmu. Kamu berdiri di jendela, lampu kota berpendar kabur.",
+      "prompt": "Apa yang kamu tetapkan untuk tahun mendatang?",
+      "scene": {
+        "caption": "Apartemen malam hari, lampu kota di balik jendela, bayanganmu menatap balik."
+      },
+      "zone": "night_apartment",
+      "action": "look_horizon",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Jalur kontrak memberimu waktu, tetapi pilihan sejatinya adalah menahan pekerjaan kantor atau melompat penuh.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Perpanjang dengan Priya dan turunkan jam kantor ke tiga hari",
+          "tradeoff": "Kebebasan lebih besar, tetapi pemasukan stabil dari kantor berkurang.",
+          "deltas": {
+            "runway_months": -3,
+            "energy_split": 12,
+            "client_depth": 5
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Priya memperpanjang dengan antusias",
+              "text": "Dia meneken kontrak setahun penuh. Kamu memotong satu hari kantor dan merasakan beban terangkat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 5,
+                "client_depth": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "client_depth": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia ragu-ragu",
+              "text": "Priya ingin sistem bulan ke bulan. Ketidakpastian itu mengganggu tidurmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -2,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pertahankan minggu empat hari dan naikkan tarif",
+          "tradeoff": "Stabilitas plus pertumbuhan, tetapi tarik-ulur terus berlanjut.",
+          "deltas": {
+            "rate_power": 10,
+            "energy_split": -3,
+            "runway_months": 2
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Klien menerima tarif baru",
+              "text": "Kotak masukmu penuh kontrak bertanda tangan. Uang tambahan menebalkan landasan danamu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 6,
+                "rate_power": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "rate_power": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penolakan soal harga",
+              "text": "Dua prospek mundur. Kamu bertahan teguh, tetapi antrean klien menipis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "client_depth": -8,
+                "rate_power": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Resign dan bekerja mandiri penuh waktu",
+          "tradeoff": "Kebebasan penuh, tetapi jaring pengaman menghilang.",
+          "deltas": {
+            "runway_months": -10,
+            "energy_split": 12,
+            "rate_power": -5
+          },
+          "zone": "night_apartment",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Lompatan terasa tepat",
+              "text": "Kamu mengirim surat pengunduran diri. Kota tampak berbeda dari sisi lain meja kerja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 2,
+                "energy_split": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 50
+                    }
+                  },
+                  "add": 20
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Keraguan merayap",
+              "text": "Tanpa pekerjaan kantor, kesunyian apartemen terasa nyaring. Kamu bertanya-tanya apakah melompat terlalu cepat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -5,
+                "energy_split": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_net": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "day",
+          "obj": "laptop_build"
+        }
+      ],
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "clean_break",
+      "title": "Perpisahan Bersih",
+      "summary": "Penyangga dan basis klienmu bertahan, dan lompatan mandiri terasa bukan seperti jatuh melainkan melangkah maju.",
+      "if": {
+        "min": {
+          "runway_months": 70,
+          "client_depth": 65
+        }
+      },
+      "uncertain": [
+        "Klien besar mungkin memangkas anggaran kuartal depan",
+        "Biaya kesehatan bisa naik tanpa perlindungan asuransi kantor"
+      ],
+      "conclusion": {
+        "headline": "Kamu membangun landasan pacu sebelum melompat.",
+        "fitWhen": "You have savings and repeat clients already in place.",
+        "watchOut": "Do not let one big client become more than half your income.",
+        "takeaways": [
+          "Keep the buffer untouched for at least six months",
+          "Send retainer proposals before you resign",
+          "Track income weekly, not monthly"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "price_discovery",
+      "title": "Penemuan Harga",
+      "summary": "Tarif lebih tinggi menyingkap klien mana yang menghargai karyamu dan mana yang hanya datang demi harga murah.",
+      "if": {
+        "min": {
+          "rate_power": 65
+        }
+      },
+      "uncertain": [
+        "Menaikkan tarif lagi dapat menyusutkan daftar klienmu",
+        "Kelelahan dari pekerjaan kantor bisa memperlambat hasil kerjamu"
+      ],
+      "conclusion": {
+        "headline": "Kamu menemukan harga sejatimu tanpa harus mengundurkan diri.",
+        "fitWhen": "Demand holds even after a price increase.",
+        "watchOut": "Do not confuse one good month with a trend.",
+        "takeaways": [
+          "Raise rates on new clients first",
+          "Keep a written rate card for every quote",
+          "Revisit the leap question after two quarters"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "retainer_bridge",
+      "title": "Jembatan Kontrak Bulanan",
+      "summary": "Dua kontrak bertanda tangan memberimu jalan tengah: jam kantor lebih sedikit, kendali lebih besar, risiko lebih kecil.",
+      "if": {
+        "min": {
+          "client_depth": 60,
+          "support_net": 55
+        }
+      },
+      "uncertain": [
+        "Klien kontrak bisa menuntut lebih dari ruang lingkup yang disepakati",
+        "Perusahaanmu bisa membatalkan kesepakatan pengurangan jam kerja"
+      ],
+      "conclusion": {
+        "headline": "Kamu membangun jembatan alih-alih membakarnya.",
+        "fitWhen": "You can secure steady monthly commitments.",
+        "watchOut": "Scope creep can turn retainers into a second job.",
+        "takeaways": [
+          "Put scope and revision limits in writing",
+          "Review retainer terms every quarter",
+          "Keep the day job until two payments clear"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "thin_ice",
+      "title": "Es Tipis",
+      "summary": "Angka-angkanya tampak dekat, tetapi penyangganya tipis dan satu tagihan terlambat bisa meretakkan rencana.",
+      "if": {
+        "max": {
+          "runway_months": 45
+        }
+      },
+      "uncertain": [
+        "Satu bulan sepi bisa memaksamu buru-buru mencari kerja lagi",
+        "Kesabaran keluarga bisa menipis sebelum tabungan pulih"
+      ],
+      "conclusion": {
+        "headline": "Hampir siap tidak sama dengan benar-benar siap.",
+        "fitWhen": "You can cut expenses and add one retainer fast.",
+        "watchOut": "Do not resign on a single good month.",
+        "takeaways": [
+          "Push the resignation date back by three months",
+          "Add one small recurring client first",
+          "Keep a separate account for taxes"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "split_life",
+      "title": "Hidup yang Terbelah",
+      "summary": "Kamu membiarkan kedua jalur tetap terbuka, dan harga sesungguhnya adalah energi, bukan uang.",
+      "if": {},
+      "uncertain": [
+        "Kelelahan total bisa tiba lebih dulu sebelum kejelasan datang",
+        "Baik kantor maupun klien mungkin hanya mendapat upaya terbaik keduamu"
+      ],
+      "conclusion": {
+        "headline": "Dua jalur berjalan baik sampai keduanya tak lagi sanggup.",
+        "fitWhen": "Your day job leaves real room for freelance work.",
+        "watchOut": "Splitting focus can quietly lower quality on both sides.",
+        "takeaways": [
+          "Set fixed freelance hours each week",
+          "Pick one decision date and stick to it",
+          "Drop the lowest-paying client to buy back time"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Resign demi menjadi kreator konten penuh waktu adalah jebakan bagi sebagian besar kreator biasa.",
+      "detail": "Unggahan ini berargumen bahwa kisah viral soal uang mudah menyesatkan pemula. Tulisan itu mengutip peringkat pendapatan yang menunjukkan lapisan puncak yang sangat kecil menguasai sebagian besar trafik dan pendapatan, sementara kreator biasa berpenghasilan sedikit. Penulis menyarankan menimbang kondisi industri nyata dan keuangan pribadi sebelum mengundurkan diri, alih-alih menganggap dorongan sesaat sebagai keberanian.",
+      "context": "Realistic look at creator income",
+      "limitations": "Focuses on content platforms, not all freelance work",
+      "source_title": "Resign Sekarang untuk Terjun ke Industri Media Mandiri: Pilihan Bijak?",
+      "excerpt": "对于这个话题，我结合目前自媒体行业真实现状、普通创作者收入数据，客观分析辞职全职做自媒体的利弊，给您一些建议，您再深度考虑判断裸辞是不是适合您？您在自媒体上看到的大肆宣传“做自媒体月入过万”，鼓吹一夜成富豪。可能让您心潮澎湃，把冲动当作勇气。 我的观点是:对于极少数人有可能是风口，对于普通人，意味着就是一个大坑。从自媒体最新排名收入就说明了一切，数据不说假话:0.1%的顶层帐号占据流量和收入达90",
+      "source_url": "https://www.zhihu.com/question/1993959322649133528/answer/2060092553274319349",
+      "author_name": "快鸟",
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Empat tahun bekerja lepas mengajarkan bahwa pemasukan awal tidak stabil dan kerja sampingan harus didahulukan.",
+      "detail": "Penulis mengisahkan dua tahun nyaris tak sanggup menutup biaya hidup, hanya menghasilkan beberapa ribu hingga sepuluh ribu yuan per bulan lewat proyek serabutan dan kenalan lama. Baru belakangan pekerjaannya stabil. Nasihatnya bagi pemula adalah bangun pemasukan sampingan lebih dulu dan tunggu hingga matang sebelum keluar dari pekerjaan.",
+      "context": "Personal four-year freelance timeline",
+      "limitations": "One person's experience, not a general rule",
+      "source_title": "Setelah Resign dan Beralih ke Media Mandiri, Apakah Kamu Benar-Benar Menghasilkan Uang?",
+      "excerpt": "来了~做自由职业4年，这个话题我可太有发言权了。 前2年的状态，就是堪堪维持温饱，一个月几千到1w不等，那个时候的收入来源，主要还是靠各种渠道去接单子，加了一堆乱七八糟的群，加上以前在职场积累的一些人脉，一边兼职一边做自媒体。 直到去年开始，才算真正摸到了一点点自媒体的门道，所以对于一些新手小白，或者头脑一热想辞职搞自媒体的人来说，我想给一个很诚恳的建议，就是建议先把它当成副业来发展，等成熟稳定以",
+      "source_url": "https://www.zhihu.com/question/630922025/answer/3374795655",
+      "author_name": "七楼的猫",
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Bekerja kantoran sambil membangun bisnis sampingan jauh lebih berat daripada pengakuan nasihat daring.",
+      "detail": "Penulis membantah klaim populer bahwa siapa pun bisa membesarkan usaha sampingan sepulang kerja lalu resign begitu melampaui gaji. Kenyataannya, pekerjaan yang sibuk menyisakan sedikit waktu dan tenaga. Unggahan itu baru ditulis setelah keluar dari kantor, yang memberi ruang bagi penulis untuk merenungkan kesulitan sesungguhnya.",
+      "context": "Contrarian view on side hustles",
+      "limitations": "Based on one person's schedule and job",
+      "source_title": "Orang Biasa Kerja Kantoran Sambil Menjalankan Sampingan Itu Sama Sekali Tidak Realistis!",
+      "excerpt": "今天聊这个话题，也是因为今年上了几个月班后，我对这件事很有感触，想说一说，但是上班的时候，一直很忙没有时间写，直到现在不上班，才有空写，那就写写～ 这些年，关于#副业、#不上班赚钱的路子很多、#每个人都应该尝试做自媒体等话题相信大家上网都刷到不少。 于是，很多博主都说，要一边上班一边做副业，等副业赚的钱超过主业就可以辞职了自己干，过上不用看人脸色的自由的人生了。 理论上的确很有道理。也的确有一些博",
+      "source_url": "https://zhuanlan.zhihu.com/p/2094613653500830562",
+      "author_name": "胡慧Plus",
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Menulis di media mandiri menjadi sumber pemasukan nyata sekaligus jalan keluar dari rencana buntu.",
+      "detail": "Penulis awalnya berencana menjadi guru taman kanak-kanak, namun sekolahnya tutup setelah dia lulus. Sambil mencari kerja, dia terus menulis daring, dan kerja sampingan itu tumbuh menjadi penghasilan penuh. Dia menggambarkan kebebasan dari tempat kerja tetap sebagai keuntungan besar di samping uang, dan memaknai peralihan itu sebagai keluar dari jalur karier tradisional.",
+      "context": "From side writing to full income",
+      "limitations": "Success story, not a typical outcome",
+      "source_title": "Tahun 2025, Saya Menghidupi Diri Sendiri Lewat Menulis di Media Mandiri",
+      "excerpt": "我也逐渐靠自媒体写作养活自己，成为了一名自由职业者，我目前的工作都是围绕写作展开的。 通过自媒体写作，我收获的不仅仅是收入，还有那份不被束缚的自由感。 01打破传统工作模式，走出自己的路 大专实习期间，原本以为我会一直当幼师，把自媒体写作当做副业做。没想到毕业后，幼儿园也倒闭了，那段时间我陷入了迷茫挣扎。 那时候，樱宁一边找工作，一边自媒体写作。但是没找到适合的，加上我副业做起来了，所以我产生的自",
+      "source_url": "https://zhuanlan.zhihu.com/p/1970291793523368189",
+      "author_name": "樱宁的成长日记",
+      "tags": [
+        "money",
+        "freelance_leap"
+      ]
+    }
+  ],
+  "stress": []
+}

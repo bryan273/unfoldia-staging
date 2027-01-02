@@ -1,0 +1,3802 @@
+{
+  "id": "bootstrap_vc",
+  "cat": "startup",
+  "order": 25,
+  "category": "Venture",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": false,
+  "title": "Ambil Pendanaan $1,5 Juta atau Pertahankan 100% Kendali?",
+  "question": "Ambil Pendanaan $1,5 Juta atau Pertahankan 100% Kendali?",
+  "blurb": "SaaS-mu sudah untung dengan MRR $15 ribu. Seorang VC menawarkan $1,5 juta untuk memacu pertumbuhan kilat. Pilih: terima dana dan rekrut cepat, tetap ramping dan pertahankan 100% kendali, atau galang putaran angel kecil dengan aturan profitabilitas yang jelas. Setiap jalur membentuk ulang perusahaan, tim, dan hidupmu.",
+  "anim": [
+    "ledger",
+    {
+      "time": "dawn",
+      "obj": "stock_candle"
+    }
+  ],
+  "queries": [
+    "小而美盈利项目 融资扩张 还是 保持独立现金流 创业"
+  ],
+  "indicators": [
+    {
+      "id": "runway_months",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Landasan Dana (bulan)",
+      "hint": "Berapa bulan kas yang kamu miliki sebelum butuh tambahan dana. Semakin tinggi semakin aman."
+    },
+    {
+      "id": "team_size",
+      "icon": "users",
+      "start": 50,
+      "label": "Ukuran Tim",
+      "hint": "Jumlah anggota penuh waktu. Lebih banyak orang berarti lebih banyak koordinasi dan pembakaran kas."
+    },
+    {
+      "id": "control_stake",
+      "icon": "briefcase",
+      "start": 50,
+      "label": "Kendali Pendiri",
+      "hint": "Kepemilikan saham dan kuasa keputusanmu. Semakin tinggi berarti semakin otonom."
+    },
+    {
+      "id": "growth_rate",
+      "icon": "trending",
+      "start": 50,
+      "label": "Laju Pertumbuhan",
+      "hint": "Pertumbuhan pendapatan bulan ke bulan. Semakin tinggi berarti ekspansi lebih cepat."
+    },
+    {
+      "id": "personal_energy",
+      "icon": "heart",
+      "start": 50,
+      "label": "Energi Pribadi",
+      "hint": "Tingkat ketahananmu terhadap stres dan kelelahan. Semakin tinggi berarti ritme kerja lebih berkelanjutan."
+    }
+  ],
+  "profile": [
+    {
+      "id": "risk_tolerance",
+      "label": "Bagaimana sikapmu terhadap risiko?",
+      "type": "select",
+      "why": "Kenyamananmu menghadapi ketidakpastian membentuk jalur pendanaan yang paling cocok untukmu.",
+      "options": [
+        [
+          "low",
+          "Aku lebih suka kemajuan yang stabil dan terukur"
+        ],
+        [
+          "medium",
+          "Aku sanggup menghadapi naik turunnya keadaan"
+        ],
+        [
+          "high",
+          "Aku berkembang lewat taruhan besar dan langkah cepat"
+        ]
+      ]
+    },
+    {
+      "id": "control_priority",
+      "label": "Seberapa penting mempertahankan kendali penuh?",
+      "type": "select",
+      "why": "Kendali memengaruhi kecepatan keputusan, kepemilikan, dan otonomimu sehari-hari.",
+      "options": [
+        [
+          "low",
+          "Aku tidak masalah berbagi pengambilan keputusan"
+        ],
+        [
+          "medium",
+          "Aku ingin kendali, tetapi masih bisa berkompromi"
+        ],
+        [
+          "high",
+          "Aku harus memegang keputusan akhir atas segalanya"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Ambil Pendanaan VC dan Kebut Pertumbuhan",
+      "summary": "Terima pendanaan awal $1,5 juta, rekrut agresif, dan kejar pertumbuhan kilat.",
+      "prologue": "Kamu menandatangani lembar ketentuan. Dana masuk ke rekening. Kamu memasang lima lowongan kerja dalam satu minggu. Kantor dipenuhi wajah-wajah baru. Setiap rapat membahas pertumbuhan. Kamu merasakan mesin usaha menderu, sekaligus beratnya ekspektasi.",
+      "best": [
+        "Perekrutan cepat untuk merebut pangsa pasar",
+        "Visibilitas merek yang kuat berkat dukungan modal ventura"
+      ],
+      "costs": [
+        "Dilusi saham yang besar dan kendali dewan direksi",
+        "Tingkat pembakaran kas tinggi dengan tekanan untuk tumbuh cepat"
+      ],
+      "assumptions": [
+        "Pasar cukup besar untuk mendukung pertumbuhan kilat",
+        "Kamu bisa merekrut dan membimbing talenta terbaik dengan cepat"
+      ],
+      "zone": "office_tower",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "start_event": "a1",
+      "anim": [
+        "boardroom",
+        {
+          "time": "day",
+          "obj": "stock_candle"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Tetap Ramping dan Mandiri",
+      "summary": "Pertahankan 100% kendali, tumbuh perlahan dari laba, dan jaga kemandirianmu.",
+      "prologue": "Kamu menolak VC itu dengan sopan. Kamu kembali ke meja kecilmu, dua rekan tim, dan produkmu yang sudah untung. Kamu menggandakan fokus pada dukungan pelanggan serta perbaikan bertahap yang stabil. Suasana tenang terasa melegakan sekaligus sepi.",
+      "best": [
+        "Kepemilikan penuh dan otonomi pengambilan keputusan",
+        "Ritme kerja berkelanjutan tanpa tekanan investor"
+      ],
+      "costs": [
+        "Pertumbuhan lebih lambat dan sumber daya terbatas",
+        "Risiko disalip oleh kompetitor bermodal lebih besar"
+      ],
+      "assumptions": [
+        "Ceruk pasarmu mudah dipertahankan dan punya pelanggan setia",
+        "Kamu bisa bertumbuh tanpa modal dari luar"
+      ],
+      "zone": "home_desk",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "start_event": "b1",
+      "anim": [
+        "lab",
+        {
+          "time": "dawn",
+          "obj": "shield_boundary"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Galang Putaran Angel Kecil dengan Aturan Jelas",
+      "summary": "Ambil cek investor angel secukupnya dengan target profitabilitas yang jelas dan pertahankan sebagian besar kendali.",
+      "prologue": "Kamu merancang putaran angel yang terukur: $300 ribu dari para praktisi tepercaya, dengan aturan tertulis bahwa perusahaan wajib untung setiap kuartal. Kamu merekrut satu orang kunci dan berinvestasi di pemasaran. Rasanya seperti jalan tengah, tetapi aturannya ketat.",
+      "best": [
+        "Modal untuk pertumbuhan terarah tanpa dilusi berat",
+        "Disiplin profitabilitas yang jelas menjaga fokusmu"
+      ],
+      "costs": [
+        "Pelaporan dan hubungan investor yang lebih rumit",
+        "Daya gedor terbatas dibandingkan putaran pendanaan VC"
+      ],
+      "assumptions": [
+        "Investor angel sejalan dengan visimu yang mengutamakan laba",
+        "Kamu bisa tumbuh dengan tim kecil yang terfokus"
+      ],
+      "zone": "cafe_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "coin_stack",
+      "start_event": "c1",
+      "anim": [
+        "ledger",
+        {
+          "time": "dusk",
+          "obj": "term_sheet"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Dana Masuk",
+      "narrative": "Dana $1,5 juta mendarat pukul 09.02 pagi. Menjelang siang, kamu sudah memasang lima lowongan. Rekrutan pertamamu, seorang VP Penjualan bernama Marcus, meminta gaji pokok $160 ribu dan wilayah kerja eksklusif. Kantor terasa berenergi, tetapi intuisimu berbisik: laju pembakaran kas ini adalah jam hitung mundur.",
+      "prompt": "Uang sudah masuk. Bagaimana kamu mengerahkan dana tersebut?",
+      "scene": {
+        "caption": "Kamu menatap saldo bank di laptop, angkanya menyala terang. Marcus menunggu jawabanmu, pulpennya melayang di atas surat penawaran."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Merekrut cepat adalah satu-satunya cara mencapai target pertumbuhan yang diharapkan dewan barumu.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Rekrut Marcus dan empat orang lagi, tancap gas penuh.",
+          "tradeoff": "Pembakaran kas melonjak, tetapi kamu langsung punya kapasitas mengejar pendapatan.",
+          "deltas": {
+            "runway_months": -8,
+            "team_size": 5,
+            "growth_rate": 12,
+            "personal_energy": -10
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Marcus Membuktikan Diri",
+              "text": "Marcus menutup tiga kontrak uji coba korporat di bulan pertamanya. Tim bersemangat oleh energi baru, dan MRR-mu melonjak ke $28 ribu. Kamu merasakan mesin usaha menderu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 12,
+                "team_size": 2,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Benturan Budaya",
+              "text": "Gaya agresif Marcus membuat dua insinyur menjauh. Satu orang mengundurkan diri dalam tiga minggu. Harimu habis untuk menengahi konflik alih-alih membangun, dan momentum terhenti.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "team_size": -1,
+                "personal_energy": -12,
+                "growth_rate": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Rekrut dua insinyur dulu, tunda perekrutan tim penjualan.",
+          "tradeoff": "Pertumbuhan pendapatan lebih lambat, tetapi kamu menjaga kualitas produk dan landasan dana.",
+          "deltas": {
+            "runway_months": -4,
+            "team_size": 2,
+            "growth_rate": 5,
+            "personal_energy": -5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Fondasi Kokoh",
+              "text": "Para insinyur baru merilis fitur penting yang menurunkan angka pelanggan berhenti. MRR naik stabil ke $22 ribu. Kamu merasa memegang kendali, meski dewan terus menyinggung soal pertumbuhan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 8,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_size": 5
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tekanan Dewan",
+              "text": "Investor utamamu menelepon: 'Mana rekrutan penjualannya?' Kamu mengelak, tetapi dana awal itu terasa seperti tali kekang. Kamu mulai meragukan setiap keputusan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -10,
+                "control_stake": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "control_stake": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Sewa pencari bakat untuk menemukan tim yang sempurna.",
+          "tradeoff": "Mengeluarkan uang demi menghemat waktu, tetapi perekrutan tertunda berminggu-minggu.",
+          "deltas": {
+            "runway_months": -3,
+            "team_size": 1,
+            "growth_rate": 2,
+            "personal_energy": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Rekrutan Berkualitas",
+              "text": "Pencari bakat menemukan CTO luar biasa yang merapikan peta jalanmu. Pertumbuhan merangkak naik, tetapi kamu sudah menghabiskan dua bulan dan biaya $30 ribu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 5,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 12
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "a2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kehilangan Momentum",
+              "text": "Selagi kamu menunggu, kompetitor meluncurkan fitur yang merebut prospek terbaikmu. Kamu sadar kecepatan lebih penting daripada kesempurnaan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "growth_rate": -8,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "growth_rate": 15
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Lonjakan Pertumbuhan",
+      "narrative": "MRR menembus $45 ribu. Kantor ramai, tetapi investor utamamu, Diane, meminta lebih: 'Gandakan jumlah tim sebelum kuartal ketiga atau kami akan mempertanyakan putaran berikutnya.' Timmu kewalahan, dan kamu bekerja 80 jam seminggu.",
+      "prompt": "Pertumbuhan berjalan baik, tetapi tekanan terus menumpuk. Apa langkahmu?",
+      "scene": {
+        "caption": "Email Diane bertengger di kotak masuk, dengan subjek: 'Ekspektasi ekspansi.' Rekan pendirimu, Priya, menatapmu dengan mata lelah."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Investor mengharapkan pertumbuhan kilat, dan kamu perlu menjaga kepuasan mereka demi putaran pendanaan berikutnya.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Gandakan ukuran tim dan kejar MRR $100 ribu.",
+          "tradeoff": "Pembakaran kas besar dan kekacauan, tetapi kamu tetap berada di jadwal VC.",
+          "deltas": {
+            "runway_months": -10,
+            "team_size": 8,
+            "growth_rate": 12,
+            "personal_energy": -12
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pertumbuhan Kilat",
+              "text": "Kamu mencapai MRR $85 ribu dalam delapan minggu. Diane sangat senang dan memberi sinyal soal Seri A. Namun kamu nyaris tidak tidur, dan Priya mengancam mengundurkan diri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 12,
+                "personal_energy": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kelelahan dan Kemacetan",
+              "text": "Karyawan baru bersitegang dengan tim lama. Produktivitas turun. Kamu gagal mencapai target $100 ribu dan Diane menjadwalkan 'pembicaraan serius.'",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "growth_rate": -10,
+                "personal_energy": -12,
+                "team_size": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Promosikan Priya menjadi COO dan delegasikan operasional.",
+          "tradeoff": "Kamu berbagi kendali tetapi memulihkan kewarasan serta fokus pada strategi.",
+          "deltas": {
+            "control_stake": -10,
+            "personal_energy": 12,
+            "growth_rate": 10
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Beban Terbagi",
+              "text": "Priya bersinar sebagai COO, merapikan operasional. Kamu fokus menggalang dana dan mencapai MRR $70 ribu. Tim terasa jauh lebih stabil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 12,
+                "personal_energy": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_size": 10
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Perebutan Kuasa",
+              "text": "Priya melampaui batas dengan mengambil keputusan tanpamu. Kalian berselisih di depan tim, dan karyawan mulai terbelah kubu. Pertumbuhan mandek oleh politik kantor.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "growth_rate": -5,
+                "personal_energy": -12,
+                "control_stake": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "control_stake": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Katakan kepada Diane bahwa kamu butuh jeda untuk konsolidasi.",
+          "tradeoff": "Melawan keinginan VC dan berisiko mengecewakan mereka, tetapi menstabilkan tim.",
+          "deltas": {
+            "personal_energy": 10,
+            "growth_rate": -5,
+            "control_stake": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Rasa Hormat Didapat",
+              "text": "Diane menghargai kejujuranmu dan memberimu ruang. Tim menata ulang ritme, dan pertumbuhan stabil di MRR $55 ribu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 10,
+                "growth_rate": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 60
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Keraguan Menyusup",
+              "text": "Diane meragukan apakah kamu punya ambisi cukup besar. Ia mulai menemui pendiri lain. Kamu merasa pijakanmu bergeser.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "control_stake": -10,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "growth_rate": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Gesekan Internal",
+      "narrative": "VP Penjualanmu mengundurkan diri setelah adu mulut dengan seorang insinyur. Dua rekrutan lain bekerja di bawah standar. Pembakaran kas mencapai $80 ribu/bulan, dan MRR mandek di $20 ribu. Diane memanggil rapat dewan darurat.",
+      "prompt": "Mesin perusahaan tersendat. Bagaimana kamu merespons?",
+      "scene": {
+        "caption": "Kamu duduk di ruang rapat dewan, tatapan Diane menembusmu. Papan tulis masih menampilkan proyeksi optimistis kuartal lalu."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu harus membenahi tim dan membuktikan kepada dewan bahwa kamu mampu mengeksekusi.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berhentikan yang berkinerja buruk dan atur ulang ekspektasi.",
+          "tradeoff": "Pemangkasan yang menyakitkan, tetapi kamu menghentikan pendarahan kas dan memfokuskan ulang tim.",
+          "deltas": {
+            "team_size": -3,
+            "runway_months": 3,
+            "personal_energy": -10,
+            "growth_rate": 5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Penataan Ulang Berhasil",
+              "text": "Tim yang tersisa merapatkan barisan. Kamu kembali fokus pada pertumbuhan berbasis produk dan MRR merangkak naik ke $30 ribu. Diane menyetujui dengan hati-hati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 10,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 10
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Moral Anjlok",
+              "text": "Pemecatan itu membuat tim ketakutan. Insinyur terbaikmu mulai wawancara di tempat lain. Kamu tertinggal dengan tim inti yang tipis dan harapan yang menyusut.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "team_size": -2,
+                "personal_energy": -12,
+                "growth_rate": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "team_size": 8
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Beralih arah ke segmen pasar baru.",
+          "tradeoff": "Melepas traksi saat ini demi peluang lebih berisiko tetapi berpotensi lebih besar.",
+          "deltas": {
+            "growth_rate": -10,
+            "personal_energy": -12,
+            "runway_months": -5
+          },
+          "zone": "cafe_table",
+          "action": "look_horizon",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Harapan Baru",
+              "text": "Kamu beralih ke ceruk pasar yang lebih cocok dengan produkmu. Pengguna awal mendaftar, dan MRR mulai naik lagi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 12,
+                "personal_energy": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 50
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Jalan Buntu",
+              "text": "Segmen baru tidak menyambut. Kamu sudah membakar kas dan waktu. Diane menyarankanmu mempertimbangkan putaran pendanaan bervaluasi turun.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -5,
+                "personal_energy": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 8
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pinjaman jembatan kepada Diane untuk mengulur waktu.",
+          "tradeoff": "Menambah utang dan kehilangan kendali, tetapi menghindari pemangkasan langsung.",
+          "deltas": {
+            "runway_months": 6,
+            "control_stake": -12,
+            "personal_energy": -5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Tali Penyelamat",
+              "text": "Diane setuju, tetapi dengan syarat ketat. Kamu mendapat ruang bernapas namun merasa seperti boneka. Kamu bertekad membalikkan keadaan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 6,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 30
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Syarat Mengikat",
+              "text": "Pinjaman itu menuntut satu kursi dewan bagi mitra Diane. Suaramu kini kalah jumlah. Setiap keputusan terasa seperti negosiasi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "control_stake": -12,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "control_stake": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Persimpangan Jalan",
+      "narrative": "Kamu sudah stabil di MRR $60 ribu, tetapi pertumbuhan melambat. Diane mendesak putaran Seri A, padahal angkanya belum mendukung. Timmu kelelahan, dan kamu bimbang antara memacu lebih keras atau mencari jalan keluar.",
+      "prompt": "Langkah berikutnya bisa menentukan nasib perusahaan. Apa yang kamu lakukan?",
+      "scene": {
+        "caption": "Kamu berdiri di dekat jendela kantor, menatap cakrawala kota. Beban lembar ketentuan dan masa depan tim menekan bahumu."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Kamu perlu memutuskan apakah akan menggandakan pertaruhan pertumbuhan atau mencari pendaratan yang lebih aman.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Galang pendanaan Seri A dengan segala cara.",
+          "tradeoff": "Dilusi dan tekanan lebih besar, tetapi ada peluang hasil besar.",
+          "deltas": {
+            "control_stake": -12,
+            "runway_months": 12,
+            "growth_rate": 12,
+            "personal_energy": -10
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Seri A Berhasil",
+              "text": "Kamu menutup putaran Seri A senilai $5 juta. Tekanan makin tajam, tetapi kamu punya sumber daya untuk ekspansi. Diane puas, untuk sementara.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 12,
+                "growth_rate": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Valuasi Turun",
+              "text": "Investor ragu melihat metrikmu. Kamu menggalang dana dengan valuasi lebih rendah, dan moral tim terpukul. Kamu bertanya-tanya apakah ini sepadan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "control_stake": -12,
+                "personal_energy": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "growth_rate": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pangkas pembakaran kas dan kejar profitabilitas.",
+          "tradeoff": "Pertumbuhan lebih lambat, tetapi kamu merebut kembali kendali dan menekan stres.",
+          "deltas": {
+            "runway_months": 8,
+            "growth_rate": -5,
+            "personal_energy": 12,
+            "control_stake": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Jalur Menguntungkan",
+              "text": "Kamu memangkas biaya dan mencapai arus kas positif. Tim lebih kecil tetapi jauh lebih bahagia. Diane skeptis tetapi tak bisa membantah angka.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 12,
+                "runway_months": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 12
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Pertumbuhan Mandek",
+              "text": "Tanpa suntikan dana, kamu tak sanggup mengimbangi kompetitor. Pelanggan mulai pergi, dan kamu sadar profitabilitas bisa menjadi jebakan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "growth_rate": -12,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "growth_rate": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Cari pihak yang ingin mengakuisisi.",
+          "tradeoff": "Mencairkan hasil sekarang, tetapi melepas mimpi kemandirian.",
+          "deltas": {
+            "control_stake": -12,
+            "personal_energy": 10,
+            "runway_months": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "suitcase",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Exit yang Layak",
+              "text": "Kompetitor besar menawarkan $5 juta. Kamu menerima, memberi imbal hasil 3 kali lipat bagi investor. Kamu merasakan lega bercampur sesal.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 12,
+                "control_stake": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 25
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tawaran Terlalu Rendah",
+              "text": "Tawaran itu nyaris hanya membeli talenta timmu. Kamu menolak, tetapi kini tim tahu kamu sedang mencari jalan keluar. Kepercayaan mengikis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -12,
+                "team_size": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 6
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Bulan 12: Perhitungan",
+      "title": "Perhitungan Akhir",
+      "narrative": "Satu tahun berjalan. MRR-mu $80 ribu, tetapi pembakaran kas mencapai $120 ribu. Diane menuntut jalur menuju laba atau penjualan perusahaan. Timmu kelelahan, dan kamu belum libur sehari pun selama berbulan-bulan. Rapat dewan berlangsung besok.",
+      "prompt": "Keputusan terakhir: tancap gas, jual perusahaan, atau mundur selangkah?",
+      "scene": {
+        "caption": "Kamu duduk sendirian di kantor tengah malam, cahaya laptop menjadi satu-satunya penerang. Lembar ketentuan dari calon pembeli tergeletak di sebelah surat pengunduran diri CTO-mu."
+      },
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu harus menimbang ekspektasi investor melawan kesehatanmu sendiri dan masa depan tim.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Gandakan taruhan dan galang dana tambahan.",
+          "tradeoff": "Mempertaruhkan segalanya demi peluang exit besar.",
+          "deltas": {
+            "runway_months": 6,
+            "control_stake": -12,
+            "growth_rate": 10,
+            "personal_energy": -12
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Menang Taruhan Besar",
+              "text": "Kamu mengamankan putaran jembatan dan menembus MRR $150 ribu. Pertaruhan itu berhasil, tetapi kamu lebih stres daripada sebelumnya. Diane tersenyum, namun kamu nyaris tak merasakannya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 12,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Runtuh",
+              "text": "Putaran pendanaan gagal terwujud. Kamu tak sanggup membayar gaji. Kamu merumahkan separuh tim dan menatap puing-puing mimpi pertumbuhan kilatmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "team_size": -10,
+                "personal_energy": -12,
+                "runway_months": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 6
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Terima tawaran akuisisi.",
+          "tradeoff": "Mengamankan jalan keluar yang wajar, tetapi melepaskan kendali dan mimpi lama.",
+          "deltas": {
+            "control_stake": -12,
+            "personal_energy": 12,
+            "runway_months": 0
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Exit Bersih",
+              "text": "Kamu menjual seharga $10 juta, memberi investor imbal hasil 2 kali lipat dan bagian kecil untuk dirimu. Kamu merasa lega, namun ada rasa perih membayangkan kemungkinan lain.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 12,
+                "control_stake": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 30
+                    }
+                  },
+                  "add": 5
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penyesalan",
+              "text": "Pembeli menekan harga, dan kamu menerima karena putus asa. Kamu menyaksikan timmu dilebur dan budaya yang kamu bangun memudar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -10,
+                "control_stake": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 4
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mundur sebagai CEO dan datangkan pengganti.",
+          "tradeoff": "Mengakui kamu bukan pemimpin yang tepat untuk tahap ini, tetapi menyelamatkan kewarasanmu.",
+          "deltas": {
+            "control_stake": -12,
+            "personal_energy": 12,
+            "growth_rate": 5
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Transisi Mulus",
+              "text": "Kamu merekrut CEO berpengalaman. Dewan menyetujui, dan kamu beralih menjadi CTO. Tidurmu kembali nyenyak, meski sesekali rindu kursi kemudi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 12,
+                "growth_rate": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kehilangan Jati Diri",
+              "text": "CEO baru mengubah arah menjauh dari visimu. Kamu merasa seperti orang asing di perusahaanmu sendiri. Energi kembali, tetapi maknanya memudar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": 10,
+                "control_stake": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "control_stake": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Meja yang Tenang",
+      "narrative": "Kamu menolak lembar ketentuan itu. Rekan pendirimu, Maya, menatap langit-langit. 'Kita baru saja menolak satu setengah juta dolar,' bisiknya. Kantor sunyi kecuali dengung laptopmu. Kamu punya MRR $15 ribu dan satu pilihan: perkuat layanan atau kejar pertumbuhan.",
+      "prompt": "Bagaimana kamu menghabiskan bulan pertama hidup mandiri tanpa investor?",
+      "scene": {
+        "caption": "Meja kecilmu, dua rekan tim, dan produk yang menguntungkan. Keheningan terasa membebaskan sekaligus sepi."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Kamu yakin perbaikan yang lambat dan konsisten akan terakumulasi menjadi bisnis yang tahan banting.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Fokus penuh pada dukungan pelanggan",
+          "tradeoff": "Kamu mengorbankan eksperimen pertumbuhan demi retensi dan promosi dari mulut ke mulut.",
+          "deltas": {
+            "growth_rate": -2,
+            "runway_months": 3,
+            "personal_energy": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pelanggan Merasakan Bedanya",
+              "text": "Kotak masukmu penuh ucapan terima kasih. Tingkat berhenti menurun dan beberapa pengguna naik paket. Maya tersenyum untuk pertama kalinya setelah berminggu-minggu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 3,
+                "runway_months": 2,
+                "personal_energy": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dukungan Menguras Tenaga",
+              "text": "Berjam-jam habis mengurus tiket keluhan. Pertumbuhan mandek. Maya mempertanyakan apakah pola ini berkelanjutan. Beban setiap masalah kecil terasa menumpuk.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "growth_rate": -2,
+                "runway_months": 0,
+                "personal_energy": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Jalankan eksperimen pertumbuhan berskala kecil",
+          "tradeoff": "Kamu mengambil risiko membakar kas untuk iklan yang belum tentu menghasilkan konversi.",
+          "deltas": {
+            "growth_rate": 4,
+            "runway_months": -2,
+            "personal_energy": -3
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Eksperimen Membuahkan Hasil",
+              "text": "Kampanye iklan tertargetmu mendatangkan 20 pelanggan baru. MRR melonjak ke $18 ribu. Maya bertepuk tangan bersamamu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 5,
+                "runway_months": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 15
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kas Terbuang",
+              "text": "Iklannya gagal. Kamu membuang $2 ribu dan hanya mendapat segelintir pengguna. Maya bertanya apakah kamu benar-benar tahu apa yang sedang kamu lakukan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "growth_rate": -1,
+                "runway_months": -3,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 6
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Potong gajimu sendiri untuk memperpanjang landasan dana",
+          "tradeoff": "Kamu rela memangkas penghasilan pribadi demi membeli lebih banyak waktu.",
+          "deltas": {
+            "runway_months": 6,
+            "personal_energy": -8,
+            "control_stake": 0
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Maya Mengikuti Langkahmu",
+              "text": "Maya setuju memangkas gajinya juga. Kalian berdua merasakan ketatnya anggaran tetapi tetap kompak. Landasan dana bertambah menjadi 18 bulan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 4,
+                "team_size": 0,
+                "personal_energy": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 80
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Maya Keberatan",
+              "text": "Maya menolak pemotongan gaji. Ketegangan meningkat. Kamu merasa berkorban sendirian dan mulai meragukan keputusanmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 2,
+                "personal_energy": -10,
+                "team_size": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum Terbangun",
+      "narrative": "Taruhanmu pada layanan atau pertumbuhan mulai terbayar. MRR naik stabil, dan pelanggan memuji produkmu. Maya mengusulkan merekrut staf dukungan paruh waktu. Kamu merasa ditarik antara berekspansi dan tetap ramping.",
+      "prompt": "Bagaimana kamu mengelola beban kerja tanpa mengorbankan kendali?",
+      "scene": {
+        "caption": "Ruang kantor cerah, grafik pendapatan menanjak di layar, dan Maya menunjuk papan tulis dengan penuh semangat."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "laptop",
+      "why": {
+        "text": "Kamu ingin menjaga budaya dan landasan dana sekaligus meringankan beban kerja.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Rekrut staf dukungan paruh waktu",
+          "tradeoff": "Kamu mengeluarkan kas demi membebaskan waktumu untuk pertumbuhan.",
+          "deltas": {
+            "team_size": 1,
+            "runway_months": -4,
+            "personal_energy": 10
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kelegaan Tiba",
+              "text": "Rekrutan baru menangani tiket dengan rapi. Kamu fokus pada produk dan pertumbuhan. MRR menyentuh $25 ribu. Maya sangat senang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 5,
+                "personal_energy": 5,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pusing Mengurus Rekrutan",
+              "text": "Karyawan baru itu butuh pelatihan terus-menerus. Penghematan waktumu menguap. Kamu bertanya-tanya apakah langkah ini sepadan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "team_size": 1,
+                "personal_energy": -5,
+                "runway_months": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pertahankan tim super kecil dan otomatiskan",
+          "tradeoff": "Kamu berinvestasi pada perangkat lunak alih-alih merekrut orang, dengan risiko kelelahan.",
+          "deltas": {
+            "runway_months": -2,
+            "personal_energy": -5,
+            "growth_rate": 2
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Otomatisasi Menang",
+              "text": "Kamu membangun chatbot yang menangani 80% tiket bantuan. Kamu dan Maya fokus pada strategi. MRR tumbuh ke $22 ribu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 4,
+                "personal_energy": 5,
+                "runway_months": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Utang Teknis",
+              "text": "Sistem otomatisasi sering bermasalah. Malam-malammu habis untuk memperbaikinya. Maya mencemaskan kelelahanmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -10,
+                "growth_rate": -1,
+                "runway_months": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Galang putaran angel kecil",
+          "tradeoff": "Kamu memasukkan sedikit dana luar tetapi tetap memegang kendali.",
+          "deltas": {
+            "runway_months": 8,
+            "control_stake": -5,
+            "team_size": 1
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Investor Angel Sejalan",
+              "text": "Seorang investor angel menulis cek $200 ribu tanpa syarat rumit. Kamu merekrut satu pengembang dan bernapas lebih lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 6,
+                "team_size": 1,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 90
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Syarat Tersembunyi",
+              "text": "Investor angel itu meminta laporan bulanan dan hak bicara dalam keputusan. Kamu merasakan kendalimu mulai tergelincir.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "control_stake": -10,
+                "personal_energy": -5,
+                "runway_months": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "control_stake": 80
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Gesekan dan Keraguan",
+      "narrative": "Pemotongan gaji menegangkan hubunganmu dengan Maya. Pertumbuhan lambat, dan kalian berdua kehabisan tenaga. Kompetitor baru saja menggalang dana besar. Maya bertanya, 'Apakah kita salah langkah?' Kamu harus menentukan cara bangkit.",
+      "prompt": "Bagaimana kamu menghadapi kemunduran ini?",
+      "scene": {
+        "caption": "Percakapan tegang di kantor. Suasana terasa berat oleh keraguan yang tak terucap."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu perlu membangun ulang kepercayaan dan menemukan jalan maju tanpa kehilangan rekan pendirimu.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bicara jujur dari hati ke hati dengan Maya",
+          "tradeoff": "Kamu mengambil risiko konflik demi menyamakan visi.",
+          "deltas": {
+            "personal_energy": -5,
+            "team_size": 0,
+            "control_stake": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Terhubung Kembali",
+              "text": "Suasana mencair. Maya mengaku takut tetapi masih berkomitmen. Kalian menyepakati rencana baru dan kembali solid.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 10,
+                "team_size": 0,
+                "growth_rate": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Retak Tak Terperbaiki",
+              "text": "Pembicaraan berubah menjadi pertengkaran. Maya melangkah keluar dengan marah. Kamu bertanya-tanya apakah sanggup melanjutkan sendirian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "team_size": -1,
+                "personal_energy": -12,
+                "control_stake": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Beralih ke pasar baru",
+          "tradeoff": "Kamu meninggalkan pelanggan saat ini demi peluang yang lebih berisiko.",
+          "deltas": {
+            "growth_rate": -5,
+            "runway_months": -2,
+            "personal_energy": -5
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Traksi Baru",
+              "text": "Pasar baru menyambut positif. Kamu cepat meraih 10 pelanggan baru. Maya mulai optimistis dengan hati-hati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 8,
+                "runway_months": 0,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Perubahan Arah Gagal",
+              "text": "Pasar baru tidak tertarik. Kamu sudah menelantarkan pengguna inti. Angka berhenti berlangganan melonjak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "growth_rate": -10,
+                "runway_months": -4,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 6
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Terobos sendirian dengan kerja ekstra",
+          "tradeoff": "Kamu menggandakan porsi kerja sambil mengisolasi diri.",
+          "deltas": {
+            "personal_energy": -10,
+            "growth_rate": 3,
+            "team_size": -1
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kerja Keras Terbayar",
+              "text": "Kamu bekerja 80 jam seminggu dan meluncurkan fitur yang menggandakan pendaftar. MRR melesat ke $30 ribu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 10,
+                "personal_energy": -5,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kelelahan Total",
+              "text": "Tubuhmu ambruk. Satu minggu hilang karena kehabisan tenaga. Maya pergi. Kamu sendirian dan diliputi rasa takut.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -12,
+                "team_size": -1,
+                "growth_rate": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Tenang Mengemudi Arah",
+      "narrative": "Kamu berhasil melewati badai. MRR mencapai $28 ribu, dan kamu punya tim kecil yang setia. Kompetitor lebih besar menawarkan akuisisi senilai $2 juta. Maya ingin mempertimbangkannya. Kamu merasakan beratnya keputusan ini.",
+      "prompt": "Apakah kamu menjual atau terus membangun?",
+      "scene": {
+        "caption": "Malam yang tenang di kantor. Tawaran itu tergeletak di meja, menggoda sekaligus menggetarkan."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu harus menimbang rasa aman finansial melawan impian kemandirianmu.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jual perusahaan",
+          "tradeoff": "Kamu melepas kendali tetapi mengamankan hasil yang mengubah hidup.",
+          "deltas": {
+            "control_stake": -12,
+            "personal_energy": 12,
+            "runway_months": 12
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Exit Bersih",
+              "text": "Akuisisi berjalan mulus. Kamu dan Maya membagi $2 juta. Kamu merasakan lega dan sedikit rasa kehilangan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 12,
+                "control_stake": -12,
+                "runway_months": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kesepakatan Batal",
+              "text": "Pembeli mundur di menit terakhir. Kamu tertinggal bersama tagihan hukum dan tim yang patah semangat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -12,
+                "runway_months": -10,
+                "control_stake": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 12
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tolak tawaran dan terus bangun sendiri",
+          "tradeoff": "Kamu bertaruh pada dirimu dan tim demi masa depan yang lebih besar.",
+          "deltas": {
+            "personal_energy": -5,
+            "growth_rate": 5,
+            "control_stake": 0
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Fokus Baru",
+              "text": "Kamu menyemangati tim. Penolakan itu memicu lahirnya fitur baru yang mendorong MRR ke $40 ribu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "growth_rate": 10,
+                "personal_energy": 10,
+                "runway_months": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Semangat Menurun",
+              "text": "Tim kecewa. Dua insinyur mengundurkan diri. Kamu berjuang memulihkan keadaan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "team_size": -2,
+                "personal_energy": -10,
+                "growth_rate": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "team_size": 3
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan harga yang lebih tinggi",
+          "tradeoff": "Kamu mempertaruhkan kesepakatan tetapi berpeluang memperoleh lebih banyak.",
+          "deltas": {
+            "control_stake": 0,
+            "personal_energy": -5,
+            "runway_months": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Ketentuan Lebih Baik",
+              "text": "Pembeli menaikkan tawaran menjadi $3 juta. Kamu dan Maya merayakannya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 12,
+                "personal_energy": 10,
+                "control_stake": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 80
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pembeli Pergi",
+              "text": "Merasa tersinggung oleh tawaran balikmu, pembeli menarik diri. Kamu tidak mendapat apa-apa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -12,
+                "runway_months": -5,
+                "control_stake": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12: Perhitungan",
+      "title": "Evaluasi Setahun",
+      "narrative": "Setahun berlalu, kamu duduk di meja meninjau angka-angka. Entah menjual, berbelok arah, atau bertahan, kamu sudah memetik pelajaran keras tentang kendali, pengorbanan, dan arti sukses sesungguhnya. Masa depan masih terbuka.",
+      "prompt": "Apa yang paling penting saat kamu menatap ke depan?",
+      "scene": {
+        "caption": "Momen refleksi yang tenang. Kantor kosong, tetapi pikiranmu penuh."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Kamu tetap setia pada nilai-nilaimu, namun perjalanan ini meninggalkan bekas.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berkomitmen mandiri selamanya",
+          "tradeoff": "Kamu meneguhkan jalur mandiri dan menolak dana luar di masa depan.",
+          "deltas": {
+            "control_stake": 10,
+            "personal_energy": -5,
+            "growth_rate": 2
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kebebasan",
+              "text": "Kamu merasa lebih ringan. Tanpa investor, tanpa dewan. Hanya kamu dan pelangganmu. Jalannya terasa jelas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 10,
+                "control_stake": 5,
+                "growth_rate": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 90
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keterasingan",
+              "text": "Kamu sadar dirimu merindukan tim besar. Kesepian memikul keputusan seorang diri mulai terasa berat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -10,
+                "team_size": -1,
+                "growth_rate": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "team_size": 2
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pertimbangkan galang dana kecil untuk ekspansi",
+          "tradeoff": "Kamu membuka pintu bagi modal luar lagi, namun dengan syaratmu sendiri.",
+          "deltas": {
+            "runway_months": 5,
+            "control_stake": -5,
+            "team_size": 1
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pertumbuhan Terkendali",
+              "text": "Kamu menggalang putaran kecil dari para angel yang sejalan. Kamu merekrut dua orang dan tetap memegang kendali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 8,
+                "team_size": 2,
+                "control_stake": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 80
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Lereng Licin",
+              "text": "Investor menuntut kendali lebih besar. Kamu merasakan tekanan dan bertanya-tanya apakah sudah melenceng dari arah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "control_stake": -12,
+                "personal_energy": -5,
+                "runway_months": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "control_stake": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Fokus pada profitabilitas dan keseimbangan hidup",
+          "tradeoff": "Kamu mengutamakan pertumbuhan berkelanjutan dan kesejahteraan pribadi dibanding ekspansi agresif.",
+          "deltas": {
+            "personal_energy": 10,
+            "growth_rate": -2,
+            "runway_months": 2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kedamaian Berkelanjutan",
+              "text": "Kamu menemukan ritmemu. Laba stabil, dan kamu meliburkan diri setiap Jumat. Hidup terasa seimbang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 12,
+                "growth_rate": 0,
+                "runway_months": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Stagnasi",
+              "text": "Pertumbuhan mandek. Kompetitor menyalipmu. Kamu cemas soal relevansi, meski menikmati ketenangannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "growth_rate": -5,
+                "personal_energy": 5,
+                "runway_months": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "growth_rate": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Kontrak Investor Angel",
+      "narrative": "Kamu duduk di meja kerja rumahmu, kontrak terhampar di depan mata. Dana $300 ribu dari tiga praktisi yang percaya padamu, tetapi klausulnya tegas: wajib untung setiap kuartal. Tanganmu melayang di atas pulpen.",
+      "prompt": "Apakah kamu menandatangani putaran angel dengan aturan laba yang ketat itu?",
+      "scene": {
+        "caption": "Cahaya pagi menyinari kontrak, laptopmu berdengung oleh email yang belum terjawab."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Aturan itu memberimu modal dan disiplin, tetapi meleset satu kuartal saja bisa memicu kepanikan investor.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanda tangani kontrak apa adanya",
+          "tradeoff": "Kamu meraih $300 ribu dan jejaring, tetapi klausul laba menjadi pedang di atas kepalamu tiap kuartal.",
+          "deltas": {
+            "runway_months": 8,
+            "control_stake": -5,
+            "personal_energy": -5
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tanda Tangan Mantap",
+              "text": "Para investor menghargai ketegasanmu. Dana masuk ke rekening, dan kamu merasakan dorongan momentum.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 8,
+                "control_stake": -5,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 12
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kerutan Dahi Pengacara",
+              "text": "Pengacaramu menandai klausul itu terlalu kaku. Kamu tetap menekennya, tetapi benih keraguan sudah tertanam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 8,
+                "control_stake": -5,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Negosiasikan klausul laba yang lebih longgar",
+          "tradeoff": "Kamu meminta masa tenggang dua kuartal. Investor setuju tetapi menuntut porsi saham lebih besar.",
+          "deltas": {
+            "runway_months": 6,
+            "control_stake": -10,
+            "personal_energy": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kesepakatan Jabat Tangan",
+              "text": "Mereka menghargai pandangan jauhmu. Ketentuan baru memberimu ruang napas, dan tim tetap tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 6,
+                "control_stake": -10,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Sikap Dingin",
+              "text": "Salah satu investor menjadi pendiam. Kesepakatan tetap berjalan, tetapi hubungan menegang, dan kamu bertanya-tanya apakah tadi mendesak terlalu jauh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 6,
+                "control_stake": -10,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mundur dan tetap mandiri tanpa modal luar",
+          "tradeoff": "Kamu menjaga kendali penuh dan menghindari tekanan, tetapi melepaskan modal dan bimbingan.",
+          "deltas": {
+            "runway_months": 0,
+            "control_stake": 0,
+            "personal_energy": 10
+          },
+          "zone": "home_desk",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Beban Terangkat",
+              "text": "Kamu merasa lebih ringan, tetapi bisikan ragu tertinggal: apakah kamu baru saja melewatkan peluang terbaik?",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 0,
+                "control_stake": 0,
+                "personal_energy": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kotak Masuk Hening",
+              "text": "Keesokan paginya kotak masukmu sunyi. Tak ada laporan investor, tak ada tekanan, tetapi juga tak ada koneksi baru. Keheningan terasa memekakkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 0,
+                "control_stake": 0,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 3
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum di Kafe",
+      "narrative": "Kamu bertemu investor utamamu di kafe. Ia tersenyum: 'Laba naik, dan tim penuh energi.' Namun ia memberi sinyal cek lebih besar jika kamu memacu pertumbuhan lebih keras.",
+      "prompt": "Apakah kamu tetap memegang aturan profitabilitas atau mengejar pertumbuhan?",
+      "scene": {
+        "caption": "Kafe ramai obrolan pagi, mata investormu berbinar melihat peluang."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Mematuhi aturan membangun kepercayaan, tetapi pertumbuhan bisa memikat putaran pendanaan lebih besar dan mempercepat segalanya.",
+        "evidence": [
+          "e2",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetap disiplin: utamakan profitabilitas",
+          "tradeoff": "Kamu menjaga aturan dan kepercayaan investor, tetapi pertumbuhan melambat dan kompetitor mulai mendekat.",
+          "deltas": {
+            "runway_months": 2,
+            "growth_rate": -5,
+            "personal_energy": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Anggukan Hormat",
+              "text": "Ia bersandar, terkesan. 'Kebanyakan pendiri pasti mengejar kilau sesaat. Kamu membangun sesuatu yang nyata.'",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 2,
+                "growth_rate": -5,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keraguan Sunyi",
+              "text": "Ia mengangguk, tetapi kamu menangkap keraguan. Belakangan kamu mendengar ia berbincang dengan kompetitor yang tumbuh lebih cepat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 2,
+                "growth_rate": -5,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "growth_rate": 15
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Kejar pertumbuhan dan pikirkan laba belakangan",
+          "tradeoff": "Kamu mengucurkan uang ke pemasaran dan perekrutan, tetapi laba kuartal berikutnya merosot ke angka merah.",
+          "deltas": {
+            "runway_months": -4,
+            "growth_rate": 10,
+            "personal_energy": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Lonjakan Pengguna",
+              "text": "Pendaftar membludak, dan investormu gembira. Namun saldo bankmu menyusut lebih cepat daripada perkiraan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": -4,
+                "growth_rate": 10,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Harga dari Tergesa-Gesa",
+              "text": "Pertumbuhan itu mahal. Kamu sadar telah membakar separuh dana angel dalam hitungan minggu, sementara laba belum terlihat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -6,
+                "growth_rate": 5,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 8
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta perpanjangan waktu atas aturan laba",
+          "tradeoff": "Kamu mengusulkan masa tenggang satu kuartal. Ia setuju tetapi meminta satu kursi dewan sebagai gantinya.",
+          "deltas": {
+            "control_stake": -10,
+            "runway_months": 3,
+            "personal_energy": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pertukaran Seimbang",
+              "text": "Ia setuju, dan kamu merasakan lega bercampur gelisah. Kursi dewan adalah harga kecil demi fleksibilitas, yakinku pada diri sendiri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "control_stake": -10,
+                "runway_months": 3,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Harga Fleksibilitas",
+              "text": "Ia menuntut lebih dari kursi dewan: hak suara dalam perekrutan. Kamu bimbang, sadar telah menyerahkan lebih banyak daripada perkiraan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "control_stake": -12,
+                "runway_months": 3,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "control_stake": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Penolakan di Kantor",
+      "narrative": "Rekrutan kuncimu, Elena, mengetuk pintu. 'Tim mulai kelelahan,' katanya. 'Kita butuh sumber daya tambahan atau target laba bakal meleset.' Beban aturan itu terasa menekan.",
+      "prompt": "Bagaimana kamu menangani kelelahan tim dan tekanan laba?",
+      "scene": {
+        "caption": "Elena berdiri di ambang pintu, raut wajahnya memadukan kecemasan dan keletihan."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "laptop",
+      "why": {
+        "text": "Mengabaikan kelelahan berisiko kehilangan tim, tetapi melonggarkan aturan bisa merusak kepercayaan investor.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan garis batas profitabilitas",
+          "tradeoff": "Kamu bersikeras pada aturan dan berharap tim bertahan. Namun moral merosot lebih jauh.",
+          "deltas": {
+            "personal_energy": -10,
+            "team_size": -1,
+            "runway_months": 2
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "laptop",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Penerimaan Terpaksa",
+              "text": "Elena mengangguk, tetapi kamu melihat kekecewaan di matanya. Tim terus bekerja, namun percikan semangatnya padam.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": -10,
+                "team_size": -1,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "personal_energy": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pengunduran Diri Pertama",
+              "text": "Keesokan paginya, insinyur terbaikmu mundur. Target laba mendadak terasa kalah penting dibanding lubang di timmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -12,
+                "team_size": -2,
+                "runway_months": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "team_size": 5
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Beri tim waktu istirahat dan sesuaikan target",
+          "tradeoff": "Kamu berisiko meleset dari target laba, tetapi menjaga tim tetap utuh dan setia.",
+          "deltas": {
+            "personal_energy": 5,
+            "team_size": 0,
+            "runway_months": -2
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Tim yang Berterima Kasih",
+              "text": "Elena tersenyum, dan ketegangan mereda. Tim bekerja lebih giat, meski kamu cemas memikirkan laporan investor berikutnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "personal_energy": 5,
+                "team_size": 0,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "team_size": 6
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Telepon dari Investor",
+              "text": "Investor utamamu menelepon, mencemaskan target yang meleset. Kamu menjelaskan situasinya, namun kepercayaan terasa rapuh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "personal_energy": -5,
+                "team_size": 0,
+                "runway_months": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 6
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Datangkan konsultan untuk merapikan efisiensi",
+          "tradeoff": "Kamu membelanjakan landasan dana yang berharga untuk konsultan demi mencari efisiensi tanpa melanggar aturan.",
+          "deltas": {
+            "runway_months": -3,
+            "personal_energy": 5,
+            "growth_rate": 2
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "diploma",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Sudut Pandang Segar",
+              "text": "Konsultan menemukan pemborosan yang terlewat olehmu. Tim bernapas lega, dan laba ikut naik.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": -3,
+                "personal_energy": 5,
+                "growth_rate": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Eksperimen Mahal",
+              "text": "Saran konsultan meleset. Kamu sudah membuang kas dan waktu, sementara tim menjadi skeptis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -5,
+                "personal_energy": -5,
+                "growth_rate": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Pemulihan di Bandara",
+      "narrative": "Kamu di bandara, hendak berangkat ke konferensi. Ponselmu bergetar: angka terbaru menunjukkan target laba tercapai. Namun kompetitor baru saja meraih pendanaan besar dan memangkas harga untuk menyaingimu.",
+      "prompt": "Apakah kamu bertahan pada pendekatan disiplin atau berbelok arah melawan kompetitor?",
+      "scene": {
+        "caption": "Pengumuman gerbang keberangkatan bergema, tetapi matamu terpaku pada laptop, angka-angka itu bagai pelampung penyelamat."
+      },
+      "zone": "airport_gate",
+      "action": "work_laptop",
+      "mood": "day",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Menjaga disiplin membuat investor tenang, tetapi perubahan arah mungkin dibutuhkan untuk mempertahankan pangsa pasar.",
+        "evidence": [
+          "e2",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetap di jalur: pertahankan profitabilitas",
+          "tradeoff": "Kamu menjaga kepercayaan dan stabilitas, tetapi kompetitor merebut ruang pasar.",
+          "deltas": {
+            "runway_months": 2,
+            "growth_rate": -3,
+            "personal_energy": 5
+          },
+          "zone": "airport_gate",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tangan yang Tenang",
+              "text": "Para investormu memuji disiplinmu. Namun kamu tak bisa menepis perasaan sedang dikepung lawan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 2,
+                "growth_rate": -3,
+                "personal_energy": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 65
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Bayang-Bayang Kompetitor",
+              "text": "Kompetitor meluncurkan fitur yang meniru produkmu. Pertumbuhanmu mandek, dan kamu bertanya-tanya apakah disiplin saja cukup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 2,
+                "growth_rate": -5,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "growth_rate": 10
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Berbelok ke fitur baru untuk membedakan diri",
+          "tradeoff": "Kamu berinvestasi di pengembangan, mempertaruhkan laba jangka pendek demi keunggulan jangka panjang.",
+          "deltas": {
+            "runway_months": -4,
+            "growth_rate": 8,
+            "personal_energy": -5
+          },
+          "zone": "airport_gate",
+          "action": "work_laptop",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Langkah Berani",
+              "text": "Fitur baru mendapat sambutan hangat. Pelanggan berdatangan kembali, dan gelombang harapan muncul lagi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": -4,
+                "growth_rate": 8,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 8
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Pertaruhan Mahal",
+              "text": "Fitur itu gagal menarik minat. Kamu membakar kas dan gagal mencapai target laba, membuat investor gelisah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": -6,
+                "growth_rate": 2,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_months": 5
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Galang putaran jembatan kecil",
+          "tradeoff": "Kamu meminta tambahan dana dari investor lama, tetapi mereka menuntut ketentuan lebih ketat.",
+          "deltas": {
+            "runway_months": 5,
+            "control_stake": -8,
+            "personal_energy": -5
+          },
+          "zone": "airport_gate",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Tali Penyelamat",
+              "text": "Mereka setuju, tetapi dengan bunga lebih tinggi. Kamu lega namun tetap waspada terhadap tekanan tambahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 5,
+                "control_stake": -8,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Syarat Mengikat",
+              "text": "Mereka menuntut hak prioritas likuidasi. Kamu menerima, tetapi beban keputusan itu menekan pundakmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 5,
+                "control_stake": -12,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "control_stake": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Bulan 12: Perhitungan",
+      "title": "Menatap Cakrawala",
+      "narrative": "Setahun berjalan, kamu berdiri di gardu pandang. Kota terhampar di bawah. Kamu berhasil menjaga kendali dan memenuhi hampir semua target, tetapi pertumbuhan tergolong sederhana. Sebuah tawaran akuisisi masuk ke kotak suratmu.",
+      "prompt": "Apakah kamu menjual, menggalang dana lebih besar, atau meneguhkan aturanmu sendiri?",
+      "scene": {
+        "caption": "Senja mewarnai langit dengan rona emas dan merah muda, kontras dengan gejolak di dalam dirimu."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Menjual berarti mendapat pencairan dana namun melepas kemandirian. Menggalang dana lagi mendilusi kendali. Meneguhkan jalur sendiri adalah jalan yang sunyi.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jual perusahaan",
+          "tradeoff": "Kamu memperoleh jalan keluar finansial, tetapi melepas karya dan tim yang kamu bangun.",
+          "deltas": {
+            "runway_months": 12,
+            "control_stake": -12,
+            "personal_energy": 10
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Parasut Emas",
+              "text": "Tawarannya murah hati. Kamu menandatangani, merasakan lega bercampur kehilangan saat menyerahkan kunci perusahaan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 12,
+                "control_stake": -12,
+                "personal_energy": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_months": 15
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Penyesalan",
+              "text": "Kamu menjual, tetapi keesokan paginya terbangun dengan rasa hampa. Uangnya memang besar, namun tujuan hidupmu menghilang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 12,
+                "control_stake": -12,
+                "personal_energy": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Galang pendanaan Seri A",
+          "tradeoff": "Kamu memasukkan modal VC untuk mempercepat pertumbuhan, tetapi kehilangan kendali yang signifikan.",
+          "deltas": {
+            "runway_months": 12,
+            "control_stake": -12,
+            "growth_rate": 12
+          },
+          "zone": "horizon_overlook",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Babak Baru",
+              "text": "Putaran VC ditutup, dan kamu merekrut agresif. Energinya terasa hidup, namun kini kamu harus melapor kepada dewan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 12,
+                "control_stake": -12,
+                "growth_rate": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "growth_rate": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Benturan Budaya",
+              "text": "Karyawan baru berselisih dengan tim lama. Pertumbuhan melonjak, tetapi jiwa perusahaan terasa memudar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 12,
+                "control_stake": -12,
+                "growth_rate": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "team_size": 10
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tetap di jalur, teguhkan aturan profitabilitas",
+          "tradeoff": "Kamu mempertahankan kendali penuh serta prinsipmu, tetapi pertumbuhan tetap lambat dan masa depan tak pasti.",
+          "deltas": {
+            "runway_months": 5,
+            "control_stake": 0,
+            "personal_energy": -5
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kepuasan Tenang",
+              "text": "Kamu memilih tetap mandiri. Ini bukan roket raksasa, tetapi sepenuhnya milikmu. Malam harimu terasa nyenyak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_months": 5,
+                "control_stake": 0,
+                "personal_energy": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "control_stake": 80
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Jalan Sunyi",
+              "text": "Kamu meneguhkan prinsip, tetapi rasa terasing menggerogoti. Tim merasakan ketegangan, dan kamu bertanya-tanya apakah dirimu terlalu kaku.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_months": 5,
+                "control_stake": 0,
+                "personal_energy": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "personal_energy": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "dawn",
+          "obj": "term_sheet"
+        }
+      ],
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "hypergrowth_rocket",
+      "title": "Roket Pertumbuhan Kilat",
+      "summary": "Kamu melaju kencang, merekrut cepat, dan merebut pasar. Pendapatan berlipat ganda, begitu pula kerumitan organisasi.",
+      "if": {
+        "min": {
+          "growth_rate": 75,
+          "team_size": 70
+        }
+      },
+      "uncertain": [
+        "Budaya perusahaan bisa retak di bawah tekanan perekrutan kilat",
+        "Laju pembakaran kas bisa melampaui pendapatan jika pertumbuhan melambat"
+      ],
+      "conclusion": {
+        "headline": "Kamu menukar kendali demi kecepatan dan memenangkan balapan pasar.",
+        "fitWhen": "You have a large addressable market and strong hiring pipelines.",
+        "watchOut": "Watch for culture dilution and cash runway as you scale.",
+        "takeaways": [
+          "Hire slowly for key roles even when money is abundant.",
+          "Set clear growth milestones with your board.",
+          "Keep a close eye on monthly burn versus revenue."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "lean_profit_engine",
+      "title": "Mesin Laba Ramping",
+      "summary": "Kamu tetap kecil, menguntungkan, dan memegang kendali penuh. Pertumbuhan lambat tetapi stabil, dan tidurmu nyenyak.",
+      "if": {
+        "min": {
+          "control_stake": 80,
+          "personal_energy": 70
+        }
+      },
+      "uncertain": [
+        "Kompetitor berkantong tebal bisa masuk ke ceruk pasarmu",
+        "Pertumbuhan lambat dapat membatasi kemampuanmu berinvestasi pada fitur baru"
+      ],
+      "conclusion": {
+        "headline": "Kamu membangun bisnis berkelanjutan dengan aturanmu sendiri.",
+        "fitWhen": "You value autonomy and have a loyal, defensible niche.",
+        "watchOut": "Do not confuse slow growth with stagnation; keep innovating.",
+        "takeaways": [
+          "Reinvest profits into customer experience and retention.",
+          "Build a moat through deep niche expertise.",
+          "Keep personal energy high with clear work boundaries."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "angel_middle_path",
+      "title": "Jalan Tengah Angel",
+      "summary": "Kamu menggalang putaran angel kecil dengan aturan profitabilitas ketat. Pertumbuhan melaju terukur sementara sebagian besar kendali tetap di tanganmu.",
+      "if": {
+        "min": {
+          "runway_months": 60,
+          "control_stake": 60
+        }
+      },
+      "uncertain": [
+        "Investor angel bisa mendorong pertumbuhan lebih cepat seiring waktu",
+        "Menyeimbangkan aturan laba dan peluang ekspansi bisa menjadi rumit"
+      ],
+      "conclusion": {
+        "headline": "Kamu menemukan jalur seimbang antara modal dan disiplin.",
+        "fitWhen": "You want some external fuel without losing your independence.",
+        "watchOut": "Keep investor expectations aligned with your profitability rules.",
+        "takeaways": [
+          "Document clear profitability milestones in your angel agreements.",
+          "Use the capital for one or two high-impact hires.",
+          "Maintain transparent communication with your angels."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "burnout_spiral",
+      "title": "Pusaran Kelelahan",
+      "summary": "Kamu merekrut cepat dan mengejar pertumbuhan, tetapi tekanannya mengurasmu dan tim. Pendapatan tumbuh, namun energi runtuh.",
+      "if": {
+        "max": {
+          "personal_energy": 30
+        }
+      },
+      "uncertain": [
+        "Moral tim bisa terpukul akibat tekanan tanpa henti",
+        "Kamu mungkin perlu mundur selangkah atau merekrut seorang COO"
+      ],
+      "conclusion": {
+        "headline": "Pertumbuhan datang bersama harga pribadi yang tak kamu perkirakan.",
+        "fitWhen": "You are prepared to delegate and protect your energy.",
+        "watchOut": "Do not sacrifice sleep and health for growth metrics.",
+        "takeaways": [
+          "Hire a leader to share operational load.",
+          "Set non-negotiable personal recovery time.",
+          "Reassess growth targets against team capacity."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "quiet_compounding",
+      "title": "Akumulasi Tenang",
+      "summary": "Kamu memilih jalur pelan dan stabil dengan atau tanpa sedikit modal luar. Pertumbuhan bersahaja, tetapi bisnis terakumulasi diam-diam dan berkelanjutan.",
+      "if": {},
+      "uncertain": [
+        "Kamu mungkin sesekali bertanya tentang peluang pertumbuhan cepat yang terlewat",
+        "Pergeseran pasar bisa menantang model bisnismu yang tenang"
+      ],
+      "conclusion": {
+        "headline": "Kamu mengutamakan keberlanjutan dan kendali di atas kecepatan.",
+        "fitWhen": "You value long-term stability and personal freedom.",
+        "watchOut": "Stay alert to market changes and competitive threats.",
+        "takeaways": [
+          "Keep a cash buffer for unexpected shifts.",
+          "Invest in customer loyalty to reduce churn.",
+          "Review your growth strategy annually."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Pendiri Gumroad membuktikan startup berdaya ungkit rendah tetap layak dan berkelanjutan.",
+      "detail": "Catatan baca buku 'Small Giants' karya Sahil Lavingia mengisahkan perjalanannya dari ambisi unicorn berbasis VC hingga nyaris gagal, lalu bangkit dengan memangkas tim menjadi sangat kecil dan berfokus pada laba. Kisah ini menjadi laporan kelayakan bagi wirausaha berdaya ungkit rendah, khususnya bagi karyawan yang mempertimbangkan membangun bisnis sendiri.",
+      "context": "Book review on low-leverage startups",
+      "limitations": "Single founder experience, not a universal template",
+      "source_title": "Catatan Baca 'Kecil tapi Indah: Prinsip Bisnis Laba Berkelanjutan'",
+      "excerpt": "《小而美：持续盈利的经营法则》读书笔记： 作者：Sahil Lavingia（Gumroad 创始人）| 阅读动机：验证「低杠杆创业」是否可行，同时进行思想实验 如果你也在职场，拿着还不错的薪水，但心里清楚「这不是终点」，同时在琢磨「要不要试一把自己的生意」，这本书不是鸡汤，是一份可行性报告。 Sahil 的经历极具参考价值：他拿过 VC、追过独角兽、差点把公司做死，最后裁到只剩几个人，反而让",
+      "source_url": "https://zhuanlan.zhihu.com/p/2052062774226949320",
+      "author_name": "Marvin Zhang",
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Niaga-el tertutup Xiaohongshu berkembang pesat dengan melayani audiens ceruk secara mendalam.",
+      "detail": "Tulisan ini berargumen bahwa bisnis kecil dan rapi berhasil dengan menyasar segmen spesifik berkebutuhan kuat, seperti pemilik vila yang butuh konsultasi berkebun. Dengan fokus pada satu titik sakit yang sempit dan menjadi ahli di sana, parit pertahanan bisnis kian dalam. Pendekatan ini kontras dengan pasar massal dan menekankan kedalaman alih-alih keluasan.",
+      "context": "Niche e-commerce strategy",
+      "limitations": "Platform-specific, may not apply to all industries",
+      "source_title": "Niaga-El Tertutup Xiaohongshu Adalah Bisnis 'Kecil tapi Indah' yang Menjanjikan",
+      "excerpt": "2.1.服务特定细分人群：不追求满足所有人，而是深度服务一个有着鲜明特征和强烈需求的细分群体，比如自家有别墅庭院、需要专业园艺指导和高端小众植物的业主…… 人群越细分，需求就越集中，我们的内容也越能打动TA们。 2.2.解决具体细分问题：聚焦一个具体，甚至被大公司/品牌忽略，但是又真实存在且足够“痛”的小痛点，并成为这个细分领域里的“专家”。 我们的战场越小，我们所构建的护城河就越深。当我们在一个",
+      "source_url": "https://zhuanlan.zhihu.com/p/2022018270169940944",
+      "author_name": "林卿LinQ",
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Bisnis kecil gagal ketika mengabaikan pergeseran pasar dan minim diferensiasi.",
+      "detail": "Studi kasus sebuah pusat bimbingan belajar yang merosot karena kompetitor meningkatkan fasilitas dan mutu pengajaran sementara mereka jalan di tempat. Artikel ini menyoroti tiga kesalahan fatal: mengabaikan menyusutnya momentum dividen industri, melewatkan peningkatan tuntutan pelanggan, dan tidak memiliki keunggulan pembeda. Pelaku usaha kecil diperingatkan agar beradaptasi dan berinvestasi secara bijak.",
+      "context": "Cautionary tale of a tutoring center",
+      "limitations": "Anecdotal, based on one local market",
+      "source_title": "Usaha Bermodal Kecil Butuh Visi, Dana Harus Dikelola Bijak",
+      "excerpt": "・‌行业红利快速消退‌：后续教培行业涌入大量从业者，市场竞争加剧，周边同行纷纷升级空调、电子白板、新课桌椅等硬件，教学体验远超该辅导班，生源被快速分流。 ・‌客户需求迭代被无视‌：家长对课外辅导的要求从“有地方写作业”升级到“要提分、环境好、服务专业”，该辅导班完全跟不上需求变化，逐步被市场淘汰。 ・‌无差异化竞争优势‌：既没有硬件体验优势，也没有教学质量优势，在同质化竞争中完全没有立足空间，只能",
+      "source_url": "https://zhuanlan.zhihu.com/p/2069455922070548686",
+      "author_name": "dxss",
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Startup $100 adalah kerangka berisiko rendah: uji coba kecil, tanpa utang, laba lebih dulu.",
+      "detail": "Kupasan mendalam atas buku 'The $100 Startup' menjelaskan bahwa angka $100 bukan nominal baku melainkan standar kewirausahaan berisiko rendah: eksperimen berbiaya kecil, nol utang, untung sebelum ekspansi, dan tanpa membakar kas. Pendekatan ini memberdayakan orang biasa untuk merintis usaha sampingan tanpa modal besar atau koneksi khusus.",
+      "context": "Book summary on low-cost startups",
+      "limitations": "Assumes minimal viable skills and market access",
+      "source_title": "Bedah Mendalam 'The $100 Startup': Panduan Praktis Bisnis Ringan Aset bagi Orang Biasa",
+      "excerpt": "书中所有观点和方法，均不需要大额资金、人脉资源、专业学历或团队规模，完全适配普通人副业起步、轻资产变现和零成本创业。 很多读者误解了这本书的核心定义，书中的“100美元”并非固定启动金额，而是一套极低风险创业标准：小成本试错、零负债起步、先盈利后投入、不烧钱、不内卷、不盲目扩张。 这本书的核心价值，是让普通人摆脱“没钱不能创业、没能力不能赚钱”的思维局限，用最简单、最轻量、最安全的方式实现变现。 ",
+      "source_url": "https://zhuanlan.zhihu.com/p/2059932230718436252",
+      "author_name": "小禾碎碎念",
+      "tags": [
+        "startup",
+        "bootstrap_vc"
+      ]
+    }
+  ],
+  "stress": []
+}

@@ -1,0 +1,3752 @@
+{
+  "id": "gap_reset",
+  "cat": "life",
+  "order": 26,
+  "category": "Life & Family",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": false,
+  "title": "Satu Promosi Lagi Sebelum Kelelahan Total",
+  "question": "Satu Promosi Lagi Sebelum Kelelahan Total",
+  "blurb": "Tiga tahun mengejar jabatan membuatmu kehabisan tenaga tepat sebelum siklus evaluasi terakhir.",
+  "anim": [
+    "horizon",
+    {
+      "time": "dawn",
+      "obj": "compass_node"
+    }
+  ],
+  "queries": [
+    "工作几年 间隔半年 Gap Year 休息 恢复 找工作 真实"
+  ],
+  "indicators": [
+    {
+      "id": "financial_runway",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Landasan Finansial",
+      "hint": "Berapa bulan biaya hidup yang bisa kamu tanggung tanpa pemasukan. Landasan yang lebih panjang memberimu ruang bernapas lebih lega."
+    },
+    {
+      "id": "career_momentum",
+      "icon": "trending",
+      "start": 50,
+      "label": "Momentum Karier",
+      "hint": "Kekuatan lintasan profesionalmu saat ini. Momentum tinggi berarti peluang terus mengalir; momentum rendah berarti kamu bisa kesulitan saat kembali."
+    },
+    {
+      "id": "burnout_level",
+      "icon": "heart",
+      "start": 50,
+      "label": "Tingkat Kelelahan",
+      "hint": "Seberapa terkuras kondisimu. Nilai lebih tinggi menandakan keletihan lebih berat dan kebutuhan istirahat lebih mendesak."
+    },
+    {
+      "id": "support_network",
+      "icon": "users",
+      "start": 50,
+      "label": "Jejaring Dukungan",
+      "hint": "Orang-orang yang bisa memberi saran, referensi, atau jaring pengaman. Jejaring kuat membuat langkah berisiko terasa tidak terlalu sepi."
+    },
+    {
+      "id": "time_pressure",
+      "icon": "clock",
+      "start": 50,
+      "label": "Tekanan Waktu",
+      "hint": "Seberapa mendesak kamu merasa harus segera memutuskan. Tekanan tinggi dapat mendorongmu mengambil pilihan tergesa-gesa."
+    }
+  ],
+  "profile": [
+    {
+      "id": "financial_buffer",
+      "label": "Berapa bulan biaya hidup yang sudah kamu simpan di tabungan?",
+      "type": "select",
+      "why": "Penyangga finansialmu menentukan seberapa besar risiko yang sanggup kamu serap selama masa jeda.",
+      "options": [
+        [
+          "less_than_3",
+          "Kurang dari 3 bulan"
+        ],
+        [
+          "3_to_6",
+          "3 hingga 6 bulan"
+        ],
+        [
+          "more_than_6",
+          "Lebih dari 6 bulan"
+        ]
+      ]
+    },
+    {
+      "id": "career_priority",
+      "label": "Apa yang paling penting bagimu saat ini?",
+      "type": "select",
+      "why": "Prioritasmu membentuk jalur mana yang paling selaras dengan nilai hidupmu.",
+      "options": [
+        [
+          "stability",
+          "Stabilitas dan rasa aman"
+        ],
+        [
+          "growth",
+          "Pertumbuhan karier dan kenaikan jabatan"
+        ],
+        [
+          "wellbeing",
+          "Kesehatan dan kesejahteraan pribadi"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Ambil Cuti Panjang Enam Bulan Sekarang",
+      "summary": "Kamu memilih menepi sepenuhnya selama enam bulan, memakai tabungan untuk menutup pengeluaran. Kamu mengutamakan istirahat dan pemulihan di atas promosi.",
+      "prologue": "Kamu terbangun di Senin pertama masa jedamu. Alarm mati. Ponsel hening. Untuk pertama kalinya setelah bertahun-tahun, hari membentang di hadapanmu tanpa rapat, tanpa tenggat, dan tanpa tinjauan kinerja. Kamu merasakan lega bercampur cemas. Promosi itu akan jatuh ke tangan orang lain, tetapi tubuhmu akhirnya mendapat kesempatan pulih.",
+      "best": [
+        "Kamu mengisi ulang energi sepenuhnya dan kembali dengan tenaga serta kejernihan baru.",
+        "Kamu mendapat perspektif tentang apa yang sungguh kamu inginkan dari kariermu."
+      ],
+      "costs": [
+        "Kamu kehilangan promosi beserta kenaikan gaji yang menyertainya.",
+        "Kamu mungkin menghadapi pertanyaan soal jeda karier saat kembali ke pasar kerja."
+      ],
+      "assumptions": [
+        "Tabunganmu mampu menutup setidaknya enam bulan biaya hidup.",
+        "Kamu siap menghadapi ketidakpastian mengenai pekerjaan berikutnya."
+      ],
+      "zone": "home_desk",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "suitcase",
+      "start_event": "a1",
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "backpack_nomad"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Tembus Promosi Dulu, Lalu Ambil Cuti",
+      "summary": "Kamu bertahan menuntaskan siklus terakhir, mengamankan promosi, lalu segera mengajukan cuti panjang. Kamu menukar kelelahan jangka pendek dengan jabatan lebih tinggi dan gaji lebih baik.",
+      "prologue": "Kamu mengatupkan rahang dan terjun ke putaran penghabisan. Tenggatnya kejam, namun kamu terus membisiki diri sendiri bahwa ini hanya beberapa bulan lagi. Kamu membayangkan surat promosi di tangan, kenaikan gaji, dan pengakuan. Setelah itu barulah kamu beristirahat. Namun kelelahan itu nyata, dan setiap hari terasa seperti pertempuran.",
+      "best": [
+        "Kamu mengamankan jabatan dan gaji lebih tinggi yang dapat mendongkrak pendapatan jangka panjang.",
+        "Kamu membuktikan kepada diri sendiri dan orang lain bahwa kamu sanggup bertahan di bawah tekanan."
+      ],
+      "costs": [
+        "Kesehatanmu bisa memburuk lebih jauh selama dorongan terakhir ini.",
+        "Kamu berisiko merusak hubungan baik jika langsung mengambil cuti setelah dipromosikan."
+      ],
+      "assumptions": [
+        "Promosi sangat mungkin diraih jika kamu menjaga kinerja saat ini.",
+        "Perusahaanmu mengizinkan cuti panjang setelah promosi."
+      ],
+      "zone": "office_tower",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "start_event": "b1",
+      "anim": [
+        "office",
+        {
+          "time": "day",
+          "obj": "offer_letter"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Negosiasikan Jeda Satu Bulan Tanpa Gaji",
+      "summary": "Kamu mengusulkan cuti tanpa gaji selama satu bulan kepada manajermu, membingkainya sebagai cara memulihkan tenaga agar kembali lebih produktif. Pekerjaan dan jalur promosimu tetap terjaga.",
+      "prologue": "Kamu duduk berhadapan dengan manajermu, jantung berdebar kencang, lalu menyampaikan alasanmu. Kamu menjelaskan bahwa dirimu butuh jeda singkat untuk kembali lebih kuat. Manajermu menyimak, mengangguk, dan bilang akan memikirkannya. Penantian terasa menyiksa, tetapi secercah harapan muncul. Mungkin kamu bisa mendapatkan istirahat sekaligus rasa aman.",
+      "best": [
+        "Kamu mendapat waktu istirahat tanpa kehilangan pekerjaan ataupun prospek promosi.",
+        "Kamu menunjukkan kesadaran diri dan kemampuan komunikasi yang dihargai para manajer."
+      ],
+      "costs": [
+        "Satu bulan mungkin belum cukup untuk pulih total dari kelelahan berat.",
+        "Kamu bisa dianggap kurang berkomitmen, yang memengaruhi peluang di masa depan."
+      ],
+      "assumptions": [
+        "Manajermu suportif dan terbuka pada pengaturan kerja fleksibel.",
+        "Kamu sanggup menutup biaya hidup satu bulan tanpa gaji."
+      ],
+      "zone": "cafe_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "compass",
+      "start_event": "c1",
+      "anim": [
+        "cafe",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Kalender Kosong",
+      "narrative": "Kamu bangun pukul 7 pagi karena kebiasaan, tetapi tidak ada tempat yang harus dituju. Keheningannya terasa bising. Kamu mengecek saldo bank, lalu obrolan kantor lama, lalu saldo bank lagi. Hari ini sepenuhnya milikmu, dan hal itu justru membuatmu gentar.",
+      "prompt": "Apa yang kamu lakukan pada hari Senin pertamamu yang bebas?",
+      "scene": {
+        "caption": "Cahaya pagi tumpah ke meja yang dipenuhi surat belum dibuka dan cangkir kopi yang tersisa setengah."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Kamu perlu membangun ritme harian sebelum istirahat berubah menjadi pikiran yang berputar-putar.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Buat rencana harian yang longgar",
+          "tradeoff": "Struktur membantu, tetapi terlalu banyak perencanaan bisa terasa seperti bekerja.",
+          "deltas": {
+            "burnout_level": -5,
+            "time_pressure": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kerangka yang Lembut",
+              "text": "Kamu menyusun rencana sederhana: jalan pagi, membaca di sore hari, menelepon teman di malam hari. Struktur itu menenangkan pikiranmu yang berpacu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -5,
+                "support_network": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Rencana Berubah Menjadi Penjara",
+              "text": "Menjelang siang kamu sudah tertinggal dari jadwalmu sendiri. Kamu merasa gagal bahkan dalam beristirahat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 5,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 70
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tidak melakukan apa-apa sama sekali",
+          "tradeoff": "Istirahat adalah tujuannya, tetapi rasa bersalah bisa menyelinap masuk.",
+          "deltas": {
+            "burnout_level": -10,
+            "career_momentum": -5
+          },
+          "zone": "home_desk",
+          "action": "look_horizon",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Istirahat Mendalam",
+              "text": "Kamu menghabiskan hari dengan tidur siang dan menatap keluar jendela. Menjelang malam, simpul tegang di bahumu mengendur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -10,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa Bersalah Menyusup",
+              "text": "Pukul 3 sore, kamu menggulir LinkedIn dan merasa seperti pemalas. Istirahat itu tidak terasa pantas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 5,
+                "career_momentum": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Telepon seorang teman",
+          "tradeoff": "Terhubung membantu, tetapi kamu mungkin terlalu bergantung pada orang lain.",
+          "deltas": {
+            "support_network": 10,
+            "burnout_level": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Telinga yang Mendengarkan",
+              "text": "Temanmu mengingatkan bahwa istirahat itu produktif. Kamu menutup telepon dengan hati lebih ringan dan tidak terlalu kesepian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "support_network": 10,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Percakapan yang Canggung",
+              "text": "Temanmu berniat baik tetapi terus menanyakan 'langkahmu berikutnya.' Kamu menutup telepon dengan perasaan dihakimi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_network": -5,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Ritme Istirahat",
+      "narrative": "Empat bulan berjalan, kamu sudah menemukan ritme nyaman. Pagi untuk berjalan kaki, sore untuk proyek pribadi yang sungguh kamu nikmati. Namun pesan dari atasan lamamu membekas: 'Kami merindukanmu. Yakin tidak mau kembali lebih awal?'",
+      "prompt": "Bagaimana kamu merespons tarikan dari kehidupan lamamu?",
+      "scene": {
+        "caption": "Kamu duduk di meja kafe, laptop terbuka pada proyek pribadi, ponsel bergetar oleh pesan dari kantor."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Kamu sudah membangun momentum, tetapi dunia luar masih terus menarikmu.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tolak dengan sopan dan tetap di jalur",
+          "tradeoff": "Melindungi masa istirahatmu, tetapi mungkin menutup satu pintu.",
+          "deltas": {
+            "burnout_level": -5,
+            "career_momentum": -10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Batasan Bertahan",
+              "text": "Kamu membalas dengan penolakan hangat. Rasa lega langsung datang, dan kamu kembali ke proyekmu dengan fokus baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -5,
+                "support_network": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keraguan Menyusup",
+              "text": "Kamu menolak, tetapi belakangan bertanya-tanya apakah itu kesalahan. Proyek pribadimu terasa kehilangan kilapnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -12,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "career_momentum": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta proyek lepas sementara",
+          "tradeoff": "Menjaga satu kaki di dalam pintu, tetapi berisiko memicu kelelahan lagi.",
+          "deltas": {
+            "career_momentum": 10,
+            "burnout_level": 10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kemenangan Kecil",
+              "text": "Kamu mengambil proyek mungil dan menyelesaikannya dalam dua hari. Tambahan rasa percaya diri sepadan dengan jam kerjanya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 10,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Lereng Licin",
+              "text": "Satu proyek menjadi tiga. Kamu kembali begadang dan melewatkan makan. Masa istirahatmu lenyap.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 12,
+                "financial_runway": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Diamkan saja pesan itu",
+          "tradeoff": "Menghindari konflik sekarang, tetapi bisa memicu kecanggungan nanti.",
+          "deltas": {
+            "time_pressure": -5,
+            "support_network": -5
+          },
+          "zone": "cafe_table",
+          "action": "look_horizon",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Damai untuk Sementara",
+              "text": "Kamu menyingkirkan ponsel dan menikmati sisa kopimu. Pesan itu bisa menunggu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "time_pressure": -5,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Keheningan yang Menyengat",
+              "text": "Hari-hari berlalu, dan keheningan berubah canggung. Kamu cemas sudah membakar jembatan baik.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_network": -10,
+                "career_momentum": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Benang yang Terurai",
+      "narrative": "Bulan keempat menerjang bagai ombak. Tabunganmu menyusut lebih cepat daripada rencana. Komentar santai seorang teman ('Enak ya punya banyak waktu luang') terasa menyengat. Kamu terjaga pukul 3 pagi, bertanya-tanya apakah dirimu membuat kesalahan besar.",
+      "prompt": "Bagaimana kamu menghadapi keraguan dan tekanan finansial ini?",
+      "scene": {
+        "caption": "Kamu duduk di meja kerja dalam gelap, laptop menyala menampilkan lembar hitung pengeluaran, ponsel menunjukkan saldo bank menipis."
+      },
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Cuti panjang ternyata lebih berat dari dugaan, dan kamu butuh rencana nyata.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Hubungi seorang mentor",
+          "tradeoff": "Membuka kerentanan sekarang, tetapi bimbingan bisa sangat membantu.",
+          "deltas": {
+            "support_network": 10,
+            "time_pressure": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Nasihat Bijak",
+              "text": "Mentormu berbagi kisah jeda kariernya sendiri. Kamu sadar dirimu tidak sendirian, dan masih banyak pilihan terbuka.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "support_network": 10,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Saran Tak Membantu",
+              "text": "Mentormu menyarankan untuk 'tahan saja dan terobos.' Kamu menutup telepon dengan rasa lebih terisolasi daripada sebelumnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_network": -5,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pangkas pengeluaran secara drastis",
+          "tradeoff": "Memperpanjang landasan dana, tetapi menambah tekanan mental.",
+          "deltas": {
+            "financial_runway": 12,
+            "burnout_level": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Lega Karena Hemat",
+              "text": "Kamu membatalkan langganan dan memasak di rumah. Angka-angkanya membaik, dan kamu merasa lebih memegang kendali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 12,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa Terkekang",
+              "text": "Kamu melewatkan acara sosial dan makan seadanya. Keterasingan itu membuat perasaanmu memburuk.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_network": -10,
+                "burnout_level": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ambil pekerjaan sampingan",
+          "tradeoff": "Mendatangkan uang tunai, tetapi menggerogoti waktu istirahat.",
+          "deltas": {
+            "financial_runway": 10,
+            "burnout_level": 10
+          },
+          "zone": "transit_bridge",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dorongan yang Dibutuhkan",
+              "text": "Kamu menemukan pekerjaan lepas kecil yang menutup beberapa tagihan. Memang tak ideal, tetapi meredakan tekanan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 10,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Jebakan",
+              "text": "Pekerjaan itu menyita jauh lebih banyak jam daripada perjanjian. Kamu bekerja lebih keras daripada sebelumnya, dan istirahat tinggal kenangan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 12,
+                "career_momentum": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Cakrawala Baru",
+      "narrative": "Bulan kedelapan. Kamu sudah melewati badai dan menemukan keseimbangan baru. Akhir masa jedamu mulai terlihat. Kamu merasa jauh lebih menjadi diri sendiri dibanding bertahun-tahun terakhir. Namun satu pertanyaan membayangi: apa selanjutnya?",
+      "prompt": "Bagaimana kamu mempersiapkan diri untuk kembali?",
+      "scene": {
+        "caption": "Kamu berdiri di bukit menatap kota saat senja, langit memadukan jingga dan ungu."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Kamu perlu memutuskan cara masuk kembali tanpa kehilangan kemajuan pemulihanmu.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Mulai membangun jejaring lagi",
+          "tradeoff": "Membangun ulang momentum, tetapi bisa memicu kecemasan.",
+          "deltas": {
+            "career_momentum": 10,
+            "burnout_level": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "laptop",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Sambutan Hangat",
+              "text": "Rekan lama senang mendengar kabarmu. Salah satunya menawarkan proyek lepas yang berpotensi berkembang lebih jauh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 10,
+                "support_network": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Respons Dingin",
+              "text": "Beberapa kontak terasa menjaga jarak. Kamu merasa seperti orang asing di bidangmu sendiri.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -5,
+                "burnout_level": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Berefleksi dan menulis jurnal",
+          "tradeoff": "Memberi kejernihan batin, tetapi belum menghadirkan peluang nyata.",
+          "deltas": {
+            "burnout_level": -5,
+            "time_pressure": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pencerahan",
+              "text": "Kamu sadar ingin beralih ke peran yang berbeda. Kejernihan ini terasa menggetarkan sekaligus menakutkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -5,
+                "career_momentum": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "burnout_level": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelumpuhan",
+              "text": "Kamu memenuhi halaman demi halaman dengan keraguan. Ketiadaan rencana membuatmu cemas menatap masa depan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": 10,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ikuti kursus singkat",
+          "tradeoff": "Menambah keahlian, tetapi memakan biaya dan waktu.",
+          "deltas": {
+            "career_momentum": 10,
+            "financial_runway": -10
+          },
+          "zone": "campus_quad",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Keahlian Baru",
+              "text": "Kamu menuntaskan kursus singkat dan merasa lebih bernilai di pasar. Investasi itu terasa sepadan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 10,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kewalahan",
+              "text": "Materi kursus lebih menuntut daripada dugaan. Kamu merasa tertekan dan tertinggal.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 10,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Bulan 12: Perhitungan",
+      "title": "Kembali Melangkah",
+      "narrative": "Masa jedamu berakhir. Kamu berdiri di ambang kehidupan lamamu, tetapi dirimu bukan lagi orang yang sama. Pertanyaannya: bagaimana kamu kembali tanpa kehilangan pijakan yang sudah kamu bangun?",
+      "prompt": "Apa langkahmu berikutnya?",
+      "scene": {
+        "caption": "Kamu berdiri di gerbang bandara, koper di tangan, menatap papan jadwal keberangkatan."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "suitcase",
+      "why": {
+        "text": "Dirimu telah berubah, dan kini kamu harus memutuskan cara melangkah maju.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Kembali ke pekerjaan lamamu",
+          "tradeoff": "Terasa akrab, tetapi berisiko mengulang pola lama.",
+          "deltas": {
+            "financial_runway": 12,
+            "burnout_level": 10
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pendaratan Lembut",
+              "text": "Tim lamamu menyambut kembali dengan tangan terbuka. Ritme yang akrab terasa menenangkan, dan kali ini kamu memasang batasan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 12,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Ritme Melelahkan yang Sama",
+              "text": "Dalam seminggu, kamu kembali lembur dan melewatkan makan siang. Pemulihan yang kamu raih perlahan menguap.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 12,
+                "career_momentum": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Kejar jalur baru",
+          "tradeoff": "Penuh gairah baru, tetapi diselimuti ketidakpastian.",
+          "deltas": {
+            "career_momentum": 10,
+            "financial_runway": -10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Babak Baru",
+              "text": "Kamu mendapat peran di perusahaan lebih kecil dengan keseimbangan kerja-hidup lebih baik. Rasanya seperti awal yang segar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 12,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Pencarian Berlarut",
+              "text": "Berbulan-bulan berlalu tanpa satu pun tawaran. Tabungan menipis, dan keraguan merayap kembali.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": -12,
+                "burnout_level": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ambil peran paruh waktu",
+          "tradeoff": "Memberi keseimbangan, tetapi pendapatan dan status lebih rendah.",
+          "deltas": {
+            "burnout_level": -5,
+            "financial_runway": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Hidup Seimbang",
+              "text": "Kamu menegosiasikan kerja tiga hari seminggu. Gajinya lebih rendah, tetapi kamu punya waktu untuk diri sendiri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -10,
+                "financial_runway": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Terjebak di Tengah",
+              "text": "Peran paruh waktu itu ternyata tetap menuntut jam kerja penuh. Kamu dibayar kurang dan bekerja berlebihan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 10,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Putaran Terakhir",
+      "narrative": "Kamu menempelkan kriteria promosi di dinding dan mulai mencatat hari kerja dua belas jam. Pasanganmu meletakkan makan malam di meja dapur, tak tersentuh. Beberapa malam kamu menatap langit-langit, jantung berpacu, bertanya-tanya apakah sanggup menjaga ritme ini satu siklus lagi.",
+      "prompt": "Bagaimana kamu bertahan melewati putaran terakhir ini?",
+      "scene": {
+        "caption": "Meja kerjamu di rumah tertimbun laporan, noda lingkaran cangkir kopi menandai hari demi hari."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Promosi sudah di depan mata, tetapi harganya terus bertambah.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pasang batasan tegas dan delegasikan tugas",
+          "tradeoff": "Kamu berisiko terlihat kurang berdedikasi, tetapi melindungi kesehatanmu.",
+          "deltas": {
+            "burnout_level": -10,
+            "career_momentum": -5,
+            "support_network": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Batasan Dihormati",
+              "text": "Manajermu mengangguk setengah hati. Tim menyesuaikan diri. Kamu pulang pukul tujuh, makan malam bersama pasangan, dan tidur nyenyak sampai pagi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -5,
+                "support_network": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Bisik-Bisik di Koridor",
+              "text": "Seorang rekan menggerutu soal 'sikapmu'. Manajermu menjadwalkan evaluasi. Kamu menghabiskan lebih banyak energi membela batasan daripada yang berhasil dihemat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 5,
+                "career_momentum": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pacu lebih keras dan abaikan tanda bahaya",
+          "tradeoff": "Kamu mendorong tubuh dan pikiran hingga batas akhir, berharap hasilnya terbayar.",
+          "deltas": {
+            "burnout_level": 12,
+            "career_momentum": 10,
+            "financial_runway": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Adrenalin Memacumu",
+              "text": "Kamu menuntaskan setiap tenggat. Manajermu terkesan. Namun tanganmu gemetar, dan kamu membentak teman yang menelepon untuk menanyakan kabar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 5,
+                "burnout_level": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ambruk",
+              "text": "Kamu tumbang di meja karena migrain hebat. Satu hari libur terpaksa membuatmu tertinggal. Pekerjaan menumpuk, dan rasa bersalah menghimpit.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 12,
+                "career_momentum": -10,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 80
+                    }
+                  },
+                  "add": 20
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pasanganmu mengambil alih lebih banyak urusan rumah",
+          "tradeoff": "Kamu bersandar pada jejaring dukungan, tetapi membebani hubungan.",
+          "deltas": {
+            "support_network": 10,
+            "burnout_level": -5,
+            "financial_runway": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kerja Sama Tim",
+              "text": "Pasanganmu mengambil alih urusan makan dan keperluan harian. Kamu merasakan syukur dan lega. Beban terasa ringan, dan kamu bisa fokus.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -10,
+                "support_network": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kekesalan Membara",
+              "text": "Ia menyetujui, tetapi diamnya berkata lain. Pertengkaran pecah karena hal sepele. Kamu bertanya-tanya apakah promosi itu sepadan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_network": -10,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum dan Penyelarasan",
+      "narrative": "Batasanmu bertahan, dan hasil kerjamu solid. Manajermu memanggilmu ke samping: promosi hampir pasti disetujui. Namun HR mengingatkan bahwa mengambil cuti tepat setelah promosi dipandang kurang baik. Kamu merasakan tarikan antara lega dan kewajiban.",
+      "prompt": "Bagaimana kamu menangani negosiasi promosi dan cuti?",
+      "scene": {
+        "caption": "Kamu duduk di ruang rapat berdinding kaca, kota terbentang luas di bawah sana."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Promosi sudah dalam jangkauan, tetapi kebijakan cuti masih abu-abu.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Negosiasikan penundaan tanggal mulai cuti",
+          "tradeoff": "Kamu meraih jabatan dan cuti, tetapi menunda istirahat beberapa minggu.",
+          "deltas": {
+            "career_momentum": 5,
+            "burnout_level": 5,
+            "time_pressure": 10
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kesepakatan Tercapai",
+              "text": "HR menyetujui tanggal mulai tiga minggu lagi. Kamu punya waktu membereskan sisa pekerjaan. Tim tampak mendukung.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 5,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Beban Rasa Bersalah",
+              "text": "Manajermu menghela napas, 'Saya mengharapkan komitmen lebih.' Penundaan itu terasa seperti catatan buruk. Kamu memulai cuti dalam kondisi sudah kehabisan tenaga.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 10,
+                "career_momentum": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Terima promosi dan langsung ajukan cuti segera",
+          "tradeoff": "Kamu menegaskan kebutuhan istirahatmu, tetapi berisiko merusak hubungan kerja.",
+          "deltas": {
+            "burnout_level": -10,
+            "career_momentum": -10,
+            "financial_runway": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Disetujui Bersyarat",
+              "text": "HR mengabulkan cuti namun memintamu menandatangani komitmen dua tahun setelah kembali. Kamu menekennya, lega sekaligus agak terikat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 10,
+                "career_momentum": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ditolak",
+              "text": "Mereka menolak dengan alasan 'kebutuhan bisnis.' Kamu sempat berpikir resign di tempat, tetapi promosi tadilah tujuannya. Kamu merasa terjebak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 12,
+                "career_momentum": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 20
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta jeda satu bulan tanpa gaji terlebih dahulu",
+          "tradeoff": "Kamu menunda promosi dan cuti panjang, berharap jeda singkat memulihkan kondisimu.",
+          "deltas": {
+            "burnout_level": -5,
+            "career_momentum": -5,
+            "time_pressure": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "compass",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jeda yang Dibutuhkan",
+              "text": "Manajermu menyetujui libur satu bulan. Kamu kembali dengan segar, dan promosi kembali sesuai rencana. Jeda itu sangat sepadan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -12,
+                "career_momentum": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kehilangan Momentum",
+              "text": "Selama sebulan kamu absen, seorang rekan mengisi posisimu. Saat kamu kembali, promosi ditangguhkan. Kamu merasa tak terlihat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -12,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "career_momentum": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Penolakan dan Gesekan",
+      "narrative": "Kamu memaksa terlalu keras dan sesuatu retak. Mungkin tenggat penting terlewat, atau rekan kerja mengeluhkan emosimu. Manajermu memanggilmu dengan raut cemas. Promosi kini tak menentu, dan kamu nyaris kehabisan tenaga.",
+      "prompt": "Bagaimana kamu memulihkan keadaan?",
+      "scene": {
+        "caption": "Kamu duduk di ruang kantor sempit, ekspresi manajermu sulit terbaca."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Promosi berada dalam risiko, dan kesehatanmu mulai terganggu.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Akui kesalahan dan minta cuti medis dua minggu",
+          "tradeoff": "Mengakui kerentanan secara terbuka di kantor, namun memberi tubuhmu kesempatan berhenti gemetar.",
+          "deltas": {
+            "support_network": 10,
+            "burnout_level": -10,
+            "career_momentum": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kelonggaran Manajer",
+              "text": "Manajermu menghargai kejujuranmu dan menawarkan membagi ulang sebagian tugas. Secercah harapan muncul.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "support_network": 10,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keraguan Menyusup",
+              "text": "Ia mengangguk, tetapi terlihat ragu. Promosi digeser ke siklus berikutnya. Kamu bertanya-tanya apakah peluangmu sudah hangus.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -10,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "career_momentum": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Lipatgandakan usaha dan buktikan mereka keliru",
+          "tradeoff": "Kamu mengambil risiko kelelahan total, tetapi mungkin masih bisa menyelamatkan promosi.",
+          "deltas": {
+            "burnout_level": 12,
+            "career_momentum": 10,
+            "time_pressure": 10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pembalikan Mengesankan",
+              "text": "Kamu menuntaskan proyek gemilang dan merebut kembali kepercayaan. Promosi kembali dibahas, tetapi tidurmu nyaris tak ada.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 10,
+                "burnout_level": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelelahan Menang",
+              "text": "Kamu jatuh sakit dan absen seminggu. Promosi terlepas dari genggaman. Kamu sadar tak bisa terus memaksa diri keluar dari lubang ini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 12,
+                "career_momentum": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 70
+                    }
+                  },
+                  "add": 20
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ambil cuti sakit mendadak",
+          "tradeoff": "Kamu memprioritaskan kesehatan, tetapi dampaknya pada karier terasa seketika.",
+          "deltas": {
+            "burnout_level": -12,
+            "career_momentum": -12,
+            "financial_runway": -5
+          },
+          "zone": "night_apartment",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Waktu Pemulihan",
+              "text": "Kamu beristirahat dan pulih. Saat kembali pikiranmu lebih tajam, tetapi promosi sudah lewat. Kamu mulai menata ulang prioritas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -10,
+                "career_momentum": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penghakiman",
+              "text": "Rekan kerja berbisik soal waktumu yang 'terlalu pas'. Manajermu tampak menjaga jarak. Kamu merasa terasing dan bersalah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_network": -10,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Pulih dan Berubah Arah",
+      "narrative": "Akhirnya kamu sedang cuti. Minggu pertama terasa aneh, tubuhmu masih bergetar oleh sisa stres. Kamu tidur panjang, lalu mulai bernapas lega. Namun pertanyaan menggantung: apa yang terjadi saat kembali nanti? Atau apakah kamu perlu kembali?",
+      "prompt": "Bagaimana kamu memanfaatkan masa cuti ini?",
+      "scene": {
+        "caption": "Kamu duduk di pantai yang sepi, suara ombak menggantikan dengung kantor."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Cuti ini adalah kesempatan mengevaluasi ulang, meski masa depan belum pasti.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Fokus pada istirahat dan pemulihan",
+          "tradeoff": "Kamu mengisi ulang tenaga, tetapi menunda merencanakan masa depan.",
+          "deltas": {
+            "burnout_level": -12,
+            "career_momentum": -5,
+            "time_pressure": -10
+          },
+          "zone": "night_apartment",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Istirahat Mendalam",
+              "text": "Akhirnya kamu merasa kembali menjadi dirimu sendiri. Bayangan kembali ke rutinitas lama membuatmu ngeri, tetapi kini kamu lebih kuat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -12,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kecemasan Merayap",
+              "text": "Tanpa struktur, kamu mulai mencemaskan uang dan relevansi diri. Masa istirahat tidak setenang harapanmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 5,
+                "financial_runway": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Jelajahi arah karier baru",
+          "tradeoff": "Kamu mempertaruhkan jalur karier yang stabil, tetapi mungkin menemukan sesuatu yang lebih bermakna.",
+          "deltas": {
+            "career_momentum": 10,
+            "burnout_level": -10,
+            "financial_runway": -10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Percikan Baru Menyala",
+              "text": "Kamu mengikuti kursus, membangun jejaring, dan merasa hidup kembali. Jalur baru tampak mungkin, meski belum pasti.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 10,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Awal yang Meleset",
+              "text": "Arah baru itu meredup. Kamu sadar dirimu merindukan stabilitas dan kejelasan pekerjaan lama. Keraguan kembali muncul.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -10,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "career_momentum": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Rencanakan kepulangan ke kantor secara strategis",
+          "tradeoff": "Kamu tetap fokus di jalur lama, tetapi bisa melewatkan kesempatan meninjau ulang hidup.",
+          "deltas": {
+            "career_momentum": 5,
+            "burnout_level": -5,
+            "time_pressure": 10
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kembali dengan Mulus",
+              "text": "Kamu memetakan bulan pertama saat kembali, menyiapkan batasan, dan merasa siap. Kecemasan mereda.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 5,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Terlalu Banyak Merencana",
+              "text": "Waktu cutimu habis untuk menyusun rencana sampai lupa beristirahat. Cuti berakhir, dan tubuhmu masih lelah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 10,
+                "time_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12",
+      "title": "Perhitungan",
+      "narrative": "Cutimu berakhir. Promosi itu entah masih menunggumu atau sudah pergi. Kamu sudah beristirahat, atau mungkin belum cukup. Kini kamu harus memilih: kembali ke peran lama, meminta sesuatu yang berbeda, atau pergi sepenuhnya. Pilihan ada di tanganmu, dan terasa lebih berat daripada sebelumnya.",
+      "prompt": "Apa yang kamu lakukan sekarang?",
+      "scene": {
+        "caption": "Kamu berdiri di gerbang bandara, tiket di tangan, tujuan belum pasti."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "suitcase",
+      "why": {
+        "text": "Masa cuti telah mengubahmu. Jalur lama mungkin tidak lagi cocok.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Kembali dan jalani jabatan baru",
+          "tradeoff": "Kamu melangkah ke wilayah yang dikenal, tetapi bertanya-tanya apakah kelelahan akan kembali.",
+          "deltas": {
+            "career_momentum": 10,
+            "financial_runway": 10,
+            "burnout_level": 5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Awal yang Segar",
+              "text": "Kamu kembali dengan batasan dan sudut pandang baru. Jabatan terasa layak diraih, dan kamu mengelola stres dengan lebih baik.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 5,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Rutinitas Lama Terulang",
+              "text": "Dalam sebulan, pola lama kembali. Kamu bertanya-tanya apakah cuti itu sekadar perban sementara.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 12,
+                "career_momentum": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Negosiasikan peran berbeda atau pola kerja fleksibel",
+          "tradeoff": "Kamu berisiko kehilangan promosi, tetapi mungkin menemukan kecocokan yang lebih baik.",
+          "deltas": {
+            "career_momentum": -5,
+            "burnout_level": -10,
+            "financial_runway": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pola Kerja Sesuai Kebutuhan",
+              "text": "Manajermu menyetujui kerja empat hari seminggu. Kamu merasa dihargai dan berenergi, meski gaji sedikit lebih kecil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -10,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tidak Ada Kesepakatan",
+              "text": "Mereka menolak berkompromi. Pilihannya tinggal menerima peran lama atau pergi. Kenyataan terasa begitu tajam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 10,
+                "career_momentum": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pergi dan mulai sesuatu yang baru",
+          "tradeoff": "Kamu meninggalkan rasa aman, tetapi mendapat kebebasan dan kesempatan membangun ulang.",
+          "deltas": {
+            "career_momentum": 5,
+            "financial_runway": -12,
+            "burnout_level": -12
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Lompatan Keyakinan",
+              "text": "Kamu merasa gentar sekaligus hidup. Jalan di depan belum jelas, namun untuk pertama kalinya setelah bertahun-tahun, kamu bersemangat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -10,
+                "career_momentum": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penyesalan Datang",
+              "text": "Tanpa rencana matang, uang cepat menipis. Kamu merindukan stabilitas dan bertanya-tanya apakah dirimu salah memilih.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": -12,
+                "burnout_level": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 30
+                    }
+                  },
+                  "add": 20
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Permintaan Jeda",
+      "narrative": "Kamu mencegat manajermu, Priya, di sela rapat. Suaramu bergetar saat mengusulkan satu bulan tanpa gaji. Ia mengetuk-ngetukkan pulpennya, terdiam, lalu berkata, 'Saya perlu memikirkan pengganti tugasnya.' Hening memanjang. Kamu meninggalkan ruangannya tanpa jawaban, hanya ditemani dengung lampu neon.",
+      "prompt": "Bagaimana kamu menghadapi masa penantian ini?",
+      "scene": {
+        "caption": "Ruang kerja Priya, menjelang sore. Ia mendengarkan dengan ekspresi sulit ditebak."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu membingkai cuti sebagai pemulihan energi, tetapi diamnya Priya menandakan ia sedang menimbang dampak ke tim dan keandalanmu.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Kirim email tindak lanjut berisi rencana serah terima yang terperinci.",
+          "tradeoff": "Menunjukkan inisiatif, tetapi berisiko terkesan memaksa.",
+          "deltas": {
+            "career_momentum": 5,
+            "support_network": 3,
+            "burnout_level": -2
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Priya Menghargai Kesiapanmu",
+              "text": "Ia membalas dalam sejam: 'Ini persis yang saya butuhkan. Ayo kita jalankan.' Kamu menghela napas lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 8,
+                "support_network": 5,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Priya Merasa Didesak",
+              "text": "Ia memanggilmu masuk: 'Saya bilang akan memikirkannya. Ini terasa seperti tekanan.' Kamu mencoba melunak, namun kesan buruk sudah terjadi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -10,
+                "support_network": -5,
+                "burnout_level": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Menunggu tenang dan tetap fokus bekerja.",
+          "tradeoff": "Menghindari gesekan, tetapi membiarkanmu diliputi kecemasan.",
+          "deltas": {
+            "burnout_level": 5,
+            "career_momentum": 2,
+            "support_network": -2
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Priya Menyetujui dengan Syaratnya Sendiri",
+              "text": "Tiga hari kemudian, ia menghampiri mejamu: 'Oke, satu bulan. Tapi saya butuh kamu mendokumentasikan semuanya.' Kamu mengangguk penuh syukur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 5,
+                "burnout_level": -3,
+                "support_network": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keheningan Berlarut-Larut",
+              "text": "Seminggu berlalu. Kamu tak sengaja mendengar Priya mengalihkan proyekmu ke orang lain. Saat ditanya, ia menghela napas: 'Saya rasa ini sulit dijalankan.'",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -8,
+                "burnout_level": 8,
+                "support_network": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta rekan tepercaya ikut berbicara membelamu.",
+          "tradeoff": "Memanfaatkan dukungan rekan, tetapi berisiko memicu gosip.",
+          "deltas": {
+            "support_network": 8,
+            "career_momentum": -3,
+            "burnout_level": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Rekanmu Bersuara",
+              "text": "Dalam rapat tim, ia menyinggung betapa banyak beban tambahan yang kamu pikul. Priya mengangguk, lalu menyetujui jeda kerjamu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "support_network": 10,
+                "career_momentum": 3,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Menjadi Bumerang",
+              "text": "Priya mendengar pembicaraan itu dan menyebutnya 'politik kantor.' Ia menolak izin cuti demi 'keharmonisan tim.' Kamu merasakan perihnya pengkhianatan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "support_network": -8,
+                "career_momentum": -10,
+                "burnout_level": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "career_momentum": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Ruang Napas",
+      "narrative": "Kamu memasuki minggu ketiga dari bulan tanpa gajimu. Pagi berjalan pelan, kopi terasa lebih nikmat. Namun pesan Slack dari Priya berbunyi: 'Tanya cepat soal peta jalan Q3.' Kamu merasakan tarikan pekerjaan, rasa bersalah karena sulit dihubungi, dan takut dilupakan.",
+      "prompt": "Bagaimana kamu menghabiskan minggu yang tersisa?",
+      "scene": {
+        "caption": "Meja dapurmu bermandi cahaya matahari. Laptop terbuka namun tak tersentuh."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Cuti memang diberikan, tetapi benar-benar memutus koneksi ternyata lebih sulit daripada perkiraan.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Diamkan pesan itu dan fokus beristirahat.",
+          "tradeoff": "Melindungi masa jedamu, tetapi berisiko dianggap kurang berkomitmen.",
+          "deltas": {
+            "burnout_level": -10,
+            "career_momentum": -5,
+            "support_network": -3
+          },
+          "zone": "night_apartment",
+          "action": "look_horizon",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kamu Benar-Benar Pulih",
+              "text": "Seminggu penuh kamu mendaki santai dan tidur cukup. Menjelang Jumat, kamu merasa kembali utuh. Pesan Priya bisa menunggu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -12,
+                "career_momentum": -3,
+                "support_network": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Rasa Bersalah Menggerogoti",
+              "text": "Pikiranmu tak lepas dari kantor. Masa jeda terasa terbuang, dan kamu kembali dengan kecemasan lebih besar daripada sebelumnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 5,
+                "career_momentum": -5,
+                "support_network": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Balas singkat sambil menegaskan batasan.",
+          "tradeoff": "Menunjukkan kepedulian, tetapi mengaburkan batas cuti.",
+          "deltas": {
+            "burnout_level": -5,
+            "career_momentum": 3,
+            "support_network": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "laptop",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Priya Menghormati Batasanmu",
+              "text": "Ia membalas: 'Siap, nikmati waktu istirahatmu.' Bebanmu terangkat, dan sisa minggu berlalu dengan damai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "burnout_level": -8,
+                "career_momentum": 5,
+                "support_network": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Batasan Jebol",
+              "text": "Satu balasan memanjang menjadi utas diskusi. Tak lama kamu sudah ikut rapat panggilan, dan jedamu lenyap. Kamu merasa dicurangi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "burnout_level": 8,
+                "career_momentum": 2,
+                "support_network": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Persingkat jeda dan kembali bekerja lebih awal.",
+          "tradeoff": "Menunjukkan dedikasi, tetapi mengorbankan pemulihan.",
+          "deltas": {
+            "burnout_level": 5,
+            "career_momentum": 8,
+            "support_network": 2
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dipuji Atas Komitmen",
+              "text": "Priya menyambutmu hangat, dan kamu langsung menyelami tugas. Namun kelelahan masih mengintai di balik permukaan, belum terobati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 10,
+                "burnout_level": 5,
+                "support_network": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Menyesali Pengorbanan",
+              "text": "Kamu kembali dalam keadaan letih, dan kualitas kerjamu menurun. Priya menyadarinya dan mulai meragukan kesiapanmu untuk promosi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -5,
+                "burnout_level": 10,
+                "support_network": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Penolakan",
+      "narrative": "Priya memanggilmu masuk. 'Saya tidak bisa menyetujui ini,' katanya sambil menggeser jadwal proyek ke seberang meja. 'Kami membutuhkanmu sekarang.' Hatimu mencelos. Promosi sudah dekat, tetapi kelelahan menghimpitmu. Kamu harus memilih: melawan, mengalah, atau mencari jalan lain.",
+      "prompt": "Apa langkahmu selanjutnya?",
+      "scene": {
+        "caption": "Ruang kerja Priya, lampu neon berdengung. Sebuah kontrak tergeletak di antara kalian."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Cuti ditolak, dan kini kamu harus menghadapi dampaknya tanpa kehilangan pijakan.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ajukan ulang dengan rencana yang direvisi.",
+          "tradeoff": "Menunjukkan keteguhan, tetapi berisiko menjauhkan Priya.",
+          "deltas": {
+            "career_momentum": -5,
+            "support_network": -3,
+            "burnout_level": 3
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Priya Melunak",
+              "text": "Ia menghela napas: 'Baiklah, dua minggu. Itu batasnya.' Memang bukan yang kamu minta, tetapi masih memberi ruang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 5,
+                "support_network": 2,
+                "burnout_level": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Priya Tetap Keras",
+              "text": "Ia menggeleng: 'Tidak. Kami butuh kamu dalam kapasitas penuh.' Kamu melangkah keluar dengan rasa kalah dan terjebak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -10,
+                "burnout_level": 10,
+                "support_network": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Patuhi keputusan dan terus paksakan diri.",
+          "tradeoff": "Menjaga kedamaian kantor, tetapi mengabaikan kebutuhan tubuhmu.",
+          "deltas": {
+            "burnout_level": 12,
+            "career_momentum": 5,
+            "support_network": 2
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Bertahan Lewat Kerja Keras",
+              "text": "Kamu menenggelamkan diri dalam pekerjaan dan menuntaskan semua tenggat. Promosi menjadi milikmu, tetapi tenagamu nyaris habis.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 10,
+                "burnout_level": 12,
+                "support_network": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tumbang",
+              "text": "Kelelahan akhirnya menyusulmu. Satu tenggat penting terlewat, dan Priya mempertanyakan keandalanmu. Promosi melayang pergi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -12,
+                "burnout_level": 12,
+                "support_network": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Cari posisi lain secara internal.",
+          "tradeoff": "Memberi awal baru, tetapi berisiko melepas jalur promosimu.",
+          "deltas": {
+            "career_momentum": -8,
+            "support_network": 5,
+            "burnout_level": -5
+          },
+          "zone": "campus_quad",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "diploma",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Tim Baru Menyambutmu",
+              "text": "Kamu menemukan peran dengan jam kerja lebih manusiawi. Langkahnya menyamping, tetapi kelegaan langsung terasa.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": -5,
+                "support_network": 8,
+                "burnout_level": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tak Ada Lowongan Cocok",
+              "text": "Kamu bertanya ke sana kemari, namun tak ada posisi yang sesuai. Kamu terjebak di peran lama, kini dicap ingin keluar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -12,
+                "support_network": -5,
+                "burnout_level": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Saatnya Menimbang",
+      "narrative": "Enam bulan berlalu sejak drama permintaan cuti. Kamu kembali di mejamu, tetapi ada sesuatu yang terasa berbeda. Promosi masih terbuka, namun api semangat di dalam dirimu meredup. Kamu bertanya-tanya apakah keputusanmu sudah tepat, atau sekadar menjalani rutinitas tanpa jiwa.",
+      "prompt": "Bagaimana kamu melangkah maju?",
+      "scene": {
+        "caption": "Meja kerjamu, larut sore. Kantor kosong. Kamu menatap daftar kriteria promosi."
+      },
+      "zone": "night_apartment",
+      "action": "look_horizon",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Jeda itu memberimu ruang, tetapi akar persoalannya belum terselesaikan.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berkomitmen ulang pada jalur promosi.",
+          "tradeoff": "Menyingkirkan kelelahan demi ambisi.",
+          "deltas": {
+            "career_momentum": 10,
+            "burnout_level": 8,
+            "support_network": 2
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kamu Meraih Promosi",
+              "text": "Kerja kerasmu terbayar. Jabatan itu hadir bersama kenaikan gaji, tetapi jam kerjamu lebih panjang daripada sebelumnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 12,
+                "burnout_level": 10,
+                "support_network": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "career_momentum": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kembali Kelelahan Total",
+              "text": "Tekanan tambahan meruntuhkanmu. Kamu mengambil cuti medis, dan promosi ditunda tanpa batas waktu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -12,
+                "burnout_level": 12,
+                "support_network": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Negosiasikan pengurangan porsi peran.",
+          "tradeoff": "Mengutamakan kesejahteraan di atas kenaikan jabatan.",
+          "deltas": {
+            "career_momentum": -8,
+            "burnout_level": -10,
+            "support_network": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Priya Menyetujui Pengaturan Paruh Waktu",
+              "text": "Kamu memangkas jam kerja menjadi 30 jam seminggu. Gaji berkurang, tetapi tidurmu jauh lebih nyenyak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": -5,
+                "burnout_level": -12,
+                "support_network": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Priya Menolak",
+              "text": "Ia menegaskan peran itu menuntut komitmen penuh waktu. Kamu terjepit di antara keletihan dan ambisi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -10,
+                "burnout_level": 5,
+                "support_network": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "support_network": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mulai melamar kerja di luar.",
+          "tradeoff": "Mencari awal baru, tetapi mempertaruhkan stabilitas.",
+          "deltas": {
+            "career_momentum": -5,
+            "support_network": -2,
+            "burnout_level": -5
+          },
+          "zone": "cafe_table",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Menemukan Kecocokan Lebih Baik",
+              "text": "Kompetitor menawarimu posisi dengan keseimbangan kerja yang lebih sehat. Kamu menerimanya, diliputi rasa takut sekaligus lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 0,
+                "burnout_level": -10,
+                "support_network": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pencarian Jalan di Tempat",
+              "text": "Berbulan-bulan berlalu tanpa satu pun tawaran. Kamu bertahan di tempat lama dengan rasa frustrasi yang menumpuk.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -10,
+                "burnout_level": 8,
+                "support_network": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Bulan 12",
+      "title": "Perhitungan Akhir",
+      "narrative": "Setahun telah lewat sejak pertama kali kamu meminta satu bulan tanpa gaji. Kamu berdiri di persimpangan: promosi sudah dekat, tetapi semangatmu terkikis. Kamu menoleh ke pilihan-pilihan yang membawamu ke sini, bertanya-tanya apakah yang didapat sepadan dengan yang hilang.",
+      "prompt": "Apa yang kamu pilih?",
+      "scene": {
+        "caption": "Atap gedung saat senja. Lampu kota mulai berpendar. Kamu memegang surat pengunduran diri yang belum ditandatangani."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Setahun terakhir memaksamu berhadapan dengan apa yang benar-benar kamu hargai: rasa aman, kesehatan, atau ambisi.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima promosi dan tetap bertahan.",
+          "tradeoff": "Merangkul ambisi, tetapi berisiko mengalami kelelahan jangka panjang.",
+          "deltas": {
+            "career_momentum": 12,
+            "burnout_level": 10,
+            "support_network": 5,
+            "financial_runway": 10
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kamu Berkembang di Peran Baru",
+              "text": "Promosi menyalakan energimu lagi. Kamu menemukan cara mendelegasikan tugas dan menjaga waktumu, dan kelelahan berangsur memudar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 12,
+                "burnout_level": -5,
+                "support_network": 8,
+                "financial_runway": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tekanan Kian Menumpuk",
+              "text": "Peran itu menuntut lebih banyak daripada daya tahanmu. Kamu mulai takut menghadapi hari Senin, dan kesehatanmu merosot.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": 10,
+                "burnout_level": 12,
+                "support_network": -5,
+                "financial_runway": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "burnout_level": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tinggalkan kantor dan ambil jeda lebih panjang.",
+          "tradeoff": "Mengutamakan kesehatan, tetapi mengorbankan rasa aman.",
+          "deltas": {
+            "career_momentum": -12,
+            "burnout_level": -12,
+            "support_network": -5,
+            "financial_runway": -12
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kamu Menemukan Kedamaian",
+              "text": "Kamu bepergian tiga bulan untuk menemukan kembali dirimu. Saat pulang, kamu siap membuka babak baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": -10,
+                "burnout_level": -12,
+                "support_network": 5,
+                "financial_runway": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tekanan Finansial Menghantam",
+              "text": "Masa jeda menguras tabunganmu. Kamu mempersingkat istirahat dan terburu-buru mencari kerja dengan kecemasan lebih besar daripada sebelumnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -12,
+                "burnout_level": -5,
+                "support_network": -10,
+                "financial_runway": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan pengaturan kerja fleksibel.",
+          "tradeoff": "Menyeimbangkan kerja dan istirahat, tetapi menuntut kompromi.",
+          "deltas": {
+            "career_momentum": 5,
+            "burnout_level": -10,
+            "support_network": 8,
+            "financial_runway": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kamu Merancang Peran Berkelanjutan",
+              "text": "Kamu mengusulkan kerja empat hari seminggu dengan batasan jelas. Priya sepakat, dan akhirnya kamu merasa memegang kendali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "career_momentum": 8,
+                "burnout_level": -12,
+                "support_network": 10,
+                "financial_runway": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "support_network": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kompromi Runtuh",
+              "text": "Pengaturan fleksibel disetujui namun kemudian diabaikan. Kamu kembali ke jam kerja panjang dengan perasaan dikhianati.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "career_momentum": -5,
+                "burnout_level": 5,
+                "support_network": -8,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "time_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "rested_and_renewed",
+      "title": "Pulih dan Segar Kembali",
+      "summary": "Kamu mengambil cuti panjang dan memanfaatkannya untuk pulih sepenuhnya. Kamu kembali ke pasar kerja dengan kejernihan serta energi baru, lalu menemukan peran yang selaras dengan prioritas barumu.",
+      "if": {
+        "min": {
+          "financial_runway": 70,
+          "burnout_level": 60
+        }
+      },
+      "uncertain": [
+        "Pasar kerja mungkin lebih ketat dari perkiraan saat kamu kembali.",
+        "Kamu mungkin merindukan struktur dan interaksi sosial dari rutinitas kantor."
+      ],
+      "conclusion": {
+        "headline": "Jeda yang diambil dengan tepat",
+        "fitWhen": "You have strong savings and your burnout is severe.",
+        "watchOut": "Do not let the break extend indefinitely without a plan.",
+        "takeaways": [
+          "Use the time to reconnect with hobbies and people you neglected.",
+          "Set a clear date to start job hunting and stick to it.",
+          "Reflect on what caused the burnout and how to avoid it in the next role."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "promotion_then_crash",
+      "title": "Naik Jabatan Lalu Tumbang",
+      "summary": "Kamu memaksa diri menembus promosi, tetapi kesehatanmu merosot. Kamu akhirnya cuti namun menghabiskan sebagian besar waktunya untuk memulihkan kelelahan, bukan menikmatinya.",
+      "if": {
+        "max": {
+          "burnout_level": 40
+        }
+      },
+      "uncertain": [
+        "Waktu pemulihanmu bisa lebih panjang daripada jatah cuti yang diberikan.",
+        "Promosi bisa membawa ekspektasi tinggi yang berat dipenuhi saat kembali."
+      ],
+      "conclusion": {
+        "headline": "Harga dari memaksa terlalu keras",
+        "fitWhen": "You value the promotion highly and have a high tolerance for stress.",
+        "watchOut": "Do not ignore warning signs from your body.",
+        "takeaways": [
+          "Negotiate a later start date for the new role to allow recovery.",
+          "Seek support from a therapist or coach during the transition.",
+          "Consider whether the promotion is worth the personal cost."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "short_break_limited_relief",
+      "title": "Jeda Singkat, Lega Terbatas",
+      "summary": "Kamu mengambil jeda satu bulan tanpa gaji, tetapi itu belum cukup mengatasi kelelahan mendalam. Kamu kembali bekerja dalam keadaan masih letih, meski berhasil mempertahankan pekerjaan dan jalur promosimu.",
+      "if": {
+        "max": {
+          "financial_runway": 30
+        }
+      },
+      "uncertain": [
+        "Manajermu mungkin mengira kamu sudah pulih total seusai jeda.",
+        "Akar penyebab kelelahanmu belum benar-benar terselesaikan."
+      ],
+      "conclusion": {
+        "headline": "Sekadar jeda, bukan penyembuhan",
+        "fitWhen": "You cannot afford a longer break and want to keep your job.",
+        "watchOut": "One month may not be enough; plan for ongoing self-care.",
+        "takeaways": [
+          "Use the month to establish habits that protect your energy.",
+          "Talk to your manager about workload adjustments upon return.",
+          "Consider a longer break in the future if burnout persists."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "negotiation_success",
+      "title": "Negosiasi Berhasil",
+      "summary": "Kamu berhasil menegosiasikan jeda satu bulan dan memanfaatkannya secara bijak. Kamu kembali bekerja dengan batasan lebih sehat serta pemahaman lebih jernih tentang apa yang kamu butuhkan agar tetap bugar.",
+      "if": {
+        "min": {
+          "support_network": 60
+        }
+      },
+      "uncertain": [
+        "Rekan kerjamu mungkin harus menutup tugasmu dan menyimpan kekesalan.",
+        "Promosi masih mungkin tertunda atau diberikan kepada orang lain."
+      ],
+      "conclusion": {
+        "headline": "Langkah yang seimbang",
+        "fitWhen": "You have a supportive manager and a strong network at work.",
+        "watchOut": "Ensure the break is truly restful, not just a change of tasks.",
+        "takeaways": [
+          "Communicate clearly about your needs and boundaries.",
+          "Use the time to reconnect with what matters outside work.",
+          "Return with a plan to prevent burnout from recurring."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "unexpected_turn",
+      "title": "Belokan Tak Terduga",
+      "summary": "Situasimu tidak mengikuti jalur mana pun yang diperkirakan. Mungkin kamu menemukan peluang baru selama jeda, atau perusahaan menawarkan pengaturan berbeda. Kamu beradaptasi dan menemukan jalan maju yang sebelumnya tak terpikirkan.",
+      "if": {},
+      "uncertain": [
+        "Hasil akhirnya bergantung pada faktor di luar kendalimu.",
+        "Kamu mungkin perlu menyesuaikan langkah lagi seiring berubahnya keadaan."
+      ],
+      "conclusion": {
+        "headline": "Fleksibilitas yang menang",
+        "fitWhen": "You are open to possibilities and willing to adapt.",
+        "watchOut": "Do not drift without a plan; keep checking in with yourself.",
+        "takeaways": [
+          "Stay open to unexpected opportunities.",
+          "Regularly reassess your priorities and adjust your path.",
+          "Lean on your support network for advice and perspective."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Setelah beberapa kali mengambil jeda karier pun tetap bisa mendapat gaji lebih tinggi, kuncinya ada pada cara menjelaskan masa kosong saat wawancara.",
+      "detail": "Penulis membagikan pengalamannya mengambil jeda karier sebanyak tiga kali, masing-masing beristirahat hampir setengah tahun, namun gajinya justru lebih tinggi tiap kali kembali bekerja. Ia mencatat bahwa saat wawancara alasan jeda pasti ditanyakan, terutama di perusahaan konvensional di mana pertanyaan HR bisa terasa menusuk. Ia menyarankan menjawab dengan jujur namun strategis, menekankan bahwa jeda diambil agar bisa melangkah lebih baik, serta menonjolkan kompetensi dan kecocokan peran.",
+      "context": "多次Gap后求职经验",
+      "limitations": "仅个人经验，不具普适性",
+      "source_title": "Jeda Karier Dua Tahun, Bagaimana Menjelaskannya ke HR Saat Melamar Kerja?",
+      "excerpt": "2025年的9月份辞去了上份工作之后，这已经是我第三次gap了，前两次gap每次休息都接近半年，每次重新找工作也会被问到为什么有这么长的空窗期，而且我找的工作还一个比一个高薪了，分享下我的面试经验 第一次gap接近半年的时间，这半年，说实话，那半年我大部分时间就是在家休息的，可以总结为啥都没干，单纯休息。我后来面试的那家公司，又是比较传统的公司，从HR的询问的语气来说，其实我是有点不舒服的，她当时",
+      "source_url": "https://www.zhihu.com/question/1901031913558368729/answer/1972343403711792183",
+      "author_name": "呆呆",
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Harga dari jeda karier sering dibesar-besarkan oleh kasus ekstrem di internet, padahal kenyataannya banyak orang tetap bisa bekerja lagi.",
+      "detail": "Artikel ini menegaskan bahwa kisah di internet tentang mahalnya ongkos jeda karier umumnya berasal dari kasus ekstrem yang tidak mewakili kebanyakan orang. Di antara kenalan penulis, banyak yang mengambil jeda setengah hingga tiga tahun dan tetap berhasil mendapat pekerjaan. Mereka yang tidak betah bertahan lama di satu kantor pun dapat menemukan posisi yang tidak menuntut rekam jejak panjang. Penulis juga menambahkan bahwa menabung lebih banyak selagi muda membantu menjaga martabat di usia tua, sedangkan pernikahan bukan solusi atas rasa kesepian.",
+      "context": "反驳Gap year代价大的普遍观点",
+      "limitations": "基于个人观察，缺乏系统数据",
+      "source_title": "Mengapa Ongkos Jeda Karier Kita Terasa Begitu Mahal?",
+      "excerpt": "然而，这些让人害怕的信息，很多时候只是我们从网上刷视频、看文章了解到的极端案例而已，不具有普适性。我认识的人里面，好多人gap了半年到三年的都有，一样找到了工作。工作做不长久的人，自然可以找到那种不要求稳定性，只要求熟练和手脚快的岗位。养老院护工打人的概率是很小的，年轻时多赚点钱，去那种好口碑的养老院，被粗暴对待的概率就会更加低。有些人结了婚也一样会感到孤独，结婚不会解决孤独的问题，更重要的是修炼",
+      "source_url": "https://www.zhihu.com/question/1959749307793146554/answer/2098368667754968421",
+      "author_name": "4am酷能跑者",
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Kembali ke dunia kerja setelah jeda panjang memang menantang; pola pikir dan ekspektasi perlu ditata ulang terlebih dulu alih-alih langsung mengirim lamaran membabi buta.",
+      "detail": "Penulis mengamati banyak orang dengan jeda karier panjang mengalami tingkat balasan CV rendah, peluang wawancara sedikit, dan kerap dicecar soal masa kosong. Banyak yang tersangkut bukan karena kemampuannya menurun, melainkan karena pola pikir dan ekspektasi belum disesuaikan. Langkah pertama untuk kembali ke jalur kerja adalah menerima bahwa titik awal di pasar rekrutmen sudah berubah, lalu mempersiapkan diri secara terarah.",
+      "context": "长期Gap后重返职场的挑战",
+      "limitations": "基于作者接触的案例，非全面调查",
+      "source_title": "Setelah Terlalu Lama Mengambil Jeda, Bagaimana Orang Biasa Kembali ke Jalur Karier?",
+      "excerpt": "这几年，我接触过不少有过长期Gap经历的人，有的是创业失败后回归职场，有的是因为家庭原因离开岗位，也有人是长期迷茫，没有及时回到正轨。等真正开始找工作时，才发现现实远比想象残酷：简历回复率极低，面试机会很少，即使有面试，也会被反复追问空窗期的原因。 很多人卡住，并不是能力突然变差，而是没有调整好心态和预期。Gap之后想重新开始，第一步不是急着投简历，而是先接受一个事实：你在招聘市场上的起点，已经和",
+      "source_url": "https://zhuanlan.zhihu.com/p/2009574986512369305",
+      "author_name": "认知的钩子",
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Berhasil diterima bekerja kembali setelah enam bulan jeda karier, membagikan pengalaman mencari kerja sebagai rujukan.",
+      "detail": "Penulis adalah perempuan kelahiran 1996, lajang dan belum memiliki anak, yang bekerja sebagai manajer produk digital B2B di sebuah perusahaan otomotif. Pada November 2025 ia keluar dari perusahaan besar tanpa cadangan tawaran kerja, beristirahat enam bulan, lalu pada pertengahan Juni 2026 bergabung dengan perusahaan energi surya. Ia merangkum pengalaman mencari kerjanya, mulai dari persiapan wawancara, cara menjelaskan jeda karier, hingga menata mental agar menjadi rujukan bagi para pencari kerja.",
+      "context": "Gap半年后求职成功经验",
+      "limitations": "个人经历，行业和岗位特定",
+      "source_title": "Enam Bulan Jeda Karier, Bagaimana Aku Berhasil Mendapat Pekerjaan Lagi?",
+      "excerpt": "不知不觉，距离gap半年后重新入职已经一个月时间了，一直想着总结一下gap半年之后的求职经验，但由于本人实在是懒，一直没有动手。 最近终于下定决心，好好的总结一下自己gap半年后的找工作经验，以备后面的不时之需，顺便也为此时此刻正在找工作的人提供一点参考。 先介绍下自己的基本情况：女，96年未婚未育，某车企B端数字化产品经理岗，25年11月从某大厂裸辞，gap半年后，26年6月中旬重新入职一家光伏",
+      "source_url": "https://zhuanlan.zhihu.com/p/2048059356692865756",
+      "author_name": "子非鱼",
+      "tags": [
+        "life",
+        "gap_reset"
+      ]
+    }
+  ],
+  "stress": []
+}

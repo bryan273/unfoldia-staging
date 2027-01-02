@@ -1,0 +1,4559 @@
+{
+  "id": "sam_board_coup",
+  "cat": "startup",
+  "order": 2,
+  "featured": true,
+  "category": "Kewirausahaan",
+  "minutes": 7,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v10_spotlight": true,
+  "duo": true,
+  "title": "Kamu Punya 48 Jam Sebelum Dewan Mendepakmu",
+  "question": "Kamu Punya 48 Jam Sebelum Dewan Mendepakmu",
+  "blurb": "Dewan keselamatan menjadwalkan pemungutan suara pencopotan mendadak pada hari Senin sementara penawaran tender $90 miliar belum ditandatangani di mejamu.",
+  "anim": [
+    "boardroom",
+    {
+      "time": "overcast",
+      "obj": "gavel_subpoena"
+    }
+  ],
+  "queries": [
+    "创业公司 创始人 董事会 罢免 控制权 商业化 安全"
+  ],
+  "indicators": [
+    {
+      "id": "board_control",
+      "icon": "briefcase",
+      "start": 50,
+      "label": "Kendali Dewan",
+      "hint": "Seberapa kuat peganganmu atas suara dan proses di dewan nirlaba."
+    },
+    {
+      "id": "employee_loyalty",
+      "icon": "users",
+      "start": 50,
+      "label": "Loyalitas Karyawan",
+      "hint": "Apakah 700 orang akan mogok kerja demimu atau diam-diam memperbarui CV mereka."
+    },
+    {
+      "id": "investor_confidence",
+      "icon": "trending",
+      "start": 50,
+      "label": "Kepercayaan Investor",
+      "hint": "Kesediaan mitra cloud raksasa dan pendukung penawaran tender untuk bertaruh padamu."
+    },
+    {
+      "id": "safety_trust",
+      "icon": "heart",
+      "start": 50,
+      "label": "Kepercayaan Keselamatan",
+      "hint": "Keyakinan Dr. Suts dan komunitas keselamatan bahwa kata-katamu bisa dipegang."
+    },
+    {
+      "id": "public_standing",
+      "icon": "star",
+      "start": 50,
+      "label": "Reputasi Publik",
+      "hint": "Narasi media dan cara pasar talenta memandang dirimu."
+    }
+  ],
+  "profile": [
+    {
+      "id": "leverage",
+      "label": "Apa kartu truf terkuatmu saat ini?",
+      "type": "select",
+      "why": "Menentukan jalur mana yang benar-benar bertaring versus sekadar angan-angan.",
+      "options": [
+        [
+          "employees",
+          "Ancaman mogok kerja massal karyawan"
+        ],
+        [
+          "investors",
+          "Dukungan mitra cloud raksasa dan penawaran tender"
+        ],
+        [
+          "cofounder",
+          "Kepercayaan pribadi Dr. Suts"
+        ]
+      ],
+      "pillar": "have"
+    },
+    {
+      "id": "risk_tolerance",
+      "label": "Seberapa besar ketakutanmu akan perpecahan permanen dengan Dr. Suts?",
+      "type": "select",
+      "why": "Menentukan apakah gencatan senjata adalah opsi nyata atau sekadar taktik mengulur waktu.",
+      "options": [
+        [
+          "unacceptable",
+          "Tidak bisa diterima, misi ini membutuhkannya"
+        ],
+        [
+          "tolerable",
+          "Bisa ditoleransi jika misinya bertahan"
+        ],
+        [
+          "acceptable",
+          "Bisa diterima, suara keselamatan bisa dibangun ulang"
+        ]
+      ],
+      "pillar": "trade"
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Komersialisasi Kecepatan Penuh",
+      "summary": "Galang investor dan karyawan, paksa dewan masuk ke duel terbuka, dan tantang mereka memecat orang yang menjadi tumpuan penawaran tender.",
+      "prologue": "Pukul 9 pagi kamu sudah menelepon mitra cloud terbesarmu. Menjelang siang, draf surat dari 600 karyawan mulai beredar. Kamu mengatakan kepada dewan bahwa kamu tidak akan memperlambat peluncuran, dan kamu sungguh-sungguh.",
+      "best": [
+        "Daya tekan jangka pendek maksimal terhadap dewan",
+        "Memberi sinyal keyakinan kuat bagi investor dan penawaran tender"
+      ],
+      "costs": [
+        "Kemungkinan besar retak permanen dengan Dr. Suts",
+        "Kredibilitas keselamatan terpukul di mata publik"
+      ],
+      "assumptions": [
+        "Karyawan benar-benar akan melakukan aksi mogok",
+        "Mitra cloud raksasa akan membelamu daripada dewan"
+      ],
+      "zone": "boardroom",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "start_event": "a1",
+      "anim": [
+        "boardroom",
+        {
+          "time": "day",
+          "obj": "stage_mic"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Gencatan Senjata Keselamatan",
+      "summary": "Duduk bersama Dr. Suts sebelum dewan bersidang dan tukar peluncuran yang lebih lambat dengan pengawasan keselamatan yang mengikat, bertaruh bahwa persatuan tim pendiri lebih penting daripada kecepatan.",
+      "prologue": "Kamu menyetir ke rumahnya pukul 11 malam. Tanpa pengacara, tanpa anggota dewan. Hanya dua pendiri dan satu papan tulis. Dia mendengarkan. Dia tidak tersenyum.",
+      "best": [
+        "Menjaga tim pendiri tetap utuh",
+        "Membangun ulang kredibilitas keselamatan di mata regulator"
+      ],
+      "costs": [
+        "Lab pesaing bisa meluncur lebih dulu",
+        "Investor mulai tampak tidak sabar"
+      ],
+      "assumptions": [
+        "Dr. Suts masih memercayai kata-katamu",
+        "Dewan akan menghormati gencatan senjata yang tidak mereka tengahi"
+      ],
+      "zone": "office_tower",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "laptop",
+      "start_event": "b1",
+      "anim": [
+        "office",
+        {
+          "time": "dusk",
+          "obj": "term_sheet"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Pisah Bersih",
+      "summary": "Mengundurkan diri sebelum pemungutan suara dan bangun perusahaan AI komersial independen bersama mitra cloud terbesarmu, meninggalkan dewan nirlaba di belakang.",
+      "prologue": "Kamu menulis surat pengunduran diri pukul 3 pagi, lalu menghapusnya. Pukul 4 pagi kamu menulisnya lagi. CEO mitra cloud mengangkat telepon pada dering kedua dan mengucapkan satu kata: akhirnya.",
+      "best": [
+        "Bebas dari belenggu tata kelola nirlaba",
+        "Kebebasan komersial penuh bersama mitra bermodal besar"
+      ],
+      "costs": [
+        "Kehilangan merek dan tim FrontierAI",
+        "Gugatan pembajakan talenta sangat mungkin terjadi"
+      ],
+      "assumptions": [
+        "Mitra cloud akan mendanai perusahaan baru",
+        "Para peneliti kunci akan mengikutimu"
+      ],
+      "zone": "senate",
+      "mood": "overcast",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "start_event": "c1",
+      "anim": [
+        "senate",
+        {
+          "time": "overcast",
+          "obj": "shield_boundary"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "title": "Surat Tengah Hari",
+      "narrative": "Samual Altman berdiri di jendela kaca kantor gedung tinggi saat 600 tanda tangan karyawan membanjiri kotak masuknya. Dr. Ilia Suts mencegatnya di dekat lift, memperingatkan bahwa dewan keselamatan akan menggelar pemungutan suara malam ini. Ketua dewan Helen Marsh meminta pembicaraan empat mata sebelum pasar dibuka.",
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "props": [
+        "contract"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bocorkan surat karyawan ke pers dan tantang dewan",
+          "artObj": "secret_chat",
+          "evidence": "e1",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "public_standing": 12,
+                "employee_loyalty": 10,
+                "board_control": -8
+              },
+              "next": "a2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Kebocoran pers memicu solidaritas instan staf",
+              "text": "Dalam dua jam setelah bocoranmu, wartawan berkumpul di depan kantor pusat dan 600 insinyur menyatakan dukungan terbuka kepadamu, memojokkan dewan ke posisi bertahan."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "public_standing": -6,
+                "employee_loyalty": 4,
+                "investor_confidence": -5
+              },
+              "next": "a2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Bocoran publik mengeraskan sikap ketua dewan menjadi siap perang",
+              "text": "Membawa isu ke media membakar semangat karyawan, namun Helen Marsh mengunci pintu ruang rapat dan memajukan jadwal mosi pencopotan sebelum pasar buka."
+            }
+          ],
+          "tradeoff": "Menggerakkan tekanan publik dan karyawan dengan cepat, membuat konflik dengan dewan tak bisa ditarik kembali.",
+          "deltas": {},
+          "next": "a2a",
+          "flags": [
+            "leaked_letter"
+          ],
+          "delayedEffects": [
+            {
+              "afterSteps": 2,
+              "deltas": {
+                "safety_trust": -6,
+                "public_standing": -4
+              },
+              "title": "Bumerang Kepercayaan dari Kebocoran Pers",
+              "text": "Membocorkan surat internal membuat para direktur netral bersikap lebih keras dua langkah memasuki akhir pekan."
+            }
+          ],
+          "threatens": [
+            "integrity_ethics",
+            "relationship_trust"
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Telepon mitra cloud dan kunci penawaran tender terlebih dahulu",
+          "artObj": "term_sheet",
+          "evidence": "e2",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "investor_confidence": 12,
+                "board_control": -6,
+                "safety_trust": -5
+              },
+              "next": "a2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Bos hyperscaler mendukung daya tawar tender $90 miliar",
+              "text": "Panggilan awalmu mengunci dukungan mitra cloud. Dengan miliaran dolar komputasi dan dana tender di belakangmu, para direktur mendadak ragu."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "investor_confidence": -8,
+                "public_standing": -4
+              },
+              "next": "a2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Langkah mendahulukan cloud memicu alarm Dr. Suts soal keselamatan",
+              "text": "Menelepon investor sebelum berbicara dengan Ilia membenarkan ketakutan terburuknya: laju komersial sudah menyalip tata kelola, mendorongnya menggalang kubu garis keras keselamatan."
+            }
+          ],
+          "tradeoff": "Mengamankan daya tekan modal hyperscaler lebih dulu, berisiko membuat Dr. Suts langsung menyerukan pemungutan suara.",
+          "deltas": {},
+          "next": "a2b",
+          "flags": [
+            "discovered_board_vote"
+          ],
+          "threatens": [
+            "autonomy"
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Janjikan Dr. Suts tinjauan keselamatan nyata untuk membeli waktu satu hari",
+          "artObj": "shield_boundary",
+          "evidence": "e3",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "safety_trust": 10,
+                "employee_loyalty": 5,
+                "investor_confidence": -6
+              },
+              "next": "a2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Janji tinjauan keselamatan membeli gencatan 24 jam",
+              "text": "Menjanjikan audit keselamatan prapeluncuran yang sungguh-sungguh kepada Ilia menghasilkan jeda rapuh selama 24 jam, menyingkirkan pemungutan suara dari agenda malam ini."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "safety_trust": -9,
+                "board_control": 5
+              },
+              "next": "a2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Janji 24 jam memicu keraguan atas ketulusanmu",
+              "text": "Membeli satu hari dengan janji tinjauan menenangkan lorong kantor sejenak, namun Helen Marsh memperingatkan para direktur bahwa kamu hanya mengulur waktu sampai tender ditutup."
+            }
+          ],
+          "tradeoff": "Membeli ruang bernapas 24 jam, namun menaikkan ekspektasi yang mungkin sulit kamu penuhi.",
+          "deltas": {},
+          "next": "a2a"
+        },
+        {
+          "id": "c4",
+          "if": {
+            "any": [
+              {
+                "flag": "investor_lever_active"
+              },
+              {
+                "flag": "p_network_strong"
+              }
+            ]
+          },
+          "label": "Panggil mediator darurat yang didukung mitra cloud dan investor tender utama.",
+          "tradeoff": "Memaksa kompromi dewan terstruktur dengan cepat, sembari menyetujui reformasi kursi independen.",
+          "lockReason": "Requires strong investor backing or executive ally network.",
+          "deltas": {
+            "investor_confidence": 8,
+            "board_control": 6
+          },
+          "artObj": "term_sheet",
+          "zone": "boardroom",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "title": "Mediator membekukan pemungutan suara pencopotan hari Senin",
+              "text": "Dengan hadirnya pendukung tender di ruangan, Helen Marsh menunda pemungutan suara hari Senin demi penataan ulang tata kelola 48 jam.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "investor_confidence": 8,
+                "safety_trust": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_network_strong"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o4_2",
+              "title": "Dewan menuntut pagar pengaman CEO yang lebih ketat",
+              "text": "Pemungutan suara tertahan, namun dewan bersikeras menambah dua kursi keselamatan independen agar tetap sejalan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "board_control": 4,
+                "safety_trust": 6,
+                "public_standing": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_runway_tight"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "chapter": "Fase 1",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "boardroom",
+        {
+          "time": "day",
+          "obj": "stage_mic"
+        }
+      ],
+      "scene": {
+        "caption": "Surat Tengah Hari"
+      },
+      "why": {
+        "text": "Menggalang surat terbuka karyawan menekan dewan dengan cepat, tetapi sering mengeras menjadi kebuntuan publik jika tidak diimbangi jalur tata kelola.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "mechanic": [
+        "negotiation",
+        "time_pressure"
+      ],
+      "deadline": "48 jam",
+      "variants": [
+        {
+          "id": "v_emp",
+          "if": {
+            "profile": {
+              "leverage": "employees"
+            }
+          },
+          "title": "Enam Ratus Suara Siap Bergerak",
+          "narrative": "Dengan para insinyur yang sudah menyusun ikrar mogok kerja, kartu truf terkuatmu berada tepat di balik pintu kaca kantormu. Dr. Suts memantau angka tanda tangan yang terus naik sementara ketua dewan Helen Marsh meminta telepon mendadak."
+        },
+        {
+          "id": "v_inv",
+          "if": {
+            "profile": {
+              "leverage": "investors"
+            }
+          },
+          "title": "Jangkar $90 Miliar",
+          "narrative": "Para pendukung penawaran tender sudah memberi sinyal akan menarik modal jika dewan memecatmu. Itu memberimu posisi tawar raksasa di meja perundingan, meski Dr. Suts memperingatkan kepercayaan keselamatan sedang retak."
+        }
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "title": "Ikrar Mogok Kerja",
+      "narrative": "Di kafe sudut jalan, 700 karyawan menandatangani ikrar mogok kerja jika dewan memecat Samual. Helen Marsh menyebutnya taktik penyanderaan. Dr. Ilia Suts mengatakan kepada Samual bahwa tim keselamatan akan mengundurkan diri alih-alih menyetujui jadwal peluncuran. Para investor menunggu di telepon pengeras suara.",
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_split",
+      "props": [
+        "laptop"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Perkuat gaung ikrar mogok kerja di setiap kanal",
+          "artObj": "stage_mic",
+          "evidence": "e1",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "employee_loyalty": 12,
+                "public_standing": 8,
+                "board_control": -10
+              },
+              "next": "a3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "700 ikrar mogok kerja menyudutkan dewan ke pojok",
+              "text": "Memperkuat gaung ikrar staf mengubah dukungan internal menjadi pesan yang tak terbantahkan: pecat Samual dan FrontierAI kehilangan para pembangunnya dalam semalam."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "safety_trust": -6
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Ancaman mogok terbuka memperdalam ketidakpercayaan kubu nirlaba",
+              "text": "Menyiarkan ikrar 700 tanda tangan mengobarkan semangat talenta, namun meyakinkan kaum puritan keselamatan bahwa populisme telah menggantikan pengawasan misi."
+            }
+          ],
+          "tradeoff": "Mengubah loyalitas staf menjadi senjata publik, mengeraskan perlawanan dewan.",
+          "deltas": {},
+          "next": "a3a"
+        },
+        {
+          "id": "c2",
+          "label": "Tukar penundaan peluncuran agar Dr. Suts tetap diam",
+          "artObj": "handshake_split",
+          "evidence": "e3",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "safety_trust": 9,
+                "investor_confidence": -7,
+                "employee_loyalty": 4
+              },
+              "next": "a3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Jeda peluncuran membuat Dr. Suts bungkam di rapat",
+              "text": "Menukar penundaan peluncuran singkat dengan kesunyian Ilia menyingkirkan saksi teknis paling kredibel milik dewan tepat sebelum duel puncak."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "safety_trust": -8,
+                "board_control": 6
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Penundaan rilis unggulan mengguncang pendukung yang cemas",
+              "text": "Memperlambat rilis menenangkan Ilia sejenak, namun eksekutif hyperscaler di telepon pengeras suara bertanya mengapa jadwal produk tiba-tiba tersandera politik internal."
+            }
+          ],
+          "tradeoff": "Mencegah Dr. Suts bersaksi melawanmu, namun memperlambat rilis produk unggulan.",
+          "deltas": {},
+          "next": "a4"
+        },
+        {
+          "id": "c3",
+          "label": "Minta mitra cloud mendukungmu secara terbuka sekarang",
+          "artObj": "compass_node",
+          "evidence": "e2",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "investor_confidence": 12,
+                "board_control": -7,
+                "safety_trust": -4
+              },
+              "next": "a3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Dukungan publik hyperscaler menggoyahkan tekad dewan",
+              "text": "Ketika bos cloud menyatakan secara terbuka bahwa komputasi mengikuti Samual, dua direktur yang ragu diam-diam berbelok ke arah kompromi."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "investor_confidence": -9,
+                "public_standing": -5
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Ultimatum modal menjadikan dua pendiri seperti orang asing",
+              "text": "Memakai tekanan modal $90 miliar untuk mengintimidasi dewan menyelamatkan kursimu hari ini sembari memutus sisa kepercayaan terakhir dengan Dr. Suts."
+            }
+          ],
+          "tradeoff": "Memaksa dewan menghadapi pelarian modal $90 miliar, memperdalam ketidakpercayaan kubu nirlaba.",
+          "deltas": {},
+          "next": "a3a"
+        },
+        {
+          "id": "c4",
+          "label": "Balikkan suara direktur penentu dengan piagam keselamatan yang mengikat",
+          "tradeoff": "Memanfaatkan info suara jalur belakang untuk memecah kebuntuan dewan tanpa melontarkan ancaman.",
+          "if": {
+            "any": [
+              {
+                "flag": "discovered_board_vote"
+              },
+              {
+                "min": {
+                  "investor_confidence": 54
+                }
+              }
+            ]
+          },
+          "deltas": {
+            "board_control": 8,
+            "safety_trust": 4,
+            "public_standing": 3
+          },
+          "zone": "boardroom",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "artObj": "shield_boundary",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "baseWeight": 100,
+              "band": "high",
+              "title": "Suara penentu bergeser sebelum absensi pemungutan suara",
+              "text": "Komitmen keselamatanmu yang tepat sasaran membalikkan kursi penentu, mengubah pemungutan suara pencopotan menjadi piagam hasil negosiasi.",
+              "deltas": {},
+              "next": "a3a"
+            }
+          ],
+          "next": "a3a"
+        }
+      ],
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "boardroom",
+        {
+          "time": "day",
+          "obj": "stage_mic"
+        }
+      ],
+      "scene": {
+        "caption": "Aksi Mogok Kerja"
+      },
+      "why": {
+        "text": "Ancaman mogok kerja massal memberi daya tawar sementara, namun memperlebar jurang kepercayaan dengan dewan keselamatan dan pelanggan.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "title": "Panggilan Mitra Cloud",
+      "narrative": "Di jembatan penyeberangan teluk, Samual menghubungi bos hyperscaler sementara Dr. Ilia Suts memperhatikan. Dewan menjadwalkan pemungutan suara pencopotan pada Jumat malam. Helen Marsh memperingatkan bahwa membocorkan apa pun akan menghanguskan penawaran tender. Dua kursi dewan berada di ujung tanduk.",
+      "zone": "transit_bridge",
+      "action": "headwind",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "props": [
+        "suitcase"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Amankan ultimatum tertulis investor kepada dewan",
+          "artObj": "term_sheet",
+          "evidence": "e2",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "investor_confidence": 12,
+                "board_control": -9,
+                "employee_loyalty": 3
+              },
+              "next": "a3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Ultimatum tertulis investor membekukan jadwal pencopotan",
+              "text": "Menyerahkan peringatan bertanda tangan dari hyperscaler memaksa Helen Marsh menunda pemungutan suara Jumat sementara tim hukum kalang kabut menilai risiko fidusia."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "investor_confidence": -10,
+                "public_standing": -4
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Ancaman finansial keras membakar jembatan diplomasi",
+              "text": "Memberi dewan sebuah ultimatum melindungi penawaran tender dalam jangka pendek, namun para direktur bersumpah tak akan pernah tunduk diam-diam pada paksaan luar."
+            }
+          ],
+          "tradeoff": "Menyerahkan ultimatum finansial keras kepada dewan, membakar jembatan diplomasi.",
+          "deltas": {},
+          "next": "a3a"
+        },
+        {
+          "id": "c2",
+          "label": "Tawarkan jabatan wakil CEO bersama kepada Dr. Suts agar tetap dekat",
+          "artObj": "offer_letter",
+          "evidence": "e3",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "safety_trust": 11,
+                "employee_loyalty": 7,
+                "board_control": -5
+              },
+              "next": "a3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Tawaran wakil CEO bersama menarik Dr. Suts mundur dari tepi jurang",
+              "text": "Berbagi gelar puncak mengejutkan Ilia di atas jembatan. Untuk pertama kalinya dalam 48 jam, dia menurunkan kewaspadaannya dan setuju berbicara sebelum Jumat."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "safety_trust": -9,
+                "investor_confidence": -5
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Tawaran CEO bersama memicu kebingungan lintas tim",
+              "text": "Menawarkan wewenang CEO bersama meredakan amarah Ilia malam ini, namun investor langsung menuntut kejelasan siapa pemegang persetujuan akhir peluncuran."
+            }
+          ],
+          "tradeoff": "Berbagi kekuasaan untuk menjaga rekan pendirimu tetap dekat, mengencerkan wewenang CEO tunggal.",
+          "deltas": {},
+          "next": "a4"
+        },
+        {
+          "id": "c3",
+          "label": "Ancam akan membongkar memo keselamatan rahasia milik dewan",
+          "artObj": "gavel_subpoena",
+          "evidence": "e4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": -12,
+                "public_standing": 7,
+                "safety_trust": -6
+              },
+              "next": "a3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Ancaman bocoran memo mengubah peta kekuatan dewan",
+              "text": "Menyiratkan bahwa kamu akan mempublikasikan memo keselamatan internal dewan membuat dua direktur gentar dan mundur sebelum skandal publik meledak."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "board_control": 8,
+                "public_standing": -8
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Ancaman bocoran memicu serangan balik regulator dan pers",
+              "text": "Mempersenjatai memo keselamatan rahasia membunyikan alarm regulator dan tetap bocor ke wartawan, membuatmu dan dewan sama-sama babak belur."
+            }
+          ],
+          "tradeoff": "Mempersenjatai bocoran dewan sebagai daya tekan, mengundang reaksi keras regulator dan pers.",
+          "deltas": {},
+          "next": "a3a"
+        }
+      ],
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "boardroom",
+        {
+          "time": "day",
+          "obj": "stage_mic"
+        }
+      ],
+      "scene": {
+        "caption": "Panggilan Investor"
+      },
+      "why": {
+        "text": "Menggandeng mitra cloud eksternal menunjukkan nilai perusahaan di pasar, sekaligus menambah tekanan agar konflik internal segera diselesaikan.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "title": "Pertarungan Jumat Malam",
+      "narrative": "Jumat malam di menara kantor kaca, dewan bersidang. Helen Marsh membacakan mosi pencopotan. Dr. Ilia Suts duduk terdiam, memegang laporan keselamatan di tangannya. Di luar, 700 karyawan menunggu dengan kartu mogok kerja bertanda tangan. Ultimatum mitra cloud tergeletak di atas meja.",
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "night",
+      "actorMode": "duo_close",
+      "props": [
+        "contract"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Paksa dewan memecatmu di hadapan semua orang",
+          "artObj": "stage_mic",
+          "evidence": "e1",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "employee_loyalty": 12,
+                "public_standing": 10,
+                "board_control": -12
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Kebuntuan terbuka memaksa dewan berkedip lebih dulu",
+              "text": "Menantang dewan memecatmu saat 700 staf menunggu di luar membalikkan suasana ruangan; dua direktur memilih abstain dan mosi pencopotan gagal."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "board_control": 9,
+                "investor_confidence": -8
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Menantang dewan berakhir seri tegang dan buntu",
+              "text": "Menolak mundur membuatmu jadi pahlawan di mata staf di luar, namun Helen Marsh mengunci ruangan dalam kebuntuan pahit yang membekukan tender."
+            }
+          ],
+          "tradeoff": "Menjadikan pemecatan sebagai aksi martir publik, berisiko benar-benar dicopot sebelum aksi mogok berdampak.",
+          "deltas": {},
+          "next": "a4"
+        },
+        {
+          "id": "c2",
+          "label": "Sodorkan ultimatum investor dan tuntut penundaan pemungutan suara",
+          "artObj": "term_sheet",
+          "evidence": "e2",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "investor_confidence": 12,
+                "board_control": -8,
+                "safety_trust": -4
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Ultimatum investor memaksa penundaan pemungutan suara Jumat",
+              "text": "Meletakkan ultimatum mitra cloud tepat di sebelah mosi pencopotan membuat para direktur tak punya banyak pilihan; pemungutan suara ditunda tanpa batas waktu."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "investor_confidence": -9,
+                "public_standing": -5
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Otot finansial mentah mengasingkan peneliti keselamatan",
+              "text": "Memblokir pemungutan suara dengan daya tekan hyperscaler menyelamatkan kursimu malam ini, sementara dua puluh peneliti alignment senior diam-diam membereskan meja mereka."
+            }
+          ],
+          "tradeoff": "Menaruh kekuatan mentah investor di atas meja, mengasingkan kaum puritan keselamatan di dalam lab.",
+          "deltas": {},
+          "next": "a4"
+        },
+        {
+          "id": "c3",
+          "label": "Serahkan hak veto keselamatan kepada Dr. Suts untuk memecah dewan",
+          "artObj": "shield_boundary",
+          "evidence": "e3",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "safety_trust": 12,
+                "board_control": -6,
+                "employee_loyalty": 5
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Memberi Ilia hak veto keselamatan meretakkan mayoritas dewan",
+              "text": "Menyerahkan kuasa veto peluncuran nyata kepada Dr. Suts memuaskan para direktur moderat, meruntuhkan koalisi pencopotan Helen Marsh dari dalam."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "safety_trust": -7,
+                "board_control": 7
+              },
+              "next": "a4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Hak veto keselamatan menyelamatkan FrontierAI dengan harga kecepatan tinggi",
+              "text": "Menyerahkan veto peluncuran kepada Ilia meredam kudeta ruang rapat dengan bersih, meski setiap rilis model besar kini bergantung pada gerbang keselamatannya."
+            }
+          ],
+          "tradeoff": "Memecah koalisi dewan hingga terbelah, menyerahkan kuasa veto peluncuran yang nyata kepada Ilia.",
+          "deltas": {},
+          "next": "a4"
+        }
+      ],
+      "chapter": "Fase 3",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "boardroom",
+        {
+          "time": "day",
+          "obj": "stage_mic"
+        }
+      ],
+      "scene": {
+        "caption": "Pertarungan Jumat Malam"
+      },
+      "why": {
+        "text": "Saat mosi pencopotan dibacakan resmi, pilihan antara mengandalkan kekuatan massa atau kompromi hukum menentukan siapa yang bertahan di ruang dewan.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "mechanic": [
+        "conflict_resolution",
+        "delayed_consequence"
+      ],
+      "deadline": "12 jam",
+      "variants": [
+        {
+          "id": "a3a_v1",
+          "if": {
+            "flag": "discovered_board_vote"
+          },
+          "title": "Pertarungan Jumat Malam (Taruhan Tinggi)"
+        }
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "title": "Putusan Saat Fajar",
+      "narrative": "Fajar di anjungan pandang cakrawala kota. Dewan mundur, namun Dr. Ilia Suts belum berbicara dengan Samual berjam-jam. Helen Marsh mengundurkan diri. Penawaran tender ditutup hari Senin, dan kepercayaan tim keselamatan hancur berkeping. Samual menggenggam perusahaan, sendirian di puncak.",
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "props": [
+        "compass"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Umumkan peluncuran kecepatan penuh dan piagam keselamatan baru",
+          "artObj": "silicon_wafer",
+          "evidence": "e1",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "investor_confidence": 12,
+                "public_standing": 8,
+                "safety_trust": -6
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Peta jalan kecepatan penuh berlanjut di bawah piagam baru",
+              "text": "Mengumumkan peluncuran cepat berdampingan dengan piagam baru memuaskan pelanggan dan menutup tender $90 miliar dengan mulus pada Senin pagi."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "safety_trust": -10,
+                "employee_loyalty": -5
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Janji utamakan kecepatan membuat piagam keselamatan diragukan",
+              "text": "Tepuk tangan pasar menyambut janji kecepatan penuhmu, namun para pengawas menganggap piagam keselamatan baru sekadar pemanis tanpa kehadiran Helen Marsh."
+            }
+          ],
+          "tradeoff": "Merebut kembali kecepatan operasional penuh, namun piagam keselamatan rentan diragukan.",
+          "deltas": {},
+          "next": "@end"
+        },
+        {
+          "id": "c2",
+          "label": "Tawarkan Dr. Suts sebuah institut keselamatan independen",
+          "artObj": "wedding_rings",
+          "evidence": "e3",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "safety_trust": 11,
+                "employee_loyalty": 6,
+                "board_control": -4
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Institut keselamatan otonom menambal keretakan pendiri",
+              "text": "Mendanai institut keselamatan independen di bawah Dr. Suts memberinya kedaulatan ilmiah nyata dan membuatnya tetap bertahan di FrontierAI."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "safety_trust": -8,
+                "investor_confidence": -6
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Institut terpisah membelah budaya FrontierAI",
+              "text": "Memisahkan institut milik Ilia mencegah pengunduran diri dramatis, sekaligus membelah FrontierAI menjadi dua kubu bersaing di bawah satu atap."
+            }
+          ],
+          "tradeoff": "Memberi Ilia wilayah keselamatan otonom, memecah budaya terpadu FrontierAI.",
+          "deltas": {},
+          "next": "@end"
+        },
+        {
+          "id": "c3",
+          "label": "Tutup penawaran tender dan beli habis kendali dewan nirlaba",
+          "artObj": "stock_candle",
+          "evidence": "e2",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "investor_confidence": 12,
+                "board_control": -10,
+                "public_standing": -5
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Tender ditutup; dewan nirlaba dibeli habis dengan bersih",
+              "text": "Membeli keluar struktur nirlaba mengakhiri ambiguitas tata kelola selamanya, mengunci dukungan investor luar biasa dan komando CEO tunggal."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "investor_confidence": -7,
+                "public_standing": -9
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Kemenangan total memakan jiwa dan legitimasi misi",
+              "text": "Mengganti dewan nirlaba mengunci kendali dan valuasi, sementara para kritikus menyebutnya hari ketika FrontierAI meninggalkan piagam pendiriannya."
+            }
+          ],
+          "tradeoff": "Mengakhiri pengawasan nirlaba selamanya, mengunci kendali investor secara besar-besaran.",
+          "deltas": {},
+          "next": "@end"
+        }
+      ],
+      "chapter": "Fase 4",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "boardroom",
+        {
+          "time": "day",
+          "obj": "stage_mic"
+        }
+      ],
+      "scene": {
+        "caption": "Putusan Saat Fajar"
+      },
+      "why": {
+        "text": "Bertahan dari kudeta dewan menyisakan luka tata kelola; cara menutup konflik menentukan apakah perusahaan kembali fokus atau terus terbelah.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "mechanic": [
+        "risk_management"
+      ]
+    },
+    "b1": {
+      "narrative": "Di meja dapur rumah Dr. Ilia Suts, dia menggeser draf piagam pengawasan melintasi kayu meja. Samual Altman membaca klausul moratorium peluncuran dan merasakan jam tender $90 miliar berdetak. Ilia terdiam, menunggu jawaban yang nyata.",
+      "zone": "home_desk",
+      "mood": "night",
+      "action": "read_contract",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tandatangani piagam dan terima moratorium peluncuran",
+          "artObj": "term_sheet",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "next": "b2a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": 12
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Moratorium bertanda tangan menyegel gencatan sejati rekan pendiri",
+              "text": "Menandatangani piagam pengawasan Ilia tanpa gentar membangun kembali kepercayaan pribadi yang mendalam di meja dapur sebelum batas waktu $90 miliar habis."
+            },
+            {
+              "id": "o1_2",
+              "next": "b2b",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "investor_confidence",
+                  "delta": -8
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Tanda tangan moratorium mengguncang investor tender",
+              "text": "Menerima pembekuan peluncuran memenangkan Ilia malam ini, namun Priya Raman menelepon dalam satu jam menanyakan bagaimana kamu akan menjelaskan jeda tersebut."
+            }
+          ],
+          "tradeoff": "Membangun ulang kepercayaan rekan pendiri seketika, membekukan peluncuran komersial di jam genting.",
+          "deltas": {},
+          "next": "b2a"
+        },
+        {
+          "id": "c2",
+          "label": "Ajukan peluncuran bertahap dengan hak veto bersama",
+          "artObj": "shield_boundary",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "next": "b2a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "board_control",
+                  "delta": 6
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Peluncuran bertahap plus veto bersama mendapat anggukan hati-hati",
+              "text": "Mengusulkan tonggak bertahap dengan veto bersama memenuhi standar keselamatan Ilia sekaligus menjaga jalur kredibel menuju pendapatan kuartal keempat."
+            },
+            {
+              "id": "o2_2",
+              "next": "b2b",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": -6
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Kompromi veto bersama membuat kedua pihak tetap waspada",
+              "text": "Membagi kendali peluncuran menjaga pembicaraan tetap hidup malam ini, meski Ilia khawatir gerbang bertahap bisa diakali sementara investor tidak suka veto bersama."
+            }
+          ],
+          "tradeoff": "Melindungi irama peluncuran lewat veto bersama, menguji kesabaran Ilia untuk berkompromi.",
+          "deltas": {},
+          "next": "b2b"
+        },
+        {
+          "id": "c3",
+          "label": "Minta Ilia memercayai kata-katamu tanpa kertas perjanjian",
+          "artObj": "handshake_split",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "next": "b2a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": -10
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Jabat tangan pribadi berjalan di atas niat baik yang dipinjam",
+              "text": "Meminta Ilia memercayai janji lisanmu menghindari dokumen kaku hari ini, menyandarkan seluruh gencatan $90 miliar pada loyalitas pribadi."
+            },
+            {
+              "id": "o3_2",
+              "next": "b2b",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "employee_loyalty",
+                  "delta": 5
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Menolak syarat tertulis mendorong Ilia ke arah sekutu dewan",
+              "text": "Meminta kepercayaan tanpa tanda tangan mengingatkan Ilia pada janji-janji lama yang diingkari; dia meninggalkan meja siap mendukung penegakan tertulis dari dewan."
+            }
+          ],
+          "tradeoff": "Menghindari beban birokrasi hari ini, berisiko runtuh jika Ilia menolak janji informal.",
+          "deltas": {},
+          "next": "b2a"
+        },
+        {
+          "id": "c4",
+          "if": {
+            "any": [
+              {
+                "flag": "cofounder_lever_active"
+              },
+              {
+                "flag": "p_runway_strong"
+              }
+            ]
+          },
+          "label": "Usulkan hak veto keselamatan yang dipimpin bersama dengan tonggak rilis otomatis.",
+          "tradeoff": "Memulihkan kepercayaan Dr. Suts secara langsung, sembari membatasi kecepatan peluncuran sepihak.",
+          "lockReason": "Requires co-founder trust leverage or strong personal buffer.",
+          "deltas": {
+            "safety_trust": 8,
+            "employee_loyalty": 4
+          },
+          "artObj": "handshake_split",
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "laptop",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "title": "Dr. Suts menandatangani draf veto bersama",
+              "text": "Gerbang rilis yang jelas meyakinkannya bahwa misi tetap aman, mengubah pemungutan suara bermusuhan menjadi barisan bersatu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "safety_trust": 10,
+                "board_control": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_network_strong"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o4_2",
+              "title": "Investor mempertanyakan klausul hak veto",
+              "text": "Dr. Suts setuju menjeda konflik, meski para investor utama menelepon menanyakan seberapa besar penundaan yang ditimbulkan klausul itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "safety_trust": 8,
+                "investor_confidence": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_runway_tight"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "e1"
+      ],
+      "id": "b1",
+      "chapter": "Fase 1",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "office",
+        {
+          "time": "dusk",
+          "obj": "term_sheet"
+        }
+      ],
+      "scene": {
+        "caption": "Piagam di Meja Dapur"
+      },
+      "why": {
+        "text": "Piagam pengawasan tertulis memperlambat ruang gerak jangka pendek, tetapi membangun legitimasi hukum di hadapan dewan yang khawatir soal keselamatan.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Piagam di Meja Dapur",
+      "mechanic": [
+        "negotiation",
+        "time_pressure"
+      ],
+      "deadline": "48 jam",
+      "variants": [
+        {
+          "id": "v_unacc",
+          "if": {
+            "profile": {
+              "risk_tolerance": "unacceptable"
+            }
+          },
+          "title": "Tak Ada Perpecahan yang Diizinkan",
+          "narrative": "Kamu menolak membiarkan tim pendiri retak permanen. Duduk di meja dapur Dr. Suts tengah malam, kamu tahu mengalah pada kecepatan peluncuran adalah harga untuk mempertahankannya di ruangan ini."
+        },
+        {
+          "id": "v_acc",
+          "if": {
+            "profile": {
+              "risk_tolerance": "acceptable"
+            }
+          },
+          "title": "Menguji Jeda Taktis",
+          "narrative": "Sekalipun kamu bisa selamat dari perpecahan, kamu datang ke meja dapur untuk melihat apakah piagam keselamatan berbatas bisa membeli ketenangan dewan tanpa menyerahkan kecepatan komersial."
+        }
+      ]
+    },
+    "b2a": {
+      "narrative": "Piagam sudah ditandatangani. Ilia Suts memberi pengarahan kepada dewan keselamatan sementara Samual Altman menghadapi investor utama Priya Raman, yang ingin tanggal peluncuran dipertahankan. Para karyawan menyaksikan kedua pendiri berjalan bersama melintasi halaman kampus, ragu apakah gencatan senjata ini nyata.",
+      "zone": "campus_quad",
+      "mood": "dawn",
+      "action": "headwind",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan moratorium dan beri pengarahan kepada Priya bersama-sama",
+          "artObj": "dual_clock",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "next": "b3a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "investor_confidence",
+                  "delta": -6
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Pengarahan pendiri bersatu membuat Priya bersabar dengan enggan",
+              "text": "Menghadapi Priya Raman bersama membuktikan gencatan senjata ini nyata. Dia tidak memangkas dana tender, hanya meminta pembaruan mingguan soal gerbang keselamatan."
+            },
+            {
+              "id": "o1_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": 10
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Mempertahankan moratorium menguji kesabaran investor",
+              "text": "Berdiri di sisi Ilia menjaga moral internal tetap tenang, namun Priya memperingatkan bahwa lab pesaing terus merilis sementara FrontierAI menahan peluncuran."
+            }
+          ],
+          "tradeoff": "Menampilkan barisan pendiri yang solid di hadapan investor, memperlambat pendapatan jangka pendek.",
+          "deltas": {},
+          "next": "b3a"
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan Ilia mempublikasikan ketentuan pengawasan secara terbuka",
+          "artObj": "stage_mic",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "next": "b3a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "public_standing",
+                  "delta": 8
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Aturan pengawasan publik mendongkrak kredibilitas FrontierAI",
+              "text": "Membiarkan Ilia menerbitkan piagam keselamatan menuai pujian peneliti dan regulator, memposisikan FrontierAI sebagai penentu standar industri."
+            },
+            {
+              "id": "o2_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "board_control",
+                  "delta": -5
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Aturan keselamatan terbitan mengunci peta jalan pada gerbang kaku",
+              "text": "Membuka gerbang rilis ketat ke publik menuai sanjungan, sekaligus memberi pesaing cetak biru persis betapa lambatnya kamu kini merilis."
+            }
+          ],
+          "tradeoff": "Meraih kredibilitas keselamatan publik, mengunci dirimu ke gerbang rilis yang kaku.",
+          "deltas": {},
+          "next": "b4"
+        },
+        {
+          "id": "c3",
+          "label": "Janjikan Priya tanggal lebih cepat secara diam-diam",
+          "artObj": "secret_chat",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "next": "b3a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "investor_confidence",
+                  "delta": 8
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Janji tanggal jalur belakang menjaga ketenangan investor untuk sementara",
+              "text": "Membisikkan target yang dipercepat kepada Priya menjaga modal tender tetap tenang hari ini, menanam kontradiksi tersembunyi di bawah gencatan senjata."
+            },
+            {
+              "id": "o3_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": -12
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Janji ganda bocor cepat ke meja keselamatan",
+              "text": "Menjanjikan Priya peluncuran lebih cepat di belakang punggung Ilia sampai ke tim keselamatan dalam hitungan hari, mengubah keraguan gencatan menjadi amarah terbuka."
+            }
+          ],
+          "tradeoff": "Menenangkan Priya secara pribadi, menanam bom waktu jika Ilia mengetahui janji ganda tersebut.",
+          "deltas": {},
+          "next": "b3a"
+        },
+        {
+          "id": "c4",
+          "label": "Balikkan suara direktur penentu dengan piagam keselamatan yang mengikat",
+          "tradeoff": "Memanfaatkan info suara jalur belakang untuk memecah kebuntuan dewan tanpa melontarkan ancaman.",
+          "if": {
+            "any": [
+              {
+                "flag": "discovered_board_vote"
+              },
+              {
+                "min": {
+                  "investor_confidence": 54
+                }
+              }
+            ]
+          },
+          "deltas": {
+            "board_control": 8,
+            "safety_trust": 4,
+            "public_standing": 3
+          },
+          "zone": "boardroom",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "artObj": "shield_boundary",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "baseWeight": 100,
+              "band": "high",
+              "title": "Suara penentu bergeser sebelum absensi pemungutan suara",
+              "text": "Komitmen keselamatanmu yang tepat sasaran membalikkan kursi penentu, mengubah pemungutan suara pencopotan menjadi piagam hasil negosiasi.",
+              "deltas": {},
+              "next": "b3a"
+            }
+          ],
+          "next": "b3a"
+        }
+      ],
+      "evidence": [
+        "e2"
+      ],
+      "id": "b2a",
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "office",
+        {
+          "time": "dusk",
+          "obj": "term_sheet"
+        }
+      ],
+      "scene": {
+        "caption": "Tekanan Investor"
+      },
+      "why": {
+        "text": "Investor mengejar kecepatan penawaran tender sementara dewan menuntut pagar keselamatan; berdiri di tengah keduanya menuntut batas wewenang yang jelas.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Tekanan Investor",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "b2b": {
+      "narrative": "Ilia Suts menolak jabat tangan dan menuntut pengawasan tertulis. Kabar bocor ke dewan bahwa para pendiri terpecah. Samual Altman berdiri di gerbang bandara, telepon memanas dengan Priya Raman dan karyawan yang gelisah, sementara penawaran tender masih aktif.",
+      "zone": "airport_gate",
+      "mood": "storm",
+      "action": "wait_luggage",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Kembali dan tandatangani penuh piagam milik Ilia",
+          "artObj": "term_sheet",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "next": "b3a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": 10
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Berbalik menandatangani piagam penuh menyelamatkan gencatan di gerbang",
+              "text": "Berbalik dari gerbang bandara untuk menandatangani naskah penuh Ilia langsung membungkam bocoran dewan dan memulihkan keselarasan rekan pendiri."
+            },
+            {
+              "id": "o1_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "investor_confidence",
+                  "delta": -6
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Tanda tangan terlambat menggerus daya tawar dengan bankir tender",
+              "text": "Terbang kembali untuk menandatangani menjaga Ilia tetap di tim, namun bankir tender sedikit memangkas valuasi setelah melihat perundingan nyaris runtuh."
+            }
+          ],
+          "tradeoff": "Menyelamatkan gencatan pendiri di menit terakhir, menyerahkan kecepatan sepihak.",
+          "deltas": {},
+          "next": "b3a"
+        },
+        {
+          "id": "c2",
+          "label": "Galang karyawan untuk menekan dewan",
+          "artObj": "stage_mic",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "next": "b3a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "employee_loyalty",
+                  "delta": 9
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Aksi karyawan memaksa dewan mundur selangkah",
+              "text": "Memobilisasi staf dari terminal menunjukkan kepada para direktur bahwa mereka tak bisa menyingkirkanmu tanpa memicu mogok kerja seluruh perusahaan."
+            },
+            {
+              "id": "o2_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "board_control",
+                  "delta": -8
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Penggalangan staf memperparah perpecahan dengan Dr. Suts",
+              "text": "Menggalang karyawan melawan langkah dewan mengamankan posisimu sembari meyakinkan Ilia bahwa kamu lebih memilih massa daripada aturan tertulis."
+            }
+          ],
+          "tradeoff": "Mengerahkan tekanan akar rumput pada para direktur, memperuncing konflik dengan Ilia.",
+          "deltas": {},
+          "next": "b4"
+        },
+        {
+          "id": "c3",
+          "label": "Tukar peta jalan yang lebih lambat demi kesunyian Ilia",
+          "artObj": "secret_chat",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "next": "b3a",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": 6
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Peta jalan lebih lambat membeli diamnya Ilia hingga Jumat",
+              "text": "Mengalah satu kuartal pada jadwal rilis membujuk Ilia untuk tetap diam di hadapan dewan, menjaga penawaran tender tetap hidup."
+            },
+            {
+              "id": "o3_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "public_standing",
+                  "delta": -7
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Kesepakatan peta jalan lambat membuat kedua kubu tak puas",
+              "text": "Menukar kecepatan rilis dengan ketenangan membuat para insinyur gelisah dan Priya mempertanyakan apakah FrontierAI masih punya urgensi menang."
+            }
+          ],
+          "tradeoff": "Membeli diamnya Ilia dengan peta jalan lebih lambat, tak memuaskan kubu mana pun sepenuhnya.",
+          "deltas": {},
+          "next": "b3a"
+        }
+      ],
+      "evidence": [
+        "e3"
+      ],
+      "id": "b2b",
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "office",
+        {
+          "time": "dusk",
+          "obj": "term_sheet"
+        }
+      ],
+      "scene": {
+        "caption": "Jabat Tangan yang Ditolak"
+      },
+      "why": {
+        "text": "Ketika perpecahan antar-pendiri bocor ke dewan, penolakan kerja sama memaksa kamu memilih antara merangkul kembali atau mengunci struktur suara.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Jabat Tangan yang Ditolak",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "b3a": {
+      "narrative": "Rapat dewan hari Jumat dimulai. Ilia Suts memaparkan rencana pengawasan yang mengikat sementara Samual Altman menggalang dukungan di ruangan. Ketua dewan Margaret Voss memegang palu sidang dan mosi pencopotan, mengamati apakah kedua pendiri berdiri di satu garis.",
+      "zone": "office_tower",
+      "mood": "day",
+      "action": "talk_table",
+      "actorMode": "duo_close",
+      "prop": "contract",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Dukung penuh rencana Ilia sebelum pemungutan suara",
+          "artObj": "gavel_subpoena",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "next": "b4",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "board_control",
+                  "delta": 10
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Dukungan bersama menggugurkan mosi pencopotan di tempat",
+              "text": "Mendukung penuh rencana pengawasan Ilia mengejutkan Margaret Voss; tanpa celah perpecahan pendiri yang tersisa, mosi pencopotan runtuh."
+            },
+            {
+              "id": "o1_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": 8
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Rencana keselamatan mengikat membatasi kelincahan CEO tunggal",
+              "text": "Mengalahkan pencopotan bersama mengamankan kelangsungan jangka panjang, dengan harga mengunci peluncuran besar di balik persetujuan tata kelola bersama."
+            }
+          ],
+          "tradeoff": "Mematikan mosi pencopotan dengan persatuan, mengikat peta jalanmu pada persetujuan keselamatan Ilia.",
+          "deltas": {},
+          "next": "b4"
+        },
+        {
+          "id": "c2",
+          "label": "Tawarkan dewan kalender peluncuran yang tetap",
+          "artObj": "runway_ledger",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "next": "b4",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "investor_confidence",
+                  "delta": 7
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Kalender peluncuran tetap menenangkan direktur yang cemas",
+              "text": "Menyajikan tonggak kuartalan yang jelas memenuhi kebutuhan prediktabilitas Margaret Voss tanpa membongkar gerbang keselamatan."
+            },
+            {
+              "id": "o2_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "board_control",
+                  "delta": -6
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Kalender rilis kaku menghimpit kelincahan riset AI",
+              "text": "Menukar fleksibilitas demi kalender dewan yang tetap memenangkan palu sidang hari ini, sambil memaksa tim riset masuk ke sprint tenggat yang rapuh."
+            }
+          ],
+          "tradeoff": "Memberi para direktur tonggak yang terprediksi, mempersempit ruang iterasi AI cepat.",
+          "deltas": {},
+          "next": "b4"
+        },
+        {
+          "id": "c3",
+          "label": "Minta karyawan memenuhi galeri ruang rapat",
+          "artObj": "offer_letter",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "next": "b4",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "employee_loyalty",
+                  "delta": 8
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Galeri penuh staf mengingatkan dewan siapa yang membangun AI",
+              "text": "Membiarkan para insinyur memenuhi galeri dalam diam menegaskan biaya manusia dari pencopotan, mendorong Margaret Voss menunda pemungutan suara."
+            },
+            {
+              "id": "o3_2",
+              "next": "b4",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "public_standing",
+                  "delta": -5
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Tekanan kerumunan terlihat memaksa di tengah gencatan rapuh",
+              "text": "Memenuhi galeri menghentikan palu sidang malam ini, namun beberapa direktur independen kesal atas apa yang terasa seperti intimidasi di dalam gencatan senjata."
+            }
+          ],
+          "tradeoff": "Menunjukkan dukungan staf yang luar biasa, berisiko terlihat memaksa di tengah gencatan senjata.",
+          "deltas": {},
+          "next": "b4"
+        }
+      ],
+      "evidence": [
+        "e4"
+      ],
+      "id": "b3a",
+      "chapter": "Fase 3",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "office",
+        {
+          "time": "dusk",
+          "obj": "term_sheet"
+        }
+      ],
+      "scene": {
+        "caption": "Jam Pemungutan Suara Dewan"
+      },
+      "why": {
+        "text": "Di jam pemungutan suara, dokumen pengawasan yang mengikat dan dukungan kursi dewan lebih menentukan dibanding taktik tekanan dari luar.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Jam Pemungutan Suara Dewan",
+      "mechanic": [
+        "conflict_resolution",
+        "delayed_consequence"
+      ],
+      "deadline": "12 jam",
+      "variants": [
+        {
+          "id": "b3a_v1",
+          "if": {
+            "flag": "discovered_board_vote"
+          },
+          "title": "Jam Pemungutan Suara Dewan (Taruhan Tinggi)"
+        }
+      ]
+    },
+    "b4": {
+      "narrative": "Senja di anjungan pandang cakrawala. Mosi pencopotan ditarik, penawaran tender dinegosiasikan ulang. Ilia Suts berdiri di samping Samual Altman, tak seorang pun tersenyum. Gencatan senjata bertahan, namun Priya Raman memperingatkan kesabaran ada harganya dan sebuah lab pesaing kian mendekat.",
+      "zone": "horizon_overlook",
+      "mood": "dusk",
+      "action": "look_horizon",
+      "actorMode": "duo_tension",
+      "prop": "compass",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berkomitmen pada piagam pengawasan untuk jangka panjang",
+          "artObj": "compass_node",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "next": "@end",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": 12
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Piagam kokoh mengunci kepemimpinan bersama yang damai",
+              "text": "Berkomitmen jangka panjang pada piagam pengawasan mengubah gencatan senjata rapuh menjadi konstitusi kerja bagi FrontierAI satu dekade ke depan."
+            },
+            {
+              "id": "o1_2",
+              "next": "@end",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "investor_confidence",
+                  "delta": -8
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Laju tata kelola stabil membuat pesaing lincah menyusul",
+              "text": "Memilih disiplin piagam jangka panjang membangun perdamaian internal yang awet, meski pesaing yang lebih cepat mulai menggerogoti perhatian pengembang."
+            }
+          ],
+          "tradeoff": "Memperkuat perdamaian tata kelola yang tahan lama, menerima sprint komersial yang lebih lambat.",
+          "deltas": {},
+          "next": "@end"
+        },
+        {
+          "id": "c2",
+          "label": "Janjikan Priya paruh kedua tahun yang lebih cepat",
+          "artObj": "stock_candle",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "next": "@end",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "investor_confidence",
+                  "delta": 9
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Janji percepatan paruh kedua menjaga modal Priya tetap utuh",
+              "text": "Menjanjikan Priya paruh kedua yang lebih cepat menyelamatkan ekonomi tender sekaligus menjaga cukup ketenangan keselamatan untuk menutup kuartal."
+            },
+            {
+              "id": "o2_2",
+              "next": "@end",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "safety_trust",
+                  "delta": -9
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Janji sprint paruh kedua membebani gencatan yang sunyi",
+              "text": "Membeli enam bulan ketenangan investor menumpuk tekanan pengiriman luar biasa tepat ke atas gencatan keselamatan yang baru saja kamu jahit."
+            }
+          ],
+          "tradeoff": "Membeli kesabaran investor selama enam bulan, menaikkan tekanan pada pencapaian paruh kedua.",
+          "deltas": {},
+          "next": "@end"
+        },
+        {
+          "id": "c3",
+          "label": "Umumkan gencatan senjata sebagai ikrar publik",
+          "artObj": "wedding_rings",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "next": "@end",
+              "baseWeight": 60,
+              "mods": [
+                {
+                  "indicator": "public_standing",
+                  "delta": 10
+                }
+              ],
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Ikrar gencatan publik menambatkan akuntabilitas di terang hari",
+              "text": "Mengubah gencatan senjata menjadi komitmen tata kelola publik meraih kepercayaan industri dan membuat pengingkaran janji mahal bagi kedua pendiri."
+            },
+            {
+              "id": "o3_2",
+              "next": "@end",
+              "baseWeight": 40,
+              "mods": [
+                {
+                  "indicator": "board_control",
+                  "delta": -6
+                }
+              ],
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Sumpah publik menaikkan taruhan di setiap selip masa depan",
+              "text": "Mengumumkan gencatan ke publik membungkam pengkritik malam ini, namun setiap silang pendapat antara kamu dan Ilia kelak akan berlangsung di bawah sorotan."
+            }
+          ],
+          "tradeoff": "Mengubah gencatan pribadi menjadi akuntabilitas publik, menaikkan taruhan atas kesalahan sekecil apa pun.",
+          "deltas": {},
+          "next": "@end"
+        }
+      ],
+      "evidence": [
+        "e1",
+        "e4"
+      ],
+      "id": "b4",
+      "chapter": "Fase 4",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "office",
+        {
+          "time": "dusk",
+          "obj": "term_sheet"
+        }
+      ],
+      "scene": {
+        "caption": "Gencatan di Anjungan Fajar"
+      },
+      "why": {
+        "text": "Gencatan senjata menyelamatkan posisi pendiri, tetapi keseimbangan baru dengan dewan tetap rapuh tanpa aturan tata kelola yang disepakati bersama.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Gencatan di Anjungan Fajar",
+      "mechanic": [
+        "risk_management"
+      ]
+    },
+    "c1": {
+      "narrative": "Saat fajar di apartemen malam, Samual Altman membaca draf pengunduran diri sementara Dr. Ilia Suts mengirim pesan peringatan bahwa dewan memajukan pemungutan suara ke Jumat siang. CEO mitra cloud Mara Quinn menelepon balik, menawarkan lembar ketentuan dan perisai hukum jika dia menandatanganinya sebelum palu sidang jatuh.",
+      "zone": "night_apartment",
+      "action": "read_contract",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "props": "contract",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tandatangani lembar ketentuan Mara Quinn malam ini",
+          "artObj": "term_sheet",
+          "outcome": "o1",
+          "evidence": "e1",
+          "tradeoff": "Mengunci dukungan untuk kendaraan baru dengan cepat, membakar jembatan kembali ke FrontierAI.",
+          "deltas": {},
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Lembar ketentuan Mara Quinn diteken; kendaraan keluar yang bersih lahir",
+              "text": "Menandatangani lembar ketentuan Mara Quinn sebelum tengah hari mengunci perisai hukum dan komputasi bernilai miliaran untuk lab independenmu berikutnya."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Lembar ketentuan awal bocor dan mengunci pintu FrontierAI",
+              "text": "Meneken lembar Mara sebelum pemungutan suara menjamin landasan pendaratan, sekaligus membakar setiap jembatan tersisa untuk kembali ke FrontierAI."
+            }
+          ],
+          "threatens": [
+            "autonomy"
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Telepon Dr. Ilia Suts untuk memperingatkannya lebih dulu",
+          "artObj": "secret_chat",
+          "outcome": "o2",
+          "evidence": "e2",
+          "tradeoff": "Menghormati satu dekade kesetiaan sesama pendiri, memberi Ilia waktu untuk memblokir jalan keluarmu.",
+          "deltas": {},
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Memperingatkan Ilia lebih dulu menjaga respek di tengah perpisahan",
+              "text": "Menelepon Dr. Suts sebelum menandatangani menghormati persahabatan sepuluh tahun. Dia membenci kepergianmu, namun memilih diam alih-alih menyergapmu."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Panggilan sebelum keluar membuat dewan memblokir transfer",
+              "text": "Memperingatkan Ilia memberi kejujuran kepada rekan pendirimu, sekaligus mendorong para direktur membekukan saham dan perangkatmu secara darurat."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Susun pernyataan pengunduran diri terbuka",
+          "artObj": "stage_mic",
+          "outcome": "o1",
+          "evidence": "e3",
+          "tradeoff": "Merebut narasi publik lebih dulu, mengundang serangan balik seketika dari dewan.",
+          "deltas": {},
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Surat pengunduran diri publik mengklaim posisi moral lebih tinggi",
+              "text": "Mempublikasikan catatan kepergianmu lebih dulu membingkaimu sebagai sosok yang mundur demi menghentikan perang saudara, menuai simpati luas."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Catatan mundur sepihak memicu serangan balasan seketika dari dewan",
+              "text": "Mengumumkan ke publik tanpa peringatan membuat dewan tersengat dan langsung merilis pernyataan tandingan keras yang mempertanyakan motif kepergianmu."
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "next": "c2a",
+          "modifiers": [
+            {
+              "indicator": "investor_confidence",
+              "delta": 8
+            },
+            {
+              "indicator": "safety_trust",
+              "delta": -6
+            }
+          ]
+        },
+        "o2": {
+          "baseWeight": 40,
+          "next": "c2b",
+          "modifiers": [
+            {
+              "indicator": "employee_loyalty",
+              "delta": 6
+            },
+            {
+              "indicator": "board_control",
+              "delta": -5
+            }
+          ]
+        }
+      },
+      "id": "c1",
+      "chapter": "Fase 1",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "senate",
+        {
+          "time": "overcast",
+          "obj": "shield_boundary"
+        }
+      ],
+      "scene": {
+        "caption": "Draf Pengunduran Diri Subuh"
+      },
+      "why": {
+        "text": "Menyiapkan jalan keluar sendiri menjaga kendali atas tim inti, tetapi memicu risiko hukum dan keraguan investor jika dilakukan tergesa.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Draf Pengunduran Diri Subuh",
+      "mechanic": [
+        "negotiation",
+        "time_pressure"
+      ],
+      "deadline": "48 jam",
+      "variants": [
+        {
+          "id": "v_tight",
+          "if": {
+            "flag": "p_runway_tight"
+          },
+          "title": "Berjalan Tanpa Jaring Pengaman",
+          "narrative": "Mundur sebelum pemungutan suara Senin berarti melangkah keluar tanpa bantalan finansial pribadi untuk menahan berbulan-bulan gugatan. Mitra cloud menjanjikan dukungan, namun setiap ketentuan kini bergantung pada tanda tangan mereka."
+        },
+        {
+          "id": "v_strong",
+          "if": {
+            "flag": "p_network_strong"
+          },
+          "title": "Pendukung di Panggilan Cepat",
+          "narrative": "Sekutu investor kuat sudah berbaris di belakang entitas barumu sebelum matahari terbit. Mengundurkan diri malam ini melukai merek yang kamu bangun, namun kemampuanmu mendirikan lab pesaing tak terbantahkan."
+        }
+      ]
+    },
+    "c2a": {
+      "narrative": "Di meja kafe, Mara Quinn menggeser lembar ketentuan sementara pengacaranya memperingatkan bahwa membajak insinyur FrontierAI mengundang gugatan talenta. Samual Altman menimbang buku kas daya tahan melawan surat tawaran, sadar setiap tanda tangan membakar jembatan dengan Dr. Ilia Suts dan dewan lama.",
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "props": "contract",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima lembar ketentuan dan mulai membajak talenta",
+          "artObj": "offer_letter",
+          "outcome": "o1",
+          "evidence": "e1",
+          "tradeoff": "Memindahkan talenta puncak dengan cepat, nyaris pasti memicu gugatan rahasia dagang dan pembajakan.",
+          "deltas": {},
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Sprint pembajakan mengisi tim inti kelas dunia dengan cepat",
+              "text": "Menerima syarat Mara dan merekrut pembangun puncak FrontierAI mengisi lab barumu dalam hitungan hari, memberi investor keyakinan instan."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Pembajakan agresif memicu gugatan rahasia dagang seketika",
+              "text": "Merekrut insinyur FrontierAI secara agresif mendatangkan pemikir brilian bersama surat larangan pengadilan dan gugatan pembajakan talenta."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Negosiasikan klausul anti-pembajakan demi keamanan hukum",
+          "artObj": "handshake_split",
+          "outcome": "o2",
+          "evidence": "e2",
+          "tradeoff": "Mencegah perang hukum yang menghancurkan, membuat perusahaan barumu kekurangan peneliti kunci.",
+          "deltas": {},
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Klausul anti-pembajakan meredam perang hukum dengan bersih",
+              "text": "Menuliskan perjanjian anti-pembajakan ketat ke lembar ketentuan Mara menahan pengacara FrontierAI dan membiarkanmu membangun dengan bersih sejak hari pertama."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Perjanjian anti-pembajakan memperlambat laju rekrutmen awal",
+              "text": "Menghindari gugatan talenta menjaga peluncuranmu tetap bersih, meski membangun tim model frontier dari nol memakan waktu enam bulan ekstra."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta Mara Quinn menyamai penawaran $90 miliar",
+          "artObj": "stock_candle",
+          "outcome": "o1",
+          "evidence": "e3",
+          "tradeoff": "Menguji seberapa dalam Mara menghargaimu, berisiko pulang dengan tangan kosong.",
+          "deltas": {},
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Mara mendukung penyetaraan valuasi berani untuk lab baru",
+              "text": "Mendorong Mara Quinn menyamai skala tender FrontierAI memicu ujian nyali; dia menyetujui komitmen komputasi besar-besaran."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Meminta penyetaraan $90 miliar membuat Mara dingin di meja",
+              "text": "Menuntut kesetaraan dengan petahana matang membuat Mara menarik penanya, mengingatkan bahwa kamu sedang membangun startup, bukan membeli sebuah kerajaan."
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "next": "c3a",
+          "modifiers": [
+            {
+              "indicator": "investor_confidence",
+              "delta": 9
+            },
+            {
+              "indicator": "safety_trust",
+              "delta": -8
+            }
+          ]
+        },
+        "o2": {
+          "baseWeight": 40,
+          "next": "c4",
+          "modifiers": [
+            {
+              "indicator": "safety_trust",
+              "delta": 7
+            },
+            {
+              "indicator": "employee_loyalty",
+              "delta": -4
+            }
+          ]
+        }
+      },
+      "id": "c2a",
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "senate",
+        {
+          "time": "overcast",
+          "obj": "shield_boundary"
+        }
+      ],
+      "scene": {
+        "caption": "Klausul Pembajakan Talenta"
+      },
+      "why": {
+        "text": "Klausul non-pembajakan dan ancaman gugatan membuat perekrutan tim lama jauh lebih berisiko daripada sekadar mengandalkan loyalitas pribadi.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Klausul Pembajakan Talenta",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "c2b": {
+      "narrative": "Dr. Ilia Suts menemui Samual Altman di jembatan transit, hujan membasahi kaca. Dia mengatakan dewan akan memanggil paksa obrolan pribadinya dan surat tawaran Mara Quinn sudah beredar. Samual harus memilih antara keterbukaan dengan rekan pendirinya atau keluar bersih seperti yang dia janjikan.",
+      "zone": "transit_bridge",
+      "action": "headwind",
+      "mood": "storm",
+      "actorMode": "duo_split",
+      "props": "heart_cracked",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tunjukkan kepada Ilia seluruh lembar ketentuan",
+          "artObj": "secret_chat",
+          "outcome": "o1",
+          "evidence": "e2",
+          "tradeoff": "Memperlakukan rekan pendirimu dengan jujur, menyerahkan seluruh buku strategimu kepadanya.",
+          "deltas": {},
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Kejujuran lembar ketentuan penuh menjaga martabat di jembatan",
+              "text": "Menunjukkan seluruh dokumen kepada Ilia membuktikan kamu tak menyembunyikan apa pun. Dia mengembalikan berkas itu di tengah hujan dan membiarkanmu pergi dengan damai."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Memperlihatkan seluruh berkas mempersenjatai tim pemanggilan dewan",
+              "text": "Menaruh setiap klausul di tangan Ilia melegakan nuranimu malam ini, sekaligus memberi para direktur rincian persis untuk surat panggilan besok."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tawarkan Ilia kursi pendiri bersama di perusahaan baru",
+          "artObj": "handshake_split",
+          "outcome": "o2",
+          "evidence": "e1",
+          "tradeoff": "Menawarkan awal baru bersama yang berani, berisiko ditolak secara emosional di atas jembatan.",
+          "deltas": {},
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Tawaran kursi pendiri bersama memicu jeda tajam di jembatan",
+              "text": "Mengajak Ilia membangun perusahaan baru bersama membuatnya terdiam kaku; meski dia ragu, pertarungan di jembatan melunak menjadi duka."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Undangan pendiri bersama ditolak tegas di tengah hujan",
+              "text": "Menawari Ilia kursi di perusahaan Mara melukai harga dirinya; dia menolak mentah-mentah, menegaskan dia bertahan di FrontierAI demi misi, bukan sekoci penyelamat."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Sangkali semuanya dan menjauh",
+          "artObj": "split_heart_glass",
+          "outcome": "o1",
+          "evidence": "e4",
+          "tradeoff": "Melindungi mekanisme keluar malam ini, menghancurkan sisa ikatan pribadi apa pun yang tersisa.",
+          "deltas": {},
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Penyangkalan berwajah batu melindungi logistik keluar malam ini",
+              "text": "Menyangkal segalanya dan berjalan pergi dari jembatan menjaga kerahasiaan rencana peluncuran Mara selama 24 jam lagi."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Penyangkalan dingin mematahkan ikatan terakhir dengan rekan pendiri",
+              "text": "Melangkah pergi dengan kebohongan telak mengakhiri peluang rekonsiliasi pribadi; Ilia berbalik menuju menara kantor siap untuk perang hukum total."
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "next": "c3a",
+          "modifiers": [
+            {
+              "indicator": "safety_trust",
+              "delta": 6
+            },
+            {
+              "indicator": "board_control",
+              "delta": -6
+            }
+          ]
+        },
+        "o2": {
+          "baseWeight": 40,
+          "next": "c4",
+          "modifiers": [
+            {
+              "indicator": "employee_loyalty",
+              "delta": 8
+            },
+            {
+              "indicator": "investor_confidence",
+              "delta": -4
+            }
+          ]
+        }
+      },
+      "id": "c2b",
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "senate",
+        {
+          "time": "overcast",
+          "obj": "shield_boundary"
+        }
+      ],
+      "scene": {
+        "caption": "Hujan di Atas Jembatan"
+      },
+      "why": {
+        "text": "Pemanggilan paksa pesan pribadi mengubah sengketa pendiri menjadi pertarungan litigasi yang menguras reputasi dan modal.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Hujan di Atas Jembatan",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "c3a": {
+      "narrative": "Di menara kantor, surat panggilan sidang dewan mendarat saat Samual Altman membereskan mejanya. Dr. Ilia Suts mengawasi dari ambang pintu, memegang laporan keselamatan yang tak pernah dia tandatangani. Pengacara Mara Quinn menelepon: surat tawaran berlaku, namun hitungan klausul non-kompetisi dimulai sekarang.",
+      "zone": "office_tower",
+      "action": "work_laptop",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "props": "suitcase",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tandatangani surat pengunduran diri dan serahkan kartu akses",
+          "artObj": "gavel_subpoena",
+          "outcome": "o1",
+          "evidence": "e1",
+          "tradeoff": "Pergi dengan bersih tanpa sabotase, menutup bab FrontierAI milikmu selamanya.",
+          "deltas": {},
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Kartu akses diserahkan bersih; kepergian tetap bermartabat",
+              "text": "Menandatangani pengunduran diri dan menyerahkan kartu akses tanpa sabotase meraih respek sunyi dari staf dan menutup bab ini dengan bersih."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Serah terima bersih memicu hitungan non-kompetisi lebih awal",
+              "text": "Mengembalikan kartu akses menjaga kepergianmu tanpa noda, meski pengacara FrontierAI langsung menegakkan masa jeda non-kompetisi paling ketat."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan laporan keselamatan tak bertanda tangan sebagai daya tawar",
+          "artObj": "split_heart_glass",
+          "outcome": "o2",
+          "evidence": "e4",
+          "tradeoff": "Menahan kartu tawar, mengundang pembalasan hukum keras dari para direktur.",
+          "deltas": {},
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Laporan keselamatan tanpa tanda tangan menjaga kartu tawar",
+              "text": "Menolak menandatangani laporan keselamatan retrospektif memberi pengacaramu daya tawar nyata untuk menegosiasikan masa non-kompetisi yang lebih sempit."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Menahan tanda tangan memicu balasan hukum seketika",
+              "text": "Menahan laporan tanpa tanda tangan membuat para direktur murka, yang langsung melayangkan surat panggilan luas sebelum kardusmu mencapai lobi."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Umumkan perusahaan baru kepada seluruh 700 karyawan",
+          "artObj": "stage_mic",
+          "outcome": "o1",
+          "evidence": "e3",
+          "tradeoff": "Memicu pembelotan massal dramatis, mengubah kepergian menjadi perang saudara terbuka.",
+          "deltas": {},
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Pengumuman ke seluruh staf memicu gelombang aksi keluar massal",
+              "text": "Mengungkap perusahaan baru di hadapan 700 karyawan menyulut migrasi talenta dalam semalam yang mengguncang FrontierAI hingga ke fondasinya."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "c4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Ajakan pembelotan massal mengubah perpisahan menjadi perang saudara",
+              "text": "Mengajak seluruh 700 karyawan mengikutimu memaksa FrontierAI melakukan penguncian darurat dan memicu gugatan bertahun-tahun."
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "next": "c4",
+          "modifiers": [
+            {
+              "indicator": "public_standing",
+              "delta": 7
+            },
+            {
+              "indicator": "board_control",
+              "delta": -7
+            }
+          ]
+        },
+        "o2": {
+          "baseWeight": 40,
+          "next": "c4",
+          "modifiers": [
+            {
+              "indicator": "safety_trust",
+              "delta": -9
+            },
+            {
+              "indicator": "employee_loyalty",
+              "delta": 5
+            }
+          ]
+        }
+      },
+      "id": "c3a",
+      "chapter": "Fase 3",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "senate",
+        {
+          "time": "overcast",
+          "obj": "shield_boundary"
+        }
+      ],
+      "scene": {
+        "caption": "Membereskan Meja"
+      },
+      "why": {
+        "text": "Menyerahkan meja di bawah bayang-bayang gugatan berarti memilih antara pertempuran hukum berkepanjangan atau melangkah bersih ke perusahaan baru.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Membereskan Meja",
+      "mechanic": [
+        "conflict_resolution",
+        "delayed_consequence"
+      ],
+      "deadline": "12 jam"
+    },
+    "c4": {
+      "narrative": "Di anjungan pandang cakrawala, Samual Altman berdiri bersama Mara Quinn saat logo FrontierAI memudar dari laptopnya. Dr. Ilia Suts mengirim satu pesan terakhir: gugatan sudah diajukan, tetapi piagam keselamatan tetap bertahan. Simpul kompas menunjuk ke landasan baru, dan kaca hati retak memantulkan cahaya senja.",
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "props": "compass",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Luncurkan perusahaan independen secara terbuka",
+          "artObj": "stage_mic",
+          "outcome": "o1",
+          "evidence": "e3",
+          "tradeoff": "Meluncur dengan sorotan pasar maksimal, mengundang sorotan tajam dan gugatan hukum.",
+          "deltas": {},
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Perusahaan independen meluncur dengan momentum menggelegar",
+              "text": "Mengungkap lab barumu ke publik merebut halaman depan media, antrean investor, dan ratusan pelamar teknik yang antusias."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Debut publik yang nyaring menarik gugatan pengadilan sengit",
+              "text": "Meluncur dengan gebrakan maksimal menempatkan perusahaan barumu di peta dalam semalam, sekaligus memberi pengacara FrontierAI bukti segar untuk pengadilan."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bernegosiasi damai secara diam-diam dengan dewan dan Ilia",
+          "artObj": "handshake_split",
+          "outcome": "o2",
+          "evidence": "e2",
+          "tradeoff": "Membeli ketenangan dan batas kekayaan intelektual yang bersih, meredam debut eksplosif.",
+          "deltas": {},
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Penyelesaian senyap membersihkan dek kekayaan intelektual untuk awal baru",
+              "text": "Berdamai dengan tenang bersama dewan dan Ilia membeli batas kekayaan intelektual yang bersih dan membiarkan lab barumu membangun tanpa bayang-bayang pengadilan."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Penyelesaian senyap melembutkan debut sembari membeli ketenangan",
+              "text": "Menukar kembang api media dengan penyelesaian kekayaan intelektual yang bersih mendinginkan riuh peluncuran, membebaskanmu fokus murni pada rekayasa."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Jaga piagam keselamatan sebagai inti perusahaan baru",
+          "artObj": "shield_boundary",
+          "outcome": "o1",
+          "evidence": "e4",
+          "tradeoff": "Membuktikan kamu masih percaya keselamatan nomor satu, memperlambat sprint komersialmu.",
+          "deltas": {},
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "board_control": 8,
+                "employee_loyalty": -5
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Inti piagam keselamatan membuktikan misi lebih panjang dari kepergian",
+              "text": "Menanamkan piagam keselamatan di jantung perusahaan barumu memenangkan kembali peneliti yang skeptis dan mengejutkan Dr. Suts."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "employee_loyalty": -7,
+                "investor_confidence": 6
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "board_control": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Piagam utamakan keselamatan memperlambat sprint komersial ke depan",
+              "text": "Menghormati piagam keselamatan di perusahaan barumu menuai respek mendalam, meski para pendukung mengingatkan bahwa kecepatan tetap menentukan bertahan hidup."
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "next": "@end",
+          "modifiers": [
+            {
+              "indicator": "public_standing",
+              "delta": 8
+            },
+            {
+              "indicator": "investor_confidence",
+              "delta": 6
+            }
+          ]
+        },
+        "o2": {
+          "baseWeight": 40,
+          "next": "@end",
+          "modifiers": [
+            {
+              "indicator": "safety_trust",
+              "delta": 9
+            },
+            {
+              "indicator": "employee_loyalty",
+              "delta": -5
+            }
+          ]
+        }
+      },
+      "id": "c4",
+      "chapter": "Fase 4",
+      "prompt": "Bagaimana reaksimu?",
+      "anim": [
+        "senate",
+        {
+          "time": "overcast",
+          "obj": "shield_boundary"
+        }
+      ],
+      "scene": {
+        "caption": "Cakrawala Perusahaan Baru"
+      },
+      "why": {
+        "text": "Membangun ulang dari luar membebaskanmu dari dewan lama, namun memaksa tim dan pasar membuktikan nilai tanpa nama besar organisasi sebelumnya.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ],
+      "title": "Cakrawala Perusahaan Baru",
+      "mechanic": [
+        "risk_management"
+      ]
+    },
+    "sb_sh_tender": {
+      "id": "sb_sh_tender",
+      "chapter": "Peristiwa Dunia · Jam Tender",
+      "title": "Jendela Tender $90 Miliar Menyempit",
+      "narrative": "Penasihat hukum utama tender menelepon dengan tenggat keras: jika ketidakpastian tata kelola berlarut lewat Minggu tengah malam, pembeli institusional akan menarik setengah komitmen tender $90 miliar, menghantam likuiditas ekuitas karyawan.",
+      "prompt": "Bagaimana kamu menangani hitung mundur tender ini?",
+      "scene": {
+        "caption": "Terminal keuangan berpendar di dalam menara kantor saat senja ketika jam tender terus berdetak."
+      },
+      "why": {
+        "text": "Komitmen modal menghilang lebih cepat daripada suara dewan; waktu likuiditas menentukan siapa yang berkedip lebih dulu.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "mechanic": [
+        "time_pressure",
+        "risk_management"
+      ],
+      "shock": true,
+      "stress": true,
+      "zone": "boardroom",
+      "action": "talk_table",
+      "mood": "storm",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bagikan tenggat secara transparan kepada direktur dan staf",
+          "tradeoff": "Meningkatkan urgensi gencatan senjata, berisiko memicu kepanikan di kalangan peneliti junior.",
+          "deltas": {
+            "investor_confidence": 5,
+            "board_control": 4,
+            "safety_trust": 2
+          },
+          "flags": [
+            "tender_disclosed"
+          ],
+          "outcomes": [
+            {
+              "id": "c1_1",
+              "title": "Tenggat memfokuskan direktur pada kesepakatan akhir pekan",
+              "text": "Kedua belah pihak menyadari penundaan hanya menghancurkan nilai bersama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c1_2",
+              "title": "Kecemasan menjalar di kanal internal tim riset",
+              "text": "Rumor pembekuan dana mendorong beberapa kepala tim mengangkat telepon dari perekrut luar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        },
+        {
+          "id": "c2",
+          "label": "Minta surat masa tenggang 72 jam dari investor utama",
+          "tradeoff": "Membeli waktu untuk negosiasi senyap, mengorbankan daya tawar valuasi.",
+          "deltas": {
+            "investor_confidence": -4,
+            "employee_loyalty": 4,
+            "public_standing": 3
+          },
+          "flags": [
+            "tender_extended"
+          ],
+          "outcomes": [
+            {
+              "id": "c2_1",
+              "title": "Investor memberikan jembatan bersyarat 72 jam",
+              "text": "Kamu mendapat ruang bernapas, meski syarat-syaratnya mengetat secara nyata.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c2_2",
+              "title": "Wall Street meragukan perpanjangan itu bertahan",
+              "text": "Liputan pers membingkai akhir pekan ini sebagai kebuntuan kepemimpinan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        }
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "E1",
+      "title": "Dewan Berkedip Lebih Dulu",
+      "summary": "Surat karyawan dan tekanan investor memaksa dewan menarik pemungutan suara. Kamu mempertahankan perusahaan, tetapi Dr. Suts mengundurkan diri dalam sebulan.",
+      "if": {
+        "min": {
+          "board_control": 60
+        }
+      },
+      "uncertain": [
+        "Apakah mundurnya dewan bersifat permanen",
+        "Apakah kepergian Dr. Suts memicu eksodus talenta keselamatan"
+      ],
+      "conclusion": {
+        "headline": "Kamu memenangkan pemungutan suara dan kehilangan rekan pendiri.",
+        "classification": "bittersweet",
+        "whatHappened": "The board withdraws the ouster vote under investor pressure. Dr. Suts announces his resignation the following week, taking three senior safety researchers with him. The tender offer closes, but the safety narrative follows you for years.",
+        "gained": [
+          {
+            "item": "Control of FrontierAI",
+            "whyItMatters": "You keep the company and the tender offer closes."
+          },
+          {
+            "item": "Employee mandate",
+            "whyItMatters": "700 people chose you, which buys real internal authority."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "Your public safety credibility",
+          "longTerm": "Dr. Suts's partnership and institutional memory",
+          "hidden": "The board now knows you can be pressured, and will try again"
+        },
+        "uncertain": [
+          {
+            "question": "Will the safety talent exodus slow your launches?",
+            "control": "external"
+          },
+          {
+            "question": "Can you rebuild a credible safety voice without Dr. Suts?",
+            "control": "influenceable"
+          }
+        ],
+        "deeperInsight": "Winning a vote is not the same as winning the argument. The board retreated because the tender offer made firing you expensive, not because they changed their minds.",
+        "reflectionQuestion": "What is a victory worth if it costs you the person who kept your mission honest?",
+        "fitWhen": "When investor leverage is strong and you can absorb a co-founder departure.",
+        "watchOut": "The board will remember this weekend and plan the next vote more carefully.",
+        "takeaways": [
+          "Secure a written commitment from the board on vote timing",
+          "Personally retain two safety researchers before Dr. Suts leaves",
+          "Announce a safety review within 30 days to blunt the narrative"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Gencatan Senjata Bertahan",
+      "summary": "Dr. Suts menandatangani perjanjian pengawasan keselamatan yang mengikat. Peluncuran melambat dua kuartal, pesaing meluncur lebih dulu, tetapi tim pendiri bertahan utuh.",
+      "if": {
+        "min": {
+          "board_control": 60
+        }
+      },
+      "uncertain": [
+        "Apakah investor akan menoleransi perlambatan tersebut",
+        "Apakah dewan menghormati gencatan senjata yang tidak mereka tengahi"
+      ],
+      "conclusion": {
+        "headline": "Kamu menukar kecepatan dengan persatuan, dan pasar mencatatnya.",
+        "classification": "mixed",
+        "whatHappened": "Dr. Suts signs a binding oversight agreement with veto power over launches. The board drops the vote. Two quarters later a rival ships a comparable model first, and your largest investor sends a terse email. But the founding team is intact and regulators soften their tone.",
+        "gained": [
+          {
+            "item": "Founding team unity",
+            "whyItMatters": "You keep the technical leadership that built the company."
+          },
+          {
+            "item": "Regulatory goodwill",
+            "whyItMatters": "Safety credibility buys you room in policy fights ahead."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "First-mover advantage on the next launch",
+          "longTerm": "Investor patience, which has a shelf life",
+          "hidden": "Dr. Suts now holds veto power, which will bind you later"
+        },
+        "uncertain": [
+          {
+            "question": "Will the rival's lead become permanent?",
+            "control": "external"
+          },
+          {
+            "question": "Will the board respect a truce they did not negotiate?",
+            "control": "influenceable"
+          }
+        ],
+        "deeperInsight": "A truce is a loan against future speed. It works only if both parties keep paying interest, and one of them now has veto power.",
+        "reflectionQuestion": "How much market lead would you trade to keep your founding team whole?",
+        "fitWhen": "When trust with Dr. Suts is still real and investors can tolerate a delay.",
+        "watchOut": "Veto power in a co-founder's hands can become a different kind of board.",
+        "takeaways": [
+          "Set a fixed review date for the oversight agreement",
+          "Give investors a public roadmap to manage patience",
+          "Document the truce so a future board cannot quietly unwind it"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Pisah Bersih",
+      "summary": "Kamu mengundurkan diri sebelum pemungutan suara dan meluncurkan perusahaan independen bersama mitra cloud-mu. FrontierAI menggugat atas pembajakan talenta.",
+      "if": {
+        "min": {
+          "board_control": 60
+        }
+      },
+      "uncertain": [
+        "Apakah para peneliti kunci mengikutimu",
+        "Apakah gugatan pembajakan talenta bertahan di pengadilan"
+      ],
+      "conclusion": {
+        "headline": "Kamu lolos dari dewan dan mewarisi ruang sidang.",
+        "classification": "unexpected_consequence",
+        "whatHappened": "You resign on Sunday night. By Wednesday your new venture is incorporated with your cloud partner's backing. FrontierAI files a talent-poaching lawsuit within two weeks, and the press frames you as the founder who abandoned the safety mission. The venture ships fast, but every hire comes with legal risk.",
+        "gained": [
+          {
+            "item": "Commercial freedom",
+            "whyItMatters": "No nonprofit board, no safety veto, full speed."
+          },
+          {
+            "item": "A deep-pocketed partner",
+            "whyItMatters": "You start with capital most founders cannot dream of."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "The FrontierAI brand and team",
+          "longTerm": "Your reputation as a mission-driven founder",
+          "hidden": "The lawsuit will define your first two years"
+        },
+        "uncertain": [
+          {
+            "question": "Will the poaching lawsuit survive summary judgment?",
+            "control": "external"
+          },
+          {
+            "question": "Will enough researchers follow you to ship?",
+            "control": "influenceable"
+          }
+        ],
+        "deeperInsight": "Leaving the board does not leave the story. The narrative of abandonment travels faster than any product you ship.",
+        "reflectionQuestion": "Is freedom from governance worth the story people will tell about why you left?",
+        "fitWhen": "When the board is truly immovable and your partner's backing is real.",
+        "watchOut": "Talent-poaching lawsuits can freeze hiring for months.",
+        "takeaways": [
+          "Get the cloud partner's funding commitment in writing first",
+          "Negotiate a non-disparagement exit before resigning",
+          "Identify five researchers who will follow before you sign anything"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Pemungutan Suara Lolos",
+      "summary": "Dewan memutus memecatmu. Karyawan tidak melakukan aksi mogok. Penawaran tender runtuh, dan kamu menyaksikan dari luar.",
+      "if": {
+        "min": {
+          "board_control": 60
+        }
+      },
+      "uncertain": [
+        "Apakah karyawan memang akan pernah melakukan mogok",
+        "Apakah penawaran tender masih bisa dihidupkan kembali"
+      ],
+      "conclusion": {
+        "headline": "Dewan memecatmu, dan aksi mogok kerja tak pernah datang.",
+        "classification": "negative",
+        "whatHappened": "Monday's vote passes 6 to 4. The employee letter gathers 200 signatures, not 600, and nobody walks out. The tender offer is withdrawn by Wednesday. You are a founder without a company, and the safety board now controls the narrative.",
+        "gained": [
+          {
+            "item": "Clarity",
+            "whyItMatters": "You know exactly who your allies are, and there are fewer than you thought."
+          },
+          {
+            "item": "A clean record",
+            "whyItMatters": "You did not burn the company down on your way out."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "The company you built",
+          "longTerm": "The tender offer and your financial upside",
+          "hidden": "Your belief that employees would follow you anywhere"
+        },
+        "uncertain": [
+          {
+            "question": "Would a real walkout threat have changed the vote?",
+            "control": "influenceable"
+          },
+          {
+            "question": "Can the tender offer be revived under new leadership?",
+            "control": "external"
+          }
+        ],
+        "deeperInsight": "Leverage you have not tested is not leverage. The employee letter was a hope, not a weapon.",
+        "reflectionQuestion": "What did you assume about your support that you never actually verified?",
+        "fitWhen": "When board control is weak and employee loyalty is untested.",
+        "watchOut": "Public defiance without verified support invites the vote you feared.",
+        "takeaways": [
+          "Count your board votes before you defy the board",
+          "Test employee support privately before going public",
+          "Keep the tender offer warm with a direct call to the lead investor"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Pesaing Makan Lebih Dulu",
+      "summary": "Gencatan senjata bertahan, tetapi lab pesaing meluncurkan model terobosan selama masa perlambatanmu. Investor memaksa pemungutan suara baru, dan kali ini dewan menang.",
+      "if": {
+        "min": {
+          "board_control": 60
+        }
+      },
+      "uncertain": [
+        "Apakah perlambatan itu benar-benar diperlukan",
+        "Apakah dewan tetap menghormati gencatan senjata di bawah tekanan investor"
+      ],
+      "conclusion": {
+        "headline": "Kamu menepati janjimu, dan pasar menghukummu karenanya.",
+        "classification": "unresolved",
+        "whatHappened": "The truce holds for two quarters. Then a rival ships a model that dominates benchmarks, and your largest investor demands a strategy reset. The board calls a new vote, and this time the safety agreement becomes the argument for your removal. You leave with your integrity and a smaller severance than you expected.",
+        "gained": [
+          {
+            "item": "A kept promise",
+            "whyItMatters": "Dr. Suts and the safety community know you meant it."
+          },
+          {
+            "item": "A durable relationship with Dr. Suts",
+            "whyItMatters": "He may be the only ally you have left."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "Market position",
+          "longTerm": "Your job",
+          "hidden": "The argument that safety and speed can coexist"
+        },
+        "uncertain": [
+          {
+            "question": "Would faster launches have actually prevented the rival's lead?",
+            "control": "external"
+          },
+          {
+            "question": "Can you return to a leadership role elsewhere?",
+            "control": "influenceable"
+          }
+        ],
+        "deeperInsight": "Keeping your word is not a strategy. It is a value. Values need a business model or they become expensive gestures.",
+        "reflectionQuestion": "What would you have needed to make the truce survive contact with the market?",
+        "fitWhen": "When investor patience is thin and rivals are close behind.",
+        "watchOut": "A safety truce without a commercial plan is a resignation letter with extra steps.",
+        "takeaways": [
+          "Pair any slowdown with a public commercial roadmap",
+          "Secure investor consent to the truce in advance",
+          "Keep a benchmark team shipping on non-frontier models"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "title": "Jalan Ketiga",
+      "summary": "Kamu menengahi pemisahan: dewan nirlaba memegang pengawasan keselamatan, entitas komersial mendapat CEO baru, dan kamu memimpin keduanya. Tak ada yang dipecat.",
+      "if": {},
+      "uncertain": [
+        "Apakah struktur ganda memuaskan regulator",
+        "Apakah penawaran tender menerima CEO baru"
+      ],
+      "conclusion": {
+        "headline": "Kamu melepas jabatan CEO dan mempertahankan seluruh dewan.",
+        "classification": "unexpected_success",
+        "whatHappened": "You propose a restructuring: the nonprofit keeps safety oversight with veto power, the commercial arm gets a new CEO, and you chair both boards. The ouster vote is withdrawn. The tender offer survives with conditions. Dr. Suts stays. Nobody gets everything, and nobody gets fired.",
+        "gained": [
+          {
+            "item": "Institutional stability",
+            "whyItMatters": "The company survives the weekend intact."
+          },
+          {
+            "item": "A durable safety structure",
+            "whyItMatters": "Oversight is now written into the org chart, not dependent on trust."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "The CEO title",
+          "longTerm": "Day-to-day control of the company you built",
+          "hidden": "The board now has a permanent structural check on your influence"
+        },
+        "uncertain": [
+          {
+            "question": "Will the new CEO defer to you or to the board?",
+            "control": "influenceable"
+          },
+          {
+            "question": "Will regulators accept a dual-board structure?",
+            "control": "external"
+          }
+        ],
+        "deeperInsight": "The most durable power is often the power you do not have to defend every quarter. Chairing both boards is less visible and harder to remove.",
+        "reflectionQuestion": "What would you give up to make the fight unnecessary?",
+        "fitWhen": "When both sides fear the alternative more than they fear compromise.",
+        "watchOut": "A new CEO with board backing can become your successor faster than you plan.",
+        "takeaways": [
+          "Write the dual-board structure into the bylaws before the vote",
+          "Get Dr. Suts's signature on the safety veto first",
+          "Negotiate a defined review period for the new CEO arrangement"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Pendiri terdepak ketika mereka melawan pemegang saham dengan taktik jalanan alih-alih jalur hukum.",
+      "detail": "Wu Changjiang mendirikan NVC Lighting bersama dua teman masa kecilnya pada 1998. Pada 2005 kedua pemegang saham lainnya mencoba membeli sahamnya seharga 80 juta yuan. Wu menggalang distributor kanal untuk menekan dewan. Kisah ini menunjukkan bagaimana pendiri yang mengandalkan loyalitas pribadi dan tekanan informal alih-alih struktur hukum dan finansial dapat berakhir kehilangan kendali, atau lebih buruk.",
+      "context": "NVC Lighting founder ousted by co-founders",
+      "limitations": "Informal pressure is not a governance strategy",
+      "source_title": "Dalam Kondisi Apa Pendiri Perusahaan Bisa Didepak dari Dewan Direksi?",
+      "excerpt": "上面一仗是创业者胜，这也是因为马云在“中国黄页”事件上吃过一次亏的缘故。这一次，我们再来看看只讲江湖义气，不懂金融的法律的创业者是怎么把自己整进了牢房。 吴长江的名字我并非第一次听说，上次见到他是在CPA战略中的反面案例。吴长江和两位发小在1998年筹措了100万创立了雷士照明。在2005由于三人不和，另外两位股东企图踢吴长江出局，并给予其补偿8000万元。而吴长江则纠集了雷士照明的各路渠道商逼宫",
+      "source_url": "https://www.zhihu.com/question/32291066/answer/2109547617499748220",
+      "author_name": "懒残僧",
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Pendiri kehilangan kendali lewat klausul dewan dan dilusi, bukan semata persentase saham.",
+      "detail": "Kebanyakan pendiri fokus pada valuasi dan besarnya dana yang dihimpun, jarang memikirkan risiko kendali sejak awal. Kendali sering hilang bukan karena ekuitas turun di bawah 50 persen melainkan karena ketentuan dewan dan klausul investor yang diteken pada putaran sebelumnya. Tulisan ini mengulas metode yang digunakan pendiri untuk menjaga kendali di sepanjang putaran pendanaan berturut-turut.",
+      "context": "How founders lose control during financing",
+      "limitations": "Board terms matter more than equity percentage",
+      "source_title": "Saat Menggalang Pendanaan, Bagaimana Mempertahankan Kendali Perusahaan",
+      "excerpt": "案例也给很多创业者敲响警钟：失去控制权，很多时候不是因为股权被稀释到 50% 以下，而是董事会条款、资本入局稀释股权，是每一轮融资必然要面对的事。网上偶尔会看到创始人融资之后被踢出公司的新闻，热点我们简单带过，核心我们来讲，企业一轮轮融资，创始人到底用什么方法守住公司控制权？在融宝网服务大量创业企业的过程中，我们发现绝大多数创始人，只关心估值、能拿到多少钱，很少提前思考控制权风险，等到股权被多轮稀",
+      "source_url": "https://zhuanlan.zhihu.com/p/2099792601515812226",
+      "author_name": "巴赫旧约",
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Dewan Nvidia mencopot Jensen Huang lewat pengumuman, dan pasar kehilangan miliaran dolar.",
+      "detail": "Sebelum pengumuman tersebut, kapitalisasi pasar Nvidia sudah turun sekitar 430 miliar dolar selama dua hari perdagangan. Pada hari pengumuman saham dibuka turun 14,3 persen. Analis menyebut Huang adalah Nvidia dan Nvidia adalah Huang. Dia hanya memegang 3,58 persen saham tanpa hak suara super, namun lebih dari 60 eksekutif melapor langsung kepadanya.",
+      "context": "Jensen Huang removed from his own company",
+      "limitations": "Charisma does not equal governance control",
+      "source_title": "33 Tahun, 4 Triliun, 4 Hari: Jensen Huang 'Dipecat' oleh Perusahaan yang Didirikannya Sendiri",
+      "excerpt": "消息发酵前两个交易日，英伟达市值已经蒸发约4300亿美元；公告当天股价开盘一度暴跌14.3%。分析师说得很直白：“黄仁勋就是英伟达，英伟达就是黄仁勋。”他持有公司仅3.58%的股份，没有超级投票权，但公司超过60名高管直接向他汇报，长期战略、技术路线、核心客户关系，全部系于一人。继任者也许能维持运转，但“真正要达到黄仁勋在技术判断和战略高度上的水平，非常困难。目前在全世界找不到第二个”。 但从“利",
+      "source_url": "https://zhuanlan.zhihu.com/p/2105429871476458690",
+      "author_name": "王荣增",
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Satu pengumuman dewan mengakhiri 33 tahun kepemimpinan pendiri tanpa pemungutan suara pemegang saham.",
+      "detail": "Pada 12 November dewan Nvidia mengumumkan pengunduran diri Huang sebagai presiden, CEO, dan direktur, berlaku seketika. Dia telah berada di sana 33 tahun dan merupakan pemegang saham individu terbesar dengan sekitar 871 juta saham, atau 3,58 persen. BlackRock dan Vanguard masing-masing memegang lebih banyak. Nvidia memiliki satu kelas saham biasa tanpa hak suara super, dan dewan beranggotakan 11 orang.",
+      "context": "Board removes founder without shareholder vote",
+      "limitations": "No super-voting rights means no protection",
+      "source_title": "Mengapa Pendiri Sering Kalah Melawan Dewan Direksi",
+      "excerpt": "十一月十二日，英伟达董事会发了份公告：黄仁勋辞去总裁、首席执行官和董事职务，即刻生效。他在这里干了三十三年，是最大个人股东。没开股东大会，没有投票，一份公告就结束了。 按今年三月委托书，他持有约八点七一亿股，占百分之三点五八；贝莱德、先锋领航各约百分之七点四和七点三，都比他多。英伟达一九九九年上市，一直一股一票的单一普通股，没有AB股，他没有超级投票权。董事会十一人，他是唯一的非独立董事，公司三十",
+      "source_url": "https://zhuanlan.zhihu.com/p/2107494563430651484",
+      "author_name": "马森",
+      "tags": [
+        "startup",
+        "sam_board_coup"
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "event": "sb_sh_tender",
+      "before": "a3a"
+    },
+    {
+      "event": "sb_sh_tender",
+      "before": "b3a"
+    }
+  ],
+  "sharedEvents": [
+    {
+      "id": "se_sb_sh_tender",
+      "eventId": "sb_sh_tender",
+      "shock": true,
+      "before": [
+        "a3a",
+        "b3a"
+      ],
+      "baseChance": 0.22,
+      "modifiers": [
+        {
+          "if": {
+            "world": {
+              "market_climate": "tight"
+            }
+          },
+          "add": 0.14
+        }
+      ]
+    }
+  ],
+  "profileEffects": [
+    {
+      "if": {
+        "profile": {
+          "leverage": "employees"
+        }
+      },
+      "deltas": {
+        "employee_loyalty": 10
+      },
+      "flags": [
+        "staff_lever_active"
+      ]
+    },
+    {
+      "if": {
+        "profile": {
+          "leverage": "investors"
+        }
+      },
+      "deltas": {
+        "investor_confidence": 10
+      },
+      "flags": [
+        "investor_lever_active"
+      ]
+    },
+    {
+      "if": {
+        "profile": {
+          "leverage": "cofounder"
+        }
+      },
+      "deltas": {
+        "safety_trust": 10
+      },
+      "flags": [
+        "cofounder_lever_active"
+      ]
+    },
+    {
+      "if": {
+        "profile": {
+          "risk_tolerance": "unacceptable"
+        }
+      },
+      "deltas": {
+        "safety_trust": 4,
+        "board_control": -4
+      }
+    },
+    {
+      "if": {
+        "flag": "p_network_strong"
+      },
+      "deltas": {
+        "investor_confidence": 6,
+        "board_control": 4
+      }
+    }
+  ]
+}

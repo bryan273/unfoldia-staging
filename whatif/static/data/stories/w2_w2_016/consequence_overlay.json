@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "storyId": "w2_w2_016",
+  "titleVi": "Bức Họa Của Thái Tử Phế Truất",
+  "mode": "non_destructive_3stage_consequence_overlay",
+  "designPattern": "Immediate emotional reaction -> Mid-chapter character memory callback -> Multi-chapter payoff",
+  "arcs": [
+    {
+      "arcId": "w2016_checkpoint_item_keepsake",
+      "summary": "Upgrades the zero-stat Chapter 1 checkpoint inspection (ch01.s03.n006) into a tracked physical keepsake that Ly Thua Uyen reacts to in Chapter 2 and unlocks a medical leverage beat in Chapter 15.",
+      "stage1_immediate": {
+        "chapter": 1,
+        "sceneId": "ch01.s03",
+        "choiceNodeId": "ch01.s03.n006",
+        "options": [
+          {
+            "optionId": "ch01.s03.n006.c_a",
+            "addFlags": { "W2016_CH01_CONCEALED_BLADE": true },
+            "addStatDeltas": { "Hidden_Painting_Cipher": 5 },
+            "addRelDeltas": { "tham_kieu": { "Respect": 3 } },
+            "reactionNode": {
+              "speakerId": "tham_kieu",
+              "spriteExpression": "cold",
+              "textVi": "Thẩm Kiêu khép nắp hòm gỗ, ánh mắt lướt qua bàn tay bình thản của bạn: \"Họa sư vào Lãnh Cung mà tay không run một nhịp. Khá lắm, vào đi.\"",
+              "textId": "Shen Xiao menutup peti kayu itu, tatapannya menyapu tanganmu yang tenang: \"Seorang pelukis masuk ke Istana Dingin tanpa tangan gemetar sedikit pun. Lumayan, silakan masuk.\"",
+              "textEn": "Shen Xiao closes the wooden chest lid, his eyes skimming over your steady hands: \"A painter stepping into the Cold Palace without a single tremor. Not bad. Go on in.\"",
+              "textZh": "沈骁合上木箱盖，目光掠过你沉稳无波的双手：“进冷宫的画师，手竟半分不抖。倒有几分胆色，进去吧。”"
+            }
+          },
+          {
+            "optionId": "ch01.s03.n006.c_b",
+            "addFlags": { "W2016_CH01_CROWN_INKSTICK": true },
+            "addStatDeltas": { "Restoration_Power": 5 },
+            "addRelDeltas": { "tham_kieu": { "Trust": 4 } },
+            "reactionNode": {
+              "speakerId": "tham_kieu",
+              "spriteExpression": "shocked",
+              "textVi": "Nhìn thấy dấu triện Đông Cung cũ trên thỏi mực Tùng Yên, bàn tay Thẩm Kiêu khựng lại một khắc. Hắn trả thỏi mực vào lòng tay bạn, hạ giọng: \"Vật này đừng để người khác trong cung nhìn thấy.\"",
+              "textId": "Melihat segel lama Istana Timur pada batang tinta pinus itu, tangan Shen Xiao terhenti sejenak. Ia mengembalikannya ke telapak tanganmu sambil merendahkan suara: \"Jangan sampai orang lain di istana melihat benda ini.\"",
+              "textEn": "Spotting the old Eastern Palace seal on the pine-soot inkstick, Shen Xiao's hand freezes for a beat. He places it back in your palm and lowers his voice: \"Do not let anyone else in the palace see this.\"",
+              "textZh": "瞧见松烟墨锭上旧时的东宫印记，沈骁手指猛地一顿。他将墨锭放回你掌心，压低声音：“此物切莫让宫中旁人看见。”"
+            }
+          },
+          {
+            "optionId": "ch01.s03.n006.c_c",
+            "addFlags": { "W2016_CH01_MUGWORT_WARMER": true },
+            "addStatDeltas": { "Prince_Sight_Will": 5 },
+            "addRelDeltas": { "ly_thua_uyen": { "Trust": 4 } },
+            "reactionNode": {
+              "speakerId": "tham_kieu",
+              "spriteExpression": "neutral",
+              "textVi": "Thẩm Kiêu ngửi thoáng mùi lá ngải cứu khô, ánh mắt dịu đi đôi chút rồi gật đầu cho qua: \"Trong đó ẩm lạnh lắm, giữ lấy mà dùng.\"",
+              "textId": "Shen Xiao mencium sekilas aroma daun mugwort kering, tatapannya sedikit melunak lalu mengangguk mempersilakan lewat: \"Di dalam sangat lembap dan dingin, simpan saja untuk dipakai.\"",
+              "textEn": "Catching the faint scent of dried mugwort, Shen Xiao's gaze softens slightly and he nods you through: \"It is damp and freezing inside. Keep it for yourself.\"",
+              "textZh": "沈骁嗅到一缕干艾叶的微香，神色略缓，点头放行：“里头阴冷潮湿，留着防寒吧。”"
+            }
+          }
+        ]
+      },
+      "stage2_callback": {
+        "chapter": 2,
+        "sceneId": "ch02.s01",
+        "anchorNodeId": "ch02.s01.n005",
+        "insertPosition": "after",
+        "variants": [
+          {
+            "conditions": { "flag": "W2016_CH01_CONCEALED_BLADE" },
+            "speakerId": "ly_thua_uyen",
+            "spriteExpression": "cold",
+            "textVi": "Dù đôi mắt không thấy đường, tai Lý Thừa Uyên vẫn bắt được tiếng kim loại rất khẽ trong ống tay áo bạn: \"Đến cửa Lãnh Cung còn giấu được đồ trước mắt Thẩm Kiêu, ngươi thật sự chỉ là họa sư sao?\"",
+            "textId": "Meski matanya tidak bisa melihat, telinga Li Chengyuan tetap menangkap bunyi logam halus dari dalam lengan bajumu: \"Bisa menyembunyikan benda tepat di hadapan Shen Xiao di gerbang Istana Dingin, apakah kau benar-benar hanya seorang pelukis?\"",
+            "textEn": "Though his eyes cannot see, Li Chengyuan's ears catch the faint metallic whisper inside your sleeve: \"Smuggling something past Shen Xiao at the Cold Palace gate. Are you truly just a painter?\"",
+            "textZh": "虽双目失明，李承渊耳力却敏锐地捕捉到你袖中极轻的金属声：“连冷宫门前沈骁的眼皮底下都能藏物，你当真只是一名画师？”"
+          },
+          {
+            "conditions": { "flag": "W2016_CH01_CROWN_INKSTICK" },
+            "speakerId": "ly_thua_uyen",
+            "spriteExpression": "shocked",
+            "textVi": "Mùi thông cổ từ thỏi mực Tùng Yên cũ thoảng qua khiến ngón tay Lý Thừa Uyên khẽ siết chặt tay vịn ghế: \"Hương mực Đông Cung năm xưa... ngươi lấy thứ này ở đâu?\"",
+            "textId": "Aroma pinus tua dari batang tinta lama itu melintas dan membuat jari Li Chengyuan mencengkeram sandaran kursi: \"Wangi tinta Istana Timur masa lalu... dari mana kau mendapatkan benda ini?\"",
+            "textEn": "The aged pine fragrance of the old inkstick drifts past, making Li Chengyuan's fingers tighten on his armrest: \"The Eastern Palace ink of years ago... where did you get this?\"",
+            "textZh": "旧松烟墨的古松清气悄然拂过，李承渊指节微紧，扣住了扶手：“昔年东宫的墨香……你从何处得来此物？”"
+          },
+          {
+            "conditions": { "flag": "W2016_CH01_MUGWORT_WARMER" },
+            "speakerId": "ly_thua_uyen",
+            "spriteExpression": "vulnerable",
+            "textVi": "Hương ngải cứu ấm lan nhẹ trong căn điện ẩm mốc. Giọng châm biếm của Lý Thừa Uyên chợt chùng xuống nửa cung: \"Đã lâu lắm rồi không có ai mang hơi ấm vào nơi này.\"",
+            "textId": "Aroma hangat mugwort menyebar lembut di aula yang lembap dan pengap. Nada sinis Li Chengyuan mendadak melembut: \"Sudah sangat lama tidak ada seorang pun yang membawa kehangatan ke tempat ini.\"",
+            "textEn": "Warm mugwort scent drifts gently through the damp, musty hall. The bitter edge in Li Chengyuan's voice drops half a note: \"It has been a long time since anyone brought warmth into this place.\"",
+            "textZh": "温热的艾草香在潮湿阴冷的殿中缓缓散开。李承渊惯常冷嘲的语调忽然低了半分：“已经很久没有人把暖意带进这里了。”"
+          }
+        ]
+      },
+      "stage3_payoff": {
+        "chapter": 15,
+        "sceneId": "ch15.s01",
+        "anchorNodeId": "ch15.s01.n009",
+        "insertPosition": "before",
+        "variants": [
+          {
+            "conditions": { "flag": "W2016_CH01_CONCEALED_BLADE" },
+            "speakerId": "mc",
+            "spriteExpression": "cold",
+            "statDeltas": { "Hidden_Painting_Cipher": 6 },
+            "textVi": "Bạn đặt mảnh dao tách lớp giấy vẽ từng lén mang qua cổng Lãnh Cung lên bàn trước mặt vị ngự y: vết cắt sắc ngọt đủ để chứng minh lớp mật đồ trong bức họa không phải lời đồn.",
+            "textId": "Kau meletakkan pisau pemisah kertas lukis yang dulu kau selundupkan melewati gerbang Istana Dingin ke atas meja di hadapan tabib istana: sayatan yang presisi itu cukup membuktikan peta rahasia di balik lukisan bukan sekadar rumor.",
+            "textEn": "You lay the fine paper-splitting blade you smuggled past the Cold Palace gate onto the table before the imperial physician: its clean edge is proof enough that the hidden map inside the painting is no rumor.",
+            "textZh": "你将当初暗藏过冷宫门禁的揭画薄刃放在太医面前：那道利落切口足以证明画中夹层密图绝非空穴来风。"
+          },
+          {
+            "conditions": { "flag": "W2016_CH01_CROWN_INKSTICK" },
+            "speakerId": "mc",
+            "spriteExpression": "warm",
+            "statDeltas": { "Restoration_Power": 6 },
+            "textVi": "Bạn mở khăn lụa đặt thỏi mực Tùng Yên khắc ấn Đông Cung lên án thư. Sắc mặt vị ngự y quái gở lập tức biến đổi: đó chính là tín vật của cố nhân năm xưa.",
+            "textId": "Kau membuka kain sutra dan meletakkan batang tinta pinus bersegel Istana Timur itu di atas meja tulis. Ekspresi tabib istana yang eksentrik itu langsung berubah: itulah tanda pengenal sahabat lamanya dulu.",
+            "textEn": "You unwrap the silk cloth and place the Eastern Palace pine-soot inkstick on the desk. The eccentric physician's expression shifts at once: it is the token of an old confidant from years past.",
+            "textZh": "你解开丝帕，将刻有东宫印记的松烟墨置于书案之上。那位古怪太医脸色骤变：那正是昔年故人的信物。"
+          },
+          {
+            "conditions": { "flag": "W2016_CH01_MUGWORT_WARMER" },
+            "speakerId": "mc",
+            "spriteExpression": "warm",
+            "statDeltas": { "Prince_Sight_Will": 8 },
+            "textVi": "Bạn nhắc tới phương pháp hun ngải cứu giảm hàn khí mắt mà bạn đã kiên trì giữ ấm cho Lý Thừa Uyên suốt từ đêm đầu tiên ở Lãnh Cung. Vị ngự y khẽ gật đầu, ánh mắt nể trọng.",
+            "textId": "Kau menyebutkan metode pengasapan mugwort untuk meredakan hawa dingin pada mata yang terus kau jaga hangat bagi Li Chengyuan sejak malam pertama di Istana Dingin. Tabib istana itu mengangguk pelan dengan tatapan penuh hormat.",
+            "textEn": "You describe the mugwort-warming method to ease cold stagnation in the eyes that you kept up for Li Chengyuan since your first night in the Cold Palace. The physician nods slowly, respect dawning in his gaze.",
+            "textZh": "你提及自入冷宫第一夜起便坚持替李承渊驱寒护目的艾灸温敷之法。太医微微颔首，眼中浮起几分敬重。"
+          }
+        ]
+      }
+    }
+  ]
+}

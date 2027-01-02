@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "storyId": "w2_s06",
+  "titleVi": "Trước Khi Mùa Hạ Khép Lại",
+  "mode": "non_destructive_3stage_consequence_overlay",
+  "designPattern": "Immediate emotional reaction -> Mid-chapter character memory callback -> Multi-chapter payoff",
+  "arcs": [
+    {
+      "arcId": "s06_station_reunion_distance",
+      "summary": "Eliminates the zero-effect fake choice on Chapter 1 station reunion (ch01.s01.n013) by wiring real stat/relationship deltas, a Chapter 2 Grandma Lam observation, and a Chapter 14 emotional payoff.",
+      "stage1_immediate": {
+        "chapter": 1,
+        "sceneId": "ch01.s01",
+        "choiceNodeId": "ch01.s01.n013",
+        "options": [
+          {
+            "optionId": "ch01.s01.n013.c_a",
+            "addFlags": { "S06_CH01_WARM_TO_LUCTRI": true },
+            "addStatDeltas": { "Truth_Progress": 4 },
+            "addRelDeltas": { "luc_tri": { "Affection": 6, "Trust": 4 }, "tong_thanh_da": { "Rivalry": 2 } },
+            "reactionNode": {
+              "speakerId": "luc_tri",
+              "spriteExpression": "warm",
+              "textVi": "Lục Trì thoáng sững lại nửa giây trước nụ cười tự nhiên của bạn, rồi bờ vai căng cứng của cậu khẽ thả lỏng: \"Cậu vẫn gọi tên tớ y như mùa hè năm ấy.\"",
+              "textId": "Lu Chi sempat tertegun setengah detik melihat senyum alamimu, lalu bahunya yang tegang perlahan melonggar: \"Kau masih memanggil namaku persis seperti musim panas tahun itu.\"",
+              "textEn": "Lu Chi freezes for half a second at your natural smile, then his tense shoulders quietly relax: \"You still say my name just like that summer years ago.\"",
+              "textZh": "陆迟对着你自然的笑意微怔了半秒，紧绷的肩线缓缓松了下来：“你叫我名字的样子，还是和那年夏天一模一样。”"
+            }
+          },
+          {
+            "optionId": "ch01.s01.n013.c_b",
+            "addFlags": { "S06_CH01_BALANCED_DISTANCE": true },
+            "addStatDeltas": { "Court_Power": 4 },
+            "addRelDeltas": { "tong_thanh_da": { "Trust": 4 }, "luc_tri": { "Respect": 3 } },
+            "reactionNode": {
+              "speakerId": "tong_thanh_da",
+              "spriteExpression": "warm",
+              "textVi": "Tống Thanh Dã nhận ra khoảng cách chừng mực bạn giữ bên cạnh cậu, khẽ nghiêng dù che nắng sang phía bạn: \"Đi thôi, bà ngoại đang đợi cơm trưa ở nhà.\"",
+              "textId": "Song Qingye menyadari jarak sopan yang kau jaga di sisinya, lalu memiringkan payung peneduh ke arahmu: \"Ayo pulang, Nenek Lin sudah menunggu makan siang di rumah.\"",
+              "textEn": "Song Qingye notices the measured poise you keep beside him and tilts the sun umbrella gently your way: \"Let's head back. Grandma Lin is waiting with lunch at home.\"",
+              "textZh": "宋清野察觉到你分寸得当的距离感，轻轻把遮阳伞往你这边倾了倾：“走吧，林外婆在家等着吃午饭呢。”"
+            }
+          },
+          {
+            "optionId": "ch01.s01.n013.c_c",
+            "addFlags": { "S06_CH01_LEANED_ON_THANHDA": true },
+            "addStatDeltas": { "Court_Power": 3 },
+            "addRelDeltas": { "tong_thanh_da": { "Affection": 6, "Trust": 5 }, "luc_tri": { "Affection": -2 } },
+            "reactionNode": {
+              "speakerId": "luc_tri",
+              "spriteExpression": "vulnerable",
+              "textVi": "Bạn quay hẳn sang hỏi Tống Thanh Dã về chiếc xe ngoài cổng. Lục Trì khẽ thu bàn tay vừa định giơ ra, ánh mắt lặng đi sau tán phượng nắng gắt.",
+              "textId": "Kau langsung menoleh untuk bertanya pada Song Qingye soal kendaraan di luar gerbang. Lu Chi perlahan menarik tangannya yang hampir terulur, tatapannya meredup di bawah bayangan pohon flamboyan yang terik.",
+              "textEn": "You turn straight to Song Qingye to ask about the ride outside the gate. Lu Chi quietly pulls back the hand he had started to raise, his gaze dimming beneath the harsh summer canopy.",
+              "textZh": "你径直转向宋清野问起门外的车。陆迟悄悄收回刚想抬起的手，目光在灼热的凤凰木影下黯了下去。"
+            }
+          }
+        ]
+      },
+      "stage2_callback": {
+        "chapter": 2,
+        "sceneId": "ch02.s01",
+        "anchorNodeId": "ch02.s01.n001",
+        "insertPosition": "after",
+        "variants": [
+          {
+            "conditions": { "flag": "S06_CH01_WARM_TO_LUCTRI" },
+            "speakerId": "ba_ngoai_lam",
+            "spriteExpression": "warm",
+            "textVi": "Bà Ngoại Lâm cười hiền, ghé tai bạn nói nhỏ: \"Hồi nãy bà thấy thằng Lục Trì đi ngang cổng mà cứ ngoái lại mãi. Cháu chịu mở lòng nói chuyện với nó rồi à?\"",
+            "textId": "Nenek Lin tersenyum lembut lalu berbisik di dekat telingamu: \"Tadi Nenek melihat Lu Chi lewat di depan gerbang sambil terus menoleh ke belakang. Kau sudah mau membuka hati dan bicara dengannya lagi?\"",
+            "textEn": "Grandma Lin smiles warmly and leans in to whisper: \"Earlier I saw Lu Chi walk past the gate and keep looking back. Have you finally opened up to talking with him again?\"",
+            "textZh": "林外婆慈祥地笑着，凑到你耳边轻声道：“刚才外婆看见陆迟从门口经过，一步三回头。你肯敞开心扉跟他说说话啦？”"
+          },
+          {
+            "conditions": { "flag": "S06_CH01_BALANCED_DISTANCE" },
+            "speakerId": "ba_ngoai_lam",
+            "spriteExpression": "warm",
+            "textVi": "Bà Ngoại Lâm xoa tay bạn: \"Cháu của bà lớn thật rồi, gặp chuyện khó xử ở bến xe cũng giữ được vẻ điềm đạm. Vào uống ly nước sấu mát đã.\"",
+            "textId": "Nenek Lin menepuk lembut tanganmu: \"Cucu Nenek benar-benar sudah dewasa, menghadapi situasi canggung di terminal pun tetap tenang. Ayo masuk dan minum segelas minuman dingin dulu.\"",
+            "textEn": "Grandma Lin pats your hand affectionately: \"You really have grown up, staying so calm even through an awkward reunion at the station. Come inside for a cold drink first.\"",
+            "textZh": "林外婆轻拍着你的手背：“外婆的孙女真的长大了，在车站碰上尴尬场面也能沉得住气。先进屋喝杯冰饮吧。”"
+          },
+          {
+            "conditions": { "flag": "S06_CH01_LEANED_ON_THANHDA" },
+            "speakerId": "ba_ngoai_lam",
+            "spriteExpression": "warm",
+            "textVi": "Bà Ngoại Lâm nhìn Tống Thanh Dã đang xách vali giúp bạn, gật gù: \"May có thằng Thanh Dã lúc nào cũng ở cạnh đỡ đần cho cháu. Hai đứa cứ như hồi cấp ba vậy.\"",
+            "textId": "Nenek Lin memandang Song Qingye yang sedang membawakan kopermu sambil mengangguk: \"Untung ada Qingye yang selalu ada di sisimu untuk membantu. Kalian berdua masih persis seperti saat SMA.\"",
+            "textEn": "Grandma Lin watches Song Qingye carrying your suitcase and nods fondly: \"Good thing Qingye is always right there to look out for you. You two are just like back in high school.\"",
+            "textZh": "林外婆看着正帮你拎行李箱的宋清野，欣慰地点点头：“多亏清野总在身边照应着你。你们俩还是跟高中时一样。”"
+          }
+        ]
+      },
+      "stage3_payoff": {
+        "chapter": 14,
+        "sceneId": "ch14.s01",
+        "anchorNodeId": "ch14.s01.n001",
+        "insertPosition": "after",
+        "variants": [
+          {
+            "conditions": { "flag": "S06_CH01_WARM_TO_LUCTRI" },
+            "speakerId": "ba_ngoai_lam",
+            "spriteExpression": "warm",
+            "relDeltas": { "luc_tri": { "Trust": 5 } },
+            "textVi": "\"Chiều qua thằng Lục Trì có ghé gửi lá nếp nhờ bà nấu chè cho cháu. Nó bảo từ hôm gặp lại ở bến xe, nó mới dám tin mùa hè này vẫn còn kịp nói lời xin lỗi.\"",
+            "textId": "\"Kemarin sore Lu Chi mampir menitipkan daun pandan untuk Nenek buatkan dessert untukmu. Ia bilang sejak bertemu lagi di terminal, barulah ia berani percaya musim panas ini belum terlambat untuk meminta maaf.\"",
+            "textEn": "\"Yesterday afternoon Lu Chi stopped by with fresh pandan leaves so I could make your favorite sweet soup. He said it was only after seeing you at the station that he dared believe this summer still gave him time to apologize.\"",
+            "textZh": "“昨天下午陆迟特意送了斑斓叶过来，托外婆给你煮甜汤。他说自从在车站重逢那天起，他才敢相信这个夏天还来得及说一声对不起。”"
+          },
+          {
+            "conditions": { "flag": "S06_CH01_BALANCED_DISTANCE" },
+            "speakerId": "ba_ngoai_lam",
+            "spriteExpression": "neutral",
+            "statDeltas": { "Court_Power": 5 },
+            "textVi": "\"Bà biết cháu luôn giữ chừng mực để không ai bị tổn thương, nhưng tình cảm mùa hạ đâu thể chia đôi mãi được, cháu gái ạ.\"",
+            "textId": "\"Nenek tahu kau selalu menjaga batas agar tak ada yang terluka, tetapi perasaan musim panas tidak bisa terus dibagi dua selamanya, Nak.\"",
+            "textEn": "\"I know you always keep a careful balance so no one gets hurt, sweetheart, but summer feelings cannot stay split down the middle forever.\"",
+            "textZh": "“外婆知道你总是守着分寸不想伤了谁，可夏天的心意哪能一直一分为二呀，傻孩子。”"
+          },
+          {
+            "conditions": { "flag": "S06_CH01_LEANED_ON_THANHDA" },
+            "speakerId": "ba_ngoai_lam",
+            "spriteExpression": "warm",
+            "relDeltas": { "tong_thanh_da": { "Affection": 6 } },
+            "textVi": "\"Từ hôm cháu chọn đi cùng Thanh Dã ở bến xe, bà thấy nó cười nhiều hẳn lên. Có những người chỉ cần cháu quay đầu nhìn một lần là đủ.\"",
+            "textId": "\"Sejak hari kau memilih berjalan bersama Qingye di terminal, Nenek melihat ia jauh lebih sering tersenyum. Ada orang-orang yang hanya butuh satu kali tolehan darimu, dan itu sudah cukup.\"",
+            "textEn": "\"Ever since you chose to walk with Qingye at the station, I have seen him smiling so much more. For some people, all it takes is for you to look their way once.\"",
+            "textZh": "“自从在车站那天你选了和清野一起走，外婆见他笑得明显多了。有些人啊，只要你回头看他一眼就足够了。”"
+          }
+        ]
+      }
+    }
+  ]
+}

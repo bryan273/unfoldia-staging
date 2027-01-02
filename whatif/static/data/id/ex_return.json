@@ -1,0 +1,5302 @@
+{
+  "id": "ex_return",
+  "cat": "love",
+  "order": 10,
+  "category": "Cinta & Hubungan",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": true,
+  "title": "Mantanmu Ingin Mencoba Satu Musim Lagi",
+  "question": "Klausul Kembali",
+  "blurb": "Setahun setelah putus, dia mengirim pesan bahwa dirinya sudah berubah, memberimu satu musim untuk mempertaruhkan terbukanya kembali luka lama.",
+  "anim": [
+    "cafe",
+    {
+      "time": "dawn",
+      "obj": "secret_chat"
+    }
+  ],
+  "queries": [
+    "前任回头 复合 还是 彻底放下 真实经历"
+  ],
+  "indicators": [
+    {
+      "id": "trust_reserve",
+      "icon": "heart",
+      "start": 50,
+      "label": "Cadangan Kepercayaan",
+      "hint": "Seberapa besar hatimu yang berjaga bersedia terbuka kembali."
+    },
+    {
+      "id": "boundary_clarity",
+      "icon": "door",
+      "start": 50,
+      "label": "Kejelasan Batas",
+      "hint": "Seberapa jelas kamu bisa menamai dan menjaga batasanmu."
+    },
+    {
+      "id": "growth_evidence",
+      "icon": "trending",
+      "start": 50,
+      "label": "Bukti Perubahan",
+      "hint": "Bukti nyata bahwa mantanmu benar-benar sudah berubah."
+    },
+    {
+      "id": "friend_support",
+      "icon": "users",
+      "start": 50,
+      "label": "Dukungan Teman",
+      "hint": "Seberapa besar lingkaran terdekatmu mendukung keputusanmu."
+    },
+    {
+      "id": "time_pressure",
+      "icon": "clock",
+      "start": 50,
+      "label": "Tekanan Waktu",
+      "hint": "Seberapa mendesak keputusan ini terasa dipaksakan padamu."
+    }
+  ],
+  "profile": [
+    {
+      "id": "last_break",
+      "label": "Siapa yang mengakhiri bab sebelumnya?",
+      "type": "select",
+      "why": "Orang yang pergi sering membawa rasa bersalah dan harapan yang berbeda.",
+      "options": [
+        [
+          "me",
+          "Aku yang mengakhirinya"
+        ],
+        [
+          "them",
+          "Dia yang mengakhirinya"
+        ],
+        [
+          "mutual",
+          "Kami berdua membiarkannya padam"
+        ]
+      ]
+    },
+    {
+      "id": "pace",
+      "label": "Ritme apa yang terasa aman bagimu sekarang?",
+      "type": "select",
+      "why": "Irama alamimu menentukan apakah kencan terstruktur terasa seperti kepedulian atau kendali.",
+      "options": [
+        [
+          "slow",
+          "Pelan, terstruktur, ada titik evaluasi"
+        ],
+        [
+          "friends",
+          "Murni teman, tanpa romansa"
+        ],
+        [
+          "closed",
+          "Tutup buku, tanpa kontak"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Kencan Pelan Terstruktur",
+      "summary": "Setujui enam minggu kencan ringan namun jujur sepenuhnya dengan titik evaluasi yang jelas dan tinjauan di akhir.",
+      "prologue": "Kamu mengirim pesan dengan tiga aturan: satu kencan per minggu, tidak menginap, dan obrolan jujur di minggu keenam. Dia membalas satu kata: 'Sepakat.'",
+      "best": [
+        "Evaluasi mingguan saat keduanya menyebut satu ketakutan dan satu harapan",
+        "Daftar tertulis tentang apa yang sudah berubah dan apa yang belum"
+      ],
+      "costs": [
+        "Luka lama terbuka lagi di kencan kedua dan kamu menangis di dalam mobil",
+        "Teman-teman memutar mata dan satu orang berhenti menanyakan kabarmu"
+      ],
+      "assumptions": [
+        "Mantanmu tahan diuji tanpa langsung bersikap dingin",
+        "Kamu bisa bilang 'belum saatnya' tanpa runtuh dalam rasa bersalah"
+      ],
+      "zone": "cafe_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "start_event": "a1",
+      "anim": [
+        "cafe",
+        {
+          "time": "love",
+          "obj": "cafe_espresso"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Murni Teman, Garis Tegas",
+      "summary": "Pertahankan dia dalam hidupmu hanya sebagai teman, dengan aturan tegas soal uang, waktu, dan ruang fisik.",
+      "prologue": "Kalian bertemu di bangku taman dan kamu membacakan syaratmu dengan lantang: tanpa telepon larut malam, tanpa pinjam uang, tanpa godaan. Dia mengangguk pelan lalu bertanya apakah ngopi minggu depan dihitung pelanggaran.",
+      "best": [
+        "Kalender bersama yang menjaga kontak tetap ringan dan terprediksi",
+        "Seorang teman yang mengingatkan jika ada gerak tergelincir kembali ke pola lama"
+      ],
+      "costs": [
+        "Pelukan perpisahan bertahan satu detik terlalu lama",
+        "Pukul 2 pagi kamu bertanya-tanya apakah kamu sedang membohongi diri sendiri"
+      ],
+      "assumptions": [
+        "Pertemanan bisa bertahan tanpa harapan romantis",
+        "Mantanmu tidak akan memanfaatkan kedekatan untuk mendorong batas"
+      ],
+      "zone": "campus_quad",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "start_event": "b1",
+      "anim": [
+        "hearth",
+        {
+          "time": "day",
+          "obj": "shield_boundary"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Tutup Bab Ini",
+      "summary": "Ucapkan terima kasih atas pesannya, kembalikan kotak barang terakhir, dan akhiri kontak dengan santun dan tuntas.",
+      "prologue": "Kamu mengemas hoodie yang tertinggal, tangkapan layar daftar putar, dan bunga kering itu. Kamu menulis catatan singkat: 'Aku senang kamu bertumbuh. Aku tidak akan kembali.'",
+      "best": [
+        "Perpisahan bersih yang tidak menyisakan tab terbuka di kepalamu",
+        "Ruang untuk membangun kembali pagi-pagi yang hanya milikmu"
+      ],
+      "costs": [
+        "Sepekan yang sunyi saat kamu merindukan suara mereka",
+        "Satu teman bersama yang menganggapmu terlalu keras"
+      ],
+      "assumptions": [
+        "Penutupan lebih berbelas kasih daripada kata 'mungkin' yang berlarut-larut",
+        "Kamu bisa berduka tanpa membuka kembali pintu itu"
+      ],
+      "zone": "airport_gate",
+      "mood": "night",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "start_event": "c1",
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Satu Jam Jujur Pertama",
+      "narrative": "Kalian bertemu di meja kafe tempatmu dulu pertama kali menyatakan perasaan. Dia datang lebih awal, tangannya melingkari cangkir, dan menggeser daftar tulisan tangan melintasi meja: pemicu, permintaan maaf, janji. Daftar itu spesifik, tidak dipoles, dan tulus sampai terasa menakutkan.",
+      "prompt": "Dia bertanya apa yang kamu butuhkan agar merasa aman. Kamu menjawab dengan kebenaran atau menjaganya tetap ringan?",
+      "scene": {
+        "caption": "Dua cangkir, satu daftar, dan dengung pelan mesin espresso."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kamu menyetujui kencan pelan terstruktur karena kamu menginginkan bukti, bukan janji. Daftar ini adalah bukti nyata pertamamu.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jawab dengan kebenaran, bahkan bagian-bagian yang pahit.",
+          "tradeoff": "Kamu membuka ketakutanmu dan berisiko membuatnya takut pergi, tapi kamu menetapkan standar kejujuran.",
+          "deltas": {
+            "trust_reserve": 5,
+            "boundary_clarity": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia mendengarkan tanpa bergeming",
+              "text": "Dia mengangguk, menambahkan ketakutanmu ke daftarnya, dan berkata, 'Aku bisa jalani itu.' Udara terasa lebih ringan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "boundary_clarity": 5,
+                "growth_evidence": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia sempat terhenyak, lalu pulih",
+              "text": "Selama sedetik wajahnya meredup. Lalu dia menarik napas dan berkata, 'Itu adil.' Kamu bertanya-tanya apakah dia sungguh-sungguh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": 5,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Jaga tetap ringan, uji ombak dulu.",
+          "tradeoff": "Kamu melindungi diri, tapi melewatkan peluang memperdalam kepercayaan sejak awal.",
+          "deltas": {
+            "trust_reserve": -5,
+            "boundary_clarity": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia meniru sikap ringanmu",
+              "text": "Dia tertawa dan mengarahkan obrolan ke topik yang lebih aman. Menyenangkan, tapi kamu pulang tanpa tahu jauh lebih banyak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -5,
+                "growth_evidence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia menuntut kedalaman",
+              "text": "Dia meletakkan cangkirnya. 'Kukira kita sepakat soal kejujuran.' Kekecewaannya tampak jelas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Akui bahwa kamu belum siap dengan daftar ini.",
+          "tradeoff": "Kamu menunjukkan kerentanan, tapi berisiko membuatnya mengira kamu tidak berkomitmen.",
+          "deltas": {
+            "trust_reserve": 5,
+            "boundary_clarity": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia menghargai kejujuranmu",
+              "text": "Dia melipat daftar itu dan berkata, 'Kalau begitu kita jalan lebih pelan.' Kamu merasa dilihat, tapi juga seperti sedang macet.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "boundary_clarity": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia tampak terpukul",
+              "text": "Dia memasukkan daftar itu ke tasnya. 'Kukira kamu menginginkan ini.' Jarak di antara kalian melebar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "growth_evidence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum dalam Keseharian",
+      "narrative": "Setelah empat kali kencan, kamu melihat perubahan kecil: dia mengabari saat akan terlambat, menanyakan harimu, dan mengingat nama kakakmu. Malam ini dia mengusulkan memasak di tempatmu alih-alih makan di restoran. Rasanya seperti ujian kepercayaan.",
+      "prompt": "Apakah kamu mengundangnya masuk ke ruangmu, atau tetap menjaga batas?",
+      "scene": {
+        "caption": "Dapurmu, sepanci saus yang mendidih pelan, dan sebotol anggur yang dia bawa."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kencan terstruktur mulai bekerja. Kamu melihat bukti pertumbuhan nyata dalam tindakannya, bukan sekadar kata-kata.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Undang dia masuk dan masak bersama.",
+          "tradeoff": "Kamu membiarkannya masuk ke ruang amanmu, mempertaruhkan kenyamanan demi kedekatan.",
+          "deltas": {
+            "trust_reserve": 10,
+            "boundary_clarity": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Irama yang mengalir mudah",
+              "text": "Kamu memotong, dia mengaduk, dan obrolan mengalir. Rasanya alami hingga terasa berbahaya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "growth_evidence": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Momen yang canggung",
+              "text": "Dia tidak sengaja memakai wajan yang salah, dan kamu membentaknya. Dia minta maaf, tapi suasana meredup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Usulkan makan di restoran saja.",
+          "tradeoff": "Kamu menjaga ruang pribadimu tetap tertutup, tapi bisa memberi sinyal jarak.",
+          "deltas": {
+            "trust_reserve": -5,
+            "boundary_clarity": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia menyembunyikan kekecewaannya",
+              "text": "Dia cepat setuju, tapi kamu menangkap kilasan luka. Malam itu menyenangkan namun tetap berjarak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -5,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia menegurmu langsung",
+              "text": "Dia bertanya apakah kamu menghindari berduaan dengannya. Kamu mengaku bahwa kamu takut.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": 5,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta dia pulang setelah makan malam.",
+          "tradeoff": "Kamu menegakkan batas, tapi berisiko terlihat dingin.",
+          "deltas": {
+            "trust_reserve": -10,
+            "boundary_clarity": 12
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia menghormatinya",
+              "text": "Dia mengangguk, mengemasi barangnya, dan berkata, 'Terima kasih sudah bilang.' Kamu merasa lega sekaligus kesepian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -5,
+                "boundary_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia memprotes",
+              "text": "Dia berargumen bahwa dia sudah bersabar. Kamu bertahan pada sikapmu, tapi malam itu berakhir dengan frustrasi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Gesekan di Kencan Keempat",
+      "narrative": "Kencan dimulai dengan baik, tapi saat kamu menyinggung pesta seorang teman, dia menegang. 'Kamu tidak mengajakku?' Dia mengingatkan bahwa kamu sepakat untuk terbuka. Kamu merasakan pola lama: lukanya berubah menjadi kesalahanmu.",
+      "prompt": "Bagaimana kamu menangani benturan itu?",
+      "scene": {
+        "caption": "Bangku taman saat senja, undangan pesta itu masih terbuka di ponselmu."
+      },
+      "zone": "campus_quad",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kejujuran di bulan pertama belum berubah menjadi kepercayaan yang mudah. Ini ujian apakah struktur kalian mampu bertahan.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta maaf dan ajak dia ikut.",
+          "tradeoff": "Kamu meredakan keadaan, tapi memperkuat anggapan bahwa reaksinya berhasil menekanmu.",
+          "deltas": {
+            "trust_reserve": 5,
+            "boundary_clarity": -10
+          },
+          "zone": "campus_quad",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia melunak",
+              "text": "Dia tersenyum dan berterima kasih. Namun kamu bertanya-tanya apakah kamu baru saja mengajarinya untuk mendesak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 5,
+                "boundary_clarity": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia mendesak lebih jauh",
+              "text": "Dia bertanya kenapa kamu tidak memikirkannya sendiri. Obrolan berputar turun menjadi keributan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "boundary_clarity": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pertahankan sikapmu: itu undangan khusus teman.",
+          "tradeoff": "Kamu menegaskan batas, tapi berisiko memicu pertengkaran.",
+          "deltas": {
+            "trust_reserve": -5,
+            "boundary_clarity": 10
+          },
+          "zone": "campus_quad",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia mengalah",
+              "text": "Dia menghela napas dan mengakui dirinya bereaksi berlebihan. Kemenangan kecil untuk batasan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 5,
+                "boundary_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia memperkeruh suasana",
+              "text": "Dia menuduhmu menutup diri. Pertengkaran itu membuatmu terguncang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan jeda dan tinjau ulang aturannya.",
+          "tradeoff": "Kamu menurunkan tensi, tapi bisa terlihat menghindar.",
+          "deltas": {
+            "trust_reserve": 0,
+            "boundary_clarity": 5
+          },
+          "zone": "campus_quad",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia sepakat untuk mendinginkan kepala",
+              "text": "Kalian berpisah untuk malam itu. Keesokan harinya, dia mengirim pesan permintaan maaf.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 5,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia menganggapnya penolakan",
+              "text": "Dia berjalan pergi tanpa sepatah kata. Kamu bertanya-tanya apakah struktur ini terlalu kaku.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "boundary_clarity": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Tinjauan Titik Evaluasi",
+      "narrative": "Delapan bulan berjalan, kalian duduk di bangku yang menghadap ke sungai. Aturan menyatakan sudah waktunya evaluasi. Dia menepati setiap janji, tapi kamu masih sempat menegang saat dia hendak menggenggam tanganmu. Dia bertanya, 'Kita sekarang di mana?'",
+      "prompt": "Apakah kamu mengakui rasa takut yang tersisa atau berpura-pura semuanya sudah hilang?",
+      "scene": {
+        "caption": "Bangku di gardu pandang tepi sungai, lampu kota mulai menyala berkelip."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kamu sudah membangun cadangan kepercayaan, tapi luka lama belum pulih sepenuhnya. Inilah momen untuk jujur soal itu.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Akui kamu masih merasa takut.",
+          "tradeoff": "Kamu berisiko membuatnya merasa kurang dihargai, tapi kamu tetap setia pada aturan kejujuran.",
+          "deltas": {
+            "trust_reserve": 5,
+            "boundary_clarity": 5
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia berterima kasih padamu",
+              "text": "Dia bilang lebih baik mendengar ketakutan daripada kedamaian palsu. Kamu merasakan sebuah pergeseran.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "growth_evidence": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia terlihat lelah",
+              "text": "Dia mengangguk pelan. 'Kuharap kita sudah melewati fase ini.' Jarak terasa melebar lagi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Katakan kamu siap melangkah maju.",
+          "tradeoff": "Kamu memberinya harapan, tapi mungkin sedang membohongi dirimu sendiri.",
+          "deltas": {
+            "trust_reserve": 10,
+            "boundary_clarity": -5
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia memercayaimu",
+              "text": "Wajahnya berbinar. Kamu merasakan gelombang hangat, sekaligus sebersit keraguan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "boundary_clarity": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia mencium keraguanmu",
+              "text": "Dia memiringkan kepala. 'Kamu yakin?' Pertanyaan itu menggantung di udara.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "boundary_clarity": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta lebih banyak waktu sebelum memutuskan.",
+          "tradeoff": "Kamu menunda keputusan berat, tapi berisiko membuatnya merasa digantung.",
+          "deltas": {
+            "trust_reserve": -5,
+            "boundary_clarity": 10
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia setuju dengan berat hati",
+              "text": "Dia bilang oke, tapi rahangnya mengeras. Kamu bertanya-tanya apakah waktu akan membantu atau melukai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -5,
+                "boundary_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia membantah balik",
+              "text": "'Kita sepakat delapan bulan. Aku sudah melakukan semua yang kamu minta.' Kekecewaannya terasa mentah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Bulan 12: Penentuan",
+      "title": "Perhitungan Klausul Kembali",
+      "narrative": "Tepat setahun sejak dia kembali, kalian berdiri di gerbang keberangkatan bandara. Dia akan terbang untuk wawancara kerja dan menginginkan jawaban: kamu ikut melangkah masuk, atau keluar? Masa kencan terstruktur sudah berakhir. Klausulnya jatuh tempo.",
+      "prompt": "Apa yang kamu katakan?",
+      "scene": {
+        "caption": "Papan keberangkatan berkedip. Kopernya tergeletak di antara kalian."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "suitcase",
+      "why": {
+        "text": "Segala hal yang berhasil atau gagal kalian bangun bermuara di detik ini. Semua buktinya sudah ada di depan mata.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Katakan kamu ikut masuk, sepenuhnya.",
+          "tradeoff": "Kamu melompat dan mempertaruhkan segalanya pada pertumbuhannya.",
+          "deltas": {
+            "trust_reserve": 10,
+            "growth_evidence": 5
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia menjatuhkan kopernya",
+              "text": "Dia memelukmu sambil berbisik, 'Terima kasih.' Kamu merasakan beban satu tahun itu terangkat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 12,
+                "growth_evidence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 65
+                    }
+                  },
+                  "add": 20
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia ragu sejenak",
+              "text": "Dia tersenyum, tapi matanya goyah. 'Kamu yakin?' Keraguan itu terasa menyengat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": 5,
+                "growth_evidence": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Katakan kamu butuh lebih banyak waktu.",
+          "tradeoff": "Kamu melindungi dirimu, tapi mungkin kehilangannya untuk selamanya.",
+          "deltas": {
+            "trust_reserve": -10,
+            "boundary_clarity": 10
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia mengangguk lalu naik pesawat",
+              "text": "Dia bilang akan menunggu, tapi kamu melihat lukanya. Gerbang pun tertutup.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -10,
+                "boundary_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia melangkah pergi",
+              "text": "Dia mengangkat kopernya tanpa sepatah kata. Kamu tertinggal berdiri sendirian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -12,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Akhiri saja, untuk selamanya.",
+          "tradeoff": "Kamu menutup bab ini, tapi kehilangan segala kemungkinan bersama.",
+          "deltas": {
+            "trust_reserve": -12,
+            "boundary_clarity": 12
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia menerimanya",
+              "text": "Dia mengangguk dengan mata berkaca-kaca dan berkata, 'Aku mengerti.' Kamu merasakan kelegaan yang aneh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -10,
+                "boundary_clarity": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia memperjuangkannya",
+              "text": "Dia memohon satu kesempatan lagi. Kamu bertahan teguh, tapi rasa sakitnya tajam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -12,
+                "boundary_clarity": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Syarat di Atas Meja",
+      "narrative": "Kamu menggeser daftar tulisan tangan melintasi meja kafe. Dia membacanya dua kali, rahang menegang, lalu tertawa terlalu keras. 'Tidak ada telepon malam? Tidak pinjam uang? Kamu pikir aku api yang harus kamu kurung?' Barista melirik ke arah kalian. Jantungmu berdegup kencang.",
+      "prompt": "Dia menolak aturan-aturan itu. Bagaimana kamu menjaga garis batasmu?",
+      "scene": {
+        "caption": "Dua cangkir kopi, selembar kertas terlipat di antara kalian, cahaya pagi memotong meja."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu memasang batas untuk melindungi diri, tapi dia melihatnya sebagai sangkar. Ujian pertama adalah apakah dia bisa menghormati syaratmu tanpa membuatmu merasa kejam.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bertahan teguh: 'Ini syaratku. Terima atau tinggalkan.'",
+          "tradeoff": "Kamu berisiko kehilangan pertemanan sepenuhnya, tapi harga dirimu tetap utuh.",
+          "deltas": {
+            "trust_reserve": -5,
+            "boundary_clarity": 12,
+            "friend_support": -5,
+            "time_pressure": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia menghela napas dan mengangguk",
+              "text": "Dia melipat kertas itu dan memasukkannya ke saku. 'Oke. Aku bisa jalani itu.' Ketegangan mencair, dan kalian menyesap kopi dalam hening yang lebih tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "boundary_clarity": 5,
+                "friend_support": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia melawan lebih keras",
+              "text": "Dia mendengus. 'Kamu memperlakukanku seperti anak kecil.' Dia berdiri, kursi berderit. 'Hubungi aku kalau sudah siap bersikap masuk akal.' Dia berjalan keluar, meninggalkan daftarmu di meja.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -12,
+                "boundary_clarity": 5,
+                "friend_support": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Melunak: 'Aku tidak bermaksud mengontrolmu. Aku hanya butuh merasa aman.'",
+          "tradeoff": "Kamu menunjukkan kerapuhan yang bisa mengundang empati, tapi juga bisa terdengar seperti kelemahan.",
+          "deltas": {
+            "trust_reserve": 10,
+            "boundary_clarity": -5,
+            "friend_support": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia ikut melunak",
+              "text": "Bahunya turun. 'Aku paham. Sungguh.' Tangannya mengulur lalu berhenti sebelum menyentuh tanganmu. 'Aku akan coba hormati itu.' Kamu merasakan percikan harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "friend_support": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia mendengar celah",
+              "text": "Dia mencondongkan badan, matanya tajam. 'Jadi aturannya bisa fleksibel?' Kamu sadar sikap lunakmu memberinya ruang tawar. Daftar itu kini terasa kurang kokoh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "boundary_clarity": -10,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Kompromi: 'Mari tinjau ulang aturannya sebulan lagi.'",
+          "tradeoff": "Kamu mengulur waktu, tapi batasannya tetap kabur, dan kamu mungkin menyesali penundaan ini.",
+          "deltas": {
+            "trust_reserve": 5,
+            "boundary_clarity": -10,
+            "time_pressure": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia setuju terlalu cepat",
+              "text": "Dia tersenyum lega. 'Kedengarannya adil.' Tapi kamu sadar dia menghindari tatapanmu. Aturan itu kini terasa seperti draf, bukan kontrak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 5,
+                "boundary_clarity": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia menganggapnya kemenangan",
+              "text": "Dia menyeringai. 'Berarti aku punya sebulan untuk mengubah pikiranmu.' Dia mengedip, dan kamu sadar kamu baru memberinya celah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "boundary_clarity": -10,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "time_pressure": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Irama yang Bertahan",
+      "narrative": "Dia mematuhi aturan selama tiga bulan. Tidak ada telepon larut malam, tidak meminjam uang, tidak menggoda. Malam ini dia membantumu membawa belanjaan, lalu berhenti di depan pintu. 'Ini menyenangkan,' katanya. 'Sekadar teman. Tapi kadang aku bertanya-tanya apakah kita sedang berpura-pura.'",
+      "prompt": "Batasan berjalan baik, tapi dia mulai menguji garis emosional. Bagaimana kamu merespons?",
+      "scene": {
+        "caption": "Kantong belanjaan di meja dapur, tanganmu di gagang pintu, matanya menatap matamu."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Struktur itu telah menciptakan rasa aman, tapi sekarang dia bertanya apakah aturan ini dinding atau jembatan. Jawabanmu akan menentukan apakah pertemanan ini bisa menguat atau harus tetap berjaga.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tegaskan ulang: 'Kita berteman. Itu yang kita sepakati.'",
+          "tradeoff": "Kamu menjaga batas tetap jelas, tapi mungkin menutup peluang untuk melangkah lebih jauh.",
+          "deltas": {
+            "trust_reserve": -5,
+            "boundary_clarity": 10,
+            "friend_support": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia menerimanya",
+              "text": "Dia mengangguk dengan sedikit sedih. 'Kamu benar. Maaf.' Dia pergi, dan kamu merasakan beban aturanmu sendiri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "boundary_clarity": 5,
+                "trust_reserve": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia menarik diri",
+              "text": "Dia mundur dengan tatapan terluka. 'Benar. Teman.' Dia pergi tanpa pelukan, dan kamu bertanya-tanya apakah kamu kehilangan lebih banyak dari niatmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "friend_support": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Akui: 'Aku juga bertanya-tanya. Tapi aku takut mengubah aturan.'",
+          "tradeoff": "Kamu memperlihatkan ketakutanmu, yang bisa mengundang kelembutan atau dianggap sinyal campur aduk.",
+          "deltas": {
+            "trust_reserve": 10,
+            "boundary_clarity": -5,
+            "friend_support": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia juga berbagi ketakutannya",
+              "text": "Dia mengembuskan napas. 'Aku juga. Tapi mungkin kita bisa takut bersama.' Dia meremas tanganmu sekali, lalu melepasnya. Aturan itu tak lagi terasa seperti tembok.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "friend_support": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "friend_support": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia menganggapnya undangan",
+              "text": "Dia mencondongkan badan. 'Kalau begitu mari kita ubah.' Kamu mundur, dan momen itu berubah masam. Kamu sadar kejujuranmu memberinya harapan yang tidak kamu maksudkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "boundary_clarity": -10,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Alihkan dengan candaan: 'Kamu mau kabur dari tugas cuci piring ya?'",
+          "tradeoff": "Kamu mencairkan ketegangan, tapi menghindari pertanyaan sebenarnya yang bisa membusuk di dalam.",
+          "deltas": {
+            "trust_reserve": 0,
+            "boundary_clarity": 0,
+            "friend_support": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia tertawa dan membiarkannya lewat",
+              "text": "Dia terkekeh. 'Ketahuan deh.' Momen itu berlalu, tapi kalian berdua tahu ada sesuatu yang belum terucap.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "friend_support": 5,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia menegurmu",
+              "text": "Dia tidak tertawa. 'Kamu selalu begitu. Menghindar.' Dia pergi, meninggalkanmu bersama piring kotor dan simpul di perut.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "friend_support": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Retak di Dinding",
+      "narrative": "Dia melanggar aturan. Telepon larut malam soal krisis, lalu permintaan pinjam uang sewa kamar. Kamu menolak. Sekarang dia menjauh, dan teman-teman bersama menyebutmu bersikap dingin. Batas itu terasa seperti senjata.",
+      "prompt": "Dia menguji aturan dan membuat orang lain berbalik melawanmu. Bagaimana kamu menangani dampaknya?",
+      "scene": {
+        "caption": "Ponselmu menyala dengan pesan dari seorang teman: 'Katanya kamu terlalu keras.'"
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Aturan itu dibuat untuk melindungimu, tapi sekarang dipakai untuk melukismu sebagai tokoh jahat. Kamu harus memilih mempertahankan batas atau membengkokkannya demi menjaga kedamaian.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bertahan teguh: 'Aturan tetap aturan. Aku tidak akan minta maaf.'",
+          "tradeoff": "Kamu menjaga integritasmu, tapi bisa kehilangan pertemanan dan lingkaran sosialmu.",
+          "deltas": {
+            "trust_reserve": -10,
+            "boundary_clarity": 12,
+            "friend_support": -10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia mengalah",
+              "text": "Dia membalas pesan: 'Baik. Aku mengerti.' Keheningan setelahnya terasa berat, tapi kamu merasakan kelegaan yang aneh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "boundary_clarity": 5,
+                "trust_reserve": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia memanaskan situasi",
+              "text": "Dia mengunggah story samar soal 'teman palsu'. Teman-teman bersama ikut diam. Kamu sadar harga dari aturanmu lebih mahal dari dugaan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "friend_support": -12,
+                "trust_reserve": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "friend_support": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Hubungi dulu: 'Aku tidak bermaksud dingin. Ayo bicara.'",
+          "tradeoff": "Kamu menunjukkan belas kasih, tapi berisiko dianggap menyerah pada batasanmu sendiri.",
+          "deltas": {
+            "trust_reserve": 10,
+            "boundary_clarity": -5,
+            "friend_support": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia menemuimu di tengah jalan",
+              "text": "Dia sepakat bicara. 'Maaf. Harusnya aku tidak minta.' Kalian berdua bernapas lebih lega, dan aturan terasa tidak terlalu kaku.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "friend_support": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia memanfaatkannya",
+              "text": "Dia menafsirkan langkahmu sebagai celah. 'Jadi boleh aku pinjam uang itu?' Kamu menghela napas, sadar kamu baru mengajarinya bahwa aturan bisa ditawar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "boundary_clarity": -10,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Menjauh: 'Ini tidak berjalan baik. Kita butuh jeda.'",
+          "tradeoff": "Kamu mengakhiri pertemanan untuk melindungi diri, tapi mungkin menyesali kehilangannya.",
+          "deltas": {
+            "trust_reserve": -12,
+            "boundary_clarity": 10,
+            "friend_support": -12
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia membiarkanmu pergi",
+              "text": "Dia tidak melawan. 'Oke.' Keheningannya terasa final. Kamu bertanya-tanya apakah kamu baru saja kehilangan seorang teman selamanya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "boundary_clarity": 5,
+                "friend_support": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia memperjuangkannya",
+              "text": "Dia menelepon dengan marah. 'Kamu lari lagi!' Kamu sadar jeda ini mungkin sementara, tapi kerusakannya sudah terjadi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Wujud Pertemanan",
+      "narrative": "Delapan bulan berjalan, aturan itu sudah menjadi kebiasaan alami. Dia menelepon tepat waktu, tidak pernah meminta uang, dan menjaga jarak. Tapi malam ini dia berkata, 'Aku dapat tawaran kerja di kota lain. Aku sedang mempertimbangkan untuk mengambilnya.' Kabar itu memukul lebih keras dari perkiraanmu.",
+      "prompt": "Dia akan pergi. Bagaimana kamu merespons?",
+      "scene": {
+        "caption": "Kardus yang baru setengah terisi di apartemennya, hatimu mencelos saat dia melipat kemeja."
+      },
+      "zone": "night_apartment",
+      "action": "wait_luggage",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "suitcase",
+      "why": {
+        "text": "Batasan berhasil bertahan, tapi kini jarak mengancam untuk mengakhiri pertemanan. Kamu harus memutuskan membiarkannya pergi atau memintanya tinggal.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Dukung dia: 'Itu kabar bagus. Kamu harus pergi.'",
+          "tradeoff": "Kamu menomorsatukan kebahagiaannya, tapi bisa kehilangan kedekatan yang sudah dibangun.",
+          "deltas": {
+            "trust_reserve": 10,
+            "boundary_clarity": 5,
+            "friend_support": 10
+          },
+          "zone": "night_apartment",
+          "action": "wait_luggage",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia berterima kasih padamu",
+              "text": "Dia tersenyum dengan mata basah. 'Terima kasih. Itu sangat berarti.' Dia berjanji akan berkunjung, dan kamu memercayainya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 5,
+                "friend_support": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "friend_support": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia ragu sejenak",
+              "text": "Dia terdiam. 'Kamu serius bilang begitu?' Kamu sadar dia sebenarnya ingin kamu memintanya tinggal, dan kamu melewatkannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "friend_support": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta dia bertahan: 'Aku tidak mau kamu pergi.'",
+          "tradeoff": "Kamu menyingkap ketergantunganmu, yang bisa membuatnya bertahan atau merasa terjebak.",
+          "deltas": {
+            "trust_reserve": 5,
+            "boundary_clarity": -10,
+            "friend_support": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia mempertimbangkan untuk tinggal",
+              "text": "Dia tampak bimbang. 'Aku tidak tahu kamu merasa seperti itu.' Dia berjanji akan memikirkannya, dan kamu merasakan secercah harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "friend_support": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia merasa tertekan",
+              "text": "Dia mundur selangkah. 'Jangan buat ini makin sulit.' Dia pergi, dan kamu sadar kamu baru saja melanggar garis yang kamu buat sendiri.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "boundary_clarity": -5,
+                "trust_reserve": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tawarkan kompromi: 'Mari jalani jarak jauh. Kita pasti bisa mengaturnya.'",
+          "tradeoff": "Kamu berusaha menjaga pertemanan tetap hidup, tapi jarak bisa menekan aturan-aturan yang ada.",
+          "deltas": {
+            "trust_reserve": 5,
+            "boundary_clarity": 0,
+            "friend_support": 5,
+            "time_pressure": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia setuju",
+              "text": "Dia mengangguk. 'Kita bisa coba.' Kalian berdua tahu ini tidak mudah, tapi kamu bersedia memperjuangkan pertemanan ini.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 5,
+                "friend_support": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia meragukannya",
+              "text": "Dia menghela napas. 'Hubungan jarak jauh tidak pernah berhasil.' Dia membuang muka, dan kamu merasakan jarak itu sudah mulai tumbuh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "friend_support": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12",
+      "title": "Saat Perhitungan",
+      "narrative": "Setahun telah berlalu. Dia berdiri di depan pintumu dengan sebuah koper, baru kembali dari kota seberang. 'Aku pulang,' katanya. 'Aku sudah berubah. Tapi bagaimana denganmu?' Kamu menatap daftar di pintu kulkas yang kini menguning, lalu bertanya-tanya apakah aturan itu perisai atau sangkar.",
+      "prompt": "Dia kembali dan meminta jawaban terakhir. Apa pilihanmu?",
+      "scene": {
+        "caption": "Koper di samping pintu, tanganmu di pintu kulkas, kertas daftar lama berkibar pelan."
+      },
+      "zone": "airport_gate",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "suitcase",
+      "why": {
+        "text": "Batasan menjagamu tetap aman, tapi kini kamu harus memutuskan apakah itu perancah sementara atau tembok permanen. Jawabanmu akan menentukan masa depan kalian, bersama atau terpisah.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sobek daftarnya: 'Mari mulai dari awal. Tanpa aturan.'",
+          "tradeoff": "Kamu mempertaruhkan segalanya demi kesempatan kedua, tapi bisa terluka lagi.",
+          "deltas": {
+            "trust_reserve": 12,
+            "boundary_clarity": -12,
+            "friend_support": 10
+          },
+          "zone": "airport_gate",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia memelukmu",
+              "text": "Dia melepaskan kopernya dan menarikmu erat. 'Terima kasih.' Beban satu tahun itu terangkat, dan kalian melangkah ke ketidakpastian bersama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "friend_support": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia ragu",
+              "text": "Dia terhenti. 'Kamu yakin? Aku tidak mau merusak ini lagi.' Kamu sadar aturan itu juga memberinya pegangan, dan sekarang dia merasa kehilangan arah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "boundary_clarity": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pertahankan aturannya: 'Kita bisa berteman, tapi batasnya tetap ada.'",
+          "tradeoff": "Kamu menjaga rasa amanmu, tapi mungkin kehilangan peluang untuk sesuatu yang lebih.",
+          "deltas": {
+            "trust_reserve": 5,
+            "boundary_clarity": 12,
+            "friend_support": -5
+          },
+          "zone": "airport_gate",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia menerima",
+              "text": "Dia mengangguk pelan. 'Oke. Teman.' Dia mengangkat kopernya, dan kalian berdua melangkah maju dengan sedikit lebih berjaga.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "boundary_clarity": 5,
+                "trust_reserve": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia melangkah pergi",
+              "text": "Dia menggelengkan kepala. 'Aku tidak sanggup mengulang itu lagi.' Dia berbalik pergi, meninggalkanmu bersama daftar itu dan keheningan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -10,
+                "friend_support": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pergi menjauh: 'Aku tidak sanggup menjalani ini. Selamat tinggal.'",
+          "tradeoff": "Kamu mengakhirinya selamanya, melindungi dirimu dari luka lanjutan namun menutup pintu itu untuk seterusnya.",
+          "deltas": {
+            "trust_reserve": -10,
+            "boundary_clarity": 10,
+            "friend_support": -12
+          },
+          "zone": "airport_gate",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia membiarkanmu pergi",
+              "text": "Dia tidak mengejarmu. Kamu melangkah pergi dengan hati berat namun mantap. Beberapa pintu memang lebih baik tertutup.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "boundary_clarity": 5,
+                "trust_reserve": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia memanggilmu dari belakang",
+              "text": "Dia meneriakkan namamu, tapi kamu terus berjalan. Gema suaranya mengikutimu sebagai pengingat akan apa yang kamu tinggalkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -5,
+                "friend_support": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Kotak Terakhir",
+      "narrative": "Kamu memasukkan hoodie, tangkapan layar daftar putar, dan bunga kering itu ke dalam kardus. Tanganmu mantap saat menulis catatan: 'Aku senang kamu bertumbuh. Aku tidak akan kembali.' Kamu merekatkan lakban dan memutuskan bagaimana menutup pintu tanpa menyisakan celah.",
+      "prompt": "Bagaimana kamu menyelesaikan penyerahan barang ini?",
+      "scene": {
+        "caption": "Kardus tersegel di samping pintu, selembar catatan singkat terselip rapi di bawah lakban."
+      },
+      "zone": "hearth",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "why": {
+        "text": "Akhir yang bersih menyisakan lebih sedikit ruang bagi harapan palsu, namun ujian batas sering datang tepat setelah serah terima.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Taruh kotak di teras dan bisukan semua kontak",
+          "tradeoff": "Kamu menghindari adegan yang berat, meski satu tatapan yang tak terbalas bisa terngiang di kepala.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 5,
+            "time_pressure": -4
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Penutupan yang tenang",
+              "text": "Dia mengambil kotak itu saat kamu keluar rumah. Tanpa pidato, tanpa sekuel, hanya lorong yang kosong.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 5,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia tetap mengetuk pintu",
+              "text": "Dia mengetuk pintu meminta 'dua menit untuk bicara', mengubah pengantaran bersih menjadi ambang pintu yang canggung.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Serahkan langsung di siang hari di kafe, dengan seorang teman menunggu di dekat situ",
+          "tradeoff": "Kamu memberi kalian berdua martabat secara langsung, dengan harga melihat harapannya dari dekat.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 4,
+            "time_pressure": 0
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Perpisahan penuh rasa terima kasih",
+              "text": "Dia berterima kasih atas catatanmu dan tidak mengulur waktu. Kamu pergi dengan tenang dan tanpa beban.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kehangatan lama sempat berkelebat",
+              "text": "Melihat tangannya gemetar memegang cangkir sempat menggugah tarikan singkat sebelum kamu berjalan keluar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Kirim kotak lewat paket berresi dengan satu kalimat penutup yang tegas",
+          "tradeoff": "Jarak melindungi ketenanganmu, meski paket yang terasa dingin bisa memicu balasan panjang.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 8,
+            "friend_support": 2,
+            "time_pressure": -2
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Tanda tangan, segel, terkirim",
+              "text": "Resi pelacakan mengonfirmasi pengiriman tiba hari Kamis. Keheningan datang dengan berat, bersih, dan tak terbantahkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 8,
+                "friend_support": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia menulis pesan panjang",
+              "text": "Malam itu balasan tiga paragraf masuk ke kotak masukmu, menanyakan mengapa kamu bahkan tidak bisa bertemu sekali saja.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Seseorang yang Baru di Seberang Meja",
+      "narrative": "Empat bulan jarak yang bersih berlalu. Seorang teman mengenalkanmu pada seseorang yang tulus baik dan stabil secara emosional. Makan malam mengalir tanpa tebak-tebakan atau berjalan di atas pecahan kaca. Saat menyetir pulang, kamu menyadari sesuatu yang janggal: kedamaian terasa lebih sunyi daripada adrenalin lama, dan sebagian dirimu merindukan percikan kekacauan.",
+      "prompt": "Bagaimana kamu menyambut ketenangan yang terasa asing ini?",
+      "scene": {
+        "caption": "Lampu jalan hangat di balik kaca depan mobil, setelah malam lembut tanpa ada yang saling menghitung skor."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Memilih kedamaian alih-alih hal yang familier punya harga tersembunyi: ketenangan bisa terasa aneh dan datar sebelum kepercayaan terbangun lagi.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Rencanakan kencan kedua dan beri kebaikan yang stabil kesempatan yang adil",
+          "tradeoff": "Kamu berisiko merasa gelisah di samping orang yang sehat, namun membuka pintu menuju bentuk cinta yang berbeda.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 5,
+            "time_pressure": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ketenangan mulai terasa hangat",
+              "text": "Malam kedua dipenuhi tawa yang ringan, dan bahumu berhenti bersiaga menunggu pertengkaran berikutnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 5,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kamu mendapati dirimu membanding-bandingkan",
+              "text": "Di tengah makan malam kamu sadar sedang membandingkan getaran baru ini dengan kembang api masa lalu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pelankan langkah dan akui kamu masih mengurai bab lama",
+          "tradeoff": "Kejujuran menjagamu agar tidak menjadikan orang baru sebagai pelarian, meski dia mungkin mundur.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 4,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia menghormati kejujuranmu",
+              "text": "Dia berterima kasih karena kamu tidak terburu-buru dan setuju menjaga ritme tetap ringan dan santai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia mundur dengan lembut",
+              "text": "Dia bilang sedang mencari seseorang yang siap sepenuhnya, meninggalkanmu sendirian dengan waktumu sendiri.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Jeda berkencan untuk sekarang dan habiskan musim ini berdiri di kakimu sendiri",
+          "tradeoff": "Kamu melindungi kalian berdua dari ekspektasi pelarian, sambil menanggung biaya akhir pekan sunyi sendirian.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 8,
+            "friend_support": 2,
+            "time_pressure": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kesendirian yang membumi",
+              "text": "Kamu mencurahkan akhir pekan untuk teman, pekerjaan, dan tidur nyenyak yang hanya menjadi milikmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 8,
+                "friend_support": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Ngilu sunyi di hari Minggu",
+              "text": "Di suatu Minggu sore yang hujan, apartemen kosong terasa lebih nyaring daripada yang kamu duga.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Pesan Tengah Malam",
+      "narrative": "Berbulan-bulan setelah penyerahan barang yang canggung, pesan tengah malam masuk: 'Akhirnya aku sadar apa yang kurusak. Cukup sepuluh menit untuk bicara.' Nadimu melonjak bahkan sebelum layar ponsel selesai menyala. Sahabat terdekatmu mengingatkan berapa banyak malam yang kamu habiskan setahun lalu hanya untuk memohon kejelasan yang sama.",
+      "prompt": "Bagaimana kamu membayar harga dari mempertahankan pintu yang sudah tertutup?",
+      "scene": {
+        "caption": "Layar ponsel berpendar di tengah malam, satu permintaan sepuluh menit menguji tekad berbulan-bulan."
+      },
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Setiap pintu yang ditutup pada akhirnya akan diketuk lagi; menjaga keheningan menukar kelegaan dari kekacauan dengan rasa perih atas kata-kata yang tak terjawab.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Abaikan pesan itu dan blokir nomornya selamanya",
+          "tradeoff": "Kamu menjaga tidurmu malam ini, sambil menerima bahwa teman-teman bersama mungkin menganggapmu dingin.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 5,
+            "time_pressure": -4
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kekuatan dalam diam",
+              "text": "Kamu memblokir nomornya dan meletakkan ponsel menghadap ke bawah. Pagi tiba tanpa sisa mabuk harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 5,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Rasa bersalah karena menutup akses",
+              "text": "Tidurmu gelisah, bertanya-tanya apakah mengabaikannya membuatmu terlihat kejam alih-alih kuat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Kirim satu kalimat batas yang tegas: 'Semoga kamu baik-baik saja, tolong jangan hubungi aku lagi'",
+          "tradeoff": "Kamu menutup ambiguitas secara langsung, berisiko memicu reaksi defensif sebelum hening bertahan.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 4,
+            "time_pressure": 0
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Jelas dan tuntas",
+              "text": "Dia hanya membaca pesan itu tanpa membalas. Batasannya berdiri bersih, meski tanganmu masih sedikit gemetar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia membalas dengan defensif",
+              "text": "Dia menuduhmu menyimpan dendam, membenarkan mengapa membuka kontak lagi hanya akan menguras tenagamu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Temui sekali di siang hari di kafe ramai, murni demi kejelasan terakhir",
+          "tradeoff": "Kamu menguji apakah penutupan itu nyata secara tatap muka, berisiko membiarkan nostalgia lama menyelinap.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 8,
+            "friend_support": 2,
+            "time_pressure": -2
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perpisahan terakhir yang tenang",
+              "text": "Dua puluh menit di meja kopi memastikan kalian memang sudah bertumbuh ke arah berlawanan. Keduanya pergi dengan bersih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 8,
+                "friend_support": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Salah menyalahkan lama muncul lagi",
+              "text": "Dalam sepuluh menit dia menulis ulang perpisahan itu seolah salahmu, membuktikan alasanmu pergi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Membandingkan Tenang dengan Api",
+      "narrative": "Bulan kedelapan berjalan, hidup bersama seseorang yang baru terasa lembut dan bisa diandalkan. Lalu seorang teman bersama tanpa sengaja bercerita bahwa mantanmu benar-benar mengikuti konseling, meninggalkan kebiasaan lama, dan memperlakukan pasangan barunya dengan sabar. Nyeri halus menyergapmu: menutup pintu berarti tak pernah menikmati versi dirinya yang sudah berubah.",
+      "prompt": "Saat mendengar dia bertumbuh untuk orang lain, bagaimana kamu menampung rasa getir itu?",
+      "scene": {
+        "caption": "Cahaya sore hangat di dapur yang tenang, sementara kabar santai seorang teman menggema di kepalamu."
+      },
+      "zone": "hearth",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Pergi melangkah sering membawa rasa perih yang tak terucap: menyaksikan mantan membaik di kemudian hari tanpa dirimu menjadi penerimanya.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima bahwa pertumbuhannya terjadi justru karena lingkaran lama berakhir",
+          "tradeoff": "Kamu berduka atas apa yang tak sempat terwujud di antara kalian tanpa memelintir alasanmu pergi.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 5,
+            "time_pressure": -4
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pelepasan yang tenang",
+              "text": "Kamu membiarkan nyeri itu lewat tanpa mengirim pesan pada siapa pun, sadar bahwa akhir itu membebaskan kalian berdua.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 5,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Sepekan yang sendu",
+              "text": "Selama beberapa hari hatimu terasa murung pelan, namun kamu memilih tidak membiarkan nostalgia menulis ulang sejarah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bicara jujur dengan pasangan barumu tentang bagaimana rasanya belajar memercayai ketenangan",
+          "tradeoff": "Berbagi keraguan jujur membangun keintiman nyata, meski menyebut masa lalu terasa sensitif.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 4,
+            "time_pressure": 0
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kepercayaan stabil yang lebih dalam",
+              "text": "Dia mendengarkan tanpa cemburu, dan kejujuran itu mengubah ketenangan sunyi menjadi kedekatan nyata.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Jeda yang canggung",
+              "text": "Dia terdiam semalaman, mengingatkanmu bahwa pemulihan butuh kesabaran di kedua sisi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ambil beberapa hari untuk merenung sendiri agar tidak membandingkan secara tidak adil",
+          "tradeoff": "Ruang menjaga hubungan barumu dari penghitungan skor tersembunyi, meski menarik diri bisa membuatnya bingung.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 8,
+            "friend_support": 2,
+            "time_pressure": -2
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kejernihan kembali",
+              "text": "Akhir pekan yang sunyi menjernihkan kebisingan. Kamu kembali dengan tahu persis alasanmu memilih keteguhan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 8,
+                "friend_support": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Jarak mendinginkan percikan",
+              "text": "Diammu yang mendadak membuat orang baru itu ragu apakah hatimu benar-benar ada di sini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Bulan 12",
+      "title": "Cinta Seperti Apa yang Kamu Bangun Berikutnya",
+      "narrative": "Setahun penuh telah berlalu. Di pesta pernikahan teman bersama, kamu melihat mantanmu di seberang halaman untuk pertama kalinya sejak putus. Gelombang perasaan lama lebih kecil daripada yang kamu takutkan. Yang tinggal bersamamu adalah apa yang diajarkan tahun ini tentang harga menutup pintu dan apa yang kamu inginkan selanjutnya.",
+      "prompt": "Berdiri di penanda satu tahun, bagaimana kamu melangkah ke bab berikutnya?",
+      "scene": {
+        "caption": "Lampu gantung hangat melintasi halaman pesta pernikahan, wajah familier terlihat dari jarak yang tenang."
+      },
+      "zone": "campus_quad",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_split",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Penutupan sejati tidak dramatis; ia tampak saat melihatnya tidak lagi menentukan cuaca seluruh pekanmu.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Hadir dengan tenang, mengangguk sekali dari seberang ruangan, dan tetap berpijak pada hidupmu",
+          "tradeoff": "Menghadapi ruangan itu menguji refleks lama, namun membuktikan masa lalu tidak lagi mengemudikanmu.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 5,
+            "time_pressure": -4
+          },
+          "zone": "campus_quad",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_split",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Anggun di bawah tekanan",
+              "text": "Kamu memberi anggukan sopan, tertawa bersama teman sepanjang malam, dan sadar pintu itu benar-benar tetap tertutup.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 5,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Sentakan singkat, lalu tenang",
+              "text": "Melihatnya tertawa menyengat semenit, lalu memudar saat kamu melangkah kembali ke mejamu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Lewatkan pernikahan demi perjalanan akhir pekan yang tenang dan melangkah maju",
+          "tradeoff": "Melewatkan acara mungkin mengundang pertanyaan kecil, namun melindungi akhir pekan pentingmu.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 4,
+            "time_pressure": 0
+          },
+          "zone": "campus_quad",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_split",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Cakrawala baru",
+              "text": "Kamu menghabiskan akhir pekan di tempat baru, bangga bahwa kalendermu tidak lagi berputar mengelilinginya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Sempat bertanya-tanya suasananya",
+              "text": "Foto-foto muncul di grup chat pada hari Minggu, memicu rasa ingin tahu singkat sebelum kamu melanjutkan hidup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Kirim hadiah hangat dengan menolak secara sopan dan jaga kedamaianmu",
+          "tradeoff": "Menjaga jarak mungkin terlihat kaku di mata teman lama, namun menghormati setiap batas yang susah payah kamu raih.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 8,
+            "friend_support": 2,
+            "time_pressure": -2
+          },
+          "zone": "campus_quad",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "duo_split",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jarak yang damai",
+              "text": "Kamu mengirim ucapan manis untuk pengantin dan menikmati malam tenang dengan kesadaran bahwa pilihanmu murni milikmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 8,
+                "friend_support": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Sepercik andai saja",
+              "text": "Selama sejam kamu bertanya-tanya apakah kamu terlihat menghindar, lalu teringat betapa kerasnya kamu bekerja meraih ketenangan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "a3b": {
+      "id": "a3b",
+      "chapter": "Bulan 8",
+      "title": "Pola yang Tak Terucap",
+      "narrative": "Bulan kedelapan datang lebih tenang daripada bulan keempat, karena kalian berdua berhenti berpura-pura pertengkaran soal pesta itu tak pernah ada. Dia menyinggungnya sendiri sambil minum teh dan bertanya apakah kamu masih menegang di dekatnya. Setiap refleks lama ingin mengelak dengan mudah atau melempar ultimatum tajam.",
+      "prompt": "Sekarang setelah gesekan terbuka lebar, bagaimana kamu menguji apakah perbaikan benar-benar bertahan?",
+      "scene": {
+        "caption": "Dua cangkir mendingin di atas meja kayu, ketegangan soal pesta itu akhirnya diucapkan lantang."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Bertahan dari benturan awal hanya berarti jika kedua orang bisa membicarakan bekas lukanya tanpa mengulang pertengkaran.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sebut pemicunya dengan tenang dan sepakati satu aturan perbaikan",
+          "tradeoff": "Kejujuran berisiko memicu ketegangan sekarang, namun menyingkap apakah dia benar-benar mendengar batasan.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 5,
+            "time_pressure": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dia mendengar batasanmu",
+              "text": "Dia menuliskan aturan itu tanpa bersikap defensif. Untuk pertama kalinya, perbaikan terasa dua arah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 5,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dia menegang, lalu mendengarkan",
+              "text": "Bahunya sempat mengeras di awal, namun dia tetap duduk di meja dan menerima batas itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Haluskan saja agar akhir pekan tetap damai",
+          "tradeoff": "Ketenangan jangka pendek menjaga suasana tetap mudah, sambil membiarkan pemicu aslinya tidak teruji.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 4,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Permukaan hangat, perih tertinggal",
+              "text": "Dia tersenyum lega, namun kamu mendapati dirimu mengulang argumen itu diam-diam dalam kepala.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keheningan makin berat",
+              "text": "Tak seorang pun dari kalian menyinggungnya lagi, dan jarak perlahan menyelinap kembali.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Akui dinamika lama kembali muncul dan jeda uji coba",
+          "tradeoff": "Menghentikan uji coba terasa menyakitkan sekarang, namun menyelamatkan berbulan-bulan pengikisan pelan.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 8,
+            "friend_support": 2,
+            "time_pressure": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kejelasan yang menyakitkan",
+              "text": "Kamu berkata jujur bahwa usaha saja tidak menghapus pola itu. Kalian pergi dengan sedih namun jujur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 8,
+                "friend_support": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia memohon satu bulan lagi",
+              "text": "Dia meminta tiga puluh hari untuk membuktikan aturan itu bekerja, membiarkan pintu tetap terbuka sedikit.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "b3b": {
+      "id": "b3b",
+      "chapter": "Bulan 8",
+      "title": "Jarak yang Sunyi",
+      "narrative": "Setelah telepon tengah malam dan perselisihan uang di bulan keempat, pertemanan mendingin menjadi sapaan sopan. Teman bersama masih menganggapmu terlalu kaku, dan di beberapa malam kamu bertanya-tanya apakah tembok itu melindungimu atau sekadar mengisolasimu. Malam ini dia menyinggung tawaran kerja di kota lain.",
+      "prompt": "Jarak sudah mengubah pertemanan ini. Bagaimana kamu menanggapi kabarnya?",
+      "scene": {
+        "caption": "Sudut kafe yang sunyi, dua ponsel tertelungkup, jarak hati-hati berbulan-bulan di antara kalian."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "overcast",
+      "actorMode": "duo_split",
+      "prop": "contract",
+      "why": {
+        "text": "Menjaga batas setelah pelanggaran sering menukar kehangatan dengan keamanan, menguji apakah pertemanan saja pernah cukup.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ucapkan selamat dengan hangat sambil menjaga batas tetap jelas",
+          "tradeoff": "Kamu melindungi kedamaian yang kamu bangun, menerima bahwa kedekatan akan tetap terbatas.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 5,
+            "time_pressure": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_split",
+          "prop": "contract",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Rasa hormat yang bersih",
+              "text": "Dia berterima kasih dengan tulus, dan kalian berdua merasakan martabat dalam melepaskan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 5,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Sengatan kehilangan mendadak",
+              "text": "Setelah dia pergi, kamu sadar betapa banyak ikatan lama yang sebenarnya sudah sirna.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Akui betapa tegangnya keadaan sejak bulan keempat",
+          "tradeoff": "Membuka topik ini berisiko menghidupkan lagi frustrasi, namun menghindari perpisahan di balik topeng sopan.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 4,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_split",
+          "prop": "contract",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pencairan yang jujur",
+              "text": "Dia mengakui dirinya mendesak terlalu keras waktu itu, dan udara di antara kalian akhirnya jernih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ketegangan lama menyala sebentar",
+              "text": "Dia bersikeras kamu terlalu kaku, mengingatkanmu mengapa garis batas itu dulu dibutuhkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Terima bahwa di sinilah pertemanan berakhir secara alami",
+          "tradeoff": "Membiarkan ikatan memudar menyulitkan lingkaran teman bersama, namun membebaskan kalian berdua dengan bersih.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 8,
+            "friend_support": 2,
+            "time_pressure": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_split",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pelepasan yang sunyi",
+              "text": "Kalian sepakat tidak memaksakan kabar mingguan dari jauh. Bab ini tertutup tanpa drama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 8,
+                "friend_support": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dia meminta satu kopi terakhir",
+              "text": "Dia ragu lalu meminta bertemu sekali sebelum penerbangannya, menarik tali itu menegang lagi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "c3b": {
+      "id": "c3b",
+      "chapter": "Bulan 8",
+      "title": "Harga Sunyi dari Keheningan",
+      "narrative": "Empat bulan setelah memblokir nomornya, keheningan itu nyata dan sesekali terasa curam. Dua teman bersama menarik diri dan menyebutmu tak kenal ampun. Di toko buku hari Sabtu, seseorang yang baik mengajakmu minum kopi, dan kamu menyadari betapa rapatnya kamu masih mengenakan baju zirahmu.",
+      "prompt": "Bagaimana kamu menjalani kedamaian yang kamu beli dengan keheningan?",
+      "scene": {
+        "caption": "Matahari sore di atas meja toko buku, sebuah undangan terbuka di samping penjagaan dirimu yang sunyi."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Memblokir kontak memulihkan ketenangan dengan cepat, namun harganya datang belakangan berupa hilangnya ikatan bersama dan kewaspadaan berlebih terhadap orang baru.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima ajakan ngopi, berlatih percaya tanpa menyamakan drama dengan kedalaman",
+          "tradeoff": "Kamu berisiko merasa terbuka lagi, sambil menguji apakah batasanmu bisa membiarkan orang baik masuk.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 5,
+            "time_pressure": -4
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Obrolan yang mengalir mudah",
+              "text": "Dua jam berlalu tanpa ketegangan. Kamu sadar menjaga batas tidak berarti mengunci seluruh dunia di luar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 5,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Zirah lama terpasang otomatis",
+              "text": "Kamu menjaga jawaban tetap sopan dan singkat, sadar bahwa keheningan menjagamu aman namun kaku.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Jelaskan terus terang pada teman bersama mengapa hening adalah satu-satunya garis bersih",
+          "tradeoff": "Berbicara jelas menghentikan rumor senyap, meski beberapa teman mungkin tetap lebih dekat dengan mantanmu.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 4,
+            "time_pressure": 0
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Teman sejati bertahan",
+              "text": "Sahabat terdekatmu mengangguk dan berhenti mendesak; lingkaranmu lebih kecil namun nyata.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Satu ikatan memudar bersih",
+              "text": "Seorang teman bersama tetap berjarak, dan kamu menerima kehilangan sebagian lingkaran itu sebagai harganya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Hargai musim sendirian ini dan bangun rutinitas yang tak butuh tepuk tangan",
+          "tradeoff": "Kamu menghindari memaksakan romansa sebelum siap, menerima akhir pekan yang lebih sunyi untuk sementara.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 8,
+            "friend_support": 2,
+            "time_pressure": -2
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Harga diri yang mantap",
+              "text": "Pekerjaan, pagi hari, dan tidurmu menetap ke irama yang tak lagi mudah kamu tukar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 8,
+                "friend_support": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Beban Minggu yang sunyi",
+              "text": "Makan malam sendirian lagi menyengat sebentar, namun terasa jauh lebih bersih daripada kekacauan lama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 2,
+                "growth_evidence": 2,
+                "friend_support": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "trust_reserve": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "a4b": {
+      "id": "a4b",
+      "chapter": "Bulan 12",
+      "title": "Perhitungan Setelah Bekas Luka",
+      "narrative": "Dua belas bulan setelah dia mengirim pesan, gesekan yang kalian hadapi di bulan keempat dan kedelapan tidak menyisakan ilusi. Kamu tahu persis bagaimana dia berdebat saat lelah, dan bagaimana kamu bereaksi saat berjaga. Malam ini dia bertanya langsung apakah kalian akan membangun di atas kejujuran yang diraih dengan susah payah atau berhenti.",
+      "prompt": "Tanpa kacamata merah jambu yang tersisa, apa pilihanmu?",
+      "scene": {
+        "caption": "Meja tenang di dekat jendela, daftar tulisan tangan terlipat di samping dua cangkir kosong."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Perbaikan setelah gesekan nyata hanya bertahan bila keduanya menerima pribadi yang sebenarnya, bukan permintaan maaf yang dipoles.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berkomitmen pada aturan perbaikan yang jelas, tahu kebiasaan lama masih butuh kerja keras",
+          "tradeoff": "Berkomitmen jelas pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "trust_reserve": 10,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 4,
+            "time_pressure": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Awal Kedua yang Jujur",
+              "text": "Kalian sepakat bertahan hanya selama keduanya menjaga aturan perbaikan tetap hidup.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 4,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pijakan yang Goyah",
+              "text": "Kamu menyetujuinya, meski sebagian kecil dirimu tetap bersiaga menghadapi badai berikutnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -6,
+                "boundary_clarity": 2,
+                "growth_evidence": -2,
+                "friend_support": 0,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Perpanjang evaluasi tenang tiga bulan alih-alih label seumur hidup",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 8,
+            "growth_evidence": 6,
+            "friend_support": 2,
+            "time_pressure": 2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Langkah Terukur",
+              "text": "Dia mengangguk tanpa tekanan, memberi perubahan nyata ruang untuk membuktikan dirinya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 8,
+                "growth_evidence": 6,
+                "friend_support": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Jalan Keluar Tertunda",
+              "text": "Keduanya merasakan betapa rapuhnya titik tengah itu kini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -6,
+                "boundary_clarity": 2,
+                "growth_evidence": -2,
+                "friend_support": 0,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Akhiri uji coba kembali dengan hormat dan melangkah maju sendiri",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "trust_reserve": -6,
+            "boundary_clarity": 12,
+            "growth_evidence": 4,
+            "friend_support": 8,
+            "time_pressure": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Akhir yang Bermartabat",
+              "text": "Kamu pergi dengan tahu bahwa kamu sudah menguji perubahan secara adil dan tetap setia pada dirimu sendiri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -6,
+                "boundary_clarity": 12,
+                "growth_evidence": 4,
+                "friend_support": 8,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Ngilu yang Tersisa",
+              "text": "Melangkah pergi terasa sakit malam ini, namun keheningannya terasa lebih bersih daripada terus menebak-nebak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -6,
+                "boundary_clarity": 2,
+                "growth_evidence": -2,
+                "friend_support": 0,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "b4b": {
+      "id": "b4b",
+      "chapter": "Bulan 12",
+      "title": "Setelah Jarak yang Sunyi",
+      "narrative": "Setahun penuh setelah menggambar garis teman yang ketat, dan berbulan-bulan setelah pelanggaran di bulan keempat, dia sudah berkemas untuk pindah ke kota lain. Di kedai kopi stasiun, kalian berdua melihat jelas apa yang diselamatkan batasan itu dan apa yang didinginkannya.",
+      "prompt": "Sebelum keretanya berangkat, di mana kamu meletakkan ikatan ini?",
+      "scene": {
+        "caption": "Papan keberangkatan di atas kepala, dua gelas kopi kertas di tepi peron."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "why": {
+        "text": "Garis tegas setelah pelanggaran melindungi kedamaianmu, meski juga menunjukkan kapan pertemanan hanya menahan harapan lama.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan kenalan hangat yang ringan lintas kota tanpa garis kabur",
+          "tradeoff": "Berkomitmen jelas pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 10,
+            "growth_evidence": 6,
+            "friend_support": 8,
+            "time_pressure": -4
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ringan dan Bersih",
+              "text": "Kalian berpelukan singkat, saling mendoakan baik, dan pulang dengan hati mantap.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 10,
+                "growth_evidence": 6,
+                "friend_support": 8,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Jarak yang Sopan",
+              "text": "Pesan menyusut menjadi ucapan ulang tahun saja, memastikan garis batas tetap bertahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -6,
+                "boundary_clarity": 4,
+                "growth_evidence": 0,
+                "friend_support": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Akui kamu masih peduli dan tanyakan apakah perbaikan nyata layak diuji nanti",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "trust_reserve": 8,
+            "boundary_clarity": -2,
+            "growth_evidence": 6,
+            "friend_support": 0,
+            "time_pressure": 4
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pintu Dibiarkan Sedikit Terbuka",
+              "text": "Dia tersenyum lembut dan berjanji menghubungi setelah menetap.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 8,
+                "boundary_clarity": -2,
+                "growth_evidence": 6,
+                "friend_support": 0,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Gema yang Tak Pasti",
+              "text": "Keretanya melaju keluar sementara kamu bertanya-tanya apakah kamu baru saja membongkar disiplin setahun penuh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -6,
+                "boundary_clarity": 4,
+                "growth_evidence": 0,
+                "friend_support": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ucapkan satu perpisahan terakhir yang hangat dan biarkan bab ini berakhir bersih",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "trust_reserve": -4,
+            "boundary_clarity": 12,
+            "growth_evidence": 4,
+            "friend_support": 8,
+            "time_pressure": -4
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Penutupan Bersih",
+              "text": "Kamu berjalan keluar stasiun dengan langkah lebih ringan daripada saat masuk.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": -4,
+                "boundary_clarity": 12,
+                "growth_evidence": 4,
+                "friend_support": 8,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Nostalgia Tenang",
+              "text": "Peron yang kosong menyengat sejenak, lalu terasa seperti kebebasan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -6,
+                "boundary_clarity": 4,
+                "growth_evidence": 0,
+                "friend_support": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "shield_boundary"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    "c4b": {
+      "id": "c4b",
+      "chapter": "Bulan 12",
+      "title": "Apa yang Dibangun Keheningan",
+      "narrative": "Satu tahun penuh setelah menyegel kotak terakhir dan menghentikan pesan tengah malam, nomornya tetap terblokir dan apartemen akhirnya terasa sepenuhnya milikmu. Kamu membayar dengan hari-hari Minggu yang sunyi dan lingkaran sosial yang lebih ramping, namun kamu bangun pagi tanpa harus bersiaga menghadapi suasana hati siapa pun.",
+      "prompt": "Berdiri di dalam ketenangan yang kamu pilih, bagaimana kamu melangkah ke tahun kedua?",
+      "scene": {
+        "caption": "Sinar matahari pagi melintasi meja kerja yang bersih, cangkir kopi yang dibeli hanya untuk dirimu sendiri."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Keheningan punya harga nyata di awal, lalu berubah menjadi lantai tenang tempat harga dirimu berdiri.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan blokir permanen dan berinvestasilah pada lingkaran baru yang kamu bangun",
+          "tradeoff": "Berkomitmen jelas pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "trust_reserve": 6,
+            "boundary_clarity": 12,
+            "growth_evidence": 10,
+            "friend_support": 10,
+            "time_pressure": -4
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kedamaian Berakar",
+              "text": "Kamu sadar menutup pintu itu memberi setiap pertemanan baru oksigen yang bersih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 6,
+                "boundary_clarity": 12,
+                "growth_evidence": 10,
+                "friend_support": 10,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kesendirian Tenang",
+              "text": "Lingkaranmu lebih kecil daripada setahun lalu, namun setiap kursinya terasa nyata.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -2,
+                "boundary_clarity": 6,
+                "growth_evidence": 4,
+                "friend_support": 4,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Buka diri pelan-pelan untuk berkencan lagi dengan standar jelas sejak hari pertama",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "trust_reserve": 10,
+            "boundary_clarity": 10,
+            "growth_evidence": 10,
+            "friend_support": 6,
+            "time_pressure": -2
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Siap Melangkah Maju",
+              "text": "Kamu membawa pelajarannya ke depan tanpa mengubah kewaspadaan menjadi baju zirah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 10,
+                "boundary_clarity": 10,
+                "growth_evidence": 10,
+                "friend_support": 6,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ritme Hati-Hati",
+              "text": "Percakapan baru dimulai lebih lambat, namun tak ada lagi permainan tebak-tebakan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -2,
+                "boundary_clarity": 6,
+                "growth_evidence": 4,
+                "friend_support": 4,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tetap fokus pada pekerjaan dan rutinitasmu sendiri untuk satu musim tenang lagi",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "trust_reserve": 4,
+            "boundary_clarity": 10,
+            "growth_evidence": 8,
+            "friend_support": 4,
+            "time_pressure": -4
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Tahun Milik Diri Sendiri",
+              "text": "Pagi hari, tabungan, dan tidurmu sepenuhnya menjadi milikmu tanpa syarat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "trust_reserve": 4,
+                "boundary_clarity": 10,
+                "growth_evidence": 8,
+                "friend_support": 4,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "trust_reserve": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Nyeri Sesekali",
+              "text": "Malam yang sunyi sesekali menyengat, namun tak pernah menggodamu untuk berbalik ke belakang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "trust_reserve": -2,
+                "boundary_clarity": 6,
+                "growth_evidence": 4,
+                "friend_support": 4,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "e_rebuilt",
+      "title": "Dibangun Ulang, Bukan Diulang",
+      "summary": "Kencan terstruktur menyingkap perubahan nyata, dan kamu memilih hubungan baru dengan sejarah lama serta aturan baru.",
+      "if": {
+        "min": {
+          "trust_reserve": 65,
+          "growth_evidence": 70,
+          "boundary_clarity": 60
+        }
+      },
+      "uncertain": [
+        "Pemicu lama tetap bisa muncul saat tekanan tinggi",
+        "Teman-teman mungkin butuh berbulan-bulan untuk memercayai perubahan itu"
+      ],
+      "conclusion": {
+        "headline": "Kamu tidak kembali ke belakang. Kamu melangkah maju bersama seseorang yang familier.",
+        "fitWhen": "Both people can name what broke and show receipts of repair.",
+        "watchOut": "Nostalgia can masquerade as evidence on a lonely Tuesday.",
+        "takeaways": [
+          "Keep the weekly check-in even after the trial ends",
+          "Tell two trusted friends the full story so you stay honest",
+          "Agree on one hard rule about money and one about time"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "e_friendline",
+      "title": "Garis Teman Bertahan",
+      "summary": "Kamu menjaganya sebagai teman, harapan romantis memudar, dan pertemanan menjadi biasa serta stabil.",
+      "if": {
+        "min": {
+          "boundary_clarity": 70,
+          "friend_support": 55
+        },
+        "max": {
+          "trust_reserve": 64
+        }
+      },
+      "uncertain": [
+        "Pasangan baru kelak mungkin merasa kurang nyaman dengan masa lalu kalian",
+        "Satu gelas terlalu banyak bisa menguji garis batas itu"
+      ],
+      "conclusion": {
+        "headline": "Kamu mempertahankan orangnya dan melepaskan romansanya, dan ternyata itu sudah cukup.",
+        "fitWhen": "You can enjoy their company without rehearsing old fights.",
+        "watchOut": "Late nights and old songs are where lines blur.",
+        "takeaways": [
+          "Never lend money to a friend with history",
+          "Keep meetings in daylight and in groups",
+          "Revisit the rules every season, out loud"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "e_cleanbreak",
+      "title": "Perpisahan Bersih",
+      "summary": "Kamu menutup bab itu dengan santun, berduka secara jujur, dan perlahan membangun hidup yang tak lagi menunggu pesannya.",
+      "if": {
+        "max": {
+          "trust_reserve": 45
+        }
+      },
+      "uncertain": [
+        "Duka datang bergelombang selama berbulan-bulan",
+        "Seorang teman bersama bisa menyampaikan kabarnya dan membuka lagi luka lama"
+      ],
+      "conclusion": {
+        "headline": "Kamu memilih pintu yang menutup dengan lembut dan tetap tertutup.",
+        "fitWhen": "The past keeps costing more than the future promises.",
+        "watchOut": "Closure is not a single moment, it is a practice.",
+        "takeaways": [
+          "Return belongings in one box, not in pieces",
+          "Mute, do not block, so you stop checking",
+          "Book one small thing each week that is only yours"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "e_drift",
+      "title": "Hanyut Perlahan",
+      "summary": "Kamu tak pernah benar-benar memutuskan, kencan uji coba memudar, dan kalian berdua hanyut ke dalam hubungan setengah hati yang kabur dan melelahkan.",
+      "if": {
+        "min": {
+          "time_pressure": 65
+        },
+        "max": {
+          "boundary_clarity": 45
+        }
+      },
+      "uncertain": [
+        "Berbulan-bulan berlalu tanpa percakapan yang sesungguhnya",
+        "Teman-teman berhenti bertanya karena jawabannya tak pernah berubah"
+      ],
+      "conclusion": {
+        "headline": "Pintu itu dibiarkan terbuka sedikit, dan anginnya membuatmu lelah.",
+        "fitWhen": "You are avoiding a hard talk you already know you need.",
+        "watchOut": "Vagueness feels safe but costs the most time.",
+        "takeaways": [
+          "Set a date to decide, and keep it",
+          "Write down what you would need to see to say yes",
+          "Ask one friend to hold you to the deadline"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "e_ownpath",
+      "title": "Jalanmu Sendiri, Apa Pun yang Dia Lakukan",
+      "summary": "Kamu membuat keputusan tentang hidupmu sendiri terlebih dahulu, dan pertanyaan soal hubungan ikut beres di sekitar pilihan itu.",
+      "if": {},
+      "uncertain": [
+        "Mantanmu mungkin bereaksi dengan marah atau diam",
+        "Jalan ke depan mungkin terlihat sepi sebelum terasa bebas"
+      ],
+      "conclusion": {
+        "headline": "Kamu berhenti bertanya apa yang dia ubah dan mulai bertanya apa yang kamu mau.",
+        "fitWhen": "The decision is really about your own direction, not their proof.",
+        "watchOut": "Do not let their reaction become the scoreboard.",
+        "takeaways": [
+          "Name three things you want in the next year that are not about them",
+          "Tell your ex the decision in one clear sentence",
+          "Keep one ritual that reminds you the choice was yours"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Dia mengakhirinya dengan bangga, lalu memohon kembali karena didorong oleh harapan yang belum tuntas.",
+      "detail": "Penulis menceritakan bagaimana dirinya mengakhiri hubungan dengan kepala tegak, lalu kemudian memohon sambil menangis untuk berbaikan. Dia mengakui bukan tipe orang yang suka kembali ke jalan lama, namun dia memahami bahwa yang menyakitinya bukan hanya sikap dingin pria itu melainkan fantasi keras kepalanya sendiri. Setelah dua puluh hari tersiksa, dia kembali padanya, memaknai kesalahan kedua itu sebagai pilihan dan bukan kecelakaan.",
+      "context": "Reconciliation after a proud breakup",
+      "limitations": "Only one person's account, no outcome given",
+      "source_title": "Seperti Apa Rasanya Balikan dengan Mantan?",
+      "excerpt": "一开始，我只是为了死心。 想当初，昂着头提分手的，是我。 后来，泪眼婆娑求复合的，也是我。 我不是那种爱吃回头草的人，那样的人，是没有机会也不配遇见下一颗大树的。 可我恰恰太明白： 一直以来，能伤害我如此的，并不只是他的冷漠，还有我一直心存妄想的坚守。 以前听过一句话： “同样的错误你根本不会犯第二次，如果有，第二次不是错误，而是你的选择。” 所以，在经历了20多天的反复煎熬下，我跑回去找他了……",
+      "source_url": "https://www.zhihu.com/question/28122040/answer/187664505",
+      "author_name": "龚莞婷",
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Rekonsiliasi yang bertahan lama menuntut keduanya bertumbuh, bukan diam di tempat.",
+      "detail": "Penulis unggahan putus pada Februari 2016 setelah dua setengah tahun bersama. Dua orang yang sama-sama keras kepala: dia menganggap pria itu belum dewasa, sementara pria itu menganggapnya kaku, dan pekerjaan jarak jauh setelah lulus membuat kompromi mustahil. Ketika mengetahui mantan punya pacar baru, dia merasakan syok, marah, dan keraguan diri, lalu berhenti mengikuti serta menghapus kontaknya, yakin pria itu sudah pergi dari hidupnya selamanya.",
+      "context": "Long-distance breakup and later news",
+      "limitations": "Does not describe whether they actually reconciled",
+      "source_title": "Apakah Ada yang Punya Pengalaman Balikan dengan Mantan yang Sudah Lama Berpisah?",
+      "excerpt": "我一直相信，复合之后不再重蹈覆辙，需要彼此都有所成长和改变，而不是站在原地。 2016.2.15 分手，在一起两年半。 两个倔强的人，我嫌他太幼稚，他嫌我太固执，加之毕业后工作异地，总之各种原因然后没人妥协最后分开。 年轻时候的感情就是这样，只顾匆匆向前却总是忘了多为身边的人想想。 2016.4 知道他有了新的女朋友，震惊、愤怒、失落、自卑，最后取关删好友，当时觉得这个人跟我再没有半点关系了。 后",
+      "source_url": "https://www.zhihu.com/question/27791654/answer/377479776",
+      "author_name": "天天甜甜甜",
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Perilaku penuh hormat tanpa tekanan membantunya perlahan menurunkan pertahanan diri.",
+      "detail": "Penulis mengingat dirinya sempat menolak pada awalnya, namun pria itu tidak pernah mempermalukannya. Dia memarkir mobil di tempat yang bisa melihatnya keluar tanpa mencolok, menunggu diam di dalam mobil, dan tidak pernah mencari-cari alasan untuk muncul di depan rekan kerjanya. Dia bersikap lembut, tidak pernah memaksanya pergi ke mana pun, membelikan makanan dan menawarkan halte bus saat ditolak, memakai sumpit saji, memperhatikan makanan kesukaannya, dan menjaga tangannya tetap sopan di dalam mobil.",
+      "context": "Courtship after a separation",
+      "limitations": "Describes pursuit, not the final decision",
+      "source_title": "Apa yang Kalian Alami Hingga Akhirnya Memutuskan Melepaskan Mantan?",
+      "excerpt": "最开始我很抗拒，但他从来不会让我难堪，每次都把车开到不显眼但能看见我出来的地方，我出现之前乖乖的坐在车里面，也不找借口出现在我同事面前给我找尴尬。他还很绅士，接上我了也不会强迫我去哪儿，会带我去吃饭，如果我拒绝的话便直接把我送到离家最近的公交站（出于自我保护，那时候有意不让他知道我住哪里）；吃饭的时候会使用公筷，观察到我喜欢吃什么会不停的给我夹；我坐副驾驶，他从来不会把手或者头伸过来；走在路上也和",
+      "source_url": "https://www.zhihu.com/question/418198000/answer/1449801662",
+      "author_name": "吖吖",
+      "tags": [
+        "love",
+        "ex_return"
+      ]
+    }
+  ],
+  "stress": []
+}

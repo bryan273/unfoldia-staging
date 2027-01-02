@@ -1,0 +1,3738 @@
+{
+  "id": "brick_cafe",
+  "cat": "startup",
+  "order": 23,
+  "category": "Venture",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": false,
+  "title": "Pertaruhkan Seluruh Tabungan untuk Satu Kedai Kopi?",
+  "question": "Pertaruhkan Seluruh Tabungan untuk Satu Kedai Kopi?",
+  "blurb": "Sewa ruko impian terbuka hari ini, menggodamu untuk melewatkan uji coba kecil dan mempertaruhkan segalanya sekaligus.",
+  "anim": [
+    "cafe",
+    {
+      "time": "dawn",
+      "obj": "cafe_espresso"
+    }
+  ],
+  "queries": [
+    "攒钱开咖啡店 独立小店 真实亏损 经验"
+  ],
+  "indicators": [
+    {
+      "id": "runway_cash",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Uang Cadangan",
+      "hint": "Berapa bulan uang bertahan hidup pribadi yang tersisa jika kedai tidak menghasilkan sepeser pun."
+    },
+    {
+      "id": "repeat_buyers",
+      "icon": "users",
+      "start": 50,
+      "label": "Pelanggan Tetap",
+      "hint": "Pelanggan yang kembali setiap minggu dan mengajak teman tanpa perlu diskon."
+    },
+    {
+      "id": "ops_skill",
+      "icon": "briefcase",
+      "start": 50,
+      "label": "Keterampilan Operasional",
+      "hint": "Kemampuanmu mengatur jadwal sif, menekan limbah bahan, dan memperbaiki penggiling kopi rusak pukul 8 pagi."
+    },
+    {
+      "id": "lease_risk",
+      "icon": "door",
+      "start": 50,
+      "label": "Risiko Sewa",
+      "hint": "Seberapa besar paparanmu terhadap uang sewa, deposit, dan biaya renovasi sebelum omzet stabil."
+    },
+    {
+      "id": "heart_burn",
+      "icon": "heart",
+      "start": 50,
+      "label": "Tekanan Batin",
+      "hint": "Beban emosional dari ketidakpastian, utang, dan kegagalan di hadapan orang banyak."
+    }
+  ],
+  "profile": [
+    {
+      "id": "savings_band",
+      "label": "Berapa besar tabungan hidupmu yang bersedia kamu pertaruhkan?",
+      "type": "select",
+      "why": "Ini menentukan batas bawah untuk uang deposit sewa dan cadangan hidup pribadimu.",
+      "options": [
+        [
+          "small",
+          "Di bawah 100 ribu, setiap rupiah sangat berarti"
+        ],
+        [
+          "mid",
+          "100 ribu hingga 300 ribu, cukup ruang untuk belajar"
+        ],
+        [
+          "large",
+          "Di atas 300 ribu, aku sanggup menanggung satu kegagalan"
+        ]
+      ]
+    },
+    {
+      "id": "time_pressure",
+      "label": "Seberapa cepat kamu butuh kedai kopi ini memberimu gaji?",
+      "type": "select",
+      "why": "Tenggat waktu singkat mendorongmu memilih format yang sudah teruji ketimbang eksperimen.",
+      "options": [
+        [
+          "now",
+          "Dalam 3 bulan"
+        ],
+        [
+          "soon",
+          "Dalam 6 hingga 12 bulan"
+        ],
+        [
+          "later",
+          "Aku punya penghasilan lain selama setahun atau lebih"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Tanda Tangani Sewa, Bangun Kedai Penuh",
+      "summary": "Tanamkan tabungan ke ruko sungguhan, renovasi penuh, dan buka pintu dengan namamu terpampang di depan.",
+      "prologue": "Agen properti menggeser kontrak melewati meja kafe. Unit sudut itu punya pencahayaan bagus dan pemilik yang menuntut komitmen lima tahun. Kamu membayangkan logomu di atas jendela lalu menandatangani sebelum espreso di cangkirmu dingin.",
+      "best": [
+        "Kendali penuh atas desain, menu, dan merek sejak hari pertama",
+        "Alamat toko fisik membangun kepercayaan pemasok dan pelanggan tetap lebih cepat daripada pop-up"
+      ],
+      "costs": [
+        "Deposit ditambah biaya renovasi bisa menelan 60 hingga 80 persen tabungan sebelum hari pembukaan",
+        "Tagihan sewa tetap jatuh tempo entah bulan pertama ramai pelanggan atau sepi"
+      ],
+      "assumptions": [
+        "Kamu sudah yakin lingkungan sekitar menginginkan konsep kedaimu",
+        "Kamu sanggup menutup tagihan pribadi minimal enam bulan tanpa pemasukan dari kedai"
+      ],
+      "zone": "office_tower",
+      "mood": "day",
+      "actorMode": "solo",
+      "prop": "contract",
+      "start_event": "a1",
+      "anim": [
+        "cafe",
+        {
+          "time": "dawn",
+          "obj": "cafe_espresso"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Pop-Up Akhir Pekan dan Konter Berbagi",
+      "summary": "Uji menumu di bazar, manfaatkan jam sepi toko lain, dan raih pelanggan berulang sebelum menandatangani sewa apa pun.",
+      "prologue": "Sabtu pagi di konter berbagi di dalam sebuah toko roti. Kamu membawa gerobak lipat, penggiling manual, dan lima puluh cangkir. Menjelang tengah hari antrean mengular tiga lapis, dan pemilik toko roti bertanya apakah kamu mau berjualan setiap akhir pekan.",
+      "best": [
+        "Biaya tetap rendah memungkinkanmu belajar minuman mana yang paling sering dipesan ulang",
+        "Lalu lintas pengunjung yang dipinjam membuktikan permintaan pasar tanpa ikatan sewa lima tahun"
+      ],
+      "costs": [
+        "Penjualan khusus akhir pekan membatasi pemasukan dan memperlambat kurva belajarmu",
+        "Ruang berbagi bisa membatalkan kerja sama sewaktu-waktu dengan pemberitahuan singkat"
+      ],
+      "assumptions": [
+        "Kamu sanggup membongkar-pasang peralatan sendirian atau dibantu satu teman",
+        "Pasar lokal atau toko setempat bersedia menampungmu dengan biaya kecil atau bagi hasil"
+      ],
+      "zone": "cafe_table",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "coin_stack",
+      "start_event": "b1",
+      "anim": [
+        "harbor",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Bekerja Tiga Bulan di Kedai Kopi yang Sudah Untung",
+      "summary": "Ambil peran barista atau kepala sif berbayar di kedai ramai, pelajari angkanya, lalu putuskan untuk membangun milikmu sendiri.",
+      "prologue": "Kamu mengenakan celemek di sebuah kedai kopi yang bertahan sepuluh tahun di sudut jalan yang sama. Pemiliknya menunjukkan catatan limbah, jadwal staf, dan biaya riil secangkir latte. Kamu mencatatnya di atas serbet.",
+      "best": [
+        "Kamu melihat angka riil sewa, tenaga kerja, dan limbah sebelum mempertaruhkan uangmu sendiri",
+        "Kamu membangun jejaring pemasok dan staf yang kelak mungkin mau bergabung denganmu"
+      ],
+      "costs": [
+        "Tiga bulan bergaji lebih rendah dan peluncuran yang tertunda",
+        "Kamu mungkin mendapati kenyataan bisnis ini jauh lebih berat daripada impiannya"
+      ],
+      "assumptions": [
+        "Kedai kopi lokal yang menguntungkan bersedia merekrutmu dengan keterampilanmu saat ini",
+        "Kamu bisa menjaga tabungan tetap utuh sambil menerima upah kerja"
+      ],
+      "zone": "night_apartment",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "laptop",
+      "start_event": "c1",
+      "anim": [
+        "studio",
+        {
+          "time": "dusk",
+          "obj": "compass_node"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Kunci dan Gema Ruangan",
+      "narrative": "Kamu memutar kunci di lubang pintu untuk pertama kalinya. Ruko kosong itu beraroma serbuk kayu dan kopi lama. Tabunganmu mengendap di satu rekening, sementara kontrak sewa menindih meja kasir bagai beban kertas yang berat. Kesunyian itu bertanya: sekarang apa?",
+      "prompt": "Ruang ini milikmu, begitu pula risikonya. Bagaimana kamu memulainya?",
+      "scene": {
+        "caption": "Partikel debu melayang di cahaya sore ruko kosong, sebatang kunci tergantung di lubangnya."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Menandatangani sewa mengubah mimpi menjadi tagihan bulanan. Setiap keputusan sekarang harus menghidupi kedai atau menguras rekening.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sewa kontraktor dan wujudkan visi penuh sekarang.",
+          "tradeoff": "Mengeluarkan dana besar agar cepat buka, tetapi berisiko kehabisan uang sebelum penjualan pertama.",
+          "deltas": {
+            "runway_cash": -12,
+            "ops_skill": 10,
+            "lease_risk": -5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dinding Berdiri Sesuai Jadwal",
+              "text": "Kontraktor menepati tenggat waktu. Kamu menyaksikan meja bar terpasang dan merasakan gelombang momentum.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 5,
+                "runway_cash": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tersandung Izin",
+              "text": "Satu izin yang kurang menghentikan pekerjaan berminggu-minggu. Kontraktor mengangkat bahu, sementara uangmu terus terbakar tanpa ada yang bergerak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -10,
+                "lease_risk": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_cash": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Kerjakan renovasi sendiri, malam hari dan akhir pekan.",
+          "tradeoff": "Menghemat uang tunai tetapi menguras tenaga dan waktu, menunda hari pembukaan.",
+          "deltas": {
+            "runway_cash": 5,
+            "heart_burn": 12,
+            "ops_skill": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Keringat Terbayar",
+              "text": "Kamu mengenal setiap inci sudut kedai. Teman-teman ikut membantu, dan pembangunan ini berubah menjadi kisah komunitas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 5,
+                "repeat_buyers": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelelahan Menyerang",
+              "text": "Kamu melewatkan satu langkah di instalasi pipa dan harus membongkarnya ulang. Kelelahan membuat setiap kesalahan terasa sangat menyakitkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "runway_cash": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "heart_burn": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Buka dengan perabot minimal dan peluncuran terbatas.",
+          "tradeoff": "Mendatangkan pelanggan lebih cepat tetapi menampilkan ruangan yang belum rampung.",
+          "deltas": {
+            "runway_cash": -5,
+            "repeat_buyers": 10,
+            "lease_risk": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Gaung Pembukaan Awal",
+              "text": "Tetangga berdatangan karena penasaran. Mereka memaafkan dinding polos dan memuji kopinya. Beberapa berjanji akan kembali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 5,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kesan Pertama Memudar",
+              "text": "Sebagian pelanggan melihat kekacauan dan tidak kembali lagi. Kamu tidak sengaja mendengar seseorang menyebut tempatmu terasa setengah matang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "repeat_buyers": -5,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "repeat_buyers": 10
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Pelanggan Tetap Pertama",
+      "narrative": "Segelintir wajah kini muncul setiap pagi. Mereka hafal namamu, dan seorang pelanggan meninggalkan sketsa kedaimu di atas serbet. Mesin espreso mendengung halus, tetapi saldo rekening masih membisikkan keraguan.",
+      "prompt": "Momentum mulai terbangun, tetapi kamu belum aman. Ke mana kamu akan mendorong langkah?",
+      "scene": {
+        "caption": "Cahaya pagi menyentuh meja kasir saat seorang pelanggan tetap tersenyum dan menggeser gambar di atas serbet."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "solo",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Pelanggan berulang adalah bukti pertama kedai bisa bertahan. Merawat mereka sekarang membangun bantalan untuk bulan-bulan sepi.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Luncurkan program loyalitas dan adakan malam komunitas.",
+          "tradeoff": "Menghabiskan waktu dan sedikit dana untuk mempererat hubungan, berharap berbuah penjualan yang stabil.",
+          "deltas": {
+            "repeat_buyers": 12,
+            "runway_cash": -5,
+            "heart_burn": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ruangan Terisi Penuh",
+              "text": "Warga sekitar memadati kedai untuk malam kuis. Mereka memesan minuman tambahan dan mendaftar kartu loyalitas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 10,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pengunjung Sepi",
+              "text": "Hanya beberapa orang yang datang. Kamu sudah belanja bahan dan merasakan perihnya ruangan yang setengah kosong.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -10,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "repeat_buyers": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Investasi peralatan lebih baik untuk mempercepat layanan.",
+          "tradeoff": "Meningkatkan mesin espreso dan penggiling untuk menangani jam ramai, tetapi mengikat uang tunai.",
+          "deltas": {
+            "runway_cash": -12,
+            "ops_skill": 10,
+            "repeat_buyers": 5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pagi Lebih Cepat dan Mulus",
+              "text": "Mesin baru memangkas waktu tunggu. Pelanggan menyadarinya dan memberi tip lebih besar. Beban di pundakmu terasa terangkat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 5,
+                "repeat_buyers": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penyesalan Pembeli",
+              "text": "Mesin itu rewel dan butuh perbaikan. Kamu bertanya-tanya apakah peningkatan ini sepadan dengan uang yang keluar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -5,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_cash": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tetap hemat dan simpan uang tunai untuk masa sulit.",
+          "tradeoff": "Menghindari pengeluaran baru demi menjaga cadangan dana, tetapi berisiko jalan di tempat.",
+          "deltas": {
+            "runway_cash": 10,
+            "repeat_buyers": -5,
+            "heart_burn": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Bantalan Kian Tebal",
+              "text": "Kamu tidur lebih nyenyak dengan lebih banyak uang di bank. Pelanggan tetap bertahan meski tanpa promo tambahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 5,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pelanggan Tetap Menjauh",
+              "text": "Beberapa pelanggan setia menyinggung kurangnya menu baru dan mulai mampir ke kedai baru di ujung jalan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "repeat_buyers": -10,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "repeat_buyers": 25
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Retakan Pertama",
+      "narrative": "Pipa pecah di belakang meja bar, dan biaya perbaikannya memakan sebagian tabunganmu. Kontraktor menyalahkan pipa tua. Kamu mengepel genangan air sambil bertanya-tanya apakah kedai ini terkena sial.",
+      "prompt": "Kemunduran ini nyata. Bagaimana kamu meresponsnya?",
+      "scene": {
+        "caption": "Air menggenang di lantai saat kamu memegang pel, sementara kontraktor menggelengkan kepala."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "storm",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Pipa pecah menguras uang tunai dan semangat. Respons cepat dan jujur bisa memulihkan kepercayaan; menyangkal hanya akan menenggelamkanmu.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta bantuan teman tukang ledeng untuk perbaikan murah.",
+          "tradeoff": "Mengandalkan jejaring untuk berhemat, tetapi berutang budi dan berisiko hasilnya terburu-buru.",
+          "deltas": {
+            "runway_cash": -5,
+            "ops_skill": 5,
+            "heart_burn": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Teratasi dan Penuh Syukur",
+              "text": "Temanmu bekerja dengan rapi. Kamu merasa didukung dan belajar sedikit tentang sistem perpipaan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 5,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tambalan Sementara",
+              "text": "Perbaikan bertahan untuk sementara, tetapi kamu cemas akan bocor lagi. Utang budi itu ikut membayangi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "lease_risk": 5,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_cash": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Gunakan tabungan untuk menyewa profesional agar tuntas.",
+          "tradeoff": "Mengeluarkan uang lebih demi menjamin kualitas, tetapi menipiskan dana cadangan.",
+          "deltas": {
+            "runway_cash": -12,
+            "ops_skill": 10,
+            "lease_risk": -5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Perbaikan Kokoh",
+              "text": "Tukang ahli membereskannya cepat dan memberimu tips mencegah kerusakan ulang. Kamu merasa jauh lebih tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 5,
+                "lease_risk": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tekanan Uang Tunai",
+              "text": "Tagihan membengkak melampaui perkiraan awal. Kamu membayarnya, tetapi kini cadangan danamu tampak sangat tipis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -10,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_cash": 25
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tunda perbaikan dan tetap melayani sambil menaruh ember.",
+          "tradeoff": "Menghemat uang sekarang tetapi mempertaruhkan pelanggaran aturan kesehatan dan kepercayaan pelanggan.",
+          "deltas": {
+            "runway_cash": 0,
+            "lease_risk": 10,
+            "repeat_buyers": -10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Bertahan Sekuat Tenaga",
+              "text": "Pelanggan awalnya maklum, tetapi kamu bisa membaca keraguan di mata mereka.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "lease_risk": 5,
+                "repeat_buyers": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Masalah Inspeksi",
+              "text": "Inspeksi mendadak memergoki kebocoran itu. Kamu terkena denda dan wajib melakukan perbaikan segera.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -10,
+                "lease_risk": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "lease_risk": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Irama Ruangan",
+      "narrative": "Kedai sudah menemukan iramanya sendiri. Kamu hafal nama sebagian besar pelanggan, dan kesibukan pagi terasa seperti tarian yang terlatih. Namun perpanjangan kontrak sewa sudah dekat, dan pemilik ruko ingin membicarakan angka baru.",
+      "prompt": "Kamu sudah membangun sesuatu yang nyata. Kini pemilik ruko menginginkan pembicaraan soal masa depan.",
+      "scene": {
+        "caption": "Meja bar yang sibuk, uap kopi mengepul, saat matamu melirik sepucuk surat dari pemilik ruko."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Kedai mulai stabil, tetapi perpanjangan sewa bisa menjadi peluang mengunci syarat lebih baik atau risiko kenaikan harga.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Negosiasikan sewa lebih panjang dengan batas atas kenaikan.",
+          "tradeoff": "Berkomitmen lima tahun lagi demi stabilitas, tetapi mengunci syarat yang mungkin tak cocok jika ingin ekspansi.",
+          "deltas": {
+            "lease_risk": -10,
+            "runway_cash": -5,
+            "ops_skill": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Sepakat Lewat Jabat Tangan",
+              "text": "Pemilik ruko menyetujui batas kenaikan sewa sebagai imbalan komitmenmu. Kamu merasakan campuran lega dan beban.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "lease_risk": -5,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Syarat Terlalu Ketat",
+              "text": "Pemilik ruko bersikeras menaikkan sewa lebih tinggi. Kamu menandatangani, namun cemas akan himpitan biaya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "lease_risk": 10,
+                "runway_cash": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_cash": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta keringanan sewa berdasarkan nilai komunitasmu.",
+          "tradeoff": "Mengetuk sisi baik pemilik ruko, tetapi berisiko memperkeruh hubungan.",
+          "deltas": {
+            "runway_cash": 10,
+            "lease_risk": 5,
+            "heart_burn": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pemilik Ruko yang Peduli",
+              "text": "Dia menyetujui potongan kecil, mengakui peran kedaimu menghidupkan lingkungan. Kamu merasa dihargai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 5,
+                "lease_risk": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Sambutan Dingin",
+              "text": "Pemilik ruko menepis permohonanmu mentah-mentah. Kamu keluar dari rapat dengan perasaan kerdil dan cemas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "lease_risk": 10,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_cash": 25
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mulai mencari tempat yang lebih kecil dan murah.",
+          "tradeoff": "Mempertimbangkan pindah ke tempat lebih kecil untuk memangkas biaya, tetapi berisiko kehilangan pelanggan tetap dan suasana yang sudah terbentuk.",
+          "deltas": {
+            "runway_cash": 5,
+            "repeat_buyers": -10,
+            "lease_risk": 5
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Peluang Baru",
+              "text": "Kamu menemukan tempat mungil dengan sewa lebih murah. Terasa seperti awal baru, meski kamu akan merindukan tempat ini.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 10,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tak Ada yang Sebanding",
+              "text": "Setiap alternatif terasa salah. Kamu sadar betapa berartinya sudut jalan ini bagimu dan para pelanggan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "repeat_buyers": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "repeat_buyers": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Bulan 12: Perhitungan Akhir",
+      "title": "Setahun di Ujung Neraca",
+      "narrative": "Satu tahun berjalan, kedai ini berdiri sebagai titik temu yang hidup atau kisah peringatan. Perpanjangan sewa sudah diteken atau masih tertunda, dan saldo tabunganmu menceritakan segalanya. Kamu berdiri di balik meja bar, merenungi perjalanan ini.",
+      "prompt": "Setahun telah berlalu. Apa yang paling penting sekarang?",
+      "scene": {
+        "caption": "Kamu berdiri di balik konter, menatap ruangan yang menyimpan kenangan satu tahun penuh."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Tahun pertama adalah kawah candradimuka. Pilihan yang kamu buat membentuk bukan hanya kedai, melainkan dirimu sebagai pemilik.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Gandakan taruhan dan berinvestasi untuk ekspansi.",
+          "tradeoff": "Memakai sisa uang tunai untuk memperluas pemasaran atau menu, bertaruh pada masa depan yang lebih besar.",
+          "deltas": {
+            "runway_cash": -10,
+            "repeat_buyers": 10,
+            "ops_skill": 5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Taruhan yang Terbayar",
+              "text": "Pelanggan baru berdatangan, dan pelanggan setia mengajak teman-temannya. Kedai berdenyut penuh kemungkinan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 10,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Terlalu Memaksakan Diri",
+              "text": "Investasi tidak segera balik modal. Kamu merasakan tekanan berat pada uang tunai dan tenagamu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -10,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "runway_cash": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bertahan stabil dan lindungi apa yang sudah dibangun.",
+          "tradeoff": "Menghindari perubahan besar demi menjaga kestabilan, tetapi berisiko mengalami kejenuhan.",
+          "deltas": {
+            "runway_cash": 5,
+            "repeat_buyers": 0,
+            "heart_burn": -10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Fondasi yang Kokoh",
+              "text": "Kamu menutup tahun dengan tabungan utuh dan basis pelanggan setia. Kedai ini terasa seperti rumah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 5,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Pelanggan Tetap Gelisah",
+              "text": "Sebagian pelanggan mendambakan hal baru dan mulai menjauh. Kamu bertanya-tanya apakah bermain terlalu aman.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "repeat_buyers": -10,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "repeat_buyers": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Jual kedai dan melangkah pergi membawa pelajaran.",
+          "tradeoff": "Mencairkan modal dan pindah haluan, tetapi meninggalkan komunitas yang sudah kamu bangun.",
+          "deltas": {
+            "runway_cash": 12,
+            "heart_burn": 12,
+            "repeat_buyers": -12
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perpisahan Bersih",
+              "text": "Kamu menemukan pembeli yang mencintai kedai ini. Penjualan memberimu bantalan finansial dan ketenangan pikiran.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 10,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penyesalan Mengendap",
+              "text": "Setelah terjual, kamu merindukan kesibukan pagi dan para pelanggan tetap. Uang hasil penjualan tak mampu mengisi kekosongan itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 12,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "heart_burn": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Tawaran Pemilik Toko Roti",
+      "narrative": "Pemilik toko roti, Lena, menyeka tepung di celemeknya lalu berkata, \"Setiap akhir pekan. Ketentuan sama. Tapi aku butuh jawaban sebelum Jumat.\" Gerobak lipatmu masih beraroma espreso segar. Lima puluh cangkir ludes sebelum tengah hari. Antrean tadi mengular melewati etalase roti sourdough.",
+      "prompt": "Tawaran Lena sudah di atas meja. Apakah kamu berkomitmen setiap akhir pekan, menegosiasikan uji coba, atau pergi mencoba lokasi lain?",
+      "scene": {
+        "caption": "Sabtu siang di konter berbagi, remah roti dan koin berserakan, Lena menunggu jawaban."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Pop-up pertamamu membuktikan adanya permintaan, tetapi berkomitmen setiap akhir pekan berisiko membuatmu tumbang sebelum memiliki sistem kerja.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sepakati berjualan setiap akhir pekan",
+          "tradeoff": "Lapak terjamin membangun pelanggan tetap dengan cepat, tetapi kamu kehilangan fleksibilitas dan waktu tidur.",
+          "deltas": {
+            "repeat_buyers": 8,
+            "runway_cash": -5,
+            "heart_burn": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Calon Pelanggan Tetap Bermunculan",
+              "text": "Memasuki akhir pekan ketiga, dua pelanggan membawa tumbler sendiri dan memesan 'seperti biasa'. Lena menyisihkan sudut terbaik untukmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 6,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tumbang di Hari Minggu",
+              "text": "Kamu bangun dengan demam pada Minggu pagi. Lena mengirim pesan: 'Tidak datang? Sudut ini milikmu, tapi aku butuh keandalan.' Kamu memaksakan diri hadir, namun citramu terlanjur tercoreng.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 12,
+                "repeat_buyers": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Usulkan uji coba empat minggu",
+          "tradeoff": "Lena setuju tetapi mengawasi ketat; kamu menjaga akhir pekan tetap terbuka untuk pasar lain.",
+          "deltas": {
+            "repeat_buyers": 4,
+            "runway_cash": -2,
+            "heart_burn": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Ujian Lewat Espreso",
+              "text": "Lena mengangguk: 'Empat minggu. Buat aku terkesan.' Kamu habis terjual setiap Sabtu, dan dia mulai memperkenalkanmu ke pelanggannya sebagai 'peracik kopi kami'.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 5,
+                "ops_skill": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 15
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keraguan Lena",
+              "text": "Dia mengerutkan kening: 'Uji coba terdengar seperti kamu tidak serius.' Dia tetap memberimu akhir pekan tetapi menahan sudut utama untuk kue-kuenya. Kamu merasakan hawa dingin itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "repeat_buyers": -2,
+                "heart_burn": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tolak dengan sopan dan cari lokasi lain",
+          "tradeoff": "Kamu mempertahankan kebebasan tetapi kehilangan lapak akhir pekan strategis dan niat baik Lena.",
+          "deltas": {
+            "runway_cash": -8,
+            "heart_burn": 5,
+            "repeat_buyers": -2
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Konter yang Lebih Cocok",
+              "text": "Kamu menemukan toko buku yang sepi pada Minggu sore. Pemiliknya menawarkan masa uji coba. Pengunjung lebih sedikit, tetapi mereka betah berlama-lama dan membeli biji kopi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 3,
+                "ops_skill": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Sikap Acuh Tak Acuh",
+              "text": "Lena mengangkat bahu: 'Terserah kamu.' Pemilik toko buku meminta deposit yang tak sanggup kamu bayar. Akhir pekanmu habis membagikan sampel gratis di sudut jalan yang berangin.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -5,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Kolektif Konter Berbagi",
+      "narrative": "Tiga pembuat makanan kecil lainnya ingin patungan menyewa satu stan di pasar Sabtu. Mereka menawarimu seperempat biaya sewa dan mesin espreso bersama. Namun kamu harus menyelaraskan jadwal dan membagi uang tip.",
+      "prompt": "Gabung dengan kolektif, buka stan sendirian di pasar, atau tetap bertahan di toko roti?",
+      "scene": {
+        "caption": "Kantor pasar yang sempit dengan papan tulis jadwal dan mesin espreso yang rusak."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "laptop",
+      "why": {
+        "text": "Berbagi biaya menekan risiko tetapi menuntut koordinasi; keterampilan operasionalmu akan diuji.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Gabung dengan kolektif",
+          "tradeoff": "Sewa lebih murah, tetapi kamu harus menghadapi berbagai karakter dan peralatan bersama.",
+          "deltas": {
+            "runway_cash": 10,
+            "ops_skill": 5,
+            "heart_burn": 8
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Berjalan Bagai Mesin Terawat",
+              "text": "Kamu membuat Google Calendar bersama dan aturan toples tip. Yang lain menghargai kerapianmu. Penjualan menanjak stabil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 8,
+                "repeat_buyers": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Mesin Espreso Rusak Total",
+              "text": "Mesin mati mendadak tepat di sifmu. Anggota lain menyalahkanmu. Seharian kamu habis meminta maaf dan kehilangan penjualan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -5,
+                "heart_burn": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Buka stan sendirian di pasar",
+          "tradeoff": "Kendali penuh tetapi sewa lebih mahal dan seluruh pekerjaan ditanggung sendiri.",
+          "deltas": {
+            "runway_cash": -12,
+            "ops_skill": 8,
+            "heart_burn": 10
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Stan Milikmu Sendiri",
+              "text": "Kamu mendorong gerobak pukul 5 pagi dan merakitnya sendirian. Menjelang siang, antrean terbentuk. Kamu lelah tetapi bangga.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 8,
+                "runway_cash": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Hujan dan Penyesalan",
+              "text": "Hujan deras membuat pengunjung enggan datang. Kamu berkemas lebih awal, basah kuyup dan rugi biaya sewa lapak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -8,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tetap bertahan di toko roti",
+          "tradeoff": "Aman dan akrab, tetapi pertumbuhannya terbatas.",
+          "deltas": {
+            "repeat_buyers": 3,
+            "runway_cash": 2,
+            "heart_burn": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Sabtu yang Stabil",
+              "text": "Lena memberimu sudut permanen. Pelanggan tetap mengenal namamu. Terasa nyaman, tetapi kamu bertanya-tanya tentang peluang lebih besar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 4,
+                "runway_cash": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 25
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Karyawan Baru Lena",
+              "text": "Lena merekrut barista penuh waktu yang mengambil alih mesin espreso. Pop-up milikmu tergeser ke meja belakang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "repeat_buyers": -3,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Akhir Pekan yang Kosong",
+      "narrative": "Lapak langgananmu batal dipakai. Kamu kelabakan mencari tempat lain, tetapi tak ada yang terasa pas. Gerobakmu teronggok di lorong rumah, sementara tabunganmu menyusut. Seorang pelanggan tetap mengirim pesan: 'Kamu di mana?'",
+      "prompt": "Apakah kamu mengambil risiko di lokasi baru, kembali menemui Lena sambil menundukkan kepala, atau fokus penuh pada layanan katering?",
+      "scene": {
+        "caption": "Sabtu pagi yang sunyi, gerobakmu menganggur, pesan dari pelanggan tetap berkedip di layar ponsel."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Kamu kehilangan momentum dan harus segera pulih sebelum pelanggan berulang pergi mencari tempat lain.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ambil risiko di lokasi baru",
+          "tradeoff": "Sewa tinggi, imbalan tinggi; jika gagal, kamu membakar uang tunai.",
+          "deltas": {
+            "runway_cash": -12,
+            "repeat_buyers": 5,
+            "heart_burn": 10
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Temuan yang Beruntung",
+              "text": "Sebuah ruang kerja bersama baru mencari penyedia kopi. Kamu menegosiasikan uji coba dan menemukan kerumunan pekerja muda.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 6,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kesalahan yang Mahal",
+              "text": "Lokasi itu bagai kota hantu. Kamu membayar sewa sebulan di luar kemampuan dan hanya menjual sepuluh cangkir.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -12,
+                "heart_burn": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta maaf kepada Lena",
+          "tradeoff": "Kamu menelan harga diri tetapi mendapatkan kembali lapak yang stabil.",
+          "deltas": {
+            "repeat_buyers": 3,
+            "runway_cash": -2,
+            "heart_burn": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kemurahan Hati Lena",
+              "text": "Dia menghela napas tetapi memberimu kesempatan kedua. 'Jangan buat aku menyesal.' Kamu berjanji akan bisa diandalkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 4,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penolakan Dingin Lena",
+              "text": "Dia menggeleng. 'Aku tidak bisa mengandalkanmu.' Kamu pulang tanpa membawa apa-apa selain pelajaran pahit.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "repeat_buyers": -5,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Fokus penuh pada layanan katering",
+          "tradeoff": "Stabil tetapi kurang terlihat; kamu kehilangan eksposur ritel.",
+          "deltas": {
+            "runway_cash": 8,
+            "repeat_buyers": -2,
+            "ops_skill": 5
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kontrak Perusahaan",
+              "text": "Sebuah kantor terdekat menyewamu untuk rapat mingguan. Bayarannya rutin, tetapi kamu merindukan keramaian hari Sabtu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 10,
+                "repeat_buyers": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Klien yang Tidak Konsisten",
+              "text": "Kantor itu membatalkan pesanan di menit terakhir. Kamu tersisa dengan satu gentong kopi seduh dingin tanpa pembeli.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -5,
+                "heart_burn": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Pop-Up yang Menolak Padam",
+      "narrative": "Kamu berhasil merangkai beberapa akhir pekan rutin dan satu kontrak katering. Seorang kritikus kuliner lokal mengunggah ulasan tentang roti kapulaga buatanmu. Ponselmu berdering tanpa henti. Namun tenagamu hampir habis dan gerobakmu hanya direkatkan dengan lakban.",
+      "prompt": "Apakah kamu berinvestasi pada peralatan lebih baik, merekrut asisten paruh waktu, atau terus bertahan dengan kondisi pas-pasan?",
+      "scene": {
+        "caption": "Dapurmu saat tengah malam, tepung bertebaran di mana-mana, notifikasi unggahan menyala terang."
+      },
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Permintaan melonjak tajam, tetapi kapasitas dan risiko kelelahanmu sudah berada di titik batas.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Investasi peralatan lebih baik",
+          "tradeoff": "Mengeluarkan uang sekarang demi menghemat waktu dan menjaga kualitas nanti.",
+          "deltas": {
+            "runway_cash": -12,
+            "ops_skill": 10,
+            "heart_burn": -5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Penggiling Baru yang Mengilap",
+              "text": "Penggiling baru memangkas waktu persiapan hingga separuh. Kamu bisa tidur satu jam lebih lama dan rotimu matang sempurna.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 8,
+                "heart_burn": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Penyesalan Membeli",
+              "text": "Alat itu cacat produksi dan masa pengembalian sudah lewat. Uangmu melayang dan kamu tetap memakai penggiling lama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -10,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Rekrut asisten paruh waktu",
+          "tradeoff": "Uang tunai berkurang, waktu bertambah, tetapi melatihnya butuh tenaga.",
+          "deltas": {
+            "runway_cash": -10,
+            "ops_skill": 5,
+            "heart_burn": -10,
+            "repeat_buyers": 3
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Barista yang Andal",
+              "text": "Maya cepat belajar dan memikat pelanggan. Kamu mengambil satu hari libur untuk pertama kalinya dalam berbulan-bulan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "heart_burn": -10,
+                "repeat_buyers": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tidak Muncul",
+              "text": "Maya mengirim pesan 'maaf' sejam sebelum pasar buka. Kamu sendirian lagi, dan kini kehilangan upah satu hari.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 12,
+                "runway_cash": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Terus bertahan dengan kondisi seadanya",
+          "tradeoff": "Menghemat uang tunai tetapi berisiko tumbang kelelahan dan kualitas menurun.",
+          "deltas": {
+            "runway_cash": 5,
+            "heart_burn": 12,
+            "repeat_buyers": -3
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Irama yang Rapuh",
+              "text": "Kamu berhasil bertahan, tetapi lakban di gerobakmu makin terkelupas setiap minggu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "heart_burn": 5,
+                "runway_cash": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "heart_burn": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tumbang",
+              "text": "Kamu ambruk karena kelelahan dan melewatkan satu akhir pekan. Pelanggan mengira usahamu sudah tutup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 12,
+                "repeat_buyers": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12: Perhitungan Akhir",
+      "title": "Kontrak Sewa atau Gerobak",
+      "narrative": "Setahun membuka pop-up mengajarimu banyak hal. Kamu punya pengikut setia berskala kecil dan gerobak yang sudah usang. Pemilik toko roti berencana pensiun dan menawarkan kontrak sewanya kepadamu. Menandatanganinya berarti memiliki kedai kopi sungguhan, tetapi depositnya akan menguras sebagian besar tabunganmu.",
+      "prompt": "Apakah kamu menandatangani sewa, tetap berjualan pop-up, atau pergi?",
+      "scene": {
+        "caption": "Toko roti yang kosong setelah jam tutup, kunci milik Lena di atas meja kasir, dan perjanjian sewa di sampingnya."
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kontrak sewa membawa risiko besar, tetapi pelanggan tetap dan kemampuan operasionalmu menunjukkan bahwa kamu sudah siap.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanda tangani kontrak sewa",
+          "tradeoff": "Total mengejar mimpi, tetapi risiko sewa dan kelelahan ikut melambung.",
+          "deltas": {
+            "runway_cash": -12,
+            "lease_risk": 12,
+            "heart_burn": 12,
+            "repeat_buyers": 10
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kedai Kopi Milik Sendiri",
+              "text": "Kamu menandatanganinya dengan tangan gemetar. Pagi pertama, antrean mengular sepanjang blok. Kamu belum pernah merasa setakut sekaligus sebahagia ini.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 12,
+                "heart_burn": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Beban di Balik Kunci",
+              "text": "Bulan pertama, pipa pecah dan inspeksi kesehatan mengintai. Kamu terjaga semalaman menghitung angka. Sewa itu milikmu, begitu pula stresnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -12,
+                "heart_burn": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tetap jalankan pop-up",
+          "tradeoff": "Tetap fleksibel tetapi melewatkan kesempatan memiliki tempat permanen.",
+          "deltas": {
+            "runway_cash": 5,
+            "lease_risk": -10,
+            "heart_burn": 5,
+            "repeat_buyers": 3
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Barista Pengembara",
+              "text": "Kamu melanjutkan tur pop-up dan menjadi ikon yang dicintai di berbagai pasar. Bukan kedai permanen, tetapi sepenuhnya milikmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 8,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 25
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Peluang yang Terlewat",
+              "text": "Toko roti Lena berubah menjadi bar anggur yang trendi. Kamu bertanya-tanya apa yang mungkin terjadi setiap kali mengemas gerobak tiap akhir pekan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "repeat_buyers": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Menjauh dan tinggalkan",
+          "tradeoff": "Menyelamatkan tabungan tetapi melepaskan mimpi membuka kedai kopi.",
+          "deltas": {
+            "runway_cash": 10,
+            "lease_risk": -12,
+            "heart_burn": 10,
+            "repeat_buyers": -10
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jalur Baru",
+              "text": "Kamu mengambil pekerjaan di tempat sangrai kopi dan mempelajari sisi rantai pasok. Mimpi itu berubah wujud tetapi tidak mati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 8,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Bayang-Bayang Espreso",
+              "text": "Kamu menyaksikan dari kejauhan saat orang lain membuka kedai kopi di bekas tempat Lena. Gerobakmu berdebu di garasi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 12,
+                "repeat_buyers": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Celemek dan Serbet Catatan",
+      "narrative": "Pemilik kedai memberimu lap lembap dan buku catatan limbah. Sif pertamamu penuh kepulan uap dan tumpahan susu. Saat istirahat, kamu mencoret-coret margin keuntungan di atas serbet dan bertanya-tanya apakah ini riset bisnis atau sekadar kerja buruh.",
+      "prompt": "Bagaimana kamu menghabiskan bulan pertamamu di dalam kedai?",
+      "scene": {
+        "caption": "Kamu berdiri di balik konter, celemek terikat rapi, mengamati kesibukan pagi."
+      },
+      "zone": "cafe_table",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Mempelajari angka nyata dari dalam jauh lebih baik daripada menebak-nebak dari luar.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Buntuti pemilik dan bedah laporan laba-ruginya",
+          "tradeoff": "Kamu kehilangan jam kerja di area depan tetapi memperoleh pemahaman utuh atas setiap komponen biaya.",
+          "deltas": {
+            "ops_skill": 12,
+            "runway_cash": -5,
+            "heart_burn": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Peta di Atas Serbet",
+              "text": "Pemilik mengajakmu menelusuri biaya sewa, tenaga kerja, dan limbah. Serbetmu berubah menjadi peta titik-titik kebocoran uang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 10,
+                "runway_cash": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Angka di Tengah Uap",
+              "text": "Kamu bertanya di sela-sela pesanan. Pemilik menjawab sepenggal-sepenggal, dan kamu merangkai gambaran yang masih goyah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "ops_skill": 6,
+                "heart_burn": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Fokus di lantai layanan dan menangkan hati pelanggan tetap",
+          "tradeoff": "Kamu membangun keakraban tetapi tetap buta terhadap hitungan operasional di belakang layar.",
+          "deltas": {
+            "repeat_buyers": 10,
+            "ops_skill": 5,
+            "heart_burn": 8
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Para Pelanggan Setia",
+              "text": "Tiga pelanggan tetap mulai memanggil namamu. Pemilik menyadarinya dan memberimu sedikit kenaikan upah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 8,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 15
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keluhan Pelanggan",
+              "text": "Seorang pelanggan tetap membentakmu gara-gara latte yang kurang panas. Kamu sadar keramahan saja tidak akan menyelamatkan sebuah kedai.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "repeat_buyers": -5,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta sif tambahan dan tabung setiap uang tip",
+          "tradeoff": "Uang cadanganmu bertambah tetapi tubuhmu menjerit dan kamu nyaris tak belajar seluk-beluk bisnisnya.",
+          "deltas": {
+            "runway_cash": 12,
+            "heart_burn": 12,
+            "ops_skill": 3
+          },
+          "zone": "cafe_table",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Toples Tip Meluap",
+              "text": "Kamu mengambil sif ganda dan menyisihkan tip. Tabunganmu naik perlahan, tetapi kamu hampir tertidur sambil berdiri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 12,
+                "heart_burn": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tembok Kelelahan",
+              "text": "Kamu absen satu sif karena kelelahan. Pemilik menegurmu, dan bantalan uangmu ikut tergerus.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -5,
+                "heart_burn": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Tawaran Pemilik Kedai",
+      "narrative": "Pemilik kedai menarikmu ke samping. Dia diam-diam memperhatikanmu mempelajari pembukuan. Dia menawarkan porsi kepemilikan kecil jika kamu bertahan dan membantu membuka cabang kedua. Buku catatanmu sudah penuh dengan berbagai ide.",
+      "prompt": "Apakah kamu menerima kemitraan ini atau menjaga mimpimu sendiri tetap hidup?",
+      "scene": {
+        "caption": "Pemilik kedai menggeser kontrak melewati meja bar yang mulai aus."
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kemitraan bisa mempercepat proses belajarmu, tetapi bisa pula mengikatmu pada visi orang lain.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima porsi kemitraan tersebut",
+          "tradeoff": "Kamu mendapat rasa aman dan bimbingan tetapi melepaskan kemandirian penuh.",
+          "deltas": {
+            "runway_cash": 12,
+            "ops_skill": 12,
+            "lease_risk": 10
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ditandatangani dan Disahkan",
+              "text": "Kamu menandatanganinya. Pemilik tersenyum dan menyerahkan kunci pembangunan cabang kedua kepadamu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 12,
+                "ops_skill": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Klausul Tersembunyi",
+              "text": "Kamu melihat pasal yang memberi pemilik hak veto mutlak atas semua keputusan. Kamu ragu, namun tetap menandatanganinya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": 10,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tolak dengan sopan dan pegang rencanamu sendiri",
+          "tradeoff": "Kamu menjaga mimpimu tetap murni tetapi kehilangan dukungan pemilik kedai.",
+          "deltas": {
+            "runway_cash": -5,
+            "heart_burn": 5,
+            "ops_skill": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "compass",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Perpisahan yang Jernih",
+              "text": "Pemilik menghormati keputusanmu. Kamu melangkah pergi dengan kepala jernih dan buku catatan yang lebih tebal.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 8,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "heart_burn": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Suasana Canggung",
+              "text": "Pemilik mengangguk tetapi kehangatannya memudar. Kamu menyelesaikan sifmu dalam kebisuan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "repeat_buyers": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan masa uji coba dengan klausul keluar",
+          "tradeoff": "Kamu mengulur waktu untuk menguji kemitraan tetapi berisiko tampak ragu-ragu.",
+          "deltas": {
+            "runway_cash": 5,
+            "ops_skill": 8,
+            "lease_risk": 5
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Masa Uji Coba",
+              "text": "Pemilik menyetujui uji coba tiga bulan. Beban di dadamu terangkat dan kamu langsung menyelami angka-angkanya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 10,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 25
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Jabat Tangan yang Kaku",
+              "text": "Pemilik ragu sejenak, lalu setuju. Kamu merasakan kepercayaan perlahan terkikis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 8,
+                "ops_skill": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Tamparan Kenyataan",
+      "narrative": "Seorang pelanggan tetap mengeluhkan layanan yang lambat. Pemilik memanggilmu ke ruang belakang dan menunjuk buku catatan limbah. Catatanmu tidak lengkap, dan kamu sadar selama ini kamu hanya mengandalkan pesona pribadi, bukan keterampilan.",
+      "prompt": "Bagaimana kamu menyikapi teguran ini?",
+      "scene": {
+        "caption": "Pemilik mengetuk buku catatan limbah dengan pena, tatapannya tegas."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kegagalan menyingkap apa yang sungguh-sungguh perlu kamu pelajari sebelum berdiri sendiri.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta maaf dan minta pelatihan tambahan",
+          "tradeoff": "Kamu menelan ego dan mengakui kekurangan, tetapi mendapatkan seorang mentor.",
+          "deltas": {
+            "ops_skill": 10,
+            "heart_burn": -5,
+            "runway_cash": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "diploma",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kesabaran Mentor",
+              "text": "Pemilik melunak dan membimbingmu membaca buku limbah baris demi baris. Akhirnya kamu melihat di mana letak kebocorannya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 12,
+                "heart_burn": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 15
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pengajar yang Enggan",
+              "text": "Dia menghela napas lalu menyerahkan buku panduan. Kamu tetap belajar, tetapi kehangatannya sudah hilang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "ops_skill": 8,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bela diri dan salahkan jam ramai",
+          "tradeoff": "Kamu melindungi egomu tetapi merusak hubungan kerja.",
+          "deltas": {
+            "heart_burn": 10,
+            "repeat_buyers": -10,
+            "ops_skill": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "compass",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Punggung yang Dingin",
+              "text": "Pemilik melangkah pergi. Kamu menuntaskan sif dalam diam tanpa belajar apa pun.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "heart_burn": 12,
+                "repeat_buyers": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kesempatan Kedua",
+              "text": "Dia memberimu satu minggu lagi untuk berbenah. Kamu merasakan detik jam terus berkejaran.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "ops_skill": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "heart_burn": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Diam-diam mulai mencari lowongan di kedai kopi lain",
+          "tradeoff": "Kamu menyiapkan cadangan tetapi berisiko membakar jembatan baik.",
+          "deltas": {
+            "runway_cash": -5,
+            "heart_burn": 5,
+            "ops_skill": 5
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Peluang di Tempat Lain",
+              "text": "Seorang teman menyebut ada kedai kopi yang sedang mencari pekerja. Kamu merasakan percik harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 5,
+                "heart_burn": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Rasa Bersalah",
+              "text": "Pemilik memergokimu bermain ponsel dan langsung membentak. Kamu merasa seperti pengkhianat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "repeat_buyers": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Cabang Kedua",
+      "narrative": "Pemilik mengutusmu meninjau lokasi cabang kedua di seberang kota. Kamu berdiri di dalam ruko kosong, mengukur jendela untuk bangku panjang. Sewanya murah, tetapi arus pejalan kakinya belum teruji.",
+      "prompt": "Apakah kamu merekomendasikan lokasi ini kepada pemilik kedai?",
+      "scene": {
+        "caption": "Kamu berdiri di ruko berdebu dengan meteran di tangan."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Menilai lokasi kedua menguji ketajaman insting dan keberanianmu.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sarankan lokasi ini dengan rencana yang berani",
+          "tradeoff": "Kamu mempertaruhkan reputasimu pada titik lokasi yang berisiko.",
+          "deltas": {
+            "lease_risk": 12,
+            "ops_skill": 10,
+            "runway_cash": -5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kepercayaan Pemilik",
+              "text": "Dia mengangguk pelan dan berkata, 'Ayo kita ambil.' Kamu merasakan gelombang bangga sekaligus cemas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "ops_skill": 10,
+                "runway_cash": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "ops_skill": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keraguan",
+              "text": "Dia ragu, menyoroti arus pengunjung yang belum teruji. Kamu pun mulai meragukan penilaianmu sendiri.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "lease_risk": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Sarankan untuk menunggu dan jangan ambil dulu",
+          "tradeoff": "Kamu bermain aman tetapi mungkin melewatkan peluang emas.",
+          "deltas": {
+            "lease_risk": -10,
+            "ops_skill": 5,
+            "heart_burn": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "compass",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Anggukan Hati-Hati",
+              "text": "Pemilik setuju untuk menunggu. Kamu merasa lega sekaligus sedikit perih karena melewatkan kesempatan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "lease_risk": -10,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "lease_risk": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kekecewaan Pemilik",
+              "text": "Dia menginginkan pertumbuhan. Kehati-hatianmu terbaca sebagai ketakutan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "ops_skill": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan uji coba pop-up sebelum menandatangani sewa",
+          "tradeoff": "Kamu membeli data lapangan tetapi menghabiskan waktu dan tenaga.",
+          "deltas": {
+            "runway_cash": -10,
+            "repeat_buyers": 10,
+            "ops_skill": 8
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pop-Up Sukses Besar",
+              "text": "Kamu menjalankan pop-up akhir pekan. Antrean pun terbentuk. Pemilik kedai sangat terkesan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "repeat_buyers": 12,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "repeat_buyers": 25
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Sepi Peminat",
+              "text": "Hujan menahan semua orang di rumah. Kamu rugi uang dan semangat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "runway_cash": -12,
+                "heart_burn": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Bulan 12: Perhitungan Akhir",
+      "title": "Keputusan Kontrak Sewa",
+      "narrative": "Setahun telah berlalu. Buku catatanmu penuh sesak, telapak tanganmu menebal kapalan, dan pemilik bertanya apakah kamu sudah siap menandatangani kontrak sewamu sendiri. Kamu berdiri di dekat jendela, memandangi kesibukan pagi, sambil menimbang semua yang telah kamu pelajari.",
+      "prompt": "Apakah kamu akan menandatangani kontrak sewamu sendiri sekarang?",
+      "scene": {
+        "caption": "Kamu memegang kontrak sewa kosong di satu tangan dan pena di tangan lainnya."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Keputusan ini bergantung pada apakah kamu sudah punya cukup keterampilan dan bantalan kas untuk bertahan sendirian.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanda tangani sewa dan buka kedai kopimu sendiri",
+          "tradeoff": "Kamu mempertaruhkan tabunganmu pada kemampuan dirimu sendiri.",
+          "deltas": {
+            "lease_risk": 12,
+            "runway_cash": -12,
+            "heart_burn": 10
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kunci di Tangan",
+              "text": "Kamu menandatanganinya. Pemilik menjabat tanganmu. Kamu membuka pintu kedai milikmu sendiri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": -12,
+                "lease_risk": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Malam Tanpa Tidur",
+              "text": "Kamu menandatanganinya tetapi terjaga semalaman menghitung laju pembakaran kas. Keraguan mulai menyelinap.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 12,
+                "runway_cash": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bertahan sebagai mitra dan tunda membuka kedai sendiri",
+          "tradeoff": "Kamu menjaga stabilitas tetapi menunda mimpi pribadimu.",
+          "deltas": {
+            "runway_cash": 10,
+            "heart_burn": 5,
+            "ops_skill": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Tangan yang Mantap",
+              "text": "Kamu bertahan. Pemilik memberimu tanggung jawab lebih besar dan kenaikan gaji. Kamu merasa aman namun gelisah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "runway_cash": 12,
+                "heart_burn": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa Menggelitik",
+              "text": "Kamu bertahan tetapi tak bisa menyingkirkan perasaan bahwa kamu sedang membangun mimpi orang lain.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 10,
+                "ops_skill": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Menjauh dan pikirkan ulang impian ini",
+          "tradeoff": "Kamu mengamankan modal tetapi kehilangan momentum.",
+          "deltas": {
+            "runway_cash": 5,
+            "heart_burn": -10,
+            "ops_skill": 0
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jalan Terbuka",
+              "text": "Kamu meninggalkan kedai dengan pikiran jernih dan hati lebih ringan. Mungkin ada jalan lain yang menanti.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "heart_burn": -12,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "heart_burn": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penyesalan",
+              "text": "Kamu melangkah pergi tetapi bertanya-tanya apakah kamu menyerah terlalu dini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "heart_burn": 5,
+                "runway_cash": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "runway_cash": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "studio",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "E1",
+      "title": "Sewa yang Bernapas Lega",
+      "summary": "Kedai penuhmu resmi dibuka dan pelanggan berulang berdatangan dalam hitungan minggu. Arus kas sanggup menutup sewa dan satu gaji.",
+      "if": {
+        "min": {
+          "runway_cash": 65,
+          "repeat_buyers": 65,
+          "ops_skill": 60
+        }
+      },
+      "uncertain": [
+        "Pesaing baru mungkin buka tepat di seberang jalan",
+        "Barista terbaikmu bisa saja pindah ke jaringan kedai besar"
+      ],
+      "conclusion": {
+        "headline": "Kamu menandatangani kontrak di saat yang tepat, dengan bantalan cukup untuk melewati bulan sepi.",
+        "fitWhen": "You have proven demand and at least six months of personal runway.",
+        "watchOut": "Do not expand or add a second location until repeat buyers hold for two quarters.",
+        "takeaways": [
+          "Keep three months of rent in a separate account",
+          "Track weekly repeat buyers, not just daily sales",
+          "Hire your first shift lead before you burn out"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Bukti dari Pop-Up",
+      "summary": "Pop-up akhir pekan membuktikan adanya pengikut setia. Kamu mempertahankan model berbiaya rendah atau naik kelas ke kios mungil bermodal data nyata.",
+      "if": {
+        "min": {
+          "repeat_buyers": 60,
+          "heart_burn": 40
+        },
+        "max": {
+          "lease_risk": 55
+        }
+      },
+      "uncertain": [
+        "Pemilik tempat mungkin menaikkan tarif konter berbagi",
+        "Cuaca musim hujan bisa memangkas kunjungan pasar luar ruang"
+      ],
+      "conclusion": {
+        "headline": "Kamu meraih bukti pasar sebelum meneken sewa, dan bukti itu jauh lebih berharga daripada sekadar logo.",
+        "fitWhen": "You can test in public for months without fixed rent.",
+        "watchOut": "Do not mistake weekend crowds for weekday demand.",
+        "takeaways": [
+          "Count how many customers return within 14 days",
+          "Save 20 percent of pop-up profit for a future deposit",
+          "Ask your host shop for a written schedule"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Buku Catatan Sang Magang",
+      "summary": "Tiga bulan di dalam kedai ramai mengajarimu angka sesungguhnya. Kamu meluncur lebih lambat, lebih ringkas, dan jauh lebih sedikit membuat kesalahan.",
+      "if": {
+        "min": {
+          "ops_skill": 65,
+          "runway_cash": 50
+        }
+      },
+      "uncertain": [
+        "Mantan bosmu mungkin kelak melihatmu sebagai pesaing",
+        "Peluncuran tertunda berarti harga sewa bisa ikut naik"
+      ],
+      "conclusion": {
+        "headline": "Kamu menukar kecepatan dengan pengetahuan, dan pengetahuan itu menyelamatkanmu dari renovasi yang menguras biaya.",
+        "fitWhen": "You have never run a food or drink business before.",
+        "watchOut": "Do not stay in the apprentice role past the learning phase.",
+        "takeaways": [
+          "Copy the waste log and staff schedule format",
+          "Ask to see one month of real profit and loss",
+          "Set a firm date to leave and start your own"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Kontrak yang Menelan Tabungan",
+      "summary": "Sewa sudah diteken, tetapi biaya renovasi membengkak dan pelanggan tetap masih sedikit. Kamu menghadapi pilihan berat: pangkas biaya atau tutup.",
+      "if": {
+        "max": {
+          "runway_cash": 35,
+          "repeat_buyers": 40
+        }
+      },
+      "uncertain": [
+        "Pemilik ruko mungkin mau menegosiasikan durasi sewa lebih pendek",
+        "Menu yang lebih terjangkau bisa menarik kembali warga sekitar yang sensitif harga"
+      ],
+      "conclusion": {
+        "headline": "Mimpi bertemu buku kas, dan buku kas menuntut kejujuran.",
+        "fitWhen": "You signed before proving demand and without a cash cushion.",
+        "watchOut": "Do not borrow from family to cover a model that has not found repeat buyers.",
+        "takeaways": [
+          "Cut the menu to the five best-selling drinks",
+          "Renegotiate rent or sublet unused space",
+          "Set a 60-day decision date with clear numbers"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Kompas Berputar Arah",
+      "summary": "Kamu memilih satu jalur, mempelajari hal tak terduga, dan menjaga opsi berbelok arah tanpa kehilangan seluruh tabunganmu.",
+      "if": {},
+      "uncertain": [
+        "Pasar bisa bergeser sebelum langkahmu berikutnya",
+        "Motivasimu sendiri bisa memudar setelah satu musim yang sepi"
+      ],
+      "conclusion": {
+        "headline": "Tidak ada satu pintu pun yang bersifat final. Keterampilan sejatinya adalah tahu kapan bertahan, kapan mengecilkan skala, dan kapan melangkah pergi.",
+        "fitWhen": "You value optionality over a fast launch.",
+        "watchOut": "Endless testing can become an excuse to never open.",
+        "takeaways": [
+          "Write down what would make you quit before you start",
+          "Keep at least three months of personal bills untouched",
+          "Review your numbers every 30 days with a friend"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Seorang pemegang waralaba merugi lebih dari 2 juta setelah menghabiskan 1 juta untuk membuka empat kedai kopi.",
+      "detail": "Unggahan ini mengisahkan seorang teman yang memakai 1 juta tabungan untuk bergabung dengan jaringan kopi terkenal dan membuka empat gerai. Dalam enam bulan kerugiannya menembus 2 juta, artinya pemilik bukan hanya kehilangan modal awal tetapi juga terjerat utang. Penulis menyebutnya keruntuhan sistemik alih-alih kegagalan investasi biasa, seraya menunjuk sewa, renovasi, dan biaya merek sebagai penguras dana tersembunyi.",
+      "context": "Franchise coffee case study",
+      "limitations": "One case, not a full market sample",
+      "source_title": "Edisi 170: Buku Kas Seorang Pemegang Waralaba Kedai Kopi: Modal 1 Juta untuk Buka Toko, Malah Rugi 2 Juta",
+      "excerpt": "100万开店，半年亏200万：一个咖啡加盟商的真实账本 很多人觉得开咖啡店是“稳赚不赔”的生意，租金贵点、装修好点、请个靠谱店长，再挂上知名连锁品牌，坐等客流上门就行。但现实往往比想象残酷得多。 最近，我接触到一位真实案例：一位朋友拿着100万积蓄，一口气加盟了4家库迪咖啡，半年后账面亏损超过200万。注意，不是“亏了100多万本金”，而是倒贴进去200多万，这已经不是投资失败，而是系统性崩盘",
+      "source_url": "https://zhuanlan.zhihu.com/p/2067324871282111762",
+      "author_name": "标哥生意经",
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Kedai kopi kecil di kawasan hunian dengan anggaran 100 ribu bisa berhasil jika produk dan lokasinya tepat.",
+      "detail": "Penulis meninggalkan pekerjaan non-komersial dan ingin memulai bisnis makanan kecil. Tanpa pengalaman sebelumnya, dia merancang kedai kopi di gedung hunian bermodal 100 ribu dan dua karyawan. Tulisan ini berargumen bahwa memilih ceruk dan produk yang tepat lebih penting daripada ukuran toko, dan bisnis kecil bisa untung jika biaya ditekan rendah serta pemilik turun tangan langsung.",
+      "context": "First-time small business plan",
+      "limitations": "Planning stage, no actual profit data",
+      "source_title": "Pilih Jalur dan Produk yang Tepat, Menghasilkan Uang dari Bisnis Kecil Ternyata Sangat Sederhana",
+      "excerpt": "我最早有做生意的想法，大概是在22年底，那时候身边已经有同事辞职或者副业做餐饮创业。 我们作为职能岗的人都很明白，职能岗位是不直接创造价值，在公司内部很难积累属于自己的资源，离开公司体系，我们的职业技能是很难变现的，假如还年轻，可以多探索出路的。 对于毫无小生意经验的我，卖什么，去哪里卖，怎么卖并不清晰，看见同事做餐饮，我也萌生了开咖啡店的想法。当时做的财务预算是10万开一家居民楼咖啡店，请2个人",
+      "source_url": "https://zhuanlan.zhihu.com/p/2031858847225230904",
+      "author_name": "HR凯蒂",
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Kisah kegagalan viral membuktikan lokasi buruk dan kontrak waralaba terburu-buru menghancurkan tabungan.",
+      "detail": "Unggahan ini merangkum kasus dari siaran langsung tentang kedai kopi dan teh yang bangkrut, termasuk ibu lima anak yang menggadaikan rumahnya serta dua sahabat yang merugi 800 ribu. Penulis menilai uang orang biasa mudah dipancing namun sulit dikembalikan, dan bertahan melewati siklus bisnis sering kali berarti menahan uang tunai serta tidak berekspansi di waktu yang salah.",
+      "context": "Failure case compilation",
+      "limitations": "Anecdotes selected for drama, not averages",
+      "source_title": "Kebangkrutan Kedai Kopi Qixiannv dan Kerugian Properti: Uang Orang Biasa Mudah Dirayu tapi Sulit Dihasilkan Kembali",
+      "excerpt": "毕竟，真正能穿越周期的，往往是能在周期高点激流勇退，在周期低点留着现金苟住的人。不折腾，才是大智慧。 文 / 托马斯宏观 最近，勇哥火了。 在勇哥的直播间里，没有逆袭的屌丝，只有翻车的案例：有个五孩宝妈去抵押唯一的住房去加盟奶茶，还有一对闺蜜砸了80万开咖啡店血本无归，不仅钱没赚到，友谊的小船说翻就翻。 除此之外，还有惠州七仙女70万开咖啡店，最终人走茶凉。 今天，我们来扒一扒这些反面教材。用这些",
+      "source_url": "https://zhuanlan.zhihu.com/p/2070789922575980068",
+      "author_name": "托马斯宏观",
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Kedai kopi bermodal 200 ribu merugi sementara kios 15 meter persegi bermesin bekas justru untung.",
+      "detail": "Penulis membandingkan dua tetangga: satu menghabiskan 200 ribu untuk kedai bergaya Nordik dengan mesin impor dan sofa kulit, merugi 5 ribu dalam tiga bulan. Satunya membeli peralatan bekas untuk stan mungil, menghemat 180 ribu, dan menempatkan mesin kopi swalayan di gedung perkantoran. Pelajarannya: aset menghasilkan uang tunai sedangkan dekorasi hanya menghabiskannya, dan pola pikir arus kas mengalahkan belanja estetika.",
+      "context": "Neighbor comparison story",
+      "limitations": "One pair of examples, local market only",
+      "source_title": "Pelajaran Setelah Rugi 200 Ribu Buka Kedai Kopi: Hanya yang Menghasilkan Uang untukmu yang Disebut Aset",
+      "excerpt": "（真实案例拆解：为什么同样的生意，有人亏到怀疑人生，有人躺着收钱？） 去年冬天，我在小区门口目睹了一场教科书级的\"资产认知战\"。隔壁单元的王阿姨，退休后把毕生积蓄砸进了咖啡店创业，斥资20万装修北欧风店面，进口咖啡机配意大利真皮座椅，结果开业三个月净亏五千，如今每天对着空荡荡的店铺抹眼泪。 而斜对门的李叔，同期用二手设备盘下15平档口，省下的18万买了3台自助咖啡机铺进写字楼。现在每天早高峰，我",
+      "source_url": "https://zhuanlan.zhihu.com/p/1891305798681994503",
+      "author_name": "辰巳",
+      "tags": [
+        "startup",
+        "brick_cafe"
+      ]
+    }
+  ],
+  "stress": []
+}

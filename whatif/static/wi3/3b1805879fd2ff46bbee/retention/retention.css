@@ -1,0 +1,502 @@
+/* What If? V3 - Sunroom After Hours Retention UI (Daily, Decision Passport, Ending Vault) */
+.wi3-ret-page,
+.wi3-ret-strip {
+  --ret-ivory: #F8F4EE;
+  --ret-sunroom: #F3E9DC;
+  --ret-afterglow: #E9DDE4;
+  --ret-ink: #303342;
+  --ret-muted: #585C72;
+  --ret-cobalt: #2878E8;
+  --ret-persimmon: #E98770;
+  --ret-ochre: #D9B96F;
+  --ret-sage: #A6B8B0;
+  --ret-signature: linear-gradient(112deg, #1772F6, #6C91E8, #D9A6B8);
+  --ret-shadow: 0 12px 32px rgba(48, 51, 66, 0.09);
+  --ret-r-card: 20px;
+  --ret-r-pill: 999px;
+  --ret-display: "Space Grotesk", "Be Vietnam Pro", "PingFang SC", system-ui, sans-serif;
+  --ret-ui: Inter, "Be Vietnam Pro", "PingFang SC", system-ui, sans-serif;
+  --ret-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--ret-ink);
+  font-family: var(--ret-ui);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.wi3-ret-page *,
+.wi3-ret-strip * {
+  box-sizing: border-box;
+}
+
+/* Full Page Container (#/daily, #/passport, #/vault) */
+.wi3-ret-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px clamp(12px, 3vw, 28px) 56px;
+}
+
+.wi3-ret-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ret-r-card);
+  background: var(--ret-ink);
+  color: var(--ret-ivory);
+  padding: clamp(16px, 2.5vw, 24px);
+  box-shadow: var(--ret-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wi3-ret-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--ret-signature);
+}
+
+.wi3-ret-hero-copy {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.wi3-ret-hero-copy h1 {
+  margin: 4px 0 4px;
+  font: 700 clamp(20px, 2.6vw, 28px)/1.2 var(--ret-display);
+  color: var(--ret-ivory);
+}
+
+.wi3-ret-hero-copy p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(248, 244, 238, 0.82);
+}
+
+.wi3-ret-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.wi3-ret-tab {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--ret-r-pill);
+  border: 1px solid rgba(48, 51, 66, 0.16);
+  background: var(--ret-sunroom);
+  color: var(--ret-ink);
+  font: 600 14px/1.2 var(--ret-ui);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.wi3-ret-tab[aria-selected="true"],
+.wi3-ret-tab.is-active {
+  background: var(--ret-cobalt);
+  color: #fff;
+  border-color: var(--ret-cobalt);
+}
+
+.wi3-ret-card {
+  background: var(--ret-sunroom);
+  border: 1px solid rgba(48, 51, 66, 0.12);
+  border-radius: var(--ret-r-card);
+  padding: clamp(16px, 2.4vw, 24px);
+  box-shadow: var(--ret-shadow);
+  margin-bottom: 18px;
+}
+
+.wi3-ret-card.is-light {
+  background: #FFFDF9;
+}
+
+.wi3-ret-card.is-dark {
+  background: linear-gradient(155deg, #1B2234, #282C3E);
+  color: var(--ret-ivory);
+  border-color: rgba(217, 185, 111, 0.32);
+}
+
+.wi3-ret-eyebrow {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--ret-r-pill);
+  font: 700 11px/1.2 var(--ret-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(40, 120, 232, 0.12);
+  color: var(--ret-cobalt);
+  margin-bottom: 8px;
+}
+
+.wi3-ret-card.is-dark .wi3-ret-eyebrow,
+.wi3-ret-hero .wi3-ret-eyebrow {
+  background: rgba(217, 185, 111, 0.22);
+  color: var(--ret-ochre);
+}
+
+.wi3-ret-card h2 {
+  margin: 0 0 8px;
+  font: 700 clamp(18px, 2.4vw, 24px)/1.25 var(--ret-display);
+}
+
+.wi3-ret-card h3 {
+  margin: 0 0 6px;
+  font: 700 16px/1.3 var(--ret-display);
+}
+
+.wi3-ret-muted {
+  color: var(--ret-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.wi3-ret-card.is-dark .wi3-ret-muted {
+  color: rgba(248, 244, 238, 0.78);
+}
+
+.wi3-ret-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.wi3-ret-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--ret-r-pill);
+  font: 600 12px/1.2 var(--ret-mono);
+  background: rgba(166, 184, 176, 0.28);
+  color: var(--ret-ink);
+}
+
+.wi3-ret-badge.is-ochre {
+  background: rgba(217, 185, 111, 0.3);
+}
+
+.wi3-ret-badge.is-rose {
+  background: rgba(217, 166, 184, 0.32);
+}
+
+.wi3-ret-badge.is-dark {
+  background: rgba(248, 244, 238, 0.14);
+  color: var(--ret-ivory);
+}
+
+.wi3-ret-btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--ret-r-pill);
+  border: 1px solid rgba(48, 51, 66, 0.18);
+  background: #FFFDF9;
+  color: var(--ret-ink);
+  font: 600 14px/1.2 var(--ret-ui);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.wi3-ret-btn.is-primary {
+  background: var(--ret-cobalt);
+  color: #fff;
+  border-color: var(--ret-cobalt);
+}
+
+.wi3-ret-btn.is-commit {
+  background: var(--ret-persimmon);
+  color: #161C2B;
+  border-color: var(--ret-persimmon);
+  font-weight: 700;
+}
+
+.wi3-ret-btn.is-subtle {
+  background: var(--ret-afterglow);
+  border-color: rgba(48, 51, 66, 0.12);
+}
+
+.wi3-ret-btn[aria-pressed="true"] {
+  background: var(--ret-cobalt);
+  color: #fff;
+  border-color: var(--ret-cobalt);
+}
+
+/* Metrics Grid */
+.wi3-ret-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.wi3-ret-metric {
+  background: #FFFDF9;
+  border: 1px solid rgba(48, 51, 66, 0.12);
+  border-radius: 16px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.wi3-ret-metric-val {
+  display: block;
+  font: 700 26px/1.1 var(--ret-mono);
+  color: var(--ret-ink);
+  margin-bottom: 4px;
+}
+
+.wi3-ret-metric-label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ret-muted);
+  font-weight: 600;
+}
+
+/* Daily Options & Tally */
+.wi3-ret-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.wi3-ret-option {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid rgba(48, 51, 66, 0.14);
+  background: #FFFDF9;
+  color: var(--ret-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+}
+
+.wi3-ret-option.is-selected {
+  border-color: var(--ret-persimmon);
+  background: #FFF4EF;
+}
+
+.wi3-ret-option strong {
+  font: 700 15px/1.3 var(--ret-display);
+}
+
+.wi3-ret-option span {
+  font-size: 13px;
+  color: var(--ret-muted);
+}
+
+.wi3-ret-tally {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--ret-afterglow);
+  border: 1px solid rgba(48, 51, 66, 0.12);
+  margin-top: 12px;
+}
+
+.wi3-ret-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(48, 51, 66, 0.12);
+  overflow: hidden;
+  margin: 6px 0 10px;
+}
+
+.wi3-ret-bar-fill {
+  height: 100%;
+  background: var(--ret-signature);
+  border-radius: 999px;
+}
+
+/* Vault, Achievements, Cast & Collections Grids */
+.wi3-ret-vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.wi3-ret-vault-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFDF9;
+  border: 1px solid rgba(48, 51, 66, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.wi3-ret-vault-card.is-locked {
+  background: linear-gradient(155deg, #E9DDE4, #F3E9DC);
+  border-style: dashed;
+}
+
+.wi3-ret-vault-art {
+  aspect-ratio: 16 / 9;
+  background: var(--ret-ink);
+  display: grid;
+  place-items: center;
+  color: var(--ret-ochre);
+  font: 700 12px/1.2 var(--ret-mono);
+  overflow: hidden;
+  padding: 8px;
+  text-align: center;
+}
+
+.wi3-ret-vault-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wi3-ret-vault-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.wi3-ret-cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.wi3-ret-cast-card {
+  border-radius: 16px;
+  padding: 12px;
+  background: #FFFDF9;
+  border: 1px solid rgba(48, 51, 66, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wi3-ret-cast-card.is-pinned {
+  border-color: var(--ret-cobalt);
+  box-shadow: 0 0 0 2px rgba(40, 120, 232, 0.22);
+}
+
+.wi3-ret-cast-thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ret-ink);
+  display: grid;
+  place-items: center;
+  color: var(--ret-ivory);
+  font: 700 20px/1 var(--ret-display);
+}
+
+.wi3-ret-cast-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wi3-ret-ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.wi3-ret-ach-card {
+  border-radius: 16px;
+  padding: 14px;
+  background: #FFFDF9;
+  border: 1px solid rgba(48, 51, 66, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wi3-ret-ach-card.is-unlocked {
+  border-color: var(--ret-ochre);
+  background: linear-gradient(160deg, #FFFDF9, #F9F0DF);
+}
+
+/* Hub Embedded Showcase Strip */
+.wi3-ret-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+.wi3-ret-strip-panel {
+  background: var(--ret-sunroom);
+  border: 1px solid rgba(48, 51, 66, 0.14);
+  border-radius: var(--ret-r-card);
+  padding: clamp(16px, 2.2vw, 22px);
+  box-shadow: var(--ret-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wi3-ret-strip-panel.is-passport {
+  background: linear-gradient(155deg, #1B2234, #282C3E);
+  color: var(--ret-ivory);
+  border-color: rgba(217, 185, 111, 0.3);
+}
+
+.wi3-ret-strip-panel.is-passport .wi3-ret-muted {
+  color: rgba(248, 244, 238, 0.78);
+}
+
+.wi3-ret-strip-panel.is-passport .wi3-ret-metric {
+  background: rgba(248, 244, 238, 0.08);
+  border-color: rgba(248, 244, 238, 0.14);
+}
+
+.wi3-ret-strip-panel.is-passport .wi3-ret-metric-val {
+  color: var(--ret-ivory);
+}
+
+.wi3-ret-strip-panel.is-passport .wi3-ret-metric-label {
+  color: rgba(248, 244, 238, 0.76);
+}
+
+.wi3-ret-select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(48, 51, 66, 0.2);
+  background: #FFFDF9;
+  color: var(--ret-ink);
+  font: 500 14px/1.2 var(--ret-ui);
+}
+
+@media (max-width: 860px) {
+  .wi3-ret-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .wi3-ret-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wi3-ret-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

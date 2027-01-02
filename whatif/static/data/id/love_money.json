@@ -1,0 +1,5473 @@
+{
+  "id": "love_money",
+  "cat": "love",
+  "order": 8,
+  "category": "Love & Relationships",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": true,
+  "title": "Cinta Mendalam, Kebiasaan Uang Tak Sejalan",
+  "question": "Cinta Mendalam, Kebiasaan Uang Tak Sejalan",
+  "blurb": "Kamu sangat mencintainya, namun utang keluarga yang disembunyikan dan belanja gegabah mengancam setiap masa depan yang kamu bangun.",
+  "anim": [
+    "hearth",
+    {
+      "time": "love",
+      "obj": "runway_ledger"
+    }
+  ],
+  "queries": [
+    "伴侣消费观不同 家庭负债 分手 真实经历"
+  ],
+  "indicators": [
+    {
+      "id": "financial_trust",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Kepercayaan Finansial",
+      "hint": "Seberapa aman perasaanmu saat berbagi urusan uang dengan pasangan."
+    },
+    {
+      "id": "emotional_bond",
+      "icon": "heart",
+      "start": 50,
+      "label": "Ikatan Emosional",
+      "hint": "Kehangatan dan kedekatan yang kamu rasakan terhadap pasanganmu."
+    },
+    {
+      "id": "shared_vision",
+      "icon": "users",
+      "start": 50,
+      "label": "Visi Bersama",
+      "hint": "Seberapa selaras kalian berdua soal tujuan masa depan dan gaya hidup."
+    },
+    {
+      "id": "debt_pressure",
+      "icon": "briefcase",
+      "start": 50,
+      "label": "Tekanan Utang",
+      "hint": "Beban utang keluarga yang menekan hubungan kalian."
+    },
+    {
+      "id": "time_pressure",
+      "icon": "clock",
+      "start": 50,
+      "label": "Tekanan Waktu",
+      "hint": "Seberapa mendesak keputusan ini terasa karena tonggak hidup yang mendekat."
+    }
+  ],
+  "profile": [
+    {
+      "id": "money_style",
+      "label": "Bagaimana caramu menyikapi uang?",
+      "type": "select",
+      "why": "Hal ini membentuk caramu mengelola keuangan bersama.",
+      "options": [
+        [
+          "saver",
+          "Penabung: Aku menyusun anggaran dengan cermat dan menghindari utang."
+        ],
+        [
+          "spender",
+          "Pemboros: Aku menikmati belanja dan hidup untuk saat ini."
+        ],
+        [
+          "balanced",
+          "Seimbang: Aku menabung, tapi sesekali juga memanjakan diri."
+        ]
+      ]
+    },
+    {
+      "id": "relationship_stage",
+      "label": "Seberapa serius hubungan kalian?",
+      "type": "select",
+      "why": "Hal ini memengaruhi urgensi keputusan keuangan kalian.",
+      "options": [
+        [
+          "dating",
+          "Berpacaran: Kami berkomitmen eksklusif, tapi belum tinggal bersama."
+        ],
+        [
+          "cohabiting",
+          "Tinggal bersama: Kami berbagi tempat tinggal dan pengeluaran."
+        ],
+        [
+          "engaged",
+          "Bertunangan: Kami berencana menikah dalam setahun ke depan."
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Susun Anggaran Bersama",
+      "summary": "Kamu mengusulkan anggaran bersama yang ketat untuk mengelola biaya bersama dan melunasi utang secara bergandengan tangan.",
+      "prologue": "Kamu duduk bersama pasangan dan membeberkan semua angka: pemasukan, pengeluaran, dan utang keluarga. Kamu menawarkan anggaran rinci yang menuntut pengorbanan dari kedua belah pihak.",
+      "best": [
+        "Kedua pasangan berkomitmen pada keterbukaan dan tujuan bersama",
+        "Utang lunas lebih cepat berkat usaha gabungan"
+      ],
+      "costs": [
+        "Pertengkaran berulang soal pos-pos pengeluaran",
+        "Hilangnya kemandirian finansial"
+      ],
+      "assumptions": [
+        "Pasanganmu bersedia mengubah kebiasaan belanjanya",
+        "Kalian bisa menyepakati porsi kontribusi yang adil"
+      ],
+      "zone": "home_desk",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "contract",
+      "start_event": "a1",
+      "anim": [
+        "cafe",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Pisahkan Keuangan, Lalu Amati",
+      "summary": "Kamu memilih memisahkan uang dan mengamati bagaimana pasanganmu menangani utang serta belanjanya.",
+      "prologue": "Kamu memberi tahu pasangan bahwa untuk saat ini kamu perlu melindungi dirimu secara finansial. Kalian sepakat membagi rata biaya bersama dan memisahkan sisanya, sambil kamu mengamati perilaku keuangannya dari waktu ke waktu.",
+      "best": [
+        "Menjaga keamanan finansialmu tetap terlindungi",
+        "Memberimu ruang untuk melihat apakah pasanganmu mau bertanggung jawab"
+      ],
+      "costs": [
+        "Berpotensi menciptakan jarak emosional",
+        "Masalah utang tetap belum terselesaikan"
+      ],
+      "assumptions": [
+        "Pasanganmu pada akhirnya akan membereskan utangnya",
+        "Kamu sanggup menahan ketidakpastian yang ada"
+      ],
+      "zone": "cafe_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "start_event": "b1",
+      "anim": [
+        "apartment",
+        {
+          "time": "day",
+          "obj": "shield_boundary"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Mundur Sebelum Komitmen Makin Dalam",
+      "summary": "Kamu memutuskan mengambil jeda atau mengakhiri hubungan untuk menghindari jeratan finansial.",
+      "prologue": "Setelah berminggu-minggu diliputi cemas, kamu sadar perbedaan keuangan di antara kalian terlalu besar. Kamu mengatakan kepada pasangan bahwa kamu perlu mundur sejenak sebelum membuat komitmen seumur hidup.",
+      "best": [
+        "Melindungimu dari risiko kehancuran finansial",
+        "Memberimu kejernihan pikiran dan ketenangan batin"
+      ],
+      "costs": [
+        "Patah hati dan rasa kesepian yang mendalam",
+        "Waktu dan energi yang sudah tercurah dalam hubungan"
+      ],
+      "assumptions": [
+        "Utang itu tidak terkendali dan pasanganmu tidak akan berubah",
+        "Kamu memprioritaskan stabilitas finansial di atas cinta"
+      ],
+      "zone": "airport_gate",
+      "mood": "night",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "start_event": "c1",
+      "anim": [
+        "hearth",
+        {
+          "time": "overcast",
+          "obj": "split_heart_glass"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Pengakuan di Atas Lembar Kerja",
+      "narrative": "Kamu membuka laptop di meja dapur, deretan angka berpendar di layar. Rahang pasanganmu mengeras. 'Kamu mau aku mencatat setiap gelas kopi?' tanyanya dengan nada tajam. Utang itu seolah duduk di antara kalian seperti kursi ketiga.",
+      "prompt": "Bagaimana kamu memperkenalkan anggaran bersama ini?",
+      "scene": {
+        "caption": "Apartemen malam hari, laptop terbuka, struk belanja berserakan, suasana menegang."
+      },
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Kamu percaya keterbukaan bisa meredakan tekanan finansial, meski saat ini terasa perih.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Telusuri setiap baris bersama, tanpa menghakimi.",
+          "tradeoff": "Kamu berisiko terlihat suka mengontrol, namun kamu menunjukkan ketulusan dengan membuka pengeluaranmu sendiri terlebih dahulu.",
+          "deltas": {
+            "financial_trust": 8,
+            "emotional_bond": 5,
+            "shared_vision": 6,
+            "debt_pressure": -4,
+            "time_pressure": 3
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Anggukan hati-hati",
+              "text": "Dia mencondongkan badan, menunjuk satu baris. 'Baiklah, tapi kenapa biaya makan di luar setinggi ini?' Percakapan yang sesungguhnya pun dimulai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": 4,
+                "shared_vision": 5,
+                "debt_pressure": -3,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Sikap defensif",
+              "text": "Dia mendorong kursinya menjauh dari meja. 'Ini rasanya seperti audit, bukan kemitraan.' Layar laptop terasa kian dingin.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -6,
+                "emotional_bond": -5,
+                "shared_vision": -4,
+                "debt_pressure": 2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tetapkan batas keras untuk uang bersenang-senang dan patuhi aturan itu.",
+          "tradeoff": "Kamu memegang kendali, tapi berisiko mematikan spontanitas, dan dia bisa membenci kekakuanmu.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": -3,
+            "shared_vision": 4,
+            "debt_pressure": -5,
+            "time_pressure": 2
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kesepakatan setengah hati",
+              "text": "Dia menghela napas. 'Oke, tapi kalau aku kelewat batas, aku tidak mau diceramahi.' Kamu mengangguk, mengesahkan kesepakatan dengan jabat tangan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 4,
+                "emotional_bond": 2,
+                "shared_vision": 4,
+                "debt_pressure": -4,
+                "time_pressure": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Aksi diam",
+              "text": "Dia berdiri dan meninggalkan ruangan. Anggaran itu tergeletak begitu saja tanpa tanda tangan. Terdengar bunyi TV dinyalakan dari ruang sebelah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": -7,
+                "shared_vision": -3,
+                "debt_pressure": 3,
+                "time_pressure": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan masa uji coba satu bulan, lalu evaluasi kembali.",
+          "tradeoff": "Kamu menurunkan tekanan di awal, tapi menunda kemajuan nyata dan memberi celah baginya untuk menghindar.",
+          "deltas": {
+            "financial_trust": 3,
+            "emotional_bond": 6,
+            "shared_vision": 5,
+            "debt_pressure": -2,
+            "time_pressure": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Senyum lega",
+              "text": "'Uji coba? Itu tidak terasa seperti kurungan.' Dia meremas tanganmu. Kalian sepakat meninjaunya lagi dalam 30 hari.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 3,
+                "emotional_bond": 5,
+                "shared_vision": 4,
+                "debt_pressure": -2,
+                "time_pressure": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tatapan skeptis",
+              "text": "'Uji coba cuma berarti nanti kamu bakal mengomeliku lagi.' Dia bersedekap. Ketegangan di antara kalian tak kunjung surut.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -3,
+                "shared_vision": -2,
+                "debt_pressure": 1,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum di Pintu Kulkas",
+      "narrative": "Grafik anggaran menempel di kulkas, ditahan magnet. Kalian berdua mencatat pengeluaran lewat aplikasi bersama. Namun tagihan medis mendadak untuk ibunya datang, dan bantalan tabungan yang kamu bangun tampak terlalu tipis.",
+      "prompt": "Bagaimana kamu menangani pengeluaran tak terduga ini?",
+      "scene": {
+        "caption": "Meja kerja di rumah, grafik anggaran terlihat jelas, ponsel menampilkan notifikasi tagihan."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Kamu sudah membangun kepercayaan lewat keterbukaan, dan kini harus memutuskan apakah aturan boleh dilonggarkan.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Gunakan dana darurat yang kalian kumpulkan bersama.",
+          "tradeoff": "Kamu memakai jaring pengaman, tapi pelunasan utang tertunda dan disiplin bersama kalian diuji.",
+          "deltas": {
+            "financial_trust": 7,
+            "emotional_bond": 8,
+            "shared_vision": 6,
+            "debt_pressure": 4,
+            "time_pressure": 3
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Lega dan bersyukur",
+              "text": "Dia memelukmu. 'Kamu sudah berpikir jauh ke depan. Itu sangat berarti.' Tagihan pun terbayar tanpa pertengkaran.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 6,
+                "emotional_bond": 7,
+                "shared_vision": 5,
+                "debt_pressure": 3,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kecemasan yang diam",
+              "text": "Dia berterima kasih padamu, tapi belakangan kamu memergokinya menatap saldo dana darurat yang menipis. Rasa aman itu terasa menyusut.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 2,
+                "emotional_bond": 3,
+                "shared_vision": 2,
+                "debt_pressure": 5,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tetap patuhi anggaran dan sarankan skema cicilan.",
+          "tradeoff": "Kamu menjaga garis batas, tapi dia bisa menganggapmu kaku saat keluarganya sedang kesusahan.",
+          "deltas": {
+            "financial_trust": 4,
+            "emotional_bond": -5,
+            "shared_vision": 3,
+            "debt_pressure": -2,
+            "time_pressure": 6
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Rasa hormat yang berat",
+              "text": "Dia mengangguk pelan. 'Kamu benar, kita tidak boleh goyah sekarang.' Namun matanya tampak lelah, dan udara terasa berat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 3,
+                "emotional_bond": -3,
+                "shared_vision": 2,
+                "debt_pressure": -1,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "shared_vision": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tuduhan tajam",
+              "text": "'Kamu lebih peduli pada angka di tabel daripada ibuku.' Dia melangkah keluar, meninggalkanmu bersama tagihan yang belum terbayar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": -8,
+                "shared_vision": -4,
+                "debt_pressure": 3,
+                "time_pressure": 7
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tawarkan untuk menutupnya dari tabungan pribadimu, tanpa ikatan.",
+          "tradeoff": "Kamu meredakan stresnya, tapi berisiko memanjakan dan menciptakan preseden baru.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": 9,
+            "shared_vision": 2,
+            "debt_pressure": 6,
+            "time_pressure": 2
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Apresiasi mendalam",
+              "text": "Matanya berkaca-kaca. 'Aku tidak menyangka kamu mau melakukan itu.' Kamu merasakan ikatan kalian menguat, meski tabungan pribadimu berkurang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 4,
+                "emotional_bond": 8,
+                "shared_vision": 1,
+                "debt_pressure": 5,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 65
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Bibit ekspektasi baru",
+              "text": "Dia tersenyum, tapi beberapa hari kemudian bertanya apakah kamu bisa membantu tagihan lain. Kamu mulai ragu apakah baru saja membuka pintu yang salah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 2,
+                "emotional_bond": 4,
+                "shared_vision": 0,
+                "debt_pressure": 7,
+                "time_pressure": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Struk di Tempat Sampah",
+      "narrative": "Kamu menemukan struk liburan akhir pekan yang dibebankan ke kartu bersama tanpa pernah dibicarakan. Saat kamu menanyakannya, dia membentak: 'Aku butuh istirahat dari semua aturan anggaran ini.' Kepercayaan yang kamu bangun goyah.",
+      "prompt": "Bagaimana kamu merespons pengeluaran tersembunyi ini?",
+      "scene": {
+        "caption": "Meja kafe, struk kusut tergeletak di antara dua cangkir kopi, tatapan saling menghindar."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Kamu harus memilih antara menegakkan aturan anggaran atau menggali akar emosional di balik pembangkangannya.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanyakan dengan tenang mengapa dia merasa tidak bisa bercerita padamu.",
+          "tradeoff": "Kamu mengutamakan pemahaman di atas aturan, tapi pelanggaran anggaran berlalu tanpa konsekuensi.",
+          "deltas": {
+            "financial_trust": 3,
+            "emotional_bond": 7,
+            "shared_vision": 4,
+            "debt_pressure": 2,
+            "time_pressure": 4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pengakuan yang rapuh",
+              "text": "Dia mengaku merasa tercekik. 'Aku cuma ingin satu akhir pekan tanpa memikirkan angka.' Kamu mendengarkan, dan suasana sedikit mencair.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 2,
+                "emotional_bond": 6,
+                "shared_vision": 3,
+                "debt_pressure": 1,
+                "time_pressure": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keheningan defensif",
+              "text": "Dia mengangkat bahu dan membuang muka. Percakapan terhenti, dan kamu hanya bisa memegangi struk itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -3,
+                "emotional_bond": -2,
+                "shared_vision": -1,
+                "debt_pressure": 3,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tegaskan kembali aturan anggaran dan minta dia menggantinya dari uang pribadinya.",
+          "tradeoff": "Kamu menegakkan keadilan, tapi dia bisa merasa diawasi dan menjauh.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": -6,
+            "shared_vision": 3,
+            "debt_pressure": -3,
+            "time_pressure": 5
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Patuh dengan helaan napas",
+              "text": "Dia setuju menggantinya, tapi kehangatan lenyap. 'Baiklah. Aturan tetap aturan.' Kamu bertanya-tanya apakah kamu menang atau justru kalah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 4,
+                "emotional_bond": -4,
+                "shared_vision": 2,
+                "debt_pressure": -2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ledakan emosi",
+              "text": "'Kamu tidak masuk akal!' teriaknya, mengundang tatapan orang sekitar. Dia beranjak pergi, meninggalkanmu dengan kopi yang mendingin.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -7,
+                "emotional_bond": -9,
+                "shared_vision": -5,
+                "debt_pressure": 4,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan jatah uang senang-senang bulanan yang bebas dari pertanyaan.",
+          "tradeoff": "Kamu memberinya ruang bernapas, tapi melonggarkan anggaran ketat yang selama ini kamu perjuangkan.",
+          "deltas": {
+            "financial_trust": 4,
+            "emotional_bond": 5,
+            "shared_vision": 3,
+            "debt_pressure": 2,
+            "time_pressure": 3
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_cracked",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kompromi yang melegakan",
+              "text": "Bahunya turun rileks. 'Itu benar-benar membantu.' Kalian berdua menyesuaikan anggaran, dan ketegangan mereda.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 3,
+                "emotional_bond": 4,
+                "shared_vision": 3,
+                "debt_pressure": 1,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penerimaan yang mencurigakan",
+              "text": "Dia mengangguk, tapi kamu merasa dia menganggap itu sebagai tanda kelemahanmu. Anggaran tak lagi terasa seperti usaha bersama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 1,
+                "emotional_bond": 2,
+                "shared_vision": 1,
+                "debt_pressure": 3,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Pembicaraan soal Utang",
+      "narrative": "Utang keluarga ternyata lebih besar dari perkiraan. Selama ini kalian hanya membayar cicilan minimum, sementara bunga menggerogoti kemajuan. Pasanganmu mengusulkan meminjam dari kerabat, namun kamu takut terjebak kewajiban yang lebih dalam.",
+      "prompt": "Bagaimana kalian menghadapi utang ini bersama?",
+      "scene": {
+        "caption": "Titik pandang cakrawala, angin berembus, tumpukan dokumen di tangan."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Kamu sudah membangun kerangka kerja, tetapi ujian sesungguhnya adalah sanggupkah kalian menghadapi angka pahit tanpa saling menyalahkan.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tolak pinjaman kerabat dan ajukan rencana pelunasan yang lebih ketat.",
+          "tradeoff": "Kamu terhindar dari jeratan keluarga, tapi waktu pelunasan makin panjang dan stres meningkat.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": -3,
+            "shared_vision": 6,
+            "debt_pressure": -5,
+            "time_pressure": 7
+          },
+          "zone": "horizon_overlook",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Barisan yang solid",
+              "text": "Dia mengangguk. 'Kita bisa selesaikan ini sendiri.' Kalian sama-sama mengencangkan ikat pinggang, dan tujuan bersama terasa kokoh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 4,
+                "emotional_bond": 3,
+                "shared_vision": 5,
+                "debt_pressure": -4,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "shared_vision": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tekanan mulai terlihat",
+              "text": "Dia memijat pelipisnya. 'Aku tidak tahu apakah aku sanggup hidup terus seperti ini.' Rencana itu mulai terasa seperti penjara.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 2,
+                "emotional_bond": -5,
+                "shared_vision": 3,
+                "debt_pressure": -3,
+                "time_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Setujui pinjaman keluarga itu, tetapi susun kontrak pelunasan tertulis.",
+          "tradeoff": "Kalian mendapat kelegaan sekarang, tapi dinamika keluarga dan beban utang bisa makin rumit.",
+          "deltas": {
+            "financial_trust": 3,
+            "emotional_bond": 4,
+            "shared_vision": 2,
+            "debt_pressure": 3,
+            "time_pressure": -3
+          },
+          "zone": "horizon_overlook",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Beban terangkat",
+              "text": "Pinjaman itu meredakan tekanan, dan kalian menandatangani kontrak bersama sang kerabat. Kamu merasa lebih ringan, namun tetap waspada.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 2,
+                "emotional_bond": 3,
+                "shared_vision": 1,
+                "debt_pressure": 2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Syarat tak tertulis",
+              "text": "Kerabat itu mulai mengomentari pengeluaran kalian. Pinjaman terasa seperti tali kekang, dan pasanganmu mulai tersinggung.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -2,
+                "emotional_bond": -3,
+                "shared_vision": -2,
+                "debt_pressure": 5,
+                "time_pressure": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan kerja sampingan dan pangkas habis pengeluaran gaya hidup.",
+          "tradeoff": "Kamu menunjukkan inisiatif, tapi pengorbanan ekstrem bisa membuat kalian berdua kelelahan dan kehilangan ruang bahagia.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": -4,
+            "shared_vision": 5,
+            "debt_pressure": -6,
+            "time_pressure": 8
+          },
+          "zone": "horizon_overlook",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kerja tim yang berat",
+              "text": "Dia sepakat mencoba, meski jam kerjanya panjang. Kalian lebih jarang bertemu, tapi angka utang menyusut.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": -2,
+                "shared_vision": 4,
+                "debt_pressure": -5,
+                "time_pressure": 7
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kelelahan total",
+              "text": "Dia meledak setelah hari kerja 12 jam. 'Aku tidak kuat lagi begini.' Anggaran itu terasa seperti tiran.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -3,
+                "emotional_bond": -6,
+                "shared_vision": -2,
+                "debt_pressure": -2,
+                "time_pressure": 9
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Evaluasi Bulan 12",
+      "title": "Satu Tahun dalam Angka",
+      "narrative": "Dua belas bulan penuh anggaran, pertengkaran, dan kemenangan kecil. Utang memang berkurang, begitu pula energimu. Pasanganmu duduk di seberang meja, lembar kerja terbuka di layar. 'Jadi, kita lanjutkan?'",
+      "prompt": "Apa yang kamu katakan?",
+      "scene": {
+        "caption": "Meja kerja di rumah, satu tahun usia anggaran bersama, keduanya tampak lelah namun tetap hadir."
+      },
+      "zone": "home_desk",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kamu telah membangun kepercayaan finansial, tetapi kini harus menilai apakah visi bersama sepadan dengan pengorbanan yang terus berjalan.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berkomitmen satu tahun lagi, dengan evaluasi tiap tiga bulan.",
+          "tradeoff": "Kamu menggandakan tekad pada rencana, tapi berisiko kelelahan dan menumpuk dendam jika tidak ada penyesuaian.",
+          "deltas": {
+            "financial_trust": 8,
+            "emotional_bond": 3,
+            "shared_vision": 9,
+            "debt_pressure": -6,
+            "time_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Janji yang diperbarui",
+              "text": "Dia tersenyum. 'Bersama.' Kamu merasa beban terangkat, digantikan oleh tujuan yang sama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 6,
+                "emotional_bond": 5,
+                "shared_vision": 7,
+                "debt_pressure": -5,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "shared_vision": 65
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Anggukan ragu",
+              "text": "Dia setuju, tapi kamu melihat keraguan di matanya. Anggaran ini terasa lebih berat dari sebelumnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 3,
+                "emotional_bond": 1,
+                "shared_vision": 4,
+                "debt_pressure": -3,
+                "time_pressure": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Sarankan melonggarkan anggaran demi melindungi hubungan.",
+          "tradeoff": "Kamu mengurangi tekanan, tapi pelunasan utang melambat dan momentum berisiko hilang.",
+          "deltas": {
+            "financial_trust": -3,
+            "emotional_bond": 9,
+            "shared_vision": 4,
+            "debt_pressure": 6,
+            "time_pressure": -4
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Udara segar",
+              "text": "Dia mengembuskan napas lega. 'Terima kasih.' Kalian sepakat memprioritaskan kebahagiaan, meski biayanya lebih besar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": -1,
+                "emotional_bond": 7,
+                "shared_vision": 3,
+                "debt_pressure": 5,
+                "time_pressure": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 65
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Lereng yang licin",
+              "text": "Dia mulai berbelanja lebih bebas lagi, dan utang merangkak naik. Kamu bertanya-tanya apakah kalian kehilangan arah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": 4,
+                "shared_vision": 1,
+                "debt_pressure": 8,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Akui bahwa kamu kelelahan dan usulkan pemisahan keuangan sementara.",
+          "tradeoff": "Kamu meredakan tekanan seketika, tapi berisiko memicu jarak emosional dan keretakan.",
+          "deltas": {
+            "financial_trust": -6,
+            "emotional_bond": -4,
+            "shared_vision": -3,
+            "debt_pressure": 2,
+            "time_pressure": -2
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kesepakatan yang muram",
+              "text": "Dia mengangguk pelan. 'Mungkin kita memang butuh ruang.' Kalimat itu menggantung, dan kalian berdua memalingkan wajah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -3,
+                "shared_vision": -2,
+                "debt_pressure": 1,
+                "time_pressure": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Berjuang untuk kita",
+              "text": "'Tidak, aku tidak mau begitu.' Dia meraih tanganmu. Kamu sadar anggaran bukanlah musuh kalian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -2,
+                "emotional_bond": 5,
+                "shared_vision": 2,
+                "debt_pressure": 3,
+                "time_pressure": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Catatan Keuangan Terpisah",
+      "narrative": "Alis pasanganmu berkerut saat kamu mengusulkan rekening terpisah. 'Jadi kita cuma teman serumah yang pacaran?' gumamnya sambil menggeser cek sewa ke seberang meja. Rasa dingin dari sikap serba praktis mulai menyusup di antara kalian.",
+      "prompt": "Bagaimana kamu menjalani bulan pertama pemisahan keuangan ini?",
+      "scene": {
+        "caption": "Di meja dapur, dua buku cek terbuka, keheningan berat oleh kekhawatiran yang tak terucap."
+      },
+      "zone": "home_desk",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Memisahkan keuangan adalah langkah praktis untuk melindungi diri, tetapi membawa risiko jarak emosional.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bersikeras membuat perjanjian tertulis",
+          "tradeoff": "Kejelasan langsung didapat, tapi pasanganmu merasa tidak dipercaya.",
+          "deltas": {
+            "financial_trust": 10,
+            "emotional_bond": -10,
+            "shared_vision": -5,
+            "debt_pressure": 0,
+            "time_pressure": 0
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ditandatangani dan disepakati",
+              "text": "Pasanganmu menandatanganinya dengan enggan, tapi pena itu terasa seperti pemisah. Kamu punya kontrak, namun kehangatan sudah mendingin.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "emotional_bond": -10,
+                "shared_vision": -5,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Menolak menandatangani",
+              "text": "Dia mendorong kertas itu menjauh, menyebutnya sebuah penghinaan. Kamu sadar jurang di antara kalian mungkin lebih lebar dari dugaanmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -12,
+                "emotional_bond": -12,
+                "shared_vision": -10,
+                "debt_pressure": 5,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Perhalus pendekatan dengan empati",
+          "tradeoff": "Kamu berisiko dianggap terlalu lunak, tapi kamu menjaga keharmonisan.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": 5,
+            "shared_vision": 0,
+            "debt_pressure": 0,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Mau mendengarkan",
+              "text": "Dia mendengarkan, dan sejenak kamu melihat kilas pemahaman. Mungkin ini bisa berhasil jika kamu melangkah perlahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": 5,
+                "shared_vision": 0,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Angkat bahu dan diam",
+              "text": "Dia mengangguk tanpa berkata apa-apa. Keheningan memanjang, dan kamu ragu apakah dia sungguh setuju atau sekadar menghindari konflik.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": -5,
+                "shared_vision": -5,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan masa uji coba",
+          "tradeoff": "Waktu membeli pemahaman, tapi menunda keputusan yang sulit.",
+          "deltas": {
+            "financial_trust": 0,
+            "emotional_bond": 0,
+            "shared_vision": 5,
+            "debt_pressure": 0,
+            "time_pressure": 10
+          },
+          "zone": "transit_bridge",
+          "action": "wait_luggage",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "suitcase",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Sepakat mencoba",
+              "text": "Dia setuju untuk uji coba tiga bulan. Ini belum jadi solusi akhir, tapi sebuah awal, dan kalian berdua bernapas sedikit lebih lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": 0,
+                "shared_vision": 5,
+                "debt_pressure": 0,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "shared_vision": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penerimaan penuh keraguan",
+              "text": "Dia memutar mata namun tetap setuju. Kamu merasa dia hanya ingin menenangkanmu, sementara masalah intinya tetap utuh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": -5,
+                "shared_vision": 0,
+                "debt_pressure": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Masa Pengamatan",
+      "narrative": "Memasuki bulan keempat, kamu mulai melihat polanya: pasanganmu membayar tagihan tepat waktu, tapi boros membeli gawai. Kamu menahan diri untuk tidak berkomentar, namun buku catatan di kepalamu terus menghitung.",
+      "prompt": "Bagaimana kamu menyikapi kebiasaan belanja yang kamu amati?",
+      "scene": {
+        "caption": "Di kafe, kamu menggulir mutasi rekening di ponsel sementara pasanganmu menyeruput kopi tanpa menyadari apa pun."
+      },
+      "zone": "cafe_table",
+      "action": "work_laptop",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Mengamati tanpa bertindak bisa menumpuk kekesalan, tapi menegur terlalu cepat bisa menjadi bumerang.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Hadapi langsung dengan bukti",
+          "tradeoff": "Kejujuran memang menyakitkan, tapi menjernihkan keadaan.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": -10,
+            "shared_vision": 5,
+            "debt_pressure": 5,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Mengakui dengan rasa malu",
+              "text": "Dia mengakui belanja impulsifnya dengan wajah canggung. Kamu melihat celah di pertahanannya, dan peluang untuk bekerja sama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": -10,
+                "shared_vision": 5,
+                "debt_pressure": 5,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Defensif dan menjauh",
+              "text": "Dia membalas ketus, menuduhmu memata-matai. Pembicaraan memanas, dan kamu ragu apakah sudah menekan terlalu keras.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -10,
+                "emotional_bond": -12,
+                "shared_vision": -5,
+                "debt_pressure": 5,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Ajak mengikuti kelas pengelolaan anggaran bersama",
+          "tradeoff": "Suasana netral bisa membantu, tapi langkah ini penuh pertaruhan.",
+          "deltas": {
+            "financial_trust": 0,
+            "emotional_bond": 5,
+            "shared_vision": 10,
+            "debt_pressure": 0,
+            "time_pressure": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Terbuka untuk belajar",
+              "text": "Dia bersedia menghadiri lokakarya itu. Kamu melihat kesediaan untuk berubah, dan harapan kembali menyala.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": 5,
+                "shared_vision": 10,
+                "debt_pressure": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "shared_vision": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penolakan mentah-mentah",
+              "text": "Dia mencibir dan menyebutnya buang-buang waktu. Kamu sadar dia mungkin tidak akan pernah memandang uang seperti dirimu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": -10,
+                "shared_vision": -5,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tetap diam dan lanjutkan pengamatan",
+          "tradeoff": "Kesabaran bisa mengungkap lebih banyak, tapi rasa kesal ikut mendidih perlahan.",
+          "deltas": {
+            "financial_trust": -5,
+            "emotional_bond": -5,
+            "shared_vision": 0,
+            "debt_pressure": 0,
+            "time_pressure": 10
+          },
+          "zone": "night_apartment",
+          "action": "look_horizon",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pola makin jelas",
+              "text": "Kamu melihat lebih jauh: dia mendahulukan utang keluarganya di atas tujuan bersama kalian. Kebisuan memberimu kejelasan, tapi jarak makin melebar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": -5,
+                "shared_vision": 0,
+                "debt_pressure": 0,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "time_pressure": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pertengkaran meledak",
+              "text": "Kesabaranmu habis saat dia melakukan pembelian besar lagi. Pertengkaran pecah, dan kalian kembali ke titik nol.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -10,
+                "emotional_bond": -12,
+                "shared_vision": -10,
+                "debt_pressure": 5,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Titik Puncak Ketegangan",
+      "narrative": "Penolakan pasanganmu makin mengeras. Dia menuduhmu memperlakukannya seperti anak kecil, dan rekening terpisah terasa bagai tembok. Kamu bertanya-tanya apakah celah ini masih bisa dijembatani.",
+      "prompt": "Bagaimana kamu merespons keretakan yang kian membesar ini?",
+      "scene": {
+        "caption": "Di dalam apartemen, suara tinggi memantul di dinding, sementara surat perjanjian tergeletak robek di lantai."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Penolakan keras bisa memicu titik balik atau kehancuran, bergantung pada caramu menanganinya.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta maaf dan ajukan awal yang baru",
+          "tradeoff": "Kamu menelan ego demi membangun ulang kepercayaan.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": 10,
+            "shared_vision": 5,
+            "debt_pressure": 0,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pemahaman baru",
+              "text": "Dia melunak, mengakui dirinya merasa terpojok. Kalian sepakat mencoba lagi, kali ini dengan lebih banyak empati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": 10,
+                "shared_vision": 5,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Terlambat sudah",
+              "text": "Dia menolak permintaan maafmu, menyebut luka sudah terlanjur dalam. Kamu sadar keretakan ini mungkin permanen.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": -10,
+                "shared_vision": -5,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Berdiri teguh menjaga batasan",
+          "tradeoff": "Kamu melindungi keuanganmu, tapi berisiko kehilangan hubungan ini.",
+          "deltas": {
+            "financial_trust": 10,
+            "emotional_bond": -12,
+            "shared_vision": -5,
+            "debt_pressure": 0,
+            "time_pressure": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dihormati, tapi tidak dicintai",
+              "text": "Dia mundur melihat ketegasanmu. Namun kehangatan menghilang, digantikan rasa hormat yang dingin.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "emotional_bond": -12,
+                "shared_vision": -5,
+                "debt_pressure": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Batas kesabaran terakhir",
+              "text": "Dia melangkah pergi, berkata tak sanggup hidup seperti ini. Kamu tinggal seorang diri bersama prinsipmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": -12,
+                "shared_vision": -10,
+                "debt_pressure": 0,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 35
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan waktu jeda untuk menenangkan diri",
+          "tradeoff": "Jarak bisa menyembuhkan, tapi juga bisa memperlebar jurang.",
+          "deltas": {
+            "financial_trust": 0,
+            "emotional_bond": -5,
+            "shared_vision": 0,
+            "debt_pressure": 0,
+            "time_pressure": 10
+          },
+          "zone": "transit_bridge",
+          "action": "wait_luggage",
+          "mood": "dusk",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Berpisah sejenak untuk berpikir",
+              "text": "Kalian mengambil jarak selama seminggu. Jeda itu memberi kejernihan, dan kalian kembali dengan kesiapan untuk bicara.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": -5,
+                "shared_vision": 0,
+                "debt_pressure": 0,
+                "time_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "time_pressure": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kian menjauh",
+              "text": "Jarak itu berubah menjadi permanen. Kamu sadar selama ini kalian menghindari masalah inti, dan kini semuanya terlambat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": -12,
+                "shared_vision": -10,
+                "debt_pressure": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Jembatan yang Rapuh",
+      "narrative": "Delapan bulan berlalu, kalian berhasil melewati badai dan menemukan ritme. Pasanganmu mulai mencicil utangnya, dan kamu berani berharap lagi. Namun rekening yang terpisah masih berdiri di antara kalian.",
+      "prompt": "Apakah kamu mempertimbangkan menggabungkan keuangan sekarang setelah melihat kemajuan?",
+      "scene": {
+        "caption": "Di bangku taman, kalian memandangi bebek meluncur di kolam, sementara percakapan berat menggantung di udara."
+      },
+      "zone": "campus_quad",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kemajuan dalam kebiasaan keuangan bisa menjadi alasan untuk menyatukan rekening, tapi kewaspadaan tetap diperlukan.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Usulkan rekening bersama khusus untuk biaya bersama",
+          "tradeoff": "Satu langkah kecil menuju penyatuan, tapi tetap menuntut kepercayaan.",
+          "deltas": {
+            "financial_trust": 10,
+            "emotional_bond": 5,
+            "shared_vision": 10,
+            "debt_pressure": 0,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Langkah bersama",
+              "text": "Dia setuju, dan kalian membuka rekening bersama untuk sewa dan belanja rumah. Rasanya seperti kemenangan kecil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "emotional_bond": 5,
+                "shared_vision": 10,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keraguan dan kebimbangan",
+              "text": "Dia ragu dan bilang belum siap. Kamu kembali merasakan jarak itu, dan bertanya-tanya apakah kalian akan pernah sejalan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -5,
+                "emotional_bond": -5,
+                "shared_vision": -5,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan tetap terpisah, tapi rayakan kemajuannya",
+          "tradeoff": "Kamu mempertahankan batasan, tapi berisiko melewatkan peluang untuk lebih dekat.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": 0,
+            "shared_vision": 0,
+            "debt_pressure": 0,
+            "time_pressure": 0
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Bangga namun berjarak",
+              "text": "Kamu memuji perkembangannya dan dia tersenyum. Namun kalian sama-sama tahu rekening terpisah tetap jadi simbol kehati-hatian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": 0,
+                "shared_vision": 0,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Rasa jalan di tempat",
+              "text": "Dia mengangguk, tapi kamu menangkap kekecewaan. Kemajuan terasa hampa tanpa kepercayaan yang lebih dalam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": -5,
+                "shared_vision": -5,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta keterbukaan penuh sebelum menggabungkan keuangan",
+          "tradeoff": "Kamu menuntut kejujuran total, tapi bagi dia hal itu bisa terasa seperti pemeriksaan.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": -5,
+            "shared_vision": 5,
+            "debt_pressure": 5,
+            "time_pressure": 0
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Keterbukaan penuh",
+              "text": "Dia memperlihatkan semuanya: utang, belanja, dan tabungan. Memang masih berantakan, tapi kamu menghargai kejujurannya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": -5,
+                "shared_vision": 5,
+                "debt_pressure": 5,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Patuh dengan rasa kesal",
+              "text": "Dia menurut, tapi membenci campur tanganmu. Kamu memegang semua angkanya, namun kepercayaannya terasa dipaksakan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": -10,
+                "shared_vision": 0,
+                "debt_pressure": 5,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Evaluasi Bulan 12",
+      "title": "Evaluasi Satu Tahun",
+      "narrative": "Setahun sudah berlalu. Kamu memisahkan keuangan, mengamati, dan kini harus memutuskan: lanjutkan jalan hati-hati ini, satukan, atau akhiri. Beban keputusan itu bertumpu berat di pundakmu.",
+      "prompt": "Apa keputusan akhirmu tentang uang dan hubungan ini?",
+      "scene": {
+        "caption": "Di balkon saat senja, lampu kota berkelip sementara kamu menimbang masa depan."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Setelah setahun mengamati, kamu harus memilih apakah akan berkomitmen penuh, bertahan begini, atau berpisah.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Satukan keuangan dan berkomitmen penuh",
+          "tradeoff": "Kamu mempertaruhkan segalanya demi cinta, berharap satu tahun ini telah membangun kepercayaan yang cukup.",
+          "deltas": {
+            "financial_trust": 12,
+            "emotional_bond": 10,
+            "shared_vision": 12,
+            "debt_pressure": 5,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Masa depan yang menyatu",
+              "text": "Kalian menggabungkan rekening dan mengembuskan napas lega. Setahun kehati-hatian terbayar lunas, dan kalian melangkah ke depan bersama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 12,
+                "emotional_bond": 10,
+                "shared_vision": 12,
+                "debt_pressure": 5,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Penyesalan dan ketegangan",
+              "text": "Penggabungan itu terasa terburu-buru. Kekesalan lama muncul kembali, dan kamu bertanya-tanya apakah telah membuat kesalahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -10,
+                "emotional_bond": -5,
+                "shared_vision": -5,
+                "debt_pressure": 10,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Teruskan keuangan terpisah tanpa batas waktu",
+          "tradeoff": "Kamu menjaga rasa aman, tapi berisiko tak pernah meraih keintiman yang utuh.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": -5,
+            "shared_vision": -5,
+            "debt_pressure": 0,
+            "time_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Stabil tapi dangkal",
+              "text": "Kalian sepakat membiarkannya tetap seperti ini. Nyaman, tapi kalian berdua merasakan kurangnya kedekatan yang lebih dalam.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": -5,
+                "shared_vision": -5,
+                "debt_pressure": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Makin menjauh",
+              "text": "Rekening terpisah menjadi simbol jarak di antara kalian. Kalian terus menjauh, masing-masing menjaga miliknya sendiri.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": -12,
+                "shared_vision": -10,
+                "debt_pressure": 0,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Akhiri hubungan ini",
+          "tradeoff": "Kamu memilih keamanan finansial di atas cinta dan menerima kehilangannya.",
+          "deltas": {
+            "financial_trust": 10,
+            "emotional_bond": -12,
+            "shared_vision": -12,
+            "debt_pressure": 0,
+            "time_pressure": 0
+          },
+          "zone": "airport_gate",
+          "action": "headwind",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perpisahan yang bersih",
+              "text": "Kalian berpisah dengan sedih namun mantap. Kamu telah melindungi masa depanmu, meski harus dibayar dengan cinta.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "emotional_bond": -12,
+                "shared_vision": -12,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 65
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penyesalan yang tertinggal",
+              "text": "Kamu mengakhirinya, tapi keraguan terus membayangi. Apakah utang itu sepadan dengan kehilangannya? Pertanyaan itu menghantuimu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": -12,
+                "shared_vision": -12,
+                "debt_pressure": 0,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Langkah Mundur Pertama",
+      "narrative": "Kamu duduk di tepi tempat tidur, kata-kata terasa berat di tenggorokan. 'Aku perlu mundur sejenak,' katamu. Wajah pasanganmu meredup, lalu mengeras. 'Jadi kamu menyerah soal kita?' bisiknya. Keheningan di antara kalian terasa seperti pintu yang terkunci.",
+      "prompt": "Bagaimana kamu menanggapi rasa sakitnya?",
+      "scene": {
+        "caption": "Kamar tidur terasa lebih sempit dari biasanya, bayangan menumpuk di bawah cahaya lampu."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kamu memilih mundur alih-alih menggabungkan keuangan, yang langsung menciptakan jarak emosional.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Genggam tangannya dan jelaskan bahwa ini soal rasa takut, bukan keraguan",
+          "tradeoff": "Kamu membuka kecemasanmu, tapi dia bisa menganggapnya sekadar alasan.",
+          "deltas": {
+            "emotional_bond": 5,
+            "shared_vision": 3,
+            "financial_trust": -2
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pemahaman yang rapuh",
+              "text": "Dia balas meremas tanganmu dengan mata berkaca-kaca. 'Aku tidak sadar kamu menanggung ini sendirian.' Jarak di antara kalian terasa sedikit mengecil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": 8,
+                "shared_vision": 5,
+                "financial_trust": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tembok kembali berdiri",
+              "text": "Dia menarik tangannya. 'Takut? Kamu kira aku tidak takut juga?' Percakapan berujung saling menyalahkan, dan malam itu kamu tidur di sofa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -10,
+                "shared_vision": -5,
+                "financial_trust": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Usulkan pemisahan keuangan sementara, bukan pemisahan hati",
+          "tradeoff": "Kamu menawarkan langkah praktis, tapi dia mungkin mendengarnya sebagai penolakan.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": -3,
+            "shared_vision": 2
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kesepakatan hati-hati",
+              "text": "Dia mengangguk pelan. 'Baiklah. Rekening terpisah, tapi kita masih berusaha, kan?' Secercah harapan muncul bahwa hubungan ini masih bisa berjalan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "shared_vision": 5,
+                "emotional_bond": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tuduhan yang menyayat",
+              "text": "'Jadi kamu tidak percaya padaku soal uang?' ketusnya. Malam berakhir dengan bantingan pintu dan keheningan dingin yang terasa permanen.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -12,
+                "financial_trust": -8,
+                "shared_vision": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Keluar untuk menenangkan pikiran, meninggalkannya di belakang",
+          "tradeoff": "Kamu menghindar dari ketegangan, tapi dia bisa melihatnya sebagai pengabaian.",
+          "deltas": {
+            "emotional_bond": -10,
+            "time_pressure": 5,
+            "shared_vision": -3
+          },
+          "zone": "night_apartment",
+          "action": "headwind",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jalan kaki yang sepi",
+              "text": "Kamu menyusuri jalanan sepi, memutar ulang pertengkaran tadi. Saat pulang, dia sudah tertidur, dan jarak terasa lebih lebar dari sebelumnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": -8,
+                "shared_vision": -5,
+                "time_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Panggilan tak terduga",
+              "text": "Ponselmu bergetar. Pesan darinya: 'Pulanglah. Ayo kita bicara.' Kamu ragu sejenak, lalu berbalik arah dengan secercah harapan di dada.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": 5,
+                "shared_vision": 3,
+                "financial_trust": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Ritme yang Baru",
+      "narrative": "Empat bulan berjalan dengan keuangan yang tetap terpisah. Agak canggung, tapi masih bisa dijalani. Lalu mobil pasanganmu mogok, dan dia meminta meminjam uang. Ketegangan lama kembali naik, bersamaan dengan peluang menetapkan aturan baru.",
+      "prompt": "Bagaimana kamu menyikapi permintaan pinjaman itu?",
+      "scene": {
+        "caption": "Meja dapur dipenuhi tagihan dan secangkir kopi yang tinggal setengah."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu sudah menjaga keuangan terpisah, namun keadaan darurat menguji batas yang kamu pasang.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pinjamkan uang itu dengan rencana pelunasan tertulis",
+          "tradeoff": "Kamu membantunya, tapi surat perjanjian bisa terasa dingin dan penuh curiga.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": -3,
+            "debt_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tanda tangan yang berat",
+              "text": "Dia menandatangani kertas itu dengan tatapan hampa. 'Aku tidak percaya kita sampai butuh ini,' gumamnya. Kamu bertanya-tanya apakah kamu sudah keterlaluan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 8,
+                "emotional_bond": -5,
+                "shared_vision": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pertengkaran sengit",
+              "text": "'Kamu memperlakukanku seperti orang asing!' teriaknya sambil merobek kertas itu. Soal uang terlupakan saat pertengkaran memuncak, meninggalkan luka bagi kalian berdua.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -10,
+                "financial_trust": -5,
+                "shared_vision": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Katakan tidak, tetapi tawarkan bantuan menyusun anggaran sebagai gantinya",
+          "tradeoff": "Kamu menjaga batasanmu, tapi dia bisa merasa ditinggalkan.",
+          "deltas": {
+            "financial_trust": 8,
+            "emotional_bond": -5,
+            "shared_vision": 3
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pelajaran berharga",
+              "text": "Dia memang terluka, tapi setuju mencoba cara penganggaranmu. Berminggu-minggu kemudian dia mulai melihat manfaatnya, dan kamu merasakan optimisme yang hati-hati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "shared_vision": 5,
+                "emotional_bond": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "shared_vision": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keretakan muncul",
+              "text": "Dia menuduhmu suka mengontrol. Mobilnya diperbaiki memakai pinjaman dari temannya, dan kamu sepenuhnya tersisih dari ceritanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -12,
+                "financial_trust": -8,
+                "shared_vision": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_trust": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Hindari permintaan itu dan alihkan pembicaraan",
+          "tradeoff": "Kamu mengelak dari konflik, tapi masalahnya terus mengendap tanpa solusi.",
+          "deltas": {
+            "financial_trust": -5,
+            "emotional_bond": -3,
+            "time_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "wait_luggage",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Masalah makin membesar",
+              "text": "Permintaan itu menggantung tanpa jawaban. Dia menarik diri, dan kamu bisa merasakan kekesalan menumpuk bagai tekanan dalam pipa.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": -8,
+                "financial_trust": -5,
+                "shared_vision": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pengakuan larut malam",
+              "text": "Belakangan, dia mengaku takut saat harus meminta. Kalian mengobrol berjam-jam, dan kejujuran itu mendekatkan kalian, meski belum ada solusi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": 5,
+                "shared_vision": 3,
+                "financial_trust": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Dampak Perpisahan",
+      "narrative": "Sejak putus, keheningan memenuhi apartemen. Lalu sepucuk surat tiba: utang keluarga pasanganmu makin parah, dan dia meminta bantuanmu. Kamu merasakan tarikan cinta lama sekaligus perihnya pertengkaran masa lalu.",
+      "prompt": "Apakah kamu menanggapi permohonannya?",
+      "scene": {
+        "caption": "Surat-surat berserakan di lantai, sementara surat darinya bergetar di tanganmu."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "storm",
+      "actorMode": "duo_split",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Perpisahan membuatmu rentan, dan krisis keuangannya menguji tekadmu untuk tetap menjaga jarak.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tawarkan pinjaman kecil dengan syarat yang jelas",
+          "tradeoff": "Kamu membantu, tapi berisiko membuka kembali luka lama dan mengaburkan batas.",
+          "deltas": {
+            "financial_trust": 3,
+            "emotional_bond": 5,
+            "debt_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ucapan terima kasih yang canggung",
+              "text": "Dia menerima pinjaman itu dengan rasa syukur yang sunyi. Kamu merasa lega sekaligus cemas, berharap ini tidak menjadi kebiasaan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 5,
+                "emotional_bond": 8,
+                "shared_vision": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Penolakan yang getir",
+              "text": "Dia menuduhmu beramal. 'Aku tidak butuh belas kasihanmu,' ketusnya, lalu pintu terbanting, meninggalkanmu terasa hampa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -10,
+                "financial_trust": -5,
+                "shared_vision": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tolak bantuan dana, namun tawarkan dukungan emosional",
+          "tradeoff": "Kamu tetap tegas soal uang, tapi dia mungkin menganggapmu dingin.",
+          "deltas": {
+            "financial_trust": 5,
+            "emotional_bond": -2,
+            "shared_vision": 2
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Koneksi yang rapuh",
+              "text": "Dia kecewa, tapi menghargai kejujuranmu. Kalian berbincang berjam-jam, dan jenis persahabatan baru mulai terbentuk.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": 5,
+                "shared_vision": 5,
+                "financial_trust": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Putus sepenuhnya",
+              "text": "'Kamu tidak pernah benar-benar peduli,' katanya sebelum menutup telepon. Kamu menatap layar ponsel, bertanya-tanya apakah kamu baru saja kehilangannya selamanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -12,
+                "shared_vision": -5,
+                "financial_trust": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Abaikan surat itu dan fokus pada dirimu sendiri",
+          "tradeoff": "Kamu menjaga ketenanganmu, tapi rasa bersalah bisa membekas.",
+          "deltas": {
+            "emotional_bond": -5,
+            "financial_trust": 2,
+            "time_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Tekad yang tenang",
+              "text": "Kamu menyibukkan diri dengan pekerjaan agar bisa melupakan. Kesunyian menjadi teman, dan perlahan kamu mulai pulih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": -3,
+                "financial_trust": 3,
+                "shared_vision": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kunjungan mendadak",
+              "text": "Dia muncul di depan pintumu dengan raut putus asa. Kamu tidak tega menolaknya, dan percakapan kalian membuka kembali segalanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": 5,
+                "shared_vision": 3,
+                "financial_trust": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Persimpangan Jalan",
+      "narrative": "Delapan bulan menjaga jarak dengan hati-hati. Sebagian kepercayaan mulai pulih, tapi masa depan masih buram. Lalu tawaran kerja datang dari kota lain, dan pasanganmu bertanya apakah kamu ingin dia ikut. Pertanyaan itu menggantung, sarat berbagai kemungkinan.",
+      "prompt": "Apa yang kamu katakan?",
+      "scene": {
+        "caption": "Gerbang keberangkatan bandara membentang di depan, ambang batas antara dua kehidupan."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kamu tiba di titik untuk menentukan apakah akan kembali menyatu sepenuhnya atau benar-benar melepaskan.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ajak dia ikut pindah, tapi dengan rencana keuangan yang jelas",
+          "tradeoff": "Kamu berkomitmen pada masa depan bersama, tapi ketakutan lama bisa muncul lagi.",
+          "deltas": {
+            "emotional_bond": 8,
+            "shared_vision": 5,
+            "financial_trust": 5
+          },
+          "zone": "airport_gate",
+          "action": "read_contract",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Jawaban penuh harap",
+              "text": "Dia tersenyum dengan mata berkaca-kaca. 'Kali ini kita jalani dengan benar.' Beban terasa terangkat, digantikan harapan yang hati-hati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": 10,
+                "shared_vision": 8,
+                "financial_trust": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "shared_vision": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Jeda penuh keraguan",
+              "text": "Dia terdiam. 'Aku perlu waktu berpikir.' Keheningan memanjang, dan kamu bertanya-tanya apakah permintaanmu terlalu berat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -5,
+                "shared_vision": -3,
+                "financial_trust": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Katakan kamu perlu pergi sendiri dulu dan lihat bagaimana rasanya",
+          "tradeoff": "Kamu memprioritaskan jalanmu sendiri, tapi berisiko kehilangannya.",
+          "deltas": {
+            "emotional_bond": -5,
+            "shared_vision": -3,
+            "time_pressure": 5
+          },
+          "zone": "airport_gate",
+          "action": "headwind",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Keberangkatan yang sepi",
+              "text": "Dia mengangguk pasrah. Kamu naik pesawat sendirian, kursi kosong di sebelahmu menjadi pengingat terus-menerus akan apa yang kamu tinggalkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": -8,
+                "shared_vision": -5,
+                "financial_trust": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Perubahan di menit akhir",
+              "text": "Di gerbang keberangkatan, kamu menoleh ke belakang. Dia masih berdiri di sana, memandangimu. Kamu berlari kembali, dan saat itu kamu tahu tak sanggup pergi tanpanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": 10,
+                "shared_vision": 5,
+                "financial_trust": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Akhiri untuk selamanya, karena tahu kamu butuh perpisahan yang tegas",
+          "tradeoff": "Kamu memilih kepastian, tapi kesedihannya bisa terasa menghancurkan.",
+          "deltas": {
+            "emotional_bond": -12,
+            "shared_vision": -5,
+            "financial_trust": 5
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "storm",
+          "actorMode": "duo_split",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perpisahan terakhir",
+              "text": "Kamu mengucapkan kata-kata itu, dan dia hancur. Kamu melangkah pergi, tiap langkah makin berat, tapi kamu tahu semuanya sudah usai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": -12,
+                "shared_vision": -8,
+                "financial_trust": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kedamaian tak terduga",
+              "text": "Dia mengejutkanmu dengan senyum sedih. 'Aku mengerti.' Penutupan itu terasa lembut, dan kalian berpisah dengan rasa terima kasih yang aneh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -5,
+                "shared_vision": 3,
+                "financial_trust": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Evaluasi Bulan 12",
+      "title": "Meninjau Satu Tahun",
+      "narrative": "Setahun berlalu sejak pertama kali kamu mundur. Kamu duduk sendiri di kafe, rintik hujan membasahi kaca jendela. Kamu sudah bertumbuh, tapi pertanyaan itu tetap ada: apakah keputusanmu tepat? Jawabannya tidak sederhana.",
+      "prompt": "Bagaimana kamu menemukan penutupan?",
+      "scene": {
+        "caption": "Hujan mengetuk kaca jendela kafe, mengaburkan dunia di luar."
+      },
+      "zone": "cafe_table",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kamu telah sampai di penghujung tahun, dan perenungan tidak lagi terelakkan.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Hubungi dia, bukan untuk balikan, melainkan untuk berterima kasih",
+          "tradeoff": "Kamu membuka pintu masa lalu, tapi hal itu mungkin membawa ketenangan.",
+          "deltas": {
+            "emotional_bond": 5,
+            "shared_vision": 3,
+            "financial_trust": 2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Balasan hangat",
+              "text": "Dia membalas dengan rasa terima kasih. Kalian berbagi beberapa kenangan, dan kepahitan memudar menjadi penerimaan yang tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": 8,
+                "shared_vision": 5,
+                "financial_trust": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "emotional_bond": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tak ada balasan",
+              "text": "Pesan itu tak terbaca. Ada rasa perih sejenak, lalu kamu merelakannya. Memang ada pintu yang ditakdirkan tetap tertutup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -3,
+                "shared_vision": -2,
+                "financial_trust": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tulis surat untuk diri sendiri, merayakan pertumbuhanmu",
+          "tradeoff": "Kamu menoleh ke dalam diri, tapi rasa sepi bisa bergema.",
+          "deltas": {
+            "emotional_bond": 2,
+            "shared_vision": 2,
+            "financial_trust": 3
+          },
+          "zone": "cafe_table",
+          "action": "work_laptop",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Rasa bangga",
+              "text": "Kamu membaca surat itu dan merasakan gelombang kebanggaan. Kamu sudah melangkah sejauh ini, dan masa depan terasa terbuka lebar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": 5,
+                "shared_vision": 5,
+                "financial_trust": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Gelombang duka",
+              "text": "Tulisan memburam oleh air mata. Kamu merindukannya, tapi juga tahu kamu melakukan apa yang harus dilakukan. Kesedihan bercampur dengan keteguhan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -5,
+                "shared_vision": -3,
+                "financial_trust": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tutup bab ini dan tatap ke depan",
+          "tradeoff": "Kamu melangkah maju, tapi bayangan masa lalu sesekali muncul di saat sunyi.",
+          "deltas": {
+            "emotional_bond": -2,
+            "shared_vision": 3,
+            "financial_trust": 5
+          },
+          "zone": "cafe_table",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Fajar baru",
+              "text": "Kamu melangkah keluar ke bawah langit yang mulai cerah dengan hati lebih ringan. Tahun ini mengajarkan apa yang kamu butuhkan, dan kamu siap menyambut babak berikutnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "emotional_bond": 3,
+                "shared_vision": 5,
+                "financial_trust": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "shared_vision": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Keraguan yang tersisa",
+              "text": "Kamu terus berjalan, tapi pertanyaan-pertanyaan itu membuntutimu. Apakah kamu menyerah terlalu cepat? Ketidakpastian menjadi teman yang sulit dilepaskan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "emotional_bond": -5,
+                "shared_vision": -3,
+                "financial_trust": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "love",
+          "obj": "dual_clock"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "a3b": {
+      "id": "a3b",
+      "chapter": "Bulan 8",
+      "title": "Kepercayaan Setelah Struk Tersembunyi",
+      "narrative": "Empat bulan setelah kasus struk liburan yang disembunyikan, aplikasi bersama tampak tenang, namun kalian berdua masih tersentak tiap notifikasi kartu berbunyi. Kini utang keluarga yang lebih besar muncul ke permukaan: saudaranya butuh uang, dan rasa malu membuat pasanganmu ingin menyembunyikannya lagi.",
+      "prompt": "Dengan kepercayaan yang masih memar, bagaimana kamu menghadapi tuntutan utang baru ini?",
+      "scene": {
+        "caption": "Dua ponsel di meja dapur, satu notifikasi bank menyala di atas meja."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "overcast",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Begitu pengeluaran rahasia pernah terjadi, ujian keuangan berikutnya mengukur antara rasa malu melawan keterbukaan.",
+        "evidence": [
+          "e2",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Duduk dengan kedua mutasi terbuka dan tolak dana talangan rahasia",
+          "tradeoff": "Kejujuran yang menyakitkan menguji harga diri sekarang, tapi membuktikan rahasia tak bisa mengendalikan rumah tangga.",
+          "deltas": {
+            "financial_trust": 10,
+            "emotional_bond": 6,
+            "shared_vision": 8,
+            "debt_pressure": -4,
+            "time_pressure": -2
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Rasa malu runtuh",
+              "text": "Pasanganmu mengakui seluruh jumlah utang alih-alih menyembunyikan struk lain.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "emotional_bond": 6,
+                "shared_vision": 8,
+                "debt_pressure": -4,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tembok pertahanan",
+              "text": "Dia menutup laptop dan menuduhmu bersikap seperti seorang auditor.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -6,
+                "emotional_bond": -4,
+                "shared_vision": -4,
+                "debt_pressure": 6,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Batasi satu bantuan kecil yang tetap dan kunci rekening bersama dari transfer keluarga",
+          "tradeoff": "Membantu dalam batas wajar sambil menegakkan pagar pengaman struktural.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": 2,
+            "shared_vision": 8,
+            "debt_pressure": -6,
+            "time_pressure": 0
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pagar pengaman bertahan",
+              "text": "Batas itu menjaga uang sewa kalian tetap aman sambil tetap membantu sekali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 6,
+                "emotional_bond": 2,
+                "shared_vision": 8,
+                "debt_pressure": -6,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Protes dari saudaranya",
+              "text": "Keluarganya menyebutmu dingin karena menolak memberi lebih.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -6,
+                "emotional_bond": -4,
+                "shared_vision": -4,
+                "debt_pressure": 6,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Biarkan dia membantu keluarganya sendiri memakai uang pribadinya",
+          "tradeoff": "Melindungi kas bersama dengan bersih, tapi meninggalkan keheningan dingin di seputar tujuan bersama.",
+          "deltas": {
+            "financial_trust": 4,
+            "emotional_bond": -4,
+            "shared_vision": -2,
+            "debt_pressure": -2,
+            "time_pressure": 2
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pemisahan yang rapi",
+              "text": "Tabungan bersama tetap utuh, meski jarak terasa saat makan malam.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 4,
+                "emotional_bond": -4,
+                "shared_vision": -2,
+                "debt_pressure": -2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dendam yang diam",
+              "text": "Dia kewalahan mengambil kerja lembur sambil merasa dihakimi di rumah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -6,
+                "emotional_bond": -4,
+                "shared_vision": -4,
+                "debt_pressure": 6,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "b3b": {
+      "id": "b3b",
+      "chapter": "Bulan 8",
+      "title": "Tembok atau Pagar Pengaman",
+      "narrative": "Setelah pertengkaran bulan keempat soal rekening terpisah yang terasa seperti mengasuh anak, pasanganmu diam-diam mulai melunasi saldo kartunya tanpa meminta bantuanmu. Komunikasi tetap sopan, namun kalian berdua merasakan dinding tak kasatmata di antara dua dompet yang berjalan sejajar.",
+      "prompt": "Sekarang utangnya menyusut secara terpisah, apakah kamu membuka jembatan atau mempertahankan tembok?",
+      "scene": {
+        "caption": "Dua buku cek terpisah di sebelah satu piring makan bersama, keheningan lebih lembut namun tetap waspada."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Memisahkan uang mencegah kehancuran bersama, tetapi pelan-pelan bisa mengubah pasangan menjadi teman serumah yang sekadar sopan.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Hargai usahanya yang sunyi dan uji satu target tabungan bersama yang kecil",
+          "tradeoff": "Menghargai kemajuan nyata tanpa melepaskan seluruh perlindungan.",
+          "deltas": {
+            "financial_trust": 8,
+            "emotional_bond": 8,
+            "shared_vision": 8,
+            "debt_pressure": -4,
+            "time_pressure": 0
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Jembatan mulai terbentuk",
+              "text": "Menabung bersama untuk satu perjalanan membuat penganggaran kembali terasa penuh harap.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 8,
+                "emotional_bond": 8,
+                "shared_vision": 8,
+                "debt_pressure": -4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kewaspadaan lama kembali",
+              "text": "Dia ragu, masih terluka oleh perasaan diawasi pada bulan keempat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -5,
+                "shared_vision": -4,
+                "debt_pressure": 4,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan semuanya terpisah sampai saldo kartunya menyentuh nol",
+          "tradeoff": "Melindungi tabunganmu dengan bersih, sambil mengambil risiko empat bulan dingin berikutnya.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": -4,
+            "shared_vision": 2,
+            "debt_pressure": -6,
+            "time_pressure": 2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Disiplin yang bersih",
+              "text": "Angka-angka membaik konsisten, meski kasih sayang terasa terukur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 6,
+                "emotional_bond": -4,
+                "shared_vision": 2,
+                "debt_pressure": -6,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Hanyut jadi teman serumah",
+              "text": "Kamu sadar kalian lebih sedikit tahu soal tagihan satu sama lain dibanding gaji rekan kerja.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -5,
+                "shared_vision": -4,
+                "debt_pressure": 4,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tanyakan masa depan bersama seperti apa yang sebenarnya dia inginkan soal uang",
+          "tradeoff": "Memaksa obrolan nilai yang lebih dalam alih-alih bersembunyi di balik struktur rekening.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": 6,
+            "shared_vision": 10,
+            "debt_pressure": 0,
+            "time_pressure": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Makna yang sama",
+              "text": "Dia terbuka tentang masa kecilnya yang selalu takut kekurangan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 6,
+                "emotional_bond": 6,
+                "shared_vision": 10,
+                "debt_pressure": 0,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Benturan nilai",
+              "text": "Jawaban jujurnya menunjukkan prioritas hidup kalian benar-benar berbeda.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -5,
+                "shared_vision": -4,
+                "debt_pressure": 4,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "c3b": {
+      "id": "c3b",
+      "chapter": "Bulan 8",
+      "title": "Di Seberang Kesunyian",
+      "narrative": "Berbulan-bulan setelah berpisah karena utang keluarga, kamu diam-diam membangun ulang tabunganmu sendiri. Tepat saat tawaran kerja bagus datang dari kota lain, mantanmu mendengar kabar dari teman dan bertanya apakah masih ada bagian masa depan yang terbuka.",
+      "prompt": "Berdiri dengan catatan keuangan bersih dan tiket keluar kota, bagaimana kamu menjawab?",
+      "scene": {
+        "caption": "Surel tawaran kerja terbuka di sebelah saldo tabungan yang tenang, cinta lama mengetuk sekali lagi."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "why": {
+        "text": "Mundur melindungi masa depanmu, namun sering menyisakan satu momen terakhir saat nostalgia menguji keteguhanmu.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Doakan dia kuat, tolak membuka kembali hubungan, dan ambil kepindahan itu",
+          "tradeoff": "Menutup pintu dengan tegas agar kalian berdua berhenti menanti syarat-syarat lama.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": -6,
+            "shared_vision": 8,
+            "debt_pressure": -6,
+            "time_pressure": -4
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Keberangkatan yang bersih",
+              "text": "Berkemas menuju kota baru terasa ringan tanpa beban finansial tersembunyi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 6,
+                "emotional_bond": -6,
+                "shared_vision": 8,
+                "debt_pressure": -6,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Perih yang sunyi",
+              "text": "Mengatakan tidak untuk kedua kalinya tetap menyakitkan, meski hitungannya jelas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -6,
+                "shared_vision": -4,
+                "debt_pressure": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Sepakati satu kali ngopi jujur sebelum memutuskan soal kota baru",
+          "tradeoff": "Menguji apakah perubahan finansial nyata benar-benar terjadi selama berpisah, dengan risiko harapan lama tumbuh lagi.",
+          "deltas": {
+            "financial_trust": 4,
+            "emotional_bond": 4,
+            "shared_vision": 2,
+            "debt_pressure": 2,
+            "time_pressure": 4
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Bukti nyata",
+              "text": "Dia menunjukkan rencana pelunasan sungguhan, memberimu pilihan yang nyata.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 4,
+                "emotional_bond": 4,
+                "shared_vision": 2,
+                "debt_pressure": 2,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Alasan yang sama lagi",
+              "text": "Dia masih menyalahkan nasib buruk alih-alih kebiasaannya, menuntaskan keraguanmu untuk selamanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -6,
+                "shared_vision": -4,
+                "debt_pressure": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Jaga jarak dan fokus menegosiasikan tawaran kerja baru dengan rapi",
+          "tradeoff": "Menjaga energi untuk lompatan karier, meninggalkan pertanyaan lama tanpa jawaban.",
+          "deltas": {
+            "financial_trust": 8,
+            "emotional_bond": -4,
+            "shared_vision": 6,
+            "debt_pressure": -4,
+            "time_pressure": -2
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Lompatan yang terfokus",
+              "text": "Kamu menandatangani tawaran baru dengan tabungan utuh dan pikiran jernih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 8,
+                "emotional_bond": -4,
+                "shared_vision": 6,
+                "debt_pressure": -4,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Gema yang belum selesai",
+              "text": "Kamu naik kereta sambil bertanya-tanya sepanjang mil pertama tentang apa yang ingin dia katakan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -6,
+                "shared_vision": -4,
+                "debt_pressure": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "a4b": {
+      "id": "a4b",
+      "chapter": "Bulan 12",
+      "title": "Setelah Ujian Keterbukaan",
+      "narrative": "Dua belas bulan menjalani anggaran bersama setelah selamat dari kasus struk liburan tersembunyi dan krisis utang saudara. Tak satu pun dari kalian berpura-pura urusan uang itu mudah. Malam ini, dengan kedua mutasi terbuka di meja, kalian memutuskan apakah kepercayaan sejati telah tumbuh kembali.",
+      "prompt": "Melihat dua belas bulan struk dan perbaikan, apa langkah selanjutnya?",
+      "scene": {
+        "caption": "Dua aplikasi bank terbuka di meja dapur, tidak ada lagi tab tersembunyi di antara kalian."
+      },
+      "zone": "hearth",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Kepercayaan setelah belanja diam-diam kembali bukan lewat kesempurnaan, melainkan saat kejutan berhenti disembunyikan.",
+        "evidence": [
+          "e2",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan catatan bersama dan tambah uang saku pribadi tetap tanpa penghakiman",
+          "tradeoff": "Berkomitmen tegas pada arah ini sambil menerima biaya jangka panjangnya.",
+          "deltas": {
+            "financial_trust": 10,
+            "emotional_bond": 10,
+            "shared_vision": 10,
+            "debt_pressure": -6,
+            "time_pressure": -4
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Arsitektur yang sehat",
+              "text": "Otonomi pribadi di dalam pagar pengaman yang jelas mengakhiri dorongan untuk menyembunyikan struk.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "emotional_bond": 10,
+                "shared_vision": 10,
+                "debt_pressure": -6,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pemulihan perlahan",
+              "text": "Kepercayaan bertahan dengan baik, meski kalian berdua masih sering mengecek ulang notifikasi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -6,
+                "emotional_bond": -4,
+                "shared_vision": -4,
+                "debt_pressure": 4,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Pegang rekening pribadi terpisah dan patungan hanya untuk sewa serta tagihan tetap",
+          "tradeoff": "Membeli kelonggaran saat ini dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": 2,
+            "shared_vision": 4,
+            "debt_pressure": -4,
+            "time_pressure": 0
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pagar pengaman yang aman",
+              "text": "Memisahkan uang belanja bebas menghilangkan pertengkaran soal kopi dan hadiah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 6,
+                "emotional_bond": 2,
+                "shared_vision": 4,
+                "debt_pressure": -4,
+                "time_pressure": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Jarak yang lebih dingin",
+              "text": "Stabilitas membaik sementara impian besar bersama tetap tertahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -6,
+                "emotional_bond": -4,
+                "shared_vision": -4,
+                "debt_pressure": 4,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mundur dengan bersih alih-alih mengawasi belanja satu sama lain selamanya",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menerima perih jangka pendek demi kendali diri.",
+          "deltas": {
+            "financial_trust": -6,
+            "emotional_bond": -6,
+            "shared_vision": -4,
+            "debt_pressure": -4,
+            "time_pressure": -4
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perpisahan yang jujur",
+              "text": "Kamu menolak menghabiskan pernikahan dengan peran sebagai auditor yang enggan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": -6,
+                "emotional_bond": -6,
+                "shared_vision": -4,
+                "debt_pressure": -4,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Duka yang dalam",
+              "text": "Mengakhiri hubungan yang sudah mati-matian kamu perbaiki tetap terasa sangat menyakitkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -6,
+                "emotional_bond": -4,
+                "shared_vision": -4,
+                "debt_pressure": 4,
+                "time_pressure": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "b4b": {
+      "id": "b4b",
+      "chapter": "Bulan 12",
+      "title": "Tembok vs Jembatan di Akhir Tahun",
+      "narrative": "Setahun penuh dengan rekening terpisah setelah pertengkaran bulan keempat. Dia terus mencicil utangnya sendiri, membuktikan disiplin lebih baik dari kekhawatiranmu, namun kalian berdua tahu betapa sunyi dan waspadanya tembok di antara kalian.",
+      "prompt": "Dengan tahun pertama di belakangmu, apakah kamu membangun lantai bersama atau terus berjalan terpisah?",
+      "scene": {
+        "caption": "Dua kartu debit tergeletak terpisah di meja kafe, bukti sunyi cara bertahan secara paralel."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Keuangan paralel melindungi dari bencana, namun akhirnya menuntut jawaban: kalian ingin jadi teman serumah atau hidup bersama.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Buka satu rekening target bersama yang kecil sambil menjaga rekening pribadi tetap utuh",
+          "tradeoff": "Berkomitmen tegas pada arah ini sambil menerima biaya jangka panjangnya.",
+          "deltas": {
+            "financial_trust": 8,
+            "emotional_bond": 10,
+            "shared_vision": 10,
+            "debt_pressure": -4,
+            "time_pressure": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pijakan bersama",
+              "text": "Menggabungkan satu bagian yang jelas memulihkan kehangatan tanpa mempertaruhkan segalanya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 8,
+                "emotional_bond": 10,
+                "shared_vision": 10,
+                "debt_pressure": -4,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Refleks lama",
+              "text": "Kebiasaan kecil masih sesekali bertabrakan, tapi kini kalian cepat membicarakannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -6,
+                "shared_vision": -4,
+                "debt_pressure": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan keuangan 100% terpisah setahun lagi dan fokus pada kasih sayang",
+          "tradeoff": "Membeli kelonggaran saat ini dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "financial_trust": 4,
+            "emotional_bond": 4,
+            "shared_vision": 2,
+            "debt_pressure": -4,
+            "time_pressure": 2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Jarak yang tenang",
+              "text": "Nol pertengkaran soal uang saat makan malam, meski rencana jangka panjang terasa jauh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 4,
+                "emotional_bond": 4,
+                "shared_vision": 2,
+                "debt_pressure": -4,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Masa depan tertahan",
+              "text": "Pertanyaan soal membeli rumah terus ditunda tanpa kepastian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -6,
+                "shared_vision": -4,
+                "debt_pressure": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Terima bahwa dompet terpisah menyingkap visi hidup yang tak cocok dan berpisah",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menerima perih jangka pendek demi kendali diri.",
+          "deltas": {
+            "financial_trust": -4,
+            "emotional_bond": -8,
+            "shared_vision": -4,
+            "debt_pressure": 0,
+            "time_pressure": -4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perpisahan bersih",
+              "text": "Kalian berpisah dengan saling menghormati tanpa berutang sepeser pun atau satu kebohongan pun.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -8,
+                "shared_vision": -4,
+                "debt_pressure": 0,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penyesalan sunyi",
+              "text": "Melihatnya akhirnya menguasai penganggaran tepat saat kamu pergi terasa manis sekaligus getir.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": -4,
+                "emotional_bond": -6,
+                "shared_vision": -4,
+                "debt_pressure": 2,
+                "time_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    "c4b": {
+      "id": "c4b",
+      "chapter": "Bulan 12",
+      "title": "Di Atas Tanahmu Sendiri yang Kokoh",
+      "narrative": "Satu tahun setelah mundur saat utang dan nilai belanja bertabrakan. Kamu sudah mantap dalam ritme barumu, tabungan utuh, dan perih yang sunyi berubah menjadi pemahaman jernih tentang harga cinta ketika kebiasaan uang berbenturan.",
+      "prompt": "Dengan pijakanmu yang sudah pulih, bagaimana kamu menutup bab ini untuk selamanya?",
+      "scene": {
+        "caption": "Cakrawala pagi yang tenang, anggaran pribadi yang rapi, dan kopermu sudah dibongkar di tempat tinggal baru."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Memilih kedamaian finansial di atas ketidakcocokan yang dicintai terasa sakit di bulan pertama, lalu hadir sebagai kebebasan tenang di bulan kedua belas.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan penutupan permanen dan bawa kejujuran finansial ke kencan berikutnya",
+          "tradeoff": "Berkomitmen tegas pada arah ini sambil menerima biaya jangka panjangnya.",
+          "deltas": {
+            "financial_trust": 10,
+            "emotional_bond": 4,
+            "shared_vision": 10,
+            "debt_pressure": -6,
+            "time_pressure": -4
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kejernihan yang diperjuangkan",
+              "text": "Kamu berhenti mengira batasan finansial sebagai kurangnya cinta.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 10,
+                "emotional_bond": 4,
+                "shared_vision": 10,
+                "debt_pressure": -6,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kewaspadaan tenang",
+              "text": "Kamu melangkah lebih pelan dalam hubungan berikutnya, memeriksa kesamaan nilai sejak dini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": -4,
+                "shared_vision": 0,
+                "debt_pressure": -2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Kirim satu pesan singkat penuh kebaikan untuk mendoakannya tanpa membuka pintu",
+          "tradeoff": "Membeli kelonggaran saat ini dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "financial_trust": 6,
+            "emotional_bond": 6,
+            "shared_vision": 6,
+            "debt_pressure": -4,
+            "time_pressure": -2
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Penutupan yang anggun",
+              "text": "Balasan yang sopan dan jujur menutup tahun dengan kehangatan dan kepastian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 6,
+                "emotional_bond": 6,
+                "shared_vision": 6,
+                "debt_pressure": -4,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dibalas keheningan",
+              "text": "Tak ada balasan yang datang, membuatmu bersih dan sepenuhnya yakin.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": -4,
+                "shared_vision": 0,
+                "debt_pressure": -2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tetap fokus membangun lantai pengaman sendiri sebelum berkencan lagi",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menerima perih jangka pendek demi kendali diri.",
+          "deltas": {
+            "financial_trust": 8,
+            "emotional_bond": 2,
+            "shared_vision": 8,
+            "debt_pressure": -8,
+            "time_pressure": -4
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jangkar terbangun",
+              "text": "Dana daruratmu mencapai enam bulan penuh untuk pertama kalinya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_trust": 8,
+                "emotional_bond": 2,
+                "shared_vision": 8,
+                "debt_pressure": -8,
+                "time_pressure": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_trust": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Sunyi seorang diri",
+              "text": "Malam-malam hening sesekali terasa panjang, namun kedamaian memenuhi ruangan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_trust": 0,
+                "emotional_bond": -4,
+                "shared_vision": 0,
+                "debt_pressure": -2,
+                "time_pressure": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "emotional_bond": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "ending_joint_success",
+      "title": "Keuangan Menyatu, Hati Menyatu",
+      "summary": "Anggaran bersamamu berhasil. Kalian melunasi utang bersama dan membangun hubungan yang lebih kuat.",
+      "if": {
+        "min": {
+          "financial_trust": 70,
+          "shared_vision": 70
+        }
+      },
+      "uncertain": [
+        "Komitmen jangka panjang pasanganmu terhadap penganggaran",
+        "Keadaan darurat keuangan yang tidak terduga"
+      ],
+      "conclusion": {
+        "headline": "Kamu mengubah tantangan finansial menjadi pengalaman yang merekatkan.",
+        "fitWhen": "Both partners are fully committed to transparency and teamwork.",
+        "watchOut": "Budget fatigue can set in; celebrate small wins.",
+        "takeaways": [
+          "Create a monthly budget review to stay on track.",
+          "Set aside a small fun fund for each partner.",
+          "Celebrate debt milestones with affordable treats."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "ending_separate_drift",
+      "title": "Rekening Terpisah, Hidup Terpisah",
+      "summary": "Memisahkan keuangan memicu jarak emosional yang kian melebar hingga berujung perpisahan.",
+      "if": {
+        "max": {
+          "emotional_bond": 40,
+          "financial_trust": 40
+        }
+      },
+      "uncertain": [
+        "Apakah kalian bisa berdamai jika menempuh konseling",
+        "Apakah utang benar-benar satu-satunya masalah di antara kalian"
+      ],
+      "conclusion": {
+        "headline": "Kamu melindungi dompetmu, tapi kehilangan ikatannya.",
+        "fitWhen": "You value financial independence above all.",
+        "watchOut": "Separate finances can feel like a lack of trust.",
+        "takeaways": [
+          "Consider couples counseling to address money conflicts.",
+          "Set regular check-ins about financial goals.",
+          "Be open to compromise on shared expenses."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "ending_step_back_relief",
+      "title": "Perpisahan yang Menyakitkan namun Perlu",
+      "summary": "Melangkah mundur membawa kelegaan karena kamu terhindar dari jeratan finansial, meski kamu berduka atas hubungan itu.",
+      "if": {
+        "max": {
+          "debt_pressure": 30,
+          "time_pressure": 30
+        }
+      },
+      "uncertain": [
+        "Apakah kamu akan menemukan pasangan dengan nilai keuangan serupa",
+        "Apakah mantanmu kelak akan pernah berubah"
+      ],
+      "conclusion": {
+        "headline": "Kamu memilih ketenangan finansial daripada risiko romantis.",
+        "fitWhen": "The debt is overwhelming and your partner is unwilling to change.",
+        "watchOut": "Don't let fear of money issues prevent future intimacy.",
+        "takeaways": [
+          "Take time to heal and reflect on your financial priorities.",
+          "Seek partners who share your money values.",
+          "Consider prenuptial agreements in future relationships."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "ending_compromise_balance",
+      "title": "Menemukan Titik Tengah",
+      "summary": "Kalian berkompromi: anggaran longgar dengan beberapa target bersama dan rekening terpisah untuk belanja pribadi.",
+      "if": {
+        "min": {
+          "emotional_bond": 60,
+          "shared_vision": 60
+        },
+        "max": {
+          "financial_trust": 60
+        }
+      },
+      "uncertain": [
+        "Apakah kompromi ini akan bertahan di bawah tekanan finansial",
+        "Apakah kedua belah pihak benar-benar merasa puas"
+      ],
+      "conclusion": {
+        "headline": "Kamu menyeimbangkan cinta dan uang lewat pendekatan yang fleksibel.",
+        "fitWhen": "Both partners are willing to meet halfway.",
+        "watchOut": "Avoid slipping back into old spending habits.",
+        "takeaways": [
+          "Define clear categories for shared and personal spending.",
+          "Review the budget quarterly to adjust as needed.",
+          "Keep communication open about financial worries."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "ending_unexpected_twist",
+      "title": "Belokan Tak Terduga",
+      "summary": "Tepat ketika kamu mengambil keputusan, peristiwa tak terduga mengubah segalanya, memaksamu beradaptasi.",
+      "if": {},
+      "uncertain": [
+        "Sifat peristiwa tersebut dan dampak yang ditimbulkannya",
+        "Bagaimana kamu dan pasanganmu akan merespons"
+      ],
+      "conclusion": {
+        "headline": "Hidup melemparkan kejutan, dan kamu harus berimprovisasi.",
+        "fitWhen": "You are flexible and can handle surprises.",
+        "watchOut": "Sudden changes can strain even strong relationships.",
+        "takeaways": [
+          "Build an emergency fund for unexpected events.",
+          "Discuss worst-case scenarios with your partner.",
+          "Stay adaptable and communicate openly."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Perjalanan mengungkap kecocokan lewat pengeluaran bersama dan tekanan di jalan.",
+      "detail": "Tulisan ini berpendapat bahwa bepergian bersama adalah miniatur kehidupan, menyingkap cara pasangan menangani perencanaan, pengeluaran, dan masalah mendadak. Ketidaksepakatan soal anggaran serta reaksi terhadap stres dapat memperlihatkan apakah pasangan benar-benar cocok, menjadikan perjalanan sebagai ujian nyata bagi hubungan jangka panjang.",
+      "context": "Travel as a compatibility test.",
+      "limitations": "Only one short trip; may not reflect daily life.",
+      "source_title": "Perjalanan Adalah Cermin Kebenaran: Pasangan yang Cocok atau Tidak Langsung Terlihat Saat Bepergian",
+      "excerpt": "“爱情是灵魂的合奏，婚姻是生活的合舞。” 作家杨绛用这句话道破了亲密关系的本质，再炽热的爱意，终要回归柴米油盐的琐碎；再完美的灵魂契合，也需在现实磨砺中检验。 现代人总爱用“三观一致”“性格互补”等标签定义合适，却往往忽略了最朴素的真理：两个人合不合适，一起经历一场旅行便知分晓。 从规划行程的分歧到突发状况的应对，从消费观念的碰撞到疲惫时的情绪管理，旅行如同一个微型人生实验室，将伴侣间的默契度、",
+      "source_url": "https://zhuanlan.zhihu.com/p/2004955500563955909",
+      "author_name": "魏亭亭",
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Kesenjangan kebiasaan belanja yang terlalu lebar sering membuat masa depan bersama kandas.",
+      "detail": "Seorang perempuan menceritakan bagaimana mantan pacarnya, yang dulu hemat, mulai memperlakukannya seperti mesin ATM setelah dia membelikannya hadiah. Permintaan barang mahal tanpa timbal balik menunjukkan ketidakcocokan mendasar dalam nilai uang, yang akhirnya mengakhiri hubungan mereka.",
+      "context": "Personal story of spending mismatch.",
+      "limitations": "One anecdote; not all frugal partners are takers.",
+      "source_title": "Pandangan Ekonomi dan Kebiasaan Belanja dengan Keluarga Pacar Terlalu Jauh Berbeda, Bagaimana Masa Depan Keduanya?",
+      "excerpt": "没有未来。 我的前男友跟我消费观就不太一致。 他跟我在一起之前穿100元3件的T恤。 我们在一起之后我买了两件boy的卫衣当情侣装。 然后他感激涕零的说从来没有人对他这么好。 这以后难道不是应该对我更好？ 但是人家不是，他开始把我当提款机了。 跟我要了两双鞋，一双是ugg一双是乔一北卡蓝。 要知道他之前穿的都是安踏！他最贵的一双鞋是斯凯奇。 我之所以说要，是因为他在我面前反复念叨自己冬天没鞋穿，说",
+      "source_url": "https://www.zhihu.com/question/447967482/answer/1766698733",
+      "author_name": "小飞侠",
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Pasangan perlu berbicara jujur tentang belanja dan utang.",
+      "detail": "Penulis menggambarkan seorang teman dari keluarga kurang mampu yang berbelanja berlebihan untuk menebus kekurangan masa kecilnya, bahkan saat terlilit utang. Pacarnya, dari keluarga yang lebih berada, memberinya barang-barang mahal, menyoroti pentingnya pasangan menyelaraskan nilai finansial dan kebiasaan belanja.",
+      "context": "Discussion of spending habits and debt.",
+      "limitations": "Focuses on one friend; may not generalize.",
+      "source_title": "Apa Sebenarnya Nilai-Nilai yang Tepat di Antara Pasangan? Khususnya Soal Pengeluaran Sehari-hari dan Cara Pandang Hidup",
+      "excerpt": "我有个朋友，讲真，她本人的外形条件蛮好的，但是家底很薄，可能从小没有得到比较多的关爱，长大后跟我一样，赚了钱就想满足自己，就像为了弥补小时候的自己一样。所以平时她花钱也是有点大手大脚，负债情况比我还厉害。 而在自己还负债的情况下，她交了个男朋友，男友家里条件还不错，恋爱时期比较有仪式感，会互赠礼物，情人节互送手表，女生说手机太卡了，生日就收到男生送的苹果新款（对于男生来说，这个消费很日常，但是对于",
+      "source_url": "https://www.zhihu.com/question/1908444059028132493/answer/1911720640815273951",
+      "author_name": "五行缺燚",
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Perselisihan kecil soal uang bisa menandakan benturan nilai yang dalam.",
+      "detail": "Seorang pembaca bercerita bahwa dia dan pacarnya selama tiga tahun putus setelah sang pacar mengkritiknya karena memberi uang kepada pengemis dan menyebut kebaikannya murahan. Insiden itu menyingkap perbedaan nilai yang mendasar, menunjukkan bagaimana keputusan uang yang kecil dapat mencerminkan ketidakcocokan yang lebih besar.",
+      "context": "Breakup over charitable giving.",
+      "limitations": "Single incident; may not represent whole relationship.",
+      "source_title": "Tiga Tahun Bersama lalu Putus karena Soal 'Memberi Uang kepada Pengemis': Ketidakcocokan Nilai Tersembunyi di Detail Kecil",
+      "excerpt": "一段感情的终结，往往不是因为谁犯了不可原谅的错，而是因为在某个平凡的傍晚，你同情路边的乞丐，他却指责你“钱多烧得慌”。 前几天收到读者留言： “我和男友在一起三年，感情一直很稳定。上周我们逛街遇到一个乞讨的老人，我拿出10块钱给他，男友当时没说什么。晚上回家后，他严肃地跟我说，那些乞丐很多都是骗子，我的善良太廉价。我反驳说就算十个里面有一个是真的也值了。他说我‘蠢’，我说他‘冷血’。三天后，我们分",
+      "source_url": "https://zhuanlan.zhihu.com/p/2015836298791912168",
+      "author_name": "热心市民赫某某",
+      "tags": [
+        "love",
+        "love_money"
+      ]
+    }
+  ],
+  "stress": []
+}

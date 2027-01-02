@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "storyId": "w2_w2_020",
+  "titleVi": "Mười Năm Chờ Tướng Quân Khải Hoàn",
+  "mode": "non_destructive_3stage_consequence_overlay",
+  "designPattern": "Immediate emotional reaction -> Mid-chapter character memory callback -> Multi-chapter payoff",
+  "schemaNote": "Also fixes meta.statsSchema parser artifact by targeting real gameplay stats (Agency_Dignity, Frontier_Intel, Regret_Meter) rather than scraped coin-choice keys.",
+  "arcs": [
+    {
+      "arcId": "w2020_carriage_vow_resolve",
+      "summary": "Turns the Chapter 1 carriage decision before the victory banquet (ch01.s05.n003) into a 3-stage strategic stance remembered by Thanh Truc in Chapter 2 and paid off during the Chapter 16 guild confrontation.",
+      "stage1_immediate": {
+        "chapter": 1,
+        "sceneId": "ch01.s05",
+        "choiceNodeId": "ch01.s05.n003",
+        "options": [
+          {
+            "optionId": "ch01.s05.n003.c_a",
+            "addFlags": { "W2020_CH01_COLD_STRATEGY": true },
+            "addStatDeltas": { "Agency_Dignity": 3, "Frontier_Intel": 3 },
+            "reactionNode": {
+              "speakerId": "mc",
+              "spriteExpression": "cold",
+              "textVi": "Mười năm chờ đợi đã đủ để bạn hiểu một điều: nước mắt không đòi lại được danh phận, chỉ có sổ sách và chứng cứ biên ải mới khiến họ phải cúi đầu.",
+              "textId": "Sepuluh tahun penantian sudah cukup membuatmu memahami satu hal: air mata tidak akan mengembalikan kehormatan, hanya buku catatan dan bukti perbatasan yang sanggup membuat mereka menunduk.",
+              "textEn": "Ten years of waiting has taught you one truth: tears never reclaim a stolen name, only ledgers and frontier evidence will force them to bow.",
+              "textZh": "十年苦等足以让你看清一件事：眼泪讨不回名分，唯有账册与边关铁证，才能令他们低头。"
+            }
+          },
+          {
+            "optionId": "ch01.s05.n003.c_b",
+            "addFlags": { "W2020_CH01_PLUM_HAIRPIN_VOW": true },
+            "addStatDeltas": { "Regret_Meter": 4 },
+            "reactionNode": {
+              "speakerId": "mc",
+              "spriteExpression": "vulnerable",
+              "textVi": "Chiếc trâm ngọc hoa mai lạnh buốt trong lòng bàn tay. Bạn cài lại nó thật ngay ngắn lên tóc: tối nay bạn sẽ để Lục Diễn tự nhìn thấy người chàng từng bỏ lại.",
+              "textId": "Tusuk konde giok bunga prem terasa dingin di telapak tanganmu. Kau menyematkannya kembali dengan rapi di rambut: malam ini kau akan membiarkan Lu Yan melihat sendiri orang yang pernah ia tinggalkan.",
+              "textEn": "The jade plum-blossom hairpin feels ice-cold against your palm. You pin it neatly back into your hair: tonight you will let Lu Yan see with his own eyes the person he left behind.",
+              "textZh": "玉梅簪在掌心冰凉刺骨。你将它端端正正重新簪回鬓间：今夜，你要让陆衍亲眼看清自己曾弃之不顾的人。"
+            }
+          },
+          {
+            "optionId": "ch01.s05.n003.c_c",
+            "addFlags": { "W2020_CH01_PRINCE_TE_ALLIANCE": true },
+            "addStatDeltas": { "Agency_Dignity": 3 },
+            "reactionNode": {
+              "speakerId": "mc",
+              "spriteExpression": "warm",
+              "textVi": "Tờ mật thư từ phủ Tề Vương được bạn cất gọn vào ống tay áo. Yến tiệc tối nay không phải nơi bạn cầu xin hồi tâm, mà là nơi mở ra ván cờ mới.",
+              "textId": "Surat rahasia dari kediaman Pangeran Qi kau simpan rapi ke dalam lengan baju. Perjamuan malam ini bukan tempatmu memohon belas kasih, melainkan awal dari papan catur yang baru.",
+              "textEn": "You tuck the confidential letter from Prince Qi's estate neatly into your sleeve. Tonight's banquet is not where you beg for a change of heart, but where you open a new board.",
+              "textZh": "你将齐王府送来的密信妥善收入袖中。今夜的庆功宴不是你乞求回心转意之地，而是新棋局开篇之时。"
+            }
+          }
+        ]
+      },
+      "stage2_callback": {
+        "chapter": 2,
+        "sceneId": "ch02.s01_2",
+        "anchorNodeId": "ch02.s01_2.n004",
+        "insertPosition": "after",
+        "variants": [
+          {
+            "conditions": { "flag": "W2020_CH01_COLD_STRATEGY" },
+            "speakerId": "thanh_truc",
+            "spriteExpression": "warm",
+            "textVi": "Thanh Trúc khẽ hạ giọng đầy nể phục: \"Tiểu thư, sổ chi tiêu biên ải mà người dặn tra từ trong xe ngựa tối qua, nô tỳ đã chép gọn một bản giấu dưới đáy hộp lễ vật rồi ạ.\"",
+            "textId": "Qingzhu merendahkan suaranya dengan penuh kagum: \"Nona, catatan pengeluaran perbatasan yang Nona perintahkan untuk diperiksa dari dalam kereta kuda semalam sudah kusalin rapi dan kusembunyikan di dasar kotak hadiah.\"",
+            "textEn": "Qingzhu lowers her voice with quiet admiration: \"My Lady, the frontier expense ledgers you ordered me to trace from the carriage last night are already copied cleanly and hidden beneath the gift box lining.\"",
+            "textZh": "青竹压低声音，满眼钦佩：“小姐，您昨夜在马车里吩咐奴婢核查的边关账目，奴婢已誊抄妥当，藏在礼盒夹层下了。”"
+          },
+          {
+            "conditions": { "flag": "W2020_CH01_PLUM_HAIRPIN_VOW" },
+            "speakerId": "thanh_truc",
+            "spriteExpression": "vulnerable",
+            "textVi": "Thanh Trúc nhìn chiếc trâm ngọc hoa mai trên tóc bạn, khẽ thở dài: \"Tối qua ánh mắt Lục Tướng quân cứ dừng mãi trên cây trâm ấy, chỉ là chàng ta không dám bước tới nói một câu.\"",
+            "textId": "Qingzhu memandang tusuk konde giok bunga prem di rambutmu lalu menghela napas pelan: \"Semalam tatapan Jenderal Lu terus terpaku pada tusuk konde itu, hanya saja ia tak berani melangkah mendekat untuk mengucapkan sepatah kata pun.\"",
+            "textEn": "Qingzhu glances at the jade plum-blossom hairpin in your hair and sighs softly: \"Last night General Lu's eyes never left that hairpin, yet he could not even bring himself to step forward and say a word.\"",
+            "textZh": "青竹看着你鬓间的玉梅簪，轻叹一声：“昨夜陆将军的目光一直停在那支簪子上，只是他连上前说一句话的胆量都没有。”"
+          },
+          {
+            "conditions": { "flag": "W2020_CH01_PRINCE_TE_ALLIANCE" },
+            "speakerId": "thanh_truc",
+            "spriteExpression": "shocked",
+            "textVi": "Thanh Trúc ghé sát thì thầm: \"Người của phủ Tề Vương vừa gửi tín hiệu ngoài cổng phủ. Tối qua Vương gia đã nhận ra tiểu thư chấp nhận lời hẹn trong xe ngựa rồi ạ.\"",
+            "textId": "Qingzhu mendekat dan berbisik: \"Orang dari kediaman Pangeran Qi baru saja mengirim isyarat di luar gerbang. Semalam Pangeran sudah menyadari bahwa Nona menerima janji pertemuan dari dalam kereta kuda.\"",
+            "textEn": "Qingzhu leans in to whisper: \"Men from Prince Qi's estate just sent a signal outside the gate. Last night His Highness saw that you accepted the invitation from the carriage.\"",
+            "textZh": "青竹凑近耳语：“齐王府的人刚在府门外递了暗号。昨夜王爷便看出小姐在马车里应下了那封邀约。”"
+          }
+        ]
+      },
+      "stage3_payoff": {
+        "chapter": 16,
+        "sceneId": "ch16.s04",
+        "anchorNodeId": "ch16.s04.n002",
+        "insertPosition": "before",
+        "variants": [
+          {
+            "conditions": { "flag": "W2020_CH01_COLD_STRATEGY" },
+            "speakerId": "mc",
+            "spriteExpression": "cold",
+            "statDeltas": { "Frontier_Intel": 8, "Agency_Dignity": 5 },
+            "textVi": "Tập sổ sách biên ải bạn âm thầm gom từ đêm yến tiệc Chương 1 nay trở thành con bài quyết định giữa thương hội: toàn bộ đường tiếp tế của đối phương nằm gọn trong lòng bàn tay bạn.",
+            "textId": "Tumpukan buku catatan perbatasan yang diam-diam kau kumpulkan sejak malam perjamuan pertama kini menjadi kartu penentu di hadapan serikat dagang: seluruh jalur pasokan lawan berada sepenuhnya dalam genggamanmu.",
+            "textEn": "The frontier ledgers you quietly began gathering on that first banquet night now become the decisive trump card before the merchant guild: every single supply route of your rival lies in the palm of your hand.",
+            "textZh": "自首夜庆功宴起你暗中收拢的边关账册，此刻化作商会之上定鼎乾坤的底牌：对手的每一条补给线，都已尽在你的掌中。"
+          },
+          {
+            "conditions": { "flag": "W2020_CH01_PLUM_HAIRPIN_VOW" },
+            "speakerId": "luc_dien",
+            "spriteExpression": "vulnerable",
+            "statDeltas": { "Regret_Meter": 8 },
+            "textVi": "Lục Diễn đứng sững bên ngoài bình phong thương hội khi nhận ra bóng dáng cài trâm hoa mai năm xưa. Chàng lần đầu tiên hiểu rằng người mình từng bỏ lỡ chưa bao giờ cần chàng che chở nữa.",
+            "textId": "Lu Yan terpaku di balik sekat serikat dagang saat mengenali sosok bertusuk konde bunga prem masa lalu. Untuk pertama kalinya ia mengerti bahwa orang yang pernah ia sia-siakan tidak pernah lagi membutuhkan perlindungannya.",
+            "textEn": "Lu Yan freezes outside the merchant guild screen as he recognizes the silhouette wearing the plum-blossom hairpin of years past. For the first time, he realizes the one he threw away no longer needs his protection at all.",
+            "textZh": "陆衍在商会屏风外骤然僵步，一眼认出那道簪着旧年梅花簪的身影。他第一次明白，自己曾亲手错过的人，早已不再需要他的庇护。"
+          },
+          {
+            "conditions": { "flag": "W2020_CH01_PRINCE_TE_ALLIANCE" },
+            "speakerId": "thanh_truc",
+            "spriteExpression": "warm",
+            "statDeltas": { "Agency_Dignity": 8 },
+            "textVi": "Thanh Trúc đưa lên tấm lệnh bài của phủ Tề Vương: \"Nhờ mối liên kết tiểu thư đã gật đầu từ đêm đầu tiên trong xe ngựa, hôm nay cả thương hội đều phải nhường đường cho người.\"",
+            "textId": "Qingzhu mengangkat lencana perintah milik kediaman Pangeran Qi: \"Berkat aliansi yang Nona setujui sejak malam pertama di dalam kereta kuda, hari ini seluruh serikat dagang harus memberi jalan bagi Nona.\"",
+            "textEn": "Qingzhu raises the command token of Prince Qi's estate: \"Thanks to the alliance you agreed to on that very first night in the carriage, the entire merchant guild has no choice but to step aside for you today.\"",
+            "textZh": "青竹高举齐王府的令牌：“托小姐首夜在马车里点头的盟约之福，今日整座商会都得为小姐让路。”"
+          }
+        ]
+      }
+    }
+  ]
+}

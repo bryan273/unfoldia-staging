@@ -1,0 +1,5327 @@
+{
+  "id": "inlaw_boundary",
+  "cat": "love",
+  "order": 12,
+  "category": "Cinta & Hubungan",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": true,
+  "title": "Dua Keluarga, Satu Pernikahan, Tanpa Batas",
+  "question": "Dua Keluarga, Satu Pernikahan, Tanpa Batas",
+  "blurb": "Gedung acara sudah setengah dipesan dan kedua orang tua menuntut hak veto atas tempat tinggal, keuangan, dan hari Minggumu.",
+  "anim": [
+    "hearth",
+    {
+      "time": "dawn",
+      "obj": "wedding_rings"
+    }
+  ],
+  "queries": [
+    "结婚 父母过度干涉 婆媳边界 真实经历"
+  ],
+  "indicators": [
+    {
+      "id": "couple_alignment",
+      "icon": "heart",
+      "start": 50,
+      "label": "Keselarasan Pasangan",
+      "hint": "Seberapa erat kesepakatanmu dan pasanganmu sebelum menghadapi kedua keluarga."
+    },
+    {
+      "id": "boundary_clarity",
+      "icon": "door",
+      "start": 50,
+      "label": "Kejelasan Batasan",
+      "hint": "Apakah kalian berdua bisa menentukan hal apa yang bisa dinegosiasikan dan apa yang tidak."
+    },
+    {
+      "id": "family_pressure",
+      "icon": "users",
+      "start": 50,
+      "label": "Tekanan Keluarga",
+      "hint": "Besarnya masukan tak diminta yang datang dari orang tua dan kerabat."
+    },
+    {
+      "id": "housing_leverage",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Pengaruh Finansial Rumah",
+      "hint": "Seberapa besar uang muka dan kepemilikan kunci menentukan siapa yang berhak ikut campur."
+    },
+    {
+      "id": "partner_independence",
+      "icon": "trending",
+      "start": 50,
+      "label": "Kemandirian Pasangan",
+      "hint": "Rekam jejak pasanganmu dalam bersuara tegas tanpa perlu kamu dorong."
+    }
+  ],
+  "profile": [
+    {
+      "id": "housing_source",
+      "label": "Dari mana sebagian besar uang apartemen itu berasal?",
+      "type": "select",
+      "why": "Uang menentukan siapa yang merasa berhak atas kunci cadangan, kamar tamu, dan hak bersuara.",
+      "options": [
+        [
+          "parents_pay",
+          "Orang tua menanggung sebagian besar uang muka"
+        ],
+        [
+          "split_ourselves",
+          "Kami menanggung sebagian besarnya sendiri"
+        ],
+        [
+          "still_deciding",
+          "Masih menimbang, dan tawaran bantuan terus berdatangan"
+        ]
+      ]
+    },
+    {
+      "id": "partner_temper",
+      "label": "Saat orang tua mendesak, apa yang biasanya pasanganmu lakukan?",
+      "type": "select",
+      "why": "Ini menunjukkan apakah kesatuan kalian sudah menjadi kebiasaan atau baru sekadar harapan.",
+      "options": [
+        [
+          "speaks_up",
+          "Langsung bersuara saat itu juga, meski situasinya canggung"
+        ],
+        [
+          "deflects",
+          "Mengalihkan pembicaraan dan berharap masalahnya berlalu"
+        ],
+        [
+          "sides_with_family",
+          "Menyetujui orang tua demi menjaga suasana tetap damai"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Tarik Garis Batas Bersama",
+      "summary": "Kamu dan pasanganmu menulis daftar singkat keputusan yang menjadi hak kalian berdua, lalu menyampaikannya kepada kedua keluarga dalam satu percakapan yang tenang.",
+      "prologue": "Makan siang hari Minggu. Pasanganmu meletakkan daftar itu di meja, di antara teko teh dan piring buah. Ibu mertuamu membacanya dua kali. Ruangan menjadi sunyi, lalu riuh, lalu sunyi lagi. Kalian berpegangan tangan di bawah meja dan tak melepaskannya.",
+      "best": [
+        "Batasan tertulis yang kalian tandatangani berdua dan bisa kalian ulangi kata demi kata",
+        "Sesi evaluasi bulanan untuk meninjau titik tekanan sebelum membesar"
+      ],
+      "costs": [
+        "Beberapa minggu penuh ketegangan dengan orang tua yang merasa disingkirkan",
+        "Kemungkinan mengembalikan sebagian uang muka agar kepemilikan rumah tetap bersih"
+      ],
+      "assumptions": [
+        "Pasanganmu berani mengucapkan kalimat yang sulit dengan lantang, bukan sekadar mengangguk",
+        "Kedua keluarga cukup peduli untuk menyesuaikan diri setelah garis batasnya jelas"
+      ],
+      "zone": "cafe_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "contract",
+      "start_event": "a1",
+      "anim": [
+        "hearth",
+        {
+          "time": "day",
+          "obj": "shield_boundary"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Berkompromi demi Menjaga Damai",
+      "summary": "Kamu menerima bantuan orang tua untuk tempat tinggal dan membiarkan mereka mengatur sebagian acara pernikahan, menukar ketenangan jangka pendek dengan percakapan panjang soal siapa yang memegang kendali.",
+      "prologue": "Kunci apartemen datang bersama satu set kunci cadangan untuk ibu mertuamu. Daftar tamu membengkak empat puluh orang. Pasanganmu tersenyum saat makan malam dan tak berkata apa-apa. Kamu meyakinkan diri ini hanya sementara. Apartemen itu terasa lebih luas, namun entah mengapa makin sesak setiap minggu.",
+      "best": [
+        "Daftar jelas tentang keputusan mana yang kamu lepaskan dan kapan kamu mengambilnya kembali",
+        "Waktu berdua secara rutin untuk berbicara jujur tentang harga yang kalian bayar"
+      ],
+      "costs": [
+        "Kehidupan sehari-hari yang ikut diatur oleh orang-orang yang tidak tinggal di sana",
+        "Rasa kesal yang menumpuk diam-diam dan meledak di saat terburuk"
+      ],
+      "assumptions": [
+        "Bantuan itu benar-benar tulus tanpa ikatan, atau ikatannya bisa diputus nanti",
+        "Kalian berdua mampu menoleransi pengaturan ini tanpa saling kehilangan"
+      ],
+      "zone": "night_apartment",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "start_event": "b1",
+      "anim": [
+        "apartment",
+        {
+          "time": "dusk",
+          "obj": "family_bridge"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Jeda Sampai Kemandirian Terbukti",
+      "summary": "Kamu memperlambat rencana pernikahan dan meminta pasanganmu membuktikan lewat tindakan nyata, bukan janji, bahwa dia mampu menjaga batasan terhadap keluarganya sendiri.",
+      "prologue": "Kamu bilang pada pasanganmu bahwa kamu butuh jeda satu musim, bukan pembatalan. Dia tampak terluka, lalu lega, lalu takut. Pihak gedung menahan uang muka. Kedua keluarga menelepon setiap hari. Kamu menantikan satu momen kecil ketika pasanganmu berani berkata tidak tanpa melirik wajahmu terlebih dahulu.",
+      "best": [
+        "Ujian kemandirian yang spesifik dan dapat diamati, disepakati bersama sejak awal",
+        "Tanggal pasti untuk meninjau ulang rencana pernikahan agar masa jeda punya batas akhir"
+      ],
+      "costs": [
+        "Gosip keluarga yang menudingmu sebagai pihak yang sengaja mengulur waktu",
+        "Risiko nyata bahwa masa jeda ini berubah menjadi perpisahan permanen"
+      ],
+      "assumptions": [
+        "Pasanganmu mampu bertumbuh saat diberi ruang dan permintaan yang jelas",
+        "Hubungan ini layak diperjuangkan lewat penundaan ketimbang jawaban iya yang tergesa-gesa"
+      ],
+      "zone": "transit_bridge",
+      "mood": "storm",
+      "actorMode": "duo_split",
+      "prop": "suitcase",
+      "start_event": "c1",
+      "anim": [
+        "boardroom",
+        {
+          "time": "overcast",
+          "obj": "dual_clock"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Daftar di Atas Meja",
+      "narrative": "Kamu dan pasanganmu menggeser selembar daftar tulisan tangan ke tengah meja makan siang. Ibu mertuamu membacanya dua kali, lalu tertawa terlalu keras. Ayah mertuamu mengetukkan sendoknya ke cangkir. Tangan pasanganmu mencari tanganmu di bawah meja dan menggenggamnya erat.",
+      "prompt": "Bagaimana kamu menjaga garis batas saat seluruh ruangan menekan balik?",
+      "scene": {
+        "caption": "Uap makan siang hari Minggu mengepul dari teko teh saat empat pasang mata tertuju pada daftar itu."
+      },
+      "zone": "home_desk",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Sebuah daftar hanya sekuat dua suara yang menyampaikannya.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bacakan daftar itu bersama dengan lantang, poin demi poin",
+          "tradeoff": "Lambat dan rentan, tapi setiap kata dimiliki oleh kalian berdua.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 10,
+            "family_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Suara yang Sama",
+              "text": "Kalian bergantian membaca kalimat tanpa saling memotong. Tawa ibu mertuamu memudar menjadi anggukan kaku. Daftar itu tetap berada di atas meja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 8,
+                "family_pressure": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Interupsi",
+              "text": "Ayah mertuamu memotong di poin ketiga. Pasanganmu tergagap. Daftar itu mendadak terasa rapuh di tanganmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": -8,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan pasanganmu yang berbicara",
+          "tradeoff": "Menunjukkan kepercayaan, tapi membuatmu bungkam di saat paling menentukan.",
+          "deltas": {
+            "couple_alignment": -5,
+            "boundary_clarity": 3,
+            "partner_independence": 8
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Suara Terkuatnya",
+              "text": "Pasanganmu berbicara dengan ketegasan yang tenang. Kamu melihat rahang ibu mertuamu mengeras, tapi dia mendengarkan. Kamu merasa bangga sekaligus sedikit tersisih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -3,
+                "boundary_clarity": 6,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Sikap Sepihak",
+              "text": "Suara pasanganmu bergetar sendirian. Kebisuanmu dibaca sebagai tanda setuju oleh yang lain. Daftar itu berubah menjadi pertempuran pribadinya, bukan perjuangan kalian bersama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": -5,
+                "family_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Perlunak daftar itu demi menjaga suasana damai",
+          "tradeoff": "Suasana ruangan mencair, tapi batasannya mengabur sebelum sempat mengeras.",
+          "deltas": {
+            "couple_alignment": -8,
+            "boundary_clarity": -12,
+            "family_pressure": -10
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Ketenangan Sementara",
+              "text": "Ibu mertuamu tersenyum dan menuangkan teh lagi. Tangan pasanganmu terasa dingin dalam genggamanmu. Kamu menukar batasan demi satu sore yang menyenangkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": -12,
+                "family_pressure": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Keteruraian",
+              "text": "Pasanganmu menatapmu dengan rasa dikhianati. Daftar itu tak lagi dianggap aturan, melainkan sekadar saran. Mertuamu saling bertukar pandang seolah mereka baru saja menang.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -12,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum di Kantor Pemasaran",
+      "narrative": "Batasan itu bertahan. Mertuamu kini menelepon dulu sebelum berkunjung. Kamu dan pasanganmu melihat-lihat sebuah apartemen kecil, dan agen properti meminta uang muka. Ibu mertuamu mengirim pesan: Kami bisa bantu uang mukanya, asal kami yang pilih tempatnya.",
+      "prompt": "Apakah kamu menerima uang bersyarat itu, atau melindungi momentum yang sudah kalian bangun?",
+      "scene": {
+        "caption": "Lampu neon berdengung di atas meja laminasi saat agen properti menyodorkan kontrak sewa ke arahmu."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "contract",
+      "why": {
+        "text": "Uang bisa menjadi hadiah atau tali kekang, tergantung siapa yang memegang dokumennya.",
+        "evidence": [
+          "e2",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tolak bantuan uang muka dan tanda tangani sendiri",
+          "tradeoff": "Kamu memegang kendali penuh tapi anggaran kalian menipis.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 12,
+            "housing_leverage": -10,
+            "family_pressure": 6
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Nama Kami, Tempat Kami",
+              "text": "Kamu menandatangani kontrak dengan tangan gemetar. Apartemennya kecil, tapi kuncinya sepenuhnya milik kalian. Pasanganmu menyeringai dan berkata, Kita berhasil melakukannya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 10,
+                "housing_leverage": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Himpitan Dana",
+              "text": "Uang muka itu menguras tabungan kalian. Pasanganmu pelan-pelan mengusulkan untuk meminta bantuan saja. Batasan itu mendadak terasa sangat mahal.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": 5,
+                "housing_leverage": -12,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "housing_leverage": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Terima uangnya dengan perjanjian tertulis",
+          "tradeoff": "Kalian mendapat apartemennya, tapi mertuamu kini punya andil di dalamnya.",
+          "deltas": {
+            "couple_alignment": 3,
+            "boundary_clarity": -5,
+            "housing_leverage": 12,
+            "family_pressure": -8
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kesepakatan Hati-Hati",
+              "text": "Kalian menyusun syarat bersama: tanpa kunci cadangan, tanpa kunjungan mendadak. Ibu mertuamu menandatangani dengan senyum kaku. Apartemen itu milik kalian, setidaknya hampir sepenuhnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 5,
+                "boundary_clarity": 5,
+                "housing_leverage": 10,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kunjungan Pertama",
+              "text": "Seminggu kemudian, ibu mertuamu datang membawa kunci cadangan yang sudah dia gandakan. Perjanjian itu, katanya, hanyalah formalitas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -8,
+                "boundary_clarity": -12,
+                "housing_leverage": 5,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pasanganmu menangani orang tuanya sendiri",
+          "tradeoff": "Kamu menguji kemandiriannya, tapi berisiko terlihat lepas tangan.",
+          "deltas": {
+            "couple_alignment": -6,
+            "boundary_clarity": -3,
+            "partner_independence": 12,
+            "family_pressure": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia Maju Memimpin",
+              "text": "Pasanganmu menelepon ibunya dan menolak tawaran itu dengan tegas. Dia menutup telepon, menghela napas, lalu berkata, Itu tadi lebih berat daripada urusan kontrak sewa.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 5,
+                "boundary_clarity": 8,
+                "partner_independence": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Langkah Mundur",
+              "text": "Pasanganmu luluh oleh rasa bersalah dan menerima uangnya. Kamu mengetahuinya lewat pesan teks. Apartemen itu kini punya tiga nama di dalamnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -10,
+                "partner_independence": -8,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Retakan di Balik Topeng",
+      "narrative": "Daftar itu gagal. Mertuamu kini menelepon setiap hari membawa beragam saran. Pasanganmu menghindari topik itu. Saat makan malam, ibu mertuamu mengumumkan bahwa dia sudah memesan gedung pernikahan, dan pasanganmu tidak berkata sepatah kata pun.",
+      "prompt": "Apakah kamu memperbaiki batasan bersama-sama, atau memaksakan perhitungan tegas?",
+      "scene": {
+        "caption": "Nasi dingin mengeras di piringmu sementara brosur gedung pernikahan tergeletak di antara kalian."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kebisuan juga merupakan sebuah batasan, dan saat ini arahnya sedang salah.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ajak rapat darurat hanya berdua saja",
+          "tradeoff": "Kamu memaksakan pembicaraan sulit, tapi mungkin membuka kembali luka lama.",
+          "deltas": {
+            "couple_alignment": 6,
+            "boundary_clarity": 8,
+            "family_pressure": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Draf Baru",
+              "text": "Kalian bicara sampai tengah malam. Pasanganmu mengaku dia membeku tadi. Bersama-sama kalian menulis daftar yang lebih ringkas, tiga poin saja, dan sepakat menyampaikannya besok.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 12,
+                "boundary_clarity": 10,
+                "family_pressure": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pengalihan",
+              "text": "Pasanganmu mengalihkan pembicaraan ke warna dekorasi gedung. Kamu sadar dia lebih suka mengurus pesta pernikahan daripada menghadapi ibunya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -8,
+                "boundary_clarity": -5,
+                "family_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 35
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Konfrontasi pasanganmu soal kebisuannya",
+          "tradeoff": "Kamu menyebut pengkhianatan itu secara langsung, tapi bisa memperkeras pertahanan dirinya.",
+          "deltas": {
+            "couple_alignment": -5,
+            "boundary_clarity": 5,
+            "partner_independence": 5,
+            "family_pressure": 3
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Titik Terang",
+              "text": "Mata pasanganmu berkaca-kaca. Dia mengaku sangat takut kehilangan keluarganya. Kamu memeluknya dan sepakat menghadapinya bersama.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 6,
+                "partner_independence": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tutup Pintu",
+              "text": "Pasanganmu berdiri dan meninggalkan ruangan. Brosur itu tetap terbuka di halaman foto aula yang tak pernah kamu pilih.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -5,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Terima gedung itu demi menghindari pertengkaran lagi",
+          "tradeoff": "Kamu membeli ketenangan sekarang, tapi batasan itu mati dalam senyap.",
+          "deltas": {
+            "couple_alignment": -10,
+            "boundary_clarity": -12,
+            "family_pressure": -10
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Penyerahan Sunyi",
+              "text": "Kamu mengangguk. Ibu mertuamu bertepuk tangan. Pasanganmu tampak lega, lalu malu. Pernikahan itu bukan lagi milik kalian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -12,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Puncak Kesabaran",
+              "text": "Saat kamu mengiyakan, pasanganmu tersentak. Belakangan dia mengemasi tas, berkata tidak bisa menikahi seseorang yang tidak mau berdiri tegak bersamanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -10,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Daftar Tamu Pernikahan",
+      "narrative": "Gedung acara sudah dipesan ulang ke aula yang lebih kecil sesuai pilihanmu. Kini ibu mertuamu datang membawa daftar dua ratus tamu, termasuk kerabat yang belum pernah kamu temui. Pasanganmu menatapmu, menunggu.",
+      "prompt": "Bagaimana kamu melindungi pernikahan yang kalian berdua inginkan?",
+      "scene": {
+        "caption": "Daftar tamu tercetak membentang di atas meja dapur seperti struk belanja yang panjang."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Pernikahan adalah sebuah batasan yang punya anggaran dan denah tempat duduk.",
+        "evidence": [
+          "e1",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetapkan batas tamu yang tegas dan pertahankan",
+          "tradeoff": "Kamu menjaga acara tetap intim, tapi sebagian kerabat akan tersinggung.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 12,
+            "family_pressure": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Hari Kami, Daftar Kami",
+              "text": "Kamu dan pasanganmu memangkas daftar menjadi lima puluh orang. Ibu mertuamu memprotes, tapi aula itu terasa seperti milik kalian. Napasmu terasa lebih lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 10,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Aksi Diam",
+              "text": "Ibu mertuamu berhenti berbicara denganmu selama seminggu. Pasanganmu harus menampung telepon berisi tangisan. Batas itu bertahan, tapi biayanya nyata.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": 8,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Berkompromi: undang separuhnya, tapi jaga upacara tetap milik kami",
+          "tradeoff": "Kamu berbagi hari itu, tapi garis batas mulai melengkung.",
+          "deltas": {
+            "couple_alignment": 3,
+            "boundary_clarity": -5,
+            "family_pressure": -8
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Damai yang Rapuh",
+              "text": "Kalian mengundang seratus orang, tapi menulis janji nikah sendiri. Ibu mertuamu berseri-seri. Pasanganmu berbisik, Lain kali, kita kawin lari saja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 5,
+                "boundary_clarity": -3,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Lereng Licin",
+              "text": "Seratus membengkak menjadi seratus lima puluh. Upacara dipenuhi orang asing. Senyum pasanganmu berubah kaku dan dipaksakan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -8,
+                "boundary_clarity": -12,
+                "family_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pasanganmu menyampaikan kabar ini sendirian",
+          "tradeoff": "Kamu menguji kemandiriannya lagi, tapi berisiko membuatnya terisolasi.",
+          "deltas": {
+            "couple_alignment": -6,
+            "boundary_clarity": 3,
+            "partner_independence": 12,
+            "family_pressure": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dia Berhasil Menyampaikannya",
+              "text": "Pasanganmu menelepon ibunya dan menahan garis batas. Dia kembali dengan wajah pucat tapi mantap. Kamu melihatnya dengan cara yang berbeda sekarang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 8,
+                "partner_independence": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Runtuh",
+              "text": "Pasanganmu kembali dengan daftar awal yang masih utuh plus kompromi baru yang tak pernah kamu setujui. Kamu merasakan pijakanmu bergeser.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": -10,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Malam Sebelum Hari H",
+      "narrative": "Malam sebelum pernikahan, ibu mertuamu datang ke depan pintu membawa denah tempat duduk revisi dan satu tuntutan: tukar kursi sahabat terbaikmu dengan sepupunya. Pasanganmu berdiri di sampingmu, diam tapi hadir. Apartemen penuh dengan kardus.",
+      "prompt": "Apa yang kamu lakukan menghadapi ujian batasan terakhir ini?",
+      "scene": {
+        "caption": "Kardus-kardus menjulang di lorong sementara denah tempat duduk bergetar di tangannya."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Batasan terakhir sering kali menjadi cermin siapa kalian berdua saat berdiri bersama.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tolak pertukaran kursi itu dan tutup pintu",
+          "tradeoff": "Kamu mengakhiri negosiasi, tapi keretakan mungkin bersifat permanen.",
+          "deltas": {
+            "couple_alignment": 10,
+            "boundary_clarity": 12,
+            "family_pressure": 12
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pintu Tertutup",
+              "text": "Kamu berkata tidak dan menutup pintu. Pasanganmu menghela napas dan menggenggam tanganmu. Denah tempat duduk itu tertinggal di lantai. Hari esok adalah milik kalian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 12,
+                "boundary_clarity": 12,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keheningan Panjang",
+              "text": "Dia pergi tanpa sepatah kata pun. Pernikahan tetap berjalan, tapi satu kursi tetap kosong. Kalian berpelukan dan memutuskan bahwa keputusan ini sepadan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": 5,
+                "boundary_clarity": 10,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan pasanganmu yang memutuskan",
+          "tradeoff": "Kamu menyerahkan ujian terakhir kepadanya, berharap dia lulus.",
+          "deltas": {
+            "couple_alignment": -3,
+            "boundary_clarity": 5,
+            "partner_independence": 10
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Dia Memilih Kita",
+              "text": "Pasanganmu menatap mata ibunya dan berkata tidak. Dia menoleh ke arahmu, gemetar. Kini kamu tahu dia akan terus memilihmu lagi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 10,
+                "partner_independence": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Dia Goyah",
+              "text": "Pasanganmu ragu sejenak, lalu berkata, Mungkin kali ini saja. Kamu merasa lantai seolah miring. Batasan itu tak pernah sepenuhnya menjadi miliknya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -10,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mengalah demi menjaga kedamaian untuk terakhir kalinya",
+          "tradeoff": "Kamu menghindari keributan, tapi batasan itu mati tepat di depan altar.",
+          "deltas": {
+            "couple_alignment": -12,
+            "boundary_clarity": -12,
+            "family_pressure": -10
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pernikahan yang Hampa",
+              "text": "Kamu menukar kursi itu. Pernikahan berjalan sempurna namun terasa hampa. Pasanganmu tersenyum demi kamera. Kamu bertanya-tanya siapa sebenarnya yang kamu nikahi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -12,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Lorong Altar yang Kosong",
+              "text": "Pasanganmu meninggalkan ruangan dan tidak kembali. Keesokan paginya, kamu berjalan menyusuri altar sendirian. Batasan itu telah merenggut segalanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -10,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Kunci Cadangan",
+      "narrative": "Ibu mertuamu masuk sendiri memakai kunci cadangan saat kamu sedang bekerja, menata ulang dapur dan meninggalkan catatan soal menu pernikahan. Pasanganmu mengangkat bahu: \"Maksud Mama kan baik.\" Kamu merasa dinding apartemen seakan menyempit.",
+      "prompt": "Bagaimana kamu menyikapi kunci cadangan dan kunjungan tanpa kabar ini?",
+      "scene": {
+        "caption": "Meja dapur ditata ulang, selembar catatan bertulisan rapi tertempel di bawah magnet kulkas."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kamu ingin menjaga kedamaian tapi juga merasakan privasimu perlahan lenyap.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Minta pasanganmu bicara dengan ibunya soal menelepon lebih dulu.",
+          "tradeoff": "Kamu berisiko dianggap tidak berterima kasih atas bantuannya soal apartemen.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 6,
+            "family_pressure": -4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pasangan Maju Berbicara",
+              "text": "Pasanganmu mengangguk dan menelepon ibunya malam itu. Kunjungan mulai terencana, dan kamu merasakan secercah kerja sama tim.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 8,
+                "family_pressure": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pasangan Ragu-Ragu",
+              "text": "Pasanganmu mengulur waktu, berkata \"Mama memang begitu orangnya.\" Kunci itu tetap di sana, dan rasa kesal tumbuh diam-diam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": -4,
+                "family_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Ganti kunci pintu tanpa memberi tahu siapa pun.",
+          "tradeoff": "Kamu menghindari konfrontasi tapi berisiko memicu ledakan saat dia mengetahuinya.",
+          "deltas": {
+            "boundary_clarity": 12,
+            "family_pressure": 10,
+            "couple_alignment": -8
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "contract",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kemenangan Sunyi",
+              "text": "Kunjungan mendadak berhenti, tapi pasanganmu terluka karena kamu tidak melibatkannya. Keheningan saat makan malam terasa berat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "boundary_clarity": 10,
+                "couple_alignment": -10,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ledakan Emosi",
+              "text": "Ibu mertuamu mendapati kunci baru dan menelepon sambil menangis. Pasanganmu menuduhmu bertindak di belakangnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "family_pressure": 12,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Biarkan saja dan fokus pada rencana pernikahan.",
+          "tradeoff": "Kamu menjaga kedamaian sekarang tapi merasa rumahmu bukan sepenuhnya milikmu.",
+          "deltas": {
+            "family_pressure": 5,
+            "couple_alignment": 3,
+            "boundary_clarity": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Ketenangan Sementara",
+              "text": "Malam itu berlalu tanpa perdebatan. Kamu meyakinkan diri ini hanya sementara, tapi kunci itu masih tergantung di dekat pintu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "family_pressure": 3,
+                "couple_alignment": 5,
+                "boundary_clarity": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kekesalan Menumpuk",
+              "text": "Kamu menelan rasa frustrasimu, tapi itu merembes keluar lewat hal-hal kecil. Pasanganmu menyadarinya tapi tidak berkata apa-apa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -8,
+                "family_pressure": 8,
+                "boundary_clarity": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 35
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Daftar Tamu",
+      "narrative": "Daftar tamu pernikahan membengkak hingga mencakup empat puluh orang yang belum pernah kamu temui. Orang tua pasanganmu bersikeras mengundang kerabat jauh. Pasanganmu menoleh padamu menunggu keputusan.",
+      "prompt": "Bagaimana kamu menangani pembengkakan daftar tamu ini?",
+      "scene": {
+        "caption": "Meja panjang penuh kartu nama dan denah tempat duduk yang terus berubah-ubah."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu ingin menghormati keluarga tetapi juga melindungi gambaran pernikahan yang kalian impikan.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetapkan batas tamu yang tegas dan tunjukkan sikap kompak.",
+          "tradeoff": "Kamu berisiko menyinggung mertuamu dan memicu keretakan keluarga.",
+          "deltas": {
+            "boundary_clarity": 12,
+            "couple_alignment": 8,
+            "family_pressure": -6
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kompak dan Dihormati",
+              "text": "Pasanganmu mendukungmu, dan orang tua akhirnya setuju meski enggan. Kamu merasakan rasa kebersamaan tim yang baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 8,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Orang Tua Menolak Keras",
+              "text": "Orang tua menuduhmu tidak sopan. Pasanganmu goyah, dan perdebatan itu berlarut-larut selama berminggu-minggu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "family_pressure": 10,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Berkompromi: izinkan beberapa tamu tambahan tapi pangkas daftarnya separuh.",
+          "tradeoff": "Kamu menjaga kedamaian tapi merasa pernikahanmu mulai lepas dari kendali.",
+          "deltas": {
+            "family_pressure": -3,
+            "couple_alignment": 5,
+            "boundary_clarity": 3
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Semua Mengalah Sedikit",
+              "text": "Orang tua menerima kompromi itu, dan pasanganmu berterima kasih karena kamu menemukan jalan tengah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "family_pressure": -5,
+                "couple_alignment": 8,
+                "boundary_clarity": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kompromi Terasa Seperti Kekalahan",
+              "text": "Kamu mendapat separuh dari yang kamu mau, tapi orang tua terus mendesak meminta lebih. Pasanganmu tetap diam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": 5,
+                "couple_alignment": -5,
+                "boundary_clarity": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Biarkan pasanganmu menghadapi orang tuanya sendiri.",
+          "tradeoff": "Kamu menghindari konflik tapi berisiko pasanganmu mengalah pada semua tuntutan.",
+          "deltas": {
+            "couple_alignment": -5,
+            "boundary_clarity": -4,
+            "family_pressure": 8
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pasangan Berhasil Mengatur",
+              "text": "Pasanganmu berhasil menegosiasikan daftar yang lebih ramping, tapi kamu merasa tersisih dari keputusan itu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -3,
+                "boundary_clarity": 2,
+                "family_pressure": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pasangan Menyerah",
+              "text": "Pasanganmu menyetujui seluruh empat puluh tamu tambahan itu. Kamu merasa dikhianati dan tak dianggap ada.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "family_pressure": 10,
+                "boundary_clarity": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_independence": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Makan Malam yang Sunyi",
+      "narrative": "Ketegangan dari insiden kunci cadangan masih terasa. Saat makan malam bersama mertuamu, pasanganmu menghindari tatapanmu. Ibu mertuamu bertanya kapan kalian berencana punya anak, dan seluruh meja mendadak hening.",
+      "prompt": "Bagaimana kamu menanggapi pertanyaan yang terlalu jauh mencampuri privasi itu?",
+      "scene": {
+        "caption": "Meja makan formal, piring berisi makanan yang baru tersentuh separuh, dan sebuah pertanyaan menggantung di udara."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kamu merasa terpojok dan ingin membela privasimu tanpa memicu keributan.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Alihkan dengan humor dan ganti topik pembicaraan.",
+          "tradeoff": "Kamu menjaga suasana damai tapi pertanyaan itu tetap terasa menyengat.",
+          "deltas": {
+            "family_pressure": -2,
+            "couple_alignment": 3,
+            "boundary_clarity": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tawa Mencairkan Suasana",
+              "text": "Seisi meja tertawa, dan topik berganti. Pasanganmu meremas tanganmu di bawah meja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "family_pressure": -4,
+                "boundary_clarity": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keheningan Canggung",
+              "text": "Candaanmu gagal mencairkan suasana. Ketegangan bertahan, dan pasanganmu membuang muka.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -3,
+                "family_pressure": 2,
+                "boundary_clarity": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Nyatakan dengan tegas bahwa itu urusan pribadi.",
+          "tradeoff": "Kamu memasang batasan tapi berisiko menyinggung mertuamu.",
+          "deltas": {
+            "boundary_clarity": 10,
+            "family_pressure": 8,
+            "couple_alignment": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "b3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Rasa Hormat Diraih",
+              "text": "Ibu mertuamu mundur teratur, dan pasanganmu belakangan berterima kasih karena kamu berani bersuara.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "boundary_clarity": 12,
+                "family_pressure": -5,
+                "couple_alignment": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Mertua Tersinggung",
+              "text": "Mertuamu merasa terluka, dan pasanganmu terjepit di tengah-tengah. Makan malam berakhir lebih cepat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": 12,
+                "couple_alignment": -8,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pandang pasanganmu agar dia yang menjawab.",
+          "tradeoff": "Kamu melempar tekanan kepadanya tapi menghindari konflik langsung.",
+          "deltas": {
+            "couple_alignment": -8,
+            "family_pressure": 5,
+            "boundary_clarity": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_split",
+          "prop": "heart_cracked",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pasangan Menanganinya",
+              "text": "Pasanganmu mengelak dengan mulus, tapi belakangan mengaku merasa ditinggalkan sendirian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -5,
+                "family_pressure": -2,
+                "boundary_clarity": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pasangan Membeku",
+              "text": "Pasanganmu tergagap, dan keheningan makin memanjang. Kalian berdua pulang dengan rasa malu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "family_pressure": 8,
+                "boundary_clarity": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_independence": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Tawaran Bantuan Rumah",
+      "narrative": "Mertuamu menawarkan bantuan uang muka untuk apartemen yang lebih luas, tapi dengan syarat: mereka ingin ikut menentukan lingkungan tempat tinggal dan meminta satu kamar tamu untuk kunjungan panjang. Pasanganmu tampak tergoda.",
+      "prompt": "Apakah kamu menerima tawaran bersyarat itu atau menolaknya?",
+      "scene": {
+        "caption": "Brosur properti di atas meja, dengan denah lantai yang dilingkari tinta merah."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu perlu menimbang bantuan finansial terhadap kemandirian kalian berdua.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima tawaran tetapi negosiasikan batasan yang jelas.",
+          "tradeoff": "Kamu mendapat bantuan dana tapi harus menegakkan batas dengan sangat tegas.",
+          "deltas": {
+            "housing_leverage": 10,
+            "boundary_clarity": 8,
+            "family_pressure": 5,
+            "couple_alignment": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Batasan Dihormati",
+              "text": "Mertuamu menyetujui syaratmu, dan kamu merasakan adanya kendali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "housing_leverage": 12,
+                "boundary_clarity": 10,
+                "family_pressure": -3,
+                "couple_alignment": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tali yang Mengikat",
+              "text": "Awalnya mereka setuju, tapi tak lama kemudian menuntut kunjungan lebih sering. Kamu merasakan tekanan makin memuncak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "housing_leverage": 8,
+                "boundary_clarity": -5,
+                "family_pressure": 10,
+                "couple_alignment": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tolak tawaran dan pertahankan kemandirianmu.",
+          "tradeoff": "Kamu melepaskan bantuan dana tapi mempertahankan kendali penuh.",
+          "deltas": {
+            "housing_leverage": -8,
+            "boundary_clarity": 12,
+            "family_pressure": -5,
+            "couple_alignment": -3
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Bangga tapi Terjepit",
+              "text": "Kamu merasa bangga dengan keputusanmu, tapi pasanganmu mengkhawatirkan soal uang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "housing_leverage": -10,
+                "boundary_clarity": 10,
+                "family_pressure": -3,
+                "couple_alignment": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Mertua Tersinggung",
+              "text": "Mertuamu menganggapnya sebagai penolakan dan menarik seluruh dukungan mereka.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "housing_leverage": -12,
+                "boundary_clarity": 8,
+                "family_pressure": 8,
+                "couple_alignment": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "family_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pasanganmu yang memutuskan.",
+          "tradeoff": "Kamu menghindari tanggung jawab tapi berisiko memupuk rasa kesal.",
+          "deltas": {
+            "couple_alignment": -8,
+            "boundary_clarity": -5,
+            "housing_leverage": 5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "duo_split",
+          "prop": "heart_cracked",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pasangan Memutuskan",
+              "text": "Pasanganmu menerima tawaran itu, tapi kamu merasa dipinggirkan dalam pengambilan keputusan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -8,
+                "boundary_clarity": -5,
+                "housing_leverage": 8,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pasangan Membenci Bebannya",
+              "text": "Pasanganmu merasa ditinggalkan dan mengambil pilihan yang tidak kamu setujui.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -8,
+                "housing_leverage": 5,
+                "family_pressure": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Saat Perhitungan",
+      "narrative": "Setahun penuh kompromi mulai memakan korban. Pasanganmu mengaku merasa tercabik antara dirimu dan orang tuanya. Pernikahan tinggal tiga bulan lagi, dan kalian berdua bertanya-tanya apakah kalian sedang membangun hidup bersama atau sekadar menjaga damai semu.",
+      "prompt": "Apa yang kamu lakukan sekarang?",
+      "scene": {
+        "caption": "Ruang tamu berantakan oleh kado pernikahan dan kardus yang belum dibuka. Kalian duduk di ujung sofa yang berseberangan."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kamu harus memutuskan apakah akan terus berkompromi atau memperjuangkan hubungan kalian.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Desak konseling pasangan dan barisan yang kompak.",
+          "tradeoff": "Kamu berisiko pasanganmu menolak, tapi kamu perlu membangun ulang kepercayaan.",
+          "deltas": {
+            "couple_alignment": 10,
+            "boundary_clarity": 8,
+            "family_pressure": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Membangun Ulang Bersama",
+              "text": "Pasanganmu setuju, dan konseling membantu kalian menetapkan batasan sebagai satu tim. Kamu merasa penuh harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 12,
+                "boundary_clarity": 10,
+                "family_pressure": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pasangan Menolak",
+              "text": "Pasanganmu menolak konseling, menyebutnya buang-buang uang. Kamu merasakan jarak semakin melebar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tunda pernikahan sampai kalian berdua merasa siap.",
+          "tradeoff": "Kamu berisiko memicu amarah keluarga tapi memperoleh kejelasan.",
+          "deltas": {
+            "boundary_clarity": 12,
+            "family_pressure": 10,
+            "couple_alignment": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Lega dan Punya Ruang",
+              "text": "Kalian berdua merasakan beban berat terangkat. Tekanan mereda, dan kalian mulai berbicara dengan jujur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "boundary_clarity": 12,
+                "family_pressure": -5,
+                "couple_alignment": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Amarah Keluarga",
+              "text": "Mertuamu murka, dan pasanganmu merasa dipermalukan. Keretakan semakin dalam.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": 12,
+                "couple_alignment": -8,
+                "boundary_clarity": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Menyerah sepenuhnya demi menjaga kedamaian.",
+          "tradeoff": "Kamu menghindari konflik tapi mengorbankan kebutuhanmu sendiri.",
+          "deltas": {
+            "family_pressure": -5,
+            "boundary_clarity": -10,
+            "couple_alignment": -5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Damai di Permukaan",
+              "text": "Pernikahan berjalan sesuai rencana, tapi kamu merasa seperti tamu di hidupmu sendiri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "family_pressure": -8,
+                "boundary_clarity": -12,
+                "couple_alignment": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kekesalan Meluap",
+              "text": "Kamu meledak saat makan malam gladi resik, dan semua kebenaran terungkap. Pernikahan pun dibatalkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": 10,
+                "couple_alignment": -12,
+                "boundary_clarity": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Masa Jeda",
+      "narrative": "Kamu meminta jeda satu musim, bukan putus. Mata pasanganmu berkaca-kaca, lalu mengeras penuh tekad. Uang muka gedung tidak bisa dikembalikan. Kedua ibu menelepon setiap hari dengan suara tajam penuh kekhawatiran. Kamu menantikan tanda kemandirian yang pertama.",
+      "prompt": "Bagaimana kamu membingkai masa jeda ini?",
+      "scene": {
+        "caption": "Kamu duduk berhadapan dengan pasanganmu di meja dapur, dengan kuitansi uang muka di antara kalian."
+      },
+      "zone": "home_desk",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Jeda hanya berhasil jika kalian berdua memahaminya sebagai jalan menuju kejelasan, bukan langkah menuju pintu keluar.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetapkan tenggat jelas: tiga bulan, lalu kita tinjau ulang bersama.",
+          "tradeoff": "Struktur mengurangi kecemasan tapi menambah tekanan untuk membuktikan diri.",
+          "deltas": {
+            "couple_alignment": 5,
+            "boundary_clarity": 8,
+            "family_pressure": -3
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tekad bersama",
+              "text": "Pasanganmu mengangguk, lega memiliki target yang konkret. Dia berjanji memulai dari hal kecil: satu kali berkata 'tidak' pada ibunya soal daftar tamu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 12,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tekanan melonjak",
+              "text": "Tenggat itu terasa seperti ultimatum. Rahang pasanganmu mengeras. Dia mengiyakan, tapi belakangan kamu mendengarnya menelepon dengan suara menenangkan, berjanji tak ada yang akan berubah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": -8,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Biarkan terbuka tanpa tenggat: 'Saat kamu siap, kita akan tahu.'",
+          "tradeoff": "Kebebasan untuk bertumbuh, tapi tanpa garis finis yang jelas.",
+          "deltas": {
+            "couple_alignment": -3,
+            "boundary_clarity": -5,
+            "family_pressure": 5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Lega lalu hanyut",
+              "text": "Pasanganmu menghela napas lega karena tak ada tenggat. Namun berminggu-minggu berlalu tanpa tindakan. Kedua keluarga mengisi keheningan dengan rencana mereka, dan jeda ini terasa mulai permanen.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -8,
+                "boundary_clarity": -10,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_independence": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Komitmen tenang",
+              "text": "Tanpa tekanan tenggat, pasanganmu mengejutkanmu. Dia mulai memasang batasan kecil: menolak kunjungan akhir pekan, memilih katering berbeda. Kamu melihat perubahannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 10,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pasanganmu pindah keluar selama sebulan untuk melatih kemandirian.",
+          "tradeoff": "Ruang untuk bertumbuh, tapi jarak bisa terasa seperti penolakan.",
+          "deltas": {
+            "couple_alignment": -10,
+            "boundary_clarity": 5,
+            "family_pressure": -5,
+            "housing_leverage": -10
+          },
+          "zone": "night_apartment",
+          "action": "wait_luggage",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Langkah berani",
+              "text": "Pasanganmu mengemasi tas dengan mata basah tapi mantap. Minggu pertama terasa berat, namun dia mulai mengambil keputusan tanpa masukan ibunya. Kamu melihat kembali percikan sosok yang dulu kamu cintai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 5,
+                "boundary_clarity": 12,
+                "family_pressure": -10,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Keretakan makin dalam",
+              "text": "Pasanganmu menangkap kalimat 'pindah keluar' sebagai 'aku sudah selesai.' Dia pergi, tapi teleponnya makin singkat, dan kamu mendengar dia menginap di rumah orang tuanya yang justru mengobarkan api.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -10,
+                "family_pressure": 12,
+                "partner_independence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 35
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum",
+      "narrative": "Pasanganmu memulai dari hal kecil: penolakan sopan atas kunjungan akhir pekan, pilihan tegas soal katering. Kedua keluarga menekan balik, tapi pasanganmu bertahan. Kamu merasakan harapan yang hati-hati. Rencana pernikahan masih terhenti, namun sesuatu yang lain sedang bertumbuh.",
+      "prompt": "Bagaimana kamu merawat momentum ini?",
+      "scene": {
+        "caption": "Kamu dan pasanganmu duduk di sofa, ponsel tertelungkup, benar-benar berbicara dari hati ke hati."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kemandirian itu ibarat otot. Kemenangan kecil membangun kekuatan untuk sikap tegas yang lebih besar.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Rayakan setiap batasan, sekecil apa pun itu.",
+          "tradeoff": "Penguatan positif membangun kepercayaan diri, tapi bisa terkesan menggurui.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 5,
+            "partner_independence": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kepercayaan diri merekah",
+              "text": "Pasanganmu berseri-seri menerima pengakuanmu. Dia mulai memasang batasan tanpa diminta, bahkan berkata pada ibunya 'kami akan memutuskan itu bersama.'",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 10,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Berbalik arah",
+              "text": "Pasanganmu merasa digurui. 'Aku bukan anak kecil,' ketusnya. Dia menarik diri, dan telepon keluarga berikutnya tak dijawab.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": -5,
+                "partner_independence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta pasanganmu memimpin makan malam keluarga berikutnya.",
+          "tradeoff": "Menguji kemandirian tapi berisiko gagal di depan umum.",
+          "deltas": {
+            "couple_alignment": 3,
+            "boundary_clarity": 8,
+            "family_pressure": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Momen gemilang",
+              "text": "Saat makan malam, pasanganmu dengan tenang mengalihkan tuntutan pernikahan ayahnya: 'Kami akan memutuskannya sebagai pasangan.' Kamu melihat keluarganya terkejut, lalu mengalah. Pasanganmu tersenyum lebar ke arahmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 12,
+                "boundary_clarity": 12,
+                "family_pressure": -10,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Pola lama",
+              "text": "Di bawah tekanan, pasanganmu luluh dan berjanji akan mempertimbangkan daftar tamu ibunya. Kamu menyaksikan kemandirian itu runtuh sementara keluarganya tersenyum tipis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -8,
+                "boundary_clarity": -12,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_independence": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Sarankan konseling pasangan untuk memperkuat kerja sama tim.",
+          "tradeoff": "Membangun keterampilan tapi menambah biaya dan menuntut keterbukaan.",
+          "deltas": {
+            "couple_alignment": 5,
+            "boundary_clarity": 5,
+            "family_pressure": -2
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Sebuah terobosan",
+              "text": "Dalam sesi konseling, kalian berdua sadar selama ini hanya bermain bertahan. Kalian menyusun strategi barisan kompak, dan pasanganmu berlatih berkata 'kami' alih-alih 'aku'.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 12,
+                "boundary_clarity": 10,
+                "partner_independence": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penolakan",
+              "text": "Pasanganmu menolak, menyebutnya buang-buang uang. Kalian bertengkar, dan jarak semakin lebar. Masa jeda ini terasa makin mirip perpisahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Gesekan",
+      "narrative": "Masa jeda ini menumbuhkan rasa kesal. Pasanganmu merasa dihakimi; keluarganya mencium celah. Telepon menjadi makin dingin, dan kamu sempat mendengar pasanganmu membelamu dengan nada lemah. Kemandirian yang kamu harapkan tak kunjung terlihat.",
+      "prompt": "Bagaimana kamu menyikapi kemunduran ini?",
+      "scene": {
+        "caption": "Kamu duduk sendirian di dalam mobil, hujan membasahi kaca jendela, setelah makan malam lain kembali dibatalkan."
+      },
+      "zone": "transit_bridge",
+      "action": "look_horizon",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Kemunduran tak terhindarkan, namun caramu merespons menentukan apakah ia menjadi pertumbuhan atau perpecahan.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Lakukan percakapan langsung yang jujur soal apa yang tidak berjalan.",
+          "tradeoff": "Kejujuran mungkin menyakitkan, tapi rahasia melukai lebih dalam.",
+          "deltas": {
+            "couple_alignment": 5,
+            "boundary_clarity": 5,
+            "family_pressure": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Menjernihkan udara",
+              "text": "Kalian berdua mengaku telah menghindari bagian tersulit. Air mata jatuh, begitu pula kebenaran. Pasanganmu mengaku takut kehilangan keluarganya. Kamu mendengarkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 8,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Sikap defensif",
+              "text": "Pasanganmu merasa disalahkan dan menyerang balik. Percakapan berputar tak menentu. Kalian berakhir tidur di kamar terpisah, dengan keheningan yang lebih bising daripada pertengkaran mana pun.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -5,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 35
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Mundur selangkah dan beri ruang, berharap waktu menyembuhkan.",
+          "tradeoff": "Ruang bisa menenangkan, tapi juga bisa memperlebar jurang.",
+          "deltas": {
+            "couple_alignment": -5,
+            "boundary_clarity": -5,
+            "family_pressure": 5
+          },
+          "zone": "night_apartment",
+          "action": "look_horizon",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Refleksi tenang",
+              "text": "Selama berjarak, pasanganmu menyadari betapa dia telah membiarkan keluarganya mendikte. Dia meneleponmu, suaranya bergetar tapi mantap: 'Aku siap mencoba lagi.'",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 10,
+                "family_pressure": -5,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Menjauh perlahan",
+              "text": "Hari berganti minggu dengan sedikit sekali kontak. Saat akhirnya bicara, suasananya canggung. Masa jeda berubah menjadi pemudaran perlahan, dan kamu bertanya-tanya apakah semuanya sudah berakhir.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -10,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Hadapi keluarga secara langsung dan tuntut mereka berhenti ikut campur.",
+          "tradeoff": "Menunjukkan kekuatan tapi bisa menyatukan mereka untuk melawanmu.",
+          "deltas": {
+            "couple_alignment": -10,
+            "boundary_clarity": 10,
+            "family_pressure": -12
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c3b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Rasa hormat diraih",
+              "text": "Kamu berbicara tenang namun tegas. Keluarganya tertegun, lalu menaruh hormat secara mengejutkan. Pasanganmu menyaksikan dengan mata terbelalak, dan belakangan berterima kasih karena kamu membelanya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 5,
+                "boundary_clarity": 12,
+                "family_pressure": -12,
+                "partner_independence": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Serangan balik",
+              "text": "Keluarga merasa diserang dan makin keras melawan. Pasanganmu terjepit di tengah, murka karena kamu bertindak melangkahinya. Keretakan melebar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": -5,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Titik Balik",
+      "narrative": "Berbulan-bulan upaya membuahkan pergeseran yang rapuh tapi nyata. Pasanganmu kini memasang batasan tanpa gentar, dan kedua keluarga mulai beradaptasi meski enggan. Rencana pernikahan kembali hidup, tapi masa jeda ini mengajarkan sesuatu yang mendasar bagi kalian berdua.",
+      "prompt": "Bagaimana kamu melangkah maju?",
+      "scene": {
+        "caption": "Kamu dan pasanganmu berdiri di atas bukit memandang kota, dengan masa depan terbentang di hadapan."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Kemandirian bukanlah tujuan akhir, melainkan latihan terus-menerus. Pertanyaannya adalah apakah kalian mampu mempertahankannya bersama.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Lanjutkan rencana pernikahan, namun dengan batasan jelas yang sudah terpasang.",
+          "tradeoff": "Melangkah maju tapi berisiko pola lama kembali muncul.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 10,
+            "family_pressure": -5,
+            "housing_leverage": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Barisan kompak",
+              "text": "Kalian merancang pernikahan sederhana sesuai syarat kalian. Keluarga menggerutu tapi menurut. Pasanganmu berdiri teguh, dan kamu merasakan keyakinan baru pada masa depan kalian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 12,
+                "family_pressure": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tergelincir kembali",
+              "text": "Di bawah tekanan persiapan acara, pasanganmu kembali ke kebiasaan lama, mencari restu ibunya. Kamu merasakan kemandirian yang susah payah dibangun mulai terkikis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -8,
+                "boundary_clarity": -10,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "partner_independence": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Perpanjang masa jeda enam bulan lagi untuk memperkokoh kemandirian.",
+          "tradeoff": "Lebih banyak waktu bertumbuh, tapi kedua keluarga bisa kehilangan kesabaran.",
+          "deltas": {
+            "couple_alignment": 5,
+            "boundary_clarity": 5,
+            "family_pressure": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "heart_whole",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Fondasi lebih kuat",
+              "text": "Waktu tambahan itu terbayar lunas. Pasanganmu menjadi kokoh bagai batu karang, bahkan mampu menangani krisis keluarga sendirian. Kalian berdua merasa siap melangkah selamanya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 12,
+                "boundary_clarity": 12,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "partner_independence": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelelahan keluarga",
+              "text": "Keluarga lelah menunggu dan mulai melontarkan ultimatum. Pasanganmu merasakan panasnya tekanan dan keraguan mulai menyusup. Masa jeda ini terasa tak berujung.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": -5,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "family_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Menikah diam-diam dan beri tahu keluarga setelahnya.",
+          "tradeoff": "Memutus campur tangan tapi bisa meninggalkan luka mendalam.",
+          "deltas": {
+            "couple_alignment": 5,
+            "boundary_clarity": 12,
+            "family_pressure": -12
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Deklarasi berani",
+              "text": "Kalian menikah dalam upacara tenang, hanya berdua saja. Keluarga terkejut namun akhirnya menghormati sikap kalian. Pasanganmu tersenyum, benar-benar bebas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 12,
+                "boundary_clarity": 12,
+                "family_pressure": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Luka dalam",
+              "text": "Kedua keluarga merasa dikhianati. Pasanganmu, meski setuju, terus bergulat dengan rasa bersalah. Pernikahan diam-diam itu malah menjadi sumber konflik alih-alih kebebasan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": 5,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Saat Perhitungan",
+      "narrative": "Setahun telah berlalu sejak masa jeda dimulai. Kamu telah menyaksikan pertumbuhan, kemunduran, dan segala hal di antaranya. Kini kalian duduk bersama, kuitansi uang muka pernikahan masih di atas meja, dan harus memutuskan: apakah kemandirian ini cukup nyata untuk menjadi fondasi hidup?",
+      "prompt": "Apa keputusanmu?",
+      "scene": {
+        "caption": "Kamu dan pasanganmu saling berhadapan, dengan beban satu tahun penuh berada di antara kalian."
+      },
+      "zone": "home_desk",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Masa jeda tak pernah soal kesempurnaan, melainkan soal membuktikan batasan bisa bertahan. Kini kamu harus memilih.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Lanjutkan pernikahan, lebih kuat daripada sebelumnya.",
+          "tradeoff": "Komitmen dengan mata terbuka lebar, tapi risiko tetap ada.",
+          "deltas": {
+            "couple_alignment": 10,
+            "boundary_clarity": 10,
+            "family_pressure": -5,
+            "housing_leverage": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Babak baru",
+              "text": "Kalian merencanakan pernikahan yang mencerminkan nilai bersama dengan batasan tetap utuh. Pasanganmu berdiri di sisimu, mandiri dan berbakti. Keluarga, meski waspada, menghormati ikatan kalian.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 12,
+                "boundary_clarity": 12,
+                "family_pressure": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 65,
+                      "boundary_clarity": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Damai yang rapuh",
+              "text": "Pernikahan terlaksana, tapi ketegangan lama masih membara. Pasanganmu sesekali goyah, dan kamu bertanya-tanya apakah jedanya cukup panjang. Tetap saja, kamu memilih harapan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": 5,
+                "boundary_clarity": 5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Akhiri pertunangan karena menyadari arah tumbuh tak lagi sejalan.",
+          "tradeoff": "Akhir yang jujur, tapi menyisakan patah hati dan uang muka yang hangus.",
+          "deltas": {
+            "couple_alignment": -12,
+            "boundary_clarity": 5,
+            "family_pressure": 10
+          },
+          "zone": "night_apartment",
+          "action": "wait_luggage",
+          "mood": "night",
+          "actorMode": "duo_split",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kejelasan menyakitkan",
+              "text": "Kalian berdua mengakui kemandirian itu tak pernah berakar sepenuhnya. Ini perpisahan yang sedih namun jujur. Kalian berpisah dengan saling menghormati, tahu bahwa kalian sudah mencoba. Uang muka hilang, tapi kamu bebas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -12,
+                "boundary_clarity": 10,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "couple_alignment": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelegaan tak terduga",
+              "text": "Mengakhirinya terasa seperti mengangkat beban berat. Kamu sadar selama ini kamu hanya berpegang pada potensi, bukan kenyataan. Pasanganmu sepakat, dan kalian berpisah sebagai teman, siap menapaki jalan yang lebih sehat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": 12,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "boundary_clarity": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tunda tanpa batas waktu, hidup bersama tanpa menikah dulu.",
+          "tradeoff": "Menjaga opsi tetap terbuka tapi bisa terasa menggantung tanpa kepastian.",
+          "deltas": {
+            "couple_alignment": 0,
+            "boundary_clarity": 0,
+            "family_pressure": 5,
+            "housing_leverage": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kemitraan yang puas",
+              "text": "Kalian memutuskan pernikahan bukan hal wajib. Hidup bersama dengan batasan jelas, kalian membangun hidup tanpa tuntutan pesta keluarga. Memang tidak konvensional, tapi bahagia.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 8,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Terjebak menggantung",
+              "text": "Penundaan tanpa batas menumbuhkan kekesalan. Keluarga pasanganmu terus menekannya, dan kamu merasa seperti pengisi tempat sementara. Hubungan mandek, tak bertumbuh namun tak berakhir.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -10,
+                "boundary_clarity": -5,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "family_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "keycard_lease"
+        }
+      ],
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    "a3b": {
+      "id": "a3b",
+      "chapter": "Bulan 8",
+      "title": "Merebut Kembali Kendali Gedung",
+      "narrative": "Empat bulan setelah makan malam soal gedung rahasia itu meledakkan ketenanganmu, kamu masih membereskan dampaknya. Bahkan setelah rencana diubah ulang, ibu mertuamu menolak berbicara langsung dan mengirimkan tuntutan daftar tamu lewat sepupu-sepupunya.",
+      "prompt": "Dengan ketegangan yang masih mentah dari pertengkaran gedung, bagaimana kamu mengunci sisa rencana pernikahan?",
+      "scene": {
+        "caption": "Map pernikahan yang setengah terbongkar di atas meja, dua keluarga menantikan satu keputusan."
+      },
+      "zone": "hearth",
+      "action": "talk_table",
+      "mood": "overcast",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Begitu batasan jebol di awal, membangun ulang otoritas menuntut tindak lanjut yang konsisten di tengah kebisuan keluarga.",
+        "evidence": [
+          "e1",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terbitkan batas maksimal tamu yang pasti bersama-sama dan kirim undangan secara langsung",
+          "tradeoff": "Orang tua mungkin memboikot sebentar, tapi kamu membuktikan pasangan inilah yang memimpin rumah tangga.",
+          "deltas": {
+            "couple_alignment": 10,
+            "boundary_clarity": 12,
+            "family_pressure": 4,
+            "housing_leverage": 2,
+            "partner_independence": 10
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Otoritas Kompak",
+              "text": "Kedua keluarga menggerutu, lalu mengonfirmasi kehadiran di dalam batas kuotamu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 12,
+                "family_pressure": 4,
+                "housing_leverage": 2,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Boikot Dingin",
+              "text": "Dua orang bibi menolak hadir, menguji keteguhan hatimu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": 2,
+                "family_pressure": 8,
+                "housing_leverage": 0,
+                "partner_independence": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Izinkan orang tua menambah meja asal mereka hanya menanggung biaya tamu mereka sendiri",
+          "tradeoff": "Meredakan keretakan sedikit, namun mengundang campur tangan baru soal kursi dan prosesi.",
+          "deltas": {
+            "couple_alignment": 4,
+            "boundary_clarity": 2,
+            "family_pressure": -4,
+            "housing_leverage": -4,
+            "partner_independence": 2
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Gencatan Rapuh",
+              "text": "Telepon kembali terhubung dengan jarak yang tetap sopan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 4,
+                "boundary_clarity": 2,
+                "family_pressure": -4,
+                "housing_leverage": -4,
+                "partner_independence": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tuntutan Bergeser",
+              "text": "Permintaan tambahan kembali mengalir dalam hitungan hari.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": 2,
+                "family_pressure": 8,
+                "housing_leverage": 0,
+                "partner_independence": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Hentikan pesta besar dan ganti menjadi makan malam keluarga kecil saja",
+          "tradeoff": "Memangkas kemewahan dan biaya, meski kedua keluarga merasa terkejut.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 10,
+            "family_pressure": 6,
+            "housing_leverage": 8,
+            "partner_independence": 8
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Meja Lebih Kecil",
+              "text": "Rasa lega menggantikan kepanikan mengurus gedung pesta.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 10,
+                "family_pressure": 6,
+                "housing_leverage": 8,
+                "partner_independence": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Reaksi Keras",
+              "text": "Kedua ibu menolak keras rencana mengecilkan hari pernikahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": 2,
+                "family_pressure": 8,
+                "housing_leverage": 0,
+                "partner_independence": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "wedding_rings"
+        }
+      ],
+      "tags": [
+        "marriage",
+        "inlaw_boundary"
+      ]
+    },
+    "b3b": {
+      "id": "b3b",
+      "chapter": "Bulan 8",
+      "title": "Ranting Zaitun Bersyarat",
+      "narrative": "Setelah makan malam tegang soal kunci cadangan dan pertanyaan keluarga, kedua pihak menjaga jarak kaku berbulan-bulan. Kini mertuamu menawarkan hadiah uang muka rumah dengan syarat eksplisit: harus menyediakan satu kamar tidur cadangan untuk kunjungan panjang mereka.",
+      "prompt": "Mereka menawarkan uang untuk memulihkan kedekatan sekaligus kendali. Bagaimana kamu menjawab?",
+      "scene": {
+        "caption": "Meja apartemen yang sunyi, tawaran transfer bank bernilai besar yang terikat dengan kunci cadangan."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Hadiah finansial setelah konflik jarang datang secara netral; ia menguji apakah kelegaan hari ini membeli kewajiban lebih berat esok hari.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tolak uang muka dengan bersih dan sewa tempat lebih kecil secara mandiri",
+          "tradeoff": "Keuangan memang lebih ketat, tapi tak ada yang memegang hak atas pintu depan rumahmu.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 12,
+            "family_pressure": 4,
+            "housing_leverage": -2,
+            "partner_independence": 12
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Atap yang Bersih",
+              "text": "Rumah sewaan terasa sederhana, namun udara di dalam apartemen sepenuhnya milik kalian berdua.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 12,
+                "family_pressure": 4,
+                "housing_leverage": -2,
+                "partner_independence": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Teguran Dingin",
+              "text": "Ibu mertuamu menyebutmu tidak tahu berterima kasih, menguji keteguhan pasanganmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 0,
+                "family_pressure": 8,
+                "housing_leverage": -6,
+                "partner_independence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Terima hanya sebagai pinjaman resmi tanpa ikatan dengan jadwal cicilan tertulis",
+          "tradeoff": "Menjaga harga diri tetap utuh meski berisiko canggung jika cicilan tersendat.",
+          "deltas": {
+            "couple_alignment": 5,
+            "boundary_clarity": 8,
+            "family_pressure": -2,
+            "housing_leverage": 8,
+            "partner_independence": 5
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Hitam di Atas Putih",
+              "text": "Menuangkan syarat secara tertulis mencegah budi baik diam-diam berubah menjadi utang budi tak berujung.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 5,
+                "boundary_clarity": 8,
+                "family_pressure": -2,
+                "housing_leverage": 8,
+                "partner_independence": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Harga Diri Tersinggung",
+              "text": "Mereka menganggap surat perjanjian sebagai ketidakpercayaan lalu menarik kembali tawarannya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 0,
+                "family_pressure": 8,
+                "housing_leverage": -6,
+                "partner_independence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pasanganmu menegosiasikan aturan kunjungan secara persis sebelum menjawab",
+          "tradeoff": "Menguji apakah pasanganmu akhirnya berani membela batasan sendirian.",
+          "deltas": {
+            "couple_alignment": 4,
+            "boundary_clarity": 4,
+            "family_pressure": 2,
+            "housing_leverage": 4,
+            "partner_independence": 6
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "b4b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pasangan Bertahan",
+              "text": "Pasanganmu menetapkan batas kunjungan maksimal dua minggu dengan tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 4,
+                "boundary_clarity": 4,
+                "family_pressure": 2,
+                "housing_leverage": 4,
+                "partner_independence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pasangan Luluh",
+              "text": "Pasanganmu mengiyakan pelan-pelan 'kapan pun mereka butuh', membuatmu geram.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 0,
+                "family_pressure": 8,
+                "housing_leverage": -6,
+                "partner_independence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "wedding_rings"
+        }
+      ],
+      "tags": [
+        "marriage",
+        "inlaw_boundary"
+      ]
+    },
+    "c3b": {
+      "id": "c3b",
+      "chapter": "Bulan 8",
+      "title": "Reset yang Keras",
+      "narrative": "Berbulan-bulan menjalani masa jeda, kekesalan pasca-konflik bulan keempat hanya sedikit mereda. Uang muka gedung pernikahan hangus dalam enam puluh hari. Pasanganmu mengaku ngeri harus memilih antara ketenanganmu dan air mata ibunya.",
+      "prompt": "Sebelum uang muka hangus, bisakah kalian membangun kemandirian nyata atau pola ini sudah terkunci?",
+      "scene": {
+        "caption": "Kuitansi gedung yang hampir kedaluwarsa di antara dua cangkir kopi, enam puluh hari tersisa di hitungan mundur."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Jeda hanya berhasil jika menghasilkan perilaku baru; kalau tidak, ia sekadar menunda segitiga konflik yang sama.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jalankan latihan batasan 60 hari: pasanganmu menangani setiap telepon keluarga sendirian",
+          "tradeoff": "Mengutamakan bukti nyata di atas janji, meski sekali terpeleset kini akan mengakhiri pertunangan.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 12,
+            "family_pressure": 2,
+            "housing_leverage": 0,
+            "partner_independence": 12
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tulang Punggung Nyata",
+              "text": "Pasanganmu berhenti melimpahkan rasa bersalah kepada dirimu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 12,
+                "family_pressure": 2,
+                "housing_leverage": 0,
+                "partner_independence": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o1_2",
+              "title": "Luluh Seperti Dulu",
+              "text": "Belum genap dua minggu dia memintamu untuk 'turuti saja Mama sekali ini.'",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 2,
+                "family_pressure": 6,
+                "housing_leverage": 0,
+                "partner_independence": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Jadwalkan konseling pranikah bersama dengan tenggat tegas",
+          "tradeoff": "Membawa bahasa netral ke meja diskusi dengan biaya nyata bagi tabungan dan ego.",
+          "deltas": {
+            "couple_alignment": 10,
+            "boundary_clarity": 8,
+            "family_pressure": -2,
+            "housing_leverage": -2,
+            "partner_independence": 8
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "c4b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Bahasa Bersama",
+              "text": "Kalian berdua akhirnya memetakan di mana batas bakti kepada orang tua berakhir.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 8,
+                "family_pressure": -2,
+                "housing_leverage": -2,
+                "partner_independence": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Menutup Diri Defensif",
+              "text": "Dia hadir dua kali lalu menyebut konselornya 'memihak.'",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 2,
+                "family_pressure": 6,
+                "housing_leverage": 0,
+                "partner_independence": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Relakan uang muka hangus dengan bersih dan batalkan pernikahan sekarang",
+          "tradeoff": "Menanggung kerugian finansial langsung demi menghindari pernikahan yang dibangun di atas dendam.",
+          "deltas": {
+            "couple_alignment": -4,
+            "boundary_clarity": 12,
+            "family_pressure": -8,
+            "housing_leverage": -4,
+            "partner_independence": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kelegaan Menyakitkan",
+              "text": "Kehilangan uang muka memang perih, namun kalian berdua akhirnya bisa bernapas lega setelah berbulan-bulan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -4,
+                "boundary_clarity": 12,
+                "family_pressure": -8,
+                "housing_leverage": -4,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dampak Pahit",
+              "text": "Kedua keluarga menyalahkanmu secara terbuka saat kamu mengemasi barang-barangmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 2,
+                "family_pressure": 6,
+                "housing_leverage": 0,
+                "partner_independence": -6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "wedding_rings"
+        }
+      ],
+      "tags": [
+        "marriage",
+        "inlaw_boundary"
+      ]
+    },
+    "a4b": {
+      "id": "a4b",
+      "chapter": "Bulan 12",
+      "title": "Denah Kursi yang Berbekas",
+      "narrative": "Setahun setelah merebut kembali kendali aula pernikahan dari pemesanan sepihak ibu mertuamu, hari upacara tinggal hitungan minggu. Kedua keluarga masih menyimpan memar dari pertengkaran daftar tamu, tapi kamu dan pasanganmu berdiri lebih rapat karena berhasil melewatinya bersama.",
+      "prompt": "Sebelum pintu ruang upacara dibuka, bagaimana kamu mengunci batasan pernikahan ini?",
+      "scene": {
+        "caption": "Denah tempat duduk final di atas meja makan, sepasang cincin di samping secangkir teh yang tenang."
+      },
+      "zone": "hearth",
+      "action": "talk_table",
+      "mood": "overcast",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Memenangkan satu pertarungan batasan hanya bertahan jika kalian menjaga kekompakan saat sikap dingin keluarga masih tersisa.",
+        "evidence": [
+          "e1",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan denah kursi final dan sambut kedua keluarga dengan hangat tanpa menunduk",
+          "tradeoff": "Berkomitmen bersih pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "couple_alignment": 10,
+            "boundary_clarity": 12,
+            "family_pressure": -2,
+            "housing_leverage": 4,
+            "partner_independence": 10
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tegas namun Anggun",
+              "text": "Kedua pihak orang tua melihat kesatuan yang tenang alih-alih medan perang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 12,
+                "family_pressure": -2,
+                "housing_leverage": 4,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Meja Dingin",
+              "text": "Dua kerabat duduk kaku di meja sudut, tapi hari itu tetap milik kalian.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": 2,
+                "family_pressure": 6,
+                "housing_leverage": 0,
+                "partner_independence": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Berikan satu ucapan penghormatan seremonial bagi orang tua sambil memegang aturan rumah sehari-hari",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "couple_alignment": 6,
+            "boundary_clarity": 8,
+            "family_pressure": -6,
+            "housing_leverage": 2,
+            "partner_independence": 6
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Jembatan Hangat",
+              "text": "Memberi penghormatan di depan umum meredakan perih keluarga tanpa menggadaikan rumahmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 6,
+                "boundary_clarity": 8,
+                "family_pressure": -6,
+                "housing_leverage": 2,
+                "partner_independence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Keraguan Sunyi",
+              "text": "Mereka tersenyum di depan foto, namun langsung menguji kunjungan hari Minggu di pekan berikutnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": 2,
+                "family_pressure": 6,
+                "housing_leverage": 0,
+                "partner_independence": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Perkecil menjadi upacara pagi sederhana dan selamatkan ketenangan",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "couple_alignment": 8,
+            "boundary_clarity": 10,
+            "family_pressure": 4,
+            "housing_leverage": 8,
+            "partner_independence": 8
+          },
+          "zone": "hearth",
+          "action": "talk_table",
+          "mood": "overcast",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Janji Sederhana",
+              "text": "Kamu menukar kemegahan dengan ketenangan, melangkah ke pernikahan bebas utang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 8,
+                "boundary_clarity": 10,
+                "family_pressure": 4,
+                "housing_leverage": 8,
+                "partner_independence": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Gerutu Keluarga",
+              "text": "Orang tua mengeluh pelan berbulan-bulan, tapi tak bisa mengendalikan hidupmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -5,
+                "boundary_clarity": 2,
+                "family_pressure": 6,
+                "housing_leverage": 0,
+                "partner_independence": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "wedding_rings"
+        }
+      ],
+      "tags": [
+        "marriage",
+        "inlaw_boundary"
+      ]
+    },
+    "b4b": {
+      "id": "b4b",
+      "chapter": "Bulan 12",
+      "title": "Setelah Tawaran Bersyarat",
+      "narrative": "Dua belas bulan sejak insiden kunci cadangan dan empat bulan setelah tawaran rumah bersyarat mereka, debu mulai mereda. Kamu melihat jelas apakah pasanganmu memilih kemandirian bersamamu atau tetap terbelit rasa bersalah pada keluarga.",
+      "prompt": "Melihat setahun ini secara utuh, bagaimana kamu melangkah maju?",
+      "scene": {
+        "caption": "Meja apartemen yang sunyi, kuncimu sendiri tergeletak di samping kalender pernikahan."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "heart_cracked",
+      "why": {
+        "text": "Setiap kompromi soal tempat tinggal atau privasi menetapkan pola bagi satu dekade pernikahan ke depan.",
+        "evidence": [
+          "e2",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berkomitmen pada atap sederhana milik sendiri dan aturan kunjungan tertulis bersama",
+          "tradeoff": "Berkomitmen bersih pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "couple_alignment": 10,
+            "boundary_clarity": 12,
+            "family_pressure": 2,
+            "housing_leverage": 4,
+            "partner_independence": 12
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Atap Milik Sendiri",
+              "text": "Kamar kecil terasa kaya saat tak ada yang masuk tanpa pemberitahuan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 12,
+                "family_pressure": 2,
+                "housing_leverage": 4,
+                "partner_independence": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Himpitan Anggaran",
+              "text": "Hidup tanpa uang keluarga terasa ketat tiap bulan, tapi kedamaian terjaga.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 0,
+                "family_pressure": 6,
+                "housing_leverage": -4,
+                "partner_independence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta pasanganmu menjalani enam bulan konseling lagi sebelum menentukan tanggal",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "couple_alignment": 6,
+            "boundary_clarity": 8,
+            "family_pressure": 0,
+            "housing_leverage": 0,
+            "partner_independence": 6
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Penundaan Jujur",
+              "text": "Memperlambat langkah menghindarkan kalian mengunci pola timpang ke dalam pernikahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 6,
+                "boundary_clarity": 8,
+                "family_pressure": 0,
+                "housing_leverage": 0,
+                "partner_independence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ketidaksabaran Keluarga",
+              "text": "Kedua keluarga mendesak kepastian tanggal, menguji keteguhan pasanganmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 0,
+                "family_pressure": 6,
+                "housing_leverage": -4,
+                "partner_independence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Akhiri pertunangan dengan bersih daripada menikah ke dalam rumah tangga tiga arah",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "couple_alignment": -8,
+            "boundary_clarity": 12,
+            "family_pressure": -8,
+            "housing_leverage": 0,
+            "partner_independence": 10
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "heart_cracked",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Integritas Menyakitkan",
+              "text": "Berjalan pergi memang melukai dalam, namun menyelamatkanmu dari sepuluh tahun dendam sunyi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -8,
+                "boundary_clarity": 12,
+                "family_pressure": -8,
+                "housing_leverage": 0,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Duka Panjang",
+              "text": "Berkemas memakan waktu berminggu-minggu, meski napas lega kembali lebih dulu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 0,
+                "family_pressure": 6,
+                "housing_leverage": -4,
+                "partner_independence": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "wedding_rings"
+        }
+      ],
+      "tags": [
+        "marriage",
+        "inlaw_boundary"
+      ]
+    },
+    "c4b": {
+      "id": "c4b",
+      "chapter": "Bulan 12",
+      "title": "Vonis yang Diraih dengan Susah Payah",
+      "narrative": "Setahun penuh sejak meminta jeda untuk menguji kemandirian nyata. Setelah kekesalan bulan keempat dan latihan batasan bulan kedelapan, tak ada lagi ilusi tersisa di antara kalian. Keputusan uang muka gedung duduk tenang di antara kalian berdua.",
+      "prompt": "Sekarang setelah kamu melihat cara dia bertindak di bawah tekanan, apa keputusan akhirmu?",
+      "scene": {
+        "caption": "Dua cangkir di kafe sudut jalan, kejernihan sunyi hasil pembuktian dua belas bulan."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_split",
+      "prop": "heart_whole",
+      "why": {
+        "text": "Jeda berhasil baik karena membuktikan kebiasaan baru memang ada, maupun karena mengungkap jujur bahwa ia tidak ada.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Lanjutkan rencana pernikahan dalam skala lebih kecil setelah melihat perubahan tulus",
+          "tradeoff": "Berkomitmen bersih pada arah ini sambil menerima biaya berkelanjutannya.",
+          "deltas": {
+            "couple_alignment": 10,
+            "boundary_clarity": 10,
+            "family_pressure": -2,
+            "housing_leverage": 4,
+            "partner_independence": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Langkah Maju yang Layak",
+              "text": "Kalian berdua melangkah menuju pernikahan dengan tahu kerja keras ini nyata.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 10,
+                "boundary_clarity": 10,
+                "family_pressure": -2,
+                "housing_leverage": 4,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kewaspadaan Tersisa",
+              "text": "Kalian menentukan tanggal, tetap menaruh sesi konseling di kalender sebagai pagar pengaman.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 4,
+                "family_pressure": 4,
+                "housing_leverage": 0,
+                "partner_independence": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tetap bersama tanpa menikah setahun lagi sementara batasan semakin kokoh",
+          "tradeoff": "Membeli fleksibilitas sekarang dengan harga kejelasan akhir yang lebih lambat.",
+          "deltas": {
+            "couple_alignment": 4,
+            "boundary_clarity": 8,
+            "family_pressure": 2,
+            "housing_leverage": 2,
+            "partner_independence": 6
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kemitraan Terukur",
+              "text": "Tinggal bersama tanpa terburu-buru menggelar pesta menjaga keseimbangan posisi tetap jujur.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": 4,
+                "boundary_clarity": 8,
+                "family_pressure": 2,
+                "housing_leverage": 2,
+                "partner_independence": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kegaduhan Keluarga",
+              "text": "Kerabat terus bertanya kapan kalian akan 'meresmikannya.'",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 4,
+                "family_pressure": 4,
+                "housing_leverage": 0,
+                "partner_independence": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Berpisah dengan rasa syukur dan kejujuran, menerima jarak yang ada",
+          "tradeoff": "Memutus ikatan atau berbelok tegas, menanggung perih jangka pendek demi kendali penuh.",
+          "deltas": {
+            "couple_alignment": -6,
+            "boundary_clarity": 12,
+            "family_pressure": -6,
+            "housing_leverage": 0,
+            "partner_independence": 10
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "duo_split",
+          "prop": "heart_whole",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kejelasan Jujur",
+              "text": "Masa jeda menyelamatkanmu dari menyadari ketidakcocokan ini setelah mengucapkan janji nikah.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 12,
+                "family_pressure": -6,
+                "housing_leverage": 0,
+                "partner_independence": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "couple_alignment": 52
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Duka Tenang",
+              "text": "Mengucap selamat tinggal pada seseorang yang masih kamu cintai memang perih, namun terasa benar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "couple_alignment": -6,
+                "boundary_clarity": 4,
+                "family_pressure": 4,
+                "housing_leverage": 0,
+                "partner_independence": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "boundary_clarity": 46
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "hearth",
+        {
+          "time": "dawn",
+          "obj": "wedding_rings"
+        }
+      ],
+      "tags": [
+        "marriage",
+        "inlaw_boundary"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "united_front",
+      "title": "Pintu dengan Dua Kunci",
+      "summary": "Batasan itu bertahan. Orang tua menggerutu, lalu menyesuaikan diri. Kamu dan pasanganmu menjadi pasangan yang memutuskan bersama, dan apartemen itu akhirnya terasa seperti rumah kalian.",
+      "if": {
+        "min": {
+          "couple_alignment": 70,
+          "boundary_clarity": 65,
+          "partner_independence": 60
+        }
+      },
+      "uncertain": [
+        "Apakah ketenangan ini bertahan melewati musim liburan pertama",
+        "Seberapa jauh kedua keluarga menarik diri secara diam-diam sebagai reaksi"
+      ],
+      "conclusion": {
+        "headline": "Kesatuan, yang diucapkan lantang, mengubah seluruh ruangan.",
+        "fitWhen": "You both can name the line and repeat it without rehearsal.",
+        "watchOut": "Old habits return at weddings, births, and money talks.",
+        "takeaways": [
+          "Write the boundary down and keep it where you both can see it.",
+          "Deliver hard news together, never through one partner alone.",
+          "Return any money that comes with a spare key and an opinion."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "quiet_resentment",
+      "title": "Kunci Cadangan",
+      "summary": "Kedamaian berhasil dijaga, namun harganya adalah privasi. Apartemen dipenuhi perabot orang lain dan rencana orang lain, dan kalian berdua berbicara jauh lebih sedikit daripada dulu.",
+      "if": {
+        "min": {
+          "family_pressure": 65,
+          "housing_leverage": 60
+        },
+        "max": {
+          "boundary_clarity": 45
+        }
+      },
+      "uncertain": [
+        "Apakah rasa kesal tetap terpendam atau meledak terbuka",
+        "Apakah orang tua pernah melihat pengaturan ini sebagai sesuatu yang sementara"
+      ],
+      "conclusion": {
+        "headline": "Ketenangan yang dibeli dengan kebisuan adalah pinjaman, bukan hadiah.",
+        "fitWhen": "The help is real and the strings can be cut on a known date.",
+        "watchOut": "Small daily intrusions compound faster than big fights.",
+        "takeaways": [
+          "Name which decisions you traded and when you take them back.",
+          "Schedule private time where no parent is discussed.",
+          "Say the uncomfortable sentence before it becomes a wall."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "pause_that_heals",
+      "title": "Semusim Jauh dari Kebisingan",
+      "summary": "Masa jeda memberi pasanganmu ruang untuk berdiri sendiri. Dia berkata tidak kepada orang tua tanpa melirikmu terlebih dahulu. Pernikahan dilanjutkan lebih kecil, lebih lambat, dan lebih mantap.",
+      "if": {
+        "min": {
+          "partner_independence": 65,
+          "couple_alignment": 55
+        },
+        "max": {
+          "family_pressure": 60
+        }
+      },
+      "uncertain": [
+        "Seberapa besar niat baik keluarga yang hilang akibat penundaan ini",
+        "Apakah kemandirian baru itu bertahan di bawah tekanan pesta pernikahan"
+      ],
+      "conclusion": {
+        "headline": "Penundaan bisa menjadi bentuk komitmen yang paling jujur.",
+        "fitWhen": "Your partner grows when given room and a clear ask.",
+        "watchOut": "A pause without a revisit date becomes a slow drift.",
+        "takeaways": [
+          "Agree on one observable act of independence and a date to review.",
+          "Keep the deposit if it buys clarity, not if it traps you.",
+          "Tell families the plan is paused, not cancelled, and hold that line."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "split_under_pressure",
+      "title": "Dua Koper, Satu Lorong",
+      "summary": "Tekanan menang. Pasanganmu terus memihak keluarga, kamu terus menelannya, dan pertunangan berakhir di lorong sunyi bersama kardus-kardus serta telepon tak terjawab.",
+      "if": {
+        "max": {
+          "couple_alignment": 40,
+          "partner_independence": 35
+        }
+      },
+      "uncertain": [
+        "Apakah perpisahan itu soal keluarga atau memang soal kalian berdua",
+        "Bagaimana uang muka dan kado dibagi tanpa pertengkaran baru"
+      ],
+      "conclusion": {
+        "headline": "Kamu tak bisa mengalahkan negosiasi demi pasangan yang tak mau berdiri di sisimu.",
+        "fitWhen": "One person carries every hard conversation alone.",
+        "watchOut": "Blaming the parents hides the real gap between you two.",
+        "takeaways": [
+          "Separate the money and the keys before the emotions peak.",
+          "Say plainly what you needed and never received.",
+          "Treat the ending as information, not as a verdict on your worth."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "slow_rebuild",
+      "title": "Percakapan Panjang",
+      "summary": "Tak ada yang tuntas dengan rapi. Kalian berdua terus berbicara, kadang dengan buruk, dan perlahan membangun bahasa bersama untuk keluarga, uang, dan ruang. Pernikahan bergeser, tapi tidak lenyap.",
+      "if": {},
+      "uncertain": [
+        "Apakah kedua keluarga pernah benar-benar menerima pengaturan baru ini",
+        "Apakah kalian berdua sanggup terus memilih satu sama lain di hari-hari sulit"
+      ],
+      "conclusion": {
+        "headline": "Kebanyakan pasangan tidak memenangkannya sekali jadi. Mereka melatihnya.",
+        "fitWhen": "Both of you keep showing up to the uncomfortable talk.",
+        "watchOut": "Progress that only happens after a crisis is fragile.",
+        "takeaways": [
+          "Set a weekly hour where you two speak before the families do.",
+          "Track small wins, like one boundary held without a fight.",
+          "Revisit the wedding date only when the habits feel real, not hopeful."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Menghindari konflik tidak melenyapkannya, melainkan menumpuk tembok di antara dua orang hingga mereka terasa seperti orang asing.",
+      "detail": "Tulisan ini berargumen bahwa banyak pria percaya mendinginkan suasana membuat masalah rumah tangga menghilang, padahal persoalan yang tak terselesaikan justru menumpuk. Setiap percakapan yang dihindari membangun satu tembok baru. Tanda peringatannya meliputi menutup diri saat berselisih, berbicara kurang dari sepuluh kalimat sehari, dan hanya membahas anak serta pengeluaran. Solusi yang disarankan adalah aturan agar konflik tak pernah menginap dan aksi diam dingin dilarang.",
+      "context": "Marriage conflict avoidance self-check",
+      "limitations": "Assumes couples can regulate emotion mid-fight",
+      "source_title": "Jangan Memaksakan Diri dalam Pernikahan! 3 Celah Mematikan, Cek Berapa yang Kamu Alami",
+      "excerpt": "现实里太多男性信奉“冷处理”，觉得冷静之后矛盾自动消失，殊不知婚姻里的矛盾从来不会自行化解，只会积压叠加。每一次回避沟通，都是在两个人之间砌一堵墙，墙越砌越高，最后彻底隔绝心意，变成同住一个屋檐下的陌生人。 自查信号：遇到分歧第一反应是逃避、闭嘴、冷战；两个人每天说话不超过十句，只聊孩子、生活费，不谈情绪、不谈内心感受。 修复方法：约定“矛盾不过夜”，禁止冷暴力。哪怕当下情绪激动，也可以约定两小时",
+      "source_url": "https://zhuanlan.zhihu.com/p/2057379356779995662",
+      "author_name": "芈粒情感",
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Surat seorang istri yang meminta batasan kepada ibu mertuanya, ditulis dengan penuh kasih, menggerakkan hati sang ibu untuk berubah.",
+      "detail": "Tulisan ini menggambarkan bagaimana sepasang suami istri menjelaskan perbedaan keluarga kepada anak mereka dan mencari konseling ketika kecemasan muncul. Titik baliknya adalah sepucuk surat yang ditulis sang istri kepada ibu mertuanya, menyebutkan kasih sayangnya kepada sang putra dan memohon ruang bagi keluarga kecil mereka untuk bertumbuh, sembari berjanji membalasnya dengan kasih sayang. Ibu mertuanya menangis dan menyesuaikan sikapnya setelah itu.",
+      "context": "Boundary letter to mother-in-law",
+      "limitations": "One family's story, not a guaranteed method",
+      "source_title": "Saat Ibu Mertua Menjadi 'Orang Ketiga': Bagaimana Pasangan Paruh Baya Menjaga Batasan Pernikahan dan Mengembalikan Dunia Berdua",
+      "excerpt": "- 夫妻统一对孩子的解释 - 示例： “奶奶很爱你，但有些事爸爸妈妈和奶奶看法不同。” 3. 寻求儿童心理咨询 - 如果孩子已出现焦虑、行为问题 - 关键： 及时干预，避免长期影响 一位成功化解危机的妻子分享： > “我们吵得最凶时，我写了一封信给婆婆：‘妈，我知道您爱磊磊，我也爱他。但我们的小家需要空间成长。如果您能给我们一些尊重和边界，我会用十倍的爱回报您。’婆婆看完信哭了，从那以后，她真的改",
+      "source_url": "https://zhuanlan.zhihu.com/p/2020838341650777834",
+      "author_name": "故事都是下雨天",
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Konflik mertua dan menantu adalah ikatan terpaksa antara dua perempuan yang berbagi satu pria, satu rumah, dan satu dapur, tanpa jalan keluar yang mudah.",
+      "detail": "Tulisan ini membingkai hubungan ibu mertua dan menantu perempuan sebagai ketegangan keluarga khas Tiongkok, bukan romansa, bukan ikatan darah, bukan pula persahabatan pilihan. Dua orang asing terikat oleh pria yang sama dan kerap berbagi satu rumah, satu dapur, serta satu ruang tamu, bersaing memperebutkan perhatian. Sebagian menyebut mereka musuh alami, sementara yang lain menegaskan mereka keluarga yang semestinya saling mendukung.",
+      "context": "Chinese family in-law dynamics",
+      "limitations": "Describes the tension without prescribing a fix",
+      "source_title": "Konflik Mertua dan Menantu: Perang Paling Tersembunyi dan Rekonsiliasi dalam Keluarga Tiongkok",
+      "excerpt": "在中国家庭的情感版图里，婆媳关系始终是一道绕不开、躲不过、理还乱的永恒命题。它不像爱情那样轰轰烈烈，也不像亲情那样天生笃定，更不像友情那样自由选择，它是一场没有血缘、没有恋爱、没有退路的强制绑定，是两个陌生女人因为同一个男人，被迫住进同一套房子、共用一个厨房、分享一个客厅、甚至争夺同一份关注的特殊关系。 有人说，婆媳是天敌，是前世的冤家，是今生的劫数；也有人说，婆媳本是一家人，本该相互扶持、彼此成",
+      "source_url": "https://zhuanlan.zhihu.com/p/2019766695988835338",
+      "author_name": "Soler",
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Mertua yang melangkahi putranya dan menekan menantu perempuannya secara langsung dapat mendorong pernikahan menuju perceraian.",
+      "detail": "Tulisan ini menceritakan seorang ibu mertua yang, karena tak mampu mengendalikan putranya, menelepon menantu perempuannya untuk menceramahinya soal pernikahan dan mendesaknya segera punya anak. Sang menantu membenci campur tangan itu serta sikap lemah suaminya yang tidak membereskan masalahnya sendiri. Film tersebut dibuka dengan pasangan itu menuju perceraian, memperlihatkan bagaimana campur tangan berlebihan merusak pernikahan sang putra.",
+      "context": "Film example of in-law overreach",
+      "limitations": "Fictional case used to illustrate a pattern",
+      "source_title": "Hubungan Mertua dan Menantu Perempuan: Ingat untuk Menjaga Batas, Campur Tangan Berlebihan Justru Merusak Pernikahan Putra Sendiri",
+      "excerpt": "卢小花见这一边管不了儿子，紧接着将手伸向儿媳，亲自打电话给张璐，跟她说了一大通夫妻相处之道，甚至让她早点回来生孩子。 这一点，彻底惹来了张璐的反感，她的脾气和修养还算好的，对婆婆没有发飙，要是换一个脾气不好的媳妇，早就吵起来了。 张璐无法忍受丈夫的懦弱，不敢跟婆婆说他们婚姻失败的事，也不喜欢婆婆过分插手自己的婚姻。 电影开头，就是夫妻俩闹离婚的桥段，关于他们婚姻中出现了什么问题，情节不多，但我们可",
+      "source_url": "https://zhuanlan.zhihu.com/p/260148326",
+      "author_name": "深情解读",
+      "tags": [
+        "love",
+        "inlaw_boundary"
+      ]
+    }
+  ],
+  "stress": []
+}

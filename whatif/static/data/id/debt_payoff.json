@@ -1,0 +1,4073 @@
+{
+  "id": "debt_payoff",
+  "cat": "money",
+  "order": 20,
+  "category": "Money & Living",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": false,
+  "title": "Lunasi Utang Sekarang atau Jaga Uang Tunai?",
+  "question": "Lunasi Utang Sekarang atau Jaga Uang Tunai?",
+  "blurb": "Bonus tak terduga masuk ke rekeningmu. Utang pendidikan dan konsumsimu berbunga 6,8% sementara tabunganmu hanya menghasilkan 1,2%. Tiga jalur terbuka: pelunasan habis-habisan, dana darurat lebih dulu, atau pembiayaan ulang lalu bagi rata. Masing-masing menuntut keberanian yang berbeda.",
+  "anim": [
+    "ledger",
+    {
+      "time": "day",
+      "obj": "runway_ledger"
+    }
+  ],
+  "queries": [
+    "提前还贷 还是 留现金理财 真实选择"
+  ],
+  "indicators": [
+    {
+      "id": "cash_runway",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Ketahanan Dana",
+      "hint": "Berapa bulan kamu bisa menutupi kebutuhan pokok jika pemasukan berhenti besok."
+    },
+    {
+      "id": "interest_drag",
+      "icon": "trending",
+      "start": 50,
+      "label": "Beban Bunga",
+      "hint": "Berat bunga majemuk yang terus bekerja melawanmu setiap bulan."
+    },
+    {
+      "id": "skill_capital",
+      "icon": "book",
+      "start": 50,
+      "label": "Modal Keahlian",
+      "hint": "Uang dan waktu yang diinvestasikan pada kemampuan yang meningkatkan daya hasil di masa depan."
+    },
+    {
+      "id": "sleep_quality",
+      "icon": "heart",
+      "start": 50,
+      "label": "Kualitas Tidur",
+      "hint": "Seberapa nyenyak kamu beristirahat mengetahui utang dan jaring pengaman dalam kondisi seimbang."
+    },
+    {
+      "id": "optionality",
+      "icon": "door",
+      "start": 50,
+      "label": "Keluwesan Pilihan",
+      "hint": "Kebebasan untuk menolak pekerjaan buruk, pindah kota, atau mengambil risiko karier."
+    }
+  ],
+  "profile": [
+    {
+      "id": "income_stability",
+      "label": "Seberapa stabil pemasukanmu saat ini?",
+      "type": "select",
+      "why": "Pemasukan stabil membuat pelunasan agresif lebih aman. Pemasukan bergejolak menjadikan penyangga kas harga mati.",
+      "options": [
+        [
+          "steady",
+          "Gaji tetap, risiko PHK rendah"
+        ],
+        [
+          "variable",
+          "Pekerja lepas atau berbasis komisi"
+        ],
+        [
+          "uncertain",
+          "Kontrak segera berakhir atau sedang mencari kerja"
+        ]
+      ]
+    },
+    {
+      "id": "debt_type",
+      "label": "Jenis utang apa yang paling membebanimu?",
+      "type": "select",
+      "why": "Pinjaman pendidikan mungkin punya skema cicilan berbasis pendapatan. Kartu kredit menghukum keterlambatan dengan kejam. Komposisinya mengubah hitung-hitungan.",
+      "options": [
+        [
+          "student",
+          "Sebagian besar pinjaman pendidikan dengan bunga moderat"
+        ],
+        [
+          "consumer",
+          "Kartu kredit atau pinjaman pribadi berbunga tinggi"
+        ],
+        [
+          "mixed",
+          "Campuran keduanya, ditambah cicilan mobil"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Pelunasan Total",
+      "summary": "Kerahkan seluruh bonus dan setiap rupiah berlebih ke utang. Sisakan hanya bantalan kas simbolis.",
+      "prologue": "Kamu membuka aplikasi perbankan di meja kerja rumah. Bonus masuk rekening. Kamu memindahkan semuanya ke portal pinjaman, lalu mengatur transfer berulang sehari setelah tiap gajian. Saldo utang turun cepat. Dana darurat tetap nol.",
+      "best": [
+        "Suku bunga utang di atas 6% dan bersifat tetap",
+        "Pemasukan stabil dan asuransi kesehatan sudah tertanggung"
+      ],
+      "costs": [
+        "Tidak ada penyangga kas untuk perbaikan mobil atau tagihan medis",
+        "Terpaksa memakai kartu kredit jika kejadian tak terduga datang"
+      ],
+      "assumptions": [
+        "Tidak ada pengeluaran besar yang muncul dalam 12 bulan ke depan",
+        "Pekerjaanmu tetap aman sepanjang masa pelunasan"
+      ],
+      "zone": "home_desk",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "contract",
+      "start_event": "a1",
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "shield_boundary"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Jaring Pengaman Dulu",
+      "summary": "Simpan bonus di tabungan berbunga tinggi hingga kamu punya enam bulan biaya hidup, lalu bayar utang secara teratur.",
+      "prologue": "Di meja kafe kamu mencoretkan aturan sederhana di atas serbet: enam bulan biaya sewa, makan, dan transportasi dalam bentuk tunai sebelum pembayaran ekstra apa pun. Kamu membuka rekening tabungan terpisah dan menamainya Jangan Disentuh. Cicilan minimum tetap jalan. Penyangga terus tumbuh.",
+      "best": [
+        "Pemasukan terasa tidak pasti atau kamu menanggung orang lain",
+        "Kamu tidur lebih nyenyak dengan bantalan kas yang terlihat jelas"
+      ],
+      "costs": [
+        "Bunga terus terakumulasi pada seluruh sisa pokok utang",
+        "Imbal hasil tabungan jauh di bawah bunga utang"
+      ],
+      "assumptions": [
+        "Penyangga enam bulan benar-benar cukup menutup biaya pokokmu",
+        "Kamu tidak akan menguras dana itu untuk belanja gaya hidup"
+      ],
+      "zone": "cafe_table",
+      "mood": "day",
+      "actorMode": "solo",
+      "prop": "coin_stack",
+      "start_event": "b1",
+      "anim": [
+        "apartment",
+        {
+          "time": "dawn",
+          "obj": "runway_ledger"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Pembiayaan Ulang dan Bagi Rata",
+      "summary": "Lakukan pembiayaan ulang ke bunga lebih rendah, lalu bagi surplus antara pokok utang, penyangga kecil, dan investasi keahlian atau dana indeks.",
+      "prologue": "Di kantor kamu membentangkan penawaran pembiayaan ulang di atas meja. Bunganya turun dua poin. Kamu menyusun pembagian tiga arah: separuh untuk pokok utang, seperempat untuk dana darurat awal, seperempat untuk kursus sertifikasi dan reksa dana indeks berbiaya rendah. Tidak ada yang dimaksimalkan. Semuanya bergerak.",
+      "best": [
+        "Kamu memenuhi syarat untuk suku bunga pembiayaan ulang yang jauh lebih rendah",
+        "Kamu punya disiplin untuk menjaga pembagian tiga arah"
+      ],
+      "costs": [
+        "Biaya pembiayaan ulang dan urusan berkas memakan waktu berminggu-minggu",
+        "Membagi fokus berarti kemajuan di tiap lini berjalan lebih lambat"
+      ],
+      "assumptions": [
+        "Bunga baru tetap terkunci cukup lama untuk menutup biaya administrasi",
+        "Investasi keahlian benar-benar menaikkan pemasukanmu dalam dua tahun"
+      ],
+      "zone": "office_tower",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "laptop",
+      "start_event": "c1",
+      "anim": [
+        "boardroom",
+        {
+          "time": "dusk",
+          "obj": "stock_candle"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Transfer Pertama",
+      "narrative": "Kamu menekan tombol 'konfirmasi' dan menyaksikan bonus lenyap masuk ke portal pinjaman. Rekening gironya hanya menyisakan bantalan tipis. Teman sekamarmu bertanya apakah kamu baik-baik saja, dan kamu mengangguk, meski tanganmu sedikit bergetar saat menutup aplikasi.",
+      "prompt": "Bagaimana kamu menjalani bulan pertama pelunasan total ini?",
+      "scene": {
+        "caption": "Meja kerja rumah saat fajar, layar ponsel berpendar menunjukkan rekening tabungan yang nol."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Bonus sudah habis, dan dana darurat bernilai nol. Setiap rupiah kini mengarah ke pinjaman.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Otomatiskan transfer rutin dan potong semua langganan.",
+          "tradeoff": "Kamu meraih momentum tetapi kehilangan kenyamanan kecil dan keluwesan.",
+          "deltas": {
+            "cash_runway": -10,
+            "interest_drag": -12,
+            "skill_capital": -5,
+            "sleep_quality": -5,
+            "optionality": -10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Berjalan Mulus",
+              "text": "Transfer berjalan tanpa kendala. Kamu merasa lebih ringan melihat saldo utang menyusut.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": -5,
+                "interest_drag": -10,
+                "skill_capital": 0,
+                "sleep_quality": 0,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Biaya Tak Terduga",
+              "text": "Bank membebankan biaya cerukan, dan kamu kalang kabut menutupinya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -12,
+                "interest_drag": -5,
+                "skill_capital": 0,
+                "sleep_quality": -10,
+                "optionality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ],
+          "delayedEffects": [
+            {
+              "afterSteps": 2,
+              "deltas": {
+                "cash_runway": -6,
+                "sleep_quality": -5
+              },
+              "title": "Himpitan tanpa penyangga menghantam tagihan mendadak",
+              "text": "Dua bulan setelah mengosongkan tabungan, tagihan medis atau perbaikan alat rumah yang mendesak menguji bantalan tipismu."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Ambil proyek lepas untuk mengisi ulang uang tunai.",
+          "tradeoff": "Kamu mengorbankan tidur dan waktu luang demi pemasukan ekstra.",
+          "deltas": {
+            "cash_runway": 10,
+            "interest_drag": -10,
+            "skill_capital": 10,
+            "sleep_quality": -12,
+            "optionality": 5
+          },
+          "zone": "cafe_table",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Proyek Berhasil",
+              "text": "Kamu mengamankan dua klien dan uang tambahannya meredakan tekanan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": 0,
+                "skill_capital": 10,
+                "sleep_quality": -5,
+                "optionality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Musim Sepi",
+              "text": "Tak ada balasan untuk penawaranmu. Kesunyian memanjang, dan kamu mulai cemas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -5,
+                "interest_drag": -5,
+                "skill_capital": 0,
+                "sleep_quality": -10,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "skill_capital": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ],
+          "flags": [
+            "kept_floor_buffer"
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta kenaikan gaji kepada atasan untuk mendongkrak pemasukan.",
+          "tradeoff": "Kamu mengambil risiko canggung dan kemungkinan penolakan.",
+          "deltas": {
+            "cash_runway": 0,
+            "interest_drag": -5,
+            "skill_capital": 5,
+            "sleep_quality": -5,
+            "optionality": 0
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kenaikan Disetujui",
+              "text": "Atasanmu mengangguk dan menyetujui kenaikan 5%. Kamu menghela napas lega.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 10,
+                "interest_drag": -10,
+                "skill_capital": 5,
+                "sleep_quality": 0,
+                "optionality": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kenaikan Ditolak",
+              "text": "Atasanmu beralasan pemangkasan anggaran. Kamu keluar ruangan dengan lesu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -5,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": -5,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ],
+      "mechanic": [
+        "resource_allocation",
+        "delayed_consequence"
+      ],
+      "deadline": "Tutup Buku Bulanan"
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum Terbangun",
+      "narrative": "Saldo pinjaman sudah turun sepertiga. Kamu menemukan ritme: bawa bekal makan siang, nol belanja impulsif, dan kerja sampingan yang membayar rutin. Teman-teman mulai menyadari kedisiplinanmu, dan kamu merasakan kebanggaan yang tenang.",
+      "prompt": "Dengan momentum di pihakmu, bagaimana kamu melaju lebih jauh?",
+      "scene": {
+        "caption": "Meja kafe saat senja, laptop terbuka menampilkan saldo pinjaman yang menurun."
+      },
+      "zone": "cafe_table",
+      "action": "work_laptop",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Transfer rutinmu berhasil, tetapi bantalan uang tunaimu masih tipis.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Naikkan transfer bulanan sebesar 10%.",
+          "tradeoff": "Kamu mempercepat pelunasan tetapi menyisakan ruang napas lebih sempit.",
+          "deltas": {
+            "cash_runway": -10,
+            "interest_drag": -12,
+            "skill_capital": 0,
+            "sleep_quality": -5,
+            "optionality": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Percepatan Mulus",
+              "text": "Transfer lebih besar berjalan tanpa hambatan. Saldo utang terjun bebas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": -5,
+                "interest_drag": -10,
+                "skill_capital": 0,
+                "sleep_quality": 0,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Terjepit Ketat",
+              "text": "Sebuah tagihan tak terduga memaksamu menghentikan sementara transfer tambahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -12,
+                "interest_drag": -5,
+                "skill_capital": 0,
+                "sleep_quality": -10,
+                "optionality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Gunakan momentum untuk menegosiasikan bunga yang lebih rendah.",
+          "tradeoff": "Kamu menghabiskan waktu menunggu sambungan telepon dan berisiko ditolak.",
+          "deltas": {
+            "cash_runway": 0,
+            "interest_drag": -12,
+            "skill_capital": 5,
+            "sleep_quality": -5,
+            "optionality": 0
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Bunga Diturunkan",
+              "text": "Pemberi pinjaman setuju menurunkan APR-mu sebesar 2%. Kamu menghemat ratusan dolar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 5,
+                "interest_drag": -12,
+                "skill_capital": 5,
+                "sleep_quality": 0,
+                "optionality": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Negosiasi Gagal",
+              "text": "Petugas menolak dengan sopan. Kamu menutup telepon dengan rasa frustrasi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 0,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": -5,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "skill_capital": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Rayakan kemenangan kecil dengan makan malam hemat di luar.",
+          "tradeoff": "Kamu mengeluarkan sedikit uang tunai tetapi mengangkat moral.",
+          "deltas": {
+            "cash_runway": -5,
+            "interest_drag": 0,
+            "skill_capital": 0,
+            "sleep_quality": 10,
+            "optionality": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Semangat Pulih",
+              "text": "Makan malam itu mengisi ulang tenagamu. Kamu kembali berjuang dengan fokus baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 0,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": 10,
+                "optionality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Dikejar Rasa Bersalah",
+              "text": "Kamu terus memikirkan pengeluaran itu dan kehilangan tidur.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -5,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": -5,
+                "optionality": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "label": "Biayai ulang porsi berbunga tinggi sambil menjaga batas bawah dana darurat tetap utuh",
+          "tradeoff": "Memangkas kebocoran bunga tanpa membuatmu panik menunggu gajian.",
+          "if": {
+            "any": [
+              {
+                "flag": "kept_floor_buffer"
+              },
+              {
+                "min": {
+                  "cash_runway": 52
+                }
+              }
+            ]
+          },
+          "deltas": {
+            "cash_runway": 6,
+            "interest_drag": 5,
+            "sleep_quality": 4
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "compass",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "baseWeight": 100,
+              "band": "high",
+              "title": "Konsolidasi bunga memangkas beban bunga bulanan",
+              "text": "Menjaga cadangan batas bawah membuatmu bisa menegosiasikan APR lebih rendah dengan tenang.",
+              "deltas": {},
+              "next": "a3a"
+            }
+          ],
+          "next": "a3a"
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ],
+      "mechanic": [
+        "risk_management",
+        "resource_allocation"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Gesekan dan Kemunduran",
+      "narrative": "Mobilmu mogok. Biaya perbaikannya menyapu bersih bantalan tipismu. Kamu menggesek kartu kredit, dan beban bunga kembali naik. Rencana habis-habisan mulai terasa seperti jebakan.",
+      "prompt": "Bagaimana kamu merespons kemunduran ini?",
+      "scene": {
+        "caption": "Apartemen malam hari, tagihan berserakan di meja, lembar tagihan kartu kredit membayang."
+      },
+      "zone": "night_apartment",
+      "action": "read_contract",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Dana darurat masih nol, dan pengeluaran tak terduga telah menahan langkahmu.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jeda pembayaran ekstra utang dan bangun kembali bantalan kecil.",
+          "tradeoff": "Kamu kehilangan momentum tetapi merebut kembali stabilitas.",
+          "deltas": {
+            "cash_runway": 12,
+            "interest_drag": 10,
+            "skill_capital": 0,
+            "sleep_quality": 5,
+            "optionality": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Stabilitas Pulih",
+              "text": "Kamu menabung $500 dalam sebulan, dan kecemasan perlahan mereda.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": 5,
+                "skill_capital": 0,
+                "sleep_quality": 10,
+                "optionality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Bunga Menumpuk",
+              "text": "Pembayaran yang dijeda membuat bunga bertambah lebih cepat. Kamu merasa buntu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 5,
+                "interest_drag": 12,
+                "skill_capital": 0,
+                "sleep_quality": -5,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Ambil pinjaman jangka pendek dari teman untuk menutup biaya perbaikan.",
+          "tradeoff": "Kamu bersandar pada hubungan pribadi dan berhutang budi.",
+          "deltas": {
+            "cash_runway": 10,
+            "interest_drag": 0,
+            "skill_capital": 0,
+            "sleep_quality": -5,
+            "optionality": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Teman Membantu",
+              "text": "Temanmu meminjamkan uang tanpa bunga. Kamu berjanji melunasinya segera.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": -5,
+                "skill_capital": 0,
+                "sleep_quality": 0,
+                "optionality": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ketegangan Canggung",
+              "text": "Temanmu ragu-ragu, dan kamu menangkap ketidaknyamanan. Bantuan itu terasa membawa beban.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 5,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": -10,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Jual barang yang tidak terpakai untuk menutup biaya perbaikan.",
+          "tradeoff": "Kamu melepas barang milikmu tetapi terhindar dari utang baru.",
+          "deltas": {
+            "cash_runway": 10,
+            "interest_drag": 0,
+            "skill_capital": 0,
+            "sleep_quality": 0,
+            "optionality": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Terjual Cepat",
+              "text": "Kamu menjual barang elektronik dan perabot lama, mengumpulkan uang tunai yang cukup.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": 0,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "optionality": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Tawaran Rendah",
+              "text": "Pembeli menawar jauh di bawah harga, dan hasilnya nyaris tak menutup separuh biaya servis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 5,
+                "interest_drag": 5,
+                "skill_capital": 0,
+                "sleep_quality": -5,
+                "optionality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "optionality": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Pemulihan dan Tekad",
+      "narrative": "Kamu berhasil melewati kemunduran. Saldo pinjaman makin rendah, tetapi bantalan kasmu masih rapuh. Kamu belajar mengantisipasi kejutan, dan bertekad menuntaskan tahun ini dengan kuat.",
+      "prompt": "Dengan garis finis sudah terlihat, bagaimana kamu melanjutkan?",
+      "scene": {
+        "caption": "Titik pandang cakrawala saat fajar, lampu kota memudar saat kamu menyusun dorongan terakhir."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Kamu sudah bangkit dari kemunduran, tetapi tahap akhir membutuhkan keseimbangan yang cermat.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetap di jalur dengan transfer otomatis.",
+          "tradeoff": "Kamu menjaga disiplin tetapi melepaskan keluwesan.",
+          "deltas": {
+            "cash_runway": -5,
+            "interest_drag": -10,
+            "skill_capital": 0,
+            "sleep_quality": 0,
+            "optionality": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kemajuan Stabil",
+              "text": "Transfer berjalan tanpa masalah. Saldo terus menyusut konsisten.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": -5,
+                "interest_drag": -10,
+                "skill_capital": 0,
+                "sleep_quality": 0,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kendala Kecil",
+              "text": "Pengeluaran kecil memaksamu menurunkan nominal transfer untuk sementara.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -10,
+                "interest_drag": -5,
+                "skill_capital": 0,
+                "sleep_quality": -5,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Ambil pekerjaan sampingan akhir pekan untuk mempercepat.",
+          "tradeoff": "Kamu mengorbankan istirahat tetapi mendongkrak pemasukan.",
+          "deltas": {
+            "cash_runway": 10,
+            "interest_drag": -5,
+            "skill_capital": 5,
+            "sleep_quality": -10,
+            "optionality": 0
+          },
+          "zone": "cafe_table",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Sampingan Membuahkan Hasil",
+              "text": "Pemasukan ekstra memungkinkanmu melakukan satu pembayaran sekaligus yang besar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": -10,
+                "skill_capital": 5,
+                "sleep_quality": -5,
+                "optionality": 0
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelelahan Total",
+              "text": "Jam kerja ekstra mengurasmu, dan performamu ikut merosot.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 5,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": -12,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Jual mobilmu dan beralih ke transportasi umum.",
+          "tradeoff": "Kamu membebaskan uang tunai tetapi kehilangan kenyamanan.",
+          "deltas": {
+            "cash_runway": 12,
+            "interest_drag": -5,
+            "skill_capital": 0,
+            "sleep_quality": -5,
+            "optionality": -10
+          },
+          "zone": "transit_bridge",
+          "action": "headwind",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Mobil Terjual",
+              "text": "Kamu menjual mobil dengan harga pantas, menyuntikkan dana besar ke pelunasan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": -10,
+                "skill_capital": 0,
+                "sleep_quality": -5,
+                "optionality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Lelah di Jalan",
+              "text": "Perjalanan komuter terasa melelahkan, dan kamu merindukan kenyamanan mobilmu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": -12,
+                "optionality": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 40
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ],
+      "mechanic": [
+        "multi_stage"
+      ],
+      "variants": [
+        {
+          "id": "a3a_v1",
+          "if": {
+            "flag": "kept_floor_buffer"
+          },
+          "title": "Pemulihan dan Tekad (Lebih Siap)"
+        }
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Perhitungan Akhir",
+      "narrative": "Satu tahun berlalu. Saldo pinjaman turun drastis, tetapi dana daruratmu masih tipis. Kamu sudah membuktikan sanggup bertahan, namun dengan harga apa? Kamu menatap angka-angka itu, menimbang rasa bangga melawan kerapuhan.",
+      "prompt": "Bagaimana kamu menilai setahun ini dan merencanakan ke depan?",
+      "scene": {
+        "caption": "Apartemen malam hari, cahaya laptop menyingkap saldo pinjaman nyaris nol dan rekening tabungan yang tipis."
+      },
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Strategi habis-habisan melunasi utang lebih cepat, tetapi hanya menyisakan sedikit ruang untuk kesalahan.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terus tekan sampai utang benar-benar nol.",
+          "tradeoff": "Kamu menuntaskan utang tetapi tetap rentan terhadap guncangan.",
+          "deltas": {
+            "cash_runway": -10,
+            "interest_drag": -12,
+            "skill_capital": 0,
+            "sleep_quality": -5,
+            "optionality": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Bebas Utang",
+              "text": "Kamu melakukan pembayaran terakhir. Pinjaman lunas, dan gelombang kelegaan menyapu dirimu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": -5,
+                "interest_drag": -12,
+                "skill_capital": 0,
+                "sleep_quality": 0,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Nyaris Tergelincir",
+              "text": "Pengeluaran tak terduga nyaris mengacaukan segalanya, tetapi kamu berhasil lolos tipis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -12,
+                "interest_drag": -10,
+                "skill_capital": 0,
+                "sleep_quality": -10,
+                "optionality": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Alihkan fokus untuk membangun dana darurat.",
+          "tradeoff": "Kamu memperlambat pelunasan utang tetapi meraih rasa aman.",
+          "deltas": {
+            "cash_runway": 12,
+            "interest_drag": 5,
+            "skill_capital": 0,
+            "sleep_quality": 10,
+            "optionality": 10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Bantalan Terbentuk",
+              "text": "Kamu menabung tiga bulan biaya hidup. Kecemasan perlahan memudar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": 10,
+                "optionality": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kemajuan Lambat",
+              "text": "Menabung ternyata lebih berat dari dugaan. Bantalan tumbuh lambat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 10,
+                "interest_drag": 5,
+                "skill_capital": 0,
+                "sleep_quality": 0,
+                "optionality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 30
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Lakukan pembiayaan ulang untuk menurunkan bunga dan memperpanjang tenor.",
+          "tradeoff": "Kamu mengurangi tekanan bulanan tetapi membayar total lebih banyak dalam jangka panjang.",
+          "deltas": {
+            "cash_runway": 10,
+            "interest_drag": -10,
+            "skill_capital": 0,
+            "sleep_quality": 5,
+            "optionality": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pembiayaan Ulang Disetujui",
+              "text": "Kamu memperoleh bunga lebih rendah, meredakan tekanan bulanan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 12,
+                "interest_drag": -12,
+                "skill_capital": 0,
+                "sleep_quality": 5,
+                "optionality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pembiayaan Ulang Ditolak",
+              "text": "Pengajuanmu ditolak karena riwayat kredit yang tipis.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 0,
+                "interest_drag": 0,
+                "skill_capital": 0,
+                "sleep_quality": -5,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 20
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1",
+      "title": "Rekening Jangan Disentuh",
+      "narrative": "Kamu membuka rekening tabungan berbunga tinggi dan menamainya Jangan Disentuh. Bonus masuk dan langsung kamu pindahkan ke sana dengan satu klik. Teman sekamarmu tertawa: 'Kamu menabung untuk menabung?' Kamu menempelkan aturan serbet itu di tepi monitor.",
+      "prompt": "Bulan pertama mengutamakan jaring pengaman. Bagaimana kamu menambatkan kebiasaan ini?",
+      "scene": {
+        "caption": "Meja rumah saat fajar, laptop terbuka menampilkan rekening tabungan, aturan serbet tertempel di monitor."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Kamu butuh penyangga sebelum bisa menyerang utang tanpa rasa takut. Aturan di serbet itu adalah jangkarmu.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Otomatiskan transfer tetap setiap hari gajian",
+          "tradeoff": "Lebih sedikit uang tunai untuk bersenang-senang, tetapi penyangga tumbuh tanpa mengandalkan tekad.",
+          "deltas": {
+            "cash_runway": 8,
+            "optionality": 3,
+            "sleep_quality": 2
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Atur lalu lupakan",
+              "text": "Transfer tuntas sebelum kamu sempat membelanjakannya. Penyangga bertambah dan tidurmu sedikit lebih tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "sleep_quality": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kebocoran kecil",
+              "text": "Kamu lupa menyesuaikan nominal setelah tagihan berubah. Transfer sempat gagal sekali dan rasanya menyebalkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 2,
+                "interest_drag": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Simpan bonus di rekening giro selama sebulan",
+          "tradeoff": "Kamu siap menambal darurat sekarang, tetapi uang itu terlalu mudah dibelanjakan.",
+          "deltas": {
+            "cash_runway": 4,
+            "optionality": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Tak ada darurat, tak ada belanja",
+              "text": "Kamu menahan godaan mengganti laptop. Bonus tetap utuh, meski bunganya tidak seberapa.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 4,
+                "interest_drag": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Diskon menggoda",
+              "text": "Promo kilat tiket pulang menemui keluarga muncul. Kamu mencairkan sebagian bonus dan penyangga menyusut.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -6,
+                "optionality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "optionality": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta kenaikan gaji penyesuaian biaya hidup ke atasan",
+          "tradeoff": "Pemasukan lebih besar membantu penyangga, tetapi percakapannya terasa canggung.",
+          "deltas": {
+            "cash_runway": 5,
+            "skill_capital": 2,
+            "sleep_quality": -2
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "suitcase",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kemenangan kecil",
+              "text": "Atasanmu mengangguk: 'Biar kulihat apa yang bisa kuupayakan.' Kenaikan 3% mendarat di slip gaji berikutnya.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 5,
+                "skill_capital": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Belum saatnya",
+              "text": "'Anggaran lagi dibekukan,' katanya. Kamu keluar dengan perut mulas dan tanpa kenaikan gaji.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -2,
+                "sleep_quality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4",
+      "title": "Penyangga Bertahan",
+      "narrative": "Rekening tabunganmu sudah menampung tiga bulan biaya hidup. Kamu merasakan ketenangan yang asing. Lalu transmisi mobilmu selip. Bengkel mematok $1.800. Kamu bisa membayarnya tanpa menyentuh utang, meski tetap terasa perih.",
+      "prompt": "Penyangga sedang bekerja. Bagaimana kamu menangani perbaikan mobil ini?",
+      "scene": {
+        "caption": "Meja kafe saat senja, taksiran biaya bengkel di atas meja, laptop menampilkan saldo tabungan."
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Dana darurat memang ada untuk momen seperti ini. Namun memakainya tetap terasa seperti kegagalan.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Bayar dari penyangga",
+          "tradeoff": "Penyangga menyusut, tetapi kamu terhindar dari utang baru.",
+          "deltas": {
+            "cash_runway": -10,
+            "interest_drag": -2,
+            "sleep_quality": 2
+          },
+          "zone": "cafe_table",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Krisis teratasi",
+              "text": "Kamu menggesek kartu debit, meringis, lalu menyetir pulang. Mobil berjalan normal. Penyangga menipis tetapi tetap utuh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": -10,
+                "sleep_quality": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Pendapat kedua",
+              "text": "Kamu menemukan bengkel lebih murah, tetapi penundaannya memberimu seminggu stres naik angkutan umum.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -6,
+                "sleep_quality": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bayar dengan kartu kredit",
+          "tradeoff": "Penyangga tetap utuh, tetapi bunga mulai menggerogotimu.",
+          "deltas": {
+            "cash_runway": 0,
+            "interest_drag": 5,
+            "sleep_quality": -2
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Ketenangan plastik",
+              "text": "Kamu menjaga penyangga, tetapi saldo tagihan baru terus menghantuimu setiap membuka aplikasi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "interest_drag": 5,
+                "sleep_quality": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "interest_drag": 20
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penawaran 0%",
+              "text": "Kamu memindahkan saldo ke kartu 0%. Bunga berhenti sementara, tetapi hitungan mundurnya terus berdetak.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "interest_drag": 1,
+                "optionality": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "optionality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pinjam dari teman",
+          "tradeoff": "Tanpa bunga, tetapi hubungan kalian ikut menanggung bebannya.",
+          "deltas": {
+            "cash_runway": -2,
+            "sleep_quality": -3,
+            "optionality": -2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pertolongan tenang",
+              "text": "Temanmu mentransfer uang tanpa banyak tanya. Kamu merasa bersyukur sekaligus kecil hati.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": -2,
+                "sleep_quality": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Permintaan canggung",
+              "text": "Mereka ragu sejenak, lalu mengiyakan. Jeda hening itu terngiang di kepalamu berminggu-minggu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "optionality": -3,
+                "sleep_quality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "optionality": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4",
+      "title": "Penyangga Jebol",
+      "narrative": "Kamu membiarkan bonus di rekening giro dan kini uangnya lenyap: tagihan pajak mendadak, kunjungan dokter hewan, dan layar ponsel retak. Rekening tabunganmu tinggal menyisakan satu bulan biaya hidup. Kamu merasa rentan.",
+      "prompt": "Jaring pengamanmu berlubang. Bagaimana kamu menambalnya?",
+      "scene": {
+        "caption": "Apartemen malam hari, tagihan bertebaran di meja, ponsel dengan layar retak."
+      },
+      "zone": "night_apartment",
+      "action": "read_contract",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu perlu membangun ulang penyangga, tetapi cicilan minimum jatuh tempo dan gajimu sudah terentang tipis.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jeda pembayaran ekstra utang",
+          "tradeoff": "Bunga bertambah, tetapi kamu bisa mengumpulkan uang tunai dengan cepat.",
+          "deltas": {
+            "cash_runway": 6,
+            "interest_drag": 4,
+            "sleep_quality": -1
+          },
+          "zone": "night_apartment",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ruang bernapas",
+              "text": "Kamu melewatkan bayaran ekstra dan penyangga merangkak naik lagi. Bunga terus menumpuk diam-diam.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 6,
+                "interest_drag": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Anggaran lebih ketat",
+              "text": "Kamu memangkas belanja makan hingga seadanya. Penyangga tumbuh, tetapi kamu lapar dan mudah tersinggung.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 4,
+                "sleep_quality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Ambil kerja sampingan",
+          "tradeoff": "Lebih banyak uang tunai, tetapi malam dan akhir pekanmu menghilang.",
+          "deltas": {
+            "cash_runway": 8,
+            "skill_capital": 3,
+            "sleep_quality": -4
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Aliran proyek lepas",
+              "text": "Proyek desain kecil membayar $500. Kamu membangun ulang penyangga, tetapi matamu terasa perih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "skill_capital": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelelahan total",
+              "text": "Kamu mengambil terlalu banyak beban hingga jatuh sakit. Penyangga tumbuh, tetapi kamu absen kerja seminggu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 2,
+                "sleep_quality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta pinjaman singkat ke keluarga",
+          "tradeoff": "Penyangga pulih cepat, tetapi percakapannya menguji harga diri.",
+          "deltas": {
+            "cash_runway": 10,
+            "sleep_quality": -2,
+            "optionality": -3
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Uluran tangan",
+              "text": "Orang tuamu mentransfer uang sambil menghela napas. Kamu merasa lega sekaligus malu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 10,
+                "sleep_quality": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Ceramah panjang",
+              "text": "Mereka membantu, namun setelah kuliah panjang soal tanggung jawab. Kamu merasa seperti remaja lagi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "optionality": -4,
+                "sleep_quality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "optionality": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8",
+      "title": "Tenang Mengikuti Arah",
+      "narrative": "Penyangga kembali ke empat bulan. Kamu membayar cicilan minimum plus sedikit tambahan. Seorang rekan kerja menyebut pembiayaan ulang dengan bunga lebih rendah. Kamu bertanya-tanya apakah perlu mengguncang pola yang ada.",
+      "prompt": "Dengan jaring pengaman tetap utuh, apakah kamu mengubah haluan?",
+      "scene": {
+        "caption": "Jembatan penyeberangan saat senja, kamu menatap ponsel berisi tawaran pembiayaan ulang."
+      },
+      "zone": "transit_bridge",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Jalur stabil sedang berjalan baik, tetapi kamu penasaran apakah bisa mempercepat tanpa mengorbankan keamanan.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetap di jalur semula",
+          "tradeoff": "Pelan dan pasti, tetapi kamu melewatkan peluang menghemat bunga.",
+          "deltas": {
+            "cash_runway": 4,
+            "interest_drag": -1,
+            "sleep_quality": 2
+          },
+          "zone": "transit_bridge",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Konsistensi terbayar",
+              "text": "Kamu menjaga aturanmu. Penyangga tumbuh dan utang menyusut sedikit demi sedikit.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 4,
+                "interest_drag": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Peluang terlewat",
+              "text": "Suku bunga turun lebih jauh. Ada sesal kecil, namun kamu tetap berpegang pada rencana.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "optionality": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "optionality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Lakukan pembiayaan ulang ke bunga lebih rendah",
+          "tradeoff": "Bunga lebih kecil, tetapi ada urusan berkas dan dampak sementara pada skor kredit.",
+          "deltas": {
+            "interest_drag": -4,
+            "cash_runway": -2,
+            "sleep_quality": -1
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Jalan lebih mulus",
+              "text": "Pinjaman baru memangkas bungamu separuh. Kamu bernapas lebih lega meski berkasnya merepotkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "interest_drag": -5,
+                "cash_runway": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "interest_drag": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Ketentuan tersembunyi",
+              "text": "Ketentuan baru memuat biaya yang luput kamu baca. Penghematannya lebih kecil dari janji awal.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "interest_drag": -2,
+                "cash_runway": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Bagi dua surplusnya: separuh ke utang, separuh ke dana indeks",
+          "tradeoff": "Kamu melindungi dua sisi, tetapi tak ada satu pun tujuan yang mendapat dorongan penuh.",
+          "deltas": {
+            "cash_runway": 0,
+            "interest_drag": -1,
+            "optionality": 4,
+            "skill_capital": 2
+          },
+          "zone": "cafe_table",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Porsi seimbang",
+              "text": "Utang turun sedikit, dana indeks tumbuh sedikit. Kamu merasa puas secara tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "optionality": 5,
+                "interest_drag": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "optionality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pasar bergejolak",
+              "text": "Dana indeks turun. Kamu meragukan keputusan membagi dua dan merasa konyol.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "optionality": 1,
+                "sleep_quality": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12",
+      "title": "Saat Perhitungan",
+      "narrative": "Satu tahun berlalu. Rekening tabungan menyimpan lima bulan biaya hidup. Utang mengecil namun masih ada. Kamu duduk di gerbang bandara, menunggu naik pesawat menuju wawancara kerja yang bisa mengubah segalanya.",
+      "prompt": "Dengan jaring pengaman yang kokoh, apakah kamu mengambil lompatan itu?",
+      "scene": {
+        "caption": "Gerbang bandara saat fajar, kamu bersama koper menatap papan keberangkatan."
+      },
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "suitcase",
+      "why": {
+        "text": "Penyangga memberimu keberanian menimbang risiko. Namun utang masih menambatmu.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ambil pekerjaan baru itu",
+          "tradeoff": "Gaji lebih tinggi, tetapi ada biaya pindah dan ketidakpastian.",
+          "deltas": {
+            "cash_runway": -5,
+            "skill_capital": 8,
+            "optionality": 5,
+            "sleep_quality": -2
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Sayap Mengembang",
+              "text": "Wawancara berjalan mulus. Kamu meraih tawaran itu dan kesempatan memulai lembaran baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "skill_capital": 8,
+                "optionality": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Bukan kali ini",
+              "text": "Mereka memilih kandidat lain. Kamu terbang pulang dengan kecewa namun masih punya pekerjaan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -3,
+                "sleep_quality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tetap bertahan dan lunasi utang",
+          "tradeoff": "Stabilitas terjaga, tetapi kamu terus bertanya-tanya bagaimana seandainya.",
+          "deltas": {
+            "cash_runway": 2,
+            "interest_drag": -3,
+            "optionality": -2
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Api yang tenang",
+              "text": "Kamu menyalurkan dana ekstra ke utang. Saldo turun dan kamu merasakan kebanggaan tenang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "interest_drag": -3,
+                "cash_runway": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Gelisah",
+              "text": "Kamu membayar utang, tetapi sebagian dirimu merasa terjebak. Pertanyaan andai saja tetap membekas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "optionality": -4,
+                "sleep_quality": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "optionality": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan awal kerja jarak jauh",
+          "tradeoff": "Kamu menjaga jaring pengaman sambil menguji peran baru.",
+          "deltas": {
+            "cash_runway": 3,
+            "skill_capital": 5,
+            "optionality": 3,
+            "sleep_quality": 1
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Sebuah jembatan",
+              "text": "Mereka menyetujui uji coba jarak jauh tiga bulan. Kamu menjaga penyangga dan memperoleh keahlian baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "skill_capital": 5,
+                "optionality": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "optionality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penolakan tegas",
+              "text": "Mereka ingin kamu hadir di kantor. Kamu menolak dan tetap di tempat, sambil bertanya-tanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "optionality": -2,
+                "sleep_quality": -1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "optionality": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Pembagian Tiga Arah",
+      "narrative": "Kamu menandatangani berkas pembiayaan ulang di meja kafe. Separuh surplus masuk ke pokok utang, seperempat ke dana darurat awal, seperempat ke kursus sertifikasi dan dana indeks. Pasanganmu menyipit menatap lembar kerja dan bertanya apakah kamu hanya membagi harapan terlalu tipis.",
+      "prompt": "Bagaimana kamu menjaga pembagian tiga arah ini tetap utuh?",
+      "scene": {
+        "caption": "Meja kafe dengan kontrak, laptop, dan setumpuk koin."
+      },
+      "zone": "cafe_table",
+      "action": "read_contract",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Pembiayaan ulang menurunkan bunga, tetapi pembagian itu hanya berhasil jika kamu mempertahankannya.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tunjukkan hitungannya dan pertahankan pembagian",
+          "tradeoff": "Kamu menghabiskan satu malam menjelaskan rencana, namun pasanganmu mengangguk di akhir.",
+          "deltas": {
+            "cash_runway": 5,
+            "interest_drag": -5,
+            "sleep_quality": 3
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "laptop",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tekad bersama",
+              "text": "Pasanganmu membantumu mengotomatiskan transfer. Pembagian itu kini terasa seperti aturan tim.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "interest_drag": -6,
+                "sleep_quality": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keraguan diam-diam",
+              "text": "Dia setuju untuk saat ini, tetapi kamu memergokinya mengecek saldo rekening dua kali pekan itu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 3,
+                "sleep_quality": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Geser sebagian porsi ke dana darurat",
+          "tradeoff": "Kamu meredakan ketegangan dengan menebalkan penyangga, tetapi pokok utang nyaris tak bergerak.",
+          "deltas": {
+            "cash_runway": 8,
+            "interest_drag": 3,
+            "sleep_quality": 2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pendaratan lebih lembut",
+              "text": "Penyangga lebih besar menenangkan suasana. Kamu tidur lebih nyenyak, meski bunga terus berjalan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 10,
+                "interest_drag": 4,
+                "sleep_quality": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Pokok utang mandek",
+              "text": "Pasanganmu lebih santai, tetapi saldo utang hampir tak bergeming. Kamu merasakan beban lambatnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 5,
+                "interest_drag": 6,
+                "optionality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Dorong pembagian yang lebih ketat",
+          "tradeoff": "Kamu berargumen demi porsi pokok lebih besar, mempertaruhkan ketenangan yang baru saja terbeli.",
+          "deltas": {
+            "interest_drag": -8,
+            "sleep_quality": -4,
+            "optionality": 2
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Fokus hasil perjuangan",
+              "text": "Perdebatan menjernihkan suasana. Kalian berdua sepakat memperketat penyangga untuk sementara.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "interest_drag": -10,
+                "cash_runway": -3,
+                "sleep_quality": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "interest_drag": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Malam yang perih",
+              "text": "Suara meninggi. Pembagian bertahan, tetapi kepercayaan tergores dan perlu kamu pulihkan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "interest_drag": -6,
+                "sleep_quality": -6,
+                "cash_runway": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum di Jembatan",
+      "narrative": "Empat bulan berjalan, pembagian bekerja dengan baik. Pokok utang turun, dana darurat mulai berdenyut, dan kamu menuntaskan modul sertifikasi di perjalanan pulang-pergi. Pasanganmu bertanya apakah akhirnya kalian bisa melonggarkan kendali sedikit.",
+      "prompt": "Apakah kamu melindungi momentum atau memberi diri kalian sedikit ruang napas?",
+      "scene": {
+        "caption": "Jembatan kereta saat fajar, laptop terbuka di pangkuanmu."
+      },
+      "zone": "transit_bridge",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "duo_close",
+      "prop": "laptop",
+      "why": {
+        "text": "Pembagiannya bertahan. Kemenangan kecil terus berlipat, begitu pula dorongan untuk bersantai.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pertahankan pembagian persis seperti semula",
+          "tradeoff": "Kamu menjaga disiplin, tetapi rutinitas mulai terasa kaku.",
+          "deltas": {
+            "interest_drag": -6,
+            "cash_runway": 4,
+            "sleep_quality": -2
+          },
+          "zone": "transit_bridge",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kemajuan stabil",
+              "text": "Angka-angka terus membaik. Kamu merasakan kepuasan tenang dari rencana yang kokoh.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "interest_drag": -8,
+                "cash_runway": 6,
+                "optionality": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "interest_drag": 35
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Rutinitas gelisah",
+              "text": "Kedisiplinan membuahkan hasil, namun kamu mendapati dirimu mendambakan sedikit ruang bernapas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "interest_drag": -5,
+                "sleep_quality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Longgarkan penyangga sedikit",
+          "tradeoff": "Kamu memberi ruang kelonggaran kecil, tetapi pengurangan pokok melambat.",
+          "deltas": {
+            "cash_runway": 6,
+            "interest_drag": 3,
+            "sleep_quality": 2
+          },
+          "zone": "transit_bridge",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Sedikit udara segar",
+              "text": "Kelonggaran kecil itu meredakan tekanan. Kalian berdua bernapas lebih lega dan melangkah terus.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "sleep_quality": 4,
+                "interest_drag": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Lereng licin",
+              "text": "Kelonggaran terasa nyaman, lalu kamu mengambilnya lagi. Pokok utang pun tersendat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 2,
+                "interest_drag": 5,
+                "optionality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Lipatgandakan fokus pada sertifikasi",
+          "tradeoff": "Kamu berinvestasi lebih besar di modal keahlian, tetapi utang mendapat perhatian lebih kecil.",
+          "deltas": {
+            "skill_capital": 8,
+            "interest_drag": 4,
+            "cash_runway": -3
+          },
+          "zone": "transit_bridge",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Pintu baru terbuka",
+              "text": "Sertifikasi itu membuka percakapan dengan manajermu mengenai kenaikan gaji.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "skill_capital": 10,
+                "optionality": 5,
+                "interest_drag": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "skill_capital": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Terentang terlalu tipis",
+              "text": "Jam belajar ekstra memakan waktu tidur. Kamu lulus ujian tetapi merasa letih luar biasa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "skill_capital": 6,
+                "sleep_quality": -5,
+                "interest_drag": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Gesekan di Meja",
+      "narrative": "Pembagian mulai goyah. Pasanganmu merasa penyangga terlalu tipis, dan kalian terus mengulang perdebatan yang sama. Pembiayaan ulang memang menghemat uang, tetapi ketegangan merampas tidurmu. Sesuatu harus mengalah.",
+      "prompt": "Bagaimana kamu menghadapi penolakan tersebut?",
+      "scene": {
+        "caption": "Meja dapur malam hari, kontrak tergeser ke tepi, wajah-wajah menegang."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Pembagian ini memicu gesekan. Kamu perlu memperbaikinya atau menghadapi kenyataan yang lebih pahit.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Berhenti sejenak dan negosiasikan ulang pembagiannya",
+          "tradeoff": "Kamu kehilangan sedikit momentum, tetapi mungkin menyelamatkan kemitraan.",
+          "deltas": {
+            "cash_runway": 4,
+            "interest_drag": 3,
+            "sleep_quality": 4
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "coin_stack",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kesepakatan baru",
+              "text": "Kalian sama-sama mengalah sedikit. Pembagian bergeser, tetapi ketegangan mereda.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 6,
+                "sleep_quality": 6,
+                "interest_drag": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Belum tuntas",
+              "text": "Kalian sepakat untuk tidak sepakat. Rencana tetap berjalan, tetapi kesunyian menggantung.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 2,
+                "sleep_quality": -2,
+                "interest_drag": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Bertahan teguh pada pembagian awal",
+          "tradeoff": "Kamu melindungi rencana, tetapi penolakan kian mengeras.",
+          "deltas": {
+            "interest_drag": -4,
+            "sleep_quality": -5,
+            "optionality": -2
+          },
+          "zone": "night_apartment",
+          "action": "read_contract",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kemajuan keras kepala",
+              "text": "Angka-angka membaik, namun meja makan malam membisu berhari-hari.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "interest_drag": -6,
+                "sleep_quality": -4,
+                "cash_runway": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "interest_drag": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Perang dingin",
+              "text": "Kamu memenangkan argumen. Pembagian bertahan, tetapi hubungan terasa rapuh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "interest_drag": -3,
+                "sleep_quality": -8,
+                "optionality": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Cari nasihat dari pihak luar",
+          "tradeoff": "Kamu melibatkan konselor keuangan, mengeluarkan uang dan menelan ego.",
+          "deltas": {
+            "cash_runway": -5,
+            "sleep_quality": 5,
+            "optionality": 3
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Sudut pandang baru",
+              "text": "Konselor membantumu melihat pembagian itu sebagai tujuan bersama, bukan tarik tambang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": -3,
+                "sleep_quality": 8,
+                "optionality": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Jalan memutar yang mahal",
+              "text": "Sesi itu menguras penyangga dan tidak sepenuhnya menjawab masalah. Kamu pulang masih ragu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": -8,
+                "sleep_quality": 2,
+                "optionality": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Menakar Cakrawala",
+      "narrative": "Delapan bulan berjalan, kamu berdiri di jendela kantor dan meninjau ulang segalanya. Pembagian melewati fase beratnya. Pokok utang lebih rendah, penyangga nyata, dan sertifikasi hampir rampung. Namun kamu bertanya-tanya apakah terlalu berhati-hati.",
+      "prompt": "Apakah kamu bertahan di jalur ini atau mendorong lebih jauh?",
+      "scene": {
+        "caption": "Jendela kantor tinggi saat senja, lampu kota mulai menyala."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Pembagian sudah bertahan. Sekarang kamu harus memutuskan untuk melindunginya atau meregangkannya.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tetap di jalur semula",
+          "tradeoff": "Kamu menjaga rute stabil, tetapi bertanya-tanya soal peluang yang terlewat.",
+          "deltas": {
+            "cash_runway": 5,
+            "interest_drag": -4,
+            "optionality": 2
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Keyakinan tenang",
+              "text": "Angka-angkanya kokoh. Kamu merasakan ketenangan dari rencana yang pas dengan hidupmu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "interest_drag": -6,
+                "sleep_quality": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Percikan ragu",
+              "text": "Kamu bertahan di jalur, namun suara kecil bertanya apakah kamu bermain terlalu aman.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 4,
+                "interest_drag": -3,
+                "optionality": 1
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Dorong porsi lebih besar ke pokok utang",
+          "tradeoff": "Kamu mempercepat pelunasan utang sambil menipiskan penyangga.",
+          "deltas": {
+            "interest_drag": -8,
+            "cash_runway": -5,
+            "sleep_quality": -2
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Utang menyusut cepat",
+              "text": "Pokok utang turun tajam. Kamu merasa lebih ringan, meski bantalan makin tipis.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "interest_drag": -10,
+                "cash_runway": -3,
+                "optionality": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "interest_drag": 30
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Es tipis",
+              "text": "Utang turun, tetapi penyangga berada di level berbahaya. Satu kejutan saja dan kamu terbuka.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "interest_drag": -8,
+                "cash_runway": -8,
+                "sleep_quality": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Investasikan lebih banyak ke dana indeks",
+          "tradeoff": "Kamu bertaruh pada pertumbuhan, menerima pengurangan utang yang lebih lambat.",
+          "deltas": {
+            "optionality": 6,
+            "interest_drag": 3,
+            "cash_runway": -2
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kepemilikan bertumbuh",
+              "text": "Dana indeks berkembang. Kamu merasakan kegembiraan tenang memiliki sebagian masa depan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "optionality": 8,
+                "cash_runway": 3,
+                "interest_drag": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "optionality": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Pasar bergejolak",
+              "text": "Dana indeks merosot. Kamu menyesali pilihan itu selagi utang masih bertahan lebih lama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "optionality": 4,
+                "interest_drag": 4,
+                "sleep_quality": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Perhitungan Bulan 12",
+      "title": "Buku Kas dan Kehidupan",
+      "narrative": "Setahun kemudian, kamu duduk di meja dapur dengan buku kas terbuka. Utang mengecil, penyangga ada, dan sertifikasi selesai. Namun tahun ini mengambil harga dalam bentuk tidur dan kepastian. Kamu bertanya pada diri sendiri apakah pembagian itu sepadan.",
+      "prompt": "Apa yang kamu katakan kepada dirimu sendiri tentang tahun ini?",
+      "scene": {
+        "caption": "Meja dapur saat fajar, buku kas dan kopi, setumpuk koin."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Tahun telah usai. Kamu harus menimbang hasil dari pembagian melawan biayanya.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Rayakan keseimbangannya",
+          "tradeoff": "Kamu menghargai kemenangan kecil, meski tidak ada satu pun yang dimaksimalkan.",
+          "deltas": {
+            "sleep_quality": 5,
+            "optionality": 3,
+            "cash_runway": 2
+          },
+          "zone": "home_desk",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Hidup yang seimbang",
+              "text": "Kamu menutup buku kas dengan rasa bangga yang tenang. Pembagiannya bertahan, dan kamu juga.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "sleep_quality": 8,
+                "optionality": 5,
+                "cash_runway": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "sleep_quality": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Perasaan bercampur",
+              "text": "Kamu melihat kemajuannya, tetapi ketegangan setahun masih terasa. Kamu membayangkan jalur yang tidak dipilih.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "sleep_quality": 2,
+                "optionality": 2,
+                "interest_drag": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Berkomitmen untuk satu tahun lagi",
+          "tradeoff": "Kamu melipatgandakan komitmen pada pembagian, berharap kemajuan lebih dalam.",
+          "deltas": {
+            "interest_drag": -5,
+            "skill_capital": 4,
+            "sleep_quality": -3
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Fokus baru",
+              "text": "Kamu memetakan tahun kedua dengan mata lebih jernih. Pembagian menjadi gaya hidup, bukan lari cepat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "interest_drag": -8,
+                "skill_capital": 6,
+                "optionality": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "interest_drag": 25
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelelahan datang",
+              "text": "Kamu berkomitmen, namun bayangan setahun lagi penuh disiplin terasa berat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "interest_drag": -4,
+                "sleep_quality": -6,
+                "skill_capital": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tinjau ulang pembagiannya",
+          "tradeoff": "Kamu mengakui rencana butuh perubahan, mempertaruhkan kemajuan yang sudah diraih.",
+          "deltas": {
+            "optionality": 5,
+            "cash_runway": -3,
+            "sleep_quality": 2
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Rencana lebih bijak",
+              "text": "Kamu dan pasanganmu merancang ulang pembagian berbekal pelajaran kemarin. Kini terasa lebih pas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "optionality": 7,
+                "sleep_quality": 5,
+                "cash_runway": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "optionality": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Belum tenang",
+              "text": "Peninjauan ulang membuka lagi perdebatan lama. Kamu menutup tahun tanpa kepastian arah ke depan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "optionality": 3,
+                "sleep_quality": -3,
+                "cash_runway": -4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "ledger",
+        {
+          "time": "day",
+          "obj": "runway_ledger"
+        }
+      ],
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    "dp_sh_bill": {
+      "id": "dp_sh_bill",
+      "chapter": "Peristiwa Dunia - Pengeluaran Mendadak",
+      "title": "Kerusakan Pemanas Air dan Tagihan Gigi Mendadak",
+      "narrative": "Dua keadaan darurat kecil datang di pekan yang sama: pemanas air rusak dan tambalan gigi mendesak, totalnya setara satu bulan pembayaran ekstra utang.",
+      "prompt": "Bagaimana kamu menutup tagihan tak terduga ini?",
+      "scene": {
+        "caption": "Meja kerja rumah yang tenang dengan lembar hitung terbuka dan dua surat tagihan."
+      },
+      "why": {
+        "text": "Rencana pelunasan tanpa penyangga cepat retak saat pengeluaran harian biasa menumpuk bersamaan.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "mechanic": [
+        "time_pressure",
+        "risk_management"
+      ],
+      "shock": true,
+      "stress": true,
+      "zone": "cafe_table",
+      "action": "look_horizon",
+      "mood": "storm",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jeda cicilan pokok ekstra satu bulan dan bayar tunai",
+          "tradeoff": "Menghindari kartu kredit berbunga tinggi baru, hanya sedikit memundurkan tanggal lunas.",
+          "deltas": {
+            "cash_runway": -4,
+            "sleep_quality": 4,
+            "interest_drag": -2
+          },
+          "outcomes": [
+            {
+              "id": "c1_1",
+              "title": "Uang tunai menutup tagihan tanpa utang baru",
+              "text": "Tetap tenang menjaga ritme pelunasan jangka panjangmu tetap utuh.",
+              "baseWeight": 65,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c1_2",
+              "title": "Uang tunai menutup tagihan tanpa utang baru.",
+              "text": "Tetap tenang menjaga ritme pelunasan jangka panjangmu tetap utuh.",
+              "baseWeight": 35,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        },
+        {
+          "id": "c2",
+          "label": "Gesek kredit untuk tagihan dan tetap serang pokok utang",
+          "tradeoff": "Menjaga rekor pelunasan tetap hidup di atas kertas, namun menambah beban APR tersembunyi.",
+          "deltas": {
+            "interest_drag": -5,
+            "sleep_quality": -4,
+            "optionality": 2
+          },
+          "outcomes": [
+            {
+              "id": "c2_1",
+              "title": "Rekor bertahan, meski komposisi utang bergeser",
+              "text": "Kamu mencapai target bulanan, namun memikul saldo sampingan menambah beban pikiran.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c2_2",
+              "title": "Rekor bertahan, meski komposisi utang bergeser.",
+              "text": "Kamu mencapai target bulanan, namun memikul saldo sampingan menambah beban pikiran.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        }
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "clean_break",
+      "title": "Putus Bersih",
+      "summary": "Utang lenyap lebih cepat dari dugaan. Kamu berdiri di cakrawala dengan saldo nol dan bantalan kas tipis namun nyata.",
+      "if": {
+        "min": {
+          "interest_drag": 70,
+          "cash_runway": 40
+        }
+      },
+      "uncertain": [
+        "Apakah ketiadaan dana darurat penuh akan menjadi masalah tahun depan",
+        "Apakah disiplin yang melunasi utang akan berlanjut ke kebiasaan menabung"
+      ],
+      "conclusion": {
+        "headline": "Kamu menukar kenyamanan demi kecepatan dan menang, tetapi jaring pengamannya tipis.",
+        "fitWhen": "Your income is steady and the debt rate is high enough that every extra dollar saved interest.",
+        "watchOut": "One uninsured medical bill could force you back onto credit cards at a worse rate.",
+        "takeaways": [
+          "Redirect the old payment amount into savings automatically the month the debt hits zero.",
+          "Build the emergency fund to three months before celebrating with any spending.",
+          "Keep the loan payoff confirmation in a folder for your credit report review."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "cushioned_slowdown",
+      "title": "Pelambatan Berbantalan",
+      "summary": "Dana daruratmu sehat, tetapi saldo utang nyaris tak bergerak. Bunga perlahan menggerogoti selisihnya.",
+      "if": {
+        "min": {
+          "cash_runway": 70,
+          "interest_drag": 30
+        }
+      },
+      "uncertain": [
+        "Apakah imbal hasil tabungan akan pernah mendekati suku bunga utang",
+        "Apakah kamu memakai penyangga sebagai alasan untuk menunda pelunasan"
+      ],
+      "conclusion": {
+        "headline": "Keamanan didahulukan, dan itu ada harganya. Penyangga memang nyata, bunganya pun nyata.",
+        "fitWhen": "Your income is unpredictable or you support family members who depend on you.",
+        "watchOut": "A permanent six-month buffer with a 6% debt is a slow leak, not a strategy.",
+        "takeaways": [
+          "Once the buffer hits six months, switch every extra dollar to the highest-rate debt.",
+          "Move the buffer to a high-yield account so it at least fights inflation.",
+          "Set a calendar reminder every quarter to rebalance the buffer versus the debt."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "split_equilibrium",
+      "title": "Keseimbangan Terbagi",
+      "summary": "Pembiayaan ulang berhasil. Utang, penyangga, dan investasi keahlian semuanya bergerak maju bersamaan. Tak ada yang dramatis, semuanya hidup.",
+      "if": {
+        "min": {
+          "optionality": 65,
+          "skill_capital": 65
+        }
+      },
+      "uncertain": [
+        "Apakah bunga pembiayaan ulang yang rendah akan bertahan penuh sepanjang tenor",
+        "Apakah investasi keahlian akan terbayar sebelum penyesuaian bunga berikutnya"
+      ],
+      "conclusion": {
+        "headline": "Kamu menolak memilih satu jalur dan membangun tiga. Lajunya lebih pelan tetapi pilihanmu lebih luas.",
+        "fitWhen": "You qualify for a lower rate and can stick to a written split without drifting.",
+        "watchOut": "Splitting attention can hide a growing debt if you stop tracking the principal.",
+        "takeaways": [
+          "Review the refinance terms for fees that could erase the rate savings.",
+          "Track the skill investment with a concrete income goal and a deadline.",
+          "Keep the split in writing and revisit it every six months."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "storm_buffer",
+      "title": "Penyangga Badai",
+      "summary": "PHK atau kejadian medis menghantam. Dana darurat meredam pukulannya. Utang menunggu, tetapi kamu tidak jatuh terpuruk.",
+      "if": {
+        "max": {
+          "cash_runway": 35
+        }
+      },
+      "uncertain": [
+        "Berapa lama penyangga bertahan jika krisis memanjang",
+        "Apakah cicilan minimum utang bisa dijeda tanpa denda"
+      ],
+      "conclusion": {
+        "headline": "Badai datang. Penyangga yang kamu bangun, atau gagal kamu bangun, menentukan seberapa keras pukulannya.",
+        "fitWhen": "Your income is volatile or your household has a single earner.",
+        "watchOut": "A thin buffer plus high-rate debt is the most fragile position in this scenario.",
+        "takeaways": [
+          "Call the lender before missing a payment and ask about hardship forbearance.",
+          "Cut every non-essential subscription the same week the crisis begins.",
+          "Rebuild the buffer to three months before resuming extra debt payments."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "quiet_compounder",
+      "title": "Pemupuk Tenang",
+      "summary": "Tak satu pun langkah yang dramatis. Selama dua tahun utang turun, penyangga tumbuh, dan sertifikasi baru menaikkan penghasilanmu. Neraca keuanganmu pulih diam-diam.",
+      "if": {},
+      "uncertain": [
+        "Apakah kenaikan penghasilan tetap akan datang tanpa sertifikasi tersebut",
+        "Apakah pelunasan lebih cepat bakal terasa lebih baik jika dilihat ke belakang"
+      ],
+      "conclusion": {
+        "headline": "Kamu memilih kesabaran ketimbang drama, dan angka-angka berlipat ganda memihakmu.",
+        "fitWhen": "You have steady income, moderate debt, and the temperament for slow consistent action.",
+        "watchOut": "Patience can become drift if you stop reviewing the numbers every quarter.",
+        "takeaways": [
+          "Automate the three-way split so discipline does not depend on mood.",
+          "Raise the debt payment every time your income increases.",
+          "Keep one month of expenses in checking and the rest in a separate high-yield account."
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Bandingkan imbal hasil uang tunaimu dengan bunga KPR sebelum memutuskan melunasi lebih awal.",
+      "detail": "Unggahan ini berargumen bahwa suku bunga KPR 3,1% tampak rendah sampai kamu membandingkannya dengan imbal hasil deposito dan produk pengelolaan kekayaan. Deposito tiga tahun hanya memberi di bawah 2% dan produk investasi tidak memberi jaminan, sehingga uang tunai menganggur kemungkinan menghasilkan lebih sedikit daripada biaya pinjaman. Penulis memaparkan contoh satu juta yuan untuk menunjukkan selisih tahunan dan mendorong pembaca menghitung angkanya sendiri sebelum melunasi lebih awal.",
+      "context": "Mortgage rate versus deposit yield",
+      "limitations": "Assumes stable rates and no investment skill",
+      "source_title": "Suku Bunga KPR Sudah 3,1%, Apakah Masih Perlu Melunasi KPR Lebih Awal?",
+      "excerpt": "是否要分开来算一算，通过计算就可以知道。 三点一的房贷利率看似不怎么高，但是你要是和手中的理财、存款比一比就会发现。目前三年期定期存款一般都在2%以下，而理财收益又没有保障。即你手上的现金，大概率赚不到房贷成本的钱，两者之间的差距每年都会亏损。 举例来说，就是某个具体的算法。贷款余额是100万元，年利率为3.1%，一年的利息大约为3万元。同样是存银行的一百万元，两年期也赚不到两万元，来来去去一年就",
+      "source_url": "https://www.zhihu.com/question/13151244182/answer/2111146037545063784",
+      "author_name": "上海融贷ALIEN",
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Melunasi lebih awal hanya cerdas jika uang tunaimu pasti mengalahkan bunga pinjaman.",
+      "detail": "Unggahan ini menyederhanakan soal pelunasan dini menjadi satu ujian: mampukah uangmu terus-menerus menghasilkan lebih tinggi daripada bunga KPR? Bunga pinjaman bersifat tetap dalam kontrak dan pasti, sementara imbal hasil investasi berfluktuasi dan harus dinilai pada skenario terburuk. Jika selisihnya hanya beberapa persepuluh poin, imbal hasil nyata dari melunasi lebih awal adalah ketenangan pikiran, bukan bunga yang dihemat. Lihat total bunga sepanjang tenor.",
+      "context": "One test for prepayment",
+      "limitations": "Ignores liquidity needs and job risk",
+      "source_title": "Melunasi KPR Lebih Awal Itu Cerdas atau Keliru?",
+      "excerpt": "提前还房贷划不划算，只看一条，你手里的钱能不能稳定跑赢房贷利率。 房贷利率写在合同里，是个确定的数，不用猜。 理财收益是浮动的，得按最差的情况算，不能按去年赚得最多那一年算。 两边一比，如果差额只有零点几个点，提前还贷赚的不是利息，是安心。 算账的时候别只看月供少了多少，要看整个还款期省下来的利息总额。 举个假设的例子，一百万贷款，利率百分之三点九，还剩二十年，提前还二十万，月供不变、按等额本息粗",
+      "source_url": "https://www.zhihu.com/question/650508084/answer/2105281499125831362",
+      "author_name": "玖有所思",
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Tahun-tahun awal pinjaman menanggung bunga paling besar, sehingga melunasi saat itu paling menguntungkan.",
+      "detail": "Unggahan ini membagi KPR ke dalam rentang lima tahunan dan menunjukkan porsi bunga turun dari lebih dari 75% pada lima tahun pertama menjadi di bawah 35% setelah tahun keenam belas. Melunasi lebih awal di rentang awal menghasilkan penghematan bunga terbesar. Penulis melunasi di tahun keempat dan kelima, menyebutnya titik paling ideal, dan mengingatkan pembaca bahwa bunga yang sudah telanjur dibayar bukan alasan untuk menghindari pelunasan sekarang.",
+      "context": "Interest share by loan year",
+      "limitations": "Specific to amortizing mortgage schedules",
+      "source_title": "Mengapa Banyak Orang Masih Melunasi Lebih Awal Saat Bunga KPR Serendah 3,1%?",
+      "excerpt": "・前5年： 每月还款中利息占比75%以上，提前还，效果炸裂 ・第6-10年： 利息占比逐步从70%降至50% - 提前还，效果优秀 ・第11-15年： 利息占比从50%降至35% - 提前还，效果良好 ・第16年以后： 利息占比低于35% - 提前还，效果递减 我的两笔操作分别在还贷第4年和第5年，都踩在了“极佳红利区”。 一个关键认知：沉没成本不是成本 很多人会说：“我都还了四五年利息了，现在提前还",
+      "source_url": "https://www.zhihu.com/question/12029496115/answer/2070906354311730599",
+      "author_name": "林林",
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Selisih lebar antara bunga simpanan dan pinjaman mendorong rumah tangga mengurangi utang dan melunasi lebih awal.",
+      "detail": "Unggahan ini menjelaskan bahwa ketika imbal hasil simpanan berada di kisaran 2,5% dan bunga pinjaman sekitar 5,2%, selisihnya melampaui 200 basis poin, sehingga memegang uang tunai berarti membayar bank. Dengan sedikitnya kanal investasi yang menarik, rumah tangga melunasi lebih awal untuk menghindari selisih negatif. Bank lalu menghadapi pilihan: menerima pelunasan lebih cepat dan risiko gagal bayar yang naik, atau memangkas bunga pinjaman berjalan untuk menjaga debitur dan margin.",
+      "context": "Spread-driven deleveraging",
+      "limitations": "Macro view, not personal advice",
+      "source_title": "Punya Uang Menganggur, Lebih Untung Lunasi KPR Lebih Awal atau Diinvestasikan?",
+      "excerpt": "原因就在高杠杆+存款贷款利差上，存款收益2.5%，贷款利率5.2%，有闲钱且市场缺乏投资渠道的结果就是，手里的储备白白的给银行付利息，利差超过200bp，当然市场进入了一个自发去杠杆的过程。 给银行两个选择，要么高息下提前还贷，赚不到未来的利差，甚至还有违约风险提升，要么降低存量房贷利率，降低存款贷款的利差，防止提前还债，稳住预期利润，银行赚的就是吸储放贷的钱，贷款还了，新增的门槛又低，违约风险高",
+      "source_url": "https://www.zhihu.com/question/1978057953316733169/answer/1978915504270878582",
+      "author_name": "王克丹",
+      "tags": [
+        "money",
+        "debt_payoff"
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "event": "dp_sh_bill",
+      "before": "a3a"
+    },
+    {
+      "event": "dp_sh_bill",
+      "before": "b3a"
+    }
+  ],
+  "sharedEvents": [
+    {
+      "id": "se_dp_sh_bill",
+      "eventId": "dp_sh_bill",
+      "shock": true,
+      "before": [
+        "a3a",
+        "b3a"
+      ],
+      "baseChance": 0.22,
+      "modifiers": [
+        {
+          "if": {
+            "world": {
+              "market_climate": "tight"
+            }
+          },
+          "add": 0.14
+        }
+      ]
+    }
+  ]
+}

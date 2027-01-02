@@ -1,0 +1,4297 @@
+{
+  "id": "elan_split_bet",
+  "cat": "money",
+  "order": 3,
+  "featured": true,
+  "category": "Keuangan & Kehidupan",
+  "minutes": 7,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v10_spotlight": true,
+  "duo": true,
+  "title": "Sisa $40 Juta, Dua Perusahaan Sekarat",
+  "question": "Sisa $40 Juta, Dua Perusahaan Sekarat",
+  "blurb": "Roketmu tinggal menyisakan satu peluncuran dan pabrik mobilmu hanya punya dana gaji untuk 72 jam sebelum keduanya runtuh.",
+  "anim": [
+    "lab",
+    {
+      "time": "night",
+      "obj": "stock_candle"
+    }
+  ],
+  "queries": [
+    "创业 资金链断裂 坚持还是放弃 真实经历"
+  ],
+  "indicators": [
+    {
+      "id": "cash_runway",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Ketahanan Kas",
+      "hint": "Berapa lama ruang bernapas yang masih bisa dibeli sisa $40 juta milikmu untuk kedua perusahaan."
+    },
+    {
+      "id": "time_pressure",
+      "icon": "clock",
+      "start": 50,
+      "label": "Tekanan Waktu",
+      "hint": "Gaji jatuh tempo dalam 72 jam, satu jendela peluncuran, dan putaran pendanaan yang bisa ditutup atau mati."
+    },
+    {
+      "id": "reputation",
+      "icon": "trending",
+      "start": 50,
+      "label": "Reputasi Publik",
+      "hint": "Apakah narasi pers bulan ini menyebutmu 'visioner' atau 'kisah peringatan'."
+    },
+    {
+      "id": "team_loyalty",
+      "icon": "users",
+      "start": 50,
+      "label": "Loyalitas Tim",
+      "hint": "Apakah para insinyur dan staf masih cukup percaya padamu untuk bertahan sedikit lebih lama tanpa gaji."
+    },
+    {
+      "id": "personal_fortress",
+      "icon": "heart",
+      "start": 50,
+      "label": "Benteng Pribadi",
+      "hint": "Keamanan keluarga, kesehatan, dan bagian hidupmu yang tidak bisa dibeli ulang dengan uang."
+    }
+  ],
+  "profile": [
+    {
+      "id": "identity_anchor",
+      "label": "Kegagalan mana yang akan terasa paling berat untuk kamu tanggung?",
+      "type": "select",
+      "why": "Ini menunjukkan kehilangan mana yang benar-benar akan kamu sesali, bukan mana yang terdengar paling mulia.",
+      "options": [
+        [
+          "rocket",
+          "Kehilangan misi luar angkasa yang saya kejar seumur hidup"
+        ],
+        [
+          "car",
+          "Kehilangan perusahaan konsumen yang bisa bertahan lebih lama dari saya"
+        ],
+        [
+          "control",
+          "Kehilangan hak untuk menentukan arah langkah saya sendiri"
+        ]
+      ],
+      "pillar": "gain"
+    },
+    {
+      "id": "risk_floor",
+      "label": "Apa batas bawahmu?",
+      "type": "select",
+      "why": "Batas bawahmu menentukan seberapa besar risiko yang berani kamu taruh dalam satu lemparan dadu.",
+      "options": [
+        [
+          "nothing",
+          "Saya akan mempertaruhkan semuanya sampai nol"
+        ],
+        [
+          "family",
+          "Saya akan melindungi keamanan keluarga sebelum taruhan apa pun"
+        ],
+        [
+          "name",
+          "Saya akan melindungi nama baik dan kredibilitas di atas segalanya"
+        ]
+      ],
+      "pillar": "protect"
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Bagi Dua Taruhannya",
+      "summary": "Bagi rata sisa $40 juta: $20 juta untuk menjaga OrbitalX bertahan melewati satu peluncuran terakhir, dan $20 juta untuk menjembatani VoltaMotors hingga pendanaan ditutup.",
+      "prologue": "Kamu menggambar dua kolom di papan tulis pukul 3 pagi. Dua puluh dan dua puluh. Tak satu pun perusahaan mendapat cukup dana, keduanya mendapat peluang, dan rekening pribadimu menjadi jaminan. CFO-mu bertanya apakah kamu sudah tidur. Kamu bilang padanya kamu akan tidur di bulan Januari.",
+      "best": [
+        "Kedua misi tetap hidup memasuki tahun baru",
+        "Mengirim sinyal keyakinan keras kepala yang bisa menarik para pendukung sejati"
+      ],
+      "costs": [
+        "Tak satu pun perusahaan punya cukup dana untuk menahan satu kesalahan kecil",
+        "Kebangkrutan pribadi total jika salah satu pihak gagal"
+      ],
+      "assumptions": [
+        "Peluncuran terakhir bisa berhasil dengan tim yang ada saat ini",
+        "Putaran pendanaan mobil bisa tutup sebelum dana jembatan habis terbakar"
+      ],
+      "zone": "lab",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "start_event": "a1",
+      "anim": [
+        "lab",
+        {
+          "time": "dusk",
+          "obj": "runway_ledger"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "All-In di Perusahaan Mobil",
+      "summary": "Tuangkan seluruh $40 juta ke VoltaMotors, tutup putaran pendanaan, dan biarkan OrbitalX tutup atau jual kekayaan intelektual serta asetnya secara terpisah.",
+      "prologue": "Kamu menyusuri hanggar roket untuk terakhir kalinya. Wahana terakhir berdiri di bawah lampu kerja, setengah jadi. Kamu menandatangani perintah penutupan lalu menyetir langsung ke pabrik mobil, tempat lini produksinya masih menyala.",
+      "best": [
+        "Memusatkan sumber daya pada aset konsumen dengan valuasi lebih tinggi",
+        "Putaran pendanaan mobil ditutup dengan neraca yang kredibel di belakangnya"
+      ],
+      "costs": [
+        "Misi luar angkasa seumur hidup berakhir di bawah pengawasanmu",
+        "Para insinyur roket yang loyal di-PHK pada bulan Desember"
+      ],
+      "assumptions": [
+        "Putaran pendanaan mobil tutup jika kamu menunjukkan komitmen penuh",
+        "Kekayaan intelektual dan aset OrbitalX menghasilkan kas yang berarti"
+      ],
+      "zone": "harbor",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "compass",
+      "start_event": "b1",
+      "anim": [
+        "harbor",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Bentengi Dana dan Serahkan Jabatan",
+      "summary": "Sisihkan $10 juta untuk keamanan pribadi dan keluarga, lalu masukkan investor luar pengendali yang mengambil jabatan CEO darimu demi menyelamatkan kedua perusahaan.",
+      "prologue": "Lembar kesepakatan itu empat halaman dan salah satunya mengambil jabatanmu. Kamu membacanya dua kali. Pengacaramu bilang ini kesepakatan paling layak di meja. Ibumu menelepon soal perceraian. Kamu menandatangani pagar pengaman untuk $10 juta itu lebih dulu.",
+      "best": [
+        "Keamanan keluarga terkunci sebelum hal lain sempat runtuh",
+        "Kedua perusahaan mendapat modal dan manajemen profesional"
+      ],
+      "costs": [
+        "Kamu kehilangan kendali atas visi yang kamu bangun",
+        "Kamu hanya menjadi anggota dewan dalam kisahmu sendiri"
+      ],
+      "assumptions": [
+        "Investor luar bisa mengelola perusahaan ini lebih baik darimu saat ini",
+        "Sisa sahammu lebih berharga daripada wewenangmu"
+      ],
+      "zone": "night_apartment",
+      "mood": "overcast",
+      "actorMode": "duo_split",
+      "prop": "heart_cracked",
+      "start_event": "c1",
+      "anim": [
+        "apartment",
+        {
+          "time": "overcast",
+          "obj": "split_heart_glass"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "narrative": "Pukul 3 pagi, Elan Marsk menggambar dua kolom di papan tulis: dua puluh dan dua puluh. CFO Dana Reyes memperingatkan bahwa gaji di VoltaMotors jatuh tempo dalam 72 jam sementara OrbitalX tinggal punya satu roket. Ia bertanya apakah Elan sudah tidur.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "handshake_split",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a2a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a2a",
+              "title": "Pembagian diteken pukul 3 pagi; kedua perusahaan dapat 30 hari",
+              "text": "Meneken dua puluh dan dua puluh di tempat menjaga lampu perakitan VoltaMotors tetap menyala dan membiayai persiapan landasan OrbitalX, tanpa margin cadangan."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a2b",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a2b",
+              "title": "Transfer terbagi membuat kedua kubu megap-megap tanpa margin",
+              "text": "Menandatangani pembagian rata malam ini mencegah penutupan seketika, namun Dana memperingatkan satu tagihan pemasok yang telat akan membuat kedua pembukuan memerah."
+            }
+          ],
+          "label": "Tandatangani alokasi pembagian itu malam ini.",
+          "tradeoff": "Memberi kedua perusahaan napas 30 hari, tanpa menyisakan ruang untuk satu kesalahan pun.",
+          "deltas": {},
+          "next": "a2a",
+          "flags": [
+            "split_allocated"
+          ],
+          "delayedEffects": [
+            {
+              "afterSteps": 2,
+              "deltas": {
+                "cash_runway": -6,
+                "time_pressure": -5
+              },
+              "title": "Gema Krisis Kas Taruhan Terbagi",
+              "text": "Membagi tipis sisa $40 juta membuat tak satu pun pihak punya bantalan saat tagihan mendesak berdatangan."
+            }
+          ],
+          "threatens": [
+            "financial_floor",
+            "health_sleep"
+          ]
+        },
+        {
+          "id": "c2",
+          "artObj": "secret_chat",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a2b",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a2a",
+              "title": "Panggilan dewan menyelaraskan persetujuan sebelum kas keluar",
+              "text": "Membangunkan Dana dan direktur kunci lebih dulu memberi perlindungan tata kelola yang bersih, sehingga transfer terbagi bisa bergerak sebelum pasar buka."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a2a",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a2b",
+              "title": "Tinjauan dewan membakar jam saat tenggat gaji menyusut",
+              "text": "Melewatkan pembagian lewat panggilan dewan menjaga etika tata kelola, sambil memakan enam jam menegangkan dari tenggat gaji VoltaMotors."
+            }
+          ],
+          "label": "Telepon Dana dan dewan lebih dulu.",
+          "tradeoff": "Menyelaraskan tata kelola sebelum mentransfer kas, mengorbankan jam berharga jelang gaji.",
+          "deltas": {},
+          "next": "a2b"
+        },
+        {
+          "id": "c3",
+          "artObj": "split_heart_glass",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a2a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a2a",
+              "title": "Rekening benteng pribadi melindungi batas aman keluarga",
+              "text": "Memindahkan separuh ke cadangan keluarga mengamankan masa depan anak-anakmu malam ini, memaksa tim operasional bertahan dengan setengah kas."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a2b",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a2b",
+              "title": "Dana yang dipagari memicu pembekuan transfer oleh Dana",
+              "text": "Mengalihkan $20 juta ke cadangan pribadi membuat Dana khawatir saat saldo turun; ia membekukan transfer keluar sampai kamu meneken jaminan pribadi."
+            }
+          ],
+          "label": "Pindahkan separuh secara diam-diam ke rekening benteng pribadi.",
+          "tradeoff": "Mengamankan jaring pengaman keluarga lebih dulu, membuat kedua perusahaan kekurangan dana operasional.",
+          "deltas": {},
+          "next": "a2a"
+        },
+        {
+          "id": "c4",
+          "if": {
+            "any": [
+              {
+                "flag": "p_runway_strong"
+              },
+              {
+                "flag": "p_network_strong"
+              }
+            ]
+          },
+          "label": "Sindikasikan surat utang jembatan 45 hari bersama dua pendukung awal yang loyal.",
+          "tradeoff": "Membeli waktu gaji tambahan tanpa menguras seluruh cadangan, sambil mendilusi ekuitas masa depan.",
+          "lockReason": "Requires strong personal cushion or loyal investor network.",
+          "deltas": {
+            "cash_runway": 6,
+            "team_loyalty": 4
+          },
+          "artObj": "runway_ledger",
+          "zone": "lab",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "title": "Dua pendukung mentransfer $8 juta semalam",
+              "text": "Rekam jejakmu menarik surat utang jembatan darurat, memberi kedua kantor ruang napas melewati Tahun Baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 10,
+                "time_pressure": -6,
+                "personal_fortress": 4
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_network_strong"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o4_2",
+              "title": "Syarat jembatan membawa waran yang berat",
+              "text": "Gaji dibayarkan tepat waktu, meski waran darurat itu memotong dalam kepemilikan pendirimu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 8,
+                "reputation": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_runway_tight"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "actorMode": "duo_tension",
+      "props": [
+        "contract",
+        "coin_stack"
+      ],
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "night",
+      "evidence": [],
+      "id": "a1",
+      "chapter": "Fase 1",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "lab",
+        {
+          "time": "dusk",
+          "obj": "runway_ledger"
+        }
+      ],
+      "scene": {
+        "caption": "Papan Kas Pukul 3 Pagi"
+      },
+      "why": {
+        "text": "Membagi sisa $40 juta secara merata menyelamatkan kedua perusahaan hari ini, tetapi memangkas napas kas masing-masing hingga batas kritis.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Papan Kas Pukul 3 Pagi",
+      "mechanic": [
+        "resource_allocation",
+        "time_pressure"
+      ],
+      "deadline": "72 jam",
+      "variants": [
+        {
+          "id": "v_fam",
+          "if": {
+            "profile": {
+              "risk_floor": "family"
+            }
+          },
+          "title": "Batas Keluarga dengan Tinta Merah",
+          "narrative": "Sebelum membagi $40 juta terakhir, kamu melingkari cadangan minimum untuk anak-anak dan rumah tanggamu dengan tinta merah. Membagi rata tanpa menyentuh garis pengaman itu membuat napas kedua perusahaan nyaris habis."
+        },
+        {
+          "id": "v_tight",
+          "if": {
+            "flag": "p_runway_tight"
+          },
+          "title": "Kantong Kosong di Balik Papan Tulis",
+          "narrative": "Cadangan pribadimu sudah nyaris nol. Setiap dolar yang ditransfer ke landasan roket atau pabrik mobil malam ini tidak lagi memiliki jaring pengaman jika salah satu terlambat tutup buku."
+        }
+      ]
+    },
+    "a2a": {
+      "narrative": "Dana Reyes mentransfer $20 juta untuk gaji VoltaMotors dan $20 juta untuk OrbitalX. Di kafe, direktur peluncuran Priya Nandakumar berkata roket terakhir butuh katup bahan bakar yang belum dibayar siapa pun. Mantan istri Elan menelepon soal berkas perceraian.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "term_sheet",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a3a",
+              "title": "Persetujuan katup di tempat menjaga landasan OrbitalX tetap hijau",
+              "text": "Membayar katup bahan bakar seketika menjaga peluncuran terakhir tetap sesuai jadwal, memberi OrbitalX satu peluang bersih ke orbit."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Tagihan katup menguras bantalan darurat gaji mobil",
+              "text": "Menyetujui katup roket menyelamatkan kesiapan peluncuran hari ini, sambil memaksa VoltaMotors mengorek cadangan lembur."
+            }
+          ],
+          "label": "Setujui pembelian katup di tempat.",
+          "tradeoff": "Menyelamatkan jendela peluncuran sesuai jadwal, menguras kas darurat gaji pabrik mobil.",
+          "deltas": {},
+          "next": "a3a"
+        },
+        {
+          "id": "c2",
+          "artObj": "silicon_wafer",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a3a",
+              "title": "Kanibalisasi roket cadangan menghemat kas dengan rapi",
+              "text": "Mengambil katup dari rangka cadangan menyelamatkan $3 juta kas gaji dan menjaga tim Priya bergerak menuju landasan."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Katup kanibal memicu kecemasan keandalan di landasan",
+              "text": "Mengambil komponen roket cadangan memang menghemat kas sekarang, namun para insinyur begadang dua malam menguji segel di bawah tekanan yang meningkat."
+            }
+          ],
+          "label": "Minta Priya mengambil suku cadang dari roket cadangan.",
+          "tradeoff": "Menghemat uang tunai di kas, mempertaruhkan keandalan perangkat keras di landasan.",
+          "deltas": {},
+          "next": "a4"
+        },
+        {
+          "id": "c3",
+          "artObj": "runway_ledger",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a4",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a3a",
+              "title": "Penundaan gaji mobil membiayai hitung mundur OrbitalX",
+              "text": "Menahan gaji VoltaMotors satu minggu menjaga propelan roket tetap mengalir, mengandalkan loyalitas pabrik bertahan hingga Jumat."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a3a",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Penundaan gaji memicu ancaman mogok di lantai pabrik",
+              "text": "Menunda gaji memang menyelamatkan kas perangkat keras roket, namun memicu bisik-bisik geram di lini VoltaMotors dan panggilan serikat pekerja."
+            }
+          ],
+          "label": "Minta Dana menunda gaji VoltaMotors selama seminggu.",
+          "tradeoff": "Menjaga aliran bahan bakar roket, mendorong staf pabrik yang loyal ke titik batas.",
+          "deltas": {},
+          "next": "a3a"
+        },
+        {
+          "id": "c4",
+          "label": "Tarik kredit jembatan darurat yang ditopang sisa ketahanan kas terverifikasi",
+          "tradeoff": "Memanfaatkan sisa bantalan kas untuk membuka jembatan jangka pendek tanpa melepas aset kekayaan intelektual.",
+          "if": {
+            "min": {
+              "cash_runway": 52
+            }
+          },
+          "deltas": {
+            "cash_runway": 8,
+            "time_pressure": 5,
+            "team_loyalty": 3
+          },
+          "zone": "ledger",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "artObj": "shield_boundary",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "baseWeight": 100,
+              "band": "high",
+              "title": "Fasilitas jembatan menutup gaji hari Jumat",
+              "text": "Sisa ketahanan kasmu meyakinkan meja kredit, memperpanjang ruang bernapas bagi kedua pabrik.",
+              "deltas": {},
+              "next": "a3a"
+            }
+          ],
+          "next": "a3a"
+        }
+      ],
+      "actorMode": "duo_close",
+      "props": [
+        "laptop",
+        "contract"
+      ],
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "evidence": [],
+      "id": "a2a",
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "lab",
+        {
+          "time": "dusk",
+          "obj": "runway_ledger"
+        }
+      ],
+      "scene": {
+        "caption": "Krisis Katup di Kafe"
+      },
+      "why": {
+        "text": "Ketika dana terbelah dan masalah teknis mendadak muncul di dua lini sekaligus, keputusan alokasi menentukan apakah satu proyek gagal di menit akhir.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Krisis Katup di Kafe",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "a2b": {
+      "narrative": "Dana Reyes menahan transfer sampai Elan menandatangani. Di gerbang bandara, Priya Nandakumar memohon pencairan bagian OrbitalX sementara bankir VoltaMotors, Marcus Vale, mengancam mundur dari putaran pendanaan. Kedua jam terus berdetak.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "dual_clock",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a3a",
+              "title": "Kedua transfer diteken di gerbang; jam kembali aman",
+              "text": "Meneken kedua transfer sebelum naik pesawat menyelamatkan gaji VoltaMotors dan menjaga landasan OrbitalX tetap hidup tepat saat penerbanganmu berangkat."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Transfer ganda di gerbang membuat kas perusahaan nyaris nol",
+              "text": "Membuka kedua penahanan membuat tim tetap bekerja malam ini, namun Dana mengirim tangkapan layar kas perusahaan yang tinggal uapnya."
+            }
+          ],
+          "label": "Tandatangani kedua transfer sebelum naik pesawat.",
+          "tradeoff": "Membuka hambatan gaji dan peluncuran sekaligus, mengosongkan tangki hingga nol.",
+          "deltas": {},
+          "next": "a3a"
+        },
+        {
+          "id": "c2",
+          "artObj": "stock_candle",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a4",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a3a",
+              "title": "Janji ekuitas tambahan mengunci jalur pendanaan Marcus",
+              "text": "Menawarkan pemanis kepada Marcus Vale menjaga putaran VoltaMotors tetap hidup tanpa menarik kas dari landasan OrbitalX."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a3a",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Konsesi ekuitas memangkas kendali pendiri secara tajam",
+              "text": "Memberi Marcus saham tambahan VoltaMotors memang menjembatani gaji hari ini, namun mendilusi hak suaramu secara permanen di bawah batas nyaman."
+            }
+          ],
+          "label": "Janjikan Marcus porsi saham VoltaMotors yang lebih besar.",
+          "tradeoff": "Menjembatani kas lewat dilusi ekuitas, mengecilkan kepemilikan pendirimu dalam jangka panjang.",
+          "deltas": {},
+          "next": "a4"
+        },
+        {
+          "id": "c3",
+          "artObj": "gavel_subpoena",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a3a",
+              "title": "Gadai kekayaan intelektual membeli likuiditas gaji darurat",
+              "text": "Mengizinkan Priya menjaminkan paten OrbitalX mendatangkan kas jembatan cepat, menjaga kedua tim tetap bekerja sepanjang minggu peluncuran."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Menggadaikan kekayaan intelektual OrbitalX meresahkan insinyur lama",
+              "text": "Menjadikan paten mahkota OrbitalX sebagai jaminan memang menenangkan bankir malam ini, namun para pemimpin propulsi inti merasa karya hidup mereka digadaikan."
+            }
+          ],
+          "label": "Minta Priya menjual hak kekayaan intelektual OrbitalX sebagai cadangan.",
+          "tradeoff": "Melindungi likuiditas gaji, menggadaikan aset kekayaan intelektual inti OrbitalX.",
+          "deltas": {},
+          "next": "a3a"
+        }
+      ],
+      "actorMode": "duo_tension",
+      "props": [
+        "suitcase",
+        "compass"
+      ],
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "storm",
+      "evidence": [],
+      "id": "a2b",
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "lab",
+        {
+          "time": "dusk",
+          "obj": "runway_ledger"
+        }
+      ],
+      "scene": {
+        "caption": "Transfer di Gerbang Bandara"
+      },
+      "why": {
+        "text": "Menahan pencairan dana sementara mitra perbankan dan tim peluncuran mendesak memaksa penentuan prioritas sebelum tenggat jatuh.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Transfer di Gerbang Bandara",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "a3a": {
+      "narrative": "Malam peluncuran. Priya Nandakumar menghitung mundur sementara Dana Reyes memantau buku besar VoltaMotors di layar kedua. Roket meluncur melewati menara. Ponsel Elan bergetar: Marcus Vale ingin penutupan pendanaan dimajukan ke waktu fajar.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "offer_letter",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a4",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a4",
+              "title": "Penerbangan malam menutup pendanaan Marcus saat fajar",
+              "text": "Mendarat langsung di kantor Marcus membuat penyelamatan VoltaMotors diteken saat matahari terbit, sementara Priya memantau masuknya orbit dari jauh."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Penutupan fajar selamatkan pabrik mobil; kamu lewatkan peluncuran roket",
+              "text": "Menandatangani dengan Marcus menyelamatkan solvabilitas VoltaMotors dengan bersih, namun melewatkan malam penentu OrbitalX menyakitkan bagimu dan Priya."
+            }
+          ],
+          "label": "Terbang langsung menemui Marcus dan tutup kesepakatan.",
+          "tradeoff": "Menutup pendanaan secara langsung, melewatkan momen peluncuran penentu OrbitalX.",
+          "deltas": {},
+          "next": "a4"
+        },
+        {
+          "id": "c2",
+          "artObj": "stage_mic",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a4",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a4",
+              "title": "Bertahan di ruang kendali menyaksikan muatan terlepas mulus",
+              "text": "Berdiri di belakang konsol Priya hingga pelepasan di orbit menyatukan tim roket dan membuktikan OrbitalX mampu menuntaskan misi di bawah tekanan."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Muatan sukses sementara Marcus berang atas penundaan fajar",
+              "text": "Menyaksikan satelit terlepas dengan aman mengangkat valuasi OrbitalX, namun Marcus menunda tanda tangan akhir karena kesal atas ketidakhadiranmu."
+            }
+          ],
+          "label": "Tetap bersama Priya hingga pelepasan muatan.",
+          "tradeoff": "Berdiri di samping kru roketmu, mengambil risiko Marcus menarik lembar kesepakatan mobil.",
+          "deltas": {},
+          "next": "a4"
+        },
+        {
+          "id": "c3",
+          "artObj": "shield_boundary",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "a4",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "a4",
+              "title": "Dana menutup pendanaan sendirian saat Elan beristirahat",
+              "text": "Mempercayakan penandatanganan fajar kepada Dana memberimu tidur tiga jam dan membuktikan jajaran pimpinanmu sanggup memikul beban."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "a4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "a4",
+              "title": "Delegasi penutupan fajar memicu keraguan bankir",
+              "text": "Mengirim Dana sendirian menjaga staminamu, meski Marcus mengeluh secara pribadi bahwa sang pendiri tidak menyisihkan satu jam untuk menutup kesepakatan."
+            }
+          ],
+          "label": "Kirim Dana untuk menutup kesepakatan sementara Elan tidur.",
+          "tradeoff": "Melindungi kesehatanmu dan mendelegasikan dengan baik, bertaruh Dana mampu menutup tanpa dirimu.",
+          "deltas": {},
+          "next": "a4"
+        }
+      ],
+      "actorMode": "solo",
+      "props": [
+        "heart_whole",
+        "laptop"
+      ],
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "evidence": [],
+      "id": "a3a",
+      "chapter": "Fase 3",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "lab",
+        {
+          "time": "dusk",
+          "obj": "runway_ledger"
+        }
+      ],
+      "scene": {
+        "caption": "Malam Peluncuran Layar Terbagi"
+      },
+      "why": {
+        "text": "Peluncuran roket sekaligus penyelamatan gaji pabrik adalah pertaruhan berisiko tinggi: satu gangguan kecil bisa menjatuhkan keduanya bersamaan.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Malam Peluncuran Layar Terbagi",
+      "mechanic": [
+        "conflict_resolution",
+        "delayed_consequence"
+      ],
+      "deadline": "24 jam",
+      "variants": [
+        {
+          "id": "a3a_v1",
+          "if": {
+            "max": {
+              "cash_runway": 48
+            }
+          },
+          "title": "Malam Peluncuran Layar Terbagi (Taruhan Tinggi)"
+        }
+      ]
+    },
+    "a4": {
+      "narrative": "Januari. Elan Marsk berdiri di gardu pandang saat Dana Reyes melaporkan kedua perusahaan masih hidup, tetapi rekening pribadinya nyaris nol. Priya Nandakumar bersulang untuk peluncuran. Marcus Vale meneken berkas. Surat cerai masih menunggu tanpa tanda tangan di atas meja.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "wedding_rings",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "@end",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "@end",
+              "title": "Surat cerai diteken; suasana pribadi akhirnya jernih",
+              "text": "Meneken kesepakatan penyelesaian mengakhiri ketidakpastian hukum berbulan-bulan, membersihkan mejamu untuk siklus pembangunan berikutnya."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "@end",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "@end",
+              "title": "Perceraian diteken menutup babak dengan biaya pribadi berat",
+              "text": "Menyelesaikan perceraian menyingkirkan gangguan domestik sekaligus menguras bantalan tabungan pribadi terakhir dari pembukuanmu."
+            }
+          ],
+          "label": "Tandatangani surat cerai dan mulai lembaran baru.",
+          "tradeoff": "Mengakhiri kebuntuan menyakitkan di rumah, membebaskan fokus dengan biaya pribadi yang besar.",
+          "deltas": {},
+          "next": "@end"
+        },
+        {
+          "id": "c2",
+          "artObj": "stock_candle",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "@end",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "@end",
+              "title": "Putaran institusional segar mengisi ulang kedua kas perusahaan",
+              "text": "Memanfaatkan keberhasilan orbit ke dalam penggalangan baru mendatangkan modal segar sembilan digit bagi kedua perusahaan."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "@end",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "@end",
+              "title": "Pendanaan baru bawa kas sekaligus batas kendali dewan yang ketat",
+              "text": "Menggalang modal institusional segar mengamankan gaji selama dua tahun, sekaligus mengikatmu pada pagar pengaman belanja yang lebih ketat."
+            }
+          ],
+          "label": "Galang putaran pendanaan baru untuk mengisi ulang ketahanan kas.",
+          "tradeoff": "Membangun ulang cadangan institusional dengan cepat, menerima pengawasan investor yang lebih ketat.",
+          "deltas": {},
+          "next": "@end"
+        },
+        {
+          "id": "c3",
+          "artObj": "compass_node",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "goto": "@end",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "@end",
+              "title": "Priya diangkat jadi CEO OrbitalX; warisan roket terus melaju",
+              "text": "Mempromosikan Priya menghargai insinyur yang menjaga landasan tetap utuh dan membuat OrbitalX berkembang di bawah kepemimpinan yang stabil."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "goto": "@end",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "@end",
+              "title": "Menyerahkan kursi CEO ke Priya membawa lega bercampur getir",
+              "text": "Mundur selangkah di OrbitalX mengangkat separuh beban berat dari bahumu, meski melihat orang lain menjalankan roketmu tetap terasa perih."
+            }
+          ],
+          "label": "Serahkan jabatan CEO OrbitalX kepada Priya.",
+          "tradeoff": "Menghargai eksekusi loyal dan membagi beban, melepas komando roket harian.",
+          "deltas": {},
+          "next": "@end"
+        }
+      ],
+      "actorMode": "duo_split",
+      "props": [
+        "heart_cracked",
+        "compass"
+      ],
+      "zone": "night_apartment",
+      "action": "headwind",
+      "mood": "dusk",
+      "evidence": [],
+      "id": "a4",
+      "chapter": "Fase 4",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "lab",
+        {
+          "time": "dusk",
+          "obj": "runway_ledger"
+        }
+      ],
+      "scene": {
+        "caption": "Tinjauan Januari"
+      },
+      "why": {
+        "text": "Berhasil menjaga kedua perusahaan tetap hidup dengan saldo pribadi nyaris nol membuka pertanyaan bagaimana menutup lubang kas berikutnya.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Tinjauan Januari",
+      "mechanic": [
+        "risk_management"
+      ]
+    },
+    "b1": {
+      "narrative": "Elan Marsk berdiri di lantai pabrik yang dingin saat gaji VoltaMotors berada di tepi tebing 72 jam. Priya, CFO-nya, menggeser lembar kesepakatan di atas kap sedan yang setengah dirakit. Para insinyur terakhir OrbitalX memandang dari ambang pintu, menunggunya memilih mobil di atas roket.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "term_sheet",
+          "outcome": "o1",
+          "label": "Tandatangani seluruh $40 juta ke VoltaMotors malam ini.",
+          "tradeoff": "Menyelamatkan gaji VoltaMotors seketika, menyegel nasib penutupan OrbitalX.",
+          "deltas": {},
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Seluruh $40 juta ditransfer ke lini mobil; pabrik sedan bergemuruh",
+              "text": "Meneken seluruh $40 juta untuk VoltaMotors menyelamatkan gaji seketika dan memicu sorakan di lini perakitan, sementara hanggar di seberang kota menjadi sunyi."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Taruhan penuh di mobil memicu duka penutupan OrbitalX",
+              "text": "Menyelamatkan VoltaMotors menjaga 800 pekerjaan pabrik tetap aman malam ini, sementara para insinyur terakhir OrbitalX melipat cetak biru mereka dalam diam."
+            }
+          ],
+          "threatens": [
+            "autonomy",
+            "relationship_trust"
+          ]
+        },
+        {
+          "id": "c2",
+          "artObj": "handshake_split",
+          "outcome": "o2",
+          "label": "Telepon pemimpin putaran dan tuntut syarat lebih adil sebelum menandatangani.",
+          "tradeoff": "Berjuang untuk valuasi lebih adil di bawah tekanan, mengambil risiko investor mundur.",
+          "deltas": {},
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Panggilan balik yang tegas menangkan syarat valuasi lebih bersih",
+              "text": "Menekan pemimpin putaran di bawah tekanan berhasil mencabut dua klausul likuidasi yang menghukum tanpa kehilangan transfer."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Penolakan lembar syarat menahan transfer lewat tengah malam",
+              "text": "Menuntut syarat valuasi lebih adil membuat pemimpin putaran berhenti sejenak; gaji baru cair terlambat beberapa jam di tengah panggilan jembatan panik."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "artObj": "runway_ledger",
+          "outcome": "o1",
+          "label": "Minta Priya transfer gaji dulu dan bernegosiasi belakangan.",
+          "tradeoff": "Membeli niat baik di lantai pabrik, melemahkan daya tawar di meja perundingan.",
+          "deltas": {},
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b2a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Gaji pabrik dibayar dulu; lantai produksi bersatu",
+              "text": "Mentransfer gaji sebelum memperdebatkan syarat menuai loyalitas kuat dari kepala pabrik yang bekerja lembur ganda demi mengejar target sedan."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b2b",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Transfer dini menguras daya tawar di meja perundingan pagi",
+              "text": "Mengeluarkan kas gaji sebelum meneken mengurangi daya tawarmu; Halden Voss memperketat tuntutan dewan saat fajar."
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "if": {
+            "flag": "p_network_strong"
+          },
+          "label": "Lisensikan hak kekayaan intelektual peluncuran OrbitalX ke mitra pertahanan strategis demi kas.",
+          "tradeoff": "Menyelamatkan gaji VoltaMotors dan mempertahankan insinyur roket, sambil melepas kendali tunggal kekayaan intelektual.",
+          "lockReason": "Requires strong external partner network.",
+          "deltas": {
+            "cash_runway": 5,
+            "reputation": 4
+          },
+          "artObj": "compass_node",
+          "zone": "harbor",
+          "action": "talk_table",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "title": "Lisensi strategis tutup sebelum tenggat gaji",
+              "text": "Lisensi non-eksklusif $12 juta menjaga kru roket tetap dibayar dan membuat putaran mobil tutup dengan bersih.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 10,
+                "team_loyalty": 6
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_network_strong"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o4_2",
+              "title": "Mitra menuntut eksklusivitas tonggak target",
+              "text": "Kas mendarat tepat waktu untuk gaji hari Jumat, meski hak propulsi kunci terkunci dalam pengawasan bersama.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "cash_runway": 6,
+                "personal_fortress": 2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "flag": "p_runway_tight"
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "indicatorModifiers": {
+            "cash_runway": -10,
+            "team_loyalty": 5
+          },
+          "next": "b2a"
+        },
+        "o2": {
+          "baseWeight": 40,
+          "indicatorModifiers": {
+            "time_pressure": 10,
+            "reputation": -5
+          },
+          "next": "b2b"
+        }
+      },
+      "actorMode": "duo_tension",
+      "props": [
+        "contract",
+        "suitcase"
+      ],
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "night",
+      "id": "b1",
+      "chapter": "Fase 1",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "harbor",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "scene": {
+        "caption": "Tebing Gaji 72 Jam"
+      },
+      "why": {
+        "text": "Memprioritaskan gaji pabrik yang jatuh tempo dalam 72 jam menjaga lini produksi berjalan, dengan risiko menunda atau mengorbankan rencana roket.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Tebing Gaji 72 Jam",
+      "mechanic": [
+        "resource_allocation",
+        "time_pressure"
+      ],
+      "deadline": "72 jam",
+      "variants": [
+        {
+          "id": "v_rocket",
+          "if": {
+            "profile": {
+              "identity_anchor": "rocket"
+            }
+          },
+          "title": "Meninggalkan Landasan di Belakang",
+          "narrative": "Karena penerbangan antariksa adalah mimpi yang memulai semua ini, mematikan OrbitalX demi menyelamatkan gaji pabrik mobil terasa seperti memotong ambisimu sendiri agar bisa selamat melewati hari Jumat."
+        },
+        {
+          "id": "v_car",
+          "if": {
+            "profile": {
+              "identity_anchor": "car"
+            }
+          },
+          "title": "Mempertahankan Lini Pabrik",
+          "narrative": "Kamu percaya produsen mobil konsumen punya jalur skala yang lebih jelas. Memusatkan seluruh $40 juta di sini selaras dengan jangkarmu, meski mem-PHK insinyur roket di bulan Desember tetap terasa berat."
+        }
+      ]
+    },
+    "b2a": {
+      "narrative": "Uang mendarat dan lini produksi berjalan lagi, tetapi Priya memperingatkan laju bakar kas masih melampaui uang yang ada. Anggota dewan Halden Voss mendesak penjualan hak kekayaan intelektual OrbitalX sebelum Jumat. Di hanggar, insinyur Mara memohon Elan menyelamatkan roket terakhir. Dua kebakaran, satu dompet.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "gavel_subpoena",
+          "outcome": "o1",
+          "label": "Jual paten OrbitalX ke pembeli pilihan Halden dan danai mobil.",
+          "tradeoff": "Memperpanjang napas mobil secara menentukan, mengubur misi luar angkasa seumur hidup OrbitalX.",
+          "deltas": {},
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Penjualan paten OrbitalX danai penuh peningkatan produksi sedan",
+              "text": "Menjual paten propulsi OrbitalX ke pembeli Halden menghapus risiko kebangkrutan lini mobil dan membiayai perkakas hingga peluncuran."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Penjualan paten selamatkan VoltaMotors, kubur mimpi roket",
+              "text": "Menutup penjualan kekayaan intelektual mengisi penuh rekening perusahaan mobil sementara Mara berjalan keluar dari hanggar yang tutup membawa kardus."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "artObj": "stage_mic",
+          "outcome": "o2",
+          "label": "Janjikan Mara satu peluncuran terakhir, didanai dari anggaran pemasaran mobil.",
+          "tradeoff": "Menghormati kru roketmu untuk terakhir kali, membebani anggaran peluncuran VoltaMotors.",
+          "deltas": {},
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Kas pemasaran mobil biayai peluncuran akhir yang gemilang",
+              "text": "Mengalihkan anggaran iklan VoltaMotors memberi roket Mara perpisahan megah yang sekaligus menjadi publisitas global gratis bagi sedan tersebut."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Penarikan dana pemasaran membebani dorongan pra-pemesanan sedan",
+              "text": "Membiayai peluncuran akhir Mara dari iklan mobil memicu semangat insinyur antariksa, sementara kepala penjualan VoltaMotors memperingatkan pemesanan Q1 merosot."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "artObj": "dual_clock",
+          "outcome": "o1",
+          "label": "Minta Priya menyusun ulang proyeksi dan beli waktu seminggu sebelum memutuskan.",
+          "tradeoff": "Mendapatkan angka lebih bersih sebelum memotong dalam, membakar satu minggu gaji lagi.",
+          "deltas": {},
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Proyeksi ulang tujuh hari temukan penghematan pemasok tersembunyi",
+              "text": "Meminta Priya memodelkan setiap pos pengeluaran membeli waktu seminggu dan menemukan $4 juta deposit perkakas yang bisa dinegosiasi ulang."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Jeda tujuh hari membakar kas berharga tanpa gencatan senjata",
+              "text": "Menunggu seminggu untuk lembar hitung baru tidak memuaskan Halden maupun Mara, menghabiskan satu juta dolar lagi untuk biaya diam."
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "label": "Tarik kredit jembatan darurat yang ditopang sisa ketahanan kas terverifikasi",
+          "tradeoff": "Memanfaatkan sisa bantalan kas untuk membuka jembatan jangka pendek tanpa melepas aset kekayaan intelektual.",
+          "if": {
+            "min": {
+              "cash_runway": 52
+            }
+          },
+          "deltas": {
+            "cash_runway": 8,
+            "time_pressure": 5,
+            "team_loyalty": 3
+          },
+          "zone": "ledger",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "artObj": "shield_boundary",
+          "outcomes": [
+            {
+              "id": "o4_1",
+              "baseWeight": 100,
+              "band": "high",
+              "title": "Fasilitas jembatan menutup gaji hari Jumat",
+              "text": "Sisa ketahanan kasmu meyakinkan meja kredit, memperpanjang ruang bernapas bagi kedua pabrik.",
+              "deltas": {},
+              "next": "b3a"
+            }
+          ],
+          "next": "b3a"
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "indicatorModifiers": {
+            "cash_runway": 10,
+            "team_loyalty": -10
+          },
+          "next": "b3a"
+        },
+        "o2": {
+          "baseWeight": 40,
+          "indicatorModifiers": {
+            "reputation": 5,
+            "time_pressure": 10
+          },
+          "next": "b4"
+        }
+      },
+      "actorMode": "duo_split",
+      "props": [
+        "heart_cracked",
+        "laptop"
+      ],
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dusk",
+      "id": "b2a",
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "harbor",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "scene": {
+        "caption": "Triase di Hanggar Dingin"
+      },
+      "why": {
+        "text": "Penyelamatan gaji sesaat tidak menghentikan laju bakar kas; tanpa pemotongan biaya atau dana segar, tekanan dewan akan segera meningkat.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Triase di Hanggar Dingin",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "b2b": {
+      "narrative": "Halden Voss menunda putaran pendanaan, menuntut kursi dewan dan valuasi lebih rendah. Priya menahan gaji dengan seutas benang sementara mantan istri Elan meninggalkan pesan suara soal penyelesaian cerai. Di gerbang bandara, Mara menghadangnya: kru roket terakhir akan mundur jika ia tak menjawab.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "offer_letter",
+          "outcome": "o1",
+          "label": "Terima syarat Halden untuk menutup putaran sekarang.",
+          "tradeoff": "Menjamin kas bertahan hidup malam ini, menyerahkan kendali dalam dan dilusi kepada Halden.",
+          "deltas": {},
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Syarat keras Halden tutup putaran; lampu pabrik tetap menyala",
+              "text": "Menerima kursi dewan Halden dan valuasi lebih rendah mengakhiri krisis kas malam ini serta menjaga setiap tukang las sedan tetap bekerja."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Putaran penyelamatan serahkan kemudi dewan ke Halden Voss",
+              "text": "Mengambil kesepakatan Halden menyelamatkan VoltaMotors dari kebangkrutan sekaligus menjadikannya penguasa nyata di balik kursi CEO-mu."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "artObj": "compass_node",
+          "outcome": "o2",
+          "label": "Tinggalkan Halden dan tawarkan ke dana pesaing malam ini.",
+          "tradeoff": "Menolak syarat predatoris demi prinsip, mempertaruhkan segalanya pada presentasi semalam.",
+          "deltas": {},
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Presentasi semalam ke pesaing menghasilkan lembar syarat lebih bersih",
+              "text": "Meninggalkan Halden dan mempresentasikan ke dana pesaing hingga pukul 4 pagi menghasilkan tawaran penyelamatan lebih bersih dengan suara pendiri tetap utuh."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Presentasi tengah malam ke pesaing gagal; kamu kembali dengan posisi lebih buruk",
+              "text": "Meninggalkan Halden membuatmu pulang dengan tangan hampa hingga fajar, memaksamu menerima syarat yang lebih keras keesokan siangnya."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "artObj": "runway_ledger",
+          "outcome": "o1",
+          "label": "Minta Priya menjembatani gaji dengan uang pribadinya.",
+          "tradeoff": "Melindungi tabel kepemilikan saham, mengalihkan beban pribadi yang tak tertahankan ke pundak Priya.",
+          "deltas": {},
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b3a",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Jembatan pribadi Priya menjaga utuh struktur kepemilikan saham",
+              "text": "Priya menguras tabungannya untuk menutup gaji hari Jumat, menjaga struktur ekuitasmu sekaligus meletakkan utang budi mendalam di bahumu."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Jembatan pribadi memberi tekanan berat pada CFO yang loyal",
+              "text": "Memakai kas pribadi Priya menyelamatkan sahammu malam ini, namun melihat CFO-mu mempertaruhkan rumahnya demi gaji meninggalkan ketegangan pahit."
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "indicatorModifiers": {
+            "cash_runway": 10,
+            "personal_fortress": -10
+          },
+          "next": "b3a"
+        },
+        "o2": {
+          "baseWeight": 40,
+          "indicatorModifiers": {
+            "reputation": 5,
+            "time_pressure": 10
+          },
+          "next": "b4"
+        }
+      },
+      "actorMode": "duo_close",
+      "props": [
+        "contract",
+        "coin_stack"
+      ],
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "storm",
+      "id": "b2b",
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "harbor",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "scene": {
+        "caption": "Tekanan Valuasi dari Halden"
+      },
+      "why": {
+        "text": "Ketika investor menahan putaran pendanaan demi kursi dewan dan valuasi lebih rendah, tekanan kas memaksa kompromi kendali.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Tekanan Valuasi dari Halden",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "b3a": {
+      "narrative": "Putaran pendanaan tutup, tetapi Halden Voss kini mengendalikan dewan dan Priya melaporkan laju bakar masih melampaui kas. Mara mengirim foto terakhir dari hanggar yang tutup, roket terakhir dijual sebagai besi tua. Elan harus memutuskan akan menjadi apa perusahaan mobil itu, dan menjadi siapa dirinya di dalamnya.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "stage_mic",
+          "outcome": "o1",
+          "label": "Umumkan tanggal peluncuran publik dan pertaruhkan namanya di sana.",
+          "tradeoff": "Memacu antusiasme pasar di sekitar tanggal pasti, tanpa menyisakan ruang untuk penundaan.",
+          "deltas": {},
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Tanggal peluncuran publik tarik pembeli dan uang tanda jadi",
+              "text": "Mempertaruhkan namamu pada tanggal pengiriman pasti memicu 25.000 deposit sedan baru dalam 48 jam, memberi oksigen segar bagi arus kas."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Janji peluncuran publik jebak pabrik dalam kerja lembur brutal",
+              "text": "Menetapkan tanggal rilis publik mendongkrak pra-pemesanan sekaligus mengunci insinyur pabrik dalam minggu kerja 100 jam tanpa toleransi cacat."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "artObj": "stock_candle",
+          "outcome": "o2",
+          "label": "Jual saham pribadi diam-diam untuk memperpanjang ketahanan kas.",
+          "tradeoff": "Memperpanjang napas tanpa pertarungan dewan, mengecilkan kepemilikanmu dan memicu keraguan.",
+          "deltas": {},
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Penjualan saham senyap perpanjang kas mobil enam bulan",
+              "text": "Menjual saham pribadi di luar pasar menjaga VoltaMotors tetap berjalan enam bulan lagi tanpa memberi Halden satu suara tambahan pun."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Penjualan saham pribadi bocor dan memicu aksi jual kosong",
+              "text": "Melepas saham pendiri membeli kas gaji hari ini, sampai berkas regulasi bocor dan penjual kosong menggempur saham VoltaMotors."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "artObj": "handshake_split",
+          "outcome": "o1",
+          "label": "Serahkan jabatan CEO ke pilihan Halden dan bertahan sebagai pendiri.",
+          "tradeoff": "Meraih dukungan operasional yang tenang, menerima status sekunder di perusahaanmu sendiri.",
+          "deltas": {},
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Penunjukan CEO profesional tenangkan Halden dan rantai pasok",
+              "text": "Melangkah ke peran pendiri-arsitek di bawah eksekutif pilihan Halden membawa kredit rantai pasok instan dan ritme produksi yang stabil."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "b4",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Demosi pendiri selamatkan perusahaan sambil menusuk ego",
+              "text": "Menyerahkan ruang sudut ke pilihan Halden menstabilkan VoltaMotors dengan rapi, menjadikanmu tamu terhormat di perusahaan yang kamu bangun."
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "indicatorModifiers": {
+            "reputation": 10,
+            "team_loyalty": -5
+          },
+          "next": "b4"
+        },
+        "o2": {
+          "baseWeight": 40,
+          "indicatorModifiers": {
+            "cash_runway": 10,
+            "personal_fortress": -10
+          },
+          "next": "b4"
+        }
+      },
+      "actorMode": "solo",
+      "props": [
+        "heart_whole",
+        "compass"
+      ],
+      "zone": "night_apartment",
+      "action": "work_laptop",
+      "mood": "night",
+      "id": "b3a",
+      "chapter": "Fase 3",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "harbor",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "scene": {
+        "caption": "Risiko Pengambilalihan Ruang Dewan"
+      },
+      "why": {
+        "text": "Pendanaan yang datang bersama pengambilalihan dewan memulihkan kas jangka pendek, tetapi mengancam posisi pendiri saat krisis berikutnya tiba.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Risiko Pengambilalihan Ruang Dewan",
+      "mechanic": [
+        "conflict_resolution",
+        "delayed_consequence"
+      ],
+      "deadline": "24 jam",
+      "variants": [
+        {
+          "id": "b3a_v1",
+          "if": {
+            "max": {
+              "cash_runway": 48
+            }
+          },
+          "title": "Risiko Pengambilalihan Ruang Dewan (Taruhan Tinggi)"
+        }
+      ]
+    },
+    "b4": {
+      "narrative": "Fajar menyingsing di atas pabrik saat sedan VoltaMotors pertama meluncur keluar dari lini produksi. Priya membacakan angka ketahanan kas dengan lantang. Halden Voss tersenyum dari meja dewan. Surat pengunduran diri Mara tergeletak belum dibuka di meja Elan, dan hanggar roket berdiri gelap di belakangnya.",
+      "choices": [
+        {
+          "id": "c1",
+          "artObj": "wedding_rings",
+          "outcome": "o1",
+          "label": "Kendarai mobil pertama ke rumah Mara dan minta maaf.",
+          "tradeoff": "Menunjukkan kerendahan hati dan hasil nyata, tak mampu menghapus berbulan-bulan ketidakhadiran.",
+          "deltas": {},
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Sedan pertama di depan pintu Mara meredakan keretakan sunyi",
+              "text": "Mengendarai unit produksi #001 ke rumah Mara memang tidak membuka kembali hanggar yang tutup, namun ia menyentuh kap mesin dan berbisik selamat."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Permintaan maaf dengan sedan disambut anggukan sopan yang berjarak",
+              "text": "Memarkir mobil baru di luar pintu Mara menunjukkan kamu terus berjuang, meski ia mengembalikan kunci hanggarnya tanpa melangkah masuk."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "artObj": "stage_mic",
+          "outcome": "o2",
+          "label": "Panggil rapat seluruh karyawan dan janjikan mobil ini akan membiayai roket berikutnya.",
+          "tradeoff": "Menjaga mimpi tetap hidup bagi para insinyur, berisiko menjanjikan terlalu banyak di atas kas yang rapuh.",
+          "deltas": {},
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Janji roket di rapat akbar nyalakan kembali semangat pabrik",
+              "text": "Menjanjikan laba sedan akan membangun wahana peluncuran berikutnya mengundang tepuk tangan gemuruh dari insinyur yang sempat takut mimpi itu mati."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Janji roket besar memicu lirikan skeptis anggaran dari Halden",
+              "text": "Menginspirasi lantai produksi dengan sumpah roket masa depan mengangkat moral hari ini, sementara Halden mengingatkan bahwa mobil masih menanggung utang dua miliar."
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "artObj": "split_heart_glass",
+          "outcome": "o1",
+          "label": "Berdiri sendirian di gardu pandang dan ikhlaskan masa lalu.",
+          "tradeoff": "Meraih ketenangan batin setelah badai, menerima babak yang telah tertutup.",
+          "deltas": {},
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "title": "Kesunyian di gardu pandang bawa kedamaian saat matahari terbit",
+              "text": "Berdiri sendirian di atas lembah saat sedan pertama meluncur keluar, kamu akhirnya memaafkan dirimu sendiri karena memilih bertahan hidup daripada kesempurnaan."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "next": "@end",
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "title": "Kemenangan fajar yang sunyi terasa lebih sepi daripada kegagalan",
+              "text": "Kamu menyelamatkan VoltaMotors dari jurang, namun menyaksikan matahari terbit sendirian bersama amplop Mara yang belum dibuka membuktikan bertahan hidup punya bebannya sendiri."
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "o1": {
+          "baseWeight": 60,
+          "indicatorModifiers": {
+            "team_loyalty": 10,
+            "personal_fortress": 5
+          },
+          "next": "@end"
+        },
+        "o2": {
+          "baseWeight": 40,
+          "indicatorModifiers": {
+            "reputation": 5,
+            "cash_runway": -5
+          },
+          "next": "@end"
+        }
+      },
+      "actorMode": "duo_close",
+      "props": [
+        "heart_whole",
+        "suitcase"
+      ],
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "id": "b4",
+      "chapter": "Fase 4",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "harbor",
+        {
+          "time": "dawn",
+          "obj": "compass_node"
+        }
+      ],
+      "scene": {
+        "caption": "Sedan Pertama Keluar dari Lini"
+      },
+      "why": {
+        "text": "Sedan pertama yang keluar dari lini memberi bukti produksi nyata, meski ketahanan kas masih tipis untuk kesalahan berikutnya.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Sedan Pertama Keluar dari Lini",
+      "mechanic": [
+        "risk_management"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "narrative": "Elan Marsk menyisihkan $10 juta di meja kerjanya di rumah sementara surat cerai dan tagihan gaji menumpuk. Pengacaranya, Dana, memperingatkan bahwa investor pengendali menginginkan jabatan CEO-nya. Ibumu menelepon soal perceraian saat jam terus berdetak menuju kebangkrutan Natal.",
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "props": [
+        "contract",
+        "laptop"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tandatangani pagar pengaman $10 juta lebih dulu",
+          "artObj": "shield_boundary",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Pagar pengaman keluarga $10 juta diteken sebelum badai pecah",
+              "text": "Mengunci $10 juta di meja rumah melindungi batas aman keluargamu secara permanen, bahkan saat telepon investor kian gencar."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2b",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Tanda tangan pagar pengaman memicu tim Victor Hale menuntut kursi CEO",
+              "text": "Mengamankan cadangan keluarga $10 juta menenangkan ibumu, sementara penasihat hukum Victor Hale menjadikan transfer itu alasan menuntut jabatan CEO-mu."
+            }
+          ],
+          "tradeoff": "Melindungi keamanan keluarga sebelum badai menghantam, memperkecil daya ungkit operasional.",
+          "deltas": {},
+          "next": "c2a"
+        },
+        {
+          "id": "c2",
+          "label": "Telepon Dana untuk menegosiasikan ulang syaratnya",
+          "artObj": "term_sheet",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Dana memangkas klausul penarikan terburuk Hale dalam semalam",
+              "text": "Menelepon Dana lebih dulu memberi kesempatan pengacaramu melunakkan klausul tanggung jawab pribadi Hale sebelum kebangkrutan Natal menghantam."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2b",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Negosiasi ulang molor sementara gaji Natal kian dekat",
+              "text": "Mendorong Dana bernegosiasi memang memberi redaksi hukum lebih baik, namun pemasok pabrik mengancam menghentikan pengiriman sebelum pembicaraan selesai."
+            }
+          ],
+          "tradeoff": "Menguji apakah Dana bisa melunakkan syarat investor, menunda likuiditas darurat.",
+          "deltas": {},
+          "next": "c2b"
+        },
+        {
+          "id": "c3",
+          "label": "Tunda dan konsultasikan dengan ibumu",
+          "artObj": "split_heart_glass",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Nasihat tenang ibu menjangkar prioritas sebelum pemungutan suara",
+              "text": "Berhenti sejenak mendengar suara ibumu mengingatkan bahwa perusahaan bisa dibangun ulang sedangkan ikatan keluarga yang pecah tidak."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c2b",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Jeda keluarga habiskan 12 jam dalam pembicaraan penyelamatan",
+              "text": "Meluangkan waktu berkonsultasi dengan ibumu membumikan nilaimu malam ini, sementara Victor Hale menaikkan tuntutannya satu kursi dewan tambahan."
+            }
+          ],
+          "tradeoff": "Menghormati nasihat keluarga lebih dulu, kehilangan momentum saat jam terus berdetak.",
+          "deltas": {},
+          "next": "c2a"
+        }
+      ],
+      "chapter": "Fase 1",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "apartment",
+        {
+          "time": "overcast",
+          "obj": "split_heart_glass"
+        }
+      ],
+      "scene": {
+        "caption": "Pagar Pengaman $10 Juta"
+      },
+      "why": {
+        "text": "Memasang pagar pengaman $10 juta melindungi kestabilan pribadi di tengah tekanan perceraian dan gaji, tetapi membatasi modal yang bisa dipertaruhkan.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Pagar Pengaman $10 Juta",
+      "mechanic": [
+        "resource_allocation",
+        "time_pressure"
+      ],
+      "deadline": "72 jam",
+      "variants": [
+        {
+          "id": "v_ctrl",
+          "if": {
+            "profile": {
+              "identity_anchor": "control"
+            }
+          },
+          "title": "Jabatan di Atas Garis Tanda Tangan",
+          "narrative": "Kamu selalu takut kehilangan kendali atas arahmu sendiri. Kini lembar syarat penyelamatan meminta kursi CEO-mu sebagai imbalan menyelamatkan kedua daftar gaji dan mengunci pagar keluarga $10 juta."
+        },
+        {
+          "id": "v_dep",
+          "if": {
+            "flag": "p_has_dependents"
+          },
+          "title": "Tanggungan yang Menanti Stabilitas",
+          "narrative": "Dengan kewajiban keluarga di pundakmu, pagar pengaman $10 juta terbaca lebih seperti tempat berteduh daripada mundur, meski menyerahkan kursi CEO tetap melukai harga dirimu."
+        }
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "narrative": "Di meja kafe, Dana menggeser lembar syarat. Investor Victor Hale menginginkan jabatan CEO-mu sebagai imbalan menyelamatkan kedua perusahaan. Kepala roketmu, Mira, menelepon soal peluncuran terakhir. Pagar $10 juta tetap utuh, tetapi kendalimu mulai terlepas.",
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "props": [
+        "contract",
+        "heart_cracked"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima syarat Hale dan serahkan jabatan itu",
+          "artObj": "handshake_split",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Jabatan CEO diserahkan; kedua usaha terselamatkan hidup-hidup",
+              "text": "Meneken syarat penyelamatan Hale menyerahkan takhta eksekutifmu sekaligus menyelamatkan 1.200 pekerjaan dan menjaga pagar $10 juta tetap utuh."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Penyelamatan tutup cepat sementara aura pendiri memudar",
+              "text": "Menerima syarat Hale menghindari kebangkrutan dengan bersih, namun melihat para wakilnya melangkah masuk ke markasmu terasa menyakitkan."
+            }
+          ],
+          "tradeoff": "Menyelamatkan kedua usaha dan pekerjaan malam ini, menyerahkan jabatan CEO-mu.",
+          "deltas": {},
+          "next": "c3a"
+        },
+        {
+          "id": "c2",
+          "label": "Dorong pengaturan co-CEO",
+          "artObj": "dual_clock",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Usulan co-CEO menangkan kursi kompromi untuk Elan",
+              "text": "Mendesak komando bersama membujuk Hale mempertahankanmu sebagai Co-CEO atas produk & roket sementara mitranya mengurus keuangan."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Tuntutan co-CEO memicu ancaman Hale keluar",
+              "text": "Menolak menyerahkan komando tunggal membuat Hale menutup tas kerjanya dengan keras, membuat Dana buru-buru mengejarnya di pintu kafe."
+            }
+          ],
+          "tradeoff": "Mempertahankan sebagian suara eksekutif, berisiko Hale pergi karena kekuasaan terbagi.",
+          "deltas": {},
+          "next": "c4"
+        },
+        {
+          "id": "c3",
+          "label": "Keluar dan telepon Mira di OrbitalX",
+          "artObj": "compass_node",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Keluarnya dirimu memacu tekad peluncuran solo Mira",
+              "text": "Menolak syarat Hale dan langsung menelepon Mira menyatukan kru roket di sekitar satu dorongan orbit yang ramping tanpa kompromi."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Keputusan pergi membuat VoltaMotors menatap gagal bayar",
+              "text": "Memilih harga diri bersama Mira di OrbitalX menjaga jabatanmu utuh malam ini, sementara VoltaMotors melewatkan pembayaran utang krusial."
+            }
+          ],
+          "tradeoff": "Menolak menyerahkan kendali, bertaruh pada keajaiban di OrbitalX sendirian.",
+          "deltas": {},
+          "next": "c3a"
+        }
+      ],
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "apartment",
+        {
+          "time": "overcast",
+          "obj": "split_heart_glass"
+        }
+      ],
+      "scene": {
+        "caption": "Jabatan demi Likuiditas"
+      },
+      "why": {
+        "text": "Melepas kursi CEO demi likuiditas menyelamatkan kelangsungan operasi kedua perusahaan dengan harga hilangnya kendali penuh pendiri.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Jabatan demi Likuiditas",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "narrative": "Di menara perkantoran, tim Victor Hale mengaudit pembukuan VoltaMotors saat pengacara perceraian Elan menelepon. Pagar $10 juta sudah diteken, tetapi Hale menuntut jabatan CEO dan satu kursi dewan untuk mitranya. Mira memperingatkan roket terakhir butuh keputusan sebelum Jumat.",
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "duo_close",
+      "props": [
+        "contract",
+        "coin_stack"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tandatangani penyerahan jabatan untuk menyelamatkan kedua perusahaan",
+          "artObj": "offer_letter",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Jabatan diserahkan; gaji dan landasan peluncuran terselamatkan",
+              "text": "Menukar kursi CEO demi penyelamatan Victor Hale menjaga kedua perusahaan tetap bernapas dan meloloskan peluncuran roket Mira hari Jumat."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Perusahaan selamat bertahan sementara kamu jadi penyewa di rumah sendiri",
+              "text": "Menyerahkan komando menyelamatkan setiap tim yang kamu bangun, meninggalkanmu sebagai penasihat yang melihat orang asing mengemudikan ciptaanmu."
+            }
+          ],
+          "tradeoff": "Menyelamatkan gaji dan kru peluncuran sekaligus, menjadi pemegang saham di rumahmu sendiri.",
+          "deltas": {},
+          "next": "c3a"
+        },
+        {
+          "id": "c2",
+          "label": "Tuntut dana jembatan dua minggu sebelum menandatangani",
+          "artObj": "runway_ledger",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Jembatan dua minggu menjaga penawar pesaing tetap bermain",
+              "text": "Memaksakan jendela jembatan singkat memberi Dana ruang menarik lembar syarat kedua dari pembeli berdaulat, memotong separuh daya tekan Hale."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Jembatan dua minggu dorong gaji ke ujung pisau",
+              "text": "Menuntut dua minggu tambahan tanpa tanda tangan membuat kas menipis berbahaya; pemasok menerapkan bayar tunai saat kirim untuk tiap truk."
+            }
+          ],
+          "tradeoff": "Membeli waktu mencari syarat pesaing, mendorong gaji ke ambang gagal bayar.",
+          "deltas": {},
+          "next": "c4"
+        },
+        {
+          "id": "c3",
+          "label": "Minta Mira menunda keputusan peluncuran",
+          "artObj": "stage_mic",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Mira menjaga disiplin landasan tanpa kehilangan kru",
+              "text": "Meminta Mira menahan kesiapan peluncuran dengan tenang mencegah OrbitalX membakar kas terlalu dini saat audit Hale dirampungkan."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Peluncuran tertunda membuat kru roket gelisah di atas tangki kosong",
+              "text": "Menunda lepas landas Jumat menghemat uang di atas kertas sekaligus menguji kesabaran insinyur OrbitalX yang tidur di hanggar."
+            }
+          ],
+          "tradeoff": "Menjaga opsi peluncuran tetap hidup sebentar, menguji moral kru dengan tangki kosong.",
+          "deltas": {},
+          "next": "c3a"
+        }
+      ],
+      "chapter": "Fase 2",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "apartment",
+        {
+          "time": "overcast",
+          "obj": "split_heart_glass"
+        }
+      ],
+      "scene": {
+        "caption": "Audit di Tengah Telepon Perceraian"
+      },
+      "why": {
+        "text": "Audit ketat di tengah urusan hukum pribadi menguji kesabaran negosiasi: menahan tekanan investor butuh batas yang tegas.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Audit di Tengah Telepon Perceraian",
+      "mechanic": [
+        "info_discovery",
+        "multi_stage"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "narrative": "Di gerbang bandara, Elan menyaksikan tim Hale naik pesawat membawa lembar syarat yang telah diteken. Dana memastikan pagar $10 juta masih utuh, tetapi jabatan CEO telah hilang. Mira mengirim pesan bahwa roket terakhir OrbitalX sudah terisi bahan bakar. Pemungutan suara dewan berlangsung besok.",
+      "zone": "airport_gate",
+      "action": "wait_luggage",
+      "mood": "storm",
+      "actorMode": "duo_split",
+      "props": [
+        "suitcase",
+        "heart_cracked"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Naik pesawat dan tandatangani berkas akhir",
+          "artObj": "gavel_subpoena",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Berkas akhir diteken sebelum lepas landas; penyelamatan terkunci",
+              "text": "Naik jet setelah menandatangani menutup paket penyelamatan dengan bersih, mengamankan kedua perusahaan serta perisai keluarga $10 juta."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Penerbangan serah terima yang bersih akhiri babak pendiri dalam diam",
+              "text": "Meneken berkas penutupan akhir membereskan setiap kreditur dan mengosongkan kalendermu, meski melangkah ke kabin terasa seperti pengasingan."
+            }
+          ],
+          "tradeoff": "Menuntaskan penyelamatan dengan bersih, mengunci transisimu keluar dari komando.",
+          "deltas": {},
+          "next": "c4"
+        },
+        {
+          "id": "c2",
+          "label": "Telepon Mira untuk mengizinkan peluncuran terakhir",
+          "artObj": "silicon_wafer",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Peluncuran terakhir diizinkan; OrbitalX capai orbit dengan mulus",
+              "text": "Menelepon Mira dari gerbang untuk menyalakan mesin memberi OrbitalX satu penerbangan perpisahan tak terlupakan menuju orbit bersih."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Peluncuran tanpa izin memicu murka dewan Hale",
+              "text": "Memberi lampu hijau lepas landas Mira sebelum pemungutan suara dewan membuat para direktur baru Hale murka, memicu teguran tata kelola darurat."
+            }
+          ],
+          "tradeoff": "Memberi OrbitalX satu tembakan terakhir sebelum serah terima, berisiko memicu amarah investor.",
+          "deltas": {},
+          "next": "c4"
+        },
+        {
+          "id": "c3",
+          "label": "Minta Dana menegosiasikan ulang klausul jabatan",
+          "artObj": "secret_chat",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Desakan klausul menit akhir menangkan gelar ketua eksekutif",
+              "text": "Meminta Dana berjuang satu ronde terakhir di gerbang mempertahankanmu sebagai ketua pendiri non-eksekutif alih-alih nol bersih."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "c4",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Negosiasi ulang di gerbang nyaris menenggelamkan malam penutupan",
+              "text": "Meminta Dana membuka kembali klausul jabatan di bandara membuat pengacara Hale mengancam menarik transfer keluar dari landasan."
+            }
+          ],
+          "tradeoff": "Memperjuangkan martabat pendiri sampai akhir, mengancam penutupan yang rapuh.",
+          "deltas": {},
+          "next": "c4"
+        }
+      ],
+      "chapter": "Fase 3",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "apartment",
+        {
+          "time": "overcast",
+          "obj": "split_heart_glass"
+        }
+      ],
+      "scene": {
+        "caption": "Naik Pesawat Membawa Berkas Serah Terima"
+      },
+      "why": {
+        "text": "Menandatangani serah terima kepemimpinan menjaga pagar $10 juta tetap utuh, sekaligus menandai peralihan kendali dari pendiri ke operator baru.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Naik Pesawat Membawa Berkas Serah Terima",
+      "mechanic": [
+        "conflict_resolution",
+        "delayed_consequence"
+      ],
+      "deadline": "24 jam"
+    },
+    "c4": {
+      "id": "c4",
+      "narrative": "Di gardu pandang cakrawala, Elan memegang pagar $10 juta sementara tim Hale menjalankan kedua perusahaan. Mira melaporkan roket terakhir telah terbang. Dana mengonfirmasi penyelesaian perceraian. Jabatan itu telah hilang, tetapi perusahaan dan keluarganya selamat.",
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "props": [
+        "compass",
+        "heart_whole"
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima serah terima dengan bermartabat",
+          "artObj": "wedding_rings",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Serah terima bermartabat jaga rasa hormat dan pagar $10 juta",
+              "text": "Mundur dengan anggun menjaga loyalitas karyawan, keamanan pagar keluarga $10 juta, dan reputasimu tetap utuh untuk langkah berikutnya."
+            },
+            {
+              "id": "o1_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Kepergian anggun menyaksikan orang asing kemudikan karya hidupmu",
+              "text": "Menyerahkan kemudi dengan damai menyelamatkan setiap gaji dan roket, sekaligus mengajarimu betapa sunyinya hidup setelah tak lagi memegang komando."
+            }
+          ],
+          "tradeoff": "Pergi dengan rasa hormat dan $10 juta utuh, membiarkan orang lain mengemudikan ciptaanmu.",
+          "deltas": {},
+          "next": "@end"
+        },
+        {
+          "id": "c2",
+          "label": "Susun rencana kebangkitan bersama Mira",
+          "artObj": "stock_candle",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Buku catatan rahasia bersama Mira tanam benih usaha generasi baru",
+              "text": "Membuat sketsa konsep propulsi lembaran bersih bersama Mira ditemani kopi fajar mengubah akhir malam ini menjadi kebangkitan esok."
+            },
+            {
+              "id": "o2_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Rencana kebangkitan memicu gesekan baru dengan dewan Hale",
+              "text": "Menyusun usaha masa depan bersama Mira sebelum tinta mengering membuat penasihat hukum Hale mengingatkanmu pada setiap halaman klausul non-kompetisi."
+            }
+          ],
+          "tradeoff": "Menanam benih untuk babak berikutnya, berisiko memicu gesekan dengan dewan Hale.",
+          "deltas": {},
+          "next": "@end"
+        },
+        {
+          "id": "c3",
+          "label": "Telepon ibumu dan selesaikan perceraian",
+          "artObj": "split_heart_glass",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "baseWeight": 60,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end",
+              "band": "high",
+              "deltas": {
+                "cash_runway": 8,
+                "time_pressure": -5
+              },
+              "title": "Telepon ke ibu dan perceraian yang diteken sembuhkan luka terlama",
+              "text": "Menelepon ibumu dari gardu pandang dan menutup perceraian dengan bersih akhirnya menghubungkanmu kembali dengan kehidupan di luar lembar angka."
+            },
+            {
+              "id": "o3_2",
+              "baseWeight": 40,
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "cash_runway": 55
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end",
+              "band": "moderate",
+              "deltas": {
+                "time_pressure": -7,
+                "reputation": 6
+              },
+              "title": "Perceraian tuntas dan keluarga aman sambut cakrawala solo yang sunyi",
+              "text": "Mengakhiri perceraian dan menenangkan ibumu menutup setiap badai dengan rapi, meninggalkanmu kaya kedamaian namun belum pasti apa yang akan dibangun berikutnya."
+            }
+          ],
+          "tradeoff": "Menutup luka pribadi dengan jujur, menatap cakrawala solo yang penuh ketidakpastian.",
+          "deltas": {},
+          "next": "@end"
+        }
+      ],
+      "chapter": "Fase 4",
+      "prompt": "Bagaimana kamu merespons?",
+      "anim": [
+        "apartment",
+        {
+          "time": "overcast",
+          "obj": "split_heart_glass"
+        }
+      ],
+      "scene": {
+        "caption": "Pendiri yang Menjadi Pemegang Saham"
+      },
+      "why": {
+        "text": "Berpindah menjadi pemegang saham mengakhiri krisis likuiditas tanpa kehancuran total, walau kendali atas arah perusahaan kini berada di tangan orang lain.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ],
+      "title": "Pendiri yang Menjadi Pemegang Saham",
+      "mechanic": [
+        "risk_management"
+      ]
+    },
+    "es_sh_margin": {
+      "id": "es_sh_margin",
+      "chapter": "Peristiwa Dunia · Tekanan Kreditur",
+      "title": "Kreditur Menuntut Jaminan Pribadi",
+      "narrative": "Pemasok baterai terbesar VoltaMotors membekukan pengiriman kecuali Elan ikut menandatangani jaminan kredit pribadi sebesar $12 juta sebelum pukul 5 sore. Dana memperingatkan bahwa meneken berkas itu mempertaruhkan sisa benteng pribadimu.",
+      "prompt": "Apakah kamu menjaminkan aset pribadi agar lini produksi tetap bergerak?",
+      "scene": {
+        "caption": "Layar buku besar berpendar di dalam lab pabrik yang sunyi saat tuntutan pemasok tiba."
+      },
+      "why": {
+        "text": "Ketika kredit korporasi mengering, pemasok menguji sejauh mana komitmen pribadi seorang pendiri berani melangkah.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "mechanic": [
+        "time_pressure",
+        "risk_management"
+      ],
+      "shock": true,
+      "stress": true,
+      "zone": "ledger",
+      "action": "talk_table",
+      "mood": "storm",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tandatangani jaminan pribadi untuk melepas pengiriman baterai",
+          "tradeoff": "Menjaga perakitan pabrik tetap hidup minggu ini, memaparkan aset pribadi secara langsung.",
+          "deltas": {
+            "team_loyalty": 6,
+            "cash_runway": 4,
+            "personal_fortress": -9
+          },
+          "flags": [
+            "collateral_pledged"
+          ],
+          "outcomes": [
+            {
+              "id": "c1_1",
+              "title": "Truk masuk ke dermaga VoltaMotors menjelang senja",
+              "text": "Para pekerja bersorak menyambut pengiriman baterai, meski pengacaramu mengingatkan tak ada lagi yang melindungimu sekarang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c1_2",
+              "title": "Pemasok tetap membatasi kredit hanya dua minggu",
+              "text": "Kamu menjaga lini tetap bergerak, namun kini setiap baut membawa tanggung jawab pribadi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        },
+        {
+          "id": "c2",
+          "label": "Tolak jaminan pribadi dan tawarkan waran ekuitas yang dipercepat",
+          "tradeoff": "Melindungi batas aman keluarga, mendilusi ekuitas dan menunda pengiriman.",
+          "deltas": {
+            "personal_fortress": 6,
+            "reputation": -4,
+            "time_pressure": -5
+          },
+          "flags": [
+            "warrants_offered"
+          ],
+          "outcomes": [
+            {
+              "id": "c2_1",
+              "title": "Pemasok menerima waran setelah panggilan yang menegangkan",
+              "text": "Tabungan pribadi tetap terpagari, dengan harga dilusi saham tambahan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {},
+              "next": "@return"
+            },
+            {
+              "id": "c2_2",
+              "title": "Pengiriman baterai molor 48 jam",
+              "text": "Sif perakitan berhenti sebentar sementara tim menyusun ulang urutan tugas.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {},
+              "next": "@return"
+            }
+          ],
+          "next": "@return"
+        }
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "dual_miracle",
+      "title": "Dua Natal",
+      "summary": "Peluncuran terakhir mencapai orbit dan putaran pendanaan mobil tutup di minggu yang sama. Kedua perusahaan selamat, dan kamu selamat bersama mereka, nyaris saja.",
+      "if": {
+        "min": {
+          "cash_runway": 60
+        }
+      },
+      "uncertain": [
+        "Apakah keberhasilan peluncuran adalah keahlian atau satu lemparan dadu yang mujur",
+        "Apakah salah satu perusahaan mampu bertahan melewati kemerosotan berikutnya"
+      ],
+      "conclusion": {
+        "headline": "Kedua taruhan mendarat selamat dalam tujuh hari yang sama.",
+        "classification": "unexpected_success",
+        "whatHappened": "The last rocket reaches orbit on the fourth attempt. Two days later the car round closes at a valuation nobody believed. You pay payroll late but you pay it, and you sleep for sixteen hours on Christmas Day.",
+        "gained": [
+          {
+            "item": "Two surviving companies",
+            "whyItMatters": "You keep both missions and the teams that built them."
+          },
+          {
+            "item": "A story the press cannot mock",
+            "whyItMatters": "Credibility returns, which buys you the next round of trust."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "Every hour of sleep and every dollar of personal cushion",
+          "longTerm": "Years of leverage to investors who now expect miracles",
+          "hidden": "The version of you that could have walked away clean"
+        },
+        "uncertain": [
+          {
+            "question": "Was the launch a repeatable capability or a single lucky window?",
+            "control": "external"
+          },
+          {
+            "question": "Can you run two companies without breaking yourself?",
+            "control": "influenceable"
+          }
+        ],
+        "deeperInsight": "Surviving both does not prove the split was wise. It proves you were lucky at the exact moment luck mattered, and luck is not a strategy you can refinance.",
+        "reflectionQuestion": "If the launch had failed, would you still call the split brave, or would you call it denial?",
+        "fitWhen": "You believe both missions deserve one more roll and you can stomach total loss.",
+        "watchOut": "Survivorship bias will tell you the split was genius. It was a coin flip that landed.",
+        "takeaways": [
+          "Write down what you will do if the next launch fails before you celebrate this one",
+          "Give each company a single owner so you are not the bottleneck for both",
+          "Rebuild a personal cushion the moment the round closes"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "double_default",
+      "title": "Buku Besar Januari",
+      "summary": "Peluncuran gagal dan putaran mobil macet. Kamu kehilangan roket, sebagian besar perusahaan mobil, dan uang tunai pribadimu di kuartal yang sama.",
+      "if": {
+        "min": {
+          "cash_runway": 60
+        }
+      },
+      "uncertain": [
+        "Apakah masih ada investor yang mau mendanaimu lagi",
+        "Apakah para insinyur yang bertahan akan memaafkan gaji bulan Desember"
+      ],
+      "conclusion": {
+        "headline": "Kedua kolom di papan tulis berubah merah.",
+        "classification": "negative",
+        "whatHappened": "The fourth launch fails eleven seconds in. The car round dies when a lead investor gets cold feet. Payroll misses twice, key engineers leave, and your personal account hits zero while the divorce filings continue.",
+        "gained": [
+          {
+            "item": "Proof of what you were willing to risk",
+            "whyItMatters": "You know your own limits now, which most founders never learn."
+          },
+          {
+            "item": "A smaller, hardened core team",
+            "whyItMatters": "The people who stayed through zero are the ones you can build with again."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "Your personal cash and your companies' credibility",
+          "longTerm": "Years of rebuilding trust with investors and staff",
+          "hidden": "Your belief that effort and outcome are connected"
+        },
+        "uncertain": [
+          {
+            "question": "Will the people you laid off ever work with you again?",
+            "control": "influenceable"
+          },
+          {
+            "question": "Is there a version of this where you stopped in time?",
+            "control": "external"
+          }
+        ],
+        "deeperInsight": "Splitting the bet felt like courage because it refused to choose. Refusing to choose is still a choice, and it is the one that spends everything.",
+        "reflectionQuestion": "What would you have needed to see in November to know the split was not survivable?",
+        "fitWhen": "You are the kind of person who would rather lose everything than abandon either mission.",
+        "watchOut": "The instinct to keep both alive can be grief wearing the costume of strategy.",
+        "takeaways": [
+          "Set a hard kill date for each company before you split any money",
+          "Never let payroll depend on a launch window",
+          "Tell your team the real numbers before the press does"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "car_wins",
+      "title": "Lini Tetap Bergerak",
+      "summary": "VoltaMotors menutup putaran pendanaannya dan bertahan. OrbitalX dibubarkan, kekayaan intelektualnya dijual, dan hanggarnya menjadi gelap.",
+      "if": {
+        "min": {
+          "cash_runway": 60
+        }
+      },
+      "uncertain": [
+        "Apakah perusahaan mobil bisa membesar tanpa krisis lain",
+        "Apakah karya tim roket itu akan pernah terbang lagi"
+      ],
+      "conclusion": {
+        "headline": "Satu perusahaan hidup. Yang lain menjadi catatan kaki.",
+        "classification": "bittersweet",
+        "whatHappened": "The car round closes with the full $40M behind it. The rocket hangar is emptied over three weeks and the last vehicle is sold as scrap and IP. You watch the lights go off from the parking lot and then drive to a factory that is still hiring.",
+        "gained": [
+          {
+            "item": "A funded car company",
+            "whyItMatters": "The consumer mission survives with real capital and real momentum."
+          },
+          {
+            "item": "A clean balance sheet story",
+            "whyItMatters": "Investors trust focus, and focus is now your reputation."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "The space mission and the engineers who built it",
+          "longTerm": "The identity you carried since childhood",
+          "hidden": "The part of you that believed you could do both"
+        },
+        "uncertain": [
+          {
+            "question": "Will the laid-off rocket team ever trust you with their careers again?",
+            "control": "influenceable"
+          },
+          {
+            "question": "Does the car company actually need you, or just your money?",
+            "control": "external"
+          }
+        ],
+        "deeperInsight": "Choosing one mission is not betrayal. But the cost is paid by people who did not get to vote, and that cost does not show up on the balance sheet you saved.",
+        "reflectionQuestion": "Was the rocket a mission or an identity? Which one did you actually give up?",
+        "fitWhen": "You can look at two missions and honestly rank them.",
+        "watchOut": "You will tell yourself the rocket was doomed anyway. Make sure that is true and not a story you need.",
+        "takeaways": [
+          "Give the rocket team severance and references before the press cycle starts",
+          "Write down what you sold and to whom so the story stays yours",
+          "Do not let the car company absorb your grief as overwork"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "car_stalls",
+      "title": "Putaran yang Tak Pernah Jadi",
+      "summary": "Kamu mematikan roket demi mobil, dan putaran pendanaan mobil tetap macet. Kamu tersisa dengan satu perusahaan, tanpa kas, dan tanpa jalan mundur.",
+      "if": {
+        "min": {
+          "cash_runway": 60
+        }
+      },
+      "uncertain": [
+        "Apakah perusahaan mobil bisa bertahan tanpa putaran pendanaan itu",
+        "Apakah pengorbanan itu membeli sesuatu yang berarti"
+      ],
+      "conclusion": {
+        "headline": "Kamu mengorbankan roket demi putaran yang tak pernah ditutup.",
+        "classification": "unexpected_consequence",
+        "whatHappened": "The lead investor pulls out two weeks after the rocket wind-down is announced. The car company has the $40M but no round, and the money buys months, not years. The press calls the rocket shutdown a mistake in hindsight, and you have no answer.",
+        "gained": [
+          {
+            "item": "Months of car company runway",
+            "whyItMatters": "Time is the only thing that lets a stalled round restart."
+          },
+          {
+            "item": "A lesson about sequencing",
+            "whyItMatters": "You will never again sacrifice one asset before the other is secured."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "The rocket and the goodwill of its team",
+          "longTerm": "Your credibility as a capital allocator",
+          "hidden": "The belief that you can predict which bet will pay"
+        },
+        "uncertain": [
+          {
+            "question": "Would the round have closed if you had kept the rocket alive?",
+            "control": "external"
+          },
+          {
+            "question": "Can the car company reach revenue before the money runs out?",
+            "control": "influenceable"
+          }
+        ],
+        "deeperInsight": "You treated the rocket as a bargaining chip, but the market read the shutdown as desperation. The sacrifice was visible before the reward was real.",
+        "reflectionQuestion": "What would you have needed in writing before you shut down the rocket?",
+        "fitWhen": "You make fast calls under pressure and accept that some will be wrong.",
+        "watchOut": "Never destroy one asset to fund a deal that has not signed.",
+        "takeaways": [
+          "Get the term sheet signed before you wind anything down",
+          "Keep a bridge fund separate from the round you are chasing",
+          "Tell the rocket team the truth about the sequence"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "dignity_kept",
+      "title": "Kursi Ketua Dewan",
+      "summary": "Investor luar mengambil kendali dan menyelamatkan kedua perusahaan. Kamu mempertahankan $10 juta, satu kursi dewan, dan namamu, tetapi bukan jabatanmu.",
+      "if": {
+        "min": {
+          "cash_runway": 60
+        }
+      },
+      "uncertain": [
+        "Apakah manajemen baru mampu mengeksekusi visinya",
+        "Apakah kamu sanggup bekerja sebagai pemegang saham setelah terbiasa memimpin segalanya"
+      ],
+      "conclusion": {
+        "headline": "Kedua perusahaan hidup. Kamu menyaksikan dari ruang dewan.",
+        "classification": "mixed",
+        "whatHappened": "The investors install a new CEO at each company and restructure payroll in time. Your $10M is fenced and untouched. You attend board meetings where decisions you would have made alone are now votes, and you learn to argue in memos instead of orders.",
+        "gained": [
+          {
+            "item": "Family financial security",
+            "whyItMatters": "The divorce and the downturn cannot touch the $10M you set aside."
+          },
+          {
+            "item": "Two rescued companies",
+            "whyItMatters": "The missions continue under management that can actually fund them."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "Your CEO titles and daily control",
+          "longTerm": "The right to set direction alone",
+          "hidden": "The identity of being the person who decides"
+        },
+        "uncertain": [
+          {
+            "question": "Will the new CEOs protect the mission or optimize it away?",
+            "control": "influenceable"
+          },
+          {
+            "question": "Will investors ever hand control back?",
+            "control": "external"
+          }
+        ],
+        "deeperInsight": "Control and survival are different currencies, and in December 2008 you could not hold both. Choosing survival is not surrender, but it does mean someone else now carries the vision.",
+        "reflectionQuestion": "If the companies succeed without you, was that a loss or the point?",
+        "fitWhen": "You can separate your self-worth from your title.",
+        "watchOut": "Board seats feel like control until the first vote you lose.",
+        "takeaways": [
+          "Negotiate written mission protections into the investment terms",
+          "Keep the $10M genuinely separate and untouchable",
+          "Build a relationship with the new CEOs before the first crisis"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "empty_chair",
+      "title": "Ruang Dewan yang Sunyi",
+      "summary": "Kamu menyerahkan kendali, perusahaan stabil, dan kamu menyadari bahwa dibutuhkan adalah hal yang sebenarnya hilang darimu.",
+      "if": {},
+      "uncertain": [
+        "Apakah perusahaan akan bertahan jika tetap di bawah kendalimu",
+        "Apakah kamu akan membangun dari nol lagi atau menetap di ruang dewan"
+      ],
+      "conclusion": {
+        "headline": "Perusahaannya baik-baik saja. Kamulah yang tidak.",
+        "classification": "unresolved",
+        "whatHappened": "Payroll is met, the car round closes, and the rocket program continues under new leadership. Your money is safe. But the calls stop coming, the hangar does not need you, and the divorce is finalized in a spring you barely remember. You sit in board meetings with a vote and no fire.",
+        "gained": [
+          {
+            "item": "Financial and legal stability",
+            "whyItMatters": "The worst outcomes you feared are now off the table."
+          },
+          {
+            "item": "Time you had not had in years",
+            "whyItMatters": "You can finally see what your life looks like without a crisis."
+          }
+        ],
+        "sacrificed": {
+          "immediate": "Control and the daily adrenaline of building",
+          "longTerm": "The founder identity that organized your entire life",
+          "hidden": "The belief that you were irreplaceable"
+        },
+        "uncertain": [
+          {
+            "question": "Would the companies have survived if you had kept control?",
+            "control": "external"
+          },
+          {
+            "question": "Do you want to build again, or was that chapter closed?",
+            "control": "influenceable"
+          }
+        ],
+        "deeperInsight": "You saved the companies by removing yourself from them, and that is the one outcome no founder plans for. Survival can be a kind of bereavement.",
+        "reflectionQuestion": "If no one needs you to save anything tomorrow, who are you?",
+        "fitWhen": "You suspect the mission matters more than your role in it.",
+        "watchOut": "Stability can quietly become a life you did not choose.",
+        "takeaways": [
+          "Decide within a year whether you are a builder or an owner",
+          "Use the freed time to repair what the crisis cost at home",
+          "Ask the new CEOs for real work, not ceremonial seats"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Pendiri yang membagi kas yang menipis ke dua taruhan berisiko kehilangan keduanya saat gaji jatuh tempo.",
+      "detail": "Para pendiri startup nyata menceritakan kehabisan kas saat membagi fokus di dua usaha yang bersaing, menunjukkan bagaimana likuiditas darurat menentukan apakah upaya penyelamatan bertahan.",
+      "context": "Founders facing acute runway crunch",
+      "limitations": "Individual founder case; industry capital intensity varies.",
+      "source_title": "7 Tahun Berwirausaha, Saya Merangkum 5 Garis Hidup-Mati Utama",
+      "excerpt": "创业7年，我总结的5个核心问题~~~ 从无数次想放弃，到终于活下来，个人认为这5个条件缺一不可。 创业7年多，我经历过团队崩盘、现金流断裂、连续几个月入不敷出……我也无数次在深夜问自己：还要坚持吗？ 今天再回头看，创业这件事，本质上是一场“系统性的生存考验”。不是你有一个好想法就能成功，而是你必须同时满足多个维度的条件。 以下这5点，是我用7年时间交的学费换来的，希望对想创业的你有一点参考价值。 ",
+      "source_url": "https://zhuanlan.zhihu.com/p/2019472518533133438",
+      "author_name": "不二",
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Pendiri yang membagi kas yang menipis ke dua taruhan berisiko kehilangan keduanya saat gaji jatuh tempo.",
+      "detail": "Para pendiri startup nyata menceritakan kehabisan kas saat membagi fokus di dua usaha yang bersaing, menunjukkan bagaimana likuiditas darurat menentukan apakah upaya penyelamatan bertahan.",
+      "context": "Founders facing acute runway crunch",
+      "limitations": "Individual founder case; industry capital intensity varies.",
+      "source_title": "Tinjauan Ulang di Atas Batu Nisan: Hancur Bukan Akhir, Pejuang Tetap Melaju",
+      "excerpt": "从达闼到小冰，从千挂到森合，从禾多到毫末……一家又一家曾经闪耀的明星创业公司，过去两年的AI大潮中相继倒下，或者命悬一线。 它们的起点各不相同： 有的含着金汤匙出身，有巨头背书； 有的拥有耀眼的明星创业者阵容； 有的技术领先行业一个身位； 有的在细分赛道做到头部。 但它们无一例外地走向了相似的结局：裁员、欠薪、断流、转型求生…… 我们把这些文字命名为“墓志铭”系列，不是要嘲笑创业公司的消亡，而是要",
+      "source_url": "https://zhuanlan.zhihu.com/p/2034075366453678735",
+      "author_name": "雷峰网",
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Pendiri yang membagi kas yang menipis ke dua taruhan berisiko kehilangan keduanya saat gaji jatuh tempo.",
+      "detail": "Para pendiri startup nyata menceritakan kehabisan kas saat membagi fokus di dua usaha yang bersaing, menunjukkan bagaimana likuiditas darurat menentukan apakah upaya penyelamatan bertahan.",
+      "context": "Founders facing acute runway crunch",
+      "limitations": "Individual founder case; industry capital intensity varies.",
+      "source_title": "Mengapa Orang Sering Berkata 'Sembilan dari Sepuluh Startup Gagal'?",
+      "excerpt": "它们的通病都是：能力跟不上野心。没有利润支撑的扩张，根本不是发展，而是一场豪赌。一旦流量下滑、资本撤资，所有的隐患就会突然爆发，导致瞬间崩盘。 第二，沉迷捷径，重营销、轻价值，放弃长期主义 做品牌本来是慢工出细活：要打磨产品、优化供应链、提升服务、沉淀老客复购。这条路见效慢，但能走得最远。而流量炒作和话题造势是捷径，看似能够快速抢占市场，但这种热闹并不长久。 太多创业者宁愿花几千万做推广，也不愿意",
+      "source_url": "https://www.zhihu.com/question/35387523/answer/2048920659284252102",
+      "author_name": "艾霖",
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Pendiri yang membagi kas yang menipis ke dua taruhan berisiko kehilangan keduanya saat gaji jatuh tempo.",
+      "detail": "Para pendiri startup nyata menceritakan kehabisan kas saat membagi fokus di dua usaha yang bersaing, menunjukkan bagaimana likuiditas darurat menentukan apakah upaya penyelamatan bertahan.",
+      "context": "Founders facing acute runway crunch",
+      "limitations": "Individual founder case; industry capital intensity varies.",
+      "source_title": "Gagal Berwirausaha dan Terlilit Utang... Haruskah Terus Melanjutkan?",
+      "excerpt": "一旦现金流绷得太紧， 你后面的决策会越来越变形。 你以为自己在坚持， 其实很多时候是在被压力推着做决定。 所以我现在更认同的顺序是： 先保命，再判断；先稳现金流，再谈翻盘。 如果一个项目继续下去，会让你： ・债越滚越大 ・生活基本盘都守不住 ・连房租和吃饭都开始危险 ・心态已经明显失衡 那这时候“先停一下”， 不一定是失败， 反而可能是止损。 3. 最后看：你现在继续，是因为看到了机会，还是只是舍",
+      "source_url": "https://www.zhihu.com/question/1983970650193404682/answer/2011599656833017155",
+      "author_name": "破局者岚峰",
+      "tags": [
+        "money",
+        "elan_split_bet"
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "event": "es_sh_margin",
+      "before": "a3a"
+    },
+    {
+      "event": "es_sh_margin",
+      "before": "b3a"
+    }
+  ],
+  "sharedEvents": [
+    {
+      "id": "se_es_sh_margin",
+      "eventId": "es_sh_margin",
+      "shock": true,
+      "before": [
+        "a3a",
+        "b3a"
+      ],
+      "baseChance": 0.22,
+      "modifiers": [
+        {
+          "if": {
+            "world": {
+              "market_climate": "tight"
+            }
+          },
+          "add": 0.14
+        }
+      ]
+    }
+  ],
+  "profileEffects": [
+    {
+      "if": {
+        "profile": {
+          "risk_floor": "family"
+        }
+      },
+      "deltas": {
+        "personal_fortress": 10,
+        "cash_runway": -4
+      },
+      "flags": [
+        "family_floor_locked"
+      ]
+    },
+    {
+      "if": {
+        "profile": {
+          "risk_floor": "nothing"
+        }
+      },
+      "deltas": {
+        "personal_fortress": -8,
+        "cash_runway": 6
+      }
+    },
+    {
+      "if": {
+        "flag": "p_runway_tight"
+      },
+      "deltas": {
+        "cash_runway": -10,
+        "time_pressure": 8
+      }
+    },
+    {
+      "if": {
+        "flag": "p_runway_strong"
+      },
+      "deltas": {
+        "cash_runway": 10,
+        "personal_fortress": 5
+      }
+    },
+    {
+      "if": {
+        "flag": "p_has_dependents"
+      },
+      "deltas": {
+        "personal_fortress": -6,
+        "time_pressure": 6
+      }
+    }
+  ]
+}

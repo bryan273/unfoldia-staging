@@ -1,0 +1,3798 @@
+{
+  "id": "civil_exam",
+  "cat": "study",
+  "order": 14,
+  "category": "Study & Exams",
+  "minutes": 6,
+  "version": "2.0",
+  "probModelVersion": "2.0-illustrative",
+  "v9_bespoke": true,
+  "duo": false,
+  "title": "Kesempatan Terakhir Mengejar Stabilitas ASN",
+  "question": "Kesempatan Terakhir Mengejar Stabilitas ASN",
+  "blurb": "Pasar kerja yang bergejolak membuat ujian pegawai negeri tampak seperti tempat berlindung, tetapi satu kegagalan lagi mengorbankan satu tahun penuh.",
+  "anim": [
+    "archive",
+    {
+      "time": "day",
+      "obj": "gavel_subpoena"
+    }
+  ],
+  "queries": [
+    "脱产考公 上岸 还是 先去私企工作 真实经历"
+  ],
+  "indicators": [
+    {
+      "id": "financial_runway",
+      "icon": "wallet",
+      "start": 50,
+      "label": "Daya Tahan Finansial",
+      "hint": "Berapa bulan tabungan yang memungkinkanmu belajar tanpa kepanikan."
+    },
+    {
+      "id": "study_stamina",
+      "icon": "book",
+      "start": 50,
+      "label": "Stamina Belajar",
+      "hint": "Kemampuanmu duduk tenang, fokus, dan tekun melahap latihan soal ujian."
+    },
+    {
+      "id": "market_currency",
+      "icon": "briefcase",
+      "start": 50,
+      "label": "Nilai Jual di Pasar Kerja",
+      "hint": "Seberapa besar perusahaan swasta menghargai keterampilanmu saat ini."
+    },
+    {
+      "id": "family_pressure",
+      "icon": "users",
+      "start": 50,
+      "label": "Tekanan Keluarga",
+      "hint": "Beban ekspektasi dari orang tua dan kerabat."
+    },
+    {
+      "id": "risk_tolerance",
+      "icon": "trending",
+      "start": 50,
+      "label": "Toleransi Risiko",
+      "hint": "Seberapa nyaman kamu menghadapi hasil yang tidak pasti."
+    }
+  ],
+  "profile": [
+    {
+      "id": "savings_buffer",
+      "label": "Berapa bulan biaya hidup yang bisa kamu tutupi tanpa penghasilan?",
+      "type": "select",
+      "why": "Hal ini menentukan apakah belajar penuh waktu menjadi taruhan terukur atau hitung mundur yang menegangkan.",
+      "options": [
+        [
+          "under_3",
+          "Kurang dari 3 bulan"
+        ],
+        [
+          "3_to_6",
+          "3 hingga 6 bulan"
+        ],
+        [
+          "over_6",
+          "Lebih dari 6 bulan"
+        ]
+      ]
+    },
+    {
+      "id": "exam_history",
+      "label": "Sudah berapa kali kamu mengikuti siklus ujian ASN?",
+      "type": "select",
+      "why": "Percobaan sebelumnya menunjukkan apakah ini awal yang baru atau lingkaran yang berulang.",
+      "options": [
+        [
+          "first_time",
+          "Ini akan menjadi percobaan pertamaku"
+        ],
+        [
+          "one_cycle",
+          "Aku pernah mencoba sekali sebelumnya"
+        ],
+        [
+          "multiple",
+          "Aku sudah mencoba dua kali atau lebih"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "A",
+      "title": "Belajar Penuh Waktu dengan Batas Henti",
+      "summary": "Hentikan pencarian kerja, pulang ke rumah orang tua atau pindah ke kamar kos murah, dan berikan satu siklus ujian penuh. Jika gagal melewati ambang batas, segera beralih arah.",
+      "prologue": "Kamu membereskan meja belajar, mematikan notifikasi lowongan kerja, dan menempel satu tanggal di dinding: hari ujian. Tanggal batas henti tertulis tepat di bawahnya dengan spidol merah.",
+      "best": [
+        "Kamu punya tabungan minimal enam bulan dan tempat yang tenang untuk belajar",
+        "Formasi tujuanmu sesuai dengan jurusanmu dan nilai tryout terakhir sudah mendekati ambang lulus"
+      ],
+      "costs": [
+        "CV-mu mendapat jeda waktu yang kelak harus kamu jelaskan",
+        "Keterisolasian harian dan pertanyaan keluarga menggerus suasana hatimu"
+      ],
+      "assumptions": [
+        "Materi ujian menghargai ketekunan latihan harian yang konsisten",
+        "Kamu benar-benar sanggup berhenti setelah satu siklus alih-alih memperpanjangnya terus"
+      ],
+      "zone": "home_desk",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "diploma",
+      "start_event": "a1",
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "admission_letter"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "B",
+      "title": "Kerja Swasta Sekarang, Belajar Ujian Malam Hari",
+      "summary": "Ambil tawaran kerja sektor swasta terbaik yang bisa kamu dapatkan, tabung gajinya, lalu belajar dua jam setiap malam ditambah tryout akhir pekan.",
+      "prologue": "Kamu menandatangani surat tawaran kerja pada hari Senin dan membeli lampu meja pada hari Selasa. Perjalanan pulang-pergi menyita pagimu, tetapi malam hari menjadi milikmu.",
+      "best": [
+        "Keterampilanmu dibutuhkan pasar dan kamu bisa meraih tawaran dalam sebulan",
+        "Kamu mampu menjaga blok waktu belajar yang tetap bahkan setelah hari kerja yang panjang"
+      ],
+      "costs": [
+        "Kelelahan membuat kualitas belajar malam tidak merata",
+        "Kecemasan soal PHK di sektor swasta tidak pernah benar-benar hilang"
+      ],
+      "assumptions": [
+        "Tempat kerjamu cukup menghargai jam luar kantor sehingga kamu sempat belajar",
+        "Dua jam belajar fokus setiap malam sanggup mengejar ketertinggalan dari peserta penuh waktu"
+      ],
+      "zone": "transit_bridge",
+      "mood": "night",
+      "actorMode": "duo_tension",
+      "prop": "laptop",
+      "start_event": "b1",
+      "anim": [
+        "studio",
+        {
+          "time": "dusk",
+          "obj": "dual_clock"
+        }
+      ],
+      "start": {}
+    },
+    {
+      "id": "C",
+      "title": "Bidik BUMN Sebagai Alternatif",
+      "summary": "Lewati persaingan ketat ujian ASN dan bidik rekrutmen BUMN, yang menghargai jurusanmu dan menawarkan stabilitas dengan rasio persaingan lebih ringan.",
+      "prologue": "Kamu membuka kalender rekrutmen kampus BUMN dan menandai lima tenggat pendaftaran. Aturannya terasa berbeda di sini: mereka mencari pengalaman proyekmu, bukan sekadar skor ujian.",
+      "best": [
+        "Jurusanmu cocok dengan daftar kebutuhan rekrutmen BUMN sektor energi, telekomunikasi, atau infrastruktur",
+        "Kamu bersedia pindah ke kota tingkat dua demi posisi yang stabil"
+      ],
+      "costs": [
+        "Gaji BUMN tergolong sederhana dan kenaikan jabatannya lambat",
+        "Birokrasi internal bisa terasa sama kakunya dengan kantor pemerintahan"
+      ],
+      "assumptions": [
+        "Rekrutmen BUMN tetap terbuka bagi lulusan baru pada siklus ini",
+        "Stabilitas lebih penting bagimu daripada pertumbuhan gaji yang cepat"
+      ],
+      "zone": "office_tower",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "contract",
+      "start_event": "c1",
+      "anim": [
+        "office",
+        {
+          "time": "dawn",
+          "obj": "shield_boundary"
+        }
+      ],
+      "start": {}
+    }
+  ],
+  "events": {
+    "a1": {
+      "id": "a1",
+      "chapter": "Bulan 1",
+      "title": "Tanggal Spidol Merah",
+      "narrative": "Kamu menempelkan tanggal ujian di dinding dan menulis tanggal batas henti dengan spidol merah. Ibumu memperhatikan dari ambang pintu sambil memegang setumpuk brosur lowongan yang ia cetak di perpustakaan. Ia tidak berkata apa-apa, tetapi buku-buku jarinya memutih mencengkeram kertas itu.",
+      "prompt": "Bagaimana caramu menjalani bulan pertama belajar penuh waktu?",
+      "scene": {
+        "caption": "Meja kecil di dekat jendela, tanggal ujian tertempel di dinding, batas henti spidol merah di bawahnya. Ibumu berdiri di ambang pintu memegang cetakan lowongan."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Kamu berhenti mencari kerja untuk belajar penuh waktu, bertaruh pada stabilitas dibanding penghasilan instan. Batas henti adalah jaring pengamanmu.",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Patuhi jadwal belajar ketat 8 jam sehari, tanpa pengecualian.",
+          "tradeoff": "Kamu membangun momentum, tetapi mengisolasi diri dari keluarga dan teman.",
+          "deltas": {
+            "study_stamina": 10,
+            "family_pressure": 5,
+            "financial_runway": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Momentum Terbangun",
+              "text": "Kamu menuntaskan target bulan ini lebih cepat dari jadwal. Ibumu berhenti menaruh cetakan lowongan kerja di atas meja.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kelelahan Menyelinap",
+              "text": "Memasuki minggu ketiga, kamu menatap halaman yang sama selama satu jam. Tanggal spidol merah itu mulai terasa seperti ancaman.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Belajar di perpustakaan untuk menghindari ketegangan keluarga.",
+          "tradeoff": "Kamu mendapat ketenangan, tetapi mengeluarkan uang untuk ongkos dan makan.",
+          "deltas": {
+            "study_stamina": 5,
+            "family_pressure": -10,
+            "financial_runway": -10
+          },
+          "zone": "campus_quad",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Fokus yang Tenang",
+              "text": "Perpustakaan menjadi tempat perlindunganmu. Kamu menyelesaikan dua mata uji dan merasa lebih ringan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Beban Rasa Bersalah",
+              "text": "Ibumu menelepon setiap malam, menanyakan kapan kamu akan mendapat pekerjaan sungguhan. Ketenangan ini punya harga dengan cara lain.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": 10,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "family_pressure": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ambil kerja paruh waktu untuk meredakan kecemasan uang.",
+          "tradeoff": "Kamu kehilangan jam belajar, tetapi mendapat ruang bernapas.",
+          "deltas": {
+            "financial_runway": 12,
+            "study_stamina": -10,
+            "family_pressure": -5
+          },
+          "zone": "cafe_table",
+          "action": "work_laptop",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "coin_stack",
+          "next": "a2b",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Anggaran Seimbang",
+              "text": "Penghasilan tambahan menutup biaya buku dan transportasi. Kamu belajar hingga larut tetapi tidur lebih nyenyak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 5,
+                "study_stamina": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            },
+            {
+              "id": "o3_2",
+              "title": "Kelelahan Menang",
+              "text": "Kamu tertidur di atas buku teks seusai giliran kerja malam. Tanggal merah itu tampak kabur.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "a2a": {
+      "id": "a2a",
+      "chapter": "Bulan 4",
+      "title": "Kelompok Belajar",
+      "narrative": "Kamu bergabung dengan kelompok belajar yang rutin bertemu di kafe sempit. Mereka saling berbagi catatan dan soal tryout. Saat mereka menanyakan batas hentimu, kamu tertawa mengelak, tetapi tanggal merah di dinding rumahmu terlintas di benakmu.",
+      "prompt": "Bagaimana kamu menyikapi titik tengah masa belajarmu?",
+      "scene": {
+        "caption": "Meja kafe penuh buku materi dan stabilo. Tiga rekan belajar mencondongkan tubuh saling menguji. Kamu duduk di tepi meja, tersenyum setengah hati."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_close",
+      "prop": "laptop",
+      "why": {
+        "text": "Kamu sudah membangun momentum, tetapi batas henti kian mendekat. Tekanan sosial untuk terus bertahan berbenturan dengan rencana keluarmu.",
+        "evidence": [
+          "e2",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Lipatgandakan usaha dan belajar bersama kelompok setiap hari.",
+          "tradeoff": "Kamu mendapat kebersamaan, tetapi mengabaikan titik lemahmu sendiri.",
+          "deltas": {
+            "study_stamina": 10,
+            "family_pressure": -5,
+            "financial_runway": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Dorongan Kolektif",
+              "text": "Energi kelompok mengangkatmu. Kamu mencetak nilai tinggi di latihan soal dan merasa tak terhentikan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Jebakan Ikut Arus",
+              "text": "Kamu mengikuti jadwal belajar mereka dan mengabaikan celahmu sendiri. Hasil tryout menyingkap biayanya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tolak dengan sopan dan tetap pada rencana belajar mandiri.",
+          "tradeoff": "Kamu menjaga kendali penuh, tetapi kehilangan jaringan pendukung.",
+          "deltas": {
+            "study_stamina": 5,
+            "family_pressure": 5,
+            "market_currency": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Sukses Solo",
+              "text": "Rencana belajarmu yang terukur membuahkan hasil. Kamu merasa percaya diri dan mandiri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 5,
+                "market_currency": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kesepian Menyengat",
+              "text": "Kamu kehilangan wawasan yang biasa dibagi bersama. Keraguan menyelinap di malam-malam larut.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "risk_tolerance": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Manfaatkan kelompok untuk membangun jaringan lowongan cadangan.",
+          "tradeoff": "Fokusmu terpecah, tetapi kamu membangun jaring pengaman.",
+          "deltas": {
+            "market_currency": 10,
+            "study_stamina": -5,
+            "family_pressure": -5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jaring Pengaman",
+              "text": "Kamu bertukar kontak dan mendengar info lowongan kerja. Batas henti terasa tidak lagi menakutkan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "market_currency": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Teralihkan",
+              "text": "Kamu menghabiskan lebih banyak waktu mengobrol daripada belajar. Skor tryout-mu merosot.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "market_currency": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "a2b": {
+      "id": "a2b",
+      "chapter": "Bulan 4",
+      "title": "Tagihan Sewa Jatuh Tempo",
+      "narrative": "Tabunganmu menyusut lebih cepat dari perkiraan. Pemilik kos mengetuk pintu membawa surat pemberitahuan kenaikan sewa. Ayahmu menelepon, bertanya apakah kamu sudah mendapat pekerjaan. Tanggal batas henti merah di dinding seolah mengejekmu.",
+      "prompt": "Bagaimana caramu menghadapi tekanan keuangan dan keluarga ini?",
+      "scene": {
+        "caption": "Kamar sempit dengan tagihan bertebaran di meja. Surat pemberitahuan sewa terbuka. Ponselmu bergetar karena panggilan dari ayah."
+      },
+      "zone": "night_apartment",
+      "action": "read_contract",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "coin_stack",
+      "why": {
+        "text": "Tekanan finansial dan keraguan keluarga mengancam fokusmu. Batas henti kini bukan lagi konsep abstrak.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ambil pekerjaan malam untuk menutup uang sewa.",
+          "tradeoff": "Kamu menjaga lampu tetap menyala, tetapi mengorbankan waktu tidur dan jam belajar.",
+          "deltas": {
+            "financial_runway": 12,
+            "study_stamina": -12,
+            "family_pressure": -5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Mode Bertahan Hidup",
+              "text": "Kamu menjalani keduanya, kelelahan namun tetap bertahan. Uang sewa terbayar, tetapi catatan belajarmu ikut terdampak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 5,
+                "study_stamina": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Tumbang",
+              "text": "Kamu melewatkan satu minggu belajar penting dan tertinggal. Tanggal batas henti makin dekat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -12,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Minta pinjaman dari keluarga.",
+          "tradeoff": "Kamu mendapat ruang bernapas, tetapi menanggung utang budi sekaligus utang uang.",
+          "deltas": {
+            "financial_runway": 12,
+            "family_pressure": 10,
+            "risk_tolerance": -5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "coin_stack",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Lega Bersyarat",
+              "text": "Orang tuamu meminjamkan uang tetapi mengingatkan perjanjian awal. Kamu belajar dengan urgensi yang baru.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 10,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "family_pressure": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Beban Rasa Bersalah",
+              "text": "Pinjaman itu datang bersama pengingat yang terus-menerus. Kamu merasa diawasi dan keraguan makin menyusup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": 12,
+                "study_stamina": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "risk_tolerance": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Pindah ke tempat lebih murah dan pangkas pengeluaran.",
+          "tradeoff": "Kamu menekan biaya, tetapi mengganggu kenyamanan lingkungan belajarmu.",
+          "deltas": {
+            "financial_runway": 10,
+            "study_stamina": -5,
+            "family_pressure": -5
+          },
+          "zone": "transit_bridge",
+          "action": "wait_luggage",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "a3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Awal Baru",
+              "text": "Kamar barunya kecil tetapi tenang. Kamu memfokuskan diri kembali dan menghemat uang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 5,
+                "study_stamina": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Gangguan Ritme",
+              "text": "Pindahan menguras waktu dan tenaga. Kamu kehilangan seminggu waktu belajar dan merasa gelisah.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "a3a": {
+      "id": "a3a",
+      "chapter": "Bulan 8",
+      "title": "Tembok Nilai Tryout",
+      "narrative": "Kamu membentur titik jenuh. Skor tryout-mu tertahan tepat di bawah ambang lulus. Kelompok belajarmu sudah bubar, dan telepon ibumu terasa makin tajam. Tanggal batas henti masih empat bulan lagi, tetapi rasanya seperti besok.",
+      "prompt": "Bagaimana caramu menembus titik jenuh ini?",
+      "scene": {
+        "caption": "Meja penuh lembar hasil tryout, tanda lingkaran merah di angka skor yang sama. Kalender dinding menunjukkan sisa empat bulan."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "diploma",
+      "why": {
+        "text": "Kamu sudah melangkah jauh, tetapi babak akhir menuntut keputusan: dorong lebih keras atau mulai menyiapkan cadangan.",
+        "evidence": [
+          "e2",
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sewa tutor khusus untuk materi terlemahmu.",
+          "tradeoff": "Kamu menghabiskan tabungan, tetapi mendapat bimbingan yang tepat sasaran.",
+          "deltas": {
+            "financial_runway": -12,
+            "study_stamina": 10,
+            "market_currency": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_close",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Terobosan",
+              "text": "Tutor itu langsung menemukan titik butamu. Skor tryout-mu melonjak naik.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 5,
+                "market_currency": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Hasil Menurun",
+              "text": "Tutor memang membantu, tetapi biayanya menggerus anggaranmu. Kamu cemas memikirkan batas henti.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": -10,
+                "study_stamina": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Mengisolasi diri dan melahap soal-soal latihan.",
+          "tradeoff": "Kamu berisiko kelelahan total, tetapi menghemat uang.",
+          "deltas": {
+            "study_stamina": 5,
+            "family_pressure": 5,
+            "financial_runway": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Euforia Latihan",
+              "text": "Kamu terus mendorong diri dan melihat kemajuan lambat namun pasti. Kepercayaan diri kembali.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelelahan Total",
+              "text": "Kamu menabrak tembok buntu. Belajar terasa seperti berjalan di dalam lumpur.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Mulai melamar pekerjaan cadangan sambil tetap belajar.",
+          "tradeoff": "Kamu memasang pengaman, tetapi memecah fokusmu.",
+          "deltas": {
+            "market_currency": 10,
+            "study_stamina": -10,
+            "risk_tolerance": 5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "a4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jaring Pengaman",
+              "text": "Kamu mendapat panggilan wawancara. Batas henti tidak lagi terasa seperti jurang.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 5,
+                "risk_tolerance": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "market_currency": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Teralihkan",
+              "text": "Mengurus lamaran kerja memakan waktu belajarmu. Skor tryout ikut turun.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "market_currency": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "a4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "a4": {
+      "id": "a4",
+      "chapter": "Bulan 12",
+      "title": "Saat Perhitungan",
+      "narrative": "Hari ujian datang dan berlalu. Hasilnya sudah diumumkan secara daring. Kamu duduk di meja belajarmu, tanggal batas henti merah itu kini tinggal coretan pudar. Ibumu menelepon, suaranya tegang penuh harap. Kamu belum membuka hasilnya.",
+      "prompt": "Tanggal batas henti telah tiba. Apa yang kamu lakukan?",
+      "scene": {
+        "caption": "Kamar redup, laptop terbuka ke halaman hasil ujian. Lingkaran merah di kalender dinding menandai hari ini. Ponselmu menyala oleh panggilan masuk."
+      },
+      "zone": "horizon_overlook",
+      "action": "look_horizon",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "compass",
+      "why": {
+        "text": "Lari cepat ini telah berakhir. Entah lulus atau tidak, batas henti memaksamu beralih arah atau memulai komitmen baru.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Buka hasilnya dan terima apa pun yang datang.",
+          "tradeoff": "Kamu menghadapi kenyataan, tetapi berisiko patah hati.",
+          "deltas": {
+            "risk_tolerance": 10,
+            "family_pressure": 5,
+            "study_stamina": -5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Lulus",
+              "text": "Kamu lulus. Rasa lega membanjir, tetapi batas henti mengajarkanmu bahwa stabilitas itu diperjuangkan, bukan diberikan cuma-cuma.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "family_pressure": -10,
+                "risk_tolerance": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Gagal",
+              "text": "Skormu kurang dari ambang batas. Batas henti langsung berlaku. Malam itu juga kamu memperbarui CV.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": 10,
+                "market_currency": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tunda membuka hasil dan terus belajar untuk siklus berikutnya.",
+          "tradeoff": "Kamu menghindari rasa sakit, tetapi memperpanjang ketidakpastian.",
+          "deltas": {
+            "study_stamina": 5,
+            "family_pressure": 10,
+            "financial_runway": -10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Penyangkalan",
+              "text": "Kamu membenamkan diri di tumpukan buku, tetapi tanggal batas henti sudah lewat. Tanda merahnya memudar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tekanan Menumpuk",
+              "text": "Keluargamu menuntut jawaban. Penundaan itu mengikis kepercayaan mereka padamu.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": 12,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "family_pressure": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Segera beralih mencari kerja sesuai rencana.",
+          "tradeoff": "Kamu menghormati batas henti, tetapi harus merelakan mimpi itu.",
+          "deltas": {
+            "market_currency": 10,
+            "study_stamina": -10,
+            "family_pressure": -5
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Langkah Bersih",
+              "text": "Kamu memperbarui CV dan mendapat jadwal wawancara. Batas henti memberimu jalan keluar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "market_currency": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penyesalan",
+              "text": "Kamu bertanya-tanya bagaimana seandainya, tetapi batas henti adalah janjimu sendiri. Kamu melangkah maju.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": 5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "risk_tolerance": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "b1": {
+      "id": "b1",
+      "chapter": "Bulan 1: Seni Menyeimbangkan",
+      "title": "Lampu Meja dan Laptop",
+      "narrative": "Lampu mejamu menyala pukul 9 malam. Layar laptop terbelah dua: kode kerja di sebelah kiri, PDF materi ujian di sebelah kanan. Notifikasi Slack dari manajermu memotong latihan soal yang sedang kamu kerjakan. Kamu menutup tabnya, tetapi notifikasi itu tetap membayangi.",
+      "prompt": "Bagaimana kamu melindungi jam belajar malam harimu?",
+      "scene": {
+        "caption": "Meja kerja di rumah, pukul 9 malam. Cahaya lampu menyinari dua layar yang terbuka."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Bulan pertama membentuk pola: batasan terhadap pekerjaan dan konsistensi dalam belajar.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Pasang batas tegas pukul 8 malam dan abaikan pesan di luar jam kerja.",
+          "tradeoff": "Melindungi waktu belajar, tetapi berisiko membuat manajermu kesal dan melewatkan urusan mendesak.",
+          "deltas": {
+            "study_stamina": 8,
+            "financial_runway": -3,
+            "risk_tolerance": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Batasan yang Tenang",
+              "text": "Manajermu menyadarinya tetapi tidak berkata apa-apa. Kamu memperoleh dua jam tanpa gangguan. Rasa bersalah memudar pada minggu kedua.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 10,
+                "financial_runway": -2
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Eskalasi",
+              "text": "Seorang rekan mengeluh kamu sulit dihubungi. Manajermu menjadwalkan 'obrolan singkat' soal komitmen. Jam belajar menyusut karena kamu terpaksa bekerja ekstra.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -5,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Balas pesan sampai pukul 10 malam, lalu belajar hingga tengah malam.",
+          "tradeoff": "Menunjukkan komitmen di kantor, tetapi mengikis waktu tidur dan kualitas belajar.",
+          "deltas": {
+            "study_stamina": -8,
+            "financial_runway": 5,
+            "family_pressure": -3
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b2b",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Kerja Keras Terbayar",
+              "text": "Manajermu menghargai kecepatan responsmu. Kamu lelah tetapi masih sempat mengejar materi. Skor tryout sedikit menurun.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": -5,
+                "financial_runway": 8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2b"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kelelahan Mengintai",
+              "text": "Pada minggu ketiga, kamu tertidur di atas latihan soal. Satu kesalahan di kantor membuatmu mendapat teguran. Lampu meja terasa makin berat.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -12,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": -15
+                }
+              ],
+              "next": "b2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Gunakan jam makan siang untuk kartu hafalan dan simpan malam untuk belajar mendalam.",
+          "tradeoff": "Memaksimalkan efisiensi, tetapi tidak menyisakan ruang untuk istirahat atau tugas mendadak.",
+          "deltas": {
+            "study_stamina": 5,
+            "financial_runway": 2,
+            "risk_tolerance": 3
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Perjuangan Efisien",
+              "text": "Kamu menghafal lima rumus setiap jam makan siang. Malam hari menjadi fokus. Manajermu melihatmu tetap di meja saat jam makan siang dan mengira kamu sangat berdedikasi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 8,
+                "financial_runway": 3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Jebakan Tumpang Tindih",
+              "text": "Sesi belajar makan siang merembet ke jam rapat. Atasanmu mempertanyakan fokusmu. Kamu menyelamatkan jam malam tetapi kehilangan kepercayaan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -5,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b2a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "b2a": {
+      "id": "b2a",
+      "chapter": "Bulan 4: Menemukan Ritme",
+      "title": "Skor Tryout yang Stagnan",
+      "narrative": "Empat bulan berjalan, skor tryout-mu tertahan tepat di bawah batas lulus. Rekan kerja memuji hasil kerjamu, tetapi grup obrolan belajarmu terasa sepi. Kamu bertanya-tanya apakah belajar malam hari saja cukup.",
+      "prompt": "Seorang rekan senior menawarkan diri membimbingmu menuju promosi jabatan. Apakah kamu menerimanya?",
+      "scene": {
+        "caption": "Meja kafe, Sabtu pagi. Soal-soal tryout terhampar, ponsel bergetar dengan undangan rapat."
+      },
+      "zone": "cafe_table",
+      "action": "talk_table",
+      "mood": "dawn",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Momentum dari disiplin awal bertemu biaya peluang baru: pertumbuhan karier melawan fokus ujian.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima bimbingan itu, tetapi batasi maksimal satu jam per minggu.",
+          "tradeoff": "Mendapat arahan karier, tetapi mengorbankan waktu dan energi belajar.",
+          "deltas": {
+            "market_currency": 8,
+            "study_stamina": -5,
+            "financial_runway": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Anak Didik yang Fokus",
+              "text": "Mentormu membagikan jalan pintas dan memperjuangkan kenaikan gajimu. Kamu kehilangan satu jam belajar, tetapi mendapat rasa percaya diri dan dompet lebih tebal.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "financial_runway": 5,
+                "study_stamina": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Distraksi",
+              "text": "Pertemuan bimbingan melebar menjadi dua jam. Kamu melewatkan tryout. Skormu turun, dan mentormu menyarankan agar kamu 'fokus pada pekerjaan'.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "market_currency": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 45
+                    }
+                  },
+                  "add": -15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tolak dengan sopan dan lipatgandakan latihan soal tryout.",
+          "tradeoff": "Menjaga waktu belajar, tetapi bisa memperlambat kariermu dan merenggangkan hubungan dengan mentor.",
+          "deltas": {
+            "study_stamina": 10,
+            "market_currency": -5,
+            "family_pressure": 3
+          },
+          "zone": "cafe_table",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pendakian Mandiri",
+              "text": "Kamu menaklukkan tryout berikutnya. Mentormu tampak menjauh, tetapi fokusmu makin tajam. Ujian terasa semakin terjangkau.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 12,
+                "market_currency": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Terisolasi",
+              "text": "Anggota kelompok belajar berhenti mengundangmu. Kamu merasa sendirian. Skor naik tipis, tetapi motivasimu memudar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": 5,
+                "market_currency": -8,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "risk_tolerance": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan empat hari kerja seminggu agar bisa belajar lebih banyak.",
+          "tradeoff": "Membeli waktu belajar, tetapi mengurangi penghasilan dan bisa dicap kurang berkomitmen.",
+          "deltas": {
+            "study_stamina": 12,
+            "financial_runway": -12,
+            "risk_tolerance": 10
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "storm",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Permintaan Berani",
+              "text": "Atasanmu menyetujui masa uji coba. Kamu mendapat satu hari belajar penuh. Penghasilan berkurang, tetapi skor tryout-mu melonjak.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 12,
+                "financial_runway": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Ditolak",
+              "text": "Atasanmu mempertanyakan dedikasimu. Gajimu tetap utuh, tetapi kamu kehilangan momentum belajar dan merasa diawasi.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -5,
+                "financial_runway": 5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "b2b": {
+      "id": "b2b",
+      "chapter": "Bulan 4: Retakan Mulai Terlihat",
+      "title": "Tanda Peringatan",
+      "narrative": "Manajermu memanggilmu masuk: 'Fokusmu mulai menurun.' Kamu sudah melewatkan dua tenggat waktu. Di rumah, catatan belajarmu berdebu. Ujian terasa seperti pulau yang jauh.",
+      "prompt": "Seorang pencari bakat mengirim email soal pekerjaan bergaji lebih tinggi dengan jam kerja lebih panjang. Apa yang kamu lakukan?",
+      "scene": {
+        "caption": "Menara perkantoran, pukul 6 sore. Ruang manajermu, pintu sedikit terbuka, email pencari bakat menyala di ponselmu."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Gesekan di kantor mengancam penghasilan sekaligus waktu belajarmu. Tawaran menggiurkan menambah risiko.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Abaikan pencari bakat dan perbaiki reputasimu di kantor.",
+          "tradeoff": "Menstabilkan pekerjaan, tetapi mengorbankan waktu belajar untuk mengejar ketertinggalan kerja.",
+          "deltas": {
+            "financial_runway": 8,
+            "study_stamina": -10,
+            "risk_tolerance": -5
+          },
+          "zone": "office_tower",
+          "action": "work_laptop",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Pemulihan",
+              "text": "Kamu lembur, merebut kembali kepercayaan, dan menyelamatkan pekerjaanmu. Jam belajar menyusut, tetapi kamu kembali ke jalur yang benar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 10,
+                "study_stamina": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Jalan Menurun",
+              "text": "Manajermu tetap skeptis. Kamu masuk rencana evaluasi kinerja. Belajar menjadi mustahil.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": -10,
+                "study_stamina": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 40
+                    }
+                  },
+                  "add": -15
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Terima tawaran pencari bakat demi uang lebih banyak.",
+          "tradeoff": "Penghasilan lebih besar tetapi jam kerja lebih panjang, kemungkinan besar mematikan jadwal belajarmu.",
+          "deltas": {
+            "financial_runway": 12,
+            "study_stamina": -12,
+            "risk_tolerance": 10
+          },
+          "zone": "airport_gate",
+          "action": "wait_luggage",
+          "mood": "storm",
+          "actorMode": "solo",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Borgol Emas",
+              "text": "Pekerjaan baru bergaji tinggi namun menuntut 60 jam seminggu. Tabunganmu bertambah, tetapi kamu hanya sempat belajar di hari Minggu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 12,
+                "study_stamina": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Gegar Budaya",
+              "text": "Tim barunya beracun. Kamu menyesali kepindahan itu dan kehilangan uang maupun waktu belajar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": -10,
+                "study_stamina": -10,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "risk_tolerance": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta turun ke peran yang tidak terlalu menuntut.",
+          "tradeoff": "Mengurangi stres dan jam kerja, tetapi memangkas gaji serta status.",
+          "deltas": {
+            "financial_runway": -12,
+            "study_stamina": 12,
+            "market_currency": -8
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "b3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Mundur Strategis",
+              "text": "Atasanmu setuju. Penghasilanmu berkurang tetapi malam harimu kembali bebas. Belajar menjadi konsisten lagi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 12,
+                "financial_runway": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Stigma",
+              "text": "Rekan kerja melihatmu tidak berambisi. Atasanmu mempertanyakan masa depanmu. Belajar membaik, tetapi semangat kerja merosot.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": 10,
+                "market_currency": -12,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b3a"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "b3a": {
+      "id": "b3a",
+      "chapter": "Bulan 8: Babak Akhir",
+      "title": "Maraton Tryout Akhir Pekan",
+      "narrative": "Delapan bulan berjalan, kamu memesan ruang belajar khusus untuk tryout akhir pekan. Pasanganmu mengeluhkan makan malam yang terus terlewat. Atasanmu memberi sinyal promosi. Ujian tinggal tiga bulan lagi.",
+      "prompt": "Pasanganmu memberi ultimatum: tambah waktu bersama atau hubungan kalian yang menanggung akibatnya. Bagaimana responsmu?",
+      "scene": {
+        "caption": "Apartemen malam hari, pukul 10 malam. Buku ujian tersingkir ke samping, pasanganmu berdiri di ambang pintu."
+      },
+      "zone": "night_apartment",
+      "action": "talk_table",
+      "mood": "night",
+      "actorMode": "duo_close",
+      "prop": "compass",
+      "why": {
+        "text": "Hubungan pribadi dan karier sama-sama menuntut perhatian menjelang hari ujian.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Jadwalkan satu malam kencan tiap minggu, tanpa pengecualian.",
+          "tradeoff": "Menjaga hubungan, tetapi memakan waktu dan fokus belajar.",
+          "deltas": {
+            "family_pressure": -10,
+            "study_stamina": -5,
+            "risk_tolerance": 5
+          },
+          "zone": "cafe_table",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Kesepakatan Seimbang",
+              "text": "Pasanganmu melunak. Kamu kehilangan satu malam belajar tetapi mendapat ketenangan batin. Efisiensi belajarmu meningkat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "family_pressure": -12,
+                "study_stamina": -3
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "family_pressure": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kekesalan Tersisa",
+              "text": "Malam kencan terasa dipaksakan. Pasanganmu menangkap pikiranmu yang teralihkan. Ketegangan tetap bertahan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": -5,
+                "study_stamina": -8
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Jelaskan pentingnya ujian ini dan minta kesabaran hingga selesai.",
+          "tradeoff": "Membeli waktu belajar, tetapi membebani hubungan dan berisiko menimbulkan luka jangka panjang.",
+          "deltas": {
+            "study_stamina": 10,
+            "family_pressure": 8,
+            "financial_runway": 2
+          },
+          "zone": "night_apartment",
+          "action": "talk_table",
+          "mood": "night",
+          "actorMode": "duo_close",
+          "prop": "compass",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Saling Pengertian",
+              "text": "Pasanganmu setuju memberimu ruang. Kamu belajar lebih giat, tetapi rasa bersalah tetap membekas.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 12,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Titik Patah",
+              "text": "Pasanganmu merasa diabaikan lalu pergi. Belajar menjadi terasa hampa. Skormu menurun.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "family_pressure": 12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "family_pressure": 60
+                    }
+                  },
+                  "add": -15
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Usulkan liburan akhir pekan untuk memulihkan kedekatan, mengorbankan jadwal tryout.",
+          "tradeoff": "Memperkuat hubungan, tetapi kehilangan waktu belajar krusial menjelang ujian.",
+          "deltas": {
+            "family_pressure": -12,
+            "study_stamina": -10,
+            "financial_runway": -5
+          },
+          "zone": "horizon_overlook",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "duo_close",
+          "prop": "suitcase",
+          "next": "b4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Kehangatan Kembali",
+              "text": "Liburan singkat menghangatkan kembali hubungan kalian. Kamu pulang dengan pikiran segar, meski tertinggal materi. Kamu mengebut lebih keras.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "family_pressure": -12,
+                "study_stamina": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "family_pressure": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "b4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Beban Rasa Bersalah",
+              "text": "Kamu menghabiskan akhir pekan dengan cemas memikirkan jam belajar yang hilang. Pasanganmu menyadarinya. Perjalanan itu berbalik merugikan.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "family_pressure": -5,
+                "study_stamina": -12
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 40
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "b4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "b4": {
+      "id": "b4",
+      "chapter": "Bulan 12: Saat Perhitungan",
+      "title": "Ujian dan Tawaran Promosi",
+      "narrative": "Pekan ujian tiba. Atasanmu memanggilmu masuk dengan tawaran promosi yang berlaku seketika. Ujian tinggal tiga hari lagi. Catatan belajarmu sudah terlipat kusut. Kamu harus memilih.",
+      "prompt": "Apakah kamu menerima promosi dan melewatkan ujian, atau mempertaruhkan segalanya di ruang ujian?",
+      "scene": {
+        "caption": "Menara perkantoran, pukul 9 pagi. Atasanmu menggeser kontrak melintasi meja. Kartu peserta ujianmu menyembul dari dompet."
+      },
+      "zone": "office_tower",
+      "action": "read_contract",
+      "mood": "storm",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Pilihan terakhir: merangkul jalur sektor swasta atau bertaruh pada ujian.",
+        "evidence": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Terima promosi dan tinggalkan ujian.",
+          "tradeoff": "Mengamankan keuntungan finansial dan karier seketika, tetapi melepaskan mimpi sektor publik.",
+          "deltas": {
+            "financial_runway": 12,
+            "market_currency": 12,
+            "study_stamina": -10
+          },
+          "zone": "office_tower",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Tangga Korporasi",
+              "text": "Kamu menandatangani kontraknya. Lonjakan gaji terasa melegakan. Ujian berubah menjadi 'mungkin tahun depan'.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 12,
+                "market_currency": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 70
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Sangkar Emas",
+              "text": "Promosi itu menuntut kerja 70 jam seminggu. Penghasilanmu naik, tetapi waktumu untuk belajar habis. Mimpi itu memudar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": 12,
+                "study_stamina": -12,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tolak promosi dan ikuti ujian.",
+          "tradeoff": "Mempertaruhkan pekerjaan dan penghasilan demi peluang stabilitas, tanpa jaminan lulus.",
+          "deltas": {
+            "study_stamina": 12,
+            "financial_runway": -10,
+            "risk_tolerance": 12
+          },
+          "zone": "campus_quad",
+          "action": "look_horizon",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Taruhan Berhasil",
+              "text": "Kamu lulus ujian. Atasanmu terkejut namun menghargaimu. Kini kamu punya pilihan nyata untuk diambil.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 12,
+                "risk_tolerance": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Melenceng Tipis",
+              "text": "Kamu gagal terpaut dua poin. Atasanmu mendengar kabarnya dan mempertanyakan komitmenmu. Kamu kembali ke titik nol.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": -10,
+                "financial_runway": -12,
+                "family_pressure": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 45
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Negosiasikan cuti belajar dan tetap ikut ujian.",
+          "tradeoff": "Mempertahankan pekerjaan, tetapi menunda promosi dan berisiko memicu kekesalan atasan.",
+          "deltas": {
+            "study_stamina": 10,
+            "financial_runway": -5,
+            "risk_tolerance": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Cuti Disetujui",
+              "text": "Atasanmu setuju dengan berat hati. Kamu belajar penuh waktu selama tiga hari. Ujian berjalan lancar.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "study_stamina": 12,
+                "financial_runway": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Cuti Bersyarat",
+              "text": "Atasanmu mengizinkan tetapi menuntutmu tetap siap dihubungi. Belajarmu terganggu. Hasilmu lumayan, tetapi belum maksimal.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "study_stamina": 5,
+                "financial_runway": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": -10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "c1": {
+      "id": "c1",
+      "chapter": "Bulan 1",
+      "title": "Kalender Rekrutmen BUMN",
+      "narrative": "Kamu mencetak kalender rekrutmen kampus BUMN dan menempelkannya di atas meja. Lima tenggat pendaftaran berkedip merah. Teman sekamarmu melirik lalu bergumam, 'Tempat-tempat begitu kan soal orang dalam semua.' Kamu mengabaikannya dan mulai mengisi formulir pertama.",
+      "prompt": "Bagaimana kamu menyikapi gelombang pertama lamaran BUMN?",
+      "scene": {
+        "caption": "Kamu duduk di meja, kalender cetak terhampar di depanmu, laptop terbuka ke portal lamaran."
+      },
+      "zone": "home_desk",
+      "action": "work_laptop",
+      "mood": "dawn",
+      "actorMode": "solo",
+      "prop": "laptop",
+      "why": {
+        "text": "Rekrutmen BUMN lebih menilai pengalaman proyek daripada skor ujian, sehingga setiap lamaran perlu disesuaikan dengan cermat.",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sesuaikan tiap lamaran dengan proyek spesifik BUMN tujuan",
+          "tradeoff": "Kamu menghabiskan berjam-jam merapikan CV dan surat lamaran, mengorbankan tidur dan waktu belajar untuk peluang lain.",
+          "deltas": {
+            "financial_runway": -5,
+            "study_stamina": -10,
+            "market_currency": 12,
+            "family_pressure": 0,
+            "risk_tolerance": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Panggilan Wawancara Pertama",
+              "text": "Seorang perekrut BUMN mengirim email: mereka terkesan dengan uraian proyekmu yang terarah dan ingin menjadwalkan wawancara tahap awal.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "study_stamina": -5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "market_currency": 55
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Kotak Masuk Hening",
+              "text": "Berminggu-minggu berlalu tanpa balasan. Upaya penyesuaianmu terasa sia-sia, dan keraguan menyelinap terhadap jalur ini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -5,
+                "study_stamina": -5,
+                "risk_tolerance": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Lamar sebanyak mungkin BUMN dengan CV standar",
+          "tradeoff": "Kamu menebar jala lebar, tetapi berisiko terlihat kurang fokus, dan minimnya penyesuaian bisa menurunkan peluangmu.",
+          "deltas": {
+            "financial_runway": -2,
+            "study_stamina": -5,
+            "market_currency": 5,
+            "family_pressure": 5,
+            "risk_tolerance": 10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Banyak Respons Masuk",
+              "text": "Beberapa BUMN mengundangmu mengikuti tes daring. Jumlahnya menenangkan hati, meski kamu bingung mana yang harus diprioritaskan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 5,
+                "risk_tolerance": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 60
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Penolakan Massal",
+              "text": "Sebagian besar lamaran berbalik berupa email penolakan otomatis. Kamu bertanya-tanya apakah pendekatan serampanganmu terlihat putus asa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -5,
+                "risk_tolerance": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "market_currency": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta rekomendasi dari kenalan keluarga yang punya relasi",
+          "tradeoff": "Kamu bersandar pada koneksi pribadi, yang bisa menaikkan peluang tetapi terasa seperti mengakui kamu tak mampu berjuang sendiri.",
+          "deltas": {
+            "financial_runway": -2,
+            "study_stamina": -5,
+            "market_currency": 10,
+            "family_pressure": 10,
+            "risk_tolerance": -5
+          },
+          "zone": "home_desk",
+          "action": "talk_table",
+          "mood": "dusk",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c2a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Rekomendasi Diterima",
+              "text": "Kenalan keluargamu bersedia meneruskan CV-mu ke bagian SDM. Kamu merasakan campuran lega sekaligus canggung karena bergantung pada koneksi.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "family_pressure": -10,
+                "risk_tolerance": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "family_pressure": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c2a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penolakan Canggung",
+              "text": "Kenalan itu menolak dengan sopan, menyebut perubahan kebijakan. Penolakan ini terasa lebih perih karena bersifat personal.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -10,
+                "family_pressure": 10,
+                "risk_tolerance": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c2b"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "c2a": {
+      "id": "c2a",
+      "chapter": "Bulan 4",
+      "title": "Momentum di Bursa Kerja BUMN",
+      "narrative": "Kamu menghadiri bursa kerja BUMN di kampus. Para perekrut mengangguk melihat portofolio proyekmu. Salah satunya menyerahkan kartu nama dan berkata, 'Kami butuh orang sepertimu.' Untuk pertama kalinya, jalur BUMN terasa nyata.",
+      "prompt": "Bagaimana kamu memanfaatkan momentum ini?",
+      "scene": {
+        "caption": "Kamu berdiri di aula kampus yang padat, mendekap setumpuk CV dan beberapa kartu nama."
+      },
+      "zone": "campus_quad",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "solo",
+      "prop": "diploma",
+      "why": {
+        "text": "BUMN menghargai pengalaman proyek, dan portofoliomu mulai menarik perhatian. Kini kamu harus menentukan ke mana energimu diarahkan.",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Segera tindak lanjuti perekrut yang tertarik itu",
+          "tradeoff": "Kamu mengesampingkan lamaran lain demi mengejar peluang ini, berisiko kehilangan kesempatan lain jika gagal.",
+          "deltas": {
+            "financial_runway": -5,
+            "study_stamina": -10,
+            "market_currency": 12,
+            "family_pressure": -5,
+            "risk_tolerance": 10
+          },
+          "zone": "campus_quad",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Wawancara Kedua Dijadwalkan",
+              "text": "Perekrut membalas dalam hitungan jam, terkesan oleh inisiatifmu. Kamu menjadwalkan wawancara tahap kedua minggu depan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "risk_tolerance": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "market_currency": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Respons Melambat",
+              "text": "Perekrut baru membalas beberapa hari kemudian, dan antusiasmenya terasa mendingin. Kamu cemas sudah bertaruh terlalu besar pada satu jalur.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -5,
+                "risk_tolerance": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Datangi lebih banyak bursa kerja dan kumpulkan kontak",
+          "tradeoff": "Energimu terpecah, tetapi kamu membangun jaringan lebih luas yang bisa berbuah di kemudian hari.",
+          "deltas": {
+            "financial_runway": -10,
+            "study_stamina": -5,
+            "market_currency": 10,
+            "family_pressure": 5,
+            "risk_tolerance": 5
+          },
+          "zone": "campus_quad",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "diploma",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Jejaring Meluas",
+              "text": "Kamu mengumpulkan belasan kartu nama. Beberapa perekrut mengingat antusiasmemu, dan kamu merasa lebih percaya diri.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "risk_tolerance": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o2_2",
+              "title": "Kewalahan dan Terpencar",
+              "text": "Kamu lupa perekrut mana dari perusahaan mana. Banjir informasi malah membuatmu lebih cemas dari sebelumnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -5,
+                "study_stamina": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Fokus pada persiapan wawancara untuk peluang yang sudah ada",
+          "tradeoff": "Kamu berinvestasi waktu pada persiapan, tetapi menelantarkan lamaran lain dan berisiko kehilangan momentum.",
+          "deltas": {
+            "financial_runway": -5,
+            "study_stamina": -10,
+            "market_currency": 10,
+            "family_pressure": 0,
+            "risk_tolerance": 0
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Performa Percaya Diri",
+              "text": "Persiapan matangmu membuahkan hasil. Pewawancara mengangguk puas dan bilang kamu akan segera dikabari.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "study_stamina": -5,
+                "risk_tolerance": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "study_stamina": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Terpeleset saat Wawancara",
+              "text": "Kamu mendadak buntu di satu pertanyaan kunci dan pulang dengan perasaan lesu. Persiapanmu belum cukup.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -10,
+                "study_stamina": -5,
+                "risk_tolerance": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "c2b": {
+      "id": "c2b",
+      "chapter": "Bulan 4",
+      "title": "Surat Penolakan",
+      "narrative": "Amplop tipis tiba dari BUMN pilihan pertamamu. Penolakannya sopan namun final. Ibumu menelepon malam itu, menanyakan perkembangan. Kamu menatap surat itu, bertanya-tanya apakah jalur BUMN sama kejamnya dengan ujian ASN.",
+      "prompt": "Bagaimana kamu menyikapi kemunduran ini?",
+      "scene": {
+        "caption": "Kamu duduk di tepi kasur, surat penolakan teremas di tangan, ponsel bergetar oleh panggilan ibumu."
+      },
+      "zone": "night_apartment",
+      "action": "read_contract",
+      "mood": "night",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Penolakan memang perih, tetapi rekrutmen BUMN sering punya banyak gelombang dan lowongan. Cara berpindah langkah saat ini menentukan.",
+        "evidence": [
+          "e3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Lamar ulang ke BUMN lain dengan fokus yang diperbarui",
+          "tradeoff": "Kamu menggandakan fokus pada BUMN dan mengabaikan cadangan sektor swasta, yang bisa membuatmu pulang dengan tangan hampa.",
+          "deltas": {
+            "financial_runway": -10,
+            "study_stamina": -10,
+            "market_currency": 10,
+            "family_pressure": 5,
+            "risk_tolerance": 5
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "dawn",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Peluang Baru",
+              "text": "Sebuah BUMN lebih kecil merespons positif lamaranmu yang sudah diperbaiki. Kamu merasakan secercah harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "risk_tolerance": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "market_currency": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o1_2",
+              "title": "Penolakan Lagi",
+              "text": "Penolakan kedua terasa lebih menghantam. Kamu mulai mempertanyakan apakah jurusanmu benar-benar dihargai.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -5,
+                "study_stamina": -5,
+                "risk_tolerance": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Alihkan ke lamaran sektor swasta sebagai cadangan",
+          "tradeoff": "Kamu memperluas pencarian, tetapi membagi energi dan berisiko kehilangan fokus pada target BUMN.",
+          "deltas": {
+            "financial_runway": -5,
+            "study_stamina": -5,
+            "market_currency": 5,
+            "family_pressure": -5,
+            "risk_tolerance": 10
+          },
+          "zone": "home_desk",
+          "action": "work_laptop",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "laptop",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Minat Sektor Swasta",
+              "text": "Sebuah perusahaan menengah mengundangmu wawancara. Gajinya lebih rendah, tetapi ini jaring pengaman.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 10,
+                "market_currency": 5,
+                "risk_tolerance": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "financial_runway": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tanpa Balasan",
+              "text": "Lamaran sektor swastamu lenyap ke dalam kesunyian. Rencana cadangan pun terasa sama rapuhnya.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": -5,
+                "market_currency": -5,
+                "risk_tolerance": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "market_currency": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Minta kontak BUMN kepada dosen pembimbingmu",
+          "tradeoff": "Kamu memanfaatkan jaringan akademik, yang mungkin terasa seperti meminta-minta, tetapi bisa membuka pintu.",
+          "deltas": {
+            "financial_runway": 0,
+            "study_stamina": -5,
+            "market_currency": 10,
+            "family_pressure": 10,
+            "risk_tolerance": -5
+          },
+          "zone": "campus_quad",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "diploma",
+          "next": "c3a",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Bantuan Dosen",
+              "text": "Dosenmu menelepon dan mengatur obrolan informal dengan seorang manajer BUMN. Kamu merasa bersyukur sekaligus agak malu.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "family_pressure": -10,
+                "risk_tolerance": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "family_pressure": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c3a"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penyesalan Dosen",
+              "text": "Dosenmu bilang ia tidak bisa membantu. Penolakan itu membuatmu merasa kecil dan sendirian dalam pertarungan ini.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -5,
+                "family_pressure": 5,
+                "risk_tolerance": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "c3a": {
+      "id": "c3a",
+      "chapter": "Bulan 8",
+      "title": "Wawancara Akhir",
+      "narrative": "Kamu duduk di ruang rapat yang dingin dan rapi, tiga pewawancara di seberang meja. Mereka menanyakan pengalaman proyekmu dan alasanmu memilih BUMN. Suaramu sempat bergetar, lalu mantap kembali. Inilah momen yang selama ini kamu perjuangkan.",
+      "prompt": "Bagaimana kamu menghadapi wawancara akhir ini?",
+      "scene": {
+        "caption": "Kamu duduk di ruang rapat yang terang, berhadapan dengan panel berisi tiga pewawancara."
+      },
+      "zone": "office_tower",
+      "action": "talk_table",
+      "mood": "day",
+      "actorMode": "duo_tension",
+      "prop": "contract",
+      "why": {
+        "text": "Wawancara akhir BUMN sering menguji kemampuan teknis sekaligus kecocokan budaya kerja. Persiapan dan ketulusanmu sangat menentukan.",
+        "evidence": [
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tekankan komitmen jangka panjangmu pada BUMN tersebut",
+          "tradeoff": "Kamu menonjolkan kesetiaan pada stabilitas, tetapi bisa terkesan kaku atau terlalu cari aman.",
+          "deltas": {
+            "financial_runway": 0,
+            "study_stamina": -5,
+            "market_currency": 10,
+            "family_pressure": -5,
+            "risk_tolerance": -5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Panel Terkesan",
+              "text": "Para pewawancara mengangguk mencatat dedikasimu. Salah satunya berkata, 'Kami menghargai loyalitas di sini.' Kamu melangkah keluar dengan harapan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "family_pressure": -5,
+                "risk_tolerance": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "family_pressure": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o1_2",
+              "title": "Dinilai Kaku",
+              "text": "Panel menguji kemampuan adaptasimu. Kamu tersendat menjawab, dan suasana ruangan terasa mendingin.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -10,
+                "risk_tolerance": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 50
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Tonjolkan pengalaman proyek dengan hasil yang terukur",
+          "tradeoff": "Kamu berfokus pada kecakapan teknis, tetapi bisa mengabaikan kecocokan budaya yang mereka cari.",
+          "deltas": {
+            "financial_runway": 0,
+            "study_stamina": -10,
+            "market_currency": 12,
+            "family_pressure": 0,
+            "risk_tolerance": 5
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Pujian Teknis",
+              "text": "Penjabaran rincimu tentang proyek memukau panel. Mereka mengajukan pertanyaan lanjutan dengan minat tulus.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 12,
+                "risk_tolerance": 5,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "market_currency": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o2_2",
+              "title": "Terlalu Teknis",
+              "text": "Tatapan panel mulai kosong saat kamu larut dalam istilah teknis. Mereka menginginkan cara pandang gambaran besar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -5,
+                "study_stamina": -5,
+                "risk_tolerance": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "study_stamina": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Ajukan pertanyaan berbobot tentang masa depan BUMN tersebut",
+          "tradeoff": "Kamu menunjukkan ketertarikan aktif, tetapi bisa terkesan menantang atau terlalu banyak menyelidik.",
+          "deltas": {
+            "financial_runway": 0,
+            "study_stamina": -5,
+            "market_currency": 10,
+            "family_pressure": -5,
+            "risk_tolerance": 10
+          },
+          "zone": "office_tower",
+          "action": "talk_table",
+          "mood": "day",
+          "actorMode": "duo_tension",
+          "prop": "contract",
+          "next": "c4",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Dialog Hidup",
+              "text": "Panel menghargai rasa ingin tahumu dan meluangkan waktu ekstra membahas rencana strategis mereka. Kamu merasakan kecocokan.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "market_currency": 10,
+                "risk_tolerance": 10,
+                "family_pressure": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 55
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            },
+            {
+              "id": "o3_2",
+              "title": "Respons Defensif",
+              "text": "Salah satu pewawancara mengerutkan kening mendengar pertanyaanmu, dan suasana menegang. Kamu menyesal sudah menekan terlalu jauh.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "market_currency": -5,
+                "risk_tolerance": -5,
+                "family_pressure": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "risk_tolerance": 45
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "c4"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    "c4": {
+      "id": "c4",
+      "chapter": "Bulan 12",
+      "title": "Keputusan Tawaran Kerja",
+      "narrative": "Sebuah email masuk: kamu diterima bekerja di sebuah BUMN. Gajinya sederhana tetapi stabil, tunjangannya solid. Ibumu bersorak gembira. Temanmu di industri teknologi mencibir. Kamu menatap kontrak kerja itu, pena sudah di tangan.",
+      "prompt": "Apakah kamu menandatangani kontrak BUMN ini?",
+      "scene": {
+        "caption": "Kamu duduk di meja dapur, kontrak terbentang di depanmu, pena terletak tepat di garis tanda tangan."
+      },
+      "zone": "home_desk",
+      "action": "read_contract",
+      "mood": "dusk",
+      "actorMode": "solo",
+      "prop": "contract",
+      "why": {
+        "text": "Inilah puncak dari jalur BUMN-mu. Keputusannya bertumpu pada prioritasmu: stabilitas, restu keluarga, atau mimpi lain.",
+        "evidence": [
+          "e1",
+          "e4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Tanda tangani kontrak dan sambut stabilitas",
+          "tradeoff": "Kamu menerima masa depan yang terprediksi, kemungkinan mengorbankan penghasilan lebih tinggi atau petualangan.",
+          "deltas": {
+            "financial_runway": 12,
+            "study_stamina": 0,
+            "market_currency": 10,
+            "family_pressure": -12,
+            "risk_tolerance": -10
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "dusk",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o1_1",
+              "title": "Ketenangan Batin",
+              "text": "Kamu menandatanganinya, dan beban berat pun terangkat. Ibumu menangis bahagia. Stabilitas itu terasa seperti selimut hangat.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 10,
+                "family_pressure": -10,
+                "risk_tolerance": -5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "family_pressure": 50
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o1_2",
+              "title": "Keraguan Tersisa",
+              "text": "Kamu menandatanganinya, tetapi suara kecil berbisik bahwa kamu baru saja puas dengan pilihan aman. Stabilitas terasa lebih mirip sangkar.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": 5,
+                "family_pressure": -5,
+                "risk_tolerance": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "risk_tolerance": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Negosiasikan gaji lebih tinggi atau posisi yang lebih baik",
+          "tradeoff": "Kamu mempertaruhkan tawaran yang sudah di tangan dengan meminta lebih, tetapi berpeluang mendapat posisi lebih bagus.",
+          "deltas": {
+            "financial_runway": 10,
+            "study_stamina": -5,
+            "market_currency": 12,
+            "family_pressure": -5,
+            "risk_tolerance": 10
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "day",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o2_1",
+              "title": "Negosiasi Berhasil",
+              "text": "Pihak BUMN menyetujui sedikit kenaikan gaji dan penempatan yang lebih cocok dengan keahlianmu. Kamu merasa dihargai.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 12,
+                "market_currency": 10,
+                "risk_tolerance": 5
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "market_currency": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o2_2",
+              "title": "Tawaran Ditarik",
+              "text": "Pihak BUMN menarik kembali tawaran dengan alasan keterbatasan anggaran. Kamu pulang dengan tangan hampa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": -12,
+                "market_currency": -10,
+                "risk_tolerance": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "Tolak dan kejar tawaran sektor swasta yang lebih berisiko",
+          "tradeoff": "Kamu meninggalkan stabilitas demi potensi imbal hasil lebih besar, tetapi menanggung risiko ketidakpastian.",
+          "deltas": {
+            "financial_runway": -10,
+            "study_stamina": 0,
+            "market_currency": 5,
+            "family_pressure": 12,
+            "risk_tolerance": 12
+          },
+          "zone": "home_desk",
+          "action": "read_contract",
+          "mood": "night",
+          "actorMode": "solo",
+          "prop": "contract",
+          "next": "@end",
+          "outcomes": [
+            {
+              "id": "o3_1",
+              "title": "Jalur Baru yang Menggairahkan",
+              "text": "Kamu menolak tawaran BUMN dan menerima pekerjaan swasta dengan gaji lebih tinggi serta potensi tumbuh. Risiko itu terasa memacu adrenalin.",
+              "baseWeight": 60,
+              "band": "high",
+              "deltas": {
+                "financial_runway": 12,
+                "market_currency": 10,
+                "risk_tolerance": 10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "min": {
+                      "risk_tolerance": 60
+                    }
+                  },
+                  "add": 15
+                }
+              ],
+              "next": "@end"
+            },
+            {
+              "id": "o3_2",
+              "title": "Penyesalan dan Ketidakpastian",
+              "text": "Tawaran swasta itu batal di tengah jalan, dan kamu berakhir tanpa pekerjaan dengan keluarga yang kecewa.",
+              "baseWeight": 40,
+              "band": "moderate",
+              "deltas": {
+                "financial_runway": -12,
+                "family_pressure": 12,
+                "risk_tolerance": -10
+              },
+              "modifiers": [
+                {
+                  "if": {
+                    "max": {
+                      "financial_runway": 40
+                    }
+                  },
+                  "add": 10
+                }
+              ],
+              "next": "@end"
+            }
+          ]
+        }
+      ],
+      "anim": [
+        "archive",
+        {
+          "time": "day",
+          "obj": "thesis_volume"
+        }
+      ],
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "ending_steady_landing",
+      "title": "Pendaratan yang Mantap",
+      "summary": "Lari cepatmu yang penuh disiplin terbayar. Kamu lolos tes tertulis dan wawancara, dan tanggal batas henti tidak pernah tiba.",
+      "if": {
+        "min": {
+          "study_stamina": 70,
+          "financial_runway": 60
+        }
+      },
+      "uncertain": [
+        "Apakah budaya kerja unit spesifik tempatmu ditempatkan cocok dengan temperamenmu",
+        "Seberapa cepat kamu beradaptasi dengan gaji tetap setelah bertahun-tahun dalam ketidakpastian"
+      ],
+      "conclusion": {
+        "headline": "Disiplin mengubah sebuah pertaruhan menjadi rencana nyata.",
+        "fitWhen": "You have savings, a quiet room, and a target role that fits your major.",
+        "watchOut": "Do not let the safety of the post turn into complacency about growth.",
+        "takeaways": [
+          "Write the stop-loss date before you start, not after you fail",
+          "Track mock test scores weekly to know if you are on pace",
+          "Keep one marketable skill warm in case the plan slips"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "ending_double_track",
+      "title": "Jalur Ganda",
+      "summary": "Kamu tetap memegang pekerjaan swasta sambil menembus ambang batas ujian. Gajimu memberimu daya tawar, dan kelulusan memberimu pilihan nyata.",
+      "if": {
+        "min": {
+          "market_currency": 65,
+          "risk_tolerance": 55
+        }
+      },
+      "uncertain": [
+        "Apakah kamu sanggup mempertahankan belajar malam hari untuk siklus kedua jika diperlukan",
+        "Bagaimana reaksi perusahaanmu jika mengetahui kamu melamar ke tempat lain"
+      ],
+      "conclusion": {
+        "headline": "Dua pintu terbuka jauh lebih baik daripada satu pintu yang didobrak paksa.",
+        "fitWhen": "Your skills are in demand and you can protect a nightly study block.",
+        "watchOut": "Burnout creeps in quietly when work and study share the same hours.",
+        "takeaways": [
+          "Negotiate a fixed end time at work before you commit to evening prep",
+          "Use weekend mock tests to simulate real exam pressure",
+          "Bank part of each paycheck as a second-cycle fund"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "ending_soe_side_door",
+      "title": "Pintu Samping",
+      "summary": "Kamu melewati sesaknya ujian ASN dan meraih posisi di BUMN. Gajinya sederhana, tetapi kontrak sudah diteken dan kecemasan pun mereda.",
+      "if": {
+        "min": {
+          "family_pressure": 60,
+          "financial_runway": 45
+        }
+      },
+      "uncertain": [
+        "Apakah promosi jabatan yang lambat akan membuatmu frustrasi dalam lima tahun mendatang",
+        "Seberapa besar kepindahan kota mengubah keseharian dan relasi pribadimu"
+      ],
+      "conclusion": {
+        "headline": "Stabilitas datang melalui pintu yang tak pernah kamu duga sebelumnya.",
+        "fitWhen": "Your major matches SOE hiring lists and relocation is acceptable.",
+        "watchOut": "Rigid internal rules can feel as tight as any government office.",
+        "takeaways": [
+          "Read the SOE recruitment calendar early and apply to five posts",
+          "Highlight project experience, not just exam scores, in interviews",
+          "Ask current employees about promotion speed before signing"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "ending_stop_loss_pivot",
+      "title": "Alih Arah Sesuai Batas Henti",
+      "summary": "Siklus ujian berakhir tanpa kelulusan. Kamu menghormati batas henti, menutup buku ujian, dan beralih ke pasar swasta dengan narasi yang jelas.",
+      "if": {
+        "max": {
+          "study_stamina": 45
+        }
+      },
+      "uncertain": [
+        "Apakah perusahaan mau menerima penjelasanmu atas jeda waktu tersebut",
+        "Apakah kamu akan merasa menyesal ketika pendaftaran ujian siklus berikutnya dibuka"
+      ],
+      "conclusion": {
+        "headline": "Batas henti bekerja persis seperti yang dirancang.",
+        "fitWhen": "Your mock scores plateaued and savings were running thin.",
+        "watchOut": "Do not drift into a second cycle without a new plan and new money.",
+        "takeaways": [
+          "Frame the gap as a focused project with measurable effort",
+          "Apply to roles that value test discipline and analytical habits",
+          "Set a rule now: no second attempt without a job or fresh savings"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    },
+    {
+      "id": "ending_open_road",
+      "title": "Jalan Terbuka",
+      "summary": "Tidak ada satu jalur yang mendominasi. Kamu memadukan belajar malam, lamaran BUMN, dan wawancara swasta, lalu membiarkan pasar yang menentukan.",
+      "if": {},
+      "uncertain": [
+        "Peluang mana yang benar-benar akan terwujud lebih dulu",
+        "Apakah membagi tenaga terlalu tipis justru melemahkan setiap jalur yang ditempuh"
+      ],
+      "conclusion": {
+        "headline": "Saat peta masih kabur, teruslah melangkah di beberapa jalur sekaligus.",
+        "fitWhen": "Your savings are thin and no single track has a clear edge.",
+        "watchOut": "Spreading across three tracks can mean losing ground on all of them.",
+        "takeaways": [
+          "Rank your three tracks by deadline and give each a fixed weekly slot",
+          "Drop the weakest track after one month of real data",
+          "Keep a written log of applications so nothing slips"
+        ]
+      },
+      "anim": [
+        "horizon",
+        {
+          "time": "dawn"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "provenance": "zhihu_official_api",
+      "insight_type": "experience",
+      "claim": "Ambil gaji tinggi lebih dulu, lalu persiapkan ujian ASN sambil bekerja sebelum usia tiga puluh.",
+      "detail": "Unggahan ini berargumen bahwa lulusan baru paling membutuhkan gaji tinggi di awal karier, sehingga mengambil tawaran sektor swasta sambil belajar ujian ASN di sela kerja adalah kombinasi paling masuk akal. Artikel ini mencatat rekor pendaftar ujian dan rekan-rekan yang keluar dari pekerjaan internet bergaji tinggi demi belajar penuh waktu, lalu menimbang apakah langkah itu jalur stabil atau pelarian dari persaingan.",
+      "context": "Record exam applicants, high pay versus stability",
+      "limitations": "Assumes salary stays high and energy holds",
+      "source_title": "Benarkah Seleksi ASN Jalan Paling Tepat untuk Anak Keluarga Biasa? Sepadankah Melepas Kerja Swasta Bergaji Tinggi demi Ujian ASN?",
+      "excerpt": "阶段性需求不同，刚毕业有高薪机会就先抓住，挣几年高薪，然后在职考公，争取在30岁之前上岸，这是最优组合。 在毕业后，从学生转向职场的初期阶段，毫无疑问是最渴望高薪的，尤其是一路苦过来的孩子们。 2026年国考报名人数突破370万，报录比高达98:1，创历史新高。身边越来越多的朋友放弃互联网大厂年薪30万+的工作，选择全职备考公务员。有人说考公是普通家庭孩子最稳妥的出路，也有人说这是浪费青春、逃避现",
+      "source_url": "https://www.zhihu.com/question/2040818552760964809/answer/2042160256684446457",
+      "author_name": "阳光静梅",
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    {
+      "id": "e2",
+      "provenance": "zhihu_official_api",
+      "insight_type": "challenge",
+      "claim": "Ujian ASN dan rekrutmen korporasi mengukur hal yang berbeda, jadi berhentilah memakai satu tolok ukur yang sama.",
+      "detail": "Penulis menyebut menyiapkan ujian ASN, formasi lembaga publik, dan rekrutmen kampus perusahaan secara bersamaan bukanlah kesalahan. Kekeliruannya adalah menilai ketiganya dengan standar yang sama. Ujian ASN menguji kesiapan masuk sistem stabil lewat skor tertulis, kecocokan jurusan, wawancara, dan pemeriksaan latar belakang, sedangkan rekrutmen korporasi menguji nilai yang bisa kamu ciptakan, sehingga keduanya menuntut persiapan dan evaluasi diri yang berbeda.",
+      "context": "Three tracks at once, two different rulers",
+      "limitations": "Does not say how to split limited time",
+      "source_title": "Bersiap Ujian ASN, Formasi Lembaga Publik, dan Rekrutmen Perusahaan Sekaligus: Bagaimana Menentukan Jalur yang Paling Cocok?",
+      "excerpt": "先说一个基本判断：三条路同时准备，本身不算错，错的是很多人拿同一把尺子去量它们，越量越乱。考公考编和企业秋招，评的是两种完全不同的东西，你得先承认这一点。 一、它们到底在评什么 考公考编评的是稳定进入一个体系的能力：笔试分数、专业匹配、面试表现、政审条件。这套东西确定性很强，规则写在明面上，努力和结果是线性关系，代价是赛道拥挤、周期长、可选择的空间小。 企业秋招评的是你这个人能创造多少价值：项目经",
+      "source_url": "https://www.zhihu.com/question/2096642243906094159/answer/2107945297787868635",
+      "author_name": "鲸典",
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    {
+      "id": "e3",
+      "provenance": "zhihu_official_api",
+      "insight_type": "contradiction",
+      "claim": "Jika kamu sanggup duduk tenang dan tekun belajar, persiapan penuh waktu bisa menjadi pilihan hidup yang baik.",
+      "detail": "Menanggapi pandangan bahwa lebih baik berolahraga daripada ikut ujian ASN, penulis menunjuk kisah seorang pria yang mempersiapkan ujian hingga akhir usia tiga puluhan dan tetap tampak bugar. Artikel ini berargumen bahwa cemoohan terhadap orang-orang seperti itu keliru, karena banyak pekerja bergaji kecil meski kelelahan bekerja keras, dan watak yang tenang serta cocok dengan pola belajar membuat waktu persiapan benar-benar bernilai, bukan terbuang.",
+      "context": "Long-term exam prep, mocking versus respect",
+      "limitations": "One anecdote, ignores opportunity cost",
+      "source_title": "Bagaimana Menyikapi Pendapat Ma Dugong: 'Lebih Baik Tidak Kerja Sama Sekali dan Berolahraga daripada Ikut Ujian ASN'?",
+      "excerpt": "最典型的例子是脱产备考（虽然此处备的是高考）到接近四十岁的唐尚珺，看起来还是二十多岁的小伙子，同龄人大都是中年油腻大肚腩秃发男了，比唐多挣的那么点钱（甚至我估计许多人的收入不如唐），要么套在房子里要么砸给老婆孩子 之前网络上很多人嘲讽唐尚珺读书读傻了，我觉得挺可笑的，你累死累活赚的那点钱，付出代价做牛做马也就勉强养家糊口罢了，好意思嘲笑别人吗？ 如果性格适合读书备考，能静得下心来，备考生活绝对是对",
+      "source_url": "https://www.zhihu.com/question/2008540584479044378/answer/2061092765816053817",
+      "author_name": "万泉河南",
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    },
+    {
+      "id": "e4",
+      "provenance": "zhihu_official_api",
+      "insight_type": "risk",
+      "claim": "Di dalam versus di luar sistem birokrasi, kesenjangan imbal hasilnya bisa mencapai dua puluh banding satu.",
+      "detail": "Saat bekerja sebagai petugas layanan nasabah bank berstatus alih daya, penulis menyaksikan seorang pegawai tetap muda masuk dengan kabar bonus akhir tahun enam ratus ribu yuan, berbanding tiga puluh ribu yuan milik penulis. Unggahan ini menghitung bahwa dua puluh tahun menabung nyaris tak menyamai satu tahun penghasilan pegawai tersebut, dan berargumen bahwa di luar sistem, kerja keras mati-matian pun tetap dibayangi ancaman PHK sementara batas atasmu bisa jadi hanyalah batas bawahnya.",
+      "context": "Dispatched worker versus formal staff",
+      "limitations": "Rumor-based bonus, single workplace",
+      "source_title": "Dengan Kondisi Saat Ini, Apakah Masuk ke Sektor Publik Solusi Paling Optimal?",
+      "excerpt": "我一篇在银行做劳务派遣客服的时候，有一天卡中心空降了一个94年的领导。她是正儿八经的银行正编，传闻年终奖60万。 而我呢，年终奖3万，我当时在工位上算了一笔账：我不吃不喝干20年，才勉强抵得上人家干一年。 那是我第一次直观地感受到，在体制外，人和人的阶层差距可以大到这种地步。 在私企、在劳务派遣公司，即便拼了命地卷，也会天天提心吊胆怕被裁员，可你拼死拼活爬到的天花板，可能只是人家体制内轻轻松松的起",
+      "source_url": "https://www.zhihu.com/question/649308365/answer/2102840663695946966",
+      "author_name": "小宋十七",
+      "tags": [
+        "study",
+        "civil_exam"
+      ]
+    }
+  ],
+  "stress": []
+}
