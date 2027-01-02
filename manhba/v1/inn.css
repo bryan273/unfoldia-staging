@@ -1,0 +1,60 @@
+.n7-shift {
+  position:absolute;
+  z-index:6;
+  inset:auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+  box-sizing:border-box;
+  width:min(33rem,calc(100% - 2rem));
+  max-height:70dvh;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-color:#ac8558 #211d2a;
+  padding:1.05rem 1.2rem;
+  color:#f8edd4;
+  background:radial-gradient(ellipse at top left,#513333b8,transparent 76%),linear-gradient(155deg,#251e29f7,#121522f5);
+  border:1px solid #d6b474a6;
+  outline:1px solid #b98a5252;
+  outline-offset:-6px;
+  border-radius:1.6rem .45rem;
+  box-shadow:0 12px 55px #09061991;
+  font: normal 16px/1.45 system-ui,sans-serif;
+  pointer-events:auto;
+  touch-action:pan-y;
+  text-align:left;
+}
+.n7-shift small {color:#f0cb91;font:500 .83em/1.45 system-ui,sans-serif;display:block}
+.n7-story h2 {color:#ffe6b1;font:600 1.3em/1.4 Georgia,serif;margin:.35em 0 .15em}
+.n7-story p {margin:.25em 0;line-height:1.5}
+.n7-story .n7-note {color:#a8e6d7;border-inline-start:2px solid #80b49d;padding-inline-start:.7em}
+.n7-actions {display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.n7-shift .n7-actions button {
+  display:block;position:static;box-sizing:border-box;flex:1 1 auto;
+  background:linear-gradient(165deg,#694039aa,#402127ba);
+  border:1px solid #c5976299;color:#fff0d0;box-shadow:none;
+  min-height:45px;min-width:44px;width:auto;max-width:100%;height:auto;
+  padding:.5em .85em;border-radius:13px 4px;
+  font:500 .94em/1.4 system-ui,sans-serif;letter-spacing:normal;cursor:pointer;
+  white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;
+}
+.n7-shift button[data-shift^=guest],.n7-shift button[data-shift^=dish] {flex-basis:100%}
+.n7-shift button[data-shift=back] {background:transparent;color:#ebd2ae}
+.n7-shift button:focus-visible {outline:2px solid #ffd18b;outline-offset:1px}
+@media (hover:hover) {.n7-shift .n7-actions button:hover {background:#81503d;border-color:#edcc94}}
+.n7-shift .n7-actions button:active {background:#975442}
+@media (orientation:portrait){
+  .n7-shift {inset:auto .55rem max(.5rem, env(safe-area-inset-bottom));width:auto;max-height:59dvh;padding:.95rem;font-size:15px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .n7-shift {width:50%;max-height:calc(100dvh - 65px);padding:.85rem;font-size:14px;bottom:max(.45rem,env(safe-area-inset-bottom))}
+  .n7-actions {margin-top:8px}
+}
+#journey .n7-nav {display:flex;justify-content:flex-end;z-index:7}
+#journey .n7-nav nav{margin:0}
+#journey .n7-shift {font-size:calc(1em * var(--type,1));font-size:clamp(14px,calc(16px * var(--type,1)),21px)}
+#journey .n7-ending h2{font:600 1.3em/1.45 Georgia,serif;margin:.3em 0}
+#journey .n7-ending p{margin:.5em 0;color:#e4cead}
+body.contrast #journey .n7-shift{background:#040b15;color:white}
+@media(orientation:portrait){#journey .n7-shift{bottom:max(10px,env(safe-area-inset-bottom))}#journey .n7-ending{max-height:48dvh}}
+@media(orientation:landscape) and (max-height:540px){#journey .n7-shift{font-size:calc(14px * var(--type,1))}#journey .n7-ending{max-height:calc(100dvh - 120px)}}
+.n7-shift :is(.n7-story,.n7-actions,h2,p,small){touch-action:pan-y}
+.n7-shift button[data-trip=inn]{background:#f6dcad;color:#34202b;text-shadow:none}
+@media (orientation:portrait){body:has(.n7-host) #stick{bottom:48dvh;left:16px;opacity:.64}}

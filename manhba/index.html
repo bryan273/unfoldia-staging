@@ -1,49 +1,503 @@
 <!doctype html>
-<html lang="vi">
+<html lang="id">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Trợ Lý của Mạnh Bà (V3)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Trợ lý của Mạnh Bà | All-Eras Unified Staging Hub (Unfoldia Lab)</title>
   <link rel="icon" href="data:," />
-  <link rel="modulepreload" href="./vendor/three/three.module.min.js" />
-  <link rel="stylesheet" href="./src/ui/styles/tokens.css" />
-  <link rel="stylesheet" href="./src/ui/styles/base.css" />
-  <link rel="stylesheet" href="./src/ui/styles/contexts.css" />
-  <link rel="stylesheet" href="./src/ui/styles/wave2a_narrative.css" />
-  <link rel="stylesheet" href="./src/ui/styles/wave2b_tactile.css" />
-  <link rel="stylesheet" href="./src/ui/styles/wave2c_economy.css" />
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --bg: #0f0d12;
+      --card: #19161f;
+      --card-hover: #221e2b;
+      --border: rgba(226, 180, 108, 0.24);
+      --gold: #e6b86e;
+      --gold-soft: #f5dbb0;
+      --jade: #6bc4a6;
+      --crimson: #d86c6c;
+      --text: #efe9dc;
+      --muted: #a79f92;
     }
-    html,
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #241b29 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 28px 18px 56px;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    h1 {
+      margin: 6px 0 8px;
+      font-size: clamp(24px, 4vw, 34px);
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 14.5px;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--gold);
+      color: #16121a;
+      border-color: var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--gold);
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(230, 184, 110, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(230, 184, 110, 0.35);
+    }
+    .badge.jade {
+      background: rgba(107, 196, 166, 0.14);
+      color: var(--jade);
+      border-color: rgba(107, 196, 166, 0.35);
+    }
+    .badge.crimson {
+      background: rgba(216, 108, 108, 0.15);
+      color: #f29b9b;
+      border-color: rgba(216, 108, 108, 0.38);
+    }
+    .era-code {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: var(--gold-soft);
+    }
+    .card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .list {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .list li { margin-bottom: 6px; }
+    .list .warn { color: #f29b9b; }
+    .list .ok { color: var(--jade); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #121116;
-      color: #eee7d8;
-      font-family: var(--v3-font-body);
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--gold);
+      color: #16121a;
+      transition: opacity 0.15s ease;
     }
-    #world-canvas {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-      touch-action: none;
+    .btn:hover { opacity: 0.92; }
+    .btn.secondary {
+      background: transparent;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
     }
-    #ui-root {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 10;
+    .audit-box {
+      background: rgba(25, 22, 31, 0.9);
+      border: 1px solid rgba(216, 108, 108, 0.38);
+      border-radius: 16px;
+      padding: 22px;
     }
+    .audit-box h3 {
+      margin: 0 0 10px;
+      color: #f5b3b3;
+      font-size: 18px;
+    }
+    .audit-box p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      vertical-align: top;
+    }
+    th {
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(230, 184, 110, 0.07);
+    }
+    [data-i18n] { display: none; }
+    body.lang-id [data-i18n="id"],
+    body.lang-vi [data-i18n="vi"],
+    body.lang-en [data-i18n="en"] { display: block; }
+    span[data-i18n] { display: none; }
+    body.lang-id span[data-i18n="id"],
+    body.lang-vi span[data-i18n="vi"],
+    body.lang-en span[data-i18n="en"] { display: inline; }
   </style>
 </head>
-<body>
-  <canvas id="world-canvas"></canvas>
-  <div id="ui-root"></div>
-  <script type="module" src="./src/main.js"></script>
+<body class="lang-id">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">Unfoldia Lab · Staging Comparison Portal</div>
+        <h1>Trợ lý của Mạnh Bà: Evolusi Awal s.d. Sekarang</h1>
+        <p class="sub" data-i18n="id">Portal pembanding langsung seluruh generasi build dari Era 1 (N7e awal), Era 2 (D10 lengkap dengan Title Screen + Prolog hilang ingatan + 30 Kasus), hingga Era 3 (V3 Vertical Slice Gate 2.5R) dan Master Review Hub 3 Bahasa.</p>
+        <p class="sub" data-i18n="vi">Cổng đối chiếu trực tiếp toàn bộ các thế hệ bản dựng từ Thế hệ 1 (N7e gốc), Thế hệ 2 (D10 có Màn hình chính + Mở đầu mất trí nhớ nhận việc + 30 Ca), đến Thế hệ 3 (V3 Vertical Slice Gate 2.5R) và Trung tâm Báo cáo 3 Ngôn ngữ.</p>
+        <p class="sub" data-i18n="en">Live side-by-side staging launcher covering Era 1 (Original N7e), Era 2 (D10 with Title Screen + Amnesia Job Prologue + 30 Cases), Era 3 (V3 Vertical Slice Gate 2.5R), and the Trilingual Master Review Hub.</p>
+      </div>
+      <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('id', this)">Bahasa Indonesia</button>
+        <button class="lang-btn" onclick="setLang('vi', this)">Tiếng Việt</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- ERA 1 -->
+      <div class="card">
+        <div>
+          <div class="badge-row">
+            <span class="badge">Era 1 · Baseline Awal</span>
+            <span class="era-code">/manhba/v1/</span>
+          </div>
+          <h2>V1 Original (N7e · 22 Des)</h2>
+          <p data-i18n="id">Prototipe awal pertama di Mac sebelum ekspansi 3 lantai Tam Sinh Quán dan sebelum arsitektur V3.</p>
+          <p data-i18n="vi">Bản mẫu đầu tiên trên Mac trước khi mở rộng Tam Sinh Quán 3 tầng và trước kiến trúc V3.</p>
+          <p data-i18n="en">First original Mac baseline before the 3-floor Tam Sinh Quan expansion and before V3.</p>
+          <ul class="list" data-i18n="id">
+            <li class="ok">Suasana lentera hangat & alur cerita 3 kasus inti asli.</li>
+            <li class="ok">4 resep sup + racikan akhir, sistem dasar penginapan.</li>
+            <li class="warn">Skala map masih kecil (1 area), model & rig masih sangat awal.</li>
+          </ul>
+          <ul class="list" data-i18n="vi">
+            <li class="ok">Không khí đèn lồng ấm áp & mạch truyện 3 ca gốc.</li>
+            <li class="ok">4 công thức canh + bát cuối, hệ thống quán cơ bản.</li>
+            <li class="warn">Bản đồ còn nhỏ (1 khu), model và rig ở mức sơ khai.</li>
+          </ul>
+          <ul class="list" data-i18n="en">
+            <li class="ok">Warm lantern mood & original 3 core story cases.</li>
+            <li class="ok">4 soup recipes + final brew, compact inn loop.</li>
+            <li class="warn">Small single-area scope, early models and rigs.</li>
+          </ul>
+        </div>
+        <a class="btn secondary" href="./v1/">
+          <span data-i18n="id">Mainkan Era 1 (V1 Awal)</span>
+          <span data-i18n="vi">Chơi Thế hệ 1 (V1 Gốc)</span>
+          <span data-i18n="en">Play Era 1 (Original V1)</span>
+        </a>
+      </div>
+
+      <!-- ERA 2 -->
+      <div class="card">
+        <div>
+          <div class="badge-row">
+            <span class="badge jade">Era 2 · Mulai Dari Awal Cerita</span>
+            <span class="era-code">/manhba/d10/</span>
+          </div>
+          <h2>V2 Full Flow (D10 · Prolog + 30 Kasus)</h2>
+          <p data-i18n="id">Versi alur lengkap dari menu awal (Chơi mới): bangun hilang ingatan -> buổi nhận việc dengan Mạnh Bà -> baru diberi nama -> 30 kasus.</p>
+          <p data-i18n="vi">Bản có luồng mở đầu đầy đủ từ Menu (Chơi mới): tỉnh dậy mất trí nhớ -> buổi nhận việc với Mạnh Bà -> đặt tên -> 30 ca truyện.</p>
+          <p data-i18n="en">Complete opening flow from Title Screen (New Game): wake up with amnesia -> Mạnh Bà job onboarding -> name creation -> 30 cases.</p>
+          <ul class="list" data-i18n="id">
+            <li class="ok"><strong>Ada Menu Awal & Prolog Amnesia penuh</strong> (tidak langsung lompat ke tengah).</li>
+            <li class="ok">30 kasus cerita, siklus 7 hari, 27 model karakter, Retina tajam (fix buram D8).</li>
+            <li class="warn">Dunia luar masih seragam & arsitektur belum multi-realm V3.</li>
+          </ul>
+          <ul class="list" data-i18n="vi">
+            <li class="ok"><strong>Có Menu chính & Mở đầu mất trí nhớ nhận việc</strong> đúng chuẩn cốt truyện.</li>
+            <li class="ok">30 ca truyện, lưu trú 7 ngày, 27 nhân vật, độ nét Retina (đã sửa mờ D8).</li>
+            <li class="warn">Thế giới bên ngoài còn đồng nhất, chưa tách đa bản đồ V3.</li>
+          </ul>
+          <ul class="list" data-i18n="en">
+            <li class="ok"><strong>Includes Title Menu & Full Amnesia Onboarding Prologue</strong>.</li>
+            <li class="ok">30 story cases, 7-day stay rules, 27 character GLBs, Retina sharpness fix.</li>
+            <li class="warn">Uniform classic visual style; pre-V3 multi-realm architecture.</li>
+          </ul>
+        </div>
+        <a class="btn" href="./d10/">
+          <span data-i18n="id">Mainkan Era 2 (D10 Dari Awal)</span>
+          <span data-i18n="vi">Chơi Thế hệ 2 (D10 Từ Đầu)</span>
+          <span data-i18n="en">Play Era 2 (D10 Full Start)</span>
+        </a>
+      </div>
+
+      <!-- ERA 3 -->
+      <div class="card">
+        <div>
+          <div class="badge-row">
+            <span class="badge crimson">Era 3 · Engine V3 Sekarang</span>
+            <span class="era-code">/manhba/v3/</span>
+          </div>
+          <h2>V3 Vertical Slice (Gate 2.5R · 49572f5)</h2>
+          <p data-i18n="id">Engine baru V3 (3 map berbeda: Tam Sinh Quán, Vong Xuyên, Phong Đô + 11 UI diegetic + investigasi), tapi fondasi visual & onboarding masih setengah jalan.</p>
+          <p data-i18n="vi">Engine V3 mới (3 bản đồ: Tam Sinh Quán, Vong Xuyên, Phong Đô + 11 giao diện + điều tra), nhưng nền tảng mỹ thuật & mở đầu còn đang hoàn thiện.</p>
+          <p data-i18n="en">New V3 engine (3 distinct maps: Inn, Wangchuan, Fengdu + 11 UIs + investigation), currently mid-overhaul.</p>
+          <ul class="list" data-i18n="id">
+            <li class="ok">11 UI baru, masak/kebun/pasar/renovasi/papan bukti terhubung, 60 FPS M1.</li>
+            <li class="warn"><strong>Langsung spawn di tengah lobi</strong> (Title Screen & Prolog D10 belum dipasang ke V3).</li>
+            <li class="warn">Geometri ruang/map masih kaku (blockout), area kebun/jalan gelap, model NPC belum diganti.</li>
+          </ul>
+          <ul class="list" data-i18n="vi">
+            <li class="ok">11 UI mới, nấu ăn/trồng dược/chợ/cải tạo/bảng chứng cứ liên thông, 60 FPS M1.</li>
+            <li class="warn"><strong>Vào thẳng giữa Tiền Đường</strong> (chưa ghép Menu & Mở đầu nhận việc D10 sang V3).</li>
+            <li class="warn">Kiến trúc/bản đồ còn thô dạng hộp, Dược Viên tối, model NPC chưa nâng cấp xong.</li>
+          </ul>
+          <ul class="list" data-i18n="en">
+            <li class="ok">11 remastered UIs, connected core loop & 3 playable maps at 60 FPS.</li>
+            <li class="warn"><strong>Spawns mid-lobby</strong> (Title Screen & Amnesia Prologue not ported to V3 yet).</li>
+            <li class="warn">Procedural blockout rooms, dark garden/paths, unreplaced legacy character meshes.</li>
+          </ul>
+        </div>
+        <a class="btn" href="./v3/">
+          <span data-i18n="id">Mainkan Era 3 (V3 Gate 2.5R)</span>
+          <span data-i18n="vi">Chơi Thế hệ 3 (V3 Gate 2.5R)</span>
+          <span data-i18n="en">Play Era 3 (V3 Gate 2.5R)</span>
+        </a>
+      </div>
+
+      <!-- MASTER REVIEW HUB -->
+      <div class="card">
+        <div>
+          <div class="badge-row">
+            <span class="badge">Laporan Visual & Video</span>
+            <span class="era-code">/manhba/review/</span>
+          </div>
+          <h2>Master Review Hub (ID / VI / EN)</h2>
+          <p data-i18n="id">Dokumen review super lengkap: 66 foto evolusi, slider Before/After, 4 SVG target UI, 13 lembar konsep karakter, 3 video uncut, & target pagi Stage 3A.</p>
+          <p data-i18n="vi">Trung tâm tổng hợp đầy đủ: 66 ảnh tiến độ, thanh trượt Trước/Sau, 4 SVG mục tiêu UI, 13 bản thiết kế nhân vật, 3 video quay thật & mục tiêu Stage 3A.</p>
+          <p data-i18n="en">Complete trilingual dossier: 66 screenshots/refs, Before/After sliders, 4 UI SVGs, 13 character/world sheets, 3 uncut videos & Stage 3A targets.</p>
+          <ul class="list" data-i18n="id">
+            <li class="ok">Bisa baca 1 bahasa atau 3 bahasa berdampingan.</li>
+            <li class="ok">34 tombol timestamp video gameplay asli.</li>
+            <li class="ok">Daftar jujur 8 masalah fondasi yang sedang diperbaiki.</li>
+          </ul>
+          <ul class="list" data-i18n="vi">
+            <li class="ok">Đọc từng ngôn ngữ hoặc xem song song cả 3 ngôn ngữ.</li>
+            <li class="ok">34 mốc thời gian tua nhanh trên 3 video gameplay thật.</li>
+            <li class="ok">Danh sách 8 lỗi nền tảng đang được xử lý.</li>
+          </ul>
+          <ul class="list" data-i18n="en">
+            <li class="ok">Single-language or 3-language side-by-side reader.</li>
+            <li class="ok">34 clickable chapter timestamps across 3 uncut videos.</li>
+            <li class="ok">Honest breakdown of all 8 foundational flaws under repair.</li>
+          </ul>
+        </div>
+        <a class="btn secondary" href="./review/">
+          <span data-i18n="id">Buka Master Review Hub</span>
+          <span data-i18n="vi">Mở Trung Tâm Báo Cáo</span>
+          <span data-i18n="en">Open Master Review Hub</span>
+        </a>
+      </div>
+    </div>
+
+    <section class="audit-box">
+      <div data-i18n="id">
+        <h3>Kenapa V3 Sekarang Masih Terlihat Jelek / Kaku? (Diagnosa Jujur 5 Akar Fondasi)</h3>
+        <p>Kritik Anda 100% tepat. Selama Phase 1 s.d. Gate 2.5R, fokus kerja baru membetulkan kecepatan FPS, arsitektur kode, dan panel UI, sementara 5 fondasi pengalaman pemain di bawah ini memang masih mentah:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Akar Masalah Fondasi di V3</th><th>Kenapa Terlihat Jelek Saat Dimainkan</th><th>Rencana Perbaikan Nyata</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tidak Ada Pintu Masuk Game (Title Screen + Prolog Amnesia Hilang)</strong></td>
+                <td>Pemain langsung dilempar ke tengah ruangan dengan 3 quest aktif tanpa tahu siapa dirinya, kenapa mati, atau siapa Mạnh Bà (padahal di <strong>Era 2 / D10</strong> alur ini sudah ada).</td>
+                <td><strong>Wajib digabung (Foundation Merge):</strong> Bawa kembali Title Screen (Main Baru / Lanjutkan) + Prolog bangun hilang ingatan + sesi nhận việc Mạnh Bà + pemberian nama dari D10 ke dalam V3 segera setelah Stage 3A selesai pagi ini.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Ruangan & Kota Masih Kotak Prosedural (Procedural Blockout)</strong></td>
+                <td>Dinding, meja, dapur, dan bangunan Phong Đô dibuat dari balok kode (`BoxGeometry` / silinder sederhana), sehingga terasa seperti prototipe Roblox/developer, bukan dunia fantasi artistik.</td>
+                <td>Stage 3A (malam ini) merombak 3 area pilot + diorama 12 dunia, lalu perlu kit arsitektur modular 3D asli (bukan sekadar kotak kode).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Pencahayaan Gelap Pekat & Kabut Salah Tempat</strong></td>
+                <td>Area Dược Viên, sudut ruangan, dan jalan Vong Xuyên/Phong Đô hitam pekat (crushed black), sedangkan normal shader pada objek berskala non-uniform miring hingga 36.8 derajat.</td>
+                <td>Sedang diperbaiki malam ini di <strong>Stage 3A Wave 2</strong> (Shader V2.1 inverse-transpose normal + 14-zone indoor fog exclusion + Mode A/B lighting).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Kualitas & Casting Model Karakter 3D</strong></td>
+                <td>Masih memakai model `.glb` generasi lama dengan kulit mengilap seperti plastik, wajah kaku, dan Mạnh Bà utama belum memakai model generasi baru.</td>
+                <td>Stage 3A Wave 1 (baru selesai malam ini) menyelamatkan rig Bạch Vô Thường 2.40m, Liễu Nương, & Mèo Vằn; setelah pagi ini kita eksekusi model baru <strong>Mạnh Bà V3</strong> via Craft QQ.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Kamera, Feel Interaksi & Audio Belum Sinematik</strong></td>
+                <td>Transisi masak/kebun/investigasi masih berupa buka-tutup panel layar, belum ada gerak kamera sinematik dekat tangan/mangkuk dan ambience tiap dunia masih tipis.</td>
+                <td>Integrasi kamera interaktif, IK tangan-mangkuk V2, ekspresi wajah, dan profil audio 16 zona di tahap Foundation & Polish berikutnya.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-i18n="vi">
+        <h3>Vì Sao Bản V3 Hiện Tại Nhìn Vẫn Xấu & Thô? (Chẩn Đoán Thẳng 5 Lỗi Nền Tảng)</h3>
+        <p>Nhận xét của bạn hoàn toàn chính xác. Từ Phase 1 đến Gate 2.5R đội ngũ mới chỉ tối ưu FPS, khung code và bảng UI, còn 5 nền tảng trải nghiệm thực tế dưới đây vẫn còn thô:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Lỗi Nền Tảng Ở V3</th><th>Vì Sao Chơi Thấy Hụt Hẫng / Xấu</th><th>Hướng Khắc Phục Triệt Để</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Thiếu Màn Hình Chính & Mở Đầu Mất Trí Nhớ Nhận Việc</strong></td>
+                <td>Người chơi bị thả thẳng vào giữa Tiền Đường với 3 nhiệm vụ mở sẵn mà không hiểu mình là ai (trong khi bản <strong>D10</strong> đã có trọn vẹn màn tỉnh dậy mất trí nhớ, nghe Mạnh Bà giảng luật rồi mới đặt tên).</td>
+                <td><strong>Hợp nhất nền tảng:</strong> Đưa toàn bộ Menu Chính (Chơi mới / Tiếp tục) + Mở đầu mất trí nhớ + Buổi nhận việc với Mạnh Bà từ D10 sang V3 ngay sau khi Stage 3A hoàn tất sáng nay.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Kiến Trúc & Đồ Vật Còn Dạng Khối Hộp Lập Trình (Blockout)</strong></td>
+                <td>Tường, bếp, quầy và nhà cửa Phong Đô dựng bằng khối hình học đơn giản nên mang cảm giác bản nháp kỹ thuật thay vì mỹ thuật game indie cao cấp.</td>
+                <td>Stage 3A (đêm nay) nâng cấp 3 khu thí điểm + sa bàn 12 cõi, sau đó thay thế các khối hộp bằng bộ cấu kiện 3D chi tiết thật.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Ánh Sáng Tối Đen & Sương Mù Tràn Vào Nhà</strong></td>
+                <td>Dược Viên và đường đi bị tối đặc, pháp tuyến ánh sáng trên vật thể co giãn bị lệch tới 36.8 độ làm bề mặt xỉn màu.</td>
+                <td>Đang sửa ngay đêm nay trong <strong>Stage 3A Wave 2</strong> (Shader V2.1 + tách sương mù 14 khu trong nhà + ánh sáng Mode A/B).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Model Nhân Vật 3D Cũ & Bóng Nhựa</strong></td>
+                <td>Vẫn dùng model `.glb` cũ da bóng như nhựa, mặt đơ, và Mạnh Bà chưa được tạo model thế hệ mới.</td>
+                <td>Stage 3A Wave 1 vừa khôi phục Bạch Vô Thường 2m40, Liễu Nương, Mèo Vằn; sáng mai duyệt tạo mới <strong>Mạnh Bà V3</strong> chuẩn Craft QQ.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Góc Máy, Cảm Giác Tương Tác & Âm Thanh Còn Mỏng</strong></td>
+                <td>Nấu canh/trồng dược vẫn thiên về bấm bảng UI thay vì góc quay cận cảnh tay trao bát canh và âm thanh riêng từng cõi.</td>
+                <td>Tích hợp camera điện ảnh, IK tay bưng bát V2, biểu cảm mặt và âm thanh 16 khu ở chặng kế tiếp.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-i18n="en">
+        <h3>Why Does V3 Still Feel Rough / Ugly Right Now? (5 Honest Foundational Gaps)</h3>
+        <p>Your critique is spot-on. Phases 1 through 2.5R solved M1 60 FPS performance, code architecture, and UI panels, leaving 5 core player-facing foundations unfinished:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Foundational Gap in V3</th><th>Why It Feels Bad In-Game</th><th>Concrete Fix Plan</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Missing Title Screen & Amnesia Onboarding Prologue</strong></td>
+                <td>Drops the player straight into the middle of the lobby with 3 active quests and zero context (whereas <strong>Era 2 / D10</strong> already had New Game, waking up with amnesia, Mạnh Bà's rules briefing, and naming).</td>
+                <td><strong>Foundation Merge:</strong> Port the Title Screen + Amnesia Awakening + Mạnh Bà Job Onboarding & Naming flow into V3 right after Stage 3A finishes this morning.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Procedural Box Blockout Environments</strong></td>
+                <td>Walls, kitchen props, and Fengdu buildings are still assembled from simple code primitives (`BoxGeometry`), looking like a dev prototype rather than handcrafted art.</td>
+                <td>Stage 3A (running tonight) upgrades 3 pilot zones + the 12-realm inkstone diorama, followed by real authored 3D architectural kits.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Crushed-Black Lighting & Indoor Fog Bleed</strong></td>
+                <td>The Herb Garden and outer paths sink into pure black, while non-uniformly scaled meshes suffer up to 36.8-degree normal distortion.</td>
+                <td>Being fixed tonight in <strong>Stage 3A Wave 2</strong> (Shader V2.1 inverse-transpose normals + 14-zone indoor fog exclusion + Mode A/B lighting).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Legacy Glossy Character Models</strong></td>
+                <td>Still running legacy `.glb` meshes with plastic specular sheen, stiff faces, and pre-overhaul Mạnh Bà geometry.</td>
+                <td>Stage 3A Wave 1 just salvaged 2.40m Bai Wuchang, Lieu Nuong & Striped Cat; next we generate bespoke <strong>Mạnh Bà V3</strong> via Craft QQ.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Missing Cinematic Camera, Tactile Feel & Rich Audio</strong></td>
+                <td>Cooking and gardening still feel like menu overlays rather than tactile close-up interactions with distinct realm soundscapes.</td>
+                <td>Integrate close-up camera choreography, V2 bowl-hand IK, facial blendshapes, and 16-zone audio profiles next.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function setLang(lang, btn) {
+      document.body.className = 'lang-' + lang;
+      document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+    }
+  </script>
 </body>
 </html>
