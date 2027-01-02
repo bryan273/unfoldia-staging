@@ -1,0 +1,84 @@
+{
+  "storyId": "CASE_16_TABBY_BELL",
+  "caseNumber": 16,
+  "groupTier": "B2",
+  "questId": "quest_b2_case16_tabby_bell",
+  "titleKey": "nar.story.b2.title",
+  "useSoulCaseFile": true,
+  "compactDossierOnly": true,
+  "useEvidenceBoard": false,
+  "maxMemoryLevel": 1,
+  "regions": ["reg_11_inn", "reg_04_fengdu"],
+  "steps": [
+    {
+      "stepId": "b2_step1_veranda_cat",
+      "regionId": "reg_11_inn",
+      "zoneId": "inn_front_hall",
+      "objectiveKey": "gp.story.b2.step1_kneel_cat",
+      "requiresPermissionForMirror": true,
+      "unlocksFact": "fact_b2_cat_smells_flour"
+    },
+    {
+      "stepId": "b2_step2_mirror_bell_fragment",
+      "regionId": "reg_11_inn",
+      "zoneId": "inn_front_hall",
+      "objectiveKey": "gp.story.b2.step2_mirror_bell",
+      "memoryFragmentId": "mem_b2_twin_bells_red_cord",
+      "unlocksFact": "fact_b2_twin_bells_bound"
+    },
+    {
+      "stepId": "b2_step3_bakery_alley_sill",
+      "regionId": "reg_04_fengdu",
+      "zoneId": "fengdu_market_street",
+      "objectiveKey": "gp.story.b2.step3_inspect_low_sill",
+      "unlocksFacts": ["fact_b2_high_door_bolted", "fact_b2_low_sill_pawprints"]
+    },
+    {
+      "stepId": "b2_step4_meet_ba_ho_ha",
+      "regionId": "reg_04_fengdu",
+      "zoneId": "fengdu_market_street",
+      "objectiveKey": "gp.story.b2.step4_talk_ba_ho_ha",
+      "unlocksFact": "fact_b2_filed_bell_rim"
+    },
+    {
+      "stepId": "b2_step5_final_cushion_choice",
+      "regionId": "reg_11_inn",
+      "zoneId": "inn_front_hall",
+      "objectiveKey": "gp.story.b2.step5_choose_cushion"
+    }
+  ],
+  "agencyDecision": {
+    "requestId": "req_b2_cat_last_night",
+    "speakerNpcId": "npc_ba_ho_ha",
+    "promptKey": "nar.story.b2.ho_ha.ask_last_night",
+    "choices": [
+      {
+        "choiceId": "b2_place_mat_at_fengdu_door",
+        "agencyType": "ACCEPT",
+        "labelKey": "gp.story.b2.choice.mat_at_bakery",
+        "endingId": "ENDING_B2_1_BAKERY_DOOR_LAMP",
+        "worldMutation": "fengdu_bakery_warm_window_lit",
+        "trustDelta": 18,
+        "responseKey": "nar.story.b2.ending1_summary"
+      },
+      {
+        "choiceId": "b2_counter_veranda_cushion_inn",
+        "agencyType": "COUNTER_OFFER",
+        "labelKey": "gp.story.b2.choice.cushion_at_inn",
+        "endingId": "ENDING_B2_2_INN_VERANDA_BELL",
+        "worldMutation": "inn_front_hall_permanent_cat_cushion",
+        "trustDelta": 20,
+        "responseKey": "nar.story.b2.ending2_summary"
+      },
+      {
+        "choiceId": "b2_refuse_memory_mirror",
+        "agencyType": "REFUSE",
+        "labelKey": "gp.story.b2.choice.respect_no_painful_vision",
+        "endingId": "ENDING_B2_2_INN_VERANDA_BELL",
+        "worldMutation": "inn_front_hall_permanent_cat_cushion",
+        "trustDelta": 14,
+        "responseKey": "nar.story.b2.respect_quiet_parting"
+      }
+    ]
+  }
+}

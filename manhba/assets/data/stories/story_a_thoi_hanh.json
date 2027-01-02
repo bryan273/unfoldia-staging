@@ -1,0 +1,85 @@
+{
+  "storyId": "PROTO_A_DAILY_LIFE",
+  "groupTier": "A",
+  "questId": "quest_a_daily_hospitality",
+  "useSoulCaseFile": false,
+  "useEvidenceBoard": false,
+  "useMemoryReconstruction": false,
+  "regions": ["reg_11_inn"],
+  "guests": [
+    {
+      "npcId": "t3_ThoiHanh",
+      "nameKey": "nar.npc.thoi_hanh.name",
+      "roleKey": "nar.npc.thoi_hanh.role",
+      "preferredTableId": "table_west_window_02",
+      "favoriteSoupId": "soup_spirit_ginger",
+      "targetAxes": { "flavorX": 0.30, "medicinalY": -0.20, "tolerance": 0.40 },
+      "firstVisitGreetingKey": "nar.story.a.thoi_hanh.visit1",
+      "repeatVisitGreetingKey": "nar.story.a.thoi_hanh.visit2",
+      "socialBubbleWithSamKey": "nar.story.a.thoi_hanh.bubble_mist",
+      "brothMatchedReactionKey": "nar.story.a.thoi_hanh.broth_good",
+      "brothMismatchReactionKey": "nar.story.a.thoi_hanh.broth_plain"
+    },
+    {
+      "npcId": "npc_sam_minh_lien",
+      "nameKey": "nar.npc.sam_minh_lien.name",
+      "roleKey": "nar.npc.sam_minh_lien.role",
+      "preferredTableId": "table_dining_center_02",
+      "ambientTeaLineKey": "nar.story.a.sam_minh_lien.tea_reply"
+    },
+    {
+      "npcId": "npc_ninh_thien_hanh",
+      "nameKey": "nar.npc.ninh_thien_hanh.name",
+      "roleKey": "nar.npc.ninh_thien_hanh.role",
+      "budgetCoin": 14,
+      "stayNights": 2,
+      "preferredFurnitureTag": "writing_desk",
+      "requestId": "req_a_scholar_chamber",
+      "requestLineKey": "nar.story.a.ninh.request_chamber",
+      "deskBonusCoin": 4,
+      "deskSatisfactionDelta": 12,
+      "agencyChoices": [
+        {
+          "choiceId": "a_ninh_accept_quiet_chamber",
+          "agencyType": "ACCEPT",
+          "labelKey": "gp.story.a.choice.assign_east_chamber",
+          "trustDelta": 12,
+          "satisfactionDelta": 12,
+          "coinReward": 14,
+          "deskTipCoin": 4,
+          "responseKey": "nar.story.a.ninh.reply_accept"
+        },
+        {
+          "choiceId": "a_ninh_counter_tea_corner",
+          "agencyType": "COUNTER_OFFER",
+          "labelKey": "gp.story.a.choice.counter_screen_corner",
+          "trustDelta": 8,
+          "satisfactionDelta": 7,
+          "coinReward": 10,
+          "deskTipCoin": 2,
+          "responseKey": "nar.story.a.ninh.reply_counter"
+        },
+        {
+          "choiceId": "a_ninh_upsell_upper_chamber",
+          "agencyType": "NEGOTIATE_TERMS",
+          "labelKey": "gp.story.a.choice.offer_upper_28",
+          "trustDelta": -4,
+          "satisfactionDelta": -5,
+          "coinReward": 0,
+          "deskTipCoin": 0,
+          "responseKey": "nar.story.a.ninh.reply_over_budget"
+        },
+        {
+          "choiceId": "a_ninh_refuse_chamber",
+          "agencyType": "REFUSE",
+          "labelKey": "gp.story.a.choice.refuse_full",
+          "trustDelta": -10,
+          "satisfactionDelta": -8,
+          "coinReward": 0,
+          "deskTipCoin": 0,
+          "responseKey": "nar.story.a.ninh.reply_refuse"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "caseId": "CASE_C0_WILLOW_PIER",
+  "caseNumber": 0,
+  "groupTier": "C",
+  "questId": "quest_c0_willow_pier",
+  "titleKey": "nar.story.c0.title",
+  "subtitleKey": "nar.story.c0.subtitle",
+  "useSoulCaseFile": true,
+  "useEvidenceBoard": true,
+  "maxMemoryLevel": 3,
+  "regions": ["reg_11_inn", "reg_06_wangchuan", "reg_04_fengdu"],
+  "initialDossier": {
+    "identity": {
+      "soulNameKey": "nar.npc.lieu_nuong.name",
+      "estimatedAge": 23,
+      "hometownKey": "nar.story.c0.hometown_north_pier",
+      "mortalOccupationKey": "nar.story.c0.occupation_embroidery",
+      "betrothedNameKey": "nar.story.c0.betrothed_unknown",
+      "verified": false
+    },
+    "arrivalContext": {
+      "arrivalStateKey": "nar.story.c0.arrival_damp_hem",
+      "sevenDayRemaining": 6,
+      "assignedChamberZoneId": "inn_upper_room",
+      "currentSeatId": "table_west_window_01"
+    },
+    "relatedPersons": [
+      {
+        "npcId": "t3_LieuNuong",
+        "nameKey": "nar.npc.lieu_nuong.name",
+        "roleKey": "nar.npc.lieu_nuong.role",
+        "portraitArchetype": "willow_maiden",
+        "trust": 54,
+        "attitudeKey": "sys.attitude.guarded_wistful"
+      },
+      {
+        "npcId": "npc_ferryman",
+        "nameKey": "npc_ferryman",
+        "roleKey": "nar.npc.ferryman.role",
+        "portraitArchetype": "ferryman_hat",
+        "trust": 65,
+        "attitudeKey": "sys.attitude.calm_witness"
+      },
+      {
+        "npcId": "npc_lantern_keeper",
+        "nameKey": "nar.npc.lantern_keeper.name",
+        "roleKey": "nar.npc.lantern_keeper.role",
+        "portraitArchetype": "lantern_artisan",
+        "trust": 60,
+        "attitudeKey": "sys.attitude.neutral_merchant"
+      },
+      {
+        "npcId": "npc_lao_tran",
+        "nameKey": "nar.npc.lao_tran.name",
+        "roleKey": "nar.npc.lao_tran.role",
+        "portraitArchetype": "hooded_elder",
+        "trust": 38,
+        "attitudeKey": "sys.attitude.evasive_defensive"
+      }
+    ],
+    "soulWishAndRequest": {
+      "surfaceRequestKey": "nar.story.c0.wish.surface",
+      "trueAttachmentKey": "nar.story.c0.wish.hidden_unverified",
+      "trueAttachmentRevealedKey": "nar.story.c0.wish.hidden_revealed",
+      "revealed": false
+    },
+    "openQuestions": [
+      {
+        "questionId": "q_c0_who_betrothed",
+        "textKey": "gp.story.c0.q.who_betrothed",
+        "resolvedByClueId": "clue_c0_hairpin_engraving"
+      },
+      {
+        "questionId": "q_c0_whose_lantern",
+        "textKey": "gp.story.c0.q.whose_lantern",
+        "resolvedByClueId": "clue_c0_station_lantern"
+      },
+      {
+        "questionId": "q_c0_why_no_letter",
+        "textKey": "gp.story.c0.q.why_no_letter",
+        "resolvedByClueId": "clue_c0_wet_letter"
+      }
+    ]
+  },
+  "relics3D": [
+    {
+      "relicId": "relic_c0_hairpin",
+      "nameKey": "nar.relic.c0_hairpin.name",
+      "descKey": "nar.relic.c0_hairpin.desc",
+      "foundRegionId": "reg_06_wangchuan",
+      "foundLocationKey": "gp.loc.wangchuan_old_pier_crevice",
+      "requiresConsent": false,
+      "defaultConsentGranted": true,
+      "hotspots": [
+        {
+          "hotspotId": "hotspot_hairpin_engraving",
+          "labelKey": "gp.relic.c0_hairpin.hs_engraving",
+          "detailKey": "nar.relic.c0_hairpin.hs_engraving_detail",
+          "unlocksClueId": "clue_c0_hairpin_engraving",
+          "unlocksFact": "fact_c0_betrothed_chu_hanh",
+          "localPosition": [0.0, 0.09, -0.022],
+          "localNormal": [0.0, 0.12, -0.99],
+          "requiredZoomMin": 0.48,
+          "requiresRakingLight": true,
+          "rakingDotMin": 0.06,
+          "rakingDotMax": 0.58
+        },
+        {
+          "hotspotId": "hotspot_hairpin_red_clay",
+          "labelKey": "gp.relic.c0_hairpin.hs_clay",
+          "detailKey": "nar.relic.c0_hairpin.hs_clay_detail",
+          "unlocksClueId": "clue_c0_red_clay_trace",
+          "unlocksFact": "fact_c0_red_clay_not_riverbed",
+          "localPosition": [0.0, -0.14, 0.014],
+          "localNormal": [0.15, -0.25, 0.96],
+          "requiredZoomMin": 0.30,
+          "requiresRakingLight": false
+        }
+      ]
+    },
+    {
+      "relicId": "relic_c0_lantern",
+      "nameKey": "nar.relic.c0_lantern.name",
+      "descKey": "nar.relic.c0_lantern.desc",
+      "foundRegionId": "reg_06_wangchuan",
+      "foundLocationKey": "gp.loc.wangchuan_willow_reeds",
+      "requiresConsent": false,
+      "defaultConsentGranted": true,
+      "hotspots": [
+        {
+          "hotspotId": "hotspot_lantern_stamp",
+          "labelKey": "gp.relic.c0_lantern.hs_stamp",
+          "detailKey": "nar.relic.c0_lantern.hs_stamp_detail",
+          "unlocksClueId": "clue_c0_lantern_relay_stamp",
+          "unlocksFact": "fact_c0_lantern_has_east_relay_stamp",
+          "localPosition": [0.0, -0.16, 0.01],
+          "localNormal": [0.0, -0.98, 0.20],
+          "requiredZoomMin": 0.42,
+          "requiresRakingLight": true,
+          "rakingDotMin": 0.06,
+          "rakingDotMax": 0.62
+        },
+        {
+          "hotspotId": "hotspot_lantern_soot",
+          "labelKey": "gp.relic.c0_lantern.hs_soot",
+          "detailKey": "nar.relic.c0_lantern.hs_soot_detail",
+          "unlocksClueId": "clue_c0_lantern_wind_snuffed",
+          "unlocksFact": "fact_c0_lantern_fell_suddenly",
+          "localPosition": [0.08, 0.03, 0.06],
+          "localNormal": [0.78, 0.12, 0.61],
+          "requiredZoomMin": 0.25,
+          "requiresRakingLight": false
+        }
+      ]
+    },
+    {
+      "relicId": "relic_c0_wet_letter",
+      "nameKey": "nar.relic.c0_wet_letter.name",
+      "descKey": "nar.relic.c0_wet_letter.desc",
+      "foundRegionId": "reg_04_fengdu",
+      "foundLocationKey": "gp.loc.fengdu_ruined_eaves",
+      "requiresConsent": false,
+      "defaultConsentGranted": true,
+      "hotspots": [
+        {
+          "hotspotId": "hotspot_letter_pried_wax",
+          "labelKey": "gp.relic.c0_wet_letter.hs_wax",
+          "detailKey": "nar.relic.c0_wet_letter.hs_wax_detail",
+          "unlocksClueId": "clue_c0_wet_letter",
+          "unlocksFact": "fact_c0_wax_pried_by_indigo_hand",
+          "localPosition": [0.02, 0.01, 0.025],
+          "localNormal": [0.10, 0.08, 0.99],
+          "requiredZoomMin": 0.45,
+          "requiresRakingLight": true,
+          "rakingDotMin": 0.06,
+          "rakingDotMax": 0.60
+        },
+        {
+          "hotspotId": "hotspot_letter_vow_ink",
+          "labelKey": "gp.relic.c0_wet_letter.hs_vow",
+          "detailKey": "nar.relic.c0_wet_letter.hs_vow_detail",
+          "unlocksClueId": "clue_c0_chuhanh_return_vow",
+          "unlocksFact": "fact_c0_chuhanh_rushed_home_midautumn",
+          "localPosition": [-0.04, 0.04, -0.02],
+          "localNormal": [0.0, 0.05, -0.99],
+          "requiredZoomMin": 0.32,
+          "requiresRakingLight": false
+        }
+      ]
+    }
+  ],
+  "testimonies": [
+    {
+      "testimonyId": "clue_c0_claim_abandoned",
+      "speakerNpcId": "t3_LieuNuong",
+      "speakerKey": "nar.npc.lieu_nuong.name",
+      "quoteKey": "nar.story.c0.testimony.lieu_abandoned",
+      "initialReliability": "SUBJECTIVE",
+      "refutedByClueId": "clue_c0_wet_letter"
+    },
+    {
+      "testimonyId": "clue_c0_ferryman_word",
+      "speakerNpcId": "npc_ferryman",
+      "speakerKey": "npc_ferryman",
+      "quoteKey": "nar.story.c0.testimony.ferryman_slope_fall",
+      "initialReliability": "SUBJECTIVE",
+      "corroboratedByClueIds": ["clue_c0_station_lantern", "clue_c0_red_clay_trace"]
+    },
+    {
+      "testimonyId": "clue_c0_station_lantern",
+      "speakerNpcId": "npc_lantern_keeper",
+      "speakerKey": "nar.npc.lantern_keeper.name",
+      "quoteKey": "nar.story.c0.testimony.lantern_keeper_verify",
+      "initialReliability": "VERIFIED",
+      "corroboratedByClueIds": ["clue_c0_lantern_relay_stamp"]
+    },
+    {
+      "testimonyId": "clue_c0_neighbor_lie",
+      "speakerNpcId": "npc_lao_tran",
+      "speakerKey": "nar.npc.lao_tran.name",
+      "quoteKey": "nar.story.c0.testimony.lao_tran_lie",
+      "initialReliability": "SUBJECTIVE",
+      "refutedByClueId": "clue_c0_wet_letter"
+    },
+    {
+      "testimonyId": "clue_c0_lao_tran_confession",
+      "speakerNpcId": "npc_lao_tran",
+      "speakerKey": "nar.npc.lao_tran.name",
+      "quoteKey": "nar.story.c0.testimony.lao_tran_confess",
+      "initialReliability": "VERIFIED",
+      "unlockedAfterContradiction": "contra_c0_lao_tran_hid_letter"
+    }
+  ],
+  "evidenceBoard": {
+    "pins": [
+      { "pinId": "pin_claim_abandoned", "cardType": "parchment", "clueId": "clue_c0_claim_abandoned", "titleKey": "gp.board.pin.claim_abandoned", "x": 18, "y": 27 },
+      { "pinId": "pin_wet_letter", "cardType": "parchment", "clueId": "clue_c0_wet_letter", "titleKey": "gp.board.pin.wet_letter", "x": 19, "y": 69 },
+      { "pinId": "pin_relic_center", "cardType": "relic_box", "clueId": "clue_c0_hairpin_engraving", "titleKey": "gp.board.pin.silver_hairpin_clay", "x": 51, "y": 54 },
+      { "pinId": "pin_ferryman", "cardType": "witness", "clueId": "clue_c0_ferryman_word", "titleKey": "gp.board.pin.ferryman_witness", "x": 51, "y": 14 },
+      { "pinId": "pin_lantern_keeper", "cardType": "witness", "clueId": "clue_c0_station_lantern", "titleKey": "gp.board.pin.station_lantern", "x": 82, "y": 25 },
+      { "pinId": "pin_lao_tran", "cardType": "witness", "clueId": "clue_c0_neighbor_lie", "titleKey": "gp.board.pin.lao_tran_claim", "x": 83, "y": 58 },
+      { "pinId": "pin_slip_dusk_pier", "cardType": "timeline_slip", "clueId": "clue_c0_chuhanh_return_vow", "titleKey": "gp.board.pin.midautumn_vow", "x": 46, "y": 88 },
+      { "pinId": "pin_slip_storm_fall", "cardType": "timeline_slip", "clueId": "clue_c0_red_clay_trace", "titleKey": "gp.board.pin.slope_landslide", "x": 77, "y": 86 }
+    ],
+    "validLinks": [
+      {
+        "linkId": "link_c0_contradiction_1",
+        "pinA": "pin_claim_abandoned",
+        "pinB": "pin_wet_letter",
+        "relation": "CONTRADICTION",
+        "contradictionId": "contra_c0_never_wrote_vs_letter",
+        "insightTokenId": "insight_c0_letter_sent",
+        "summaryKey": "gp.board.link.contra_1_letter_sent"
+      },
+      {
+        "linkId": "link_c0_contradiction_2",
+        "pinA": "pin_lao_tran",
+        "pinB": "pin_wet_letter",
+        "relation": "CONTRADICTION",
+        "contradictionId": "contra_c0_lao_tran_hid_letter",
+        "insightTokenId": "insight_c0_indigo_tamper",
+        "summaryKey": "gp.board.link.contra_2_indigo_wax"
+      },
+      {
+        "linkId": "link_c0_corroboration_slope",
+        "pinA": "pin_ferryman",
+        "pinB": "pin_lantern_keeper",
+        "relation": "CORROBORATION",
+        "insightTokenId": "insight_c0_traveler_on_slope",
+        "summaryKey": "gp.board.link.corrob_1_relay_lantern"
+      },
+      {
+        "linkId": "link_c0_corroboration_clay",
+        "pinA": "pin_relic_center",
+        "pinB": "pin_slip_storm_fall",
+        "relation": "CORROBORATION",
+        "insightTokenId": "insight_c0_red_clay_slope",
+        "summaryKey": "gp.board.link.corrob_2_red_clay"
+      },
+      {
+        "linkId": "link_c0_corroboration_vow",
+        "pinA": "pin_relic_center",
+        "pinB": "pin_slip_dusk_pier",
+        "relation": "CORROBORATION",
+        "insightTokenId": "insight_c0_autumn_betrothal",
+        "summaryKey": "gp.board.link.corrob_3_betrothal_vow"
+      }
+    ]
+  },
+  "timeline": {
+    "topology": "SINGLE_LINEAR",
+    "lanes": [
+      { "laneId": "main", "labelKey": "gp.timeline.c0.lane_main" }
+    ],
+    "nodes": [
+      {
+        "nodeId": "ev_c0_betrothal_hairpin",
+        "laneId": "main",
+        "titleKey": "gp.timeline.c0.ev_betrothal",
+        "timeLabelKey": "gp.timeline.c0.time_autumn_tan_mao",
+        "status": "VERIFIED",
+        "isCanonicalInFinalTrack": true,
+        "sourceClueIds": ["clue_c0_hairpin_engraving"],
+        "lockedSlotIndex": 0,
+        "validOrderGroup": 1,
+        "orderProofClueIds": ["clue_c0_hairpin_engraving"]
+      },
+      {
+        "nodeId": "ev_c0_plague_letter_sent",
+        "laneId": "main",
+        "titleKey": "gp.timeline.c0.ev_letter_sent",
+        "timeLabelKey": "gp.timeline.c0.time_before_midautumn",
+        "status": "VERIFIED",
+        "isCanonicalInFinalTrack": true,
+        "sourceClueIds": ["clue_c0_chuhanh_return_vow"],
+        "lockedSlotIndex": null,
+        "validOrderGroup": 2,
+        "orderProofClueIds": ["clue_c0_chuhanh_return_vow"]
+      },
+      {
+        "nodeId": "ev_c0_reported_abandoned_lie",
+        "laneId": "main",
+        "titleKey": "gp.timeline.c0.ev_lie_abandoned",
+        "timeLabelKey": "gp.timeline.c0.time_rumor",
+        "status": "REPORTED",
+        "narratorNpcId": "npc_lao_tran",
+        "isCanonicalInFinalTrack": false,
+        "refutedByClueIds": ["clue_c0_wet_letter"],
+        "replacesNodeId": "ev_c0_lao_tran_hid_letter",
+        "sourceClueIds": ["clue_c0_neighbor_lie"],
+        "lockedSlotIndex": null,
+        "validOrderGroup": 2,
+        "orderProofClueIds": []
+      },
+      {
+        "nodeId": "ev_c0_lao_tran_hid_letter",
+        "laneId": "main",
+        "titleKey": "gp.timeline.c0.ev_lao_tran_pried_wax",
+        "timeLabelKey": "gp.timeline.c0.time_eve_midautumn",
+        "status": "HYPOTHESIS",
+        "isCanonicalInFinalTrack": true,
+        "sourceClueIds": ["clue_c0_wet_letter"],
+        "lockedSlotIndex": null,
+        "validOrderGroup": 3,
+        "orderProofClueIds": ["clue_c0_wet_letter"]
+      },
+      {
+        "nodeId": "ev_c0_gap_slope_incident",
+        "laneId": "main",
+        "titleKey": "gp.timeline.c0.ev_missing_gap_slope",
+        "timeLabelKey": "gp.timeline.c0.time_storm_night",
+        "status": "MISSING_GAP",
+        "guidingQuestionKey": "gp.timeline.c0.gap_guiding_question",
+        "isCanonicalInFinalTrack": false,
+        "replacesNodeId": "ev_c0_storm_slope_collapse",
+        "sourceClueIds": [],
+        "lockedSlotIndex": null,
+        "validOrderGroup": 4,
+        "orderProofClueIds": ["clue_c0_station_lantern", "clue_c0_ferryman_word"]
+      },
+      {
+        "nodeId": "ev_c0_storm_slope_collapse",
+        "laneId": "main",
+        "titleKey": "gp.timeline.c0.ev_storm_slope_fall",
+        "timeLabelKey": "gp.timeline.c0.time_storm_night_hoi",
+        "status": "VERIFIED",
+        "isCanonicalInFinalTrack": true,
+        "sourceClueIds": ["clue_c0_station_lantern", "clue_c0_ferryman_word", "clue_c0_red_clay_trace"],
+        "lockedSlotIndex": null,
+        "validOrderGroup": 4,
+        "orderProofClueIds": ["clue_c0_station_lantern", "clue_c0_ferryman_word", "clue_c0_red_clay_trace"]
+      },
+      {
+        "nodeId": "ev_c0_pier_slip_arrival",
+        "laneId": "main",
+        "titleKey": "gp.timeline.c0.ev_lieu_pier_fall",
+        "timeLabelKey": "gp.timeline.c0.time_storm_night_ty",
+        "status": "VERIFIED",
+        "isCanonicalInFinalTrack": true,
+        "sourceClueIds": ["clue_c0_claim_abandoned"],
+        "lockedSlotIndex": null,
+        "validOrderGroup": 5,
+        "orderProofClueIds": ["clue_c0_claim_abandoned"]
+      }
+    ]
+  },
+  "deductionCluster": {
+    "clusterId": "cluster_c0_truth_of_willow_pier",
+    "minimumRequiredClues": [
+      "clue_c0_hairpin_engraving",
+      "clue_c0_red_clay_trace",
+      "clue_c0_station_lantern",
+      "clue_c0_ferryman_word",
+      "clue_c0_wet_letter"
+    ],
+    "minimumRequiredLinks": [
+      "link_c0_contradiction_1",
+      "link_c0_contradiction_2",
+      "link_c0_corroboration_slope"
+    ],
+    "propositions": [
+      {
+        "slotId": "prop_reason_missed",
+        "promptKey": "gp.deduction.c0.slot1_prompt",
+        "correctOptionId": "opt_chuhanh_plague_rushed_back",
+        "options": [
+          { "optionId": "opt_chuhanh_abandoned_city", "labelKey": "gp.deduction.c0.s1_opt_abandoned" },
+          { "optionId": "opt_chuhanh_plague_rushed_back", "labelKey": "gp.deduction.c0.s1_opt_rushed_back" },
+          { "optionId": "opt_chuhanh_lost_at_sea", "labelKey": "gp.deduction.c0.s1_opt_lost_sea" }
+        ]
+      },
+      {
+        "slotId": "prop_hidden_letter",
+        "promptKey": "gp.deduction.c0.slot2_prompt",
+        "correctOptionId": "opt_lao_tran_pried_wax",
+        "options": [
+          { "optionId": "opt_courier_dropped_river", "labelKey": "gp.deduction.c0.s2_opt_courier_lost" },
+          { "optionId": "opt_no_letter_ever_written", "labelKey": "gp.deduction.c0.s2_opt_never_written" },
+          { "optionId": "opt_lao_tran_pried_wax", "labelKey": "gp.deduction.c0.s2_opt_lao_tran_hid" }
+        ]
+      },
+      {
+        "slotId": "prop_fateful_night",
+        "promptKey": "gp.deduction.c0.slot3_prompt",
+        "correctOptionId": "opt_slope_collapse_behind_willow",
+        "options": [
+          { "optionId": "opt_slope_collapse_behind_willow", "labelKey": "gp.deduction.c0.s3_opt_slope_collapse" },
+          { "optionId": "opt_chuhanh_crossed_bridge_first", "labelKey": "gp.deduction.c0.s3_opt_already_dead" },
+          { "optionId": "opt_ferry_capsized_midstream", "labelKey": "gp.deduction.c0.s3_opt_ferry_sank" }
+        ]
+      }
+    ],
+    "mengPoHintKey": "nar.story.c0.mengpo_gentle_hint"
+  },
+  "endings": [
+    {
+      "endingId": "ENDING_C0_1",
+      "titleKey": "nar.story.c0.ending1.title",
+      "subtitleKey": "nar.story.c0.ending1.subtitle",
+      "coinReward": 35,
+      "meritReward": 12,
+      "keepsakeId": "keepsake_c0_silver_willow_hairpin"
+    },
+    {
+      "endingId": "ENDING_C0_2",
+      "titleKey": "nar.story.c0.ending2.title",
+      "subtitleKey": "nar.story.c0.ending2.subtitle",
+      "coinReward": 25,
+      "meritReward": 15,
+      "keepsakeId": null,
+      "worldMutation": "lieu_nuong_stays_courtyard_3_days"
+    },
+    {
+      "endingId": "ENDING_C0_3",
+      "titleKey": "nar.story.c0.ending3.title",
+      "subtitleKey": "nar.story.c0.ending3.subtitle",
+      "coinReward": 30,
+      "meritReward": 8,
+      "keepsakeId": null,
+      "worldMutation": "lao_tran_silk_discount_20_remorse"
+    },
+    {
+      "endingId": "ENDING_C0_4",
+      "titleKey": "nar.story.c0.ending4.title",
+      "subtitleKey": "nar.story.c0.ending4.subtitle",
+      "coinReward": 18,
+      "meritReward": 0,
+      "keepsakeId": null,
+      "worldMutation": "empty_shelf_reflection_note"
+    }
+  ]
+}

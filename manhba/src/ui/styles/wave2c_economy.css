@@ -1,0 +1,469 @@
+/* Wave 2C Scoped Styles: 04_shop, 10_renovation */
+/* Prefix all rules with .v3-shop-*, .v3-reno-* */
+
+/* ==========================================================================
+   04_shop (PHYSICAL_SHOP_UI) - Half-Frame Right <= 48vw Vermilion Shelf
+   ========================================================================== */
+.v3-shop-drawer {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(47vw, 560px);
+  max-width: 48vw;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 30;
+}
+
+.v3-shop-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(182, 141, 76, 0.42);
+}
+
+.v3-shop-tip {
+  padding: 6px 10px;
+  font-size: 11.5px;
+}
+
+.v3-shop-tab-btn,
+.v3-shop-step-btn,
+.v3-shop-primary-btn,
+.v3-shop-haggle-toggle,
+.v3-shop-tactic-btn,
+.v3-shop-card-select,
+.v3-shop-close {
+  min-width: var(--v3-hit-min);
+  min-height: var(--v3-hit-min);
+}
+
+.v3-shop-card-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.v3-shop-card.is-out-of-stock {
+  opacity: 0.64;
+}
+
+.v3-shop-reason-banner {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.v3-shop-controls-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v3-shop-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v3-shop-qty-val {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-shop-bargain-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(182, 141, 76, 0.36);
+}
+
+.v3-shop-bargain-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--v3-xuan-aged);
+}
+
+.v3-shop-tactics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v3-shop-tactic-btn {
+  flex: 1;
+  font-size: 11.5px;
+  padding: 6px 8px;
+}
+
+.v3-shop-status-banner {
+  display: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: var(--v3-radius-xs);
+  border: 1px solid rgba(182, 141, 76, 0.45);
+  background: rgba(15, 21, 28, 0.85);
+}
+
+.v3-shop-status-banner.is-ok {
+  border-color: var(--v3-celadon-glow);
+  color: #dff0ea;
+  background: rgba(41, 70, 63, 0.88);
+}
+
+.v3-shop-status-banner.is-err {
+  border-color: #e06246;
+  color: #fde8e4;
+  background: rgba(125, 41, 34, 0.88);
+}
+
+.v3-shop-shelf-list {
+  flex: 1 1 auto;
+  min-height: 110px;
+  overflow-y: auto;
+}
+
+.v3-shop-detail-panel,
+.v3-shop-footer {
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   10_renovation (RENOVATION_STUDIO) - >= 80% Clear 3D Viewport on 1280x720
+   ========================================================================== */
+.v3-reno-mid-row {
+  display: contents;
+}
+
+.v3-reno-topbar {
+  position: fixed;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 4px 8px;
+  max-width: min(940px, calc(100vw - 16px));
+  overflow-x: auto;
+  z-index: 31;
+}
+
+.v3-reno-tool-btn,
+.v3-reno-exit,
+.v3-reno-cat-btn,
+.v3-reno-theme-btn,
+.v3-reno-stage-btn,
+.v3-reno-place-btn,
+.v3-reno-build-btn,
+.v3-reno-item-btn {
+  min-width: var(--v3-hit-min);
+  min-height: var(--v3-hit-min);
+}
+
+.v3-reno-topbar .v3-reno-tool-btn,
+.v3-reno-topbar .v3-reno-exit {
+  padding: 4px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.v3-reno-warning-banner,
+.reno-status-banner {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: var(--v3-radius-xs);
+  font-family: var(--v3-font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--v3-xuan-paper);
+  border: 1px solid var(--v3-antique-bronze);
+  box-shadow: var(--v3-shadow-ink);
+  pointer-events: none;
+  z-index: 32;
+}
+
+.v3-reno-tip {
+  position: fixed;
+  top: 60px;
+  left: 10px;
+  max-width: 240px;
+  padding: 4px 8px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  z-index: 31;
+}
+
+.v3-reno-estimate {
+  position: fixed;
+  top: 60px;
+  right: 10px;
+  width: 194px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 31;
+}
+
+.v3-reno-est-title {
+  font-size: 12.5px;
+}
+
+.v3-reno-estimate-rows,
+.v3-reno-progress-line,
+.v3-reno-item-cost-line {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--v3-ink-text);
+}
+
+.v3-reno-item-cost-line.is-unaffordable {
+  color: var(--v3-cinnabar-seal);
+  font-weight: 700;
+}
+
+.v3-reno-stage-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+
+.v3-reno-stage-btn {
+  padding: 2px 3px;
+  font-size: 10px;
+}
+
+.v3-reno-est-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.v3-reno-place-btn,
+.v3-reno-build-btn {
+  padding: 4px 6px;
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+.v3-reno-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  width: min(720px, calc(100vw - 20px));
+  max-width: min(720px, calc(100vw - 20px));
+  z-index: 31;
+}
+
+.v3-reno-dock-row,
+.v3-reno-items-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  width: 100%;
+  gap: 4px;
+}
+
+.v3-reno-cat-btn,
+.v3-reno-theme-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.v3-reno-dock .v3-reno-theme-btn {
+  color: var(--v3-xuan-paper);
+  background: rgba(15, 21, 28, 0.78);
+  border: 1px solid rgba(217, 155, 78, 0.38);
+}
+
+.v3-reno-dock .v3-reno-theme-btn:hover {
+  border-color: var(--v3-lantern-amber);
+  background: rgba(25, 34, 44, 0.90);
+}
+
+.v3-reno-dock .v3-reno-theme-btn.is-active {
+  background: var(--v3-celadon-deep);
+  border-color: var(--v3-celadon-glow);
+  color: var(--v3-xuan-paper);
+}
+
+.v3-reno-item-btn {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 144px;
+  max-width: 196px;
+  overflow: visible;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  white-space: normal;
+}
+
+.v3-reno-item-meta {
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  line-height: 1.2;
+  display: block;
+  text-align: left;
+}
+
+.v3-reno-item-btn.is-unaffordable {
+  opacity: 0.65;
+  border-color: rgba(158, 43, 34, 0.65);
+}
+
+.v3-reno-item-thumb {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 2px;
+  background: rgba(15, 21, 28, 0.55);
+}
+
+.v3-reno-item-svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Mobile Landscape Responsive Adaptation (844x390 and smaller viewports)
+   ========================================================================== */
+@media (max-width: 920px), (max-height: 460px) {
+  /* 04_shop: single unified scrollable drawer so shelf never squishes behind footer */
+  .v3-shop-drawer {
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+    width: min(56vw, 460px);
+    max-width: 58vw;
+    padding: 8px 10px;
+    gap: 6px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .v3-shop-drawer > * {
+    flex: 0 0 auto;
+  }
+
+  .v3-shop-shelf-list {
+    flex: 0 0 auto;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .v3-shop-shelf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .v3-shop-detail-panel,
+  .v3-shop-footer {
+    flex: 0 0 auto;
+  }
+
+  /* 10_renovation: compact static vertical flow inside scrollable layer guarantees 0 overlap & full dock visibility at 844x390 */
+  .v3-reno-layer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow-y: auto;
+    height: 100%;
+    padding: 2px 6px;
+    gap: 3px;
+  }
+
+  .v3-reno-topbar {
+    position: static;
+    transform: none;
+    align-self: stretch;
+    flex: 0 0 auto;
+    max-width: 100%;
+    width: 100%;
+    padding: 2px 6px;
+  }
+
+  .v3-reno-mid-row {
+    position: relative;
+    flex: 0 0 auto;
+    min-height: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+
+  .v3-reno-tip {
+    display: none !important;
+  }
+
+  .v3-reno-warning-banner,
+  .reno-status-banner {
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    transform: none;
+    max-width: calc(100% - 236px);
+  }
+
+  .v3-reno-estimate {
+    position: static;
+    flex: 0 0 auto;
+    width: 224px;
+    max-height: none;
+    overflow: visible;
+    padding: 4px 6px;
+    gap: 2px;
+  }
+
+  .v3-reno-est-title {
+    font-size: 11.5px;
+  }
+
+  .v3-reno-estimate-rows,
+  .v3-reno-progress-line,
+  .v3-reno-item-cost-line {
+    font-size: 10.5px;
+    line-height: 1.22;
+  }
+
+  .v3-reno-dock {
+    position: static;
+    transform: none;
+    align-self: stretch;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 3px 6px;
+    gap: 3px;
+  }
+}

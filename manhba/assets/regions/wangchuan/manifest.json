@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "regionId": "reg_06_wangchuan",
+  "name": "Vong Xuyen Ha (Wangchuan River)",
+  "phase": "VS-M5",
+  "isolatedFrom": ["reg_11_inn", "reg_11b_herbgarden", "reg_04_fengdu"],
+  "footprint": {
+    "width": 170,
+    "depth": 130,
+    "waterBasin": { "width": 260, "depth": 220, "waterY": -0.35, "minViewportCoverage": 0.65 },
+    "navBounds": { "minX": -44, "maxX": 44, "minZ": -92, "maxZ": 54 }
+  },
+  "safeAnchor": { "zoneId": "wangchuan_main_pier", "x": 0.0, "y": 0.25, "z": 8.0, "yaw": 0.0 },
+  "corridors": [
+    {
+      "id": "PATH_06",
+      "connects": ["reg_11_inn", "reg_06_wangchuan"],
+      "label": "Misty Bamboo-Grove Flagstone Path (Duong Rung Truc Tam Sinh - Vong Xuyen)"
+    },
+    {
+      "id": "PATH_05",
+      "connects": ["reg_06_wangchuan", "reg_04_fengdu"],
+      "label": "Fengdu Riverbank Stepped Stone Slope & Wayside Tea Awning (Doc Bac Da Ven Thanh Phong Do)"
+    }
+  ],
+  "ferryRoutes": [
+    { "id": "old_pier_to_fengdu", "from": "old_stone_pier", "to": "fengdu_stone_landing", "cameraPitchDeg": 38 },
+    { "id": "old_pier_to_willow", "from": "old_stone_pier", "to": "willow_promontory_landing", "cameraPitchDeg": 38 },
+    { "id": "willow_to_fengdu", "from": "willow_promontory_landing", "to": "fengdu_stone_landing", "cameraPitchDeg": 38 },
+    { "id": "fengdu_to_old_pier", "from": "fengdu_stone_landing", "to": "old_stone_pier", "cameraPitchDeg": 38 }
+  ],
+  "budgets": {
+    "maxDrawCalls": 150,
+    "targetDrawCalls": 78,
+    "maxTextureVramMB": 340,
+    "maxTotalVramMB": 380,
+    "maxFrameMs": 14.5,
+    "maxNpcDirectorMs": 1.5,
+    "npcRange": [10, 20],
+    "targetNpcs": 14
+  },
+  "artPillars": {
+    "architecture": "Restrained riverside stone piers, curved-eave beacon lantern posts, sculpted wooden ferryman skiff, carved moon-arch islet footbridge, wayside tea awning",
+    "environment": "Vast supernatural river (>65% screen area), fluted karst limestone cliffs with 3-tier turquoise-jade waterfalls, misty islets with spirit reeds, Weeping Willow Promontory with hanging bioluminescent fronds, 96 drifting lotus lanterns",
+    "palette": ["#34C2B2", "#1D4C78", "#4D4875", "#D7E4F2", "#F0A854"],
+    "lighting": "Bioluminescent cyan-jade waterfalls and submerged starry memory ribbons, pale silver moonlight, warm amber-cyan boat and lotus lanterns",
+    "materials": "Custom dual-wave Fresnel GLSL water shader with submerged stars/memory ribbons and shoreline/boat wake ripples, procedural karst limestone, river slate, silver willow bark, and misty cyan bamboo"
+  }
+}

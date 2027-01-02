@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "standard": "V3-BIBLE-04-12-FIELD-QUEST-STANDARD",
+  "quests": [
+    {
+      "questId": "quest_a_daily_hospitality",
+      "questTitle": "nar.quest.a.title",
+      "context": "nar.quest.a.context",
+      "narrativePurpose": "Chứng minh khách Nhóm A tự sinh hoạt, ăn canh, thuê Khách Phòng có Án thư nhỏ và ghi nhớ lần ghé trước mà không cần mở Bảng Suy Luận.",
+      "activeObjective": "gp.quest.a.objective_active",
+      "requiredActions": [
+        "brew_ginger_broth_at_cauldron",
+        "serve_thoi_hanh_west_table",
+        "assign_quiet_chamber_ninh_thien_hanh"
+      ],
+      "targetRegion": "reg_11_inn",
+      "subZone": "inn_dining_hall",
+      "relevantNpcs": ["t3_ThoiHanh", "npc_ninh_thien_hanh", "npc_sam_minh_lien"],
+      "requiredItems": ["gung_am", "nuoc_lang"],
+      "progressFeedback": "gp.quest.a.feedback_progress",
+      "completionCondition": "served_thoi_hanh && settled_ninh_thien_hanh_request",
+      "rewards": {
+        "underworldCoin": 22,
+        "merit": 4,
+        "keepsakeId": null,
+        "unlocks": ["repeat_greeting_thoi_hanh"]
+      },
+      "followUpHook": "nar.quest.a.followup"
+    },
+    {
+      "questId": "quest_b2_case16_tabby_bell",
+      "questTitle": "nar.quest.b2.title",
+      "context": "nar.quest.b2.context",
+      "narrativePurpose": "Kể chuyện phi ngôn ngữ giàu cảm xúc giữa Mèo Vằn đeo chuông mẻ và Bà Hồ Hạ nặng tai qua dấu vết bậu cửa thấp mà không dùng Evidence Board rườm rà.",
+      "activeObjective": "gp.quest.b2.objective_active",
+      "requiredActions": [
+        "kneel_let_tabby_sniff_sleeve",
+        "request_permission_soul_mirror_bell",
+        "inspect_bakery_low_sill_fengdu",
+        "speak_with_ba_ho_ha",
+        "choose_tabby_resting_place"
+      ],
+      "targetRegion": "reg_04_fengdu",
+      "subZone": "fengdu_market_street",
+      "relevantNpcs": ["npc_tabby_cat", "npc_mengpo", "npc_ba_ho_ha"],
+      "requiredItems": ["item_b2_cracked_bell", "item_b2_flour_cloth"],
+      "progressFeedback": "gp.quest.b2.feedback_progress",
+      "completionCondition": "resolved_case_16_ending_1 || resolved_case_16_ending_2",
+      "rewards": {
+        "underworldCoin": 24,
+        "merit": 10,
+        "keepsakeId": "keepsake_b2_twin_copper_bell",
+        "unlocks": ["world_prop_tabby_cushion_or_warm_bakery_window"]
+      },
+      "followUpHook": "nar.quest.b2.followup"
+    },
+    {
+      "questId": "quest_c0_willow_pier",
+      "questTitle": "nar.quest.c0.title",
+      "context": "nar.quest.c0.context",
+      "narrativePurpose": "Showcase điều tra trọng tâm Nhóm C xuyên 3 bản đồ (Tam Sinh Quán, Vong Xuyên Hà, Phong Đô Thành) với xoay soi 3 di vật 3D dưới đèn nghiêng, nối chỉ chu sa, dựng dòng thời gian, khóa cụm 3 mệnh đề và tái hiện ký ức 3 cấp độ.",
+      "activeObjective": "gp.quest.c0.objective_active",
+      "requiredActions": [
+        "respond_lieu_nuong_pier_request",
+        "salvage_and_inspect_silver_hairpin_3d",
+        "salvage_and_verify_station_lantern_3d",
+        "find_and_inspect_pried_wax_letter_3d",
+        "link_red_threads_and_verify_timeline",
+        "seal_three_proposition_cluster",
+        "unlock_memory_level_2_slope_truth",
+        "resolve_lieu_nuong_farewell"
+      ],
+      "targetRegion": "reg_06_wangchuan",
+      "subZone": "wangchuan_main_pier",
+      "relevantNpcs": ["t3_LieuNuong", "npc_mengpo", "npc_ferryman", "npc_lantern_keeper", "npc_lao_tran"],
+      "requiredItems": ["relic_c0_hairpin", "relic_c0_lantern", "relic_c0_wet_letter"],
+      "progressFeedback": "gp.quest.c0.feedback_progress",
+      "completionCondition": "case_c0_stage === RESOLVED",
+      "rewards": {
+        "underworldCoin": 35,
+        "merit": 12,
+        "keepsakeId": "keepsake_c0_silver_willow_hairpin",
+        "unlocks": ["memory_level_3_cinematic_c0", "quiet_quarters_reflection_c0"]
+      },
+      "followUpHook": "nar.quest.c0.followup"
+    }
+  ]
+}

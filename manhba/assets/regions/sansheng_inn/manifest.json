@@ -1,0 +1,60 @@
+{
+  "regionId": "reg_11_inn",
+  "assetDir": "assets/regions/sansheng_inn",
+  "titleKey": "region_sansheng_inn",
+  "aesthetic": "Ancient Chinese Mythology x Tứ Hợp Viện x Thủy Tạ x Dịch Quán",
+  "isolationGuard": {
+    "sharedWithOtherRegions": false,
+    "replacesLegacy": ["wood3.png", "sky3.png"]
+  },
+  "budgets": {
+    "maxDrawCalls": 135,
+    "maxTextureVramMB": 340,
+    "maxTotalVramMB": 380,
+    "maxShadowMaps": 1,
+    "shadowMapSize": 1024
+  },
+  "proceduralAtlases": [
+    {
+      "id": "inn_timber_atlas",
+      "resolution": [512, 512],
+      "usage": "Pillars, brackets, Hồi Lang railings, doors, lattices"
+    },
+    {
+      "id": "inn_stone_atlas",
+      "resolution": [512, 512],
+      "usage": "Thiên Tỉnh paving, bluestone plinths, arched bridge, cellar"
+    },
+    {
+      "id": "inn_tile_atlas",
+      "resolution": [512, 512],
+      "usage": "Gray Daiwa roof tiles, upturned eaves, ridge ornaments"
+    },
+    {
+      "id": "inn_plaster_silk_atlas",
+      "resolution": [512, 512],
+      "usage": "Lime plaster walls, carved silk screens, paper lanterns, linen"
+    },
+    {
+      "id": "inn_garden_atlas",
+      "resolution": [512, 512],
+      "usage": "Terraced Dược Viên earth, stone steps, spirit flora bark and leaves"
+    }
+  ],
+  "zoneCount": 16,
+  "stages": [1, 2, 3, 4],
+  "taCanhAxes": [
+    {
+      "id": "dining_west_windows",
+      "zoneId": "inn_dining_hall",
+      "sightlineX": -25.0,
+      "target": "wangchuan_west_branch"
+    },
+    {
+      "id": "upper_balcony_moon_window",
+      "zoneId": "inn_upper_room",
+      "sightlineX": -26.0,
+      "target": "wangchuan_west_branch"
+    }
+  ]
+}
