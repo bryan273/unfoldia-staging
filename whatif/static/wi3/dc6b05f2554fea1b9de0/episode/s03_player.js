@@ -457,14 +457,211 @@ export async function mountS03(host, route, ctx) {
   let w2TextScaleKey = isW2 ? loadW2TextScale() : "normal";
   let w2EditorialSidecar = null;
   let w2DossierMod = null;
+  let w2FateMod = null;
+  let w2ReceiptMod = null;
+  let w2LastChoiceContext = null;
   const w2DossierReady = isW2
-    ? import("../editorial/dossier.js")
-        .then((mod) => {
-          if (mod && !signal.aborted) w2DossierMod = mod;
-          return mod;
-        })
-        .catch(() => null)
+    ? Promise.all([
+        import("../editorial/dossier.js")
+          .then((mod) => {
+            if (mod && !signal.aborted) w2DossierMod = mod;
+            return mod;
+          })
+          .catch(() => null),
+        import("../fate/index.js")
+          .then((mod) => {
+            if (mod && !signal.aborted) w2FateMod = mod;
+            return mod;
+          })
+          .catch(() => null),
+        import("../receipt/index.js")
+          .then((mod) => {
+            if (mod && !signal.aborted) w2ReceiptMod = mod;
+            return mod;
+          })
+          .catch(() => null),
+      ])
     : Promise.resolve(null);
+  function w2Wave2Label(key) {
+    const table = {
+      fateMap: {
+        vi: "Bản đồ định mệnh",
+        en: "Fate Map",
+        zh: "命运图谱",
+        id: "Peta Takdir",
+      },
+      shareFriends: {
+        vi: "Chơi cùng bạn",
+        en: "Play With Friends",
+        zh: "和朋友一起玩",
+        id: "Main Bareng",
+      },
+    };
+    return table[key]?.[lang] || table[key]?.en || key;
+  }
+  async function openW2FateMap(triggerEl = null) {
+    if (!isW2 || !w2FateMod?.openFateMapModal || !graph) return;
+    stopW2Auto();
+    voice.pause();
+    if (w2State && run) {
+      const chs = new Set([run.chapter]);
+      for (const d of run.decisions || []) {
+        if (d?.chapter) chs.add(Number(d.chapter));
+      }
+      for (const chNum of chs) {
+        if (chNum > 0 && !w2State.chaptersByNum.has(chNum)) {
+          try {
+            graph = await ensureW2PackForChapter(w2State, chNum, signal);
+          } catch {}
+        }
+      }
+    }
+    w2FateMod.openFateMapModal({
+      root,
+      storyId: activeStoryId,
+      meta: w2State?.meta,
+      graph,
+      run,
+      storySlot: storySlot(),
+      L,
+      lang,
+      triggerEl,
+    });
+  }
+  function buildW2ShareSpec({ node = null, choiceViews = null, includeOutcome = false, source = "w2_decision" } = {}) {
+    const storyTitle = L?.text?.(graph?.titleKey) || w2State?.meta?.title?.[lang] || w2State?.meta?.title?.vi || activeStoryId;
+    const artUrl =
+      (w2LastValidCg?.quad && w2LastValidCg?.sheetSrc
+        ? `${w2LastValidCg.sheetSrc}#${w2LastValidCg.quad}`
+        : w2LastValidCg?.src) ||
+      assetUrl(manifest, "COVER_W2") ||
+      "";
+    let promptText = node?.textKey ? L.text(node.textKey) : "";
+    let optionsList = Array.isArray(choiceViews) ? choiceViews.map((v) => v.brief || v.rawText).filter(Boolean) : [];
+    let resolvedNodeId = node?.nodeId || run?.nodeId || undefined;
+    let chosenIdx = 0;
+    let outcomeObj = null;
+
+    const lastDec = Array.isArray(run?.decisions) && run.decisions.length ? run.decisions.at(-1) : null;
+    if (!optionsList.length && lastDec && graph) {
+      const decHit = s03Lookup(graph).nodes.get(lastDec.nodeId);
+      const decNode = decHit?.node;
+      if (decNode) {
+        resolvedNodeId = decNode.nodeId;
+        if (!promptText && decNode.textKey) promptText = L.text(decNode.textKey);
+        const views = (decNode.choices || []).map((c) => {
+          const rawText = L.text(c.labelKey);
+          const r = resolveChoiceBrief({
+            storyId: activeStoryId,
+            choice: c,
+            lang,
+            rawText,
+            nodeId: decNode.nodeId,
+            L,
+            sidecar: w2EditorialSidecar,
+          });
+          return r.brief || rawText;
+        });
+        optionsList = views.filter(Boolean);
+        const idx = (decNode.choices || []).findIndex((c) => c.id === lastDec.choiceId);
+        if (idx >= 0) chosenIdx = idx;
+      }
+    }
+    if (!promptText) {
+      promptText =
+        w2State?.localeOverlays?.[lang]?.meta?.premise ||
+        w2State?.meta?.premise?.[lang] ||
+        w2State?.meta?.premise?.vi ||
+        storyTitle;
+    }
+    if (optionsList.length < 2) {
+      optionsList =
+        lang === "vi"
+          ? ["Bước tiếp theo lý trí", "Đánh cược theo trực giác"]
+          : lang === "id"
+            ? ["Melangkah dengan logika", "Bertaruh pada kata hati"]
+            : lang === "zh"
+              ? ["理性权衡步步为营", "顺应直觉孤注一掷"]
+              : ["Follow cold strategy", "Risk everything on instinct"];
+    }
+
+    if (includeOutcome && run) {
+      const endId = run.flags?.ENDING;
+      const endTitle = endId && L?.has?.(`ending.${endId}`) ? L.text(`ending.${endId}`) : "";
+      const chosenOptionText = optionsList[chosenIdx] || "";
+      if (run.status === "completed" || lastDec) {
+        outcomeObj = {
+          chosenIndex: chosenIdx,
+          endingBadge: endTitle || chosenOptionText || `${L.t("Chapter", { n: run.chapter })}`,
+          summary:
+            endTitle && chosenOptionText
+              ? `${chosenOptionText} -> ${endTitle}`
+              : endTitle || chosenOptionText || storyTitle,
+        };
+      }
+    }
+
+    return {
+      mode: "w2",
+      storyId: activeStoryId,
+      chapter: run?.chapter || 1,
+      nodeId: resolvedNodeId,
+      choiceIndex: chosenIdx,
+      title: storyTitle,
+      prompt: promptText,
+      artUrl,
+      palette: w2State?.meta?.palette || null,
+      options: optionsList.slice(0, 4),
+      ...(outcomeObj ? { outcome: outcomeObj } : {}),
+      lang,
+      source,
+    };
+  }
+  function openW2ShareModal(opts = {}) {
+    if (!isW2 || !w2ReceiptMod?.openPlayWithFriendsModal) return;
+    stopW2Auto();
+    voice.pause();
+    const spec = buildW2ShareSpec(opts);
+    w2ReceiptMod.openPlayWithFriendsModal(root, spec);
+  }
+  function maybeShowW2FriendComparison(pickedChoiceId) {
+    if (!isW2 || !w2ReceiptMod?.resolveFriendComparison || !w2LastChoiceContext) return;
+    const ctxSnap = w2LastChoiceContext;
+    const pickIdx = ctxSnap.choiceIds.indexOf(pickedChoiceId);
+    if (pickIdx < 0) return;
+    const activeChallenge = w2ReceiptMod.getActiveFriendChallenge?.(activeStoryId);
+    if (!activeChallenge) return;
+    if (activeChallenge.n && activeChallenge.n !== ctxSnap.nodeId) return;
+    let modalWrap = null;
+    const closeWrap = () => {
+      if (modalWrap) {
+        modalWrap.remove();
+        modalWrap = null;
+      }
+    };
+    const res = w2ReceiptMod.resolveFriendComparison({
+      id: activeStoryId,
+      nodeId: ctxSnap.nodeId,
+      recipientPickIndex: pickIdx,
+      optionLabels: ctxSnap.optionLabels,
+      lang,
+      mode: "w2",
+      onContinue: closeWrap,
+      onCounterShare: () => {
+        closeWrap();
+        openW2ShareModal({ includeOutcome: true, source: "w2_friend_counter" });
+      },
+    });
+    if (res?.element) {
+      modalWrap = el("div", null, "wi3-receipt-modal-backdrop");
+      modalWrap.dataset.w2FriendCompareModal = "1";
+      modalWrap.addEventListener("click", (ev) => {
+        if (ev.target === modalWrap) closeWrap();
+      });
+      modalWrap.append(res.element);
+      root.append(modalWrap);
+    }
+  }
   function resolveW2McPortraitWithFallback(assetId, rawUrl) {
     if (!isW2 || !rawUrl || !w2DossierMod?.resolveHarmonizedMcAsset) {
       return { url: rawUrl, fallbackUrl: rawUrl, harmonized: false };
@@ -840,6 +1037,7 @@ export async function mountS03(host, route, ctx) {
           w2DossierReady,
         ]);
         if (signal.aborted) return;
+        w2ReceiptMod?.captureIncomingFriendChallenge?.(window.location);
         graph = w2State.graph;
         manifest = w2State.manifest;
         applyStoryVisualIdentity(root, w2State.meta);
@@ -1013,15 +1211,25 @@ export async function mountS03(host, route, ctx) {
     }
     const box = el("section", null, "s03-select");
     box.setAttribute("aria-labelledby", "s03-select-title");
-    const h = el("h1", isW2 ? (w2State?.meta?.title?.vi || t("Who wakes in the palace?")) : t("Who wakes in the palace?"));
+    const resolvedW2SelectTitle = isW2
+      ? (w2State?.localeOverlays?.[lang]?.meta?.title ||
+          (graph?.titleKey && L.has(graph.titleKey) ? L.text(graph.titleKey) : "") ||
+          w2State?.meta?.title?.[lang] ||
+          w2State?.meta?.title?.en ||
+          w2State?.meta?.title?.vi ||
+          t("Who wakes in the palace?"))
+      : t("Who wakes in the palace?");
+    const h = el("h1", resolvedW2SelectTitle);
     h.id = "s03-select-title";
+    const w2LeadByLang = {
+      vi: "Chọn hình tượng nhân vật chính (8 preset độc lập với dàn nhân vật đa tuyến).",
+      en: "Choose your protagonist look (8 presets independent from the multi-route cast).",
+      zh: "选择你的主角形象（8 款立绘预设，与多线剧情角色独立搭配）。",
+      id: "Pilih tampilan protagonis Anda (8 preset independen dari jajaran tokoh lintas rute).",
+    };
     const lead = el(
       "p",
-      isW2
-        ? (lang === "vi"
-            ? "Chọn hình tượng nhân vật chính (8 preset độc lập với dàn nhân vật đa tuyến)."
-            : "Choose your protagonist look (8 presets independent from the multi-route cast).")
-        : t("Choose your look. The six court figures keep their own routes."),
+      isW2 ? (w2LeadByLang[lang] || w2LeadByLang.en) : t("Choose your look. The six court figures keep their own routes."),
       "lead",
     );
     const groups = el("div", null, "s03-mc-groups");
@@ -1169,6 +1377,7 @@ export async function mountS03(host, route, ctx) {
           lang,
           run,
           compact: true,
+          localizedPremise: w2State?.localeOverlays?.[lang]?.meta?.premise || "",
         })
       : null;
     if (selectedMc) syncMcCompat(selectedMc);
@@ -2000,6 +2209,19 @@ export async function mountS03(host, route, ctx) {
           });
           return { choice: c, rawText, brief: resolved.brief };
         });
+        w2LastChoiceContext = {
+          nodeId: node.nodeId,
+          choiceIds: cur.choices.map((c) => c.id),
+          optionLabels: choiceViews.map((v) => v.brief || v.rawText),
+        };
+        const activeChallenge = w2ReceiptMod?.getActiveFriendChallenge?.(activeStoryId);
+        if (activeChallenge && (!activeChallenge.n || activeChallenge.n === node.nodeId)) {
+          const friendBanner = w2ReceiptMod?.renderFriendChallengeBanner?.({
+            challenge: activeChallenge,
+            lang,
+          });
+          if (friendBanner) reader.append(friendBanner);
+        }
         const anyBrief = choiceViews.some((v) => Boolean(v.brief));
         if (anyBrief) {
           list.id = "s03-options";
@@ -2020,6 +2242,23 @@ export async function mountS03(host, route, ctx) {
           toggle.setAttribute("aria-controls", list.id);
           toggle.setAttribute("aria-expanded", "false");
           metaRow.append(toggle);
+        }
+        if (w2ReceiptMod?.openPlayWithFriendsModal) {
+          const shareBtn = btn(
+            w2Wave2Label("shareFriends"),
+            (e) => {
+              e.stopPropagation();
+              openW2ShareModal({
+                node,
+                choiceViews,
+                includeOutcome: false,
+                source: "w2_decision",
+              });
+            },
+            "s03-btn ghost w2-share-dilemma-btn",
+          );
+          shareBtn.dataset.w2ShareDilemma = node.nodeId;
+          metaRow.append(shareBtn);
         }
         reader.append(metaRow);
         for (const [index, cv] of choiceViews.entries()) {
@@ -2149,12 +2388,45 @@ export async function mountS03(host, route, ctx) {
     reader.replaceChildren();
     reader.scrollTop = 0;
     const box = el("div", null, "s03-chapter-end");
+    const appendW2EndExtras = (sourceTag) => {
+      if (!isW2) return;
+      w2ReceiptMod?.recordReceiptView?.({
+        mode: "w2",
+        storyId: activeStoryId,
+        lang,
+        source: sourceTag,
+      });
+      const extrasRow = el("div", null, "w2-end-actions");
+      if (w2FateMod?.openFateMapModal) {
+        const fateBtn = btn(w2Wave2Label("fateMap"), () => openW2FateMap(fateBtn), "s03-btn ghost w2-fatemap-btn");
+        fateBtn.dataset.fateMapOpen = activeStoryId;
+        extrasRow.append(fateBtn);
+      }
+      if (w2ReceiptMod?.openPlayWithFriendsModal) {
+        const shareBtn = btn(
+          w2Wave2Label("shareFriends"),
+          () => openW2ShareModal({ includeOutcome: true, source: sourceTag }),
+          "s03-btn ghost w2-share-receipt-btn",
+        );
+        shareBtn.dataset.w2ShareReceipt = activeStoryId;
+        extrasRow.append(shareBtn);
+      }
+      if (extrasRow.childElementCount > 0) box.append(extrasRow);
+      const crossShelf = w2ReceiptMod?.renderCrossModeShelf?.({
+        fromMode: "w2",
+        storyId: activeStoryId,
+        tabNum: w2State?.meta?.tabNum,
+        lang,
+      });
+      if (crossShelf) box.append(crossShelf);
+    };
     if (run.status === "completed") {
       sound.sfx("receipt");
       const mcThumb = isW2 ? manifest?.assets?.[run?.mcId]?.thumb : null;
       const thumbFor = isW2 ? (id) => manifest?.assets?.[id]?.thumb || null : null;
       finale(box, { L, graph, run, art, thumbFor, portrait: mcThumb || spriteFor("mc"), gallery: openGallery, restart, exit, unlocked: slot.cgs || run.cgs,
         endings: slot.endings || [], crossroads: slot.crossroads ? crossroads : null, crossroadsChapter: slot.crossroads?.chapter || 41 });
+      appendW2EndExtras("w2_finale");
       reader.append(box);
       return;
     }
@@ -2186,6 +2458,7 @@ export async function mountS03(host, route, ctx) {
       box.append(el("small", t("Demo coins stay on this device."), "note"));
     }
     box.append(btn(t("Exit"), exit, "s03-btn ghost"));
+    appendW2EndExtras("w2_chapter_end");
     reader.append(box);
   }
   function paint({ keepModal = false } = {}) {
@@ -2337,6 +2610,7 @@ export async function mountS03(host, route, ctx) {
     if (!result.ok) return failure(result);
     sound.sfx("choice");
     paint();
+    if (isW2) maybeShowW2FriendComparison(c.id);
     const d = deltas(result.effects);
     if (d && !reader.querySelector(".s03-response")) say(d);
   }
@@ -2354,6 +2628,7 @@ export async function mountS03(host, route, ctx) {
       if (!result.ok) return failure(result);
       sound.sfx("clue");
       paint();
+      if (isW2) maybeShowW2FriendComparison(c.id);
       say(t("Receipt saved", { n: c.coinCost }) + (result.effects?.length ? "  ·  " + deltas(result.effects) : ""));
     }, "s03-btn primary spend");
     spend.disabled = !enough;
@@ -2602,7 +2877,25 @@ export async function mountS03(host, route, ctx) {
       toolButton(t("Bonds"), () => (d.close(), openBonds()), "bonds", "M12 21 3.5 12.5C-2 6.5 6 .5 12 6.8 18 .5 26 6.5 20.5 12.5Z"),
       toolButton(t("Gallery"), () => (d.close(), openGallery()), "gallery", ["M3 4H21V20H3Z", "M3 17L9 11L14 16L17 13L21 17", "M16 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0"]),
       toolButton(t("Log"), () => (d.close(), log()), "log", "M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"),
-      toolButton(t("Palace map"), () => (d.close(), overview()), "map", ["M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21Z", "M9 3V18", "M15 6V21"]),
+      isW2 && w2FateMod?.openFateMapModal
+        ? toolButton(w2Wave2Label("fateMap"), () => (d.close(), openW2FateMap()), "map fatemap", ["M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21Z", "M9 3V18", "M15 6V21"])
+        : toolButton(t("Palace map"), () => (d.close(), overview()), "map", ["M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21Z", "M9 3V18", "M15 6V21"]),
+      ...(isW2 && w2ReceiptMod?.openPlayWithFriendsModal
+        ? [
+            toolButton(
+              w2Wave2Label("shareFriends"),
+              () => (
+                d.close(),
+                openW2ShareModal({
+                  includeOutcome: Boolean(run?.decisions?.length || run?.status === "completed"),
+                  source: "w2_pause_menu",
+                })
+              ),
+              "share",
+              ["M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .17 1L8.59 8.84a3 3 0 1 0 0 6.32l6.58 3.84A3 3 0 1 0 16 18l-6.58-3.84a3.05 3.05 0 0 0 0-4.32L16 6"],
+            ),
+          ]
+        : []),
     );
     archiveBox.append(grid);
 

@@ -5,9 +5,44 @@
   const {gate, pref} = window.wiGate;
   const router = import("./router.js");
   const cloudMerge = import("./shell/cloud_merge.js");
+  const tmModernMod = import("./time/index.js").catch(() => null);
+  const receiptMod = import("./receipt/index.js").catch(() => null);
 
-  const W1_DATA_LANGS = ["en", "zh", "vi"];
+  const W1_DATA_LANGS = ["en", "zh", "vi", "id"];
+  const W1_STARTER_CASE_IDS = ["brick_cafe", "startup", "career"];
+  const W1_ID_PILOTS = new Set(["catalog", "ai_pivot", "ldr_move", "buy_rent"]);
+  const W1_VI_V3_PILOTS = new Set(["ai_pivot", "ldr_move", "buy_rent"]);
   const W1_STORE_KEY = "wi5";
+
+  function resolveBootW1Urls(lang, name, v) {
+    const l = W1_DATA_LANGS.includes(lang) ? lang : "en";
+    if (l === "id") {
+      return W1_ID_PILOTS.has(name)
+        ? [`static/data/id/${name}.json${v}`, `static/data/en/${name}.json${v}`]
+        : [`static/data/en/${name}.json${v}`];
+    }
+    if (l === "vi") {
+      return W1_VI_V3_PILOTS.has(name)
+        ? [`static/data/vi_v3/${name}.json${v}`, `static/data/vi/${name}.json${v}`, `static/data/en/${name}.json${v}`]
+        : [`static/data/vi/${name}.json${v}`, `static/data/en/${name}.json${v}`];
+    }
+    if (l === "zh") {
+      return [`static/data/zh/${name}.json${v}`, `static/data/en/${name}.json${v}`];
+    }
+    return [`static/data/en/${name}.json${v}`];
+  }
+
+  async function fetchBootW1Json(lang, name, v) {
+    for (const url of resolveBootW1Urls(lang, name, v)) {
+      try {
+        const r = await fetch(url);
+        if (r && r.ok) return await r.json();
+      } catch {
+        // Try fallback URL
+      }
+    }
+    return null;
+  }
 
   function resolveApiUrl() {
     try {
@@ -28,11 +63,139 @@
 
   window.app = function () {
     const app = factory();
-    const {parse, init, dispose3d, key, recover, save, loadCases, setLang, sceneFor, catList} = app;
+    const {parse, init, dispose3d, key, recover, save, setLang, sceneFor, catList} = app;
     let generation = 0, loading = 0, mounted, stage, timer;
     let initialized = false, deferred = false, staleCasesLang = false;
     let casesFullLoaded = false, catalogLangLoaded = "", catalogPromise = null;
+    let tmModernMounted = false;
     const runSignatureCache = new Map();
+
+    async function ensureTmModernMounted(vm) {
+      const [tmApi, rcApi] = await Promise.all([tmModernMod, receiptMod]);
+      rcApi?.captureIncomingFriendChallenge?.(window.location);
+      if (!vm.wiTM) return;
+      if (!tmModernMounted && tmApi?.initTimeMachineModernizer) {
+        tmModernMounted = true;
+        tmApi.initTimeMachineModernizer(vm, {
+          onOpenShareCard({ kase, run, model }) {
+            if (!rcApi?.openPlayWithFriendsModal || !kase) return;
+            const pathList = Array.isArray(kase.paths) ? kase.paths : [];
+            const chosenIdx = Math.max(0, pathList.findIndex((p) => p.id === run?.pathId));
+            const coverArt =
+              Array.isArray(window.WI_W1_COVERS_PRESENT) && window.WI_W1_COVERS_PRESENT.includes(`${kase.id}.webp`)
+                ? `static/assets2d/w1_covers/${encodeURIComponent(kase.id)}.webp`
+                : "";
+            const stakes = tmApi.getQuestionFirstStakes
+              ? tmApi.getQuestionFirstStakes(kase.id, vm.lang, kase)
+              : null;
+            const gainItem = model?.pillars?.find((p) => p.key === "gained")?.items?.[0] || "";
+            const costItem = model?.pillars?.find((p) => p.key === "paid")?.items?.[0] || "";
+            rcApi.openPlayWithFriendsModal(document.body, {
+              mode: "w1",
+              caseId: kase.id,
+              choiceIndex: chosenIdx,
+              title: kase.title || kase.id,
+              prompt: stakes?.question || kase.blurb || kase.title,
+              artUrl: coverArt,
+              options: pathList.slice(0, 4).map((p) => p.title || p.label || p.id),
+              outcome: run
+                ? {
+                    chosenIndex: chosenIdx,
+                    endingBadge: pathList[chosenIdx]?.title || model?.signatureHeader || "Decision Receipt",
+                    gain: gainItem,
+                    cost: costItem,
+                    summary: stakes?.sacrifice || kase.blurb || "",
+                  }
+                : undefined,
+              lang: kase.custom ? kase.lang || vm.lang : vm.lang,
+              source: "w1_receipt",
+            });
+          },
+          renderCrossModeSlot(slot, { kase, lang }) {
+            if (!rcApi?.renderCrossModeShelf || !slot || !kase) return;
+            rcApi.recordReceiptView?.({
+              mode: "w1",
+              caseId: kase.id,
+              lang,
+              source: "w1_receipt",
+            });
+            const shelf = rcApi.renderCrossModeShelf({
+              fromMode: "w1",
+              caseId: kase.id,
+              cat: kase.cat || "",
+              lang,
+            });
+            if (shelf) slot.appendChild(shelf);
+          },
+        });
+      }
+      // W1 Guest Friend-Challenge Play-First Banner & Post-Path Comparison
+      if (rcApi && vm.route?.id) {
+        const caseId = vm.route.id;
+        const activeChallenge = rcApi.getActiveFriendChallenge?.(caseId);
+        if (activeChallenge && ["scenario", "setup", "roads"].includes(vm.route.name)) {
+          requestAnimationFrame(() => {
+            const host =
+              document.querySelector(".ed-detail-hero .wrap") ||
+              document.querySelector(".roads-wrap") ||
+              document.querySelector("main .wrap");
+            if (host && !host.querySelector("[data-friend-challenge-id]")) {
+              const banner = rcApi.renderFriendChallengeBanner?.({
+                challenge: activeChallenge,
+                lang: vm.lang,
+              });
+              if (banner) host.prepend(banner);
+            }
+          });
+        } else if (activeChallenge && vm.route.name === "play" && vm.route.run) {
+          const kase = vm.caseById?.(caseId);
+          const curRun = vm.store?.runs?.[vm.route.run];
+          if (kase && curRun?.pathId && Array.isArray(kase.paths)) {
+            const pickIdx = kase.paths.findIndex((p) => p.id === curRun.pathId);
+            if (pickIdx >= 0) {
+              let wrap = null;
+              const closeWrap = () => {
+                if (wrap) {
+                  wrap.remove();
+                  wrap = null;
+                }
+              };
+              const cmp = rcApi.resolveFriendComparison?.({
+                id: caseId,
+                recipientPickIndex: pickIdx,
+                optionLabels: kase.paths.map((p) => p.title || p.id),
+                lang: vm.lang,
+                mode: "w1",
+                onContinue: closeWrap,
+                onCounterShare: () => {
+                  closeWrap();
+                  rcApi.openPlayWithFriendsModal?.(document.body, {
+                    mode: "w1",
+                    caseId,
+                    choiceIndex: pickIdx,
+                    title: kase.title || caseId,
+                    prompt: kase.blurb || kase.title || caseId,
+                    options: kase.paths.slice(0, 4).map((p) => p.title || p.id),
+                    lang: vm.lang,
+                    source: "w1_friend_counter",
+                  });
+                },
+              });
+              if (cmp?.element) {
+                wrap = document.createElement("div");
+                wrap.className = "wi3-receipt-modal-backdrop";
+                wrap.dataset.w1FriendCompareModal = "1";
+                wrap.addEventListener("click", (ev) => {
+                  if (ev.target === wrap) closeWrap();
+                });
+                wrap.appendChild(cmp.element);
+                document.body.appendChild(wrap);
+              }
+            }
+          }
+        }
+      }
+    }
 
     function draw(vm, route) {
       const hash = location.hash;
@@ -105,17 +268,15 @@
       catalogLangLoaded = dataLang;
       catalogPromise = (async () => {
         try {
-          let catR = await fetch(`static/data/${dataLang}/catalog.json${v}`);
-          if (!catR.ok && dataLang !== "en") catR = await fetch(`static/data/en/catalog.json${v}`);
-          if (catR.ok) {
-            const rawCat = await catR.json();
-            vm.catalog = Array.isArray(rawCat) ? rawCat.map((item) => {
+          const rawCat = await fetchBootW1Json(dataLang, "catalog", v);
+          if (Array.isArray(rawCat)) {
+            vm.catalog = rawCat.map((item) => {
               if (!item || !item.cat) return item;
               const localizedCat = vm.t("cat_" + item.cat);
               return (localizedCat && localizedCat !== "cat_" + item.cat)
                 ? Object.assign({}, item, { category: localizedCat })
                 : item;
-            }) : [];
+            });
           }
         } catch {
           // Offline or blocked /data/: keep graceful degraded catalog.
@@ -136,6 +297,7 @@
         const initial = gate();
         const result = init.call(this);
         initialized = true;
+        ensureTmModernMounted(this);
         if (!this.wiTM) this.parse();
         else draw(this, initial);
         return result;
@@ -189,16 +351,23 @@
         this.auth.syncing = false;
       },
       setLang(l) {
-        if (this.wiTM) return setLang.call(this, l);
-        if (!l || this.lang === l) return;
-        this.lang = l;
-        if (this.store && typeof this.store === "object") this.store.lang = l;
-        try { localStorage.setItem("wi_lang", l); } catch {}
-        document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
+        if (!l || this.lang === l) {
+          if (this.wiTM) return setLang.call(this, l);
+          return;
+        }
+        const next = String(l).trim().toLowerCase().slice(0, 2) || "en";
+        this.lang = next;
+        if (this.store && typeof this.store === "object") this.store.lang = next;
+        if (this.own && !this.own.busy && !String(this.own.q || "").trim()) this.own.lang = next;
+        try { localStorage.setItem("wi_lang", next); } catch {}
+        document.documentElement.lang = next === "zh" ? "zh-Hans" : next;
         this.save();
         staleCasesLang = true;
         casesFullLoaded = false;
         catalogLangLoaded = "";
+        if (this.wiTM) {
+          return this.loadCases(true).then(() => this.parse());
+        }
         loadCatalogOnly(this);
         this.parse();
       },
@@ -217,6 +386,16 @@
         }
         return list;
       },
+      async ensureCase(id) {
+        if (!id) return false;
+        if (!staleCasesLang && this.caseById(id)) return true;
+        const v = window.WHATIF_V ? "?v=" + window.WHATIF_V : "";
+        const dataLang = W1_DATA_LANGS.includes(this.lang) ? this.lang : "en";
+        const data = await fetchBootW1Json(dataLang, id, v);
+        if (!data) return false;
+        this.cases = Object.assign({}, this.cases, { [id]: data });
+        return true;
+      },
       loadCases(forceAll = false) {
         // Route-first boot: defer full W1 scenario JSON fetches on Hub (#/) and Dreamlife (#/dreamlife/*).
         if (!this.wiTM && !forceAll) {
@@ -227,22 +406,53 @@
         }
         const stamp = ++loading;
         const hadStaleLang = staleCasesLang;
+        staleCasesLang = false;
         const keepLangCases = (!hadStaleLang && this.cases && typeof this.cases === "object")
           ? Object.assign({}, this.cases)
           : {};
         const activeCaseId = this.route?.id || null;
-        return loadCases.call(newGuard(this, () => loading===stamp)).then(async () => {
-          if (stamp===loading) {
-            if (Object.keys(keepLangCases).length > 0) {
-              this.cases = Object.assign({}, keepLangCases, this.cases || {});
+        const dataLang = W1_DATA_LANGS.includes(this.lang) ? this.lang : "en";
+        const v = window.WHATIF_V ? "?v=" + window.WHATIF_V : "";
+        this.ready = false;
+        this.loadErr = false;
+        return (async () => {
+          try {
+            const [rawCat, starterPairs] = await Promise.all([
+              fetchBootW1Json(dataLang, "catalog", v),
+              Promise.all(W1_STARTER_CASE_IDS.map(async (cid) => [cid, await fetchBootW1Json(dataLang, cid, v)])),
+            ]);
+            if (stamp !== loading) return;
+            if (Array.isArray(rawCat)) {
+              catalogLangLoaded = dataLang;
+              this.catalog = rawCat.map((item) => {
+                if (!item || !item.cat) return item;
+                const localizedCat = this.t("cat_" + item.cat);
+                return (localizedCat && localizedCat !== "cat_" + item.cat)
+                  ? Object.assign({}, item, { category: localizedCat })
+                  : item;
+              });
             }
+            const out = {};
+            for (const [cid, cData] of starterPairs) {
+              if (!cData) throw new Error(cid);
+              out[cid] = cData;
+            }
+            this.cases = Object.keys(keepLangCases).length > 0
+              ? Object.assign({}, keepLangCases, out)
+              : out;
             if (hadStaleLang && activeCaseId && !this.caseById(activeCaseId)) {
               await this.ensureCase(activeCaseId);
             }
+            this.ready = true;
+            this.loadErr = false;
             casesFullLoaded = true;
-            if (this.ready && this.wiTM && this.route.name==="world1") this.w1EnsureSel(this.w2.tl);
+            if (this.wiTM && this.route.name === "world1") this.w1EnsureSel(this.w2.tl);
+          } catch {
+            if (stamp === loading) {
+              this.loadErr = true;
+            }
           }
-        });
+        })();
       },
       key(e) {
         if (this.wiTM && !this.ua.open && !e.target.closest?.(".wi3, input, textarea, select, [contenteditable=true]")
@@ -319,7 +529,10 @@
         draw(this,current);
         if (!this.wiTM) return;
         const result = await parse.call(newGuard(this, () => stamp===generation), override);
-        if (stamp===generation && current.name==="world1") temporal(this,stamp);
+        if (stamp===generation) {
+          ensureTmModernMounted(this);
+          if (current.name==="world1") temporal(this,stamp);
+        }
         return result;
       }
     });

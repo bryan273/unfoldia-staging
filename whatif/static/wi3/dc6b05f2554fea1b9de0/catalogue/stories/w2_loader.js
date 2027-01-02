@@ -45,6 +45,23 @@ const TRUSTED_W2_CDN_ORIGINS = new Set(["https://assets.unfoldialab.com"]);
 const STAGING_ALL_SESSION_KEY = "wi3_staging_show_all";
 const PENDING_ASSET_STATUSES = new Set(["pending", "planned", "missing", "todo", "failed", "queued"]);
 
+// Runtime non-destructive V3 localization pilot registry (avoids mutating w2_index.json / meta.json on disk).
+export const V3_PILOT_STORY_LANGS = Object.freeze({
+  w2_s05: Object.freeze(["vi", "id", "en", "zh"]),
+  w2_s06: Object.freeze(["vi", "id"]),
+});
+
+function mergeV3PilotLangs(storyId, existing) {
+  const base = Array.isArray(existing) && existing.length ? existing : ["vi"];
+  const pilot = V3_PILOT_STORY_LANGS[storyId];
+  if (!pilot) return base;
+  const merged = [...base];
+  for (const l of pilot) {
+    if (!merged.includes(l)) merged.push(l);
+  }
+  return merged;
+}
+
 export function isStagingComicFiltered() {
   if (typeof window === "undefined" || !window.location) return false;
   const searchParams = new URLSearchParams(window.location.search || "");
@@ -436,6 +453,7 @@ function normalizeCastCapitalization(text, castList) {
 function sanitizeW2MetaInPlace(meta) {
   if (!meta || meta._sanitizedW2Meta) return meta;
   meta._sanitizedW2Meta = true;
+  meta.supportedLangs = mergeV3PilotLangs(meta.storyId, meta.supportedLangs);
 
   // 0. Replace leaked literal MC tokens and apply non-destructive VI hygiene cleaner
   if (meta.title && typeof meta.title.vi === "string") {
@@ -698,6 +716,7 @@ export async function loadW2Index() {
     indexPromise = Promise.all([fetchJson("w2_index.json"), ensureEditorialModules()])
       .then(([data]) => {
         for (const item of data?.stories || []) {
+          item.supportedLangs = mergeV3PilotLangs(item.storyId, item.supportedLangs);
           for (const field of ["premise", "logline", "synopsis", "summary"]) {
             if (typeof item[field] === "string") {
               item[field] = cleanW2ViFn(replaceW2McToken(item[field], false), { storyId: item.storyId });

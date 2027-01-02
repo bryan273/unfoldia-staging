@@ -1,0 +1,5267 @@
+{
+ "id": "ldr_move",
+ "cat": "love",
+ "order": 9,
+ "category": "Tình yêu & Mối quan hệ",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": true,
+ "title": "Bỏ thành phố đang sống để theo người yêu hay giữ lấy sự nghiệp?",
+ "question": "Bỏ thành phố đang sống để theo người yêu hay giữ lấy sự nghiệp?",
+ "blurb": "Hai năm yêu xa đang bào mòn cả hai bạn. Bạn sẽ nghỉ việc để chuyển đi ngay, lập giao ước dọn về chung trong 12 tháng, hay ở lại trung tâm sự nghiệp để thử độ bền của mối quan hệ?",
+ "anim": [
+  "terminal",
+  {
+   "time": "dusk",
+   "obj": "boarding_pass"
+  }
+ ],
+ "queries": [
+  "异地恋 为了对方辞职去陌生城市 后悔 真实"
+ ],
+ "indicators": [
+  {
+   "id": "career_momentum",
+   "icon": "trending",
+   "start": 50,
+   "label": "Đà phát triển sự nghiệp",
+   "hint": "Mức độ thành phố hiện tại đang tiếp sức cho bước tiến nghề nghiệp của bạn."
+  },
+  {
+   "id": "emotional_drain",
+   "icon": "heart",
+   "start": 50,
+   "label": "Độ hao mòn cảm xúc",
+   "hint": "Khoảng cách địa lý đang rút cạn năng lượng chung của hai bạn đến mức nào."
+  },
+  {
+   "id": "relocation_readiness",
+   "icon": "door",
+   "start": 50,
+   "label": "Độ sẵn sàng chuyển chỗ",
+   "hint": "Mức độ chuẩn bị của bạn để dựng lại cuộc sống ở một thành phố mới."
+  },
+  {
+   "id": "mutual_trust",
+   "icon": "users",
+   "start": 50,
+   "label": "Niềm tin hai chiều",
+   "hint": "Mức độ tin tưởng rằng người kia sẽ giữ đúng lời hứa."
+  },
+  {
+   "id": "financial_buffer",
+   "icon": "wallet",
+   "start": 50,
+   "label": "Quỹ dự phòng tài chính",
+   "hint": "Khoản tiết kiệm và độ linh hoạt thu nhập giúp bạn gánh được chi phí chuyển thành phố."
+  }
+ ],
+ "profile": [
+  {
+   "id": "career_stage",
+   "label": "Bạn đang đứng ở chặng nào trong sự nghiệp?",
+   "type": "select",
+   "why": "Vị trí hiện tại quyết định cái giá phải trả nếu bạn chuyển đi ngay lúc này.",
+   "options": [
+    [
+     "early",
+     "Mới vào nghề, còn linh hoạt và dễ xoay hướng"
+    ],
+    [
+     "mid",
+     "Cấp trung, đang có đà tiến và mạng lưới tại chỗ"
+    ],
+    [
+     "senior",
+     "Cấp cao, gắn chặt với quan hệ địa phương và vai trò chuyên sâu"
+    ]
+   ]
+  },
+  {
+   "id": "partner_stance",
+   "label": "Người ấy nghĩ thế nào về chuyện chuyển thành phố?",
+   "type": "select",
+   "why": "Việc họ có sẵn sàng dịch chuyển hay không làm thay đổi toàn bộ bài toán.",
+   "options": [
+    [
+     "open",
+     "Sẵn sàng chuyển đi, dù bên nào sang bên nào"
+    ],
+    [
+     "fixed",
+     "Đã cắm rễ tại thành phố của họ, không thể rời đi"
+    ],
+    [
+     "undecided",
+     "Chưa dứt khoát và thường né tránh nói thẳng"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Nghỉ việc và chuyển đi ngay",
+   "summary": "Bạn nộp đơn nghỉ việc để chuyển sang thành phố của người ấy trong vài tuần, đặt cược vào tình cảm trên công việc hiện tại.",
+   "prologue": "Bạn nộp đơn xin nghỉ vào chiều thứ Sáu. Sang tháng sau, bạn đã ngồi bóc thùng đồ trong một căn hộ nhỏ hơn, giữa thành phố chẳng quen ai ngoài người ấy. Cảm giác nhẹ nhõm khi hết xa cách là thật, nhưng nỗi hoảng thầm lặng nhìn trang lịch trống cũng thật không kém.",
+   "best": [
+    "Chấm dứt ngay áp lực xa cách hằng ngày",
+    "Buộc cả hai bước vào đời sống chung thực tế mỗi ngày"
+   ],
+   "costs": [
+    "Đánh mất đà thăng tiến và mạng lưới quan hệ tại chỗ",
+    "Mất đi lưới an toàn về thu nhập và vị thế sẵn có"
+   ],
+   "assumptions": [
+    "Người ấy sẵn sàng chia sẻ gánh nặng cảm xúc lẫn tài chính",
+    "Kỹ năng của bạn đủ sức bắt nhịp nhanh với thị trường mới"
+   ],
+   "zone": "airport_gate",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "suitcase",
+   "start_event": "a1",
+   "anim": [
+    "terminal",
+    {
+     "time": "dawn",
+     "obj": "boarding_pass"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Giao ước chuyển thành phố 12 tháng",
+   "summary": "Cả hai ký một kế hoạch bằng văn bản: trong vòng một năm, một người sẽ chuyển sang, kèm cột mốc thời gian, mục tiêu tiết kiệm và lịch tìm việc.",
+   "prologue": "Hai người ngồi tại bàn quán cà phê với hai cuốn sổ tay và một văn bản chung. Các bạn chốt ngày hẹn, ngân sách và ai sẽ rải hồ sơ ở đâu. Kế hoạch có phần thực dụng hơn một cú nhảy cảm tính, nhưng chắc chắn hơn hẳn lời hứa suông. Mỗi tháng hai người cùng rà soát lại các cột mốc.",
+   "best": [
+    "Tạo hạn chót rõ ràng và trách nhiệm song phương",
+    "Cho bạn thời gian chuẩn bị tài chính và công việc trước khi rời đi"
+   ],
+   "costs": [
+    "Đòi hỏi kỷ luật bền bỉ và những buổi trao đổi thẳng thắn",
+    "Trì hoãn cảm giác an tâm và dễ sinh lửng lơ nếu trễ mốc"
+   ],
+   "assumptions": [
+    "Cả hai đều tôn trọng các cam kết đã ghi ra",
+    "Thị trường tuyển dụng thuận lợi trong khung một năm"
+   ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "start_event": "b1",
+   "anim": [
+    "viaduct",
+    {
+     "time": "day",
+     "obj": "dual_clock"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "Ở lại và thử thách tình cảm",
+   "summary": "Bạn giữ nguyên thành phố sự nghiệp lẫn công việc hiện tại, và hai người cùng xem tình cảm có trụ vững mà không cần ai bỏ phố hay không.",
+   "prologue": "Bạn nói thẳng rằng mình chưa chuyển đi lúc này. Cuộc nói chuyện diễn ra bình tĩnh nhưng nặng trĩu. Bạn giữ lại nếp sống, cơ hội thăng tiến và bạn bè. Khoảng cách vẫn còn đó, kéo theo câu hỏi liệu tình yêu có trụ nổi khi không chung một địa chỉ.",
+   "best": [
+    "Bảo vệ trọn vẹn đường sự nghiệp và nền tảng tài chính",
+    "Kiểm chứng độ bền tình cảm khi chưa ai phải hy sinh trước"
+   ],
+   "costs": [
+    "Sự bào mòn cảm xúc vì xa nhau tiếp tục kéo dài",
+    "Người ấy có thể hiểu lựa chọn của bạn là thiếu cam kết"
+   ],
+   "assumptions": [
+    "Mối quan hệ chịu được khoảng thời gian chờ chưa có ngày chốt",
+    "Cả hai giữ được sự thẳng thắn về nhu cầu thật của mình"
+   ],
+   "zone": "night_apartment",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "start_event": "c1",
+   "anim": [
+    "harbor",
+    {
+     "time": "overcast",
+     "obj": "split_heart_glass"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Tháng 1",
+   "title": "Thùng đồ cuối cùng",
+   "narrative": "Căn hộ ngoài đời nhỏ hơn trong ảnh. Người ấy rạng rỡ nụ cười, đúng lúc điện thoại bạn rung tin nhắn từ một nhà tuyển dụng cũ hỏi vì sao lại nghỉ. Bạn xếp chồng những thùng bìa rỗng cạnh cửa, phân vân mình đang dựng mái ấm hay chỉ tạm đáp xuống một bến đỗ.",
+   "prompt": "Bạn hòa nhập vào thành phố mới như thế nào?",
+   "scene": {
+    "caption": "Những chồng thùng carton trong phòng khách thiếu sáng, ánh đèn phố hắt qua khung cửa sổ chưa kịp treo rèm."
+   },
+   "zone": "night_apartment",
+   "action": "wait_luggage",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
+   "why": {
+    "text": "Bạn đánh đổi trung tâm sự nghiệp để lấy khởi đầu mới, nhưng sự tĩnh lặng của chiếc lịch trống vang lớn hơn bạn tưởng.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Cùng nhau dọn đồ, biến chỗ này thành nhà chung",
+     "tradeoff": "Bạn ưu tiên xây không gian sống chung, chấp nhận lùi việc tìm việc lại một tuần.",
+     "deltas": {
+      "mutual_trust": 8,
+      "emotional_drain": -5,
+      "relocation_readiness": 6
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Hơi ấm giữa bộn bề",
+       "text": "Hai người bật cười giữa đống dây nối rối mù và ngồi bệt xuống sàn ăn đồ gọi về. Trong khoảnh khắc ấy, thành phố bớt xa lạ hẳn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 10,
+        "emotional_drain": -8,
+        "relocation_readiness": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Khoảng cách lặng thầm",
+       "text": "Họ lướt điện thoại trong khi bạn lụi hụi gấp ga giường một mình. Sự im lặng kéo dài khiến bạn tự hỏi mình chuyển đến vì một người thật hay chỉ vì một hình dung.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -5,
+        "emotional_drain": 10,
+        "relocation_readiness": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Mở laptop chỉnh sửa CV ngay tại bàn bếp",
+     "tradeoff": "Bạn đặt đà nghề nghiệp lên trước, nhưng người ấy cảm thấy bị gạt sang bên.",
+     "deltas": {
+      "career_momentum": 10,
+      "mutual_trust": -6,
+      "emotional_drain": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Một tín hiệu mở đường",
+       "text": "Bạn gửi năm bộ hồ sơ và nhận được một cuộc hẹn gọi lại. Người ấy gật đầu mừng, nhưng nụ cười không chạm tới ánh mắt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 12,
+        "mutual_trust": -4,
+        "emotional_drain": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Bức tường lạnh lẽo",
+       "text": "Họ lặng lẽ rút về phòng ngủ. Tiếng tivi vọng qua vách tường làm bạn chợt nhận ra hai người đã bắt đầu sống hai thế giới riêng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 5,
+        "mutual_trust": -10,
+        "emotional_drain": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đi dạo một mình cho khuây khỏa đầu óc",
+     "tradeoff": "Bạn lấy lại sự tỉnh táo, nhưng người ấy thấy bị bỏ rơi ngay trong ngày đầu.",
+     "deltas": {
+      "emotional_drain": -8,
+      "mutual_trust": -4,
+      "relocation_readiness": 4
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tâm trí sáng tỏ",
+       "text": "Đường chân trời xa xa giúp bạn bình tâm. Bạn quay về rủ họ cùng đi dạo quanh khu phố mới, và nét mặt họ dịu hẳn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_drain": -10,
+        "mutual_trust": 3,
+        "relocation_readiness": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relocation_readiness": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Con phố vắng lặng",
+       "text": "Bạn đi bộ một mình suốt một tiếng. Lúc quay về, họ đã ngủ thiếp. Căn hộ lạnh hơn cả gió ngoài đường.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 5,
+        "mutual_trust": -8,
+        "relocation_readiness": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Tháng 4",
+   "title": "Cà phê và sự nhượng bộ",
+   "narrative": "Bạn đã tìm được quán quen và nếp sinh hoạt mới. Người ấy nhắc tới chuyện lập ngân sách chung, và bạn chợt nhận ra mình vẫn né tránh nhìn thẳng vào các con số. Ly espresso nguội dần trước bảng tính trên màn hình.",
+   "prompt": "Bạn xử lý cuộc trò chuyện về tiền bạc này ra sao?",
+   "scene": {
+    "caption": "Quán cà phê góc phố với hai chiếc cốc khác kiểu, laptop mở sẵn bảng chi tiêu."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Hai người đã cùng tạo được nhịp sống, nhưng bài toán tiền bạc là ranh giới tiếp theo không thể né mãi.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ngồi xuống rà từng con số cùng nhau",
+     "tradeoff": "Bạn xây dựng sự minh bạch, dù phải trải qua một giờ đồng hồ khá gượng gạo.",
+     "deltas": {
+      "financial_buffer": 8,
+      "mutual_trust": 6,
+      "emotional_drain": 5
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Một kế hoạch chung",
+       "text": "Hai người thống nhất mức tiết kiệm và cách chia hóa đơn. Cảm giác hơi hồi hộp nhưng rõ ràng là cùng đứng chung một thuyền.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_buffer": 10,
+        "mutual_trust": 8,
+        "emotional_drain": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_buffer": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Khoảng lặng căng thẳng",
+       "text": "Cả hai lệch pha về thứ tự ưu tiên chi tiêu. Tiếng ồn quán cà phê nhòa đi khi mỗi người chìm vào phép tính riêng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_buffer": 5,
+        "mutual_trust": -5,
+        "emotional_drain": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tạm hoãn chuyện ngân sách lại đã",
+     "tradeoff": "Bạn giữ không khí êm ấm lúc này, nhưng nỗi lo tài chính vẫn treo lơ lửng.",
+     "deltas": {
+      "emotional_drain": -5,
+      "financial_buffer": -8,
+      "mutual_trust": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Buổi chiều nhẹ nhõm",
+       "text": "Hai người chuyển sang bàn chuyện đi chơi cuối tuần. Không khí dịu lại, nhưng một gợn lo vẫn nằm yên trong ngực.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_drain": -8,
+        "financial_buffer": -5,
+        "mutual_trust": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Câu hỏi bị bỏ ngỏ",
+       "text": "Họ tỏ ra nhẹ nhõm nhưng giữ khoảng cách. Cả hai đều biết chuyện này chỉ bị đẩy lùi chứ chưa hề giải quyết.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 5,
+        "financial_buffer": -10,
+        "mutual_trust": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_buffer": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Xin vài ngày suy nghĩ thêm",
+     "tradeoff": "Bạn có thêm khoảng thở, nhưng họ thấy mình bị đẩy ra ngoài.",
+     "deltas": {
+      "emotional_drain": -3,
+      "mutual_trust": -5,
+      "financial_buffer": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Khoảng dừng cần thiết",
+       "text": "Họ gật đầu dù quai hàm hơi siết lại. Mấy ngày sau bạn tự lập lại tài chính cá nhân và quay về với một phương án rõ ràng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_drain": -5,
+        "mutual_trust": -3,
+        "financial_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_drain": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Thu mình lại",
+       "text": "Họ hiểu khoảng lặng của bạn là sự do dự. Những ngày sau trôi qua trong câu trả lời nhát gừng và ánh nhìn né tránh.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 8,
+        "mutual_trust": -10,
+        "financial_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Tháng 4",
+   "title": "Căn hộ giá lạnh",
+   "narrative": "Chuyện tìm việc chững lại, còn sự kiên nhẫn của người ấy bắt đầu cạn. Bạn vô tình nghe họ nói điện thoại với bạn thân: 'Mình chỉ không ngờ mọi chuyện lại mệt đến thế.' Câu nói rơi xuống như một cái tát.",
+   "prompt": "Bạn đối mặt với sự rạn nứt đang lớn dần như thế nào?",
+   "scene": {
+    "caption": "Hành lang tối đèn, cánh cửa khép hờ và giọng nói thì thầm qua điện thoại."
+   },
+   "zone": "night_apartment",
+   "action": "wait_luggage",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
+   "why": {
+    "text": "Cuộc chuyển chỗ đã kéo căng cả tình cảm lẫn sự nghiệp, và đây là lúc đối diện hệ quả.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nói thẳng về cuộc điện thoại vừa nghe",
+     "tradeoff": "Bạn mở toang vấn đề cho rõ, chấp nhận nguy cơ bùng nổ tranh cãi.",
+     "deltas": {
+      "mutual_trust": 5,
+      "emotional_drain": 10,
+      "career_momentum": -3
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "a3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cuộc đối thoại trần trụi",
+       "text": "Cả hai nói hết những điều giấu kín lâu nay. Không dễ nghe, nhưng cuối buổi hai người hiểu nhau hơn một chút.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 10,
+        "emotional_drain": 5,
+        "career_momentum": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Vết xước sâu thêm",
+       "text": "Tranh cãi xoáy sâu. Họ trách bạn hối hận vì đã chuyển đi, và bạn không chối được. Đêm đó hai người ngủ hai phòng riêng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -10,
+        "emotional_drain": 12,
+        "career_momentum": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chúi đầu vào laptop gửi tiếp hồ sơ",
+     "tradeoff": "Bạn dồn sức cho công việc nhưng tình cảm càng lạnh thêm.",
+     "deltas": {
+      "career_momentum": 8,
+      "mutual_trust": -8,
+      "emotional_drain": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_split",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Một cú bứt phá",
+       "text": "Bạn nhận lịch phỏng vấn với một startup triển vọng. Công việc giúp bạn có mục tiêu, nhưng sự im lặng của người ấy nặng như chì.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 12,
+        "mutual_trust": -5,
+        "emotional_drain": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Khoảng cách sai hướng",
+       "text": "Bạn ngồi rải hồ sơ suốt đêm còn họ đi ngủ một mình. Bạn chợt hiểu mình đang dùng công việc làm chỗ trốn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 5,
+        "mutual_trust": -12,
+        "emotional_drain": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Xin lỗi và đề nghị làm lại từ đầu",
+     "tradeoff": "Bạn chủ động hàn gắn, dù không chắc còn kịp hay không.",
+     "deltas": {
+      "mutual_trust": 8,
+      "emotional_drain": -5,
+      "relocation_readiness": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Một khởi đầu mới",
+       "text": "Họ dịu lòng và đồng ý cùng cố gắng. Hai người lên lịch đi chơi cuối tuần để nối lại nhịp cảm xúc.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 10,
+        "emotional_drain": -8,
+        "relocation_readiness": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relocation_readiness": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Quá ít và quá muộn",
+       "text": "Họ nghe hết nhưng không nhìn thẳng vào mắt bạn. Lời xin lỗi rơi giữa khoảng không không lời đáp.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -5,
+        "emotional_drain": 5,
+        "relocation_readiness": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Tháng 8",
+   "title": "Thư mời nhận việc",
+   "narrative": "Một thư mời nhận việc gửi tới hộp thư của bạn, nhưng là từ công ty ở thành phố cũ. Người ấy đọc qua vai bạn rồi hỏi khẽ: 'Vậy chuyện này có nghĩa là gì với hai đứa mình?' Câu hỏi treo nặng trên mọi thứ bạn đã dựng xây và đánh đổi.",
+   "prompt": "Bạn xử lý thư mời này ra sao?",
+   "scene": {
+    "caption": "Bàn bếp với màn hình laptop sáng đèn, hai ly cà phê đặt cạnh tờ thư mời đã in ra."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Bạn đã nỗ lực rất nhiều để đứng dậy, nhưng cơ hội này thử thách xem bạn có thật sự gắn bó với cuộc sống mới hay không.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Từ chối thư mời và giữ trọn cam kết ở lại",
+     "tradeoff": "Bạn chọn giữ tình cảm, chấp nhận đà sự nghiệp bị chững lại.",
+     "deltas": {
+      "mutual_trust": 12,
+      "career_momentum": -10,
+      "emotional_drain": -5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Lời hứa được củng cố",
+       "text": "Bạn nói rõ mình sẽ ở lại. Họ thở hắt ra, đôi vai buông lỏng hẳn. Khoảnh khắc ấy giống như một bước ngoặt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 12,
+        "career_momentum": -8,
+        "emotional_drain": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Mầm nghi ngờ còn sót",
+       "text": "Họ cảm ơn bạn, nhưng sau đó bạn bắt gặp họ lặng lẽ nhìn lại tờ thư mời. Bạn tự hỏi họ có tin sự hy sinh này sẽ bền lâu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": 5,
+        "career_momentum": -12,
+        "emotional_drain": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thử đàm phán làm việc từ xa",
+     "tradeoff": "Bạn muốn giữ cả đôi đường, dù đó là canh bạc nhiều rủi ro.",
+     "deltas": {
+      "career_momentum": 8,
+      "mutual_trust": 5,
+      "financial_buffer": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Thỏa hiệp khả thi",
+       "text": "Công ty đồng ý cho thử làm từ xa một giai đoạn. Người ấy ánh lên hy vọng, dù cả hai biết đây mới chỉ là phép thử.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "mutual_trust": 8,
+        "financial_buffer": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thư mời bị thu hồi",
+       "text": "Họ giữ nguyên yêu cầu có mặt tại chỗ. Bạn quay về tay trắng dưới ánh nhìn vừa thương vừa ái ngại của người ấy.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -5,
+        "mutual_trust": -5,
+        "financial_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Cân nhắc nhận việc và chấp nhận xa nhau lại",
+     "tradeoff": "Bạn ưu tiên sự nghiệp, đối mặt nguy cơ tình cảm không chịu nổi lần chia xa nữa.",
+     "deltas": {
+      "career_momentum": 12,
+      "mutual_trust": -12,
+      "emotional_drain": 10
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Sự thấu hiểu nghẹn ngào",
+       "text": "Họ bảo ủng hộ quyết định của bạn, nhưng khóe mắt đỏ hoe. Bạn bước lên máy bay với lòng trĩu nặng, chẳng biết ngày quay lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 12,
+        "mutual_trust": -12,
+        "emotional_drain": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Đứt gánh",
+       "text": "Họ bảo bạn không cần quay về nữa. Câu nói ấy cắt sâu hơn mọi chuỗi ngày im lặng lúc yêu xa.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 10,
+        "mutual_trust": -12,
+        "emotional_drain": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 35
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Tháng 12",
+   "title": "Nhìn lại một năm",
+   "narrative": "Mười hai tháng trôi qua, bạn ngồi ngoài ban công với hai tách trà nóng. Thành phố bên dưới vẫn ầm ừ vô tư. Bạn đã dựng nên một cuộc sống mới, nhưng liệu đó có phải điều bạn thật sự muốn? Người ấy khẽ nắm lấy tay bạn, và câu trả lời nằm ngay trong cử chỉ ấy.",
+   "prompt": "Bạn chọn điều gì cho chặng đường tiếp theo?",
+   "scene": {
+    "caption": "Ban công lúc chạng vạng, đèn thành phố lác đác bật sáng, hai chiếc ghế kê sát bên nhau."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Bạn đã đi qua chuyển nhà, cãi vã và hoài nghi. Giờ là lúc viết tiếp chương mới.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Gắn bó trọn vẹn với thành phố này và con người này",
+     "tradeoff": "Bạn chọn tình yêu và sự ổn định, chấp nhận tham vọng nghề nghiệp đi chậm lại.",
+     "deltas": {
+      "mutual_trust": 12,
+      "emotional_drain": -10,
+      "career_momentum": -5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Chân trời chung",
+       "text": "Bạn quyết định ở lại lâu dài. Thành phố xa lạ dần hóa thành nhà, và tình cảm sâu đậm hơn bạn từng nghĩ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 12,
+        "emotional_drain": -12,
+        "career_momentum": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 65
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nỗi bâng khuâng lặng lẽ",
+       "text": "Bạn cam kết ở lại, nhưng một góc lòng vẫn ngoái nhìn sự nghiệp cũ. Bàn tay đang nắm vừa ấm áp vừa nặng trĩu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": 10,
+        "emotional_drain": -5,
+        "career_momentum": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Rủ nhau bắt đầu một hành trình mới ở nơi khác",
+     "tradeoff": "Bạn tìm kiếm bước tiến mới, đòi hỏi cả hai thêm một lần dám đặt niềm tin.",
+     "deltas": {
+      "relocation_readiness": 10,
+      "mutual_trust": 8,
+      "financial_buffer": -5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Chương mới mở ra",
+       "text": "Họ gật đầu với ý tưởng chọn thành phố mới và kế hoạch mới. Tương lai mờ mịt bỗng bớt đáng sợ khi có nhau.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relocation_readiness": 12,
+        "mutual_trust": 10,
+        "financial_buffer": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relocation_readiness": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Họ chần chừ",
+       "text": "Họ chưa sẵn sàng chuyển chỗ thêm lần nữa. Câu chuyện khựng lại, khiến bạn tự hỏi mình có đang chạy trốn điều gì.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relocation_readiness": 5,
+        "mutual_trust": 2,
+        "financial_buffer": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Chọn chia tay để mỗi người đi con đường riêng",
+     "tradeoff": "Bạn giành lại sự tự do cho bản thân nhưng đánh mất mối quan hệ.",
+     "deltas": {
+      "career_momentum": 10,
+      "mutual_trust": -12,
+      "emotional_drain": 12
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "night",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Lời tạm biệt đau lòng",
+       "text": "Hai người ôm nhau lần cuối. Quyết định đúng lý trí, nhưng vẫn làm vỡ một mảnh trong lòng cả hai.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 12,
+        "mutual_trust": -12,
+        "emotional_drain": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Chia tay dứt khoát",
+       "text": "Không còn giọt nước mắt nào nữa. Bạn đóng vali, đặt chìa khóa lên bàn và rời đi, vừa nhẹ nhõm vừa trống trải.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 8,
+        "mutual_trust": -12,
+        "emotional_drain": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Tháng 1",
+   "title": "Khi nét mực vừa khô",
+   "narrative": "Hai người ký bản giao ước ngay tại bàn cà phê, hai cây bút đặt cạnh một tờ giấy. Người ấy mỉm cười rạng rỡ nhưng đầu ngón tay hơi run. Cả hai hẹn gặp rà soát mỗi tháng, bắt đầu bằng việc chỉnh CV và mở tài khoản tiết kiệm chung.",
+   "prompt": "Bạn khởi động tháng đầu tiên như thế nào?",
+   "scene": {
+    "caption": "Hai cuốn sổ tay và bản giao ước chung trên mặt bàn cà phê, nắp bút vừa mở."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "why": {
+    "text": "Một giao ước rõ ràng trên giấy biến hy vọng mơ hồ thành trách nhiệm song phương.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Cùng nhau dốc sức tìm việc ngay",
+     "tradeoff": "Bạn hy sinh buổi tối để trau chuốt hồ sơ và săn tin tuyển dụng, tạo đà tiến song hành cùng nhau.",
+     "deltas": {
+      "career_momentum": 8,
+      "relocation_readiness": 6,
+      "mutual_trust": 5,
+      "emotional_drain": 3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đà tiến chung",
+       "text": "Bạn tìm ra ba vị trí tiềm năng và người ấy hết lời khen sự chủ động của bạn. Giao ước bỗng có sức sống thật sự.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "mutual_trust": 6,
+        "relocation_readiness": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Hơi lệch nhịp nhẹ",
+       "text": "Người ấy thấy bạn chạy hơi gấp và muốn giảm tốc. Hai bạn đổi sang cập nhật tiến độ mỗi tuần.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 4,
+        "mutual_trust": 2,
+        "relocation_readiness": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_drain": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ưu tiên tích lũy tiền dự phòng trước",
+     "tradeoff": "Bạn dồn sức dựng đệm tài chính và lùi bước tìm việc lại. Thấy an toàn hơn nhưng đồng hồ vẫn chạy.",
+     "deltas": {
+      "financial_buffer": 10,
+      "relocation_readiness": 4,
+      "career_momentum": -3,
+      "mutual_trust": 3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Khoản tích lũy dày lên",
+       "text": "Bạn chạm mốc tiết kiệm đầu tiên sớm hơn hẹn. Người ấy yên tâm phần nào nhưng vẫn sốt ruột hỏi chuyện nộp đơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_buffer": 12,
+        "relocation_readiness": 5,
+        "career_momentum": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_buffer": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Căng thẳng về mốc thời gian",
+       "text": "Người ấy lo bạn đang né tránh cú chuyển việc. Hai người tranh luận gay gắt về thứ tự ưu tiên.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -5,
+        "emotional_drain": 6,
+        "career_momentum": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ăn mừng cột mốc vừa ký",
+     "tradeoff": "Bạn đánh dấu lời hứa bằng một bữa tối ấm cúng, gắn kết tình cảm dù trễ nhịp khởi động một chút.",
+     "deltas": {
+      "mutual_trust": 8,
+      "emotional_drain": -3,
+      "relocation_readiness": -2
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Quyết tâm ấm áp",
+       "text": "Bữa tối khép lại trong tiếng cười và lời hứa chắc nịch. Cả hai thấy gắn bó hơn hẳn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 10,
+        "emotional_drain": -5,
+        "relocation_readiness": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Áy náy len vào",
+       "text": "Tỉnh dậy thấy mất đứt một tuần chưa làm gì. Người ấy bảo không sao nhưng giọng thoáng chút nghi ngại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 4,
+        "mutual_trust": 2,
+        "relocation_readiness": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_drain": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Tháng 4",
+   "title": "Đà tiến hình thành",
+   "narrative": "Bạn đã chạm mốc tiết kiệm và gửi đi năm bộ hồ sơ. Người ấy ghé thăm cuối tuần và hai bạn cùng đi dạo xem một khu dân cư. Kế hoạch đã thành hình, nhưng thị trường tuyển dụng đang thắt chặt.",
+   "prompt": "Người ấy hỏi khẽ: 'Nếu quá một năm vẫn chưa có thư mời nhận việc thì sao?'",
+   "scene": {
+    "caption": "Bạn và người ấy nắm tay nhau đi bộ qua con phố dự định sẽ dọn về ở."
+   },
+   "zone": "campus_quad",
+   "action": "look_horizon",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "suitcase",
+   "why": {
+    "text": "Tiến triển khiến giao ước trở nên hữu hình, nhưng bất định vẫn rình rập phía trước.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Trấn an họ và nới nhẹ khung thời gian",
+     "tradeoff": "Bạn hứa giữ độ linh hoạt để xoa dịu nỗi lo cho họ, dù dễ làm chùng kỷ luật.",
+     "deltas": {
+      "mutual_trust": 6,
+      "relocation_readiness": -3,
+      "emotional_drain": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Sự an tâm dịu nhẹ",
+       "text": "Người ấy thả lỏng hẳn, hai bạn hẹn ba tháng nữa cùng rà lại. Niềm tin thêm phần bền chặt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 8,
+        "emotional_drain": -3,
+        "relocation_readiness": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nghi ngại giấu kín",
+       "text": "Họ gật đầu, nhưng lát sau bạn bắt gặp họ lặng lẽ xem tin tuyển dụng một mình. Khoảng lặng trở nên nặng nề.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -2,
+        "emotional_drain": 5,
+        "relocation_readiness": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tăng tốc rải thêm hồ sơ",
+     "tradeoff": "Bạn dành trọn cuối tuần sửa thư ứng tuyển, đánh đổi thời gian bên nhau lấy cơ hội nghề nghiệp.",
+     "deltas": {
+      "career_momentum": 8,
+      "emotional_drain": 5,
+      "mutual_trust": -2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bước ngoặt",
+       "text": "Một nhà tuyển dụng gọi hẹn phỏng vấn. Người ấy mừng cho bạn nhưng vẫn tiếc cuối tuần trôi qua vội.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 12,
+        "relocation_readiness": 5,
+        "mutual_trust": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kiệt sức",
+       "text": "Bạn mệt lả và lỡ gắt gỏng trong bữa tối. Cuối tuần khép lại trong im lặng nặng nề.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 10,
+        "mutual_trust": -6,
+        "career_momentum": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_drain": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Hỏi xem họ có thể cân nhắc chuyển sang chỗ bạn không",
+     "tradeoff": "Bạn đề xuất đảo chiều kế hoạch để thử thiện chí của họ, chấp nhận rủi ro chạm tự ái.",
+     "deltas": {
+      "mutual_trust": -5,
+      "relocation_readiness": 3,
+      "emotional_drain": 4
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Đối thoại cởi mở",
+       "text": "Họ thú nhận cũng từng nghĩ tới phương án đó. Cả hai thấy được lắng nghe dù chưa chốt ngay.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 4,
+        "relocation_readiness": 5,
+        "emotional_drain": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Phản ứng phòng vệ",
+       "text": "Họ nghĩ bạn đang tìm cớ rút lui. Cuối tuần khép lại bằng lời chào tạm biệt đầy căng thẳng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -8,
+        "emotional_drain": 8,
+        "relocation_readiness": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Tháng 4",
+   "title": "Va chạm và hoài nghi",
+   "narrative": "Một lá thư từ chối làm bạn chùng xuống, lại thêm khoản chi đột xuất làm hụt tiền tiết kiệm. Người ấy chất vấn tiến độ. Hai người tranh cãi chuyện tiền nong và ưu tiên, khiến bản giao ước trở nên mong manh.",
+   "prompt": "Người ấy buông câu: 'Hay mình tạm dừng kế hoạch này lại một thời gian.'",
+   "scene": {
+    "caption": "Hai người ngồi hai đầu ghế sofa, bản giao ước nằm trơ trọi ở khoảng giữa."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Biến cố thử xem giao ước đủ dẻo để uốn theo thực tế hay sẽ gãy đôi.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Thừa nhận nỗi lo của họ và siết lại cam kết",
+     "tradeoff": "Bạn lắng nghe nỗi sợ của họ rồi đặt một mốc nhỏ hơn, vá lại niềm tin dù tiến độ chậm đi.",
+     "deltas": {
+      "mutual_trust": 7,
+      "emotional_drain": -4,
+      "relocation_readiness": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cam kết được làm mới",
+       "text": "Mắt họ rưng rưng rồi gật đầu thử tiếp. Cả hai nhẹ lòng hơn dù biết chặng đường dài thêm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 10,
+        "emotional_drain": -6,
+        "relocation_readiness": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Giải pháp chắp vá",
+       "text": "Họ gật đầu cho qua, nhưng bạn cảm nhận rõ sự ngập ngừng. Giao ước còn đó mà lòng vẫn gợn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": 3,
+        "emotional_drain": 2,
+        "relocation_readiness": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_drain": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Cắn răng bám sát kế hoạch ban đầu",
+     "tradeoff": "Bạn giữ nguyên kỷ luật cũ, cho thấy quyết tâm cao nhưng dễ đẩy mình tới kiệt sức.",
+     "deltas": {
+      "career_momentum": 6,
+      "emotional_drain": 8,
+      "mutual_trust": -4
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Nể trọng pha chút tủi thân",
+       "text": "Người ấy nể ý chí của bạn nhưng thấy bị gạt ra bên lề. Bù lại bạn giành được một vòng phỏng vấn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "mutual_trust": -2,
+        "emotional_drain": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Oán trách dâng lên",
+       "text": "Họ trách bạn chỉ yêu bản kế hoạch hơn yêu họ. Cuộc cãi vã bùng lên dữ dội.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -8,
+        "emotional_drain": 10,
+        "career_momentum": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề nghị tạm giãn ra một tháng để suy nghĩ",
+     "tradeoff": "Bạn xin một tháng xa nhau để nhìn lại, tạo khoảng thở nhưng dễ thành vết nứt vĩnh viễn.",
+     "deltas": {
+      "mutual_trust": -6,
+      "emotional_drain": 5,
+      "relocation_readiness": -3
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "night",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tâm trí sáng tỏ",
+       "text": "Thời gian giãn ra giúp hai người tỉnh táo. Cả hai đều muốn thử lại, nhưng niềm tin vẫn còn rất mỏng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 2,
+        "emotional_drain": 3,
+        "relocation_readiness": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Lặng lẽ xa dần",
+       "text": "Sự im lặng ngày một dài. Cả hai tự hỏi liệu bản giao ước ngay từ đầu có phải sai lầm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -10,
+        "emotional_drain": 8,
+        "relocation_readiness": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 35
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Tháng 8",
+   "title": "Ngã ba đường",
+   "narrative": "Bạn nhận được thư mời làm việc ở thành phố của họ, nhưng lương thấp hơn chỗ hiện tại. Người ấy mừng rỡ, còn bạn chần chừ. Giao ước giục bạn đi, nhưng tham vọng nghề nghiệp lại kéo bạn đứng lại.",
+   "prompt": "Bạn nhận lời chuyển đi ngay hay thử đàm phán mức đãi ngộ tốt hơn?",
+   "scene": {
+    "caption": "Bạn nhìn chằm chằm vào thư mời nhận việc, phía sau là ánh mắt đầy kỳ vọng của người ấy."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Thành bại của giao ước giờ thu gọn vào lựa chọn giữa tình yêu và sự nghiệp.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhận lời và chuyển đi",
+     "tradeoff": "Bạn đặt mối quan hệ lên trước, chấp nhận giảm thu nhập để được ở gần nhau.",
+     "deltas": {
+      "relocation_readiness": 10,
+      "mutual_trust": 8,
+      "career_momentum": -5,
+      "financial_buffer": -3
+     },
+     "zone": "airport_gate",
+     "action": "headwind",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cú nhảy trọn niềm vui",
+       "text": "Người ấy đón bạn ngoài sân bay với bó hoa tươi. Chương mới thật sự bắt đầu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 12,
+        "relocation_readiness": 8,
+        "emotional_drain": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nỗi bứt rứt âm ỉ",
+       "text": "Bạn chuyển đến nơi mới nhưng khoản lương bị cắt vẫn làm bạn xót ruột. Người ấy cố dỗ dành mà lòng bạn vẫn nặng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -8,
+        "emotional_drain": 6,
+        "mutual_trust": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đàm phán xin mức lương cao hơn",
+     "tradeoff": "Bạn đòi hỏi xứng đáng với năng lực, chấp nhận rủi ro mất cơ hội.",
+     "deltas": {
+      "career_momentum": 5,
+      "financial_buffer": 6,
+      "mutual_trust": -3,
+      "emotional_drain": 4
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Đàm phán thành công",
+       "text": "Công ty đồng ý nâng mức lương. Người ấy thở phào, dù mấy ngày chờ đợi khiến họ đứng ngồi không yên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_buffer": 10,
+        "career_momentum": 8,
+        "relocation_readiness": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thư mời bị rút lại",
+       "text": "Bên tuyển dụng rút lại đề nghị. Bạn quay về vạch xuất phát trong ánh mắt hụt hẫng của người ấy.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -10,
+        "mutual_trust": -6,
+        "emotional_drain": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Xin thêm thời gian cân nhắc",
+     "tradeoff": "Bạn kéo dài thời gian mong có lựa chọn tốt hơn, làm người ấy càng thêm sốt ruột.",
+     "deltas": {
+      "emotional_drain": 5,
+      "mutual_trust": -4,
+      "relocation_readiness": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Kiên nhẫn có quả ngọt",
+       "text": "Một cơ hội khác tốt hơn tìm tới. Người ấy vui nhưng cũng thấm mệt vì chuỗi ngày thấp thỏm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 6,
+        "relocation_readiness": 4,
+        "mutual_trust": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cơ hội vuột mất",
+       "text": "Thư mời hết hạn. Người ấy bắt đầu nghi ngờ mức độ nghiêm túc của bạn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -8,
+        "mutual_trust": -8,
+        "emotional_drain": 7
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Tháng 12: Cân đo cuối năm",
+   "title": "Hết hạn giao ước",
+   "narrative": "Tròn một năm. Hai người ngồi trên đài ngắm cảnh, bản giao ước nằm giữa cả hai. Cuối cùng bạn có chuyển đi không? Mọi thứ có chạy đúng hẹn? Câu trả lời sẽ định hình tương lai chung.",
+   "prompt": "Lúc này hai người nói gì với nhau?",
+   "scene": {
+    "caption": "Bạn và người ấy ngồi trên băng ghế nhìn xuống thành phố, bản giao ước vẫn cầm trên tay."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "why": {
+    "text": "Giờ tổng kết phơi bày liệu bản giao ước đã kéo hai người lại gần hay chia cắt hai ngả.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ăn mừng vì đã giữ trọn lời hứa",
+     "tradeoff": "Bạn ghi nhận nỗ lực của cả hai và chọn đi tiếp cùng nhau trên nền tin tưởng.",
+     "deltas": {
+      "mutual_trust": 10,
+      "emotional_drain": -5,
+      "relocation_readiness": 5
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Khởi đầu mới",
+       "text": "Hai người vừa cười vừa khóc, sẵn sàng bước vào chặng mới. Một năm thử thách hoàn toàn xứng đáng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 12,
+        "emotional_drain": -8,
+        "relocation_readiness": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nhẹ nhõm lặng lẽ",
+       "text": "Hai người vẫn ở bên nhau, dù một năm qua để lại vài vết sẹo. Cả hai hứa sẽ tiếp tục vun đắp.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": 5,
+        "emotional_drain": 2,
+        "relocation_readiness": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thừa nhận giao ước không thành",
+     "tradeoff": "Bạn thẳng thắn nhìn nhận kế hoạch thất bại và chọn chia tay để giữ sự trung thực.",
+     "deltas": {
+      "mutual_trust": -5,
+      "emotional_drain": 8,
+      "relocation_readiness": -8
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Chia tay êm đẹp",
+       "text": "Hai người ôm nhau chúc bình an. Đau lòng nhưng cả hai đều thấy được giải thoát.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 2,
+        "emotional_drain": 5,
+        "relocation_readiness": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kết thúc cay đắng",
+       "text": "Những lời trách móc tuôn ra không kìm lại được. Hai người chia tay trong giận dữ, tiếc cho cả một năm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -10,
+        "emotional_drain": 12,
+        "relocation_readiness": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 35
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Gia hạn giao ước thêm một kỳ",
+     "tradeoff": "Bạn chọn thử thêm một năm nữa, hy vọng kết quả khá hơn nhưng rủi ro hao mòn thêm.",
+     "deltas": {
+      "mutual_trust": 3,
+      "emotional_drain": 6,
+      "relocation_readiness": -3
+     },
+     "zone": "horizon_overlook",
+     "action": "read_contract",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Hy vọng thận trọng",
+       "text": "Cả hai đồng ý thử lại với những điều khoản mới. Vẫn còn hy vọng nhưng xen lẫn mệt mỏi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 5,
+        "emotional_drain": 3,
+        "relocation_readiness": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kiệt sức hoàn toàn",
+       "text": "Hai người ký gia hạn nhưng chẳng ai còn tin nổi. Sự rã rời hiện rõ trên gương mặt cả hai.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -4,
+        "emotional_drain": 10,
+        "relocation_readiness": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_drain": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Tháng 1",
+   "title": "Địa chỉ không nhúc nhích",
+   "narrative": "Bạn nói rõ mình vẫn ở lại. Họ gật đầu chậm rãi nhưng quai hàm siết chặt. Căn hộ bỗng như hẹp lại. Cả hai hẹn sẽ thử thách tình cảm, dù chẳng ai nói rõ thử bằng cách nào. Tuần đầu tiên, bạn nhắn tin dày đặc chưa từng thấy, như thể số lượng tin nhắn bù đắp được sự vắng mặt.",
+   "prompt": "Bạn khởi đầu phép thử này như thế nào?",
+   "scene": {
+    "caption": "Bàn ăn nhà bạn với hai chiếc cốc và chiếc điện thoại úp sấp ở giữa."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Ở lại cũng là một lựa chọn chủ động, không phải mặc định. Phép thử bắt đầu từ cách bạn giữ nhịp.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Chốt lịch gọi video cố định hằng tuần và dùng chung một lịch hẹn.",
+     "tradeoff": "Kỷ luật tạo ra độ tin cậy, dù đôi lúc có cảm giác hơi máy móc.",
+     "deltas": {
+      "mutual_trust": 6,
+      "emotional_drain": 4,
+      "relocation_readiness": 3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tìm thấy nhịp điệu chung",
+       "text": "Lịch chung lấp đầy những mốc hẹn nhỏ. Họ tự giác tiết kiệm tiền vé máy bay mà không cần nhắc.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 8,
+        "relocation_readiness": 5,
+        "emotional_drain": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Đều đặn nhưng gượng gạo",
+       "text": "Cuộc gọi diễn ra đúng giờ nhưng khô khan như họp giao ban. Họ hỏi liệu tình yêu về lâu dài sẽ biến thành thế này sao.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 7,
+        "mutual_trust": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 45
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đặt ngay một chuyến bay bất ngờ cuối tuần này.",
+     "tradeoff": "Niềm vui đến ngay lập tức, nhưng câu hỏi cốt lõi vẫn nằm nguyên đó.",
+     "deltas": {
+      "emotional_drain": -5,
+      "mutual_trust": 4,
+      "financial_buffer": -4
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cuối tuần giữ lửa",
+       "text": "Hai người cười đến mỏi cả má. Họ thì thầm rằng biết đâu cách này vẫn ổn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 7,
+        "emotional_drain": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_buffer": 40
+          }
+         },
+         "add": 6
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Chia tay ngay cổng sân bay",
+       "text": "Chuyến đi ngọt ngào bao nhiêu thì lúc tiễn càng buốt bấy nhiêu. Họ khóc trên xe làm bạn day dứt không yên.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 5,
+        "mutual_trust": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề nghị họ chuyển sang thành phố của bạn thay vì ngược lại.",
+     "tradeoff": "Đảo ngược bên chịu hy sinh, nhưng rất dễ gieo mầm ấm ức.",
+     "deltas": {
+      "relocation_readiness": -8,
+      "mutual_trust": -6,
+      "career_momentum": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Cái gật đầu bất ngờ",
+       "text": "Họ lặng đi một nhịp rồi bảo thật ra đã chờ bạn mở lời từ lâu. Cả căn phòng vỡ òa nhẹ nhõm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 5,
+        "relocation_readiness": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 50
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Không khí đóng băng",
+       "text": "Họ nói thẳng thành phố của bạn chưa bao giờ nằm trong lựa chọn của họ. Tiếng cửa khép lại lạnh lẽo.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -10,
+        "emotional_drain": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Tháng 4",
+   "title": "Đà tiến từ những điều nhỏ",
+   "narrative": "Các cuộc gọi hằng tuần đi vào nếp. Hai bạn lập quỹ riêng cho những chuyến thăm, và họ còn gửi link thuê nhà ở chỗ họ cho bạn xem thử. Chưa có gì ngã ngũ, nhưng nền đất dưới chân vững hơn. Đúng lúc ấy, sếp đặt lên bàn bạn đề xuất thăng chức kèm điều khoản gắn bó hai năm.",
+   "prompt": "Cơ hội thăng chức đã tới tay. Bạn xử lý ra sao?",
+   "scene": {
+    "caption": "Bàn làm việc ở công ty, tờ quyết định đề nghị thăng chức nằm ngay dưới bàn phím."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "why": {
+    "text": "Đà tiến rất mong manh. Thăng chức có thể nuôi dưỡng tương lai chung hoặc đào sâu thêm khoảng cách.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhận thăng chức và báo cho họ đầu tiên.",
+     "tradeoff": "Thẳng thắn giữ được lòng tin, nhưng điều khoản hai năm sẽ trì hoãn ngày đoàn tụ.",
+     "deltas": {
+      "career_momentum": 10,
+      "relocation_readiness": -6,
+      "mutual_trust": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Họ thật lòng mừng cho bạn",
+       "text": "Họ nâng ly chúc mừng qua màn hình và hỏi kỹ về điều khoản. Bạn thấy mình được thấu hiểu chứ không bị kìm chân.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 7,
+        "career_momentum": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nỗi thất vọng giấu nhẹm",
+       "text": "Họ chúc mừng nhưng giọng nói chùng xuống. Con số hai năm treo lơ lửng giữa hai đầu dây.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 6,
+        "mutual_trust": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relocation_readiness": 40
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thương lượng rút điều khoản cam kết xuống một năm.",
+     "tradeoff": "Bạn chấp nhận rủi ro mất suất thăng chức để bảo vệ giao ước.",
+     "deltas": {
+      "career_momentum": 4,
+      "relocation_readiness": 5,
+      "emotional_drain": 3
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Ràng buộc ngắn hơn",
+       "text": "Sếp đồng ý rút xuống một năm. Bạn gọi báo tin và nghe rõ niềm hy vọng trong giọng họ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relocation_readiness": 8,
+        "mutual_trust": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Đề nghị bị thu hẹp",
+       "text": "Công ty không nhượng bộ. Bạn đành ký bản gốc và khoảng cách lại kéo giãn thêm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 2,
+        "relocation_readiness": -4,
+        "emotional_drain": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 45
+          }
+         },
+         "add": 6
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Từ chối thăng chức để giữ trọn hẹn ước.",
+     "tradeoff": "Bạn giữ sạch lộ trình thời gian, nhưng có thể sẽ ấm ức vì cái giá bỏ lỡ.",
+     "deltas": {
+      "career_momentum": -8,
+      "relocation_readiness": 7,
+      "mutual_trust": 3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Họ thấy rõ sự hy sinh của bạn",
+       "text": "Họ cảm ơn rối rít nhưng giọng đầy lo âu. Bạn tự hỏi sau này mình có hối hận không.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 6,
+        "career_momentum": -3,
+        "emotional_drain": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 6
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Hạt mầm oán trách",
+       "text": "Họ bảo họ chưa từng ép bạn phải từ bỏ cơ hội đó. Câu nói làm bạn nhói lòng vì nó đúng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 8,
+        "mutual_trust": -2,
+        "career_momentum": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 50
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Tháng 4",
+   "title": "Làn khí lạnh",
+   "narrative": "Lời đề nghị đi lệch hoàn toàn. Họ trách bạn muốn họ nhổ rễ rời đi trong khi bạn giữ nguyên mọi thứ cho mình. Cả hai buông những lời không thể rút lại. Các cuộc gọi ngày càng ngắn ngủn, và bạn thường xuyên gõ những dòng tin nhắn rồi lại xóa.",
+   "prompt": "Vết rạn đã lộ rõ. Bạn xử lý thế nào?",
+   "scene": {
+    "caption": "Phòng ngủ vắng lặng, màn hình điện thoại sáng lên dòng tin nhắn soạn dở."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_split",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Va chạm là tín hiệu thật. Nó có thể được hàn gắn hoặc hóa đá mãi mãi.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Xin lỗi và hỏi thẳng họ thật sự cần gì.",
+     "tradeoff": "Sự nhún nhường chạm tới tự ái nhưng có cơ hội cứu vãn mối quan hệ.",
+     "deltas": {
+      "mutual_trust": 6,
+      "emotional_drain": -4,
+      "relocation_readiness": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cánh cửa hé mở lại",
+       "text": "Họ thở dài bảo chỉ cần cảm giác được bạn chọn lựa. Bạn lắng nghe trọn vẹn mà không thanh minh.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 8,
+        "emotional_drain": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Lời xin lỗi chưa đủ nặng",
+       "text": "Họ nhận lời xin lỗi nhưng bảo lời nói quá nhẹ so với thực tế. Khoảng cách càng nới rộng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": 2,
+        "emotional_drain": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "c3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đề nghị tạm giãn ra để cả hai suy nghĩ.",
+     "tradeoff": "Khoảng trống có thể chữa lành hoặc biến thành lối thoát êm ái để rời đi.",
+     "deltas": {
+      "emotional_drain": 8,
+      "mutual_trust": -8,
+      "relocation_readiness": -5
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "night",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Khoảng cách mang lại sáng suốt",
+       "text": "Sau một tháng tách nhau, cả hai nhận ra vẫn muốn bước tiếp cùng nhau. Quãng nghỉ phát huy tác dụng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 5,
+        "emotional_drain": -3,
+        "relocation_readiness": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 35
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Im lặng cứ thế dày thêm",
+       "text": "Quãng nghỉ biến thành sự phai nhạt dần. Bạn thôi gọi và họ cũng thôi trả lời.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -10,
+        "emotional_drain": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Chủ động đặt lịch tham vấn tâm lý cặp đôi.",
+     "tradeoff": "Chi phí chuyên gia không nhỏ nhưng thể hiện quyết tâm giữ mối quan hệ.",
+     "deltas": {
+      "financial_buffer": -6,
+      "mutual_trust": 4,
+      "emotional_drain": -3
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tìm thấy ngôn ngữ đối thoại",
+       "text": "Chuyên gia giúp hai bạn gọi đúng tên nút thắt. Kết thúc buổi hẹn bạn thấy nhẹ lòng và bớt đơn độc hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 7,
+        "emotional_drain": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_buffer": 40
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "c3b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Họ từ chối tham gia",
+       "text": "Họ bảo tư vấn chỉ hợp với cặp đôi ở cùng thành phố. Lời từ chối vang lên lạnh ngắt.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -4,
+        "emotional_drain": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "c3b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Tháng 8",
+   "title": "Câu hỏi về hợp đồng thuê nhà",
+   "narrative": "Tám tháng trôi qua, phép thử đã hiện rõ hình hài. Bạn vừa vượt qua đợt thăng chức hoặc sóng gió cãi vã, và giao ước vẫn còn đó. Đúng lúc này, họ gửi bạn bản hợp đồng thuê nhà đã điền sẵn tên họ cùng một dòng bỏ trống cho tên bạn. Bụng bạn thắt lại.",
+   "prompt": "Dòng chữ bỏ trống đang chờ. Bạn làm gì?",
+   "scene": {
+    "caption": "Màn hình laptop mở tệp hợp đồng thuê căn hộ, con trỏ nhấp nháy chờ điền tên."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "why": {
+    "text": "Phép thử không còn nằm trên lý thuyết nữa. Một chữ ký lúc này là lời cam kết thật.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ký hợp đồng thuê nhà và chốt ngày dọn sang.",
+     "tradeoff": "Bạn cam kết chuyển thành phố, chấp nhận đặt đà sự nghiệp xuống hàng hai.",
+     "deltas": {
+      "relocation_readiness": 10,
+      "career_momentum": -6,
+      "mutual_trust": 8
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Chung một mái nhà",
+       "text": "Bạn đặt bút ký và họ bật khóc vì hạnh phúc. Dòng bỏ trống biến thành khởi đầu mới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 10,
+        "relocation_readiness": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Chùn chân ngay phút chót",
+       "text": "Bạn ký xong nhưng lòng vẫn canh cánh nghi ngờ. Bạn chẳng rõ mình ký vì họ hay vì bản thân.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 7,
+        "mutual_trust": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 45
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Xin lùi thêm sáu tháng nữa trước khi ký.",
+     "tradeoff": "Bạn mua thêm thời gian nhưng đối mặt nguy cơ cạn sạch kiên nhẫn của họ.",
+     "deltas": {
+      "relocation_readiness": -4,
+      "mutual_trust": -5,
+      "emotional_drain": 4
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Họ gượng gạo đồng ý",
+       "text": "Họ bảo được thôi, nhưng giọng nói rã rời mệt mỏi. Tiếng đồng hồ tích tắc nặng thêm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": -3,
+        "emotional_drain": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 50
+          }
+         },
+         "add": 6
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Giọt nước tràn ly",
+       "text": "Họ bảo không thể chờ vô thời hạn được nữa. Bản hợp đồng nằm im chưa ký, tương lai cũng thế.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -10,
+        "emotional_drain": 9
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề nghị họ chuyển sang chỗ bạn, một lần sau cuối.",
+     "tradeoff": "Bạn thử lại thiện chí hy sinh từ phía họ.",
+     "deltas": {
+      "relocation_readiness": -8,
+      "mutual_trust": -6,
+      "career_momentum": 4
+     },
+     "zone": "airport_gate",
+     "action": "headwind",
+     "mood": "night",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Họ khiến bạn bất ngờ",
+       "text": "Họ bảo sẽ nghiêm túc suy nghĩ, và bạn nghe ra sự chân thành. Một cánh cửa khẽ hé.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 5,
+        "relocation_readiness": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Lời từ chối dứt khoát",
+       "text": "Họ nói không thể đánh đổi cả cuộc sống đang ổn vì chữ 'biết đâu'. Cuộc gọi cúp máy không lời tạm biệt.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "mutual_trust": -12,
+        "emotional_drain": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 35
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Tháng 12: Cân đo cuối năm",
+   "title": "Hết trọn một năm",
+   "narrative": "Mười hai tháng đầy thử thách, cuộc gọi và những lần lỡ nhịp. Hai người ngồi đối diện tại chính quán cà phê ngày đầu. Tình cảm vẫn sống sót nhưng khoảng cách cũng vậy. Họ đặt ra câu hỏi bạn vẫn né tránh: giờ thì sao?",
+   "prompt": "Một năm đã khép lại. Bạn chọn thế nào?",
+   "scene": {
+    "caption": "Quán cà phê góc phố, hai tách trà nguội ngắt, hai bàn tay chỉ cách nhau vài phân."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Mọi phép thử đều có điểm dừng. Câu trả lời không nằm ở điểm số mà ở lựa chọn.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Cam kết chuyển sang sống chung trong vòng ba tháng.",
+     "tradeoff": "Cuối cùng bạn chọn khép lại khoảng cách, chấp nhận rủi ro cho sự nghiệp.",
+     "deltas": {
+      "relocation_readiness": 12,
+      "career_momentum": -8,
+      "mutual_trust": 10
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Chung một địa chỉ",
+       "text": "Bạn chốt một ngày cụ thể bằng tất cả quyết tâm. Nhẹ nhõm dâng lên lớn đến mức như trút bỏ cả khối đá.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 12,
+        "relocation_readiness": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nỗi sợ vẫn lẩn khuất",
+       "text": "Bạn cam kết nhưng vẫn nghe tiếng nghi hoặc thì thầm. Bạn chỉ mong tình yêu đủ lớn để át đi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 6,
+        "relocation_readiness": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 45
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Khép lại nhẹ nhàng và trung thực.",
+     "tradeoff": "Bạn trả tự do cho cả hai, dù nỗi mất mát là có thật.",
+     "deltas": {
+      "mutual_trust": -6,
+      "emotional_drain": 10,
+      "relocation_readiness": -10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lời chia tay tử tế",
+       "text": "Hai người ôm nhau khóc một trận cho thỏa. Chuyện kết thúc bằng thương mến chứ không phải thù hận.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_drain": -4,
+        "mutual_trust": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 50
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cắt đứt đầy gai góc",
+       "text": "Lời nói bật ra sắc lạnh. Hai người bước ra hai ngả, để sự tĩnh lặng bám theo về tận nhà.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 12,
+        "mutual_trust": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Gia hạn giao ước thêm một năm nữa.",
+     "tradeoff": "Bạn giữ nguyên hiện trạng đang chạy được nhưng tiếp tục trì hoãn câu trả lời.",
+     "deltas": {
+      "mutual_trust": 4,
+      "emotional_drain": 6,
+      "relocation_readiness": -3
+     },
+     "zone": "campus_quad",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Gia hạn tự nguyện",
+       "text": "Cả hai thống nhất thử thêm một năm với những nguyên tắc mới. Cảm giác giống hy vọng hơn là thói quen.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "mutual_trust": 6,
+        "emotional_drain": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "mutual_trust": 55
+          }
+         },
+         "add": 8
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Phai nhạt dần theo tháng ngày",
+       "text": "Hai người gia hạn nhưng phép màu đã mỏng tang. Bạn tự hỏi liệu có phải cả hai chỉ đang sợ nói lời chia tay.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_drain": 8,
+        "mutual_trust": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "mutual_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dusk",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "a3b": {
+   "id": "a3b",
+   "chapter": "Tháng 8",
+   "title": "Lời mời quay về thành phố cũ",
+   "narrative": "Bốn tháng sau lần vô tình nghe người ấy than thở với bạn rằng chuyện chuyển đến khó hơn tưởng tượng, niềm tin giữa hai người vẫn mong manh. Đúng lúc việc tìm chỗ làm ở đây bắt đầu nhích lên, sếp cũ ở thành phố cũ gửi thư mời bạn quay lại vị trí cao hơn.",
+   "prompt": "Khi vết xước cũ chưa lành, lời mời từ quê cũ là phao cứu sinh hay lưỡi dao chia đôi?",
+   "scene": {
+    "caption": "Căn hộ nhỏ vẫn còn vài thùng đồ chưa mở, hộp thư hiện lên lời mời từ sếp cũ."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "overcast",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Khi việc chuyển thành phố gặp trắc trở sớm, mọi cơ hội quay về đều thử thách xem bạn ở lại vì tình yêu hay vì sợ mất công.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Từ chối lời mời cũ và nói thẳng với bạn đời vì sao mình chọn ở lại",
+     "tradeoff": "Tự đóng cánh cửa an toàn nhất, nhưng chứng minh hai người vẫn cùng một phía.",
+     "deltas": {
+      "career_momentum": -2,
+      "emotional_drain": -2,
+      "relocation_readiness": 10,
+      "mutual_trust": 10,
+      "financial_buffer": -2
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Niềm tin hồi sinh",
+       "text": "Cho họ xem bức thư từ chối giúp tan đi nhiều tháng nghi ngại âm thầm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": -2,
+        "emotional_drain": -2,
+        "relocation_readiness": 10,
+        "mutual_trust": 10,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Vẫn chạnh lòng lúc yếu",
+       "text": "Họ cảm ơn, nhưng vài tuần sau khi bế tắc bạn lại mở xem bức thư cũ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 4,
+        "emotional_drain": 6,
+        "relocation_readiness": -6,
+        "mutual_trust": -6,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đề nghị làm từ xa thử nghiệm để không phải chọn mù quáng",
+     "tradeoff": "Giữ được thu nhập và sự nghiệp trong khi vẫn ở cạnh người ấy, dù dễ bị hiểu là nửa vời.",
+     "deltas": {
+      "career_momentum": 8,
+      "emotional_drain": 2,
+      "relocation_readiness": 4,
+      "mutual_trust": 2,
+      "financial_buffer": 8
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cầu nối tạm ổn",
+       "text": "Thu nhập từ xa giúp ví tiền bớt căng và giảm áp lực cho cả hai.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "emotional_drain": 2,
+        "relocation_readiness": 4,
+        "mutual_trust": 2,
+        "financial_buffer": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Từ xa bị từ chối",
+       "text": "Công ty cũ yêu cầu có mặt tại văn phòng, đẩy câu hỏi cũ quay về nguyên vẹn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 4,
+        "emotional_drain": 6,
+        "relocation_readiness": -6,
+        "mutual_trust": -6,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Thú nhận bạn muốn nhận việc cũ và kết thúc cuộc chuyển chỗ một cách rõ ràng",
+     "tradeoff": "Đau ngay lúc này nhưng tránh đổ lỗi cho nhau suốt một năm kẹt lại.",
+     "deltas": {
+      "career_momentum": 10,
+      "emotional_drain": -4,
+      "relocation_readiness": -10,
+      "mutual_trust": -6,
+      "financial_buffer": 8
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Rời đi tỉnh táo",
+       "text": "Bạn quay về thành phố cũ với sự nghiệp nguyên vẹn thay vì nuôi oán trách.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "emotional_drain": -4,
+        "relocation_readiness": -10,
+        "mutual_trust": -6,
+        "financial_buffer": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Chia tay nặng nề",
+       "text": "Thu dọn hành lý lần nữa làm căn hộ lạnh đi như chưa từng ấm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 4,
+        "emotional_drain": 6,
+        "relocation_readiness": -6,
+        "mutual_trust": -6,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dawn",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "b3b": {
+   "id": "b3b",
+   "chapter": "Tháng 8",
+   "title": "Lời mời giảm 20% thu nhập",
+   "narrative": "Sau khi vượt qua giai đoạn chững lại và im lặng hồi tháng tư, cuối cùng một công ty ở thành phố của họ cũng gửi thư mời, nhưng vị trí ngang bằng và lương thấp hơn hiện tại 20%. Bạn đời mừng rỡ, còn bạn nhìn chằm chằm vào khoảng cách giữa bản giao ước và sự nghiệp.",
+   "prompt": "Bạn đã giữ lời hứa đi tới bước này, và đây là cái giá thật. Bạn có ký không?",
+   "scene": {
+    "caption": "Tệp PDF thư mời nhận việc trên màn hình, mức lương thấp hơn hai mươi phần trăm."
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Giao ước chuyển thành phố hiếm khi mang lại cơ hội ngang giá đúng hạn; phép thử thật là bước lùi lương có sinh ra ấm ức ngầm không.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhận việc lương thấp hơn và xem năm đầu là bàn đạp hội tụ",
+     "tradeoff": "Chịu hụt thu nhập ngay lập tức nhưng kết thúc cảnh bay đi bay lại đúng hẹn.",
+     "deltas": {
+      "career_momentum": -6,
+      "emotional_drain": -4,
+      "relocation_readiness": 12,
+      "mutual_trust": 8,
+      "financial_buffer": -6
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Hạ cánh an toàn",
+       "text": "Ký nhận khép lại cảnh yêu xa, dù khoản lương hụt là thật.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": -6,
+        "emotional_drain": -4,
+        "relocation_readiness": 12,
+        "mutual_trust": 8,
+        "financial_buffer": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Chạnh lòng ngày lĩnh lương",
+       "text": "Chuyển về chung rất vui cho tới kỳ lương đầu tiên bị hụt.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -4,
+        "emotional_drain": 6,
+        "relocation_readiness": 2,
+        "mutual_trust": -4,
+        "financial_buffer": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đàm phán điều khoản đánh giá lại lương sau 6 tháng kèm hỗ trợ chuyển chỗ",
+     "tradeoff": "Có nguy cơ mất luôn thư mời nhưng tránh mang ấm ức âm thầm về sau.",
+     "deltas": {
+      "career_momentum": 6,
+      "emotional_drain": 2,
+      "relocation_readiness": 4,
+      "mutual_trust": 4,
+      "financial_buffer": 4
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Điều khoản tốt hơn",
+       "text": "Công ty nhượng bộ thêm thưởng chuyển vùng và lịch xét lại lương.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 6,
+        "emotional_drain": 2,
+        "relocation_readiness": 4,
+        "mutual_trust": 4,
+        "financial_buffer": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thư mời bị rút lại",
+       "text": "Họ chọn ứng viên tại chỗ, đẩy bạn quay lại vạch xuất phát.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -4,
+        "emotional_drain": 6,
+        "relocation_readiness": 2,
+        "mutual_trust": -4,
+        "financial_buffer": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Từ chối vị trí này và xin bạn đời kiên nhẫn thêm bốn tháng cuối",
+     "tradeoff": "Giữ sàn thu nhập nhưng đẩy hạn chót 12 tháng tới sát mép giới hạn.",
+     "deltas": {
+      "career_momentum": 8,
+      "emotional_drain": 4,
+      "relocation_readiness": -4,
+      "mutual_trust": -4,
+      "financial_buffer": 4
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Kiên nhẫn giữ nhịp",
+       "text": "Bạn đời đồng ý đợi hết tháng thứ mười hai.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "emotional_drain": 4,
+        "relocation_readiness": -4,
+        "mutual_trust": -4,
+        "financial_buffer": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bạn đời kiệt sức",
+       "text": "Họ nghe chữ 'chưa' lần nữa và bắt đầu nghi bạn chưa từng định chuyển đi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -4,
+        "emotional_drain": 6,
+        "relocation_readiness": 2,
+        "mutual_trust": -4,
+        "financial_buffer": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dawn",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "c3b": {
+   "id": "c3b",
+   "chapter": "Tháng 8",
+   "title": "Ai là người rời đi trước",
+   "narrative": "Sau cuộc cãi vã tháng tư vì bạn đề nghị họ bỏ thành phố sang chỗ mình, hai người mất nhiều tháng mới dịu lại. Nay họ gửi đề xuất mới: hoặc cả hai cùng chọn một thành phố thứ ba trung lập trong sáu tháng, hoặc ngừng giả vờ rằng khoảng cách chỉ là tạm thời.",
+   "prompt": "Câu hỏi công bằng lại đặt lên bàn. Bạn phản hồi đề nghị này thế nào?",
+   "scene": {
+    "caption": "Bản đồ thành phố trung lập mở cạnh khung tin nhắn hai chiều."
+   },
+   "zone": "transit_bridge",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Không chịu di chuyển trước chỉ công bằng khi cả hai sẵn sàng cùng bước ra khỏi vùng an toàn.",
+    "evidence": [
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Cùng khảo sát nghiêm túc một thành phố thứ ba để hai bên chia sẻ công bằng",
+     "tradeoff": "Cả hai sự nghiệp đều phải khởi động lại một nhịp, nhưng xóa bỏ vai nạn nhân thầm lặng.",
+     "deltas": {
+      "career_momentum": -2,
+      "emotional_drain": -2,
+      "relocation_readiness": 8,
+      "mutual_trust": 10,
+      "financial_buffer": -2
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Thỏa hiệp công bằng",
+       "text": "Chia đều phần thiệt thòi giúp hơi ấm quay lại rất nhanh.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": -2,
+        "emotional_drain": -2,
+        "relocation_readiness": 8,
+        "mutual_trust": 10,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Khó khớp hai việc",
+       "text": "Tìm được cùng lúc hai công việc tốt ở thành phố mới khó hơn dự tính.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 0,
+        "emotional_drain": 6,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Giữ vững lập trường ở lại thành phố hiện tại và giải thích thẳng lý do",
+     "tradeoff": "Bảo vệ trọn vẹn đường nghề nghiệp, đối mặt nguy cơ họ tin rằng bạn sẽ không bao giờ nhường.",
+     "deltas": {
+      "career_momentum": 8,
+      "emotional_drain": 4,
+      "relocation_readiness": -6,
+      "mutual_trust": -4,
+      "financial_buffer": 4
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Thẳng thắn không mập mờ",
+       "text": "Ít ra không ai còn trốn sau những lời hứa chung chung nữa.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "emotional_drain": 4,
+        "relocation_readiness": -6,
+        "mutual_trust": -4,
+        "financial_buffer": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Nguội lạnh lặng lẽ",
+       "text": "Họ thôi tranh luận, nhưng giọng nói qua điện thoại xa hẳn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 0,
+        "emotional_drain": 6,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Xin làm từ xa thử nghiệm 90 ngày ở thành phố của họ trước khi nghỉ việc",
+     "tradeoff": "Có dữ liệu sống chung thật mà chưa phải đốt cầu sự nghiệp.",
+     "deltas": {
+      "career_momentum": 2,
+      "emotional_drain": 2,
+      "relocation_readiness": 6,
+      "mutual_trust": 6,
+      "financial_buffer": -2
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Phép thử đời thực",
+       "text": "Cùng trải qua những ngày thứ Ba bình thường cho thấy điều cuộc gọi không thấy.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 2,
+        "emotional_drain": 2,
+        "relocation_readiness": 6,
+        "mutual_trust": 6,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Sếp không duyệt",
+       "text": "Quản lý từ chối làm việc từ xa dài ngày, đẩy lựa chọn gốc trở lại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 0,
+        "emotional_drain": 6,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dawn",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "a4b": {
+   "id": "a4b",
+   "chapter": "Tháng 12",
+   "title": "Sau lần từ chối đường về quê cũ",
+   "narrative": "Tròn một năm chuyển thành phố và bốn tháng sau khi lời mời từ quê cũ thử thách quyết tâm của bạn. Các thùng đồ cuối cùng cũng dỡ hết, nhưng cả hai đều nhớ bạn từng suýt đặt vé quay về thế nào.",
+   "prompt": "Đứng ở thành phố mới khi mọi ảo mộng đã tan, bạn chọn gì tiếp theo?",
+   "scene": {
+    "caption": "Hai tách trà ngoài ban công nhìn xuống ánh đèn lạ, kệ sách sau lưng đã xếp gọn."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Vượt qua cám dỗ quay về chỉ có ý nghĩa khi thành phố này bắt đầu thuộc về bạn chứ không chỉ bạn đời.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Cắm rễ thật sự ở đây: ký thuê dài hạn và dựng vòng tròn bạn bè riêng",
+     "tradeoff": "Cam kết rõ với hướng này và chấp nhận chi phí dài hạn đi kèm.",
+     "deltas": {
+      "career_momentum": 6,
+      "emotional_drain": -6,
+      "relocation_readiness": 12,
+      "mutual_trust": 10,
+      "financial_buffer": 4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cắm rễ cùng nhau",
+       "text": "Khi có bạn bè và công việc riêng, thành phố của họ mới trở thành nhà của bạn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 6,
+        "emotional_drain": -6,
+        "relocation_readiness": 12,
+        "mutual_trust": 10,
+        "financial_buffer": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Hòa nhập chậm",
+       "text": "Những chiều mưa vẫn hơi nhớ nhà, nhưng không còn cảm giác ở trọ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 0,
+        "emotional_drain": 6,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chốt lịch cùng đánh giá lại sau hai năm để không ai thấy bị trói một chiều",
+     "tradeoff": "Mua thêm dư địa xoay xở lúc này nhưng kéo dài sự chờ đợi.",
+     "deltas": {
+      "career_momentum": 4,
+      "emotional_drain": -2,
+      "relocation_readiness": 6,
+      "mutual_trust": 6,
+      "financial_buffer": 2
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Giao ước công bằng",
+       "text": "Biết cả hai đều có quyền lên tiếng làm tan cảm giác hy sinh đơn phương.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 4,
+        "emotional_drain": -2,
+        "relocation_readiness": 6,
+        "mutual_trust": 6,
+        "financial_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Vẫn còn dè chừng",
+       "text": "Có mốc hẹn hai năm khiến hai người hơi ngại mua sắm gắn bó lâu dài.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 0,
+        "emotional_drain": 6,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Thừa nhận thành phố này lấy đi quá nhiều và chia tay tử tế trước năm hai",
+     "tradeoff": "Cắt đứt hoặc chuyển hướng dứt khoát, chịu đau ngắn hạn để giữ chủ động.",
+     "deltas": {
+      "career_momentum": 6,
+      "emotional_drain": 2,
+      "relocation_readiness": -10,
+      "mutual_trust": -6,
+      "financial_buffer": 2
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Rời đi chân thật",
+       "text": "Ngừng đổ lỗi cho bạn đời về một môi trường không hợp với mình.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 6,
+        "emotional_drain": 2,
+        "relocation_readiness": -10,
+        "mutual_trust": -6,
+        "financial_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Đau lúc thu dọn",
+       "text": "Đặt vé một chiều về lại rất buồn, nhưng trung thực với bản thân.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 0,
+        "emotional_drain": 6,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dawn",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "b4b": {
+   "id": "b4b",
+   "chapter": "Tháng 12",
+   "title": "Hết hạn giao ước một năm",
+   "narrative": "Tròn một năm ký bản giao ước chuyển thành phố. Vượt qua cú trượt tháng tư và bài toán hụt lương ở tháng tám, bạn đã thấy trọn vẹn cái giá của cuộc dịch chuyển. Hai người ngồi đối diện nhau để chốt: thực hiện hay khép lại.",
+   "prompt": "Mười hai tháng chuẩn bị đã hết. Quyết định cuối cùng của bạn là gì?",
+   "scene": {
+    "caption": "Bản giao ước đặt cạnh chiếc laptop đầy lịch phỏng vấn và xấp vé bay cũ."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "boarding_pass",
+   "why": {
+    "text": "Giao ước có thời hạn chỉ có giá trị khi buộc hai người đưa ra câu trả lời thật ở tháng thứ mười hai.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhận phương án tốt nhất hiện có và chuyển về chung ngay quý này",
+     "tradeoff": "Cam kết rõ với hướng này và chấp nhận chi phí dài hạn đi kèm.",
+     "deltas": {
+      "career_momentum": 4,
+      "emotional_drain": -6,
+      "relocation_readiness": 12,
+      "mutual_trust": 10,
+      "financial_buffer": 2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "boarding_pass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Chấm dứt yêu xa",
+       "text": "Ngừng cảnh bay đi bay lại mang tới sự nhẹ nhõm khó tả.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 4,
+        "emotional_drain": -6,
+        "relocation_readiness": 12,
+        "mutual_trust": 10,
+        "financial_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Áp lực thích nghi",
+       "text": "Những tháng đầu làm quen mức lương hoặc căn hộ mới vẫn thử sức chịu đựng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -4,
+        "emotional_drain": 4,
+        "relocation_readiness": 2,
+        "mutual_trust": -4,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Gia hạn giao ước thêm sáu tháng với đúng một mốc nghề nghiệp cứng",
+     "tradeoff": "Mua thêm dư địa xoay xở lúc này nhưng kéo dài sự chờ đợi.",
+     "deltas": {
+      "career_momentum": 6,
+      "emotional_drain": 2,
+      "relocation_readiness": 4,
+      "mutual_trust": 2,
+      "financial_buffer": 4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "boarding_pass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cửa sổ sáu tháng cuối",
+       "text": "Bạn đời đồng ý giữ nhịp thêm đúng một kỳ cuối.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 6,
+        "emotional_drain": 2,
+        "relocation_readiness": 4,
+        "mutual_trust": 2,
+        "financial_buffer": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cạn dần kiên nhẫn",
+       "text": "Kéo dài thêm sáu tháng nữa đẩy sức chịu đựng tới sát giới hạn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -4,
+        "emotional_drain": 4,
+        "relocation_readiness": 2,
+        "mutual_trust": -4,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Chấp nhận bài toán thực tế không khớp trong một năm và chia tay tử tế",
+     "tradeoff": "Cắt đứt hoặc chuyển hướng dứt khoát, chịu đau ngắn hạn để giữ chủ động.",
+     "deltas": {
+      "career_momentum": 8,
+      "emotional_drain": -2,
+      "relocation_readiness": -10,
+      "mutual_trust": -4,
+      "financial_buffer": 6
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "boarding_pass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tạm biệt sòng phẳng",
+       "text": "Cả hai đã giữ lời thử hết một năm và rời đi không đổ lỗi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "emotional_drain": -2,
+        "relocation_readiness": -10,
+        "mutual_trust": -4,
+        "financial_buffer": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Nghẹn ngào phút chia tay",
+       "text": "Rời xa một người vẫn còn tôn trọng làm lòng đau nhói.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -4,
+        "emotional_drain": 4,
+        "relocation_readiness": 2,
+        "mutual_trust": -4,
+        "financial_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dawn",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  "c4b": {
+   "id": "c4b",
+   "chapter": "Tháng 12",
+   "title": "Kết cục của phép thử công bằng",
+   "narrative": "Mười hai tháng sau ngày bạn từ chối rời bỏ thành phố trước và bốn tháng sau cuộc đối mặt xem ai phải hy sinh. Những chuyến bay, thỏa hiệp và im lặng suốt một năm đã cho câu trả lời liệu tình yêu có gánh nổi hai sự nghiệp bám rễ sâu hay không.",
+   "prompt": "Không còn né câu hỏi cân bằng được nữa. Hai bạn đứng ở đâu lúc này?",
+   "scene": {
+    "caption": "Hai ly cà phê trên lan can đài ngắm cảnh, hai chân trời thành phố khác nhau trên điện thoại."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_split",
+   "prop": "compass",
+   "why": {
+    "text": "Công bằng trong tình yêu hiếm khi chia đều trên giấy; nó chỉ chạy khi không ai phải giữ sổ thù vặt.",
+    "evidence": [
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Chốt chuyển sang thành phố thứ ba hoặc lịch thử nghiệm đã bàn và ấn định ngày",
+     "tradeoff": "Cam kết rõ với hướng này và chấp nhận chi phí dài hạn đi kèm.",
+     "deltas": {
+      "career_momentum": 2,
+      "emotional_drain": -6,
+      "relocation_readiness": 12,
+      "mutual_trust": 10,
+      "financial_buffer": 0
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_split",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cùng nhảy một nhịp",
+       "text": "Cả hai cùng nhường một phần tiện nghi để không ai mang tiếng chịu thiệt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 2,
+        "emotional_drain": -6,
+        "relocation_readiness": 12,
+        "mutual_trust": 10,
+        "financial_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Xáo trộn kép",
+       "text": "Đổi hai cuộc sống cùng lúc khiến nửa năm đầu hơi chao đảo.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 2,
+        "emotional_drain": 4,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chấp nhận yêu xa dài hạn với lịch gặp hàng tháng cố định",
+     "tradeoff": "Mua thêm dư địa xoay xở lúc này nhưng kéo dài sự chờ đợi.",
+     "deltas": {
+      "career_momentum": 8,
+      "emotional_drain": 2,
+      "relocation_readiness": -2,
+      "mutual_trust": 4,
+      "financial_buffer": 6
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_split",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Hai quỹ đạo song song",
+       "text": "Cả hai giữ nguyên sự nghiệp, coi cửa an ninh sân bay như thói quen.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "emotional_drain": 2,
+        "relocation_readiness": -2,
+        "mutual_trust": 4,
+        "financial_buffer": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cô đơn lúc ốm đau",
+       "text": "Những đêm sốt hay ngày vui vẫn phải trải qua ở hai múi giờ hoặc hai đầu đường bay.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 2,
+        "emotional_drain": 4,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Khép lại bế tắc một cách tử tế để cả hai thôi co cụm vì khoảng cách",
+     "tradeoff": "Cắt đứt hoặc chuyển hướng dứt khoát, chịu đau ngắn hạn để giữ chủ động.",
+     "deltas": {
+      "career_momentum": 8,
+      "emotional_drain": -4,
+      "relocation_readiness": -10,
+      "mutual_trust": -6,
+      "financial_buffer": 4
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_split",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Buông tay nhẹ nhàng",
+       "text": "Không còn phải chờ xem ai chớp mắt nhượng bộ trước nữa.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "emotional_drain": -4,
+        "relocation_readiness": -10,
+        "mutual_trust": -6,
+        "financial_buffer": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Tiếc nuối êm ả",
+       "text": "Hai bạn thật lòng thương nhau, chỉ là không thể đứng cùng một địa chỉ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 2,
+        "emotional_drain": 4,
+        "relocation_readiness": -4,
+        "mutual_trust": -6,
+        "financial_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_drain": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "terminal",
+    {
+     "time": "dawn",
+     "obj": "boarding_pass"
+    }
+   ],
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "shared_horizon",
+   "title": "Chân trời chung",
+   "summary": "Giao ước được giữ vững. Một người chuyển thành phố trong vòng một năm với tiền tiết kiệm còn nguyên và công việc đã chốt. Khoảng cách khép lại theo đúng điều kiện của hai bạn.",
+   "if": {
+    "min": {
+     "mutual_trust": 70,
+     "financial_buffer": 65,
+     "relocation_readiness": 60
+    }
+   },
+   "uncertain": [
+    "Thành phố mới có thật sự trở thành nhà đối với người chuyển đến hay không",
+    "Tình cảm thích nghi thế nào với việc chung sống hằng ngày sau nhiều năm xa cách"
+   ],
+   "conclusion": {
+    "headline": "Một kế hoạch cả hai cùng giữ lời đã biến khoảng cách thành chung một địa chỉ.",
+    "fitWhen": "Cả hai coi trọng sự rõ ràng và sẵn sàng làm phần việc lập kế hoạch khô khan.",
+    "watchOut": "Đừng biến bản kế hoạch thành bảng chấm điểm hơn thua. Hãy cùng chỉnh lại khi hoàn cảnh đổi thay.",
+    "takeaways": [
+     "Chốt rõ ngày chuyển, ngân sách dự phòng và ai là người đi trước.",
+     "Giữ riêng một khoản tiết kiệm để cuộc chuyển chỗ không thành canh bạc mù.",
+     "Đặt lịch rà soát hằng tháng để điều chỉnh kế hoạch mà không đổ lỗi."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "bitter_landing",
+   "title": "Hạ cánh đắng cay",
+   "summary": "Bạn chuyển đi vội vàng vì tình yêu, nhưng tìm việc bế tắc và nỗi cô đơn bủa vây. Oán trách len lỏi, biến sự hy sinh thành vũ khí trong mỗi lần cãi vã.",
+   "if": {
+    "max": {
+     "relocation_readiness": 40,
+     "financial_buffer": 45
+    }
+   },
+   "uncertain": [
+    "Mối quan hệ có chịu nổi sức nặng của những ấm ức đã nảy mầm hay không",
+    "Bạn mất bao lâu để dựng lại bản sắc nghề nghiệp ở nơi mới"
+   ],
+   "conclusion": {
+    "headline": "Chuyển đi khi chưa sẵn sàng rất dễ biến tình yêu thành món nợ ân tình.",
+    "fitWhen": "Bạn có tiền dự phòng, mối việc rõ ràng và một người biết cùng chia gánh nặng.",
+    "watchOut": "Đừng bao giờ đem sự hy sinh ra làm con bài mặc cả khi tranh cãi.",
+    "takeaways": [
+     "Đảm bảo có ít nhất một lịch phỏng vấn thực chất trước khi nộp đơn nghỉ.",
+     "Giữ riêng một quỹ khẩn cấp cá nhân đủ sống sáu tháng đầu.",
+     "Gọi tên nỗi ấm ức ngay khi mới chớm thay vì giữ trong lòng cho tới lúc nổ tung."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "quiet_drift",
+   "title": "Trôi dạt trong im lặng",
+   "summary": "Bạn ở lại trung tâm sự nghiệp, và khoảng cách bào mòn sợi dây gắn kết từng chút một. Cuộc gọi thưa dần, chuyến thăm ngắn lại, tới một ngày im lặng hóa thành bình thường.",
+   "if": {
+    "max": {
+     "emotional_drain": 40,
+     "mutual_trust": 45
+    }
+   },
+   "uncertain": [
+    "Liệu một trong hai có dám nói thẳng ra sự phai nhạt này không",
+    "Một chuyến thăm cuối có cứu vãn được hay chỉ đặt dấu chấm hết"
+   ],
+   "conclusion": {
+    "headline": "Yêu xa không có lộ trình rõ ràng rất dễ lặng lẽ biến thành chia tay.",
+    "fitWhen": "Cả hai quen để cuộc đời tự đẩy đi hơn là tự ép mình chốt một hạn chót.",
+    "watchOut": "Im lặng không đồng nghĩa với ổn định. Hãy hỏi thẳng nhau trước khi mọi thứ nguội cứng.",
+    "takeaways": [
+     "Giữ một nhịp gọi điện cố định và tôn trọng lịch hẹn đó.",
+     "Chốt ngày cho chuyến thăm tiếp theo ngay trước khi tiễn nhau về.",
+     "Hỏi thẳng xem khoảng cách này còn đáng để cả hai đánh đổi nữa hay không."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "chosen_roots",
+   "title": "Gốc rễ tự chọn",
+   "summary": "Bạn ở lại, và mối quan hệ vẫn bền vì cả hai cùng chủ động chọn nhau mà không cần chuyển chỗ. Hai người dựng nên cuộc sống có nhau mà chưa cần chung một mái nhà.",
+   "if": {
+    "min": {
+     "career_momentum": 70,
+     "mutual_trust": 60
+    }
+   },
+   "uncertain": [
+    "Cách sắp xếp hai nơi này có duy trì được dài lâu mãi hay không",
+    "Gia đình và bạn bè phản ứng thế nào trước mô hình sống khác thường này"
+   ],
+   "conclusion": {
+    "headline": "Tình yêu vẫn đứng vững khi không chung địa chỉ nếu cả hai đều tỉnh táo lựa chọn.",
+    "fitWhen": "Sự nghiệp của bạn đang lên và người ấy tôn trọng nền tảng bạn đã gây dựng.",
+    "watchOut": "Đừng để sự êm ấm hiện tại biến thành cái cớ né tránh bài toán sống chung.",
+    "takeaways": [
+     "Thống nhất rõ cam kết lâu dài nghĩa là gì với hai người ngoài chuyện chung nhà.",
+     "Mỗi sáu tháng cùng ngồi lại xem xét bài toán chuyển thành phố một lần.",
+     "Trân trọng thành tựu nghề nghiệp của bản thân và chia sẻ niềm vui ấy với người ấy."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "open_crossroads",
+   "title": "Ngã tư bỏ ngỏ",
+   "summary": "Chưa có con đường nào thắng hẳn. Bạn vẫn đang cân lên đặt xuống giữa chuyển đi, lập giao ước hay ở lại, còn mối quan hệ đứng đợi ngay giữa ngã tư.",
+   "if": {},
+   "uncertain": [
+    "Cuối cùng con đường nào sẽ mang lại cảm giác đúng đắn nhất",
+    "Liệu bản thân sự chần chừ có đang tự biến thành câu trả lời cuối cùng"
+   ],
+   "conclusion": {
+    "headline": "Đứng giữa ngã tư chưa phải thất bại, đó chỉ là khoảng lặng trước giờ chọn hướng.",
+    "fitWhen": "Bạn cần thêm dữ kiện thực tế trước khi quyết định dọn đi hay chia tay.",
+    "watchOut": "Cân nhắc mãi không dứt tự nó sẽ trở thành một quyết định im lặng.",
+    "takeaways": [
+     "Tự đặt cho mình một ngày chốt dứt khoát thay vì chữ 'để xem' vô thời hạn.",
+     "Tìm hiểu ít nhất một dữ kiện thật về việc làm và giá thuê nhà ở thành phố của họ.",
+     "Nói thẳng với người ấy cái giá thật của từng phương án đối với cả hai."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Nghỉ việc để chấm dứt yêu xa dễ dẫn tới hối tiếc và cuộc tìm việc vội vã.",
+   "detail": "Người kể chuyện bỏ công việc ổn định để chuyển sang thành phố khác vì tình yêu, rồi rơi vào cảnh chật vật phỏng vấn điện thoại lúc khuya mà thiếu chuẩn bị. Nỗi hối tiếc không nằm ở tình cảm mà ở việc mất điểm tựa nghề nghiệp và cảm giác hoảng loạn khi làm lại từ đầu ở thị trường xa lạ.",
+   "context": "Hối tiếc sau khi bỏ việc chuyển thành phố vì tình yêu",
+   "limitations": "Cơn hoảng loạn tìm việc của một cá nhân, không phải kết luận cho mọi cuộc chuyển chỗ",
+   "source_title": "为了爱情结束异地,辞职后我后悔了",
+   "excerpt": "今天，再一次让后悔来到这个城市。 三天前收到某公司的电话，说晚上八点给我安排一个电话面试，问我是否方便。 我迟疑了一下，随后还是答应。 想着说一般约晚上八点钟面试，是否这个公司不正规。 后来又想到也许因为我这个行业的独特性，可能负责人是在国外。 然后从下午到晚上，都在准备这次电话面试。 把对应的法律法规重新看了一遍，对应的书籍又再看了一遍，撰写好一份英文的自我介绍，打开对应的网站，以备不时之需。 ",
+   "source_url": "https://zhuanlan.zhihu.com/p/290891367",
+   "author_name": "不忘初心",
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "Đừng vội bỏ một công việc nhà nước ổn định vì một mối quan hệ chưa qua thử thách.",
+   "detail": "Người bình luận cho rằng hy sinh một chiều trước khi mối quan hệ đủ vững thường sinh oán trách và lệch cán cân. Bài viết khuyên tự lo vững cuộc sống riêng trước, bởi sự hy sinh khi mình vẫn còn lựa chọn dễ biến thành quả bom nổ chậm trong các trận cãi vã sau này.",
+   "context": "Lời khuyên cảnh giác với sự hy sinh một chiều",
+   "limitations": "Giả định mối quan hệ hiện tại chưa thật sự vững chắc",
+   "source_title": "和男朋友异地恋,他让我辞职去他那边,我这边的工作也不错,是在国企上班,最近还有可能升职,我该怎么办?",
+   "excerpt": "千万别辞职。 身边有太多这样的例子，在感情还未牢固的时候，就牺牲自己单向奔赴，90%以上的结果是，牺牲的那一方，会因为去了异地之后的落差感，内心不平衡，最终也没有走到一起。 勉为其难，不如不勉强顺其自然。 我始终觉得，人只有经营好自己，才是对自己以及对另一半最大的负责。 因为一旦在可以选择的情况下做出的牺牲，在日后的遇到困难和争吵时，都会成为定时炸弹。 在没的选择的情况下所做的牺牲，或许还能消解掉",
+   "source_url": "https://www.zhihu.com/question/600243387/answer/3043043900",
+   "author_name": "Notsofat不太胖",
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "contradiction",
+   "claim": "Những ấm ức cũ dễ bùng lại trong cảnh yêu xa và suýt cắt đứt mối quan hệ.",
+   "detail": "Sau tin nhắn đòi chia tay, người kể đã đi hơn hai mươi tiếng tàu xe cuối tuần để hàn gắn. Gặp mặt rồi người yêu cũng nguôi giận, nhưng vòng lặp lôi chuyện cũ ra cãi lại cho thấy khoảng cách khuếch đại mâu thuẫn chưa giải quyết và biến va chạm nhỏ thành nỗi hoài nghi sâu sắc về tương lai.",
+   "context": "Hàn gắn sau trận cãi vã khi yêu xa",
+   "limitations": "Một lần gặp mặt làm lành chưa chứng minh vòng lặp cãi vã đã chấm dứt",
+   "source_title": "到底是什么压垮了异地恋?",
+   "excerpt": "说了分手以后，他给我发了一段话，大概是在痛斥我之前和他吵架说了一些打击他的话，觉得我没那么喜欢他，但那些话都是很久之前说的了，没有异地的时候，我给他道过歉，并且诚挚得改了，没想到异地以后又翻旧账，我真以为是我的错，当即立下的去挽回，还趁周末坐车去找他。 来回一共二十多个小时，周末两天都在车上度过了，我有想过，如果他还是这样冷淡，那我就放弃了。 可见到他以后，他心软了，我们相处得很好，很温馨，像以前",
+   "source_url": "https://www.zhihu.com/question/479681398/answer/2899957479",
+   "author_name": "嘛喔妮妮",
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "challenge",
+   "claim": "Sự hy sinh của người yêu có thể gây ngột ngạt khi nhu cầu của chính bạn đổi thay.",
+   "detail": "Bạn trai của người kể chuyện đã bỏ việc chuyển sang thành phố của cô sau nhiều năm yêu xa, đúng điều cô từng mong muốn. Nhưng khi nhu cầu bản thân đổi khác, cô lại thấy bị trói chặt bởi sự hy sinh của anh, cho thấy cho đi một chiều đôi khi tạo áp lực tội lỗi hơn là gắn kết.",
+   "context": "Cảm giác day dứt sau khi người yêu bỏ việc chuyển sang",
+   "limitations": "Phản ánh tâm lý thay đổi của một trường hợp cụ thể, không phải quy luật chung",
+   "source_title": "男朋友为了我辞职,来到我的城市发展,我却想分手了怎么办?",
+   "excerpt": "要知道从你表述中：异地恋好几年，期间因两人家庭，工作有差异，而分手，但最后通过你的努力，他做出了退让，感情获得了转机。 我认为，你对你们关系中的问题，你对自己的情感需求，有很清晰的认知。 并且你有很强的行动力，所以当时的问题，会以如今，即他辞职，来到你的城市的状态来解决。 只是现在，你的需求发生了转变，而对方却为了你曾经的需求，牺牲自己的利益时。 你感到恐慌，无措，你不知道该如何扭转颠倒错乱的局面",
+   "source_url": "https://www.zhihu.com/question/624869178/answer/3253276168",
+   "author_name": "银子心理有颗树",
+   "tags": [
+    "love",
+    "ldr_move"
+   ]
+  }
+ ],
+ "stress": []
+}

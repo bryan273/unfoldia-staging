@@ -17,6 +17,22 @@ function loadDossierMod() {
   return dossierModPromise;
 }
 
+let fateModPromise = null;
+function loadFateMod() {
+  if (!fateModPromise) {
+    fateModPromise = import("../../fate/index.js").catch(() => null);
+  }
+  return fateModPromise;
+}
+
+let receiptModPromise = null;
+function loadReceiptMod() {
+  if (!receiptModPromise) {
+    receiptModPromise = import("../../receipt/index.js").catch(() => null);
+  }
+  return receiptModPromise;
+}
+
 function el(tag, text, cls) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -146,6 +162,12 @@ const COPY = {
     en: "Featured cast",
     zh: "核心人物",
     id: "Tokoh utama",
+  },
+  fateMapBtn: {
+    vi: "Bản đồ định mệnh",
+    en: "Fate Map",
+    zh: "命运图谱",
+    id: "Peta Takdir",
   },
 };
 
@@ -348,12 +370,14 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
   ensureW2CatalogueCss();
   const lang = activeLang(ctx);
   const signal = ctx.signal;
-  const [, baseL, bundle, view, dossierMod] = await Promise.all([
+  const [, baseL, bundle, view, dossierMod, fateMod, receiptMod] = await Promise.all([
     s03Css(),
     localize(lang),
     loadW2StoryMeta(storyId, signal, lang),
     readStoreFast(ctx.store),
     loadDossierMod(),
+    loadFateMod(),
+    loadReceiptMod(),
   ]);
   if (signal?.aborted || !root.isConnected) return;
 
@@ -362,8 +386,10 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
   const ovStrings = ov?.strings || null;
 
   const t = baseL.t;
+  const ovStats = ov?.statLabels || null;
   const L = {
     ...baseL,
+    statLabel: (k) => (ovStats && Object.hasOwn(ovStats, k) ? ovStats[k] : graph?.statLabels?.[k] || baseL.t(k)),
     text: (k) => (ovStrings && Object.hasOwn(ovStrings, k) ? ovStrings[k] : localeMap[k] ?? baseL.text(k)),
     has: (k) => (!!ovStrings && Object.hasOwn(ovStrings, k)) || k in localeMap || baseL.has(k),
     name: (npcId) => (ovStrings && Object.hasOwn(ovStrings, `${npcId}.name`) ? ovStrings[`${npcId}.name`] : localeMap[`${npcId}.name`] || npcId),
@@ -408,7 +434,11 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
       ? `Kịch bản gốc tiếng Việt đầy đủ (${meta.totalChapters} chương, đa nhánh & ${endTotal} kết cục).`
       : lang === "id" && ov
         ? `Naskah lengkap Bahasa Indonesia (${meta.totalChapters} bab bercabang & ${endTotal} akhir).`
-        : `Authored in Vietnamese (${meta.totalChapters}-chapter branching script, ${endTotal} endings); HUD & controls follow your chosen language.`,
+        : lang === "en" && ov
+          ? `Full localized English script (${meta.totalChapters} branching chapters & ${endTotal} endings).`
+          : lang === "zh" && ov
+            ? `完整中文本地化剧本（${meta.totalChapters} 章多线剧情 · ${endTotal} 种结局）。`
+            : `Authored in Vietnamese (${meta.totalChapters}-chapter branching script, ${endTotal} endings); HUD & controls follow your chosen language.`,
     "w2-hub-lang-note",
   );
 
@@ -479,6 +509,25 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
     });
   };
   actions.append(enter, gallery);
+  if (fateMod?.openFateMapModal) {
+    const fateBtn = el("button", ctext("fateMapBtn", lang), "s03-btn s03-hub-fatemap");
+    fateBtn.type = "button";
+    fateBtn.dataset.fateMapOpen = storyId;
+    fateBtn.onclick = () => {
+      fateMod.openFateMapModal({
+        root: typeof document !== "undefined" && document.body ? document.body : page,
+        storyId,
+        meta,
+        graph,
+        run,
+        storySlot,
+        L,
+        lang,
+        triggerEl: fateBtn,
+      });
+    };
+    actions.append(fateBtn);
+  }
   if (run) {
     const restart = el("button", t("Restart"), "s03-btn ghost restart");
     restart.type = "button";
@@ -547,14 +596,33 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
     lang,
     run,
     compact: false,
+    localizedPremise: ov?.meta?.premise || "",
+  });
+  const fateMapCard = fateMod?.renderFateMapCard?.({
+    root: typeof document !== "undefined" && document.body ? document.body : page,
+    storyId,
+    meta,
+    graph,
+    run,
+    storySlot,
+    L,
+    lang,
+  });
+  const crossModeShelf = receiptMod?.renderCrossModeShelf?.({
+    fromMode: "w2",
+    storyId,
+    tabNum: meta.tabNum,
+    lang,
   });
   page.append(
     nav,
     hero,
     actions,
     ...(dossierCard ? [dossierCard] : []),
+    ...(fateMapCard ? [fateMapCard] : []),
     ...(court ? [court] : []),
     ...(atlas ? [atlas] : []),
+    ...(crossModeShelf ? [crossModeShelf] : []),
   );
 
   root.replaceChildren(page);

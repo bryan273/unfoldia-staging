@@ -1,0 +1,5675 @@
+{
+ "id": "buy_rent",
+ "cat": "money",
+ "order": 17,
+ "category": "Tiền bạc & Đời sống",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": true,
+ "title": "Ký nợ mua nhà 30 năm hay thuê nhà giữ tiền linh hoạt?",
+ "question": "Ký nợ mua nhà 30 năm hay thuê nhà giữ tiền linh hoạt?",
+ "blurb": "Bạn và người ấy đứng trước ngã ba quen thuộc: dồn hết tiền tiết kiệm để vay mua nhà, ở thuê và đầu tư phần dư, hay chờ thêm hai năm. Mỗi lựa chọn đều định hình lại túi tiền, sự tự do và tình cảm của hai người.",
+ "anim": [
+  "apartment",
+  {
+   "time": "dawn",
+   "obj": "mortgage_house"
+  }
+ ],
+ "queries": [
+  "掏空六个钱包 买房 背房贷 还是 租房理财 真实体验"
+ ],
+ "indicators": [
+  {
+   "id": "savings_buffer",
+   "icon": "wallet",
+   "start": 50,
+   "label": "Quỹ tiết kiệm dự phòng",
+   "hint": "Số tiền mặt còn lại sau khi đặt cọc thuê nhà hoặc đóng tiền trả trước mua nhà."
+  },
+  {
+   "id": "monthly_cashflow",
+   "icon": "trending",
+   "start": 50,
+   "label": "Dòng tiền hằng tháng",
+   "hint": "Khoản tiền còn dư sau khi trả chi phí nhà ở mỗi tháng."
+  },
+  {
+   "id": "career_growth",
+   "icon": "briefcase",
+   "start": 50,
+   "label": "Đà phát triển sự nghiệp",
+   "hint": "Triển vọng thu nhập và độ linh hoạt khi đổi việc."
+  },
+  {
+   "id": "relationship_harmony",
+   "icon": "heart",
+   "start": 50,
+   "label": "Sự hòa hợp hai người",
+   "hint": "Mức độ đồng lòng và tin tưởng giữa bạn và người ấy."
+  },
+  {
+   "id": "time_freedom",
+   "icon": "clock",
+   "start": 50,
+   "label": "Sự tự do thời gian",
+   "hint": "Khả năng chuyển việc, đi xa hoặc xoay xở khi có tình huống khẩn cấp."
+  }
+ ],
+ "profile": [
+  {
+   "id": "income_trajectory",
+   "label": "Bạn dự đoán thu nhập của hai người sẽ biến chuyển ra sao trong hai năm tới?",
+   "type": "select",
+   "why": "Tốc độ tăng thu nhập quyết định việc chờ thêm có khả thi không và bạn gánh khoản trả góp tới đâu thì an toàn.",
+   "options": [
+    [
+     "growing",
+     "Tăng đều (thăng chức hoặc cả hai cùng lên lương)"
+    ],
+    [
+     "stable",
+     "Ổn định, tăng nhẹ hằng năm"
+    ],
+    [
+     "uncertain",
+     "Bấp bênh hoặc lên xuống thất thường"
+    ]
+   ],
+   "pillar": "have"
+  },
+  {
+   "id": "family_support",
+   "label": "Sự hỗ trợ tài chính từ hai bên gia đình đang ở mức nào?",
+   "type": "select",
+   "why": "Tiền gia đình giúp nhẹ khoản trả trước, nhưng đôi khi đi kèm ràng buộc và áp lực tâm lý.",
+   "options": [
+    [
+     "generous",
+     "Cho đứt, không kèm điều kiện ràng buộc"
+    ],
+    [
+     "loan",
+     "Cho vay tạm, sau này cần hoàn trả"
+    ],
+    [
+     "none",
+     "Không có hỗ trợ từ gia đình"
+    ]
+   ],
+   "pillar": "have"
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Mua nhà, ký nợ 30 năm",
+   "summary": "Dồn tiền tiết kiệm cá nhân cộng thêm hỗ trợ gia đình để trả trước căn hộ hai phòng ngủ, vay dài hạn 30 năm.",
+   "prologue": "Hai người ngồi quanh bàn ăn, tay cầm máy tính bấm từng con số. Khoản trả trước sẽ vét gần cạn tiền tiết kiệm và phải nhờ tới sự giúp sức của gia đình. Nhưng khoản trả góp hằng tháng, sau khi trừ phần quỹ nhà ở, lại xấp xỉ tiền thuê nhà hiện tại. Bạn chợt hình dung cảnh tự tay sơn lại bức tường nhà mình.",
+   "best": [
+    "Tiền trả góp hằng tháng sau quỹ nhà ở xấp xỉ tiền thuê hiện tại",
+    "Khóa cứng mặt bằng chi phí chỗ ở trong nhiều thập kỷ"
+   ],
+   "costs": [
+    "Quỹ dự phòng cá nhân gần như cạn kiệt ngay khi nhận nhà",
+    "Giảm mạnh sự linh hoạt nếu muốn đổi việc hay chuyển thành phố"
+   ],
+   "assumptions": [
+    "Thu nhập tiếp tục ổn định hoặc tăng trưởng đều",
+    "Không phát sinh chi phí đột biến quá lớn trong nhiều năm đầu"
+   ],
+   "zone": "office_tower",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "mortgage_house"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Ở thuê thông minh, đầu tư phần chênh lệch",
+   "summary": "Tiếp tục thuê một căn hộ dễ chịu và đưa khoản tiền dự định trả trước vào kênh đầu tư thanh khoản cao, phân tán rủi ro.",
+   "prologue": "Bạn đi xem một căn hộ cho thuê nhiều nắng và hợp đồng khá linh hoạt. Chủ nhà trông cũng dễ tính. Bạn nhẩm tính nếu đem khoản tiền lẽ ra dùng trả trước đi đầu tư với mức sinh lời vừa phải, sau vài chục năm có thể vượt giá trị căn nhà. Người ấy cũng thích cảm giác không bị trói chân.",
+   "best": [
+    "Tài sản đầu tư thanh khoản cao, cần tiền có thể rút ngay",
+    "Tự do dịch chuyển để nắm bắt cơ hội nghề nghiệp tốt hơn"
+   ],
+   "costs": [
+    "Giá thuê nhà có xu hướng tăng dần theo thời gian",
+    "Không có áp lực tích lũy bắt buộc như trả nợ gốc hằng tháng"
+   ],
+   "assumptions": [
+    "Lợi nhuận đầu tư vượt tốc độ tăng giá nhà ở khu vực của bạn",
+    "Thị trường thuê nhà duy trì ở mức giá hợp lý"
+   ],
+   "zone": "cafe_table",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
+   "start_event": "b1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "stock_candle"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "Chờ 24 tháng, dồn lực tăng thu nhập",
+   "summary": "Tạm hoãn quyết định mua bán, tập trung thăng tiến và bồi đắp quỹ dự phòng trước khi đánh giá lại từ vị thế vững hơn.",
+   "prologue": "Cả hai thống nhất tạm hoãn hai năm. Bạn vạch ra lộ trình xin lên bậc và các nguồn thu nhập thêm. Mục tiêu là bước vào thị trường nhà ở, hoặc chủ động đứng ngoài, từ thế chủ động. Nhưng chờ đợi cũng mang rủi ro: giá nhà có thể leo thang và sự kiên nhẫn dễ hao mòn.",
+   "best": [
+    "Thu nhập cao hơn giúp tiếp cận điều kiện vay ưu đãi hơn",
+    "Có thêm thời gian dựng quỹ khẩn cấp dày dặn"
+   ],
+   "costs": [
+    "Giá nhà có thể tiếp tục leo cao trong lúc chờ đợi",
+    "Sự lửng lơ kéo dài dễ gây mệt mỏi cho tình cảm"
+   ],
+   "assumptions": [
+    "Thu nhập tăng trưởng đúng như kế hoạch đặt ra",
+    "Mặt bằng thị trường không biến động quá cực đoan"
+   ],
+   "zone": "transit_bridge",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
+   "start_event": "c1",
+   "anim": [
+    "viaduct",
+    {
+     "time": "dusk",
+     "obj": "dual_clock"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Tháng 1",
+   "title": "Khoảnh khắc trao chìa khóa",
+   "narrative": "Ngân hàng duyệt hồ sơ vay. Mẹ của người ấy dúi vào tay bạn một phong bao lì xì đỏ, khóe mắt bà rưng rưng. Tối đó, hai bạn đứng cùng nhau ngoài ban công cầm chùm chìa khóa mới, nhìn ánh đèn phố nhòe đi. Sức nặng ba mươi năm đè lên vai, nhưng bàn tay người ấy thật ấm.",
+   "prompt": "Bạn đánh dấu khởi đầu mới này như thế nào?",
+   "scene": {
+    "caption": "Ban công lúc chạng vạng, chiếc chìa khóa ánh lên trong lòng bàn tay."
+   },
+   "zone": "night_apartment",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Bạn đã chọn neo tương lai của mình tại thành phố này cùng người ấy.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nấu một bữa tối ấm cúng ngay tại nhà mới để ăn mừng.",
+     "tradeoff": "Tốn chút chi phí cho bữa ăn ngon, đổi lại gắn kết tình cảm.",
+     "deltas": {
+      "savings_buffer": -5,
+      "relationship_harmony": 10
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Ấm áp và vững tin",
+       "text": "Hai người cụng ly chúc cho tương lai. Cô ấy bật cười, khiến bạn thấy sẵn sàng đối mặt mọi thứ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 10,
+        "monthly_cashflow": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 70
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Gợn lo thầm kín",
+       "text": "Cô ấy lo lắng về khoản nợ dài hạn. Bạn gạt đi cho nhẹ lòng, nhưng khoảng lặng vẫn còn đó.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -5,
+        "savings_buffer": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "monthly_cashflow": -6,
+        "savings_buffer": -4
+       },
+       "title": "Biến động lãi vay và phí bảo trì chung cư",
+       "text": "Hai tháng sau nhận nhà, khoản phí bảo trì tòa nhà đột xuất đẩy chi phí hằng tháng lên cao."
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Mời bố mẹ cô ấy sang ăn cơm cảm ơn.",
+     "tradeoff": "Gắn bó thêm tình thân gia đình, nhưng tốn kém hơn và dễ nảy sinh áp lực.",
+     "deltas": {
+      "savings_buffer": -10,
+      "relationship_harmony": 12
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Phúc lành từ gia đình",
+       "text": "Bố cô ấy vỗ vai bạn đầy tin tưởng. Bạn cảm nhận được điểm tựa từ đại gia đình.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 12,
+        "savings_buffer": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Áp lực không thành lời",
+       "text": "Mẹ cô ấy khéo léo nhắc tới chuyện sớm có cháu. Bữa tối khép lại bằng những nụ cười gượng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -5,
+        "savings_buffer": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ],
+     "flags": [
+      "inspected_building"
+     ],
+     "threatens": [
+      "financial_floor"
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Cùng lập quỹ sửa sang và sắm sửa nội thất.",
+     "tradeoff": "Giữ kỷ luật tiết kiệm, nhưng trì hoãn tiện nghi và dễ va chạm về ưu tiên chi tiêu.",
+     "deltas": {
+      "savings_buffer": 5,
+      "monthly_cashflow": -5,
+      "relationship_harmony": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Mục tiêu chung",
+       "text": "Hai người thống nhất xong hạn mức chi tiêu. Cô ấy mỉm cười, cả hai như một đội ăn ý.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 5,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Lệch pha ngân sách",
+       "text": "Cô ấy muốn sắm nội thất mới ngay; bạn muốn giữ tiền phòng thân. Cuộc tranh luận nóng lên.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "monthly_cashflow": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ],
+     "threatens": [
+      "relationship_trust",
+      "financial_floor"
+     ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "profile": {
+         "family_support": "generous"
+        }
+       }
+      ]
+     },
+     "label": "Khóa riêng quỹ dự phòng 12 tháng trả góp trước khi mua nội thất.",
+     "tradeoff": "Hoãn sắm sửa tiện nghi nửa năm để đổi lấy lớp bảo vệ vững chắc cho cả hai.",
+     "lockReason": "Cần quỹ tiền mặt vững vàng hoặc sự hậu thuẫn rộng rãi từ gia đình.",
+     "deltas": {
+      "savings_buffer": 4,
+      "monthly_cashflow": 4,
+      "relationship_harmony": 4
+     },
+     "artObj": "mortgage_house",
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Tài khoản dự phòng làm dịu nỗi lo trả góp",
+       "text": "Nhìn 12 tháng tiền nhà nằm riêng biệt giúp hai bạn yên tâm thật sự ngay từ đêm đầu tiên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 6,
+        "relationship_harmony": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Phòng khách trống thử thách sự kiên nhẫn",
+       "text": "Tài chính rất an toàn, dù việc ngồi tạm bàn ghế gấp gây vài lời than nhỏ cuối tuần.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 8,
+        "relationship_harmony": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ],
+     "next": "a2a"
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "delayed_consequence"
+   ],
+   "deadline": "Chốt giao dịch 30 ngày",
+   "variants": [
+    {
+     "id": "v_unc",
+     "if": {
+      "profile": {
+       "income_trajectory": "uncertain"
+      }
+     },
+     "title": "Cầm chìa khóa trên nền thu nhập bấp bênh",
+     "narrative": "Cầm chìa khóa căn hộ mang lại cảm giác ấm áp, nhưng dự báo thu nhập hai năm tới chưa chắc chắn khiến mỗi kỳ trả góp trở thành tiếng đồng hồ đếm ngược."
+    },
+    {
+     "id": "v_solo",
+     "if": {
+      "profile": {
+       "family_support": "none"
+      }
+     },
+     "title": "Tự lực từng đồng đặt cọc",
+     "narrative": "Không có hỗ trợ tài chính từ gia đình, khoản đặt cọc vừa vét gần sạch quỹ dự phòng của hai người. Nhìn ra ban công đêm nay, niềm tự hào đi cùng nỗi mong manh."
+    }
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Tháng 4",
+   "title": "Ổn định nếp nhà",
+   "narrative": "Bạn sơn phòng khách màu xanh xô thơm dịu mắt. Bạn bè đến chơi đều khen ấm cúng như một mái nhà thật sự. Nhưng khoản trả góp hằng tháng bóp nghẹt mọi dự định ngẫu hứng. Người ấy bắt đầu lướt xem tin tuyển dụng ở thành phố khác, và khoảng cách lặng lẽ lớn dần.",
+   "prompt": "Bạn xử lý những vết rạn đầu tiên này như thế nào?",
+   "scene": {
+    "caption": "Phòng khách còn vài thùng đồ chưa dỡ hết bên bức tường màu xanh dịu."
+   },
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Sự ổn định bạn vừa mua được đi kèm những cái giá ít ai lường trước.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ủng hộ cô ấy theo đuổi cơ hội việc làm mới.",
+     "tradeoff": "Tôn trọng bước tiến của cô ấy, nhưng đối diện nguy cơ yêu xa và áp lực tài chính.",
+     "deltas": {
+      "career_growth": 12,
+      "relationship_harmony": -10,
+      "monthly_cashflow": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cô ấy chọn ở lại",
+       "text": "Cô ấy từ chối lời mời đó, nhưng âm thầm trách bạn đã không hết lòng cổ vũ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": -12,
+        "career_growth": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Cô ấy rời đi",
+       "text": "Cô ấy nhận việc ở thành phố khác. Bạn ở lại một mình giữa căn hộ vang vọng tiếng tĩnh lặng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -12,
+        "career_growth": 12,
+        "monthly_cashflow": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Khuyên cô ấy ở lại vì khoản vay mua nhà chung.",
+     "tradeoff": "Đặt ổn định tài chính lên trước, nhưng dễ làm tổn thương lòng tin.",
+     "deltas": {
+      "relationship_harmony": -12,
+      "monthly_cashflow": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Gật đầu miễn cưỡng",
+       "text": "Cô ấy ở lại, nhưng nỗi ấm ức âm thầm tích tụ khiến cả hai luôn dè chừng nhau.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": -10,
+        "monthly_cashflow": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cô ấy giận dữ bỏ đi",
+       "text": "Cô ấy trách bạn coi trọng căn hộ hơn cả mình rồi lập tức thu xếp hành lý rời đi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -12,
+        "monthly_cashflow": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề nghị tạm giãn ra một thời gian để bình tâm suy nghĩ.",
+     "tradeoff": "Tạo khoảng lặng nhìn lại, nhưng tiềm ẩn rủi ro rạn nứt vĩnh viễn.",
+     "deltas": {
+      "relationship_harmony": -10,
+      "time_freedom": 10,
+      "monthly_cashflow": -5
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Khoảng lặng giúp nhìn rõ lòng mình",
+       "text": "Sau một tháng tách nhau, cả hai nhận ra vẫn muốn cùng nhau cố gắng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 5,
+        "time_freedom": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Xa nhau mãi mãi",
+       "text": "Quãng giãn cách biến thành chia tay thật. Bạn rao bán căn hộ với lòng trĩu nặng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -12,
+        "savings_buffer": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "label": "Đàm phán tái cấp vốn sớm nhờ hồ sơ thẩm định và quỹ dự phòng",
+     "tradeoff": "Dùng đệm tiết kiệm để khóa mức lãi vay nhẹ hơn trước khi mặt bằng lãi tăng.",
+     "if": {
+      "any": [
+       {
+        "flag": "inspected_building"
+       },
+       {
+        "min": {
+         "savings_buffer": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "savings_buffer": 6,
+      "monthly_cashflow": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Tái cấp vốn giúp giảm áp lực dòng tiền",
+       "text": "Khoản dự phòng giúp bạn chốt được mức lãi suất dễ thở hơn.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "resource_allocation"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Tháng 4",
+   "title": "Cơn bão đầu tiên",
+   "narrative": "Bình nước nóng bất ngờ bục vỡ. Hóa đơn sửa chữa quét sạch quỹ khẩn cấp. Sự lo âu của người ấy bùng lên, hai người cáu gắt với nhau bên hộp cơm gọi về. Căn hộ bỗng không giống tổ ấm mà giống một chiếc bẫy khóa chặt hai người.",
+   "prompt": "Bạn xoay xở thế nào trước sự cố này?",
+   "scene": {
+    "caption": "Sàn bếp lênh láng nước, xô chậu đặt khắp nơi."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Những chi phí ngầm khi sở hữu nhà ập xuống nhanh và rát hơn bạn tưởng.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Quẹt thẻ tín dụng để sửa chữa ngay.",
+     "tradeoff": "Giải quyết xong trước mắt, nhưng gánh thêm nợ lãi và căng thẳng.",
+     "deltas": {
+      "savings_buffer": -12,
+      "monthly_cashflow": -10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Vá lỗi thần tốc",
+       "text": "Thợ sửa xong xuôi. Bạn thở phào một nhịp, nhưng bóng dáng khoản nợ mới vẫn treo lơ lửng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -12,
+        "monthly_cashflow": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Vòng xoáy nợ nần",
+       "text": "Kỳ sao kê thẻ tín dụng tới hạn. Hai người lại nổ ra cãi vã chuyện tiền nong.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "monthly_cashflow": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hỏi vay tạm ngắn hạn từ gia đình.",
+     "tradeoff": "Dập được khủng hoảng ngay lập tức, nhưng mang cảm giác ngại ngùng vì phải nhờ vả.",
+     "deltas": {
+      "savings_buffer": -5,
+      "relationship_harmony": -10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a3b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Gia đình dang tay giúp",
+       "text": "Bố mẹ cô ấy chuyển tiền cho mượn, nhưng không khí gượng gạo vẫn bám theo.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -5,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Bị từ chối",
+       "text": "Gia đình không xoay kịp. Bạn thấy hụt hẫng và đơn độc giữa khó khăn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -12,
+        "savings_buffer": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bán bớt khoản đầu tư để bù chi phí.",
+     "tradeoff": "Tránh được nợ nần, nhưng mất đi tài sản linh hoạt và cơ hội sinh lời về sau.",
+     "deltas": {
+      "savings_buffer": -10,
+      "career_growth": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Bán cắt lỗ giữa chừng",
+       "text": "Bạn bán cổ phiếu đúng lúc lỗ. Nhà sửa xong nhưng bạn thấy mình bị kéo lùi cả chặng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -10,
+        "career_growth": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bán đúng đáy thị trường",
+       "text": "Bạn buộc phải bán ở vùng giá thấp. Khoản lỗ làm bạn xót hơn cả tiền sửa nhà.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -12,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Tháng 8",
+   "title": "Chặng giữa lê thê",
+   "narrative": "Nếp sống dần thành khuôn. Bạn sơn xong phòng ngủ thứ hai và mời bạn bè ăn tân gia. Nhưng ngân sách hằng tháng quá chật chội, những buổi hẹn hò thưa dần. Người ấy nhắc tới cô bạn thuê nhà và thoải mái đi du lịch, khiến cả hai tự hỏi mình chọn đúng hay sai.",
+   "prompt": "Bạn làm gì để giữ ngọn lửa tình cảm?",
+   "scene": {
+    "caption": "Phòng khách với mảng tường sơn dở và mấy hộp cơm mang về."
+   },
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Guồng quay chi tiêu chật hẹp thử thách sự gắn bó của hai người.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Lên lịch một chuyến đi cuối tuần thật tiết kiệm.",
+     "tradeoff": "Hâm nóng tình cảm, chấp nhận trích một phần tiền lẽ ra để dành.",
+     "deltas": {
+      "savings_buffer": -10,
+      "relationship_harmony": 12
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tươi mới trở lại",
+       "text": "Chuyến đi nhắc hai bạn nhớ vì sao mình chọn nhau. Cả hai trở về nhẹ nhõm hẳn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 12,
+        "savings_buffer": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nghỉ dưỡng mà lòng bất an",
+       "text": "Hai người lại cãi nhau vì tiền nong ngay trong chuyến đi, làm mất hết niềm vui.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -5,
+        "savings_buffer": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhận thêm việc ngoài giờ để tăng thu nhập.",
+     "tradeoff": "Giảm bớt áp lực ví tiền, nhưng rút ngắn thời gian ở cạnh nhau.",
+     "deltas": {
+      "monthly_cashflow": 12,
+      "time_freedom": -10,
+      "relationship_harmony": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Có thêm nguồn thu phụ",
+       "text": "Tiền về giúp thở phào hơn, nhưng bạn rã rời và ít tâm trí trò chuyện.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cashflow": 12,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kiệt sức",
+       "text": "Bạn lỡ gắt lên với cô ấy vì chuyện nhỏ nhặt. Sự căng thẳng lộ rõ từng ngày.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "time_freedom": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ngồi lại nói thẳng về thứ tự ưu tiên của cả hai.",
+     "tradeoff": "Chấp nhận rủi ro đụng chạm, nhưng có cơ hội hiểu nhau sâu hơn.",
+     "deltas": {
+      "relationship_harmony": 5,
+      "time_freedom": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Sáng tỏ lòng nhau",
+       "text": "Hai người trút hết nỗi niềm và thấy xích lại gần hơn. Một tảng đá lớn được nhấc khỏi ngực.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 10,
+        "time_freedom": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Khơi lại vết xước cũ",
+       "text": "Cuộc trò chuyện vô tình chạm lại mâu thuẫn cũ, khiến hai người càng xa hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "time_freedom": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "inspected_building"
+     },
+     "title": "Chặng giữa dài (Có quỹ dự phòng)"
+    }
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Tháng 12",
+   "title": "Giờ cân đo cuối năm",
+   "narrative": "Tròn một năm. Giá căn hộ có nhích lên, nhưng tiền mặt dự phòng của bạn vẫn mỏng. Người ấy ngồi xuống nói thật: cô ấy vừa nhận lời mời sang nước ngoài làm việc. Cô ấy hỏi bạn có đi cùng không, hay căn hộ này quan trọng hơn. Chìa khóa bỗng nặng trĩu trong túi áo.",
+   "prompt": "Bạn lựa chọn thế nào?",
+   "scene": {
+    "caption": "Bàn bếp quen thuộc, hai tách trà nguội lạnh và chiếc chìa khóa đặt ở giữa."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Sự ổn định bạn vừa dựng nên giờ đối đầu trực diện với ước mơ của cô ấy.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Bán căn hộ để đi cùng cô ấy.",
+     "tradeoff": "Chọn tình yêu trên sự ổn định, chấp nhận mất mái nhà vừa xây và bước vào vùng bất định.",
+     "deltas": {
+      "savings_buffer": 12,
+      "relationship_harmony": 12,
+      "career_growth": -10
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Hành trình mới",
+       "text": "Bạn bán nhà rồi chuyển sang nước ngoài cùng cô ấy. Đầy thử thách, nhưng hai người ở bên nhau.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 12,
+        "relationship_harmony": 12,
+        "career_growth": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Lạc nhịp khi chuyển đổi",
+       "text": "Cuộc dịch chuyển gây nhiều áp lực khiến bạn thoáng nghĩ liệu mình có sai lầm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -5,
+        "career_growth": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đề nghị cô ấy ở lại và cùng giữ cam kết.",
+     "tradeoff": "Giữ được căn nhà, nhưng đối mặt nguy cơ cô ấy mang nỗi ấm ức kéo dài.",
+     "deltas": {
+      "relationship_harmony": -10,
+      "savings_buffer": 5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cô ấy chọn ở lại",
+       "text": "Cô ấy tạm ở lại lúc này, nhưng khát khao đi xa vẫn âm ỉ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": -10,
+        "savings_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cô ấy rời đi",
+       "text": "Cô ấy nhận lời đi làm xa. Bạn ở lại giữa căn hộ rộng và sự tĩnh lặng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -12,
+        "savings_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề xuất thử yêu xa một giai đoạn.",
+     "tradeoff": "Giữ cả hai phương án mở, nhưng đối mặt nguy cơ tình cảm phai nhạt dần.",
+     "deltas": {
+      "relationship_harmony": -5,
+      "time_freedom": 10,
+      "monthly_cashflow": -5
+     },
+     "zone": "airport_gate",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Vẫn giữ được nhịp",
+       "text": "Xa cách không dễ, nhưng những chuyến thăm đều đặn giúp hai người vẫn đứng vững.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 5,
+        "time_freedom": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Lặng lẽ xa nhau",
+       "text": "Các cuộc gọi cứ thưa dần rồi cả hai tự hiểu mọi chuyện đã khép lại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -12,
+        "time_freedom": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Tháng 1",
+   "title": "Khoản tiền thuê nhà đầu tiên",
+   "narrative": "Chủ nhà mỉm cười trao chìa khóa. Người ấy khẽ siết tay bạn khi bước vào phòng khách tràn nắng. Nhưng lúc ngồi xuống chuyển khoản tiền thuê tháng đầu, một tiếng nói nhỏ vang lên trong đầu: 'Liệu mình có đang ném tiền qua cửa sổ không?'",
+   "prompt": "Bạn đối diện khoản thanh toán đầu tiên này thế nào?",
+   "scene": {
+    "caption": "Nắng tràn qua khung cửa sổ căn hộ trống khi bạn ngồi bệt trên sàn mở laptop."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Bạn tin vào chiến lược của mình, nhưng lần chuyển tiền đầu tiên vẫn giống một bước nhảy niềm tin.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Trả tiền thuê và lập tức đầu tư phần chênh lệch",
+     "tradeoff": "Bạn thấy tự hào vì giữ kỷ luật, nhưng số dư đầu tư còn nhỏ và tuần sau thị trường bất ngờ đỏ sàn.",
+     "deltas": {
+      "savings_buffer": 5,
+      "monthly_cashflow": -5,
+      "relationship_harmony": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Khởi đầu vững nhịp",
+       "text": "Người ấy gật đầu tán thành khi bạn cài lệnh chuyển khoản tự động. Khoản đầu tư nhỏ giống như hạt giống đầu tiên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 5,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Chột dạ vì thị trường giảm",
+       "text": "Thị trường đi xuống khiến người ấy nghi ngờ chiến lược. Bạn chợt phân vân liệu ở thuê có phải sai lầm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -5,
+        "monthly_cashflow": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Trả tiền thuê nhưng hoãn đầu tư để giữ tiền mặt phòng thân",
+     "tradeoff": "Bạn thấy an tâm hơn khi tiền mặt nằm sẵn trong ngân hàng, nhưng người ấy lo bạn thiếu quyết tâm.",
+     "deltas": {
+      "savings_buffer": 10,
+      "monthly_cashflow": 5,
+      "relationship_harmony": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lớp đệm tiền mặt",
+       "text": "Quỹ khẩn cấp dày lên trông thấy, nhưng người ấy cảm thấy kế hoạch đầu tư đang bị chững lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 10,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Căng thẳng nhen nhóm",
+       "text": "Người ấy trách bạn đang chùn bước so với thỏa thuận ban đầu. Buổi tối kết thúc trong im lặng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "monthly_cashflow": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề nghị chia tiền thuê theo tỷ lệ thu nhập",
+     "tradeoff": "Bạn thấy cách chia này công bằng, nhưng người ấy thu nhập thấp hơn nên cảm thấy áp lực.",
+     "deltas": {
+      "monthly_cashflow": 10,
+      "relationship_harmony": -10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Chia đều hợp tình hợp lý",
+       "text": "Sau cuộc nói chuyện thẳng thắn, cả hai chốt mức chia theo thu nhập. Rõ ràng nhưng vẫn hơi ngượng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cashflow": 10,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cashflow": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Ấm ức ngầm",
+       "text": "Người ấy đồng ý nhưng có cảm giác bạn đang so đo từng đồng. Không khí trở nên nặng nề.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -12,
+        "monthly_cashflow": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "label": "Cài chuyển tiền vào quỹ chỉ số tự động ngay sáng ngày trả tiền thuê.",
+     "tradeoff": "Biến việc ở thuê thành kỷ luật tích sản tự động, đổi lại cắt giảm tiền du lịch tự do.",
+     "lockReason": "Yêu cầu có quỹ dự phòng ban đầu vững vàng.",
+     "deltas": {
+      "savings_buffer": 6,
+      "time_freedom": 4
+     },
+     "artObj": "stock_candle",
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Kế hoạch tự động xóa bỏ tranh cãi hằng tháng",
+       "text": "Cả hai nhìn tài sản thanh khoản sinh lời đều đặn mà không phải cãi nhau mỗi kỳ chi tiêu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 8,
+        "relationship_harmony": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Ngân sách siết chặt hơi thiếu thoải mái",
+       "text": "Danh mục tăng tốt, nhưng việc cắt hai chuyến nghỉ dưỡng khiến hai người phải ngồi bàn lại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 6,
+        "time_freedom": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ],
+     "next": "b2a"
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ],
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Giữ dòng tiền sống",
+     "narrative": "Ký hợp đồng thuê linh hoạt giúp khoản dự phòng mỏng không bị chôn chặt vào bê tông. Dù vậy, đọc tin bất động sản mỗi sáng vẫn dễ khiến lòng chùng xuống."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Lợi thế thanh khoản chủ động",
+     "narrative": "Với khoản dự trữ vững vàng để đầu tư thanh khoản, việc thuê nhà giống một chiến lược chủ động hơn là bị động. Bạn đời hỏi khẽ hai người định giữ sự linh hoạt này bao lâu."
+    }
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Tháng 4",
+   "title": "Đà tăng tốc",
+   "narrative": "Bốn tháng trôi qua, tài khoản đầu tư tăng trưởng đều. Người ấy rủ đi chơi cuối tuần để ăn mừng. Nhưng đúng lúc này, công ty mở ra cơ hội thăng chức đòi hỏi làm thêm giờ và công tác nhiều hơn.",
+   "prompt": "Bạn cân bằng tham vọng nghề nghiệp với đời sống chung như thế nào?",
+   "scene": {
+    "caption": "Bạn và người ấy cụng ly rượu vang bình dân ngoài ban công, đèn thành phố lấp lánh bên dưới."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Kế hoạch đang chạy êm, nhưng cơ hội mới lại thử thách thứ tự ưu tiên.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nắm ngay cơ hội thăng chức",
+     "tradeoff": "Thu nhập và vị thế đi lên, nhưng thời gian cho người ấy ít hẳn khiến tình cảm căng thẳng.",
+     "deltas": {
+      "career_growth": 12,
+      "monthly_cashflow": 10,
+      "time_freedom": -10,
+      "relationship_harmony": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Leo lên nấc thang mới",
+       "text": "Bạn được thăng chức. Người ấy mừng cho bạn nhưng không giấu nổi cảm giác lẻ loi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_growth": 12,
+        "monthly_cashflow": 10,
+        "time_freedom": -10,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_growth": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Áp lực lộ rõ",
+       "text": "Những tối tăng ca kéo dài làm người ấy kiệt sức. Các cuộc cãi vã xuất hiện dày hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_growth": 12,
+        "monthly_cashflow": 10,
+        "time_freedom": -12,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Từ chối thăng chức để giữ nhịp sống chung",
+     "tradeoff": "Bạn giữ được sự êm ấm và thời gian tự do, nhưng sự nghiệp chững lại và bạn thoáng tiếc nuối.",
+     "deltas": {
+      "career_growth": -10,
+      "time_freedom": 10,
+      "relationship_harmony": 10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Đặt hai đứa lên trước",
+       "text": "Người ấy trân trọng sự lựa chọn của bạn. Bạn thấy nhẹ lòng nhưng đôi lúc vẫn ngoái nhìn cơ hội cũ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_growth": -10,
+        "time_freedom": 10,
+        "relationship_harmony": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Tiếc nuối giấu kín",
+       "text": "Bạn bảo không sao đâu, nhưng người ấy cảm nhận rõ nét hụt hẫng. Không khí vừa ngọt vừa đắng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_growth": -10,
+        "time_freedom": 10,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_growth": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đàm phán lịch làm việc linh hoạt",
+     "tradeoff": "Bạn thử giữ cả hai đầu, nhưng cách thương lượng này khá mạo hiểm và dễ làm sếp phật ý.",
+     "deltas": {
+      "career_growth": 5,
+      "time_freedom": 5,
+      "relationship_harmony": 5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Thỏa thuận linh hoạt thành công",
+       "text": "Sếp đồng ý cho thử nghiệm một giai đoạn. Bạn lạc quan hơn hẳn còn người ấy thở phào nhẹ nhõm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_growth": 5,
+        "time_freedom": 5,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_growth": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Được một nửa kỳ vọng",
+       "text": "Bạn nới được phần nào thời gian nhưng chưa trọn vẹn. Người ấy ủng hộ nhưng bạn vẫn thấy chưa đủ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_growth": 5,
+        "time_freedom": 5,
+        "relationship_harmony": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_freedom": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Tháng 4",
+   "title": "Xung đột",
+   "narrative": "Tài khoản đầu tư đứng yên nhiều tuần khiến người ấy sốt ruột: 'Lẽ ra giờ mình đã có nhà riêng rồi.' Nỗi hoài nghi đè nặng, đúng lúc xe của bạn hỏng nặng và hóa đơn sửa chữa ăn lẹm vào tiền tiết kiệm.",
+   "prompt": "Bạn xử lý cú trượt này ra sao?",
+   "scene": {
+    "caption": "Bạn ngồi bên bàn bếp cùng xấp hóa đơn, chìa khóa xe nằm trơ trọi giữa hai người."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Những khoản chi bất ngờ thử thách bản lĩnh của lựa chọn giữ tiền linh hoạt.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Rút quỹ khẩn cấp ra trả tiền sửa xe",
+     "tradeoff": "Giải quyết gọn trước mắt nhưng quỹ dự phòng mỏng đi, làm người ấy lo ngại cho các cú sốc sau.",
+     "deltas": {
+      "savings_buffer": -12,
+      "monthly_cashflow": -5,
+      "relationship_harmony": -5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Vượt qua trước mắt",
+       "text": "Xe sửa xong, nhưng người ấy bắt đầu chất vấn sự mỏng manh của lớp đệm tài chính.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -12,
+        "monthly_cashflow": -5,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Hụt sâu thêm",
+       "text": "Chi phí đội lên ngoài dự tính, buộc bạn phải trích tạm tiền thuê nhà tháng sau.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -12,
+        "monthly_cashflow": -10,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Quẹt thẻ tín dụng để giữ nguyên tiền mặt",
+     "tradeoff": "Bạn giữ được số dư tiết kiệm nhưng mang thêm nợ lãi, khiến người ấy bất an.",
+     "deltas": {
+      "savings_buffer": 0,
+      "monthly_cashflow": -10,
+      "relationship_harmony": -5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Gánh nặng trả góp mới",
+       "text": "Thẻ tín dụng trả xong hóa đơn nhưng để lại khoản nợ hằng tháng làm người ấy lo âu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 0,
+        "monthly_cashflow": -10,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cashflow": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Chóng mặt vì tiền lãi",
+       "text": "Người ấy nhẩm tính lãi suất thẻ mà lo thắt ruột. Tranh cãi nhanh chóng bùng phát.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 0,
+        "monthly_cashflow": -12,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bán bớt khoản đầu tư để trả dứt điểm",
+     "tradeoff": "Tránh được nợ nần và giữ dòng tiền ổn, nhưng phải chốt lỗ khiến người ấy xót nhìn số dư giảm.",
+     "deltas": {
+      "savings_buffer": -5,
+      "monthly_cashflow": 0,
+      "relationship_harmony": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b3b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Chấp nhận cắt lỗ",
+       "text": "Bạn bán ra đúng vùng giá thấp. Người ấy nhăn mặt khi thấy con số tài khoản sụt giảm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -5,
+        "monthly_cashflow": 0,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Tiếc nuối muộn màng",
+       "text": "Tuần sau thị trường bật tăng trở lại. Cả hai nhìn nhau đầy tiếc rẻ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -5,
+        "monthly_cashflow": 0,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Tháng 8",
+   "title": "Hồi phục và nhìn lại",
+   "narrative": "Tám tháng trôi qua, bạn đã đi qua cơn bão. Các khoản đầu tư dần hồi phục và người ấy bắt đầu tin lại vào kế hoạch. Đúng lúc này, gia đình ở quê gặp chuyện khẩn cấp cần bay về và lo chi phí.",
+   "prompt": "Bạn xoay xở hỗ trợ gia đình thế nào mà không làm vỡ kế hoạch tài chính?",
+   "scene": {
+    "caption": "Bạn gấp đồ vào vali trong phòng ngủ, sau lưng là ánh nhìn lo âu của người ấy."
+   },
+   "zone": "airport_gate",
+   "action": "wait_luggage",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "suitcase",
+   "why": {
+    "text": "Trách nhiệm gia đình thử thách sức bền tài chính lẫn sự thấu hiểu của hai người.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Dùng tiền tiết kiệm lo cho chuyến đi",
+     "tradeoff": "Lo trọn vẹn cho gia đình nhưng quỹ dự phòng lại sụt xuống, làm người ấy lo vòng lặp tái diễn.",
+     "deltas": {
+      "savings_buffer": -10,
+      "relationship_harmony": -5,
+      "time_freedom": -5
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Gia đình là trên hết",
+       "text": "Bạn lên đường kịp lúc, nhưng người ấy ở nhà căng thẳng vì áp lực tiền bạc.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -10,
+        "relationship_harmony": -5,
+        "time_freedom": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Không khí nặng nề khi về",
+       "text": "Người ấy mang nỗi ấm ức âm thầm trước mức sụt giảm tài chính.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -12,
+        "relationship_harmony": -10,
+        "time_freedom": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Vay người thân hoặc dùng tạm thẻ tín dụng",
+     "tradeoff": "Giữ nguyên khoản tiết kiệm nhưng gánh thêm nợ, làm người ấy không thoải mái.",
+     "deltas": {
+      "savings_buffer": 0,
+      "monthly_cashflow": -10,
+      "relationship_harmony": -10
+     },
+     "zone": "airport_gate",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lại mang thêm nợ",
+       "text": "Khoản vay xoay kịp nhưng lãi phát sinh hằng tháng khiến người ấy bất an.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 0,
+        "monthly_cashflow": -10,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cashflow": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Sứt mẻ lòng tin",
+       "text": "Việc vay mượn tạo vết rạn khi người ấy chất vấn kỷ luật tài chính của bạn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 0,
+        "monthly_cashflow": -12,
+        "relationship_harmony": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bán một phần đầu tư để lo chuyến về quê",
+     "tradeoff": "Không vướng nợ nần nhưng phải chốt lệnh sớm, khiến số dư đầu tư lại hụt xuống.",
+     "deltas": {
+      "savings_buffer": -5,
+      "monthly_cashflow": 0,
+      "relationship_harmony": -5
+     },
+     "zone": "airport_gate",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Chấp nhận cắt lỗ",
+       "text": "Bạn bán ra đúng vùng giá thấp. Người ấy nhăn mặt khi thấy con số tài khoản sụt giảm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -5,
+        "monthly_cashflow": 0,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Tiếc nuối muộn màng",
+       "text": "Tuần sau thị trường bật tăng trở lại. Cả hai nhìn nhau đầy tiếc rẻ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -5,
+        "monthly_cashflow": 0,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Tháng 12",
+   "title": "Tổng kết tròn một năm",
+   "narrative": "Một năm đã qua. Hai người ngồi cạnh nhau nhìn danh mục đầu tư và quỹ dự phòng. Con số chưa cao như kỳ vọng ban đầu, nhưng bù lại không phải gánh món nợ 30 năm. Người ấy hỏi: 'Tính ra mình có ổn hơn không?'",
+   "prompt": "Bạn chọn hướng đi nào cho năm thứ hai?",
+   "scene": {
+    "caption": "Ngồi ngoài ban công lúc hoàng hôn, phía xa là ánh đèn thành phố, trên đùi là laptop mở bảng tài sản."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Một năm ở thuê và đầu tư cho kết quả đan xen, nhưng dạy bạn rất nhiều điều thực tế.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tiếp tục giữ chiến lược thuê nhà và đầu tư",
+     "tradeoff": "Bạn kiên định với sự linh hoạt tài chính, dù người ấy vẫn lo về điểm tựa lâu dài.",
+     "deltas": {
+      "savings_buffer": 5,
+      "monthly_cashflow": 5,
+      "relationship_harmony": -5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đồng lòng giữ vững",
+       "text": "Cả hai thống nhất đi tiếp thêm một chặng nữa với tâm thế rõ ràng hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 5,
+        "monthly_cashflow": 5,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Gợn lo vẫn còn",
+       "text": "Người ấy gật đầu nhưng còn do dự. Bạn nhận rõ sự băn khoăn chưa tan hết.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 5,
+        "monthly_cashflow": 5,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chuyển hướng sang kế hoạch mua nhà",
+     "tradeoff": "Bạn từ bỏ lợi thế tiền mặt linh hoạt để vay mua nhà, đổi lại người ấy thấy an tâm hơn.",
+     "deltas": {
+      "savings_buffer": -12,
+      "monthly_cashflow": -12,
+      "relationship_harmony": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bước sang trang mới",
+       "text": "Hai người bắt đầu đi xem nhà. Người ấy hào hứng còn bạn thấm thía sức nặng khoản nợ sắp tới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -12,
+        "monthly_cashflow": -12,
+        "relationship_harmony": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Chùn bước giữa chừng",
+       "text": "Bắt tay tìm hiểu mới thấy cả hai vẫn đầy bất an. Căng thẳng hiện rõ trong từng cuộc bàn bạc.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -12,
+        "monthly_cashflow": -12,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tạm dừng tranh luận, sáu tháng sau đánh giá lại",
+     "tradeoff": "Bạn hoãn quyết định để hạ nhiệt áp lực, nhưng khiến người ấy thất vọng vì thiếu hướng dứt khoát.",
+     "deltas": {
+      "time_freedom": 5,
+      "relationship_harmony": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Khoảng nghỉ tạm thời",
+       "text": "Hai người hẹn sáu tháng nữa mở lại chuyện này. Người ấy còn hoài nghi nhưng tạm dịu xuống.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "time_freedom": 5,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "time_freedom": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bùng nổ thất vọng",
+       "text": "Người ấy trách bạn cứ né tránh cam kết lâu dài. Cuộc nói chuyện nhanh chóng trở nên gay gắt.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "time_freedom": 5,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Tháng 1",
+   "title": "Lời hẹn hai năm",
+   "narrative": "Hai người ngồi tại bàn bếp với bảng tính mở sẵn ở giữa. Kế hoạch rất gọn: đợi 24 tháng, tăng thu nhập rồi mới chốt. Nhưng vừa dứt lời, bạn thoáng thấy bóng nghi ngờ lướt qua mắt họ. Liệu kiên nhẫn có đủ để dựng nên một mái nhà?",
+   "prompt": "Bạn neo giữ quãng thời gian chờ đợi này bằng cách nào?",
+   "scene": {
+    "caption": "Bàn bếp yên tĩnh trong nắng sớm, laptop mở sẵn bên hai tách cà phê."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Một kế hoạch chung cần một thói quen đồng hành đều đặn để đi qua nhiều tháng chờ đợi.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Cùng nhau phác thảo lộ trình 24 tháng thật chi tiết",
+     "tradeoff": "Có lộ trình rõ ràng, nhưng dễ trở nên cứng nhắc khi cuộc sống phát sinh biến số.",
+     "deltas": {
+      "savings_buffer": 5,
+      "relationship_harmony": 5,
+      "time_freedom": -5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tờ lộ trình đầy kỳ vọng",
+       "text": "Bạn in bảng kế hoạch dán lên cánh tủ lạnh. Họ mỉm cười lần tay theo từng mốc thăng tiến. Tạm thời, bản kế hoạch giống như một lời hứa đẹp.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 5,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Va chạm từ từng con số nhỏ",
+       "text": "Họ nghi ngờ cột thu nhập phụ là quá lạc quan. Một trận tranh cãi nhỏ nổ ra làm tờ kế hoạch nhàu góc trên bàn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -5,
+        "savings_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      }
+     ],
+     "threatens": [
+      "autonomy"
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đặt lịch hẹn trò chuyện mỗi tháng cùng ly rượu vang và sự thẳng thắn",
+     "tradeoff": "Tình cảm được nuôi dưỡng sâu hơn, dù các con số tài chính ít bị soi gắt hơn.",
+     "deltas": {
+      "relationship_harmony": 10,
+      "savings_buffer": 2,
+      "career_growth": -2
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Nâng ly vì nhịp đồng hành",
+       "text": "Mỗi tháng hai người cụng ly ghi nhận tiến độ. Men rượu dịu giúp cả hai dễ mở lòng chia sẻ nỗi sợ giấu kín. Kế hoạch trở nên sống động hơn hẳn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 10,
+        "savings_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 65
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Quá chén hóa cãi vã",
+       "text": "Một buổi tổng kết biến thành trận cãi nhau về thói quen chi tiêu. Họ bỏ ra ngoài, để lại bảng tính mở và ly rượu còn nguyên.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "savings_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tập trung đẩy sự nghiệp cá nhân trước, giữ kế hoạch ở mức linh hoạt",
+     "tradeoff": "Bạn có đà tiến nghề nghiệp riêng nhưng dễ vô tình kéo giãn khoảng cách hai người.",
+     "deltas": {
+      "career_growth": 10,
+      "savings_buffer": 5,
+      "relationship_harmony": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Được thăng chức nhưng xa lòng",
+       "text": "Bạn nhận quyết định lên chức, nhưng họ đón tin với nụ cười gượng gạo. Khoản tiền tăng thêm bỗng giống bức tường ngăn giữa hai người.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_growth": 10,
+        "savings_buffer": 5,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_growth": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Giật mình lúc nửa đêm",
+       "text": "Ngồi làm muộn mới chợt nhận ra cả ngày chưa hỏi thăm nhau câu nào. Áy náy dâng lên nhưng hạn chót công việc đang dí sát.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_growth": 5,
+        "relationship_harmony": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_freedom": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ],
+   "variants": [
+    {
+     "id": "v_grow",
+     "if": {
+      "profile": {
+       "income_trajectory": "growing"
+      }
+     },
+     "title": "Đặt cược vào đà tăng thu nhập",
+     "narrative": "Với triển vọng thăng tiến rõ trong hai năm tới, việc tạm hoãn mua nhà có cơ sở tính toán. Tuy nhiên, chờ 24 tháng vẫn thử thách sự kiên nhẫn của bạn đời."
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Hai năm chờ đợi dưới áp lực gia đình",
+     "narrative": "Khi có người phụ thuộc cần sự ổn định, việc chờ 24 tháng kéo theo nhiều câu hỏi từ họ hàng về trường học và chỗ ở lâu dài."
+    }
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Tháng 4",
+   "title": "Ánh sáng của đà tiến",
+   "narrative": "Bốn tháng trôi qua, kế hoạch bắt đầu chạy bon. Thu nhập nhích lên và tài khoản tiết kiệm đã có lớp đệm đáng kể. Họ mua về một chai rượu mừng, hai người cụng ly cho tương lai. Nhưng nỗi lo vẫn khẽ thì thầm: lỡ giá nhà chạy nhanh hơn mình thì sao?",
+   "prompt": "Bạn tận dụng đà thuận lợi này ra sao?",
+   "scene": {
+    "caption": "Phòng khách ấm cúng, hai chiếc ly đặt trên bàn bên màn hình laptop hiện đường cong tiết kiệm đi lên."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Khi mức cược đủ lớn, ngay cả thành công bước đầu cũng đi kèm cảm giác hồi hộp.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ăn mừng và củng cố lại lời hứa 24 tháng",
+     "tradeoff": "Củng cố tinh thần đồng đội, nhưng dễ chủ quan bỏ qua các dấu hiệu rủi ro.",
+     "deltas": {
+      "relationship_harmony": 10,
+      "savings_buffer": 5,
+      "career_growth": 5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cụng ly cho sự kiên nhẫn",
+       "text": "Hai người chạm ly và họ nói khẽ: 'Mình đang làm rất tốt cùng nhau.' Nỗi sợ lùi xa, nhường chỗ cho niềm tin êm ả.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 10,
+        "savings_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nỗi lo chưa nói thành lời",
+       "text": "Họ mỉm cười, nhưng lát sau bạn bắt gặp họ lặng lẽ lướt xem giá nhà bán. Bữa mừng bỗng mất đi vị ngọt.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -5,
+        "savings_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đẩy mạnh việc làm thêm ngoài giờ để tăng tốc tiết kiệm",
+     "tradeoff": "Ví tiền dày nhanh hơn, đổi lại quỹ thời gian bên nhau teo tóp.",
+     "deltas": {
+      "savings_buffer": 10,
+      "career_growth": 5,
+      "time_freedom": -10,
+      "relationship_harmony": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Guồng quay làm thêm",
+       "text": "Bạn nhận thêm việc cuối tuần. Tiền tiết kiệm vọt lên, nhưng họ bắt đầu quen cảnh ăn tối một mình.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 10,
+        "time_freedom": -10,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Bên bờ kiệt sức",
+       "text": "Bạn lỡ gắt gỏng chỉ vì chuyện nhỏ xíu. Khoản tiền kiếm thêm bỗng thành niềm an ủi lạnh lẽo.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 5,
+        "relationship_harmony": -10,
+        "time_freedom": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_freedom": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bắt đầu dạo xem tin rao bán nhà để thăm dò thị trường",
+     "tradeoff": "Nắm sát thực tế giá cả hơn, nhưng dễ làm người ấy bồn chồn sốt ruột.",
+     "deltas": {
+      "savings_buffer": -2,
+      "relationship_harmony": -5,
+      "career_growth": 2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Đi xem cho biết thị trường",
+       "text": "Bạn đưa xem một căn ưng ý làm mắt họ sáng bừng, rồi lại vụt tắt khi nhìn tới con số giá bán.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": -5,
+        "savings_buffer": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Rơi vào bẫy so sánh",
+       "text": "Họ trách bạn tự phá giao ước chờ đợi. Việc dạo xem nhà biến thành nguồn cơn căng thẳng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "savings_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Tháng 4",
+   "title": "Va chạm ở mốc bốn tháng",
+   "narrative": "Kế hoạch bắt đầu sờn mép. Suýt thăng chức thì hụt, lại thêm chi phí sửa xe đột xuất làm lẹm tiền tiết kiệm. Họ về nhà thấy bạn lặng lẽ nhìn bảng chi tiêu trong im lặng nặng nề. 'Hay là mình mua tạm căn nhỏ thôi,' họ buột miệng.",
+   "prompt": "Bạn xử lý cú trượt này ra sao?",
+   "scene": {
+    "caption": "Phòng khách tối đèn, hóa đơn nằm rải rác trên bàn trà, tiếng mưa gõ đều ngoài cửa kính."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Biến cố kiểm tra xem kế hoạch này là sự đồng hành thật hay chỉ là giấc mơ đẹp.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Cùng rà lại ngân sách, cắt mạnh các khoản chưa thiết yếu",
+     "tradeoff": "Giành lại quyền kiểm soát dòng tiền, nhưng phải hy sinh nhiều niềm vui nhỏ hằng ngày.",
+     "deltas": {
+      "savings_buffer": 5,
+      "relationship_harmony": 5,
+      "time_freedom": -5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Giao ước thắt chặt chi tiêu",
+       "text": "Hai người cắt bớt gói dịch vụ thừa và hẹn hò đơn giản. Cảm giác đồng đội giúp không khí dịu hẳn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 5,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Cuốn sổ tính toán sinh hằn học",
+       "text": "Họ trách bạn chi li từng đồng lẻ. Buổi họp ngân sách khép lại bằng tiếng sập cửa.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "savings_buffer": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Liều một phen: trích vốn đầu tư vào dự án kinh doanh phụ",
+     "tradeoff": "Cơ hội bứt phá thu nhập cao, nhưng có thể thổi bay lớp đệm dự phòng.",
+     "deltas": {
+      "savings_buffer": -10,
+      "career_growth": 10,
+      "relationship_harmony": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Canh bạc sinh lời",
+       "text": "Mảng kinh doanh phụ chạy tốt giúp tài khoản hồi phục nhanh chóng. Họ nhìn bạn đầy thán phục xen lẫn thận trọng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 12,
+        "career_growth": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_growth": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Đổ tiền xuống hố",
+       "text": "Khoản đầu tư thất bại làm bay sạch quỹ đệm. Ánh mắt họ nhìn bạn đầy cảm giác bị phản bội.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -12,
+        "relationship_harmony": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Hủy kế hoạch chờ và đi tìm mua nhà ngay lập tức",
+     "tradeoff": "Giải tỏa cơn sốt ruột trước mắt, nhưng có nguy cơ mua nhà trong thế tài chính yếu.",
+     "deltas": {
+      "savings_buffer": -12,
+      "relationship_harmony": 5,
+      "time_freedom": -10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Chốt nhanh cho nhẹ đầu",
+       "text": "Bạn tìm được một căn hộ nhỏ và đặt cọc ngay. Hơi bốc đồng nhưng cảm giác nhẹ nhõm hiện rõ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -12,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cashflow": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bước nhảy vội vàng đầy tiếc nuối",
+       "text": "Khoản vay được duyệt với mức lãi suất làm bạn thót tim. Bạn chợt hiểu mình đã chưa đủ sẵn sàng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -12,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Tháng 8",
+   "title": "Chặng giữa lê thê",
+   "narrative": "Tám tháng trôi qua, nếp sinh hoạt ổn định hơn. Cả hai đều tiến bộ trong công việc và số dư tiết kiệm trông vững chãi hơn. Nhưng sự chờ đợi trở thành tiếng rì rầm âm ỉ, đôi lúc bạn bắt gặp họ đứng nhìn qua khung cửa sổ, mơ về một mái nhà thật sự của riêng hai người.",
+   "prompt": "Bạn giữ nhịp cho chặng chờ đợi dài hơi này thế nào?",
+   "scene": {
+    "caption": "Ghế đá công viên lúc chạng vạng, đèn phố lên dần, hai người chia nhau một que kem."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Kiên nhẫn giống như cơ bắp, muốn bền phải biết cách nuôi dưỡng đều đặn.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Lên kế hoạch một chuyến đi mơ ước để nhớ vì sao hai người đang cố",
+     "tradeoff": "Trích một phần tiết kiệm nhưng nạp lại sinh khí cho tình cảm.",
+     "deltas": {
+      "savings_buffer": -5,
+      "relationship_harmony": 10,
+      "time_freedom": 5
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Làm mới ước mơ chung",
+       "text": "Chuyến đi nhắc cả hai nhớ về bức tranh tương lai, giúp hai người quay về với quyết tâm mới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 10,
+        "time_freedom": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Kỳ nghỉ nặng trĩu âu lo",
+       "text": "Vui được vài ngày rồi hóa đơn thẻ tín dụng kéo tụt cả hai về thực tại phũ phàng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -10,
+        "relationship_harmony": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Dồn toàn lực cho sự nghiệp để nhắm suất thăng chức lớn",
+     "tradeoff": "Tiềm năng tăng thu nhập rất cao, nhưng thời gian và sức lực cho tình cảm bị xén mạnh.",
+     "deltas": {
+      "career_growth": 12,
+      "savings_buffer": 5,
+      "time_freedom": -10,
+      "relationship_harmony": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bước vào vị trí quản lý",
+       "text": "Bạn được thăng chức kèm mức lương mới. Họ mừng cho bạn nhưng vẫn chạnh lòng vì những đêm bạn về muộn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_growth": 12,
+        "savings_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_growth": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cái giá của tham vọng",
+       "text": "Vị trí mới đi kèm lịch làm việc khắc nghiệt. Bạn lỡ bữa tối kỷ niệm, và họ dần thôi hỏi han về ngày làm việc của bạn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_growth": 10,
+        "relationship_harmony": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_freedom": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Làm chung một dự án nhỏ ngoài giờ để giữ sợi dây gắn kết",
+     "tradeoff": "Gần nhau hơn qua sáng tạo chung, nhưng có thể làm chệch mục tiêu tiết kiệm.",
+     "deltas": {
+      "relationship_harmony": 10,
+      "savings_buffer": -2,
+      "career_growth": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Dự án đầy cảm hứng",
+       "text": "Hai người cùng mở một trang viết nhỏ. Dự án mang lại nhiều tiếng cười và ngôn ngữ chung mới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 10,
+        "career_growth": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Xao nhãng mục tiêu chính",
+       "text": "Dự án ngốn sạch cuối tuần làm tiến độ tiết kiệm trượt dài. Hai người lại tranh cãi chuyện ưu tiên.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -5,
+        "savings_buffer": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Tháng 12: Điểm chốt một năm",
+   "title": "Ngã ba sau trọn một năm",
+   "narrative": "Một năm đã trôi qua. Thu nhập có tăng, nhưng giá nhà cũng tăng theo. Quãng thời gian chờ đợi đã làm cả hai đổi khác. Với mười hai tháng còn lại, bạn phải quyết định giữ nguyên lộ trình hay đổi hướng. Kế hoạch ngày đầu vừa khôn ngoan lại vừa có phần ngây thơ.",
+   "prompt": "Bạn quyết định ra sao ở cột mốc một năm?",
+   "scene": {
+    "caption": "Sân thượng lúc về đêm, ánh đèn thành phố rực sáng, hai bóng người đứng cách nhau chìm vào suy nghĩ riêng."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Khoảng tạm dừng chỉ thật sự có giá trị khi dẫn tới một lựa chọn sáng rõ hơn.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Giữ trọn cam kết 24 tháng với sự tập trung cao độ hơn",
+     "tradeoff": "Giữ vững kỷ luật, chấp nhận rủi ro lỡ mất nhịp sóng thị trường.",
+     "deltas": {
+      "savings_buffer": 10,
+      "career_growth": 10,
+      "relationship_harmony": 5,
+      "time_freedom": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Nền móng tài chính vững vàng",
+       "text": "Hai người tăng tốc đồng bộ, tới tháng 24 đã có khoản trả trước dày dặn cùng tâm thế tỉnh táo.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 12,
+        "career_growth": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Lỡ mất con sóng giá",
+       "text": "Giá nhà vọt nhanh khiến tiền tiết kiệm đuổi không kịp. Bạn tự hỏi việc chờ đợi liệu có sai lầm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 5,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Xoay hẳn sang thuê nhà thông minh và đầu tư phần dư",
+     "tradeoff": "Giữ được thanh khoản và sự linh hoạt, tạm gác giấc mơ sở hữu nhà qua một bên.",
+     "deltas": {
+      "savings_buffer": 5,
+      "monthly_cashflow": 10,
+      "relationship_harmony": 5,
+      "time_freedom": 10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cuộc sống nhẹ gánh linh hoạt",
+       "text": "Hai người tìm được căn thuê ưng ý và đầu tư đều đặn. Cảm giác tự do thật nhẹ nhõm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cashflow": 10,
+        "time_freedom": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cashflow": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Nỗi băn khoăn 'giá như'",
+       "text": "Với người ấy, đi thuê giống như bỏ cuộc. Họ dần khép lòng và bạn bắt đầu tự nghi ngờ lựa chọn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "relationship_harmony": -10,
+        "savings_buffer": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "relationship_harmony": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Mua ngay lúc này với khoản trả trước nhỏ hơn",
+     "tradeoff": "Vào được thị trường sớm, nhưng lớp đệm phòng thân mỏng và rủi ro cao hơn.",
+     "deltas": {
+      "savings_buffer": -12,
+      "relationship_harmony": 10,
+      "time_freedom": -10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Chạm tay vào chìa khóa",
+       "text": "Bạn mua một căn hộ vừa sức. Khoản trả góp khá căng, nhưng ánh mắt tự hào của họ làm bạn thấy xứng đáng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "relationship_harmony": 10,
+        "savings_buffer": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "relationship_harmony": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Căng mình gồng nợ",
+       "text": "Tiền góp hằng tháng siết chặt ngân sách. Nhiều đêm nằm trằn trọc tự hỏi mình có quá tay không.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -12,
+        "relationship_harmony": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "savings_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "br_sh_rate": {
+   "id": "br_sh_rate",
+   "chapter": "Biến cố thế giới · Chính sách",
+   "title": "Thông báo định giá lại thuế nhà đất khu vực",
+   "narrative": "Chính quyền địa phương công bố định giá lại thuế sở hữu khu vực làm chi phí năm tăng nhẹ, trong khi nguồn nhà cho thuê cũng thắt chặt.",
+   "prompt": "Bạn điều chỉnh ngân sách nhà ở thế nào?",
+   "scene": {
+    "caption": "Bàn làm việc dưới ánh đèn cùng máy tính và thông báo thuế."
+   },
+   "why": {
+    "text": "Cam kết nhà ở luôn chịu tác động từ thay đổi chính sách ngoài tầm kiểm soát.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "home_desk",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Lập ngay quỹ dự phòng bảo trì riêng",
+     "tradeoff": "Bảo vệ sự ổn định tiền mặt, giảm chi tiêu cuối tuần.",
+     "deltas": {
+      "savings_buffer": 5,
+      "time_freedom": -3
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Quỹ dự phòng hấp thụ êm mức tăng thuế",
+       "text": "Để riêng tiền sớm giúp ngân sách hằng tháng luôn dễ đoán.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Quỹ dự phòng hấp thụ êm mức tăng thuế.",
+       "text": "Để riêng tiền sớm giúp ngân sách hằng tháng luôn dễ đoán.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Nhận thêm việc tư vấn để bù khoản thuế",
+     "tradeoff": "Bù dòng tiền nhanh, thử thách thời gian cho quan hệ.",
+     "deltas": {
+      "monthly_cashflow": 6,
+      "relationship_harmony": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Thu nhập phụ bù trọn phần thuế tăng",
+       "text": "Dòng tiền giữ mức xanh, nhưng buổi tối bên nhau ít đi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Thu nhập phụ bù trọn phần thuế tăng.",
+       "text": "Dòng tiền giữ mức xanh, nhưng buổi tối bên nhau ít đi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
+  },
+  "a3b": {
+   "id": "a3b",
+   "chapter": "Tháng 8",
+   "title": "Áp lực giàu tài sản nhưng cạn tiền mặt",
+   "narrative": "Bốn tháng sau sự cố vỡ bình nóng lạnh buộc phải xoay xở đau đớn, hai bạn vẫn đang vừa gồng khoản vay mua nhà vừa vá lỗ hổng tài chính đó. Những chuyến đi cuối tuần bị thay bằng cơm hộp tiết kiệm. Bạn đời đưa xem ảnh bạn bè thuê nhà đi du lịch, giọng trĩu mệt.",
+   "prompt": "Tiền mặt cạn vì căn nhà. Bạn làm gì để nỗi bực không hóa thành oán trách?",
+   "scene": {
+    "caption": "Hai chiếc laptop mở bên hóa đơn điện nước giữa phòng khách còn thưa đồ."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "overcast",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Chi phí sửa chữa ẩn trong năm đầu sở hữu nhà thường siết chặt dòng tiền nhất.",
+    "evidence": [
+     "e1",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Cùng lập sổ hồi phục 12 tháng và cắt khoản chi cố định",
+     "tradeoff": "Giảm niềm vui ngắn hạn nhưng kéo hai người về cùng một phe.",
+     "deltas": {
+      "savings_buffer": 8,
+      "monthly_cashflow": 6,
+      "career_growth": 0,
+      "relationship_harmony": 6,
+      "time_freedom": -2
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Chung một bảng tính",
+       "text": "Bán đồ cũ và cắt dịch vụ thừa giúp dòng tiền ngừng âm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 8,
+        "monthly_cashflow": 6,
+        "career_growth": 0,
+        "relationship_harmony": 6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Mệt vì thắt lưng buộc bụng",
+       "text": "Cắt từng khoản nhỏ khiến căn nhà có cảm giác như bảng kế toán.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -6,
+        "monthly_cashflow": -6,
+        "career_growth": 0,
+        "relationship_harmony": -5,
+        "time_freedom": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhận việc làm thêm cuối tuần để bù quỹ nhanh",
+     "tradeoff": "Tiền về nhanh nhất nhưng lấy nốt thời gian cuối tuần bên nhau.",
+     "deltas": {
+      "savings_buffer": 10,
+      "monthly_cashflow": 8,
+      "career_growth": 4,
+      "relationship_harmony": -4,
+      "time_freedom": -8
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lấp hổng kịp lúc",
+       "text": "Thu nhập thêm giúp trả dứt khoản vay sửa nhà sớm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 10,
+        "monthly_cashflow": 8,
+        "career_growth": 4,
+        "relationship_harmony": -4,
+        "time_freedom": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kiệt sức lặng lẽ",
+       "text": "Hết nợ sửa nhà nhưng cả tháng hai người hầu như không nói chuyện bữa tối.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -6,
+        "monthly_cashflow": -6,
+        "career_growth": 0,
+        "relationship_harmony": -5,
+        "time_freedom": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Cho thuê lại phòng ngủ phụ để chia gánh trả góp",
+     "tradeoff": "Dòng tiền dễ thở ngay, đổi lại mất sự riêng tư trong chính nhà mình.",
+     "deltas": {
+      "savings_buffer": 6,
+      "monthly_cashflow": 10,
+      "career_growth": 0,
+      "relationship_harmony": -2,
+      "time_freedom": -2
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a4b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Nhẹ tiền trả góp",
+       "text": "Một sinh viên cao học hiền lành gánh giúp một phần ba tiền nhà.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 6,
+        "monthly_cashflow": 10,
+        "career_growth": 0,
+        "relationship_harmony": -2,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Va chạm sinh hoạt",
+       "text": "Mua nhà rồi vẫn phải chia bếp khiến lòng dễ bực dọc.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -6,
+        "monthly_cashflow": -6,
+        "career_growth": 0,
+        "relationship_harmony": -5,
+        "time_freedom": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "mortgage_house"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "b3b": {
+   "id": "b3b",
+   "chapter": "Tháng 8",
+   "title": "Phép thử của tiền mặt linh hoạt",
+   "narrative": "Sau vụ sửa xe làm hụt quỹ ở tháng tư, sự linh hoạt của việc thuê nhà trông mỏng hơn trước. Nay người thân ở quê gặp biến cố y tế cần tiền vé và viện phí gấp. Bạn đời hỏi khẽ: thuê nhà thật sự giúp mình dư dả hơn, hay chỉ là chưa có điểm tựa?",
+   "prompt": "Bạn xử lý biến cố gia đình thế nào để chứng minh phương án thuê nhà vẫn đứng vững?",
+   "scene": {
+    "caption": "Màn hình đặt vé máy bay mở cạnh tài khoản đầu tư, quỹ dự phòng bị soi xét lại."
+   },
+   "zone": "ledger",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Thuê nhà chỉ thắng về tài chính khi phần tiền chênh lệch được giữ kỷ luật qua những cú sốc thật.",
+    "evidence": [
+     "e2",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Dùng tiền mặt linh hoạt lo việc gấp, rồi tự động hóa chuyển đầu tư lại",
+     "tradeoff": "Tránh vay nợ hay bán lỗ tài sản, dù số dư giảm đi trông thấy.",
+     "deltas": {
+      "savings_buffer": -4,
+      "monthly_cashflow": 4,
+      "career_growth": 0,
+      "relationship_harmony": 6,
+      "time_freedom": 4
+     },
+     "zone": "ledger",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Giá trị của tiền mặt",
+       "text": "Xoay xở êm đẹp không nợ nần khiến bạn đời hiểu vì sao cần giữ thanh khoản.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": 4,
+        "career_growth": 0,
+        "relationship_harmony": 6,
+        "time_freedom": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Lo vì quỹ mỏng",
+       "text": "Bạn đời nhìn số dư sụt giảm mà lòng vẫn bất an.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -6,
+        "monthly_cashflow": -4,
+        "career_growth": 0,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chia sẻ chi phí viện phí với anh chị em để giữ lại nửa quỹ dự phòng",
+     "tradeoff": "Phân định rõ trách nhiệm gia đình và bảo vệ nền chung của hai bạn.",
+     "deltas": {
+      "savings_buffer": 4,
+      "monthly_cashflow": 2,
+      "career_growth": 0,
+      "relationship_harmony": 4,
+      "time_freedom": 2
+     },
+     "zone": "ledger",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Chia đều gánh nặng",
+       "text": "Anh chị em cùng góp, tài khoản tích lũy không bị rút cạn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 4,
+        "monthly_cashflow": 2,
+        "career_growth": 0,
+        "relationship_harmony": 4,
+        "time_freedom": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Lời ra tiếng vào",
+       "text": "Có người thân trách bạn làm ở thành phố lương cao mà tính toán.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -6,
+        "monthly_cashflow": -4,
+        "career_growth": 0,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Nhận tăng ca để bù chuyến đi, không đụng vào vốn đầu tư",
+     "tradeoff": "Giữ nguyên biểu đồ tài sản, đổi lại sức lực cạn nhanh.",
+     "deltas": {
+      "savings_buffer": 6,
+      "monthly_cashflow": 4,
+      "career_growth": 2,
+      "relationship_harmony": -4,
+      "time_freedom": -8
+     },
+     "zone": "ledger",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Vốn giữ nguyên",
+       "text": "Danh mục đầu tư không sứt mẻ, nhưng bạn kiệt sức thấy rõ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 6,
+        "monthly_cashflow": 4,
+        "career_growth": 2,
+        "relationship_harmony": -4,
+        "time_freedom": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bạn đời mệt mỏi",
+       "text": "Bạn đời thấy có tiền nhưng cả tháng không có thời gian bên nhau.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -6,
+        "monthly_cashflow": -4,
+        "career_growth": 0,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "c3b": {
+   "id": "c3b",
+   "chapter": "Tháng 8",
+   "title": "Tính lại đường chân trời",
+   "narrative": "Vượt qua cú sốc tháng tư giúp kế hoạch tiếp tục thoi thóp, nhưng cả tiền tiết kiệm lẫn niềm tin đều còn vết bầm. Giá thuê nhà khu vực nhích lên mỗi tháng, còn cột mốc 24 tháng mua nhà như lùi xa thêm một nhịp.",
+   "prompt": "Sắp tới mốc một năm, bạn làm sao để kế hoạch chờ đợi không biến thành tự dối mình?",
+   "scene": {
+    "caption": "Bảng ngân sách chi chít nét sửa bằng bút đỏ bên cạnh giá thuê mới tăng."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "overcast",
+   "actorMode": "duo_split",
+   "prop": "diploma",
+   "why": {
+    "text": "Chờ đợi chỉ hợp lý khi thu nhập thật sự tăng kịp, nếu không chỉ bào mòn sức chịu đựng.",
+    "evidence": [
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Mở đợt rải hồ sơ nhảy việc để tăng thu nhập thay vì chỉ cắt chi tiêu",
+     "tradeoff": "Chấp nhận rủi ro bị từ chối nhưng đánh thẳng vào nút thắt thu nhập.",
+     "deltas": {
+      "savings_buffer": 4,
+      "monthly_cashflow": 6,
+      "career_growth": 10,
+      "relationship_harmony": 4,
+      "time_freedom": -4
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_split",
+     "prop": "diploma",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đà phỏng vấn tốt",
+       "text": "Hai buổi phỏng vấn giúp bài toán 24 tháng sáng trở lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 4,
+        "monthly_cashflow": 6,
+        "career_growth": 10,
+        "relationship_harmony": 4,
+        "time_freedom": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Thị trường im ắng",
+       "text": "Ít phản hồi buộc hai bạn phải tính lại mốc thời gian.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": 0,
+        "career_growth": 2,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hạ mục tiêu giá nhà xuống 20% để rút ngắn thời gian gồng mình",
+     "tradeoff": "Bỏ qua khu vực mơ ước nhưng giải tỏa áp lực rõ rệt trên lịch.",
+     "deltas": {
+      "savings_buffer": 6,
+      "monthly_cashflow": 6,
+      "career_growth": 0,
+      "relationship_harmony": 6,
+      "time_freedom": 4
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_split",
+     "prop": "diploma",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Mục tiêu vừa tầm",
+       "text": "Tiền trả trước giảm xuống tầm với khiến cả hai thở phào.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 6,
+        "monthly_cashflow": 6,
+        "career_growth": 0,
+        "relationship_harmony": 6,
+        "time_freedom": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Chút tiếc nuối",
+       "text": "Bạn đời đồng ý dù nhìn căn hộ nhỏ hơn vẫn hơi hụt hẫng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": 0,
+        "career_growth": 2,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đóng băng việc xem nhà sáu tháng để hồi phục tinh thần trước",
+     "tradeoff": "Giữ được sức khỏe mối quan hệ nhưng có nguy cơ giá nhà nhích lên sau đó.",
+     "deltas": {
+      "savings_buffer": 2,
+      "monthly_cashflow": 2,
+      "career_growth": 2,
+      "relationship_harmony": 8,
+      "time_freedom": 6
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_split",
+     "prop": "diploma",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Bình tĩnh trở lại",
+       "text": "Cuối tuần đi dạo không còn phải quy đổi từng ly nước ra tiền đặt cọc.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 2,
+        "monthly_cashflow": 2,
+        "career_growth": 2,
+        "relationship_harmony": 8,
+        "time_freedom": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Giá rao nhích nhẹ",
+       "text": "Giá khu vực tăng 4% trong lúc tạm dừng, làm bài toán cuối năm gắt hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": 0,
+        "career_growth": 2,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "mortgage_house"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "a4b": {
+   "id": "a4b",
+   "chapter": "Tháng 12",
+   "title": "Sau năm đầu gồng mình trả góp",
+   "narrative": "Tròn một năm ký hợp đồng vay mua nhà và tám tháng sau cú sốc sửa chữa. Hai bạn giữ được mái nhà, nhưng số dư mỏng đã bóp nghẹt từng cuối tuần và buổi hẹn hò. Bạn đời hỏi thẳng: rốt cuộc mình sở hữu căn nhà hay căn nhà đang sở hữu mình?",
+   "prompt": "Đứng giữa căn nhà vừa gồng qua năm đầu, bước đi cho năm thứ hai là gì?",
+   "scene": {
+    "caption": "Gian bếp đã sửa xong, cuốn sổ tiết kiệm mỏng nằm cạnh chùm chìa khóa nhà."
+   },
+   "zone": "apartment",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Sống sót qua năm đầu vay nặng buộc bạn phải chỉnh lại bài toán tiền mặt hoặc quy mô tài sản.",
+    "evidence": [
+     "e1",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Giữ lại căn nhà cùng kế hoạch 3 năm tái tạo quỹ tiền mặt nghiêm ngặt",
+     "tradeoff": "Cam kết rõ với hướng này và chấp nhận chi phí dài hạn đi kèm.",
+     "deltas": {
+      "savings_buffer": 8,
+      "monthly_cashflow": 6,
+      "career_growth": 2,
+      "relationship_harmony": 6,
+      "time_freedom": 2
+     },
+     "zone": "apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Hồi phục từng bước",
+       "text": "Cả hai thống nhất luật chi tiêu rõ ràng để khoản vay thôi làm căng thẳng bữa ăn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 8,
+        "monthly_cashflow": 6,
+        "career_growth": 2,
+        "relationship_harmony": 6,
+        "time_freedom": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Vẫn phải tiết kiệm chặt",
+       "text": "Thêm một năm thắt lưng buộc bụng nữa trước khi nghĩ đến du lịch.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": -4,
+        "career_growth": 0,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Cho thuê lại căn hộ để gánh trả góp và thuê chỗ nhỏ gần nơi làm việc",
+     "tradeoff": "Mua thêm dư địa xoay xở lúc này nhưng kéo dài sự chờ đợi.",
+     "deltas": {
+      "savings_buffer": 10,
+      "monthly_cashflow": 10,
+      "career_growth": 4,
+      "relationship_harmony": 4,
+      "time_freedom": 6
+     },
+     "zone": "apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Giải phóng dòng tiền",
+       "text": "Tiền thuê bù gần hết tiền trả góp, lại tiết kiệm hai giờ đi lại mỗi ngày.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 10,
+        "monthly_cashflow": 10,
+        "career_growth": 4,
+        "relationship_harmony": 4,
+        "time_freedom": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Phiền toái làm chủ nhà",
+       "text": "Sửa vặt cho khách thuê và lo lúc trống phòng tốn tâm sức hơn dự tính.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": -4,
+        "career_growth": 0,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bán nhà trước khi áp lực làm rạn hôn nhân và quay về thuê giữ tiền mặt",
+     "tradeoff": "Cắt đứt hoặc chuyển hướng dứt khoát, chịu đau ngắn hạn để giữ chủ động.",
+     "deltas": {
+      "savings_buffer": 12,
+      "monthly_cashflow": 10,
+      "career_growth": 2,
+      "relationship_harmony": 2,
+      "time_freedom": 8
+     },
+     "zone": "apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Làm lại nhẹ gánh",
+       "text": "Mất phí giao dịch nhưng tiền mặt dồi dào trả lại hơi thở ngay lập tức.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 12,
+        "monthly_cashflow": 10,
+        "career_growth": 2,
+        "relationship_harmony": 2,
+        "time_freedom": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Thoáng tiếc khi giá nhích",
+       "text": "Nghe tin giá khu vực tăng nhẹ sau đó khiến bạn thoáng băn khoăn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": -4,
+        "career_growth": 0,
+        "relationship_harmony": -6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "mortgage_house"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "b4b": {
+   "id": "b4b",
+   "chapter": "Tháng 12",
+   "title": "Kiểm chứng lớp đệm của người thuê nhà",
+   "narrative": "Một năm thuê nhà sau cả vụ hỏng xe lẫn chuyến về quê đột xuất. Tài khoản đầu tư của bạn nhỏ hơn bảng tính dự kiến, nhưng bạn vượt qua hai cú sốc mà không phải vay nặng lãi hay bán tháo tài sản.",
+   "prompt": "Khi đã thấy rõ tiền mặt linh hoạt cứu được gì và tốn gì, bạn chọn gì cho năm thứ hai?",
+   "scene": {
+    "caption": "Bản sao kê một năm sạch bóng nợ xấu đặt cạnh hợp đồng thuê nhà."
+   },
+   "zone": "ledger",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Thuê nhà giữ tiền mặt chỉ lộ giá trị thật khi biến cố ập tới và bạn vẫn xoay xở được.",
+    "evidence": [
+     "e2",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tiếp tục thuê và cài tự động trích đầu tư ngay ngày nhận lương",
+     "tradeoff": "Cam kết rõ với hướng này và chấp nhận chi phí dài hạn đi kèm.",
+     "deltas": {
+      "savings_buffer": 10,
+      "monthly_cashflow": 8,
+      "career_growth": 4,
+      "relationship_harmony": 6,
+      "time_freedom": 6
+     },
+     "zone": "ledger",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Kỷ luật thanh khoản",
+       "text": "Tự động hóa chấm dứt tranh luận hằng tháng và khôi phục đà tích lũy.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 10,
+        "monthly_cashflow": 8,
+        "career_growth": 4,
+        "relationship_harmony": 6,
+        "time_freedom": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Chút chạnh lòng thoáng qua",
+       "text": "Đi tân gia nhà bạn bè vẫn khiến lòng hơi xao động.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": 0,
+        "career_growth": 0,
+        "relationship_harmony": -4,
+        "time_freedom": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tách nửa tiền tiết kiệm vào quỹ trả trước mua nhà trong hai năm tới",
+     "tradeoff": "Mua thêm dư địa xoay xở lúc này nhưng kéo dài sự chờ đợi.",
+     "deltas": {
+      "savings_buffer": 8,
+      "monthly_cashflow": 4,
+      "career_growth": 2,
+      "relationship_harmony": 8,
+      "time_freedom": 2
+     },
+     "zone": "ledger",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Mục tiêu cân bằng",
+       "text": "Có cột mốc sở hữu rõ ràng giúp bạn đời yên lòng hơn hẳn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 8,
+        "monthly_cashflow": 4,
+        "career_growth": 2,
+        "relationship_harmony": 8,
+        "time_freedom": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Sinh lời chậm hơn",
+       "text": "Chia đôi dòng tiền làm giảm lãi kép nhưng giữ hòa khí gia đình.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": 0,
+        "career_growth": 0,
+        "relationship_harmony": -4,
+        "time_freedom": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bắt đầu đi xem căn hộ nhỏ vừa túi tiền ngay để tránh tiêu lẹm quỹ",
+     "tradeoff": "Cắt đứt hoặc chuyển hướng dứt khoát, chịu đau ngắn hạn để giữ chủ động.",
+     "deltas": {
+      "savings_buffer": -4,
+      "monthly_cashflow": -6,
+      "career_growth": 0,
+      "relationship_harmony": 6,
+      "time_freedom": -4
+     },
+     "zone": "ledger",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Khởi động tìm nhà",
+       "text": "Đi xem nhà thực tế đưa hai người về đúng mặt bằng giá thật.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": -6,
+        "career_growth": 0,
+        "relationship_harmony": 6,
+        "time_freedom": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Áp lực chi phí phát sinh",
+       "text": "Cộng thuế phí và sửa sang vào thấy cao hơn mức tính ban đầu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": 0,
+        "career_growth": 0,
+        "relationship_harmony": -4,
+        "time_freedom": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  "c4b": {
+   "id": "c4b",
+   "chapter": "Tháng 12",
+   "title": "Sau khi chỉnh lại kỳ vọng giữa chừng",
+   "narrative": "Một năm chờ đợi trôi qua, cú vấp ở tháng tư buộc hai bạn nhìn vào con số thu nhập thật thay vì bảng tính lạc quan. Còn đúng mười hai tháng nữa trong kế hoạch hai năm, hai bạn đã rõ mình đủ sức tới đâu và sự chờ đợi bào mòn tâm trạng thế nào.",
+   "prompt": "Sau khi đã điều chỉnh lại giữa năm, bạn đi tiếp mười hai tháng tới thế nào?",
+   "scene": {
+    "caption": "Bảng tính đã chỉnh sửa mở sẵn lúc sáng sớm, còn tròn một nửa chặng đường hai năm."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "diploma",
+   "why": {
+    "text": "Chỉnh lại kế hoạch giữa đường giúp tránh tự lừa mình, nhưng vẫn đòi một quyết định dứt khoát.",
+    "evidence": [
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Đi hết năm thứ hai theo mục tiêu thực tế mới mà không gồng nợ",
+     "tradeoff": "Cam kết rõ với hướng này và chấp nhận chi phí dài hạn đi kèm.",
+     "deltas": {
+      "savings_buffer": 10,
+      "monthly_cashflow": 6,
+      "career_growth": 6,
+      "relationship_harmony": 6,
+      "time_freedom": 2
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "diploma",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Kỷ luật vững vàng",
+       "text": "Mục tiêu vừa tầm khiến việc tiết kiệm không còn như hình phạt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 10,
+        "monthly_cashflow": 6,
+        "career_growth": 6,
+        "relationship_harmony": 6,
+        "time_freedom": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Vẫn còn sốt ruột",
+       "text": "Mỗi tuần nhìn giá nhà vẫn thử thách sự kiên nhẫn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": -2,
+        "career_growth": 2,
+        "relationship_harmony": -4,
+        "time_freedom": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Bỏ hẳn mốc đếm ngược mua nhà, chuyển sang thuê dài hạn và đầu tư",
+     "tradeoff": "Mua thêm dư địa xoay xở lúc này nhưng kéo dài sự chờ đợi.",
+     "deltas": {
+      "savings_buffer": 8,
+      "monthly_cashflow": 8,
+      "career_growth": 6,
+      "relationship_harmony": 4,
+      "time_freedom": 8
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "diploma",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Gỡ bỏ áp lực hạn chót",
+       "text": "Không còn bị ép bởi hạn hai năm, cuối tuần nhẹ nhõm hẳn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 8,
+        "monthly_cashflow": 8,
+        "career_growth": 6,
+        "relationship_harmony": 4,
+        "time_freedom": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Lo thiếu điểm neo",
+       "text": "Bạn đời lo không có mục tiêu nhà cửa thì tiền dễ trôi đi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": -2,
+        "career_growth": 2,
+        "relationship_harmony": -4,
+        "time_freedom": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Mua ngay một căn nhỏ vừa đúng ngân sách thật sau điều chỉnh",
+     "tradeoff": "Cắt đứt hoặc chuyển hướng dứt khoát, chịu đau ngắn hạn để giữ chủ động.",
+     "deltas": {
+      "savings_buffer": -6,
+      "monthly_cashflow": -4,
+      "career_growth": 0,
+      "relationship_harmony": 6,
+      "time_freedom": -2
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "diploma",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Có mái nhà vừa sức",
+       "text": "Chốt được chỗ ở thực tế chấm dứt cảnh so sánh mỏi mệt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": -6,
+        "monthly_cashflow": -4,
+        "career_growth": 0,
+        "relationship_harmony": 6,
+        "time_freedom": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "savings_buffer": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Không gian hơi chật",
+       "text": "Ngày dọn vào mới thấy căn hộ nhỏ chật hơn kỳ vọng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": -4,
+        "monthly_cashflow": -2,
+        "career_growth": 2,
+        "relationship_harmony": -4,
+        "time_freedom": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cashflow": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "dawn",
+     "obj": "mortgage_house"
+    }
+   ],
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "E1",
+   "title": "Sức nặng của chùm chìa khóa",
+   "summary": "Bạn mua căn hộ. Khoản trả góp hằng tháng nằm trong tầm kiểm soát, nhưng quỹ dự phòng cạn đi khiến bạn thấp thỏm trước mọi chi phí phát sinh, và người ấy cũng cảm nhận rõ áp lực ấy.",
+   "if": {
+    "min": {
+     "savings_buffer": 30,
+     "monthly_cashflow": 40
+    }
+   },
+   "uncertain": [
+    "Biến động lãi suất vay trong tương lai",
+    "Quy hoạch và hạ tầng khu dân cư về sau"
+   ],
+   "conclusion": {
+    "headline": "Sở hữu nhà mang lại sự ổn định nhưng thử thách trực diện sức chịu đựng tài chính.",
+    "fitWhen": "Bạn có thu nhập ổn định và một quỹ khẩn cấp riêng nằm ngoài tiền trả trước.",
+    "watchOut": "Đừng để niềm tự hào làm chủ nhà che khuất rủi ro đứt dòng tiền.",
+    "takeaways": [
+     "Giữ ít nhất sáu tháng chi phí sinh hoạt bằng tiền mặt sau khi ký hợp đồng.",
+     "Bàn trước các kịch bản xấu nhất với người ấy trước khi đặt bút ký.",
+     "Cân nhắc gói vay lãi suất cố định giai đoạn đầu để tránh sốc trả góp."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "title": "Thanh khoản và nhẹ bước",
+   "summary": "Bạn chọn ở thuê và đầu tư phần chênh lệch. Danh mục tích lũy tăng dần cùng sự tự do di chuyển, dù đôi khi đi tân gia bạn bè vẫn thoáng chạnh lòng.",
+   "if": {
+    "min": {
+     "time_freedom": 60,
+     "monthly_cashflow": 50
+    }
+   },
+   "uncertain": [
+    "Mức tăng giá thuê nhà trong dài hạn",
+    "Biến động lên xuống của thị trường đầu tư"
+   ],
+   "conclusion": {
+    "headline": "Ở thuê có kỷ luật là một chiến lược tích lũy tài sản rất đáng gờm.",
+    "fitWhen": "Bạn đầu tư phần tiền chênh đều đặn và coi trọng sự tự do lựa chọn.",
+    "watchOut": "Lạm phát lối sống rất dễ ăn mòn phần tiền bạn từng hứa sẽ đem đầu tư.",
+    "takeaways": [
+     "Tự động trích tiền đầu tư ngay đầu tháng giống như kỷ luật trả góp.",
+     "Rà soát lại giá thuê mỗi năm và chủ động thương lượng khi gia hạn.",
+     "Giữ riêng một khoản dự phòng phòng trường hợp chủ nhà tăng giá thuê."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "title": "Cuộc chơi của sự chờ đợi",
+   "summary": "Bạn chờ đủ hai năm. Thu nhập nhích lên nhưng giá nhà cũng chạy theo. Bạn có nhiều phương án hơn lúc đầu, song tiếng đồng hồ trôi và những lần căng thẳng đã để lại dấu vết.",
+   "if": {
+    "min": {
+     "career_growth": 55,
+     "relationship_harmony": 40
+    }
+   },
+   "uncertain": [
+    "Nhịp biến động của thị trường bất động sản",
+    "Thay đổi lớn trong đời sống như con cái hay chuyển nơi làm việc"
+   ],
+   "conclusion": {
+    "headline": "Chờ đợi giúp vị thế của bạn mạnh hơn nếu thời gian đó thật sự sinh ra thu nhập và tiết kiệm.",
+    "fitWhen": "Bạn có lộ trình tăng thu nhập cụ thể và một bạn đời sẵn sàng đồng hành.",
+    "watchOut": "Chờ đợi vô thời hạn rất dễ biến thành cái cớ để trì hoãn quyết định.",
+    "takeaways": [
+     "Chốt một ngày ra quyết định dứt khoát và tuân thủ đúng hẹn.",
+     "Theo dõi song song cả giá nhà thực tế lẫn tốc độ tích lũy của bạn.",
+     "Giữ trao đổi cởi mở về nỗi lo lẫn kỳ vọng của cả hai."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "title": "Vết nứt dưới nền móng",
+   "summary": "Áp lực tiền bạc tràn sang đời sống tình cảm, biến những cuộc cãi vã về chi tiêu thành chuyện thường nhật. Cả giấc mơ mua nhà lẫn sự thảnh thơi đi thuê đều trượt khỏi tầm tay.",
+   "if": {
+    "max": {
+     "relationship_harmony": 35,
+     "monthly_cashflow": 30
+    }
+   },
+   "uncertain": [
+    "Liệu mối quan hệ có còn đủ sức hàn gắn sau căng thẳng kéo dài",
+    "Hệ lụy tài chính dài hạn từ các quyết định lúc nóng giận"
+   ],
+   "conclusion": {
+    "headline": "Mọi quyết định tiền bạc lớn đều là quyết định về mối quan hệ; bỏ quên sự đồng lòng luôn rất đắt giá.",
+    "fitWhen": "Cả hai đặt đối thoại cởi mở và mục tiêu chung lên trên một lựa chọn tài chính đơn lẻ.",
+    "watchOut": "Tránh ký kết cam kết tài chính lớn ngay giữa lúc hai người đang xung đột.",
+    "takeaways": [
+     "Đặt lịch rà soát tài chính định kỳ cùng người ấy trong không khí bình tĩnh.",
+     "Tìm chuyên gia tư vấn cặp đôi nếu bất đồng kéo dài không tự gỡ được.",
+     "Tách bạch áp lực tiền bạc khỏi việc đổ lỗi cho cá nhân người kia."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "title": "Con đường cân bằng",
+   "summary": "Bạn tìm được điểm tựa dung hòa: thuê căn vừa phải, đầu tư đều đặn phần dư và giữ mở các lựa chọn. Tình cảm vững vàng giúp hai người sẵn sàng trước mọi biến số.",
+   "if": {},
+   "uncertain": [
+    "Diễn biến giá nhà ở trong tương lai",
+    "Tỷ suất sinh lời thực tế của các khoản đầu tư"
+   ],
+   "conclusion": {
+    "headline": "Sự cân bằng và thấu hiểu lẫn nhau chính là tài sản lớn nhất của hai bạn.",
+    "fitWhen": "Bạn coi trọng cả cảm giác an toàn lẫn độ linh hoạt, và luôn cùng nhau quyết định.",
+    "watchOut": "Đừng để nỗi ám ảnh về phương án hoàn hảo phá hỏng một kế hoạch đang vận hành tốt.",
+    "takeaways": [
+     "Rà soát lại kế hoạch chung đều đặn mỗi sáu tháng.",
+     "Ghi nhận và trân trọng những niềm vui phi tài chính của cả hai.",
+     "Giữ tinh thần linh hoạt khi hoàn cảnh sống đổi thay."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Tiền trả góp tương đương tiền thuê nhà nên mua có vẻ hợp lý hơn.",
+   "detail": "Người kể tính toán sau khi trừ quỹ nhà ở, tiền mặt phải trả thêm cho khoản vay mua nhà khoảng 4 nghìn mỗi tháng, ngang tiền thuê hiện tại. Với 200 nghìn tiết kiệm riêng, 400 nghìn gia đình hỗ trợ và 70 nghìn quỹ nhà ở, họ đủ đóng 500 nghìn trả trước cho căn hộ 2 triệu. Bố trí căn hộ ổn nhưng khu cũ thiếu mảng xanh và trường học tốt.",
+   "context": "Người mua nhà lần đầu cân nhắc giữa thuê và vay mua",
+   "limitations": "Chưa tính đủ chi phí bảo trì và chi phí cơ hội của khoản vốn trả trước",
+   "source_title": "房租跟房贷一样,该租房还是买房?",
+   "excerpt": "虑买房，粗略测算了一下，月供大概7k，扣掉我的公积金之后，现金只需要再出4k。跟我目前租房的花费差不多，所以我在想这笔钱不如拿来还自己房子的贷款。 目前自有存款20w，家人可以资助40w，另外还有7w公积金，合计67w用来覆盖首付和装修。看中一套总价200w的电梯两居室，首付加中介费一共50w。 这套房子户型布局不错，但小区几乎没有绿化，片区偏老，没有优质学区，不过在我看过的电梯房源里，这套综合条",
+   "source_url": "https://zhuanlan.zhihu.com/p/2103604107797852278",
+   "author_name": "果然好房子",
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Sau sáu năm ở Bắc Kinh, đi thuê vẫn có vẻ khôn ngoan hơn gánh khoản vay mua nhà nặng nề.",
+   "detail": "Tác giả từng thuê nhiều nhà ở Bắc Kinh suốt sáu năm, ngán cảnh chuyển nhà vì nhiều sách và từng định dùng tiền gia đình để đặt cọc mua nhà. Cuối cùng người này về Hồ Nam mua một căn nhỏ trước khi cưới; nhìn lại, nếu nguồn lực gia đình có hạn, đi thuê vẫn nhẹ gánh hơn ôm nợ lớn ở Bắc Kinh.",
+   "context": "Người thuê nhà tại Bắc Kinh chọn về thành phố nhỏ mua nhà",
+   "limitations": "Trải nghiệm cá nhân đơn lẻ, khó áp dụng đại trà",
+   "source_title": "在大城市工作,你会背负房贷买房,还是租房度日从容生活?",
+   "excerpt": "这个问题，我确实有资格聊几句。北京漂了六年，大的小的、远的近的房子都租过，也曾经非常讨厌搬家，因为我光是书本就好几大箱。 而且当年也曾动过掏空六个钱包凑首付的念头，但最终还是回了湖南，在婚前买了个自己的小房子最终定居生活下来。 但如今回头看，如果再来一次，在家庭条件有限的前提下，我大概率还是会选择租房，而不是硬扛一套北京的房贷。 简单算算账吧。 一、理性的账本：房贷是负债 先说最实在的。对于普通家",
+   "source_url": "https://www.zhihu.com/question/2027708082273218626/answer/2027803756499154503",
+   "author_name": "微言rechelwy",
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "Ở thuê giúp tránh rút cạn tiền tiết kiệm gia đình và gánh nặng trả góp hằng tháng đè nặng.",
+   "detail": "Bài viết phân tích tại các đô thị lớn, một căn hộ hai phòng ngủ giá 4 đến 6 triệu đòi hỏi 1,2 đến 1,8 triệu trả trước từ gia đình. Tiền trả góp 30 năm lên tới 12 đến 18 nghìn mỗi tháng, ngốn 60% đến 90% thu nhập của người kiếm 15 đến 20 nghìn, và tổng tiền lãi 30 năm gần bằng tiền gốc.",
+   "context": "Áp lực tài chính của khoản vay mua nhà tại đô thị lớn",
+   "limitations": "Giả định thu nhập đứng yên trong khi giá nhà giữ mức cao",
+   "source_title": "在大城市工作,你会背负房贷买房,还是租房度日从容生活?",
+   "excerpt": "不想背房贷选择租房，我只是不想透支自己的人生 一、算笔实在账：也许房贷并非“强制储蓄” 以一线城市为例，核心区刚需两居室总价普遍在400-600万： 首付30%要掏空120-180万，对普通年轻人来说，基本要靠“六个钱包”； 30年等额本息还款，月供高达1.2-1.8万，对月入1.5-2万的上班族来说，房贷占比直接压到60%-90%； 更有30年下来，利息总额几乎等于本金，相当于多还了一套房的钱。",
+   "source_url": "https://www.zhihu.com/question/2027708082273218626/answer/2028570733538755198",
+   "author_name": "莲小",
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "challenge",
+   "claim": "Trong khung 40 năm, ở thuê và đầu tư phần chênh lệch có thể giữ lại nhiều tiền mặt hơn mua nhà.",
+   "detail": "Bài viết so sánh mua một căn hộ cũ trả góp 40 năm tổng chi 2,33 triệu với việc thuê chính căn hộ đó giá 2.200 mỗi tháng và đem 300 nghìn trả trước đi đầu tư lãi suất 3% mỗi năm. Giả sử tiền thuê tăng 1,5% mỗi năm, tổng tiền thuê là 1,46 triệu trong khi người thuê thu về khoảng 2,8 triệu tiền mặt sau 40 năm.",
+   "context": "Bài toán tài chính dài hạn giữa thuê và mua nhà",
+   "limitations": "Giả định lợi suất đầu tư ổn định và mức tăng giá thuê thấp",
+   "source_title": "《五家讲坛》之买房和租房到底哪个更划算",
+   "excerpt": "四十年还完，合计掏出去233万，最后拿到手一套住了四十年的老房子。 另一个人选同小区同户型租房，月租2200，一年房租26400。30万本金全部买长期稳健理财，按年化3%算复利。每个月房租比月供少两千多，这笔钱也按月存起来。 近5年国内房租年均涨幅仅1.5% 按这个涨幅算，四十年累计房租花146万，30万本金加每月结余定存滚四十年，手里最后能留下280万左右现金。 房产四十年的实际增值上限 很多人",
+   "source_url": "https://zhuanlan.zhihu.com/p/2080403595678185329",
+   "author_name": "小五只会一点点",
+   "tags": [
+    "money",
+    "buy_rent"
+   ]
+  }
+ ],
+ "stress": [
+  {
+   "event": "br_sh_rate",
+   "before": "a3a"
+  },
+  {
+   "event": "br_sh_rate",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_br_sh_rate",
+   "eventId": "br_sh_rate",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "income_trajectory": "growing"
+    }
+   },
+   "deltas": {
+    "monthly_cashflow": 8,
+    "career_growth": 6
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "income_trajectory": "uncertain"
+    }
+   },
+   "deltas": {
+    "monthly_cashflow": -8,
+    "savings_buffer": -6
+   },
+   "flags": [
+    "fragile_income"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "family_support": "generous"
+    }
+   },
+   "deltas": {
+    "savings_buffer": 12
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "family_support": "none"
+    }
+   },
+   "deltas": {
+    "savings_buffer": -10
+   },
+   "flags": [
+    "solo_downpayment"
+   ]
+  },
+  {
+   "if": {
+    "flag": "p_has_dependents"
+   },
+   "deltas": {
+    "monthly_cashflow": -6,
+    "time_freedom": -6
+   }
+  }
+ ]
+}

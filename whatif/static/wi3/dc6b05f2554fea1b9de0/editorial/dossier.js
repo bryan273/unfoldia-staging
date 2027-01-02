@@ -171,6 +171,7 @@ export function renderCanonicalDossierCard({
   lang = "vi",
   run = null,
   compact = false,
+  localizedPremise = "",
 } = {}) {
   ensureDossierCss();
   const isComic = Boolean(meta?.comicReady || isPass5EnabledForStory(storyId));
@@ -208,9 +209,13 @@ export function renderCanonicalDossierCard({
     el("h3", dtext("heading", lang), "w2-dossier-title"),
   );
   const roleSummary =
-    (lang === "vi" ? meta?.premise?.vi : lang === "id" ? meta?.premise?.id || meta?.trope : meta?.trope) ||
+    (typeof localizedPremise === "string" && localizedPremise.trim()) ||
+    (lang === "vi"
+      ? meta?.premise?.vi || meta?.trope
+      : lang === "id"
+        ? meta?.premise?.id || meta?.title?.id || meta?.title?.en || meta?.trope
+        : meta?.premise?.[lang] || meta?.title?.[lang] || meta?.title?.en || meta?.trope) ||
     meta?.premise?.vi ||
-    meta?.title?.[lang] ||
     meta?.title?.vi ||
     "";
   if (roleSummary) {

@@ -1,0 +1,507 @@
+/* Lane G: Play With Friends Modal, Guest Recipient Compare & Cross-Mode Shelf.
+ * Sunroom After Hours palette with responsive 320px-1440px layout.
+ */
+
+.wi3-receipt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(18, 24, 35, 0.72);
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+}
+
+.wi3-receipt-modal-backdrop,
+.wi3-receipt-modal-backdrop *,
+.wi3-friend-banner,
+.wi3-friend-banner *,
+.wi3-friend-compare,
+.wi3-friend-compare *,
+.wi3-cross-shelf,
+.wi3-cross-shelf * {
+  box-sizing: border-box;
+}
+
+.wi3-receipt-modal {
+  width: 100%;
+  max-width: 780px;
+  max-height: min(92dvh, 860px);
+  overflow-y: auto;
+  border-radius: 24px;
+  background: var(--ivory, #F8F4EE);
+  color: var(--ink, #303342);
+  font-family: var(--ui, Inter, "Be Vietnam Pro", "PingFang SC", system-ui, sans-serif);
+  box-shadow: 0 24px 64px rgba(18, 24, 35, 0.36);
+  border: 1px solid rgba(48, 51, 66, 0.14);
+  padding: clamp(16px, 3vw, 28px);
+}
+
+.wi3-receipt-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.wi3-receipt-modal__eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--number, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cobalt, #2878E8);
+}
+
+.wi3-receipt-modal__title {
+  margin: 0;
+  font-family: var(--display, "Space Grotesk", "Be Vietnam Pro", "PingFang SC", sans-serif);
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.2;
+  color: var(--ink, #303342);
+}
+
+.wi3-receipt-modal__subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5B5F72;
+}
+
+.wi3-receipt-modal__close {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(48, 51, 66, 0.16);
+  background: var(--sunroom, #F3E9DC);
+  color: var(--ink, #303342);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wi3-receipt-modal__body {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.wi3-receipt-preview-wrap {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--sunroom, #F3E9DC);
+  border: 1px solid rgba(48, 51, 66, 0.14);
+  box-shadow: 0 12px 30px rgba(48, 51, 66, 0.14);
+}
+
+.wi3-receipt-preview-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+
+.wi3-receipt-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.wi3-spoiler-box {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--sunroom, #F3E9DC);
+  border: 1px solid rgba(48, 51, 66, 0.12);
+}
+
+.wi3-spoiler-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #303342);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wi3-spoiler-switch__track {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(48, 51, 66, 0.25);
+  position: relative;
+  transition: background-color 160ms ease;
+}
+
+.wi3-spoiler-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(18, 24, 35, 0.24);
+  transition: transform 160ms ease;
+}
+
+.wi3-spoiler-switch[aria-checked="true"] .wi3-spoiler-switch__track {
+  background: var(--persimmon, #E98770);
+}
+
+.wi3-spoiler-switch[aria-checked="true"] .wi3-spoiler-switch__thumb {
+  transform: translateX(20px);
+}
+
+.wi3-spoiler-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #5B5F72;
+}
+
+.wi3-receipt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wi3-receipt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 120ms ease, background-color 150ms ease;
+}
+
+.wi3-receipt-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.wi3-receipt-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wi3-receipt-btn--primary {
+  background: var(--persimmon, #E98770);
+  color: #182230;
+}
+
+.wi3-receipt-btn--cobalt {
+  background: var(--cobalt, #2878E8);
+  color: #FFFFFF;
+}
+
+.wi3-receipt-btn--secondary {
+  background: var(--sunroom, #F3E9DC);
+  color: var(--ink, #303342);
+  border-color: rgba(48, 51, 66, 0.18);
+}
+
+.wi3-receipt-private-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #7A4B3E;
+}
+
+.wi3-receipt-status {
+  margin: 0;
+  min-height: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cobalt, #2878E8);
+}
+
+/* Guest Recipient Play-First Banner */
+.wi3-friend-banner {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(112deg, rgba(23, 114, 246, 0.12), rgba(217, 166, 184, 0.22));
+  border: 1px solid rgba(40, 120, 232, 0.28);
+  color: var(--ink, #303342);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wi3-friend-banner__badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--cobalt, #2878E8);
+  color: #FFFFFF;
+  font-family: var(--number, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.wi3-friend-banner__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.s03-episode .wi3-friend-banner {
+  background: linear-gradient(112deg, rgba(22, 54, 102, 0.94), rgba(45, 36, 68, 0.94));
+  border-color: rgba(125, 179, 255, 0.52);
+  color: #F8F4EE;
+  margin-bottom: 10px;
+}
+
+.s03-episode .wi3-friend-banner__text {
+  color: #F8F4EE;
+}
+
+/* Celebratory Paths Compared Card */
+.wi3-friend-compare {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 20px;
+  background: var(--ivory, #F8F4EE);
+  color: var(--ink, #303342);
+  border: 2px solid var(--cobalt, #2878E8);
+  box-shadow: 0 14px 36px rgba(18, 24, 35, 0.16);
+}
+
+.wi3-friend-compare.is-divergent {
+  border-color: var(--persimmon, #E98770);
+}
+
+.wi3-friend-compare__eyebrow {
+  display: inline-block;
+  font-family: var(--number, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cobalt, #2878E8);
+  margin-bottom: 4px;
+}
+
+.wi3-friend-compare.is-divergent .wi3-friend-compare__eyebrow {
+  color: #C75D45;
+}
+
+.wi3-friend-compare__title {
+  margin: 0;
+  font-family: var(--display, "Space Grotesk", "Be Vietnam Pro", "PingFang SC", sans-serif);
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.2;
+}
+
+.wi3-friend-compare__sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5B5F72;
+}
+
+.wi3-friend-compare__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.wi3-friend-compare__pill {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--sunroom, #F3E9DC);
+  border: 1px solid rgba(48, 51, 66, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wi3-friend-compare__pill--you {
+  border-left: 4px solid var(--cobalt, #2878E8);
+}
+
+.wi3-friend-compare__pill--friend {
+  border-left: 4px solid var(--persimmon, #E98770);
+}
+
+.wi3-friend-compare__who {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5B5F72;
+}
+
+.wi3-friend-compare__pick {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink, #303342);
+  overflow-wrap: anywhere;
+}
+
+.wi3-friend-compare__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Curated Cross-Mode Recommendations Shelf */
+.wi3-cross-shelf {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 22px;
+  background: var(--ivory, #F8F4EE);
+  color: var(--ink, #303342);
+  border: 1px solid rgba(48, 51, 66, 0.14);
+}
+
+.wi3-cross-shelf__eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--number, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cobalt, #2878E8);
+}
+
+.wi3-cross-shelf__headline {
+  margin: 0 0 16px;
+  font-family: var(--display, "Space Grotesk", "Be Vietnam Pro", "PingFang SC", sans-serif);
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.3;
+  color: var(--ink, #303342);
+}
+
+.wi3-cross-shelf__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wi3-cross-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--sunroom, #F3E9DC);
+  color: var(--ink, #303342);
+  text-decoration: none;
+  border: 1px solid rgba(48, 51, 66, 0.12);
+  min-width: 0;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.wi3-cross-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cobalt, #2878E8);
+}
+
+.wi3-cross-card--w2:hover {
+  border-color: var(--persimmon, #E98770);
+}
+
+.wi3-cross-card__badge {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-family: var(--number, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(40, 120, 232, 0.12);
+  color: var(--cobalt, #2878E8);
+}
+
+.wi3-cross-card--w2 .wi3-cross-card__badge {
+  background: rgba(233, 135, 112, 0.2);
+  color: #A8442C;
+}
+
+.wi3-cross-card__title {
+  margin: 0;
+  font-family: var(--display, "Space Grotesk", "Be Vietnam Pro", "PingFang SC", sans-serif);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--ink, #303342);
+  overflow-wrap: anywhere;
+}
+
+.wi3-cross-card__reason {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5B5F72;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.wi3-cross-card__cta {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cobalt, #2878E8);
+}
+
+.wi3-cross-card--w2 .wi3-cross-card__cta {
+  color: #B94C33;
+}
+
+.wi3-receipt-modal :focus-visible,
+.wi3-friend-compare :focus-visible,
+.wi3-cross-shelf :focus-visible {
+  outline: 3px solid var(--cobalt, #2878E8);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .wi3-receipt-modal__body,
+  .wi3-friend-compare__grid,
+  .wi3-cross-shelf__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wi3-receipt-preview-wrap {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wi3-spoiler-switch__track,
+  .wi3-spoiler-switch__thumb,
+  .wi3-receipt-btn,
+  .wi3-cross-card {
+    transition: none !important;
+  }
+}

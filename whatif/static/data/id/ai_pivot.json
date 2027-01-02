@@ -1,0 +1,5286 @@
+{
+ "id": "ai_pivot",
+ "cat": "career",
+ "order": 4,
+ "category": "Karier",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": false,
+ "title": "Relakan Potong Gaji demi Beralih ke AI?",
+ "question": "Relakan Potong Gaji demi Beralih ke AI?",
+ "blurb": "Kamu dihadapkan pada tiga pintu: menerima potongan gaji demi kerja AI langsung, menjadi pemimpin AI di bidangmu saat ini, atau membangun portofolio AI publik sepulang kerja. Setiap pintu punya harga dan jam hitungnya sendiri.",
+ "anim": [
+  "studio",
+  {
+   "time": "day",
+   "obj": "laptop_build"
+  }
+ ],
+ "queries": [
+  "转行 AI 降薪 还是 留在原行业 真实体验"
+ ],
+ "indicators": [
+  {
+   "id": "runway_months",
+   "icon": "wallet",
+   "start": 50,
+   "label": "Cadangan kas",
+   "hint": "Berapa bulan kamu sanggup menanggung gaji lebih rendah tanpa panik."
+  },
+  {
+   "id": "learning_velocity",
+   "icon": "book",
+   "start": 50,
+   "label": "Kecepatan belajar",
+   "hint": "Seberapa cepat kamu mengubah jam belajar menjadi karya nyata yang bisa dibuktikan."
+  },
+  {
+   "id": "domain_moat",
+   "icon": "briefcase",
+   "start": 50,
+   "label": "Keunggulan domain",
+   "hint": "Seberapa besar nilai pengetahuan industrimu saat ini di mata tim AI."
+  },
+  {
+   "id": "visibility_signal",
+   "icon": "star",
+   "start": 50,
+   "label": "Sinyal publik",
+   "hint": "Seberapa terlihat karya AI-mu bagi perekrut yang belum mengenalmu."
+  },
+  {
+   "id": "energy_reserve",
+   "icon": "heart",
+   "start": 50,
+   "label": "Cadangan energi",
+   "hint": "Seberapa banyak tenaga tersisa sepulang kerja sebelum kamu kelelahan."
+  }
+ ],
+ "profile": [
+  {
+   "id": "savings_buffer",
+   "label": "Berapa bulan biaya hidup yang bisa kamu tutup tanpa gaji saat ini?",
+   "type": "select",
+   "why": "Ini menentukan biaya nyata dari pemotongan gaji dan seberapa lama masa transisimu bisa bertahan.",
+   "options": [
+    [
+     "thin",
+     "Kurang dari 3 bulan"
+    ],
+    [
+     "moderate",
+     "3 hingga 9 bulan"
+    ],
+    [
+     "deep",
+     "Lebih dari 9 bulan"
+    ]
+   ]
+  },
+  {
+   "id": "domain_strength",
+   "label": "Seberapa dalam keahlian industrimu saat ini?",
+   "type": "select",
+   "why": "Pengetahuan domain menentukan apakah kamu memimpin AI di bidangmu sendiri atau mulai dari nol di luar.",
+   "options": [
+    [
+     "shallow",
+     "Awal karier, generalis"
+    ],
+    [
+     "solid",
+     "5+ tahun, diakui di internal"
+    ],
+    [
+     "expert",
+     "10+ tahun, dikenal di industri"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Terima Potong Gaji, Terjun Langsung",
+   "summary": "Terima penurunan gaji 25% untuk bergabung dengan tim produk AI nyata dan belajar lewat merilis karya.",
+   "prologue": "Surat penawaran kerja tergeletak di mejamu dengan angka yang lebih kecil dari gajimu sekarang. Jabatannya berbunyi insinyur AI. Calon manajermu berkata enam bulan pertama akan terasa berat, lalu hasilnya berlipat.",
+   "best": [
+    "Kamu punya tabungan darurat minimal sembilan bulan",
+    "Kamu belajar paling cepat saat dikelilingi orang yang terbiasa merilis produk"
+   ],
+   "costs": [
+    "Pemotongan gaji 25% minimal selama satu tahun",
+    "Kamu kehilangan senioritas dan mulai lagi sebagai pemula"
+   ],
+   "assumptions": [
+    "Tim tersebut benar-benar membangun produk, bukan sekadar menjual ulang token API",
+    "Pengetahuan domainmu mempercepat masa adaptasi"
+   ],
+   "zone": "office_tower",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "lab",
+    {
+     "time": "day",
+     "obj": "silicon_wafer"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Jadi Pemimpin AI di Internal",
+   "summary": "Bertahan di bidangmu, ajukan inisiatif AI, dan pegang kendalinya dari dalam.",
+   "prologue": "Direkturmu bertanya siapa yang sanggup memimpin proyek percontohan AI baru. Kamu mengangkat tangan. Anggarannya kecil, mandatnya kabur, dan semua orang di ruangan tahu namamu.",
+   "best": [
+    "Keunggulan domainmu dalam dan sudah diakui",
+    "Kamu bisa meyakinkan pimpinan yang skeptis soal peta jalan"
+   ],
+   "costs": [
+    "Akses lambat ke bimbingan teknis yang sesungguhnya",
+    "Risiko politik kantor jika proyek percontohan tersendat"
+   ],
+   "assumptions": [
+    "Pimpinan tetap mendanai proyek percontohan melewati kuartal pertama",
+    "Kamu bisa mempelajari cukup banyak rekayasa teknis agar tidak mudah dikelabui"
+   ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "laptop",
+   "start_event": "b1",
+   "anim": [
+    "office",
+    {
+     "time": "dawn",
+     "obj": "offer_letter"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "Bangun Portofolio Publik",
+   "summary": "Pertahankan gajimu, rilis proyek AI secara terbuka sepulang kerja, dan biarkan karyamu berbicara.",
+   "prologue": "Sudah pukul 9 malam. Kamu membuka laptop dan mendorong alat kecil ke repositori publik. Belum ada yang menonton. Besok kamu commit lagi.",
+   "best": [
+    "Kamu punya energi yang stabil sepulang kerja",
+    "Kamu sanggup merilis hal-hal kecil secara konsisten selama berbulan-bulan"
+   ],
+   "costs": [
+    "Sinyal lambat, tidak ada perubahan penghasilan dalam waktu dekat",
+    "Malam hari dan akhir pekanmu tersita untuk proyek"
+   ],
+   "assumptions": [
+    "Manajer perekrutan benar-benar membaca karya publik",
+    "Pekerjaan utamamu tidak mendadak melonjak tak terduga"
+   ],
+   "zone": "night_apartment",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "compass",
+   "start_event": "c1",
+   "anim": [
+    "studio",
+    {
+     "time": "dusk",
+     "obj": "stage_mic"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Bulan 1",
+   "title": "Sprint Pertama",
+   "narrative": "Kamu menandatangani tawaran itu, dan saldo bankmu langsung menyusut. Di hari pertama, seorang insinyur senior meninjau kodemu dan berkata, 'Ini belum layak produksi.' Tanganmu terasa dingin di atas papan ketik.",
+   "prompt": "Bagaimana reaksimu terhadap umpan balik yang keras itu?",
+   "scene": {
+    "caption": "Meja kerja rumah yang temaram dengan laptop terbuka di editor kode, cangkir kopi yang sudah dingin, dan surat tawaran yang kusut di sampingnya."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Kamu rela potong gaji untuk belajar lewat merilis produk, bukan untuk mempertahankan kebiasaan lama.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Minta sesi kerja berpasangan",
+     "tradeoff": "Kamu menelan gengsi dan meminta bantuan, menukar jam kerja demi kecepatan belajar.",
+     "deltas": {
+      "learning_velocity": 10,
+      "energy_reserve": -5,
+      "visibility_signal": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Mentor Membuka Diri",
+       "text": "Insinyur senior itu lembur bersamamu, menjelaskan basis kode dari awal, dan kalian memperbaiki bug pertamamu bersama.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 12,
+        "visibility_signal": 5,
+        "energy_reserve": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Mentor Terlalu Sibuk",
+       "text": "Ia menghela napas, bilang dikejar tenggat, lalu menunjuk wiki internal yang usang. Kamu menghabiskan berjam-jam tersesat.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "learning_velocity": 5,
+        "energy_reserve": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 12
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Berjuang sendirian sampai berhasil",
+     "tradeoff": "Kamu mengisolasi diri demi membuktikan diri pantas berada di sana, begadang hingga larut malam.",
+     "deltas": {
+      "learning_velocity": 5,
+      "energy_reserve": -12,
+      "domain_moat": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Terobosan Pukul 2 Pagi",
+       "text": "Akhirnya seluruh pengujian lolos, tetapi matamu perih dan rasa percaya dirimu masih goyah.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 10,
+        "energy_reserve": -12,
+        "visibility_signal": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "energy_reserve": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Terjebak dalam Lingkaran",
+       "text": "Kamu terbangun di meja kerja, kode masih rusak, dan kamu sadar baru saja melewatkan rapat harian tim.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "learning_velocity": -5,
+        "energy_reserve": -12,
+        "visibility_signal": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tulis ulang dari nol dengan caramu",
+     "tradeoff": "Kamu mengabaikan masukan dan membangun versimu sendiri, berisiko memicu gesekan di tim.",
+     "deltas": {
+      "domain_moat": 10,
+      "visibility_signal": -5,
+      "energy_reserve": -10
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "laptop",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Pujian Tak Terduga",
+       "text": "Seorang manajer produk menyadari versimu memecahkan masalah nyata pengguna dan meminta demo.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 12,
+        "visibility_signal": 10,
+        "energy_reserve": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Penolakan Tim",
+       "text": "Insinyur senior menyebut tulisan ulangmu 'buang-buang waktu' dan memintamu mengikuti standar tim.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "learning_velocity": -10,
+        "visibility_signal": -12,
+        "energy_reserve": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Bulan 4",
+   "title": "Momentum Mulai Terbangun",
+   "narrative": "Fitur pertamamu akhirnya dirilis. Seorang manajer produk berterima kasih di depan tim. Rekan kerja mulai meminta pendapatmu. Secercah rasa percaya diri yang berbahaya mulai muncul.",
+   "prompt": "Muncul peluang untuk memimpin eksperimen AI kecil. Apakah kamu mengambilnya?",
+   "scene": {
+    "caption": "Kantor yang ramai dengan papan tulis penuh diagram, laptopmu terbuka pada dasbor yang menampilkan keterlibatan pengguna."
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "laptop",
+   "why": {
+    "text": "Kamu akhirnya merilis karya nyata, dan tim melihat hasilnya.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Pimpin eksperimen tersebut",
+     "tradeoff": "Kamu mengambil tanggung jawab penuh, mempertaruhkan kegagalan di depan umum demi visibilitas.",
+     "deltas": {
+      "visibility_signal": 12,
+      "learning_velocity": 10,
+      "energy_reserve": -10
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Eksperimen Berhasil",
+       "text": "Eksperimenmu mendongkrak metrik kunci. Manajermu memberi sinyal soal promosi dan cakupan kerja yang lebih luas.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 12,
+        "learning_velocity": 10,
+        "domain_moat": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Eksperimen Melempem",
+       "text": "Eksperimen itu gagal menggerakkan angka. Kamu belajar banyak, tetapi manajermu tampak kecewa.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "learning_velocity": 12,
+        "visibility_signal": -10,
+        "energy_reserve": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Dukung dari balik layar",
+     "tradeoff": "Kamu membiarkan rekan tim memimpin sementara kamu mengerjakan bagian tersulit demi menghindari risiko.",
+     "deltas": {
+      "learning_velocity": 5,
+      "visibility_signal": -5,
+      "energy_reserve": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Kontribusi Senyap",
+       "text": "Rekanmu bersinar dan berterima kasih secara pribadi. Kamu meraih kepercayaan, tetapi minim pengakuan.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 10,
+        "visibility_signal": 0,
+        "domain_moat": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kerja Tak Terlihat",
+       "text": "Kontribusimu luput dari perhatian. Kamu mulai bertanya-tanya apakah potongan gaji itu sepadan.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -10,
+        "energy_reserve": -10,
+        "learning_velocity": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ajukan visi yang lebih besar",
+     "tradeoff": "Kamu memaparkan peta jalan AI yang berani ke pimpinan, dengan risiko dianggap melampaui batas.",
+     "deltas": {
+      "visibility_signal": 10,
+      "domain_moat": 10,
+      "energy_reserve": -12
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Pimpinan Tertarik",
+       "text": "Mereka meminta purwarupa. Kamu mendapat sumber daya dan mentor, tetapi tenggatnya sangat ketat.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 12,
+        "learning_velocity": 12,
+        "energy_reserve": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Penolakan Halus",
+       "text": "Mereka berterima kasih tetapi menyebutnya masih terlalu dini. Kamu merasa patah semangat dan meragukan penilaianmu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -5,
+        "energy_reserve": -10,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "domain_moat": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Bulan 4",
+   "title": "Gesekan dan Keraguan",
+   "narrative": "Komentar tinjauan kodemu terasa tajam. Seorang rekan mempertanyakan commit-mu secara terbuka. Kamu bertanya-tanya apakah potong gaji ini sebuah kesalahan. Tabunganmu terus menyusut.",
+   "prompt": "Bagaimana kamu menghadapi gesekan yang kian menumpuk?",
+   "scene": {
+    "caption": "Meja kerja sempit di rumah pada larut malam, kode di layar dan mutasi rekening yang menunjukkan saldo menipis."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Kurva belajarnya lebih curam dari dugaanmu, dan cadangan kasmu terbatas.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Minta rapat penyelarasan ulang",
+     "tradeoff": "Kamu mengakui kesulitan dan meminta ekspektasi yang lebih jelas, meski berisiko terlihat lemah.",
+     "deltas": {
+      "learning_velocity": 10,
+      "visibility_signal": -5,
+      "energy_reserve": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Manajer Mendengarkan",
+       "text": "Manajermu mengakui masa adaptasi memang berat dan memasangkanmu dengan seorang mentor. Rasa lega mengalir.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 12,
+        "energy_reserve": 10,
+        "visibility_signal": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "energy_reserve": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Manajer Mengabaikan",
+       "text": "Ia berkata 'semua orang juga kesulitan' tanpa bantuan nyata. Kamu merasa makin terisolasi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "learning_velocity": 0,
+        "energy_reserve": -10,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 10
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Genjot proyek sampingan",
+     "tradeoff": "Kamu menghabiskan malam membangun portofolio dengan harapan membuka pintu baru, tetapi tidurmu terganggu.",
+     "deltas": {
+      "learning_velocity": 12,
+      "energy_reserve": -12,
+      "domain_moat": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Portofolio Menarik Perhatian",
+       "text": "Sebuah proyek sampingan mendapat perhatian di GitHub dan seorang perekrut menghubungimu. Secercah harapan muncul.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 10,
+        "domain_moat": 12,
+        "energy_reserve": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kelelahan Mengintai",
+       "text": "Kamu ketiduran di meja dan melewatkan tenggat. Manajermu menyadari kelelahanmu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -12,
+        "visibility_signal": -10,
+        "learning_velocity": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Hadapi rekan tim secara langsung",
+     "tradeoff": "Kamu menanggapi kritik terbuka itu secara langsung, berisiko memicu konflik terbuka.",
+     "deltas": {
+      "visibility_signal": 5,
+      "energy_reserve": -10,
+      "domain_moat": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "laptop",
+     "next": "a3b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Suasana Kembali Jernih",
+       "text": "Rekanmu meminta maaf dan mengakui sedang tertekan. Kalian sepakat berkomunikasi lebih baik. Ketegangan mereda.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 10,
+        "energy_reserve": 5,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Konflik Memanas",
+       "text": "Konfrontasi berubah sengit hingga manajer harus turun tangan. Kamu merasa dipermalukan.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -12,
+        "energy_reserve": -12,
+        "learning_velocity": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Bulan 8",
+   "title": "Pemulihan dan Pengakuan",
+   "narrative": "Setelah berminggu-minggu berjuang, saran mentormu akhirnya masuk akal. Kamu merapikan modul inti dan aplikasi berjalan jauh lebih cepat. Manajermu mengangguk, 'Nah, baru begini.'",
+   "prompt": "Dengan percaya diri yang pulih, bagaimana kamu memanfaatkannya?",
+   "scene": {
+    "caption": "Meja kafe yang tenang dengan laptop terbuka, kode berhasil dikompilasi, dan buku catatan penuh sketsa."
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Kamu akhirnya melewati titik balik, dan kerja kerasmu mulai terlihat.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Dokumentasikan dan ajari tim",
+     "tradeoff": "Kamu menulis panduan internal, mengukuhkan reputasimu sebagai rujukan utama di tim.",
+     "deltas": {
+      "domain_moat": 12,
+      "visibility_signal": 10,
+      "energy_reserve": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tim Mengandalkanmu",
+       "text": "Rekan kerja mulai merujuk dokumentasimu. Manajermu memintamu memimpin sesi berbagi ilmu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 12,
+        "visibility_signal": 12,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Diabaikan",
+       "text": "Hanya sedikit yang membaca catatanmu. Kamu sempat merasa tak terlihat, namun pemahamanmu sendiri jauh lebih tajam.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "domain_moat": 10,
+        "visibility_signal": -5,
+        "learning_velocity": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Minta kenaikan gaji",
+     "tradeoff": "Kamu mendorong penyesuaian untuk menutup selisih gaji, mempertaruhkan niat baik manajermu.",
+     "deltas": {
+      "energy_reserve": -5,
+      "visibility_signal": 5,
+      "runway_months": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Kenaikan Parsial",
+       "text": "Manajermu memperjuangkan kenaikan 10% berdasarkan perkembanganmu. Kamu merasa dihargai dan lebih lega.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 10,
+        "visibility_signal": 10,
+        "energy_reserve": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Ditolak",
+       "text": "Ia bilang anggaran sedang ketat. Kamu merasa kurang dihargai dan mulai membuka lowongan kerja lagi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "energy_reserve": -10,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 15
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Mulai proyek sampingan",
+     "tradeoff": "Kamu menyalurkan momentum ke portofolio publik untuk menarik tawaran dari luar.",
+     "deltas": {
+      "learning_velocity": 10,
+      "domain_moat": 10,
+      "energy_reserve": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Proyek Mendapat Bintang",
+       "text": "Alat sumber terbukamu mulai dilirik. Perekrut mengirim pesan, dan kamu merasa pilihan mulai terbuka.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 12,
+        "domain_moat": 12,
+        "learning_velocity": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kerja Utama Terbengkalai",
+       "text": "Performamu di kantor menurun. Manajermu menegur soal fokus. Kamu merasa terbelah.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -10,
+        "energy_reserve": -10,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Bulan 12: Perhitungan Akhir",
+   "title": "Saatnya Menimbang Hasil",
+   "narrative": "Genap satu tahun. Tabunganmu menyusut, tetapi kini kamu mampu membangun fitur AI dari hulu ke hilir. Perekrut startup menelepon membawa tawaran, sementara manajermu saat ini bertanya apakah kamu akan bertahan.",
+   "prompt": "Apa pilihanmu?",
+   "scene": {
+    "caption": "Balkon gedung tinggi saat senja, lampu kota di bawah, ponselmu menampilkan dua email: satu dari startup, satu dari manajermu."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "Kamu sudah meraih keahlian nyata, tetapi cadangan kas dan energimu terbatas.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Bertahan dan negosiasi ulang",
+     "tradeoff": "Kamu memakai tawaran itu untuk menuntut kenaikan gaji dan cakupan lebih besar, bertaruh pada loyalitas.",
+     "deltas": {
+      "runway_months": 10,
+      "visibility_signal": 5,
+      "energy_reserve": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Dipromosikan",
+       "text": "Manajermu menyamai tawaran itu dan memberimu peran pemimpin. Kamu merasa diakui dan stabil.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 12,
+        "visibility_signal": 10,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Stagnan",
+       "text": "Mereka memberi sedikit kenaikan tanpa mengubah peranmu. Kamu merasa terjebak dan mulai mencari keluar lagi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 5,
+        "energy_reserve": -10,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ambil tawaran startup",
+     "tradeoff": "Kamu melompat demi gaji dan tantangan lebih tinggi, meninggalkan zona aman.",
+     "deltas": {
+      "runway_months": 12,
+      "learning_velocity": 10,
+      "energy_reserve": -10
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Babak Baru yang Menantang",
+       "text": "Startup itu menghargai keahlian praktikmu. Kamu langsung terjun ke tantangan baru dengan bayaran lebih baik.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 12,
+        "learning_velocity": 12,
+        "domain_moat": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Gegar Budaya",
+       "text": "Startup itu kacau dan mentormu sudah tiada. Kamu merindukan dukungan yang dulu ada.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 10,
+        "energy_reserve": -12,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tempuh jalur independen",
+     "tradeoff": "Kamu memutuskan bekerja lepas atau membangun produk sendiri, bertaruh pada kemampuanmu.",
+     "deltas": {
+      "domain_moat": 10,
+      "visibility_signal": 5,
+      "runway_months": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Klien Pertama",
+       "text": "Kenalan dari jejaringmu merekrutmu untuk sebuah proyek AI. Kamu merasakan getaran kebebasan.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 10,
+        "domain_moat": 12,
+        "energy_reserve": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Masa Sepi Klien",
+       "text": "Berminggu-minggu berlalu tanpa proyek. Tabunganmu menipis dan kamu mulai mempertanyakan keputusan ini.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -12,
+        "energy_reserve": -12,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 15
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Bulan 1",
+   "title": "Mengangkat Tangan",
+   "narrative": "Pertanyaan direkturmu menggantung di udara. Kamu mengajukan diri memimpin proyek percontohan AI. Anggarannya tipis, mandatnya kabur, dan namamu langsung jadi perbincangan. Mejamu berubah menjadi ruang perang penuh kertas catatan dan makalah setengah terbaca.",
+   "prompt": "Bagaimana kamu memulai proyek percontohan ini?",
+   "scene": {
+    "caption": "Kamu berdiri di meja kerja, laptop terbuka, dikelilingi catatan berserakan dan cangkir kopi setengah kosong."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Kamu yakin bertahan di bidangmu sambil mempelajari AI adalah cara tercepat menciptakan nilai.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Buat purwarupa internal cepat",
+     "tradeoff": "Kamu bergerak cepat tetapi berisiko membangun sesuatu yang tidak diminta siapa pun.",
+     "deltas": {
+      "learning_velocity": 10,
+      "visibility_signal": 5,
+      "energy_reserve": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Purwarupa Mencuri Perhatian",
+       "text": "Demo kasarmu dibagikan di rapat tim. Orang-orang penasaran, dan direkturmu meminta tindak lanjut.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 10,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Purwarupa Gagal di Demo",
+       "text": "Demo macet di tengah rapat. Kesabaran ruangan menipis, dan bisik-bisik mulai meragukan kelayakanmu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -5,
+        "energy_reserve": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Amankan anggaran kecil lebih dulu",
+     "tradeoff": "Kamu menghabiskan berminggu-minggu di ruang rapat, tetapi mendapat sumber daya untuk mengerjakannya dengan benar.",
+     "deltas": {
+      "runway_months": -2,
+      "visibility_signal": 8,
+      "domain_moat": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Anggaran Disetujui",
+       "text": "Direkturmu menyetujui anggaran sederhana. Kini kamu punya ruang untuk menyewa kontraktor dan membeli perangkat.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": -5,
+        "visibility_signal": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Anggaran Ditolak",
+       "text": "Tim keuangan menyatakan tidak ada dana. Kamu diminta memakai alat yang ada, dan kredibilitasmu terpukul.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -10,
+        "energy_reserve": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Gandeng seorang insinyur",
+     "tradeoff": "Kamu berbagi panggung tetapi mendapatkan kedalaman teknis.",
+     "deltas": {
+      "learning_velocity": 8,
+      "domain_moat": 5,
+      "visibility_signal": -3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Kemitraan Solid",
+       "text": "Insinyur itu percaya pada visimu. Kalian saling melengkapi, dan progres melesat cepat.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 5,
+        "domain_moat": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kemitraan Tersendat",
+       "text": "Insinyur itu terlalu sibuk. Kamu terpaksa memikul dua peran sekaligus, dan energimu terkuras.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -10,
+        "learning_velocity": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Bulan 4",
+   "title": "Momentum",
+   "narrative": "Proyek percontohanmu mulai menarik perhatian. Rekan kerja meminta demo, dan direkturmu menyebut namamu di rapat pimpinan. Namun proyek ini tumbuh lebih cepat dari keahlianmu, dan kamu mulai kewalahan.",
+   "prompt": "Bagaimana kamu menghadapi tuntutan yang terus membesar?",
+   "scene": {
+    "caption": "Kamu berada di ruang konferensi yang penuh, mempresentasikan hasil kepada rekan-rekan yang mengangguk."
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "why": {
+    "text": "Kamu sudah membuktikan konsepnya bekerja; kini kamu harus meningkatkannya tanpa kehabisan tenaga.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Lipat gandakan porsi belajar",
+     "tradeoff": "Kamu berinvestasi besar meningkatkan keahlian teknis, tetapi mengabaikan jejaring.",
+     "deltas": {
+      "learning_velocity": 12,
+      "visibility_signal": -5,
+      "energy_reserve": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Lonjakan Keahlian",
+       "text": "Kamu menguasai perangkat baru dan mengotomatiskan tugas rumit. Timmu merasakan perbedaannya.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 10,
+        "domain_moat": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Risiko Kelelahan",
+       "text": "Lembur larut malam membuatmu kehabisan tenaga. Kamu membentak rekan kerja dan langsung menyesalinya.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -12,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Bangun sebuah tim",
+     "tradeoff": "Kamu mendelegasikan pekerjaan tetapi melepaskan sebagian kendali.",
+     "deltas": {
+      "domain_moat": 10,
+      "visibility_signal": 5,
+      "runway_months": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Kemenangan Tim",
+       "text": "Kamu merekrut ilmuwan data junior dan seorang kontraktor. Tim merampungkan target lebih cepat dari jadwal.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 10,
+        "visibility_signal": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Salah Rekrut",
+       "text": "Rekrutan baru ternyata tidak cocok. Kamu menghabiskan berminggu-minggu mengurus masalah kinerja alih-alih membangun.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -10,
+        "learning_velocity": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Fokus pada hasil cepat",
+     "tradeoff": "Kamu memberi nilai instan tetapi mengabaikan arsitektur jangka panjang.",
+     "deltas": {
+      "visibility_signal": 10,
+      "learning_velocity": -5,
+      "domain_moat": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Kemenangan Cepat",
+       "text": "Kamu mengotomatiskan laporan yang menjemukan. Direkturmu memujimu lewat email tim.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 10,
+        "energy_reserve": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Utang Teknis",
+       "text": "Solusi tambal sulam memicu masalah di kemudian hari. Kamu menghabiskan berhari-hari menambal bug alih-alih berinovasi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "learning_velocity": -10,
+        "energy_reserve": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Bulan 4",
+   "title": "Gelombang Penolakan",
+   "narrative": "Proyek percontohanmu membentur tembok. Pemangku kepentingan utama mempertanyakan nilainya di depan umum, dan semangat tim goyah. Kamu mendengar seseorang berbisik, 'Mungkin lebih baik dihentikan saja.' Direkturmu meminta laporan status hari Jumat.",
+   "prompt": "Bagaimana kamu merespons penolakan tersebut?",
+   "scene": {
+    "caption": "Kamu duduk sendirian di kantor yang temaram, menatap email bernada kritis."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Kamu harus memulihkan kepercayaan dan membuktikan proyek percontohan ini masih sanggup memberi hasil.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hadapi kekhawatiran secara langsung",
+     "tradeoff": "Kamu menemui pemangku kepentingan tersebut secara terbuka, berisiko memicu konflik.",
+     "deltas": {
+      "visibility_signal": 5,
+      "energy_reserve": -5,
+      "domain_moat": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Meraih Rasa Hormat",
+       "text": "Percakapan jujurmu meluluhkan pemangku kepentingan itu. Mereka sepakat memberimu waktu tambahan.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 10,
+        "domain_moat": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Konflik Meruncing",
+       "text": "Pemangku kepentingan itu merasa diserang dan mengadu ke direkturmu. Kamu dipanggil ke rapat yang tegang.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -10,
+        "energy_reserve": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Alihkan ke kemenangan yang lebih kecil",
+     "tradeoff": "Kamu menanggalkan visi besar demi target yang lebih kecil dan lebih aman.",
+     "deltas": {
+      "visibility_signal": -5,
+      "learning_velocity": 5,
+      "energy_reserve": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Kemenangan Kecil",
+       "text": "Kamu merilis alat sederhana namun berguna. Tim menghargai hasil yang nyata.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 5,
+        "domain_moat": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kesempatan Terlewat",
+       "text": "Kemenangan kecil itu diabaikan. Orang-orang mengharapkan dampak lebih besar, dan momentummu meredup.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -10,
+        "energy_reserve": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Minta kesempatan kedua",
+     "tradeoff": "Kamu membela kasusmu di hadapan pimpinan, mempertaruhkan reputasimu.",
+     "deltas": {
+      "visibility_signal": -5,
+      "runway_months": -2,
+      "energy_reserve": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Kesempatan Kedua",
+       "text": "Direkturmu memberimu tambahan satu bulan. Kamu berjanji membuktikan hasil.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": -5,
+        "energy_reserve": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Permohonan Ditolak",
+       "text": "Direkturmu menggeleng. Proyek percontohan berada di ujung tanduk, dan kamu diminta menutupnya.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -10,
+        "energy_reserve": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Bulan 8",
+   "title": "Pulih Kembali",
+   "narrative": "Kamu berhasil melewati badai. Proyek kembali ke jalurnya, tetapi energimu nyaris habis. Direkturmu memberi sinyal tentang peran permanen, namun anggaran masih ketat. Kamu ragu apakah sanggup menjaga tempo ini.",
+   "prompt": "Bagaimana kamu mengamankan masa depan inisiatif ini?",
+   "scene": {
+    "caption": "Kamu berdiri di dekat jendela saat senja, memandangi kota di luar."
+   },
+   "zone": "office_tower",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "Kamu sudah membuktikan ketangguhan, tetapi peran ini harus dibuat berkelanjutan.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ajukan tim AI permanen",
+     "tradeoff": "Kamu meminta tambahan personel, dengan risiko ditolak mentah-mentah.",
+     "deltas": {
+      "domain_moat": 10,
+      "runway_months": -5,
+      "visibility_signal": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tim Disetujui",
+       "text": "Pimpinan setuju mendanai tim kecil. Kini kamu menjadi manajer, meski merindukan kerja teknis langsung.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 10,
+        "runway_months": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Tim Ditolak",
+       "text": "Kamu diminta melanjutkan sendirian. Beban kerjanya terasa mustahil dipikul.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -12,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Otomatiskan pekerjaanmu sendiri",
+     "tradeoff": "Kamu meluangkan waktu membangun alat untuk membebaskan jam kerjamu.",
+     "deltas": {
+      "learning_velocity": 10,
+      "energy_reserve": 10,
+      "visibility_signal": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lonjakan Efisiensi",
+       "text": "Kamu mengotomatiskan laporan dan penjadwalan. Kamu menghemat berjam-jam tiap minggu untuk fokus pada strategi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_reserve": 10,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Otomasi Jadi Bumerang",
+       "text": "Skrip buatanmu rusak dan menimbulkan galat. Kamu menghabiskan lebih banyak waktu memperbaiki daripada menghemat.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -10,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Cari pengakuan eksternal",
+     "tradeoff": "Kamu mengikuti ajang inovasi, berharap pengakuan membuka jalan bagi sumber daya.",
+     "deltas": {
+      "visibility_signal": 10,
+      "energy_reserve": -5,
+      "runway_months": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Meraih Penghargaan",
+       "text": "Kamu memenangkan penghargaan inovasi internal. Pengakuan itu membawa sedikit tambahan anggaran.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 12,
+        "runway_months": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Tanpa Pengakuan",
+       "text": "Kamu tidak menang. Usahamu terasa sia-sia, dan energimu menurun.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -10,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Bulan 12",
+   "title": "Saatnya Menimbang Hasil",
+   "narrative": "Genap satu tahun. Proyek percontohan ini menjadi kisah sukses atau pelajaran pahit. Direkturmu memanggilmu masuk. Mereka ingin tahu: apakah kamu mau memimpin ini secara permanen? Keputusan di tanganmu, namun jalan di depan tetap tak pasti.",
+   "prompt": "Apa pilihanmu?",
+   "scene": {
+    "caption": "Kamu duduk berhadapan dengan direkturmu di ruang kerja yang terang sinar matahari, dengan sebuah kontrak di meja."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Kamu sudah menginvestasikan satu tahun; kini kamu harus memutuskan apakah ini masa depanmu.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Terima peran permanen",
+     "tradeoff": "Kamu berkomitmen pada jalur internal dan melepas peluang dari luar.",
+     "deltas": {
+      "domain_moat": 12,
+      "runway_months": 10,
+      "learning_velocity": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Masa Depan Stabil",
+       "text": "Kamu menandatangani kontrak. Peran itu resmi milikmu, lengkap dengan anggaran sederhana dan tim kecil.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 12,
+        "domain_moat": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Penyesalan",
+       "text": "Kamu menerima, namun segera merasa terjebak. Kurva belajarmu mendatar dan kamu mulai berandai-andai.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -10,
+        "learning_velocity": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Negosiasikan peran hibrida",
+     "tradeoff": "Kamu membagi waktu antara AI dan bidang aslimu, berisiko kurang mendalam di keduanya.",
+     "deltas": {
+      "domain_moat": 5,
+      "learning_velocity": 5,
+      "energy_reserve": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Sukses Hibrida",
+       "text": "Direkturmu setuju. Kamu menjaga pijakan di dua dunia, dan variasinya membuatmu tetap bersemangat.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 5,
+        "learning_velocity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Beban Berlebih",
+       "text": "Peran ganda ini terlalu berat. Kamu keteteran di kedua bidang dan merasa terus tertinggal.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_reserve": -12,
+        "visibility_signal": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tolak dan kejar peran AI di luar",
+     "tradeoff": "Kamu meninggalkan perusahaan, menukar stabilitas demi pertumbuhan lebih cepat.",
+     "deltas": {
+      "runway_months": -12,
+      "learning_velocity": 10,
+      "domain_moat": -10
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Cakrawala Baru",
+       "text": "Kamu mendapatkan pekerjaan di startup AI. Bayarannya lebih tinggi dan kamu belajar sangat cepat.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 10,
+        "learning_velocity": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Transisi Berat",
+       "text": "Pencarian kerja memakan waktu berbulan-bulan. Tabunganmu terkuras dan kamu meragukan pilihanmu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -12,
+        "energy_reserve": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Bulan 1: Commit Pertama",
+   "title": "Push Pukul 9 Malam",
+   "narrative": "Kamu mendorong alat AI kecil ke GitHub pukul 21.15. Pasanganmu menghela napas, 'Begadang lagi?' Atasanmu hanya mengangkat bahu saat kamu menyinggungnya. Belum ada bintang, tetapi riwayat commit-mu terus bertambah.",
+   "prompt": "Bagaimana kamu menggunakan energimu sepulang kerja?",
+   "scene": {
+    "caption": "Meja rumah, pendar cahaya laptop, bekas lingkaran kopi di buku catatan."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Commit kecil setiap hari membangun momentum dan menunjukkan konsistensi bagi kolaborator masa depan.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Rilis alat mungil setiap minggu",
+     "tradeoff": "Utang tidur menumpuk, tetapi catatan commit GitHub-mu menjadi kredensial yang tenang.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 8,
+      "domain_moat": 4,
+      "visibility_signal": 10,
+      "energy_reserve": -6
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Orang asing memberi bintang pada repomu",
+       "text": "Seorang pengembang di Berlin melakukan fork alatmu dan membuka issue. Kamu membalas pukul 7 pagi. Diskusi mulai tumbuh.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 5,
+        "learning_velocity": 3,
+        "energy_reserve": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Sunyi, lalu satu laporan bug",
+       "text": "Dua minggu tanpa satu pun bintang. Lalu muncul laporan singkat: 'Ini crash di Windows.' Kamu menghabiskan hari Sabtu untuk debugging.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -2,
+        "learning_velocity": 2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tulis artikel blog mendalam",
+     "tradeoff": "Lebih sedikit proyek, tetapi setiap tulisan menunjukkan cara berpikirmu dan menarik pembaca serius.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 6,
+      "domain_moat": 6,
+      "visibility_signal": 6,
+      "energy_reserve": -3
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Sebuah buletin memuat tulisanmu",
+       "text": "Artikelmu tentang embeddings dibagikan di buletin AI populer. Pelanggan mulai berdatangan.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 8,
+        "learning_velocity": 2,
+        "energy_reserve": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Sepi dan diliputi ragu",
+       "text": "Tiga tulisan, nol komentar. Kamu bertanya-tanya apakah ada yang membaca. Pasanganmu bertanya untuk apa repot-repot.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -3,
+        "learning_velocity": 1,
+        "energy_reserve": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Berkontribusi pada AI sumber terbuka",
+     "tradeoff": "Kamu belajar dari para pengelola proyek, tetapi suaramu sendiri tenggelam di repositori orang lain.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 10,
+      "domain_moat": 3,
+      "visibility_signal": 4,
+      "energy_reserve": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Pengelola proyek berterima kasih",
+       "text": "Pull request-mu ke pustaka populer diterima. Pengelolanya menyebut akunmu. Riak kecil yang berarti.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 5,
+        "learning_velocity": 4,
+        "energy_reserve": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "PR-mu ditolak",
+       "text": "Seorang pengelola menutup PR-mu dengan alasan 'tidak sejalan dengan peta jalan.' Kamu kecewa tetapi makin paham basis kodenya.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -1,
+        "learning_velocity": 3,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Bulan 4: Momentum",
+   "title": "Pengikut Pertama",
+   "narrative": "Repomu menyentuh 50 bintang. Perekrut startup mengirim pesan. Atasanmu melihat aktivitas LinkedIn-mu dan bertanya, 'Sedang cari kerja?' Kamu merasakan tarikan peluang baru.",
+   "prompt": "Bagaimana kamu menyikapi perhatian itu?",
+   "scene": {
+    "caption": "Meja kafe, ponsel bergetar penuh notifikasi, segelas latte yang tinggal setengah."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "why": {
+    "text": "Visibilitas awal bisa membuka pintu, tetapi kamu harus menyeimbangkan minat luar dengan kewajiban kantor.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sambut perhatian itu",
+     "tradeoff": "Kamu menjadwalkan panggilan dengan perekrut dan lebih aktif berbagi, menguji kesabaran kantor saat ini.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 5,
+      "domain_moat": 2,
+      "visibility_signal": 12,
+      "energy_reserve": -4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Startup ingin berbicara",
+       "text": "Seorang pendiri mengirim pesan: 'Suka dengan karyamu. Mau ngobrol?' Kamu menjadwalkan panggilan hari Jumat.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 8,
+        "learning_velocity": 3,
+        "energy_reserve": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Atasan memanggil rapat",
+       "text": "Manajermu menjadwalkan pertemuan empat mata untuk membahas 'aktivitas eksternalmu.' Kamu merasakan tekanannya.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": 3,
+        "energy_reserve": -5,
+        "runway_months": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tetap tenang, terus membangun",
+     "tradeoff": "Kamu mengabaikan perekrut demi menghindari politik kantor, meski melewatkan peluang langsung.",
+     "deltas": {
+      "runway_months": 1,
+      "learning_velocity": 7,
+      "domain_moat": 5,
+      "visibility_signal": -3,
+      "energy_reserve": 2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Proyekmu makin matang",
+       "text": "Kamu menambahkan pengujian dan dokumentasi. Insinyur senior menulis, 'Ini karya yang solid.' Kamu tersenyum.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 4,
+        "domain_moat": 3,
+        "visibility_signal": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Perekrut beralih ke kandidat lain",
+       "text": "Startup itu merekrut orang lain. Ada rasa kehilangan peluang, tetapi kamu tetap melanjutkan coding.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -2,
+        "learning_velocity": 2,
+        "energy_reserve": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Minta atasan mensponsori proyekmu",
+     "tradeoff": "Kamu mengusulkan agar alatmu menjadi proyek resmi kantor, berisiko ditolak namun berpeluang mendapat dukungan.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 3,
+      "domain_moat": 8,
+      "visibility_signal": 5,
+      "energy_reserve": -2
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Atasanmu setuju",
+       "text": "Ia mengizinkanmu mempresentasikannya di rapat tim. Kamu meraih visibilitas internal.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 5,
+        "visibility_signal": 6,
+        "energy_reserve": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Atasanmu menolak",
+       "text": "Ia menepisnya karena 'bukan inti pekerjaanmu.' Kamu merasa patah arang namun tetap membangun sepulang kerja.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -3,
+        "energy_reserve": -3,
+        "domain_moat": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 35
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Bulan 4: Gesekan",
+   "title": "Ruangan yang Sunyi",
+   "narrative": "Tiga commit terakhirmu tak mendapat respons sama sekali. Rekan kerja bergurau, 'Masih ngoprek mainan AI kecilmu?' Pasanganmu bertanya kapan kamu berhenti. Keraguan mulai menyusup.",
+   "prompt": "Bagaimana kamu merespons kesunyian itu?",
+   "scene": {
+    "caption": "Apartemen di malam hari, laptop terbuka pada halaman notifikasi GitHub yang kosong."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Penolakan dan kesunyian menguji tekadmu. Kamu harus memilih berputar arah atau bertahan.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Fokus mendalam pada satu ceruk",
+     "tradeoff": "Kamu mempersempit fokus ke satu bidang AI spesifik, berharap kedalaman mengalahkan keluasan.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 8,
+      "domain_moat": 10,
+      "visibility_signal": 2,
+      "energy_reserve": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Komunitas ceruk mulai melirik",
+       "text": "Kamu memposting di forum khusus. Beberapa pakar ikut berdiskusi. Kamu merasa dilihat.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 5,
+        "visibility_signal": 6,
+        "learning_velocity": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Masih sepi",
+       "text": "Bahkan forum khusus pun mengabaikanmu. Kamu mempertanyakan apakah karyamu benar-benar berarti.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -2,
+        "energy_reserve": -4,
+        "learning_velocity": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 25
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Pindah ke proyek baru",
+     "tradeoff": "Kamu meninggalkan alat lama demi ide segar, berharap menyalakan kembali semangat.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 5,
+      "domain_moat": -3,
+      "visibility_signal": 3,
+      "energy_reserve": 2
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Proyek baru mulai menarik minat",
+       "text": "Eksperimen AI barumu mendapat beberapa tanda suka dan komentar bernas. Energimu terisi kembali.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 5,
+        "learning_velocity": 2,
+        "energy_reserve": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kesunyian yang sama",
+       "text": "Proyek baru juga sepi peminat. Kamu bertanya-tanya apakah masalahnya ada pada dirimu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -2,
+        "energy_reserve": -3,
+        "learning_velocity": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Minta masukan dari mentor",
+     "tradeoff": "Kamu menghubungi insinyur senior untuk meminta kritik, menukar rasa rentan demi pertumbuhan.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 6,
+      "domain_moat": 4,
+      "visibility_signal": 1,
+      "energy_reserve": -1
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "c3b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Mentor memberi saran konkret",
+       "text": "Ia menyarankan README yang lebih jelas dan video demo. Kamu menerapkannya dan melihat lonjakan kecil.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 4,
+        "visibility_signal": 4,
+        "domain_moat": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Mentor terlalu sibuk",
+       "text": "Ia menolak dengan sopan. Kamu merasa sendirian namun memutuskan terus melangkah.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "learning_velocity": 1,
+        "energy_reserve": -2,
+        "visibility_signal": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Bulan 8: Pemulihan",
+   "title": "Persimpangan di Repo",
+   "narrative": "Proyekmu mengantongi 200 bintang dan beberapa kontributor. Perekrut startup AI mengirim email: 'Kami suka karyamu. Mau wawancara?' Pekerjaanmu sekarang aman tetapi terasa menyesakkan.",
+   "prompt": "Apakah kamu mengambil wawancara itu?",
+   "scene": {
+    "caption": "Gerbang bandara, laptop terbuka, panggilan naik pesawat terdengar di latar."
+   },
+   "zone": "airport_gate",
+   "action": "wait_luggage",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "Portofolio publikmu telah membuka sebuah pintu. Kini kamu harus memutuskan apakah akan melangkah masuk.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ambil wawancaranya",
+     "tradeoff": "Kamu mempertaruhkan kestabilan saat ini demi peluang kerja AI langsung.",
+     "deltas": {
+      "runway_months": -2,
+      "learning_velocity": 5,
+      "domain_moat": 2,
+      "visibility_signal": 8,
+      "energy_reserve": -4
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Mereka memberimu tawaran kerja",
+       "text": "Startup menawari peran dengan gaji 10% lebih rendah tetapi kerja AI sungguhan. Kamu punya keputusan besar.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 10,
+        "learning_velocity": 5,
+        "runway_months": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Mereka belum melanjutkan",
+       "text": "Mereka bilang kamu masih butuh jam terbang produksi. Kamu kecewa tetapi makin bertekad.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "visibility_signal": -2,
+        "energy_reserve": -3,
+        "learning_velocity": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Bertahan dan negosiasikan peran baru",
+     "tradeoff": "Kamu mengajukan posisi pemimpin AI internal, memakai portofoliomu untuk menuntut perubahan jabatan.",
+     "deltas": {
+      "runway_months": 2,
+      "learning_velocity": 3,
+      "domain_moat": 6,
+      "visibility_signal": 4,
+      "energy_reserve": 1
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Atasanmu menyetujui uji coba",
+       "text": "Ia mengizinkanmu memimpin proyek percontohan AI. Kamu meraih pengakuan internal.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 5,
+        "visibility_signal": 5,
+        "runway_months": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Atasanmu ragu-ragu",
+       "text": "Ia berkata 'lihat nanti saja' dan tak ada yang berubah. Kamu merasa jalan di tempat.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "domain_moat": 2,
+        "energy_reserve": -2,
+        "visibility_signal": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_reserve": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Terjun penuh menggarap portofolio",
+     "tradeoff": "Kamu resign untuk membangun penuh waktu, mempertaruhkan cadangan kas demi peluang kemandirian.",
+     "deltas": {
+      "runway_months": -12,
+      "learning_velocity": 10,
+      "domain_moat": 4,
+      "visibility_signal": 12,
+      "energy_reserve": -6
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Proyekmu melesat",
+       "text": "Sebuah unggahan tentang alatmu viral. Pengguna berdatangan dan ada sponsor kecil masuk.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 12,
+        "learning_velocity": 5,
+        "runway_months": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cadangan kas menyusut cepat",
+       "text": "Tanpa pemasukan, tanpa traksi. Tekanan memuncak dan kamu mulai mempertimbangkan kembali bekerja kantoran.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -5,
+        "energy_reserve": -5,
+        "visibility_signal": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Bulan 12: Perhitungan Akhir",
+   "title": "Garis Cakrawala",
+   "narrative": "Genap satu tahun. Portofoliomu punya 500 bintang, beberapa panggilan wawancara, dan satu keputusan: bertahan, pergi, atau membangun sendiri. Pasanganmu bertanya, 'Jadi rencananya apa?' Kamu menatap cakrawala.",
+   "prompt": "Apa pilihanmu?",
+   "scene": {
+    "caption": "Gardupandang cakrawala, cahaya fajar, kota terbentang di bawah."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "Satu tahun membangun di ruang publik memberimu banyak pilihan. Kini kamu harus memilih satu arah.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Terima peran AI langsung",
+     "tradeoff": "Kamu menerima potongan gaji demi kerja AI nyata, meninggalkan kestabilan lama.",
+     "deltas": {
+      "runway_months": -5,
+      "learning_velocity": 8,
+      "domain_moat": 3,
+      "visibility_signal": 6,
+      "energy_reserve": -3
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Kamu menandatangani tawaran",
+       "text": "Kamu bergabung dengan startup sebagai insinyur AI. Pekerjaannya berat namun memuaskan.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "learning_velocity": 5,
+        "visibility_signal": 5,
+        "runway_months": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "learning_velocity": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Kamu menegosiasikan kesepakatan lebih baik",
+       "text": "Kamu meminta gaji lebih tinggi dan dikabulkan. Potongannya jauh lebih kecil dari kekhawatiranmu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 2,
+        "visibility_signal": 3,
+        "energy_reserve": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Jadi pemimpin AI internal",
+     "tradeoff": "Kamu bertahan demi stabilitas dan memimpin AI di bidangmu, meski pertumbuhannya bisa lebih lambat.",
+     "deltas": {
+      "runway_months": 3,
+      "learning_velocity": 4,
+      "domain_moat": 8,
+      "visibility_signal": 3,
+      "energy_reserve": 2
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Kamu mendapat jabatan itu",
+       "text": "Kamu resmi menjadi pemimpin AI internal dengan tim kecil dan anggaran sendiri.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "domain_moat": 6,
+        "visibility_signal": 4,
+        "runway_months": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "domain_moat": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Mereka merekrut orang dari luar",
+       "text": "Perusahaan mendatangkan orang baru. Kamu merasa terlewati, tetapi tetap menjaga portofoliomu hidup.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "domain_moat": 2,
+        "energy_reserve": -3,
+        "visibility_signal": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "visibility_signal": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bangun produk AI milikmu sendiri",
+     "tradeoff": "Kamu bertaruh pada dirimu sendiri, memakai portofolio untuk meluncurkan produk meski berisiko menguras kas.",
+     "deltas": {
+      "runway_months": -10,
+      "learning_velocity": 10,
+      "domain_moat": 5,
+      "visibility_signal": 10,
+      "energy_reserve": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Produkmu mendapat pengguna",
+       "text": "Kamu meluncurkan di Product Hunt dan meraih 100 pendaftar. Kamu merasakan dorongan momentum.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "visibility_signal": 12,
+        "learning_velocity": 5,
+        "runway_months": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "visibility_signal": 80
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kesulitan mencari pengguna",
+       "text": "Meski portofoliomu bagus, belum ada yang membeli. Kamu menimbang untuk kembali bekerja kantoran.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -4,
+        "energy_reserve": -4,
+        "visibility_signal": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 15
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "a3b": {
+   "id": "a3b",
+   "chapter": "Bulan 8",
+   "title": "Bertahan Melewati Lembah Terjal",
+   "narrative": "Empat bulan setelah fase tinjauan kode yang keras itu, kamu tidak lagi tenggelam, namun bukan pula anak ajaib. Kamu merilis perbaikan bug dan skrip evaluasi yang andal, sambil melihat rekan lebih muda bergerak lebih lincah dengan trik model mentah.",
+   "prompt": "Potongan gaji masih terasa menggigit, dan kemajuanmu stabil alih-alih mencolok. Bagaimana kamu memainkan bulan ke-8 sampai ke-12?",
+   "scene": {
+    "caption": "Log evaluasi menyala hijau di tengah malam, ketekunan mulai menggantikan kepanikan awal."
+   },
+   "zone": "studio",
+   "action": "work_laptop",
+   "mood": "overcast",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Sebagian besar transisi karier berhasil bukan lewat keajaiban jenius, melainkan perpaduan keandalan dan naluri domain.",
+    "evidence": [
+     "e2",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Dalami evaluasi, pengujian, dan pagar pengaman domain yang tak diminati orang lain",
+     "tradeoff": "Kurang gemerlap dibanding demo kilat, tetapi menjadi benteng yang paling dipercaya manajer.",
+     "deltas": {
+      "runway_months": 2,
+      "learning_velocity": 8,
+      "domain_moat": 12,
+      "visibility_signal": 6,
+      "energy_reserve": 2
+     },
+     "zone": "studio",
+     "action": "work_laptop",
+     "mood": "overcast",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Benteng Senyap",
+       "text": "Rangkaian evaluasimu menangkap regresi mahal sebelum rilis, meraih respek sejati.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 2,
+        "learning_velocity": 8,
+        "domain_moat": 12,
+        "visibility_signal": 6,
+        "energy_reserve": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Risiko Terkotak",
+       "text": "Kamu jadi sosok andalan, tetapi terjebak di pekerjaan pemeliharaan yang kurang menonjol.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -4,
+        "learning_velocity": 2,
+        "domain_moat": 0,
+        "visibility_signal": -2,
+        "energy_reserve": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Minta tiket tantangan 90 hari untuk membuktikan kepemilikan fitur ujung ke ujung",
+     "tradeoff": "Menaikkan tekanan dan eksposur sekarang, tetapi mencegahmu terkunci di kerja pembersihan junior.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 10,
+      "domain_moat": 6,
+      "visibility_signal": 10,
+      "energy_reserve": -4
+     },
+     "zone": "studio",
+     "action": "work_laptop",
+     "mood": "overcast",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Fitur Berhasil Rilis",
+       "text": "Merilis satu fitur rumit dari awal sampai akhir membungkam sindrom penipu di kepalamu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 10,
+        "domain_moat": 6,
+        "visibility_signal": 10,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Pengiriman Tergelincir",
+       "text": "Satu kasus tepi yang terlewat membawa kembali komentar tinjauan yang tajam.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -4,
+        "learning_velocity": 2,
+        "domain_moat": 0,
+        "visibility_signal": -2,
+        "energy_reserve": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Gunakan malam hari untuk mengubah pengetahuan domain menjadi tolok ukur publik",
+     "tradeoff": "Menguras waktu tidur, sambil membangun bukti di luar penilaian satu tim saja.",
+     "deltas": {
+      "runway_months": 2,
+      "learning_velocity": 6,
+      "domain_moat": 8,
+      "visibility_signal": 12,
+      "energy_reserve": -6
+     },
+     "zone": "studio",
+     "action": "work_laptop",
+     "mood": "overcast",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Sinyal Eksternal",
+       "text": "Rekan sejawat industri membagikan tolok ukurmu, memulihkan daya tawarmu sebelum bulan kedua belas.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 2,
+        "learning_velocity": 6,
+        "domain_moat": 8,
+        "visibility_signal": 12,
+        "energy_reserve": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kelelahan Menghantam",
+       "text": "Menjalani dua sif membuat kode siang dan proyek malam sama-sama setengah matang.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -4,
+        "learning_velocity": 2,
+        "domain_moat": 0,
+        "visibility_signal": -2,
+        "energy_reserve": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "b3b": {
+   "id": "b3b",
+   "chapter": "Bulan 8",
+   "title": "Menyelamatkan Proyek Percontohan",
+   "narrative": "Empat bulan setelah penolakan nyaris menenggelamkan proyek AI internalmu, memangkas ekspektasi membuat versi rampingnya tetap hidup meski tertatih. Anggaran tetap beku, skeptisisme mengendap di lorong, dan direkturmu memperlakukannya sebagai selingan di sela tugas 'nyata'.",
+   "prompt": "Proyek percontohan itu bertahan seadanya. Bagaimana kamu mengubah eksperimen sampingan menjadi daya tawar nyata?",
+   "scene": {
+    "caption": "Peta jalan percontohan yang dipangkas di layar proyektor, belum ada satu pun tambahan tenaga disetujui."
+   },
+   "zone": "boardroom",
+   "action": "read_contract",
+   "mood": "overcast",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Penggerak AI internal cepat kehabisan tenaga saat dituntut membawa perubahan bermodal jam lembur sukarela.",
+    "evidence": [
+     "e1",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Kaitkan proyek langsung ke satu pos biaya membosankan yang sudah dipantau tim keuangan",
+     "tradeoff": "Melepas kemasan AI yang trendi, tetapi memberi pimpinan angka ROI keras yang tak bisa diabaikan.",
+     "deltas": {
+      "runway_months": 2,
+      "learning_velocity": 4,
+      "domain_moat": 10,
+      "visibility_signal": 8,
+      "energy_reserve": 2
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "ROI Nyata",
+       "text": "Menghemat dua puluh jam kerja operasional per minggu memberi bobot nyata pada namamu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 2,
+        "learning_velocity": 4,
+        "domain_moat": 10,
+        "visibility_signal": 8,
+        "energy_reserve": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Adopsi Lambat",
+       "text": "Tim keuangan menyukai angkanya, namun tetap membekukan ekspansi anggaran.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 2,
+        "domain_moat": 2,
+        "visibility_signal": -4,
+        "energy_reserve": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Dokumentasikan alur kerja internal sebagai studi kasus untuk peran di luar",
+     "tradeoff": "Mengubah politik internal yang macet menjadi bukti portofolio yang bisa dibawa pindah.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 6,
+      "domain_moat": 6,
+      "visibility_signal": 10,
+      "energy_reserve": -2
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bukti Portabel",
+       "text": "Perekrut merespons hangat pelajaran penerapan nyata di lingkungan produksi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 6,
+        "domain_moat": 6,
+        "visibility_signal": 10,
+        "energy_reserve": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Terbatas NDA",
+       "text": "Batasan kerahasiaan membuat cerita eksternalmu lebih kabur dari harapan.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 2,
+        "domain_moat": 2,
+        "visibility_signal": -4,
+        "energy_reserve": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Minta jam kerja mingguan khusus dari direktur atau mundur secara bersih",
+     "tradeoff": "Memaksa kejelasan alih-alih lembur tak berbayar, meski berisiko proyek dibekukan.",
+     "deltas": {
+      "runway_months": 0,
+      "learning_velocity": 2,
+      "domain_moat": 4,
+      "visibility_signal": 4,
+      "energy_reserve": 8
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "overcast",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Waktu Terlindungi",
+       "text": "Direkturmu resmi mengalokasikan Jumat pagi khusus untuk proyekmu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 2,
+        "domain_moat": 4,
+        "visibility_signal": 4,
+        "energy_reserve": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Dibekukan Halus",
+       "text": "Mereka tersenyum dan menggeser proyek ke 'tahun depan', mengembalikan malam harimu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 2,
+        "domain_moat": 2,
+        "visibility_signal": -4,
+        "energy_reserve": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "office",
+    {
+     "time": "dawn",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "c3b": {
+   "id": "c3b",
+   "chapter": "Bulan 8",
+   "title": "Traksi Pelan namun Nyata",
+   "narrative": "Setelah bulan-bulan sunyi tanpa bintang, memfokuskan diri pada satu masalah nyata industri akhirnya membawa dua puluh pengguna asli alih-alih bintang viral. Belum ada perekrut besar, hanya satu kepala tim teknis yang mengajak ngobrol santai.",
+   "prompt": "Traksinya nyata meski sederhana. Bagaimana kamu mengubah bukti senyap ini menjadi langkah nyata?",
+   "scene": {
+    "caption": "Dua puluh laporan pengguna nyata di kotak masuk, tanpa sensasi, hanya satu undangan kopi yang tenang."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Alat khusus jarang viral, tetapi laporan bug dari pengguna sungguhan mengajarimu jauh lebih cepat daripada pujian di media sosial.",
+    "evidence": [
+     "e2",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hadiri obrolan itu berbekal metrik pengguna nyata dan pertimbangan teknisnya",
+     "tradeoff": "Menguji nilai pasarmu secara jujur tanpa menggelembungkan angka bintang yang tak kamu miliki.",
+     "deltas": {
+      "runway_months": 2,
+      "learning_velocity": 6,
+      "domain_moat": 8,
+      "visibility_signal": 10,
+      "energy_reserve": 2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Obrolan Berbobot",
+       "text": "Kepala tim melewati basa-basi dan langsung membahas arsitektur, membuka pintu wawancara sungguhan.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 2,
+        "learning_velocity": 6,
+        "domain_moat": 8,
+        "visibility_signal": 10,
+        "energy_reserve": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o1_2",
+       "title": "Peran Tak Cocok",
+       "text": "Mereka mencari kecepatan frontend murni, bukan kedalaman ceruk domainmu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 4,
+        "domain_moat": 4,
+        "visibility_signal": -2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Selesaikan masalah tiga pengguna berbayar sebelum menyentuh wawancara",
+     "tradeoff": "Menunda tawaran luar sejenak, tetapi membangun bukti nyata yang tak terbantahkan.",
+     "deltas": {
+      "runway_months": 4,
+      "learning_velocity": 8,
+      "domain_moat": 10,
+      "visibility_signal": 6,
+      "energy_reserve": -4
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Dolar Pertama",
+       "text": "Validasi berbayar meski kecil mengubah caramu berbicara tentang karyamu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 4,
+        "learning_velocity": 8,
+        "domain_moat": 10,
+        "visibility_signal": 6,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kelelahan Dukungan",
+       "text": "Melayani pengguna langsung sepulang kantor menguras setiap malammu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 4,
+        "domain_moat": 4,
+        "visibility_signal": -2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Batasi pengerjaan repo enam jam seminggu dan pulihkan kehidupan rumah",
+     "tradeoff": "Melepas kecepatan ledakan secara sadar demi kewarasan jangka panjang.",
+     "deltas": {
+      "runway_months": 4,
+      "learning_velocity": 4,
+      "domain_moat": 6,
+      "visibility_signal": 2,
+      "energy_reserve": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Ritme Pulih",
+       "text": "Pasanganmu berhenti menghela napas pukul 9 malam, dan fokusmu makin tajam.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 4,
+        "learning_velocity": 4,
+        "domain_moat": 6,
+        "visibility_signal": 2,
+        "energy_reserve": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Laju Melambat",
+       "text": "Progres merangkak sementara rekan yang lebih cepat merilis karya setiap minggu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 4,
+        "domain_moat": 4,
+        "visibility_signal": -2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "a4b": {
+   "id": "a4b",
+   "chapter": "Bulan 12",
+   "title": "Setelah Melewati Lembah Pertama",
+   "narrative": "Satu tahun setelah menerima potongan gaji demi terjun ke AI, dan empat bulan setelah melewati tinjauan kode yang tajam. Kamu tidak menjadi bintang sensasional, tetapi kamu membangun keandalan nyata di evaluasi dan pengaman produksi. Dua pintu terbuka di depanmu.",
+   "prompt": "Di ujung tahun pertamamu di arena nyata, bagaimana kamu mengubah keberhasilan bertahan menjadi momentum?",
+   "scene": {
+    "caption": "Grafik tolok ukur bersih di samping buku tabungan yang menipis, bukti yang diraih dengan cara lambat."
+   },
+   "zone": "studio",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Begitu selamat dari fase pemula dalam transisi karier, pelipatgandaan hasil datang dari menggabungkan insting domain lama dengan keahlian AI baru.",
+    "evidence": [
+     "e2",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Bertahan setahun lagi, targetkan pemulihan gaji penuh berbekal keunggulan evaluasimu",
+     "tradeoff": "Berkomitmen penuh pada arah ini sambil menerima biaya yang menyertainya.",
+     "deltas": {
+      "runway_months": 8,
+      "learning_velocity": 8,
+      "domain_moat": 10,
+      "visibility_signal": 6,
+      "energy_reserve": 4
+     },
+     "zone": "studio",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Gaji Pulih",
+       "text": "Keandalanmu membuahkan penyesuaian gaji pasar yang nyata saat evaluasi tahunan.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 8,
+        "learning_velocity": 8,
+        "domain_moat": 10,
+        "visibility_signal": 6,
+        "energy_reserve": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Laju Mantap",
+       "text": "Pertumbuhan berjalan terukur dan kokoh, bukan meledak seketika.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -2,
+        "learning_velocity": 4,
+        "domain_moat": 4,
+        "visibility_signal": 2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Bawa bukti evaluasi produksimu ke tim produk AI yang lebih mapan dananya",
+     "tradeoff": "Membeli fleksibilitas sekarang dengan konsekuensi kejelasan akhir yang lebih lambat.",
+     "deltas": {
+      "runway_months": 10,
+      "learning_velocity": 6,
+      "domain_moat": 8,
+      "visibility_signal": 10,
+      "energy_reserve": 2
+     },
+     "zone": "studio",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lompatan Bersih",
+       "text": "Pemimpin perekrutan menyukai kandidat yang sudah pernah menaklukkan model bermasalah di produksi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 10,
+        "learning_velocity": 6,
+        "domain_moat": 8,
+        "visibility_signal": 10,
+        "energy_reserve": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Tumpukan Teknologi Baru",
+       "text": "Beradaptasi dengan tim yang bergerak lebih cepat membuat malammu sempat padat lagi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -2,
+        "learning_velocity": 4,
+        "domain_moat": 4,
+        "visibility_signal": 2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Buka jalur konsultasi khusus seputar keandalan AI untuk domain lamamu",
+     "tradeoff": "Memilih arah baru dengan tegas, menanggung perih jangka pendek demi kendali penuh.",
+     "deltas": {
+      "runway_months": 4,
+      "learning_velocity": 6,
+      "domain_moat": 12,
+      "visibility_signal": 8,
+      "energy_reserve": -2
+     },
+     "zone": "studio",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Otoritas Ceruk",
+       "text": "Perusahaan tradisional rela membayar mahal orang yang mengerti kedua dunia.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 4,
+        "learning_velocity": 6,
+        "domain_moat": 12,
+        "visibility_signal": 8,
+        "energy_reserve": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Berburu Klien",
+       "text": "Siklus penjualan korporat menguji kesabaran dan cadangan kasmu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -2,
+        "learning_velocity": 4,
+        "domain_moat": 4,
+        "visibility_signal": 2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "b4b": {
+   "id": "b4b",
+   "chapter": "Bulan 12",
+   "title": "Setelah Menyelamatkan Proyek Percontohan",
+   "narrative": "Satu tahun sejak mengangkat tangan memimpin proyek AI internal. Bertahan dari penolakan bulan keempat mengajarimu satu hal tajam: inovasi internal tanpa personel hanya hidup bila terikat pada hitungan bisnis yang keras.",
+   "prompt": "Direkturmu menawarkan keputusan tahun kedua. Kamu bertahan di internal atau membawa ceritanya ke luar?",
+   "scene": {
+    "caption": "Lembar ROI proyek yang ramping di meja rapat di samping dua lowongan kerja eksternal."
+   },
+   "zone": "boardroom",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Pemimpin AI internal sukses bila mampu mengunci otoritas resmi di tahun kedua, atau mengubah pelajaran itu menjadi lompatan ke luar.",
+    "evidence": [
+     "e1",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Terima mandat pemimpin AI hibrida resmi hanya jika jam kerja dan anggaran tertulis jelas",
+     "tradeoff": "Berkomitmen penuh pada arah ini sambil menerima biaya yang menyertainya.",
+     "deltas": {
+      "runway_months": 6,
+      "learning_velocity": 6,
+      "domain_moat": 10,
+      "visibility_signal": 8,
+      "energy_reserve": 6
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Mandat Resmi",
+       "text": "Cakupan tertulis menghentikan kerja lembur gratis dan menjadikanmu pemilik program sejati.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 6,
+        "learning_velocity": 6,
+        "domain_moat": 10,
+        "visibility_signal": 8,
+        "energy_reserve": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Birokrasi Lambat",
+       "text": "Persetujuan internal tetap berjalan lambat dibanding tim startup.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 0,
+        "domain_moat": 2,
+        "visibility_signal": -2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Kemas pelajaran penerapanmu dan lompat ke peran AI murni di luar",
+     "tradeoff": "Membeli fleksibilitas sekarang dengan konsekuensi kejelasan akhir yang lebih lambat.",
+     "deltas": {
+      "runway_months": 8,
+      "learning_velocity": 10,
+      "domain_moat": 6,
+      "visibility_signal": 10,
+      "energy_reserve": 2
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lompatan Keluar",
+       "text": "Pindah ke organisasi AI murni memberimu rekan insinyur yang sepadan.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 8,
+        "learning_velocity": 10,
+        "domain_moat": 6,
+        "visibility_signal": 10,
+        "energy_reserve": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Pengorbanan Gaji dan Senioritas",
+       "text": "Meninggalkan senioritas berarti harus membangun ulang kepercayaan dari awal.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 0,
+        "domain_moat": 2,
+        "visibility_signal": -2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Kembali rapi ke peran intimu dengan literasi AI dan rebut kembali malam harimu",
+     "tradeoff": "Memilih arah baru dengan tegas, menanggung perih jangka pendek demi kendali penuh.",
+     "deltas": {
+      "runway_months": 8,
+      "learning_velocity": 2,
+      "domain_moat": 6,
+      "visibility_signal": 2,
+      "energy_reserve": 12
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Ritme Kembali",
+       "text": "Kamu menjadi operator paling tajam di bidangmu tanpa mengalami kelelahan kronis.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 8,
+        "learning_velocity": 2,
+        "domain_moat": 6,
+        "visibility_signal": 2,
+        "energy_reserve": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Tanya 'Bagaimana Jika' yang Tenang",
+       "text": "Sesekali kamu bertanya-tanya apa yang mungkin terbangun jika dulu melompat penuh.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 0,
+        "learning_velocity": 0,
+        "domain_moat": 2,
+        "visibility_signal": -2,
+        "energy_reserve": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "office",
+    {
+     "time": "dawn",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  "c4b": {
+   "id": "c4b",
+   "chapter": "Bulan 12",
+   "title": "Setelah Api Kecil yang Bertahan",
+   "narrative": "Satu tahun sejak commit pukul 9 malam pertamamu, dan empat bulan setelah menemukan dua puluh pengguna ceruk nyata alih-alih bintang viral. Gaji utamamu utuh, pasanganmu bernapas lebih lega, dan kamu akhirnya tahu harga membangun di luar jam kerja.",
+   "prompt": "Melihat traksi tenang dan gaji yang tetap aman, apa langkahmu di tahun kedua?",
+   "scene": {
+    "caption": "Grafik pengguna sederhana di monitor di samping bantalan tabungan yang masih utuh."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "laptop",
+   "why": {
+    "text": "Proyek publik berapi kecil jarang meledak semalam, tetapi menjaga cadangan kas maupun kewarasanmu.",
+    "evidence": [
+     "e2",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Gunakan metrik pengguna nyata untuk pindah ke kursi AI terapan tanpa potong gaji",
+     "tradeoff": "Berkomitmen penuh pada arah ini sambil menerima biaya yang menyertainya.",
+     "deltas": {
+      "runway_months": 8,
+      "learning_velocity": 8,
+      "domain_moat": 10,
+      "visibility_signal": 10,
+      "energy_reserve": 4
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Transisi Tanpa Potong Gaji",
+       "text": "Masalah pengguna nyata punya bobot lebih berat di wawancara dibanding demo mainan yang mengilap.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 8,
+        "learning_velocity": 8,
+        "domain_moat": 10,
+        "visibility_signal": 10,
+        "energy_reserve": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Persiapan Padat",
+       "text": "Berpindah peran sambil menjaga gaji penuh tetap menuntut persiapan wawancara yang fokus.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 2,
+        "learning_velocity": 2,
+        "domain_moat": 4,
+        "visibility_signal": 0,
+        "energy_reserve": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ubah alat ceruk itu menjadi aliran pendapatan sampingan yang tenang tanpa resign",
+     "tradeoff": "Membeli fleksibilitas sekarang dengan konsekuensi kejelasan akhir yang lebih lambat.",
+     "deltas": {
+      "runway_months": 10,
+      "learning_velocity": 6,
+      "domain_moat": 10,
+      "visibility_signal": 6,
+      "energy_reserve": 6
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Aset Sampingan Tenang",
+       "text": "Dua puluh pengguna berbayar menutup tagihan nyata tanpa tekanan membakar dana startup.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 10,
+        "learning_velocity": 6,
+        "domain_moat": 10,
+        "visibility_signal": 6,
+        "energy_reserve": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Plafon Lambat",
+       "text": "Pertumbuhan tetap sederhana dengan porsi enam jam seminggu.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 2,
+        "learning_velocity": 2,
+        "domain_moat": 4,
+        "visibility_signal": 0,
+        "energy_reserve": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Hentikan coding malam ekstra dan bawa perkakas AI langsung ke pekerjaan utamamu",
+     "tradeoff": "Memilih arah baru dengan tegas, menanggung perih jangka pendek demi kendali penuh.",
+     "deltas": {
+      "runway_months": 8,
+      "learning_velocity": 4,
+      "domain_moat": 8,
+      "visibility_signal": 4,
+      "energy_reserve": 12
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Keseimbangan Pulih",
+       "text": "Malam harimu kembali ke rumah sementara hasil kerjamu di kantor melampaui rekan sejawat.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 8,
+        "learning_velocity": 4,
+        "domain_moat": 8,
+        "visibility_signal": 4,
+        "energy_reserve": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 52
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kompromi Tenang",
+       "text": "Kamu menyimpan mimpi produk indie di rak tanpa penyesalan.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 2,
+        "learning_velocity": 2,
+        "domain_moat": 4,
+        "visibility_signal": 0,
+        "energy_reserve": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "learning_velocity": 46
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "hands_on_ramp",
+   "title": "Landasan Praktik Nyata",
+   "summary": "Kamu menerima potongan gaji dan timnya nyata. Enam bulan berjalan, kamu merilis fitur dan pengetahuan domain lamamu membuatmu lebih gesit dari para junior.",
+   "if": {
+    "min": {
+     "runway_months": 65,
+     "learning_velocity": 60
+    }
+   },
+   "uncertain": [
+    "Apakah tim ini bertahan melewati siklus pendanaan berikutnya",
+    "Seberapa cepat gajimu pulih kembali"
+   ],
+   "conclusion": {
+    "headline": "Potongan gaji itu membelikanmu kursi nyata di meja permainan.",
+    "fitWhen": "Kamu punya tabungan yang cukup dan tim yang benar-benar merilis produk.",
+    "watchOut": "Banyak tim berlabel AI ternyata hanya menjual ulang token. Selalu tanyakan apa yang benar-benar mereka bangun.",
+    "takeaways": [
+     "Pastikan tim membangun produk nyata, bukan sekadar menjual ulang akses API",
+     "Pertahankan keunggulan domainmu, itulah kecepatan tak tertandingimu",
+     "Negosiasikan peninjauan gaji pada bulan kedua belas"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "internal_lead",
+   "title": "Pemimpin AI Internal",
+   "summary": "Proyek percontohanmu bertahan melewati kuartal pertama. Pimpinan kini melihatmu sebagai tokoh AI di kantor, dan pengetahuan domainmu menjadi benteng utamanya.",
+   "if": {
+    "min": {
+     "domain_moat": 65
+    }
+   },
+   "uncertain": [
+    "Apakah mandat ini berkembang menjadi tim yang sesungguhnya",
+    "Seberapa dalam kemampuan teknis yang bisa kamu raih sendirian"
+   ],
+   "conclusion": {
+    "headline": "Kamu menjadi jembatan yang dibutuhkan perusahaanmu.",
+    "fitWhen": "Keahlian domainmu kuat dan pimpinan mendukung proyek percontohan.",
+    "watchOut": "Mandat yang kabur mudah mati perlahan. Kunci anggaran secara tertulis.",
+    "takeaways": [
+     "Rilis satu kemenangan internal yang jelas sebelum meminta tambahan anggaran",
+     "Bermitralah dengan satu insinyur sejati untuk menjaga kejujuran teknis",
+     "Dokumentasikan proyek agar tetap berjalan saat kamu cuti"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "portfolio_signal",
+   "title": "Sinyal Portofolio",
+   "summary": "Proyek publikmu melampaui ambang batas. Perekrut dan pendiri startup kini menghubungimu lebih dulu, dan kamu memilih dari tawaran yang datang.",
+   "if": {
+    "min": {
+     "visibility_signal": 65,
+     "energy_reserve": 55
+    }
+   },
+   "uncertain": [
+    "Apakah perhatian itu benar-benar berubah menjadi tawaran kerja nyata",
+    "Berapa lama kamu sanggup menjaga ritme kerja sepulang kantor"
+   ],
+   "conclusion": {
+    "headline": "Karyamu berbicara sebelum dirimu melakukannya.",
+    "fitWhen": "Kamu sanggup merilis hal kecil secara konsisten selama berbulan-bulan.",
+    "watchOut": "Visibilitas tanpa kedalaman justru menarik tawaran yang salah.",
+    "takeaways": [
+     "Rilis satu alat kecil setiap bulan secara terbuka",
+     "Tulis catatan singkat tentang apa yang rusak dan mengapa",
+     "Lindungi satu hari istirahat tiap minggu agar terhindar dari kelelahan kronis"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "stalled_pivot",
+   "title": "Transisi Tersendat",
+   "summary": "Potongan gaji menguras cadangan kasmu, atau portofoliomu tak pernah menembus kebisingan. Kamu masih duduk di kursi lama, lelah, dan ragu.",
+   "if": {
+    "max": {
+     "runway_months": 40,
+     "visibility_signal": 40
+    }
+   },
+   "uncertain": [
+    "Apakah percobaan kedua akan berjalan berbeda",
+    "Berapa bagian kelelahan yang berasal dari rencana versus pekerjaan itu sendiri"
+   ],
+   "conclusion": {
+    "headline": "Transisinya tersendat, tetapi petanya kini lebih jelas.",
+    "fitWhen": "Cadangan kasmu tipis dan sinyal publikmu masih senyap.",
+    "watchOut": "Jangan berhenti bekerja sebelum cadangan kas atau sinyal publik benar-benar terbentuk.",
+    "takeaways": [
+     "Bangun ulang tabungan darurat terlebih dulu sebelum mencoba transisi lagi",
+     "Pilih satu keahlian AI yang sempit dan dalami selama sembilan puluh hari",
+     "Tanyakan kepada tiga orang di peran AI apa yang sebenarnya mereka kerjakan setiap hari"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "hybrid_operator",
+   "title": "Operator Hibrida",
+   "summary": "Kamu menjaga gaji, memimpin proyek percontohan internal, dan merilis karya publik di sela waktu. Ketiga pintu menyatu menjadi satu koridor yang kamu jalani sesuai kendalimu.",
+   "if": {},
+   "uncertain": [
+    "Apakah ritme hibrida ini bertahan memasuki tahun kedua",
+    "Pintu mana yang menjadi jalur utama saat tawaran besar datang"
+   ],
+   "conclusion": {
+    "headline": "Kamu tidak memilih satu pintu. Kamu membangun koridor sendiri.",
+    "fitWhen": "Kamu punya kedalaman domain, cadangan kas memadai, dan energi stabil sepulang kerja.",
+    "watchOut": "Jalur hibrida bisa menyembunyikan keputusan yang sedang kamu hindari. Tetapkan tanggal evaluasi.",
+    "takeaways": [
+     "Tetapkan tanggal evaluasi dua belas bulan dan ambil keputusan saat itu",
+     "Jaga portofolio publik sebagai CV hidupmu",
+     "Tukar kemenangan internal dengan anggaran dan tambahan tim, bukan sekadar gelar"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "challenge",
+   "claim": "Peran tradisional menyusut sementara peran AI meluas, sehingga beralih karier tampak menjadi langkah paling bernilai bagi pekerja biasa.",
+   "detail": "Tulisan ini berargumen pasar kerja telah terbelah dua: peran tradisional menghadapi persaingan ketat, gaji menyusut, dan lowongan berkurang, sedangkan peran AI terus merekrut dan menaikkan gaji. Penulis mendorong pekerja yang cemas di industri menurun untuk menjadikan transisi AI sebagai jalan keluar paling hemat biaya berdasarkan data ketenagakerjaan 2026.",
+   "context": "Polarisasi pasar kerja 2026",
+   "limitations": "Mengabaikan kesenjangan keterampilan individu dan risiko waktu",
+   "source_title": "2026年彻底看懂:传统岗位疯狂内卷,AI才是普通人翻盘的最优解",
+   "excerpt": "最近刷招聘软件、看求职论坛，最大的感受就是就业市场彻底两极分化。 一边是传统岗位卷到极致、薪资缩水、岗位缩减；另一边是AI岗位持续缺人、薪资翻倍、扩招不停。 很多人迷茫焦虑：深耕多年的传统行业，越做越累、升职加薪无望，甚至随时面临裁员降薪；而风口上的AI行业，看似火热，却总觉得遥不可及。 但看完2026年最新的就业数据和行业现状，我真心想说一句：当下普通人想破局职场困境，转行入局AI，是性价比最高",
+   "source_url": "https://zhuanlan.zhihu.com/p/2076338157507834633",
+   "author_name": "Ai新商业",
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Sebelum membayar kursus, petakan pasar kerja nyata dengan alat gratis dan susun jalur belajar pribadi.",
+   "detail": "Penulis mengingatkan bahwa para peralih karier terlalu bergantung pada kursus berbayar dan kurang meneliti pasar sebenarnya. Ia menyarankan memakai portal lowongan untuk mempelajari kebutuhan harian nyata lalu merancang jalur belajar sesuai usia, latar belakang, dan jam luang sendiri.",
+   "context": "Transisi dari teknik sipil ke AI",
+   "limitations": "Minim bahasan praktis cara menembus tahap wawancara",
+   "source_title": "想跳出土木转行做AI,该如何判断赛道能不能走",
+   "excerpt": "很多人第一反应就是去找课程、找培训。但转行这件事，核心根本不是课程，而是你怎么搭建自己的学习路径。 跨行业转行，你能获取的行业信息、能带你入行的人都很少。最忌讳脑子一热，把全部希望押在外部课程上。 每个人背景不一样，年龄、过往经历、能投入的时间全都不同，不能照搬别人的路线。 转行之前，最重要的事，是先摸清这个赛道真实的就业现状。 有两个免费工具，一定要用好：招聘网站，还有内容平台。 多去搜岗位 J",
+   "source_url": "https://zhuanlan.zhihu.com/p/2099990940631020782",
+   "author_name": "天涯何苦此处",
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "Potongan gaji 10 ribu hanya sepadan jika bisnis AI tersebut punya kedalaman produk nyata, bukan sekadar saluran berganti merek.",
+   "detail": "Tulisan ini membandingkan dua bisnis AI dalam satu perusahaan: distribusi token yang sekadar menjual ulang kredit model berpenghalang rendah, dan produk AI hukum yang menuntut iterasi nyata serta retensi pengguna. Label AI yang sama sering menyembunyikan kualitas yang jauh berbeda.",
+   "context": "Menilai tawaran kerja bidang AI",
+   "limitations": "Anekdot tunggal tanpa data rentang gaji",
+   "source_title": "为了转AI,降薪10K,到底值不值?",
+   "excerpt": "他回复说，AI业务是Token分发和法律服务相关的。 Token分发，本质上只是转卖大模型调用额度，技术门槛很低，更像渠道生意，只是挂了AI的名字。 法律AI则完全不同。如果是真正在做AI法律助手、合同审查这类产品，就有产品壁垒，需要持续迭代，用户要用要留存。 同一家公司，两个\"AI业务\"，含金量天差地别。 他说，公司告诉他，这是未来的战略转型方向。有时公司说\"战略转型\"，跟人说\"我要减肥\"是一个",
+   "source_url": "https://zhuanlan.zhihu.com/p/2057223475346027803",
+   "author_name": "Ann",
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "contradiction",
+   "claim": "Kamu bisa membentuk pengalaman proyek AI yang relevan dengan menyutradarai narasimu sendiri dan membangun dari nol.",
+   "detail": "Seorang desainer dari lembaga desain BUMN menceritakan perjalanan berliku tujuh tahun menjadi manajer produk AI. Titik baliknya adalah memperlakukan CV sebagai film yang ia sutradarai sendiri, membangun narasi proyek dari nol hingga satu dan menguasai detail teknisnya agar mampu dipertanggungjawabkan saat wawancara.",
+   "context": "Kisah transisi karier tujuh tahun",
+   "limitations": "Risiko rekayasa klaim jika tidak mampu dipertanggungjawabkan secara teknis",
+   "source_title": "从国企设计大院到AI产品经理:我的7年弯曲职业路",
+   "excerpt": "直到我开始把简历当作一部电影来打磨。 改简历这个过程其实很大程度帮我更深刻的了解了这些概念。简历其实就像你过往经历的一段传记，你可以是这段传记电影的导演、编剧还有演员。 很多同行苦恼：“我没有相关项目经历怎么办？ 答案很简单：自己造！ 即使没参与过公司的数字化产品，也不妨碍我成为项目的“编剧”，从0到1脑补全流程。不懂技术和详细实操流程？我有三套解决方案： 🎬 第一层：编剧思维（Storytell",
+   "source_url": "https://zhuanlan.zhihu.com/p/2014387206974878564",
+   "author_name": "UniDesignLab",
+   "tags": [
+    "career",
+    "ai_pivot"
+   ]
+  }
+ ],
+ "stress": []
+}
