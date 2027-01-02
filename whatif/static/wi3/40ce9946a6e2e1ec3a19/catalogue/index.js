@@ -15,8 +15,69 @@ import { translate } from "../episode/ui.js";
 import { s03Banner, STORY_ID as S03 } from "./stories/story03_loader.js";
 import { isW2StoryId } from "./stories/w2_loader.js";
 import { mountW2CampaignShelf, renderW2Hub } from "./stories/w2_hub.js";
-import { hubCopy } from "../shell/locale.js";
 import { CG_IDS } from "../episode/modals/cg_gallery.js";
+import { getPass5LibraryCoverUrl, isPass5EnabledForStory } from "../episode/w2_pass5_presentation.js";
+
+const CG_COL_COPY = Object.freeze({
+  cgTabLabel: { vi: "Thư viện tranh", en: "CG Gallery", zh: "插画廊", id: "Galeri CG" },
+  cgGalleryHeading: { vi: "Khoảnh khắc đã mở khóa", en: "Unlocked Moments", zh: "已解锁瞬间", id: "Momen Terbuka" },
+  cgUnlocked: { vi: "{n}/{m} đã mở", en: "{n} of {m} unlocked", zh: "已解锁 {n}/{m}", id: "{n} dari {m} terbuka" },
+  cgTryS03: { vi: "Mở Story 03", en: "Open Story 03", zh: "进入 Story 03", id: "Buka Story 03" },
+  cgUnlockedOnly: { vi: "Đã mở ({n})", en: "Unlocked ({n})", zh: "已解锁 ({n})", id: "Terbuka ({n})" },
+  cgAllMoments: { vi: "Tất cả ({m})", en: "All ({m})", zh: "全部 ({m})", id: "Semua ({m})" },
+  cgAllStories: { vi: "Tất cả truyện", en: "All stories", zh: "全部故事", id: "Semua cerita" },
+  cgStory03: { vi: "Story 03 · Trường An", en: "Story 03", zh: "Story 03", id: "Story 03" },
+  cgLocked: { vi: "Chưa mở khóa", en: "Locked", zh: "未解锁", id: "Terkunci" },
+  cgEmptyUnlocked: {
+    vi: "Bạn chưa mở khóa khoảnh khắc tranh nào trong mục này. Bắt đầu đọc để mở khung tranh đầu tiên!",
+    en: "No unlocked moments here yet. Start reading to collect your first illustrated moment!",
+    zh: "此处暂未解锁插画瞬间。开始阅读即可收集首张画面！",
+    id: "Belum ada momen terbuka di sini. Mulai membaca untuk mengoleksi panel pertamamu!",
+  },
+  cgShowAllBtn: { vi: "Xem khung khóa ({m})", en: "Show all ({m})", zh: "查看全部 ({m})", id: "Lihat semua ({m})" },
+});
+
+function cgColText(langCode, key, vars) {
+  const l = ["vi", "en", "zh", "id"].includes(langCode) ? langCode : "en";
+  let s = CG_COL_COPY[key]?.[l] || CG_COL_COPY[key]?.en || key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+  return s;
+}
+
+const CG_COL_CSS = `
+.w3-cg-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;margin:.75rem 0 1rem}
+.w3-cg-filter-group{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.w3-cg-filter-btn{min-height:38px;padding:.35rem .85rem;border-radius:999px;font-size:.82rem;cursor:pointer}
+.w3-cg-filter-btn[aria-pressed="true"]{background:#303342 !important;color:#fffaf2 !important;font-weight:700}
+.w3-cg-story-select{min-height:38px;padding:.35rem .75rem;border-radius:999px;border:1px solid #30334233;background:#fffaf2;color:#303342;font:inherit;font-size:.82rem}
+.w3-cg-col-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,185px),1fr));gap:.85rem}
+.w3-cg-col-card{border-radius:14px;overflow:hidden;background:#fffaf2;border:1px solid #30334222}
+.w3-cg-col-card a{display:flex;flex-direction:column;text-decoration:none;color:inherit;height:100%}
+.w3-cg-col-thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(145deg,#252836,#3a3346);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.w3-cg-col-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.w3-cg-locked-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;background:radial-gradient(circle at 50% 35%,rgba(247,201,107,.16),transparent 65%),linear-gradient(150deg,#232634,#352b3f);color:#f3e9dc}
+.w3-cg-veil{padding:.22rem .62rem;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.05em;background:rgba(16,18,28,.72);color:#f7c96b;border:1px solid rgba(247,201,107,.35)}
+.w3-cg-col-card strong{padding:.55rem .7rem .2rem;font-size:.84rem;line-height:1.3}
+.w3-cg-col-card small{padding:0 .7rem .6rem;font-size:.74rem;color:#5a5d70}
+.w3-cg-empty{padding:1.1rem;border-radius:14px;background:#fffaf2;border:1px solid #30334222;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0 1rem}
+`;
+
+let cgColCssInjected = false;
+function ensureCgColCss() {
+  if (typeof document === "undefined") return;
+  if (cgColCssInjected || document.querySelector("[data-w3-cg-col-css]")) {
+    cgColCssInjected = true;
+    return;
+  }
+  const s = document.createElement("style");
+  s.dataset.w3CgColCss = "";
+  s.textContent = CG_COL_CSS;
+  document.head.append(s);
+  cgColCssInjected = true;
+}
+
+let cgFilterMode = "unlocked";
+let cgStoryFilter = "all";
 export {
   listStories,
   getStory,
@@ -796,7 +857,8 @@ export function mount(host, route, ctx) {
         );
     } else if (path.endsWith("/collection") || path.endsWith("/character")) {
       root.dataset.view = "collection";
-      const h = hubCopy(docLang());
+      const curLang = docLang();
+      const h = (k, vars) => cgColText(curLang, k, vars);
       root.append(el("h1", tab === "cg" ? h("cgTabLabel") : tr("My stories")));
       const tabBar = el("div", null, "w3-col-tabs");
       for (const v of ["active", "completed", "archived", "looks", "cg"]) {
@@ -809,36 +871,165 @@ export function mount(host, route, ctx) {
       }
       root.append(tabBar);
       if (tab === "cg") {
+        ensureCgColCss();
         const unlockedS03 = new Set(Array.isArray(snap.s03?.cgs) ? snap.s03.cgs : []);
+        const moments = [];
+        const storyOptions = [{ id: "all", label: h("cgAllStories") }, { id: S03, label: h("cgStory03") }];
+
+        // 1. Story 03 moments (NEVER leak locked image src URLs!)
+        CG_IDS.forEach((cid, i) => {
+          const open = unlockedS03.has(cid);
+          moments.push({
+            id: cid,
+            storyId: S03,
+            storyLabel: h("cgStory03"),
+            title: `CG ${String(i + 1).padStart(2, "0")}`,
+            open,
+            href: base + "/story/" + S03,
+            thumbSrc: open ? "static/assets/story03/cgs/thumb/" + cid + ".webp" : null,
+            fullSrc: open ? "static/assets/story03/cgs/" + cid + ".webp" : null,
+          });
+        });
+
+        // 2. W2 story moments from snap.s03.runs and snap.s03.byStory
+        const w2StoryIds = new Set([
+          ...Object.keys(snap.s03?.runs || {}).filter((sid) => isW2StoryId(sid)),
+          ...Object.keys(snap.s03?.byStory || {}).filter((sid) => isW2StoryId(sid)),
+        ]);
+        for (const sid of [...w2StoryIds].sort()) {
+          const wRun = snap.s03?.runs?.[sid] || null;
+          const wSlot = snap.s03?.byStory?.[sid] || {};
+          const codeLabel = sid.replace(/^w2_/, "").toUpperCase().replaceAll("_", "-");
+          storyOptions.push({ id: sid, label: codeLabel });
+          const coverUrl = isPass5EnabledForStory(sid) ? getPass5LibraryCoverUrl(sid) : null;
+          const openedChs = new Set(
+            [
+              ...(Array.isArray(wSlot.opened) ? wSlot.opened : []),
+              ...(wRun?.chapter ? Array.from({ length: Number(wRun.chapter) }, (_, k) => k + 1) : []),
+            ]
+              .map(Number)
+              .filter((n) => Number.isFinite(n) && n > 0),
+          );
+          const wCgs = new Set([...(Array.isArray(wSlot.cgs) ? wSlot.cgs : []), ...(Array.isArray(wRun?.cgs) ? wRun.cgs : [])]);
+          const hasAnyUnlock = openedChs.size > 0 || wCgs.size > 0;
+          if (hasAnyUnlock) {
+            const maxCh = openedChs.size ? Math.max(...openedChs) : 1;
+            moments.push({
+              id: `${sid}:cover`,
+              storyId: sid,
+              storyLabel: codeLabel,
+              title: `${codeLabel} · Ch. ${String(maxCh).padStart(2, "0")}`,
+              open: true,
+              href: base + "/story/" + encodeURIComponent(sid),
+              thumbSrc: coverUrl,
+              fullSrc: coverUrl,
+            });
+          } else {
+            moments.push({
+              id: `${sid}:locked`,
+              storyId: sid,
+              storyLabel: codeLabel,
+              title: `${codeLabel} · Ch. 01`,
+              open: false,
+              href: base + "/story/" + encodeURIComponent(sid),
+              thumbSrc: null,
+              fullSrc: null,
+            });
+          }
+        }
+
+        if (!storyOptions.some((o) => o.id === cgStoryFilter)) cgStoryFilter = "all";
+        const storyScoped = cgStoryFilter === "all" ? moments : moments.filter((m) => m.storyId === cgStoryFilter);
+        const totalUnlocked = storyScoped.filter((m) => m.open).length;
+        const effectiveMode = cgFilterMode;
+        const visibleMoments = effectiveMode === "unlocked" ? storyScoped.filter((m) => m.open) : storyScoped;
+
         const cgSec = el("section", null, "w3-cg-collection");
         const cgHead = el("header", null, "w3-cg-col-head");
         cgHead.append(
           el("h2", h("cgGalleryHeading")),
-          el("span", h("cgUnlocked", { n: unlockedS03.size, m: CG_IDS.length }), "badge"),
+          el("span", h("cgUnlocked", { n: totalUnlocked, m: storyScoped.length }), "badge"),
           link(h("cgTryS03"), base + "/story/" + S03),
         );
+
+        const controls = el("div", null, "w3-cg-controls");
+        const modeGroup = el("div", null, "w3-cg-filter-group");
+        const unlockedBtn = btn(h("cgUnlockedOnly", { n: totalUnlocked }), () => {
+          cgFilterMode = "unlocked";
+          render();
+        });
+        unlockedBtn.className = "w3-cg-filter-btn";
+        unlockedBtn.dataset.cgMode = "unlocked";
+        unlockedBtn.setAttribute("aria-pressed", String(effectiveMode === "unlocked"));
+
+        const allBtn = btn(h("cgAllMoments", { m: storyScoped.length }), () => {
+          cgFilterMode = "all";
+          render();
+        });
+        allBtn.className = "w3-cg-filter-btn";
+        allBtn.dataset.cgMode = "all";
+        allBtn.setAttribute("aria-pressed", String(effectiveMode === "all"));
+        modeGroup.append(unlockedBtn, allBtn);
+
+        const storySelect = el("select", null, "w3-cg-story-select");
+        storySelect.setAttribute("aria-label", h("cgAllStories"));
+        for (const opt of storyOptions) {
+          const o = el("option", opt.label);
+          o.value = opt.id;
+          o.selected = opt.id === cgStoryFilter;
+          storySelect.append(o);
+        }
+        storySelect.onchange = () => {
+          cgStoryFilter = storySelect.value;
+          render();
+        };
+        controls.append(modeGroup, storySelect);
+
         const cgList = el("ul", null, "w3-cg-col-grid");
-        CG_IDS.forEach((cid, i) => {
-          const open = unlockedS03.has(cid);
-          const li = el("li", null, "w3-cg-col-card" + (open ? " is-open" : " is-locked"));
-          const a = link("", base + "/story/" + S03);
+        for (const m of visibleMoments) {
+          const li = el("li", null, "w3-cg-col-card" + (m.open ? " is-open" : " is-locked"));
+          li.dataset.cgId = m.id;
+          li.dataset.storyId = m.storyId;
+          li.dataset.locked = String(!m.open);
+          const a = link("", m.href);
           const thumb = el("div", null, "w3-cg-col-thumb");
-          const img = el("img");
-          img.src = "static/assets/story03/cgs/thumb/" + cid + ".webp";
-          img.alt = cid;
-          img.loading = "lazy";
-          img.decoding = "async";
-          img.onerror = () => {
-            img.onerror = null;
-            img.src = "static/assets/story03/cgs/" + cid + ".webp";
-          };
-          thumb.append(img);
-          if (!open) thumb.append(el("span", "LOCKED", "w3-cg-veil"));
-          a.append(thumb, el("strong", `CG ${String(i + 1).padStart(2, "0")}`));
+          if (m.open && m.thumbSrc) {
+            const img = el("img");
+            img.src = m.thumbSrc;
+            img.alt = m.title;
+            img.loading = "lazy";
+            img.decoding = "async";
+            img.onerror = () => {
+              img.onerror = null;
+              if (m.fullSrc && img.src !== m.fullSrc) img.src = m.fullSrc;
+              else img.remove();
+            };
+            thumb.append(img);
+          } else {
+            // Strictly no <img> or locked spoiler URL when !m.open
+            const ph = el("div", null, "w3-cg-locked-placeholder");
+            ph.append(el("span", m.open ? m.storyLabel : h("cgLocked"), "w3-cg-veil"));
+            thumb.append(ph);
+          }
+          a.append(thumb, el("strong", m.title), el("small", m.storyLabel));
           li.append(a);
           cgList.append(li);
-        });
-        cgSec.append(cgHead, cgList);
+        }
+
+        cgSec.append(cgHead, controls);
+        if (!visibleMoments.length) {
+          const empty = el("div", null, "w3-cg-empty");
+          empty.append(
+            el("p", h("cgEmptyUnlocked")),
+            btn(h("cgShowAllBtn", { m: storyScoped.length }), () => {
+              cgFilterMode = "all";
+              render();
+            }),
+          );
+          cgSec.append(empty);
+        } else {
+          cgSec.append(cgList);
+        }
         root.append(cgSec);
       } else {
       const subset = runs.filter((r) =>

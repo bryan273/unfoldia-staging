@@ -7,7 +7,94 @@ export const CG_IDS = Object.freeze(
   Array.from({ length: 18 }, (_, i) => "CG_S03_" + String(i + 1).padStart(2, "0")),
 );
 
-export function CgGallery(root, { unlocked, ids, L, cgArt }) {
+const CG_QUAD_RE = /#(q[0-3])$/i;
+function parseCgQuad(url) {
+  if (typeof url !== "string" || !url) return { base: url || "", quad: null };
+  const m = CG_QUAD_RE.exec(url);
+  if (!m) return { base: url, quad: null };
+  return { base: url.slice(0, m.index), quad: m[1].toLowerCase() };
+}
+
+const CG_EXTRA_CSS = `
+.cg-filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .85rem}
+.cg-filter-pill{min-height:38px;padding:.35rem .85rem;border-radius:999px;border:1px solid rgba(248,244,238,.24);background:rgba(255,255,255,.06);color:#f8f4ee;font-size:.82rem;cursor:pointer}
+.cg-filter-pill[aria-pressed="true"]{background:rgba(212,175,55,.26);border-color:rgba(212,175,55,.78);color:#fffaf2;font-weight:700}
+.cg-empty-note{padding:1rem;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(248,244,238,.16);margin:.5rem 0 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;font-size:.88rem;color:rgba(248,244,238,.86)}
+.cg-quad-wrap{position:relative;overflow:hidden;width:100%;height:100%;aspect-ratio:16/9}
+.cg-quad-wrap img{position:absolute;top:0;left:0;width:200% !important;height:200% !important;max-width:none !important;max-height:none !important;object-fit:cover !important}
+.cg-quad-wrap[data-quad="q0"] img{transform:translate(0%,0%)}
+.cg-quad-wrap[data-quad="q1"] img{transform:translate(-50%,0%)}
+.cg-quad-wrap[data-quad="q2"] img{transform:translate(0%,-50%)}
+.cg-quad-wrap[data-quad="q3"] img{transform:translate(-50%,-50%)}
+`;
+
+let cgExtraCssInjected = false;
+function ensureCgExtraCss() {
+  if (typeof document === "undefined") return;
+  if (cgExtraCssInjected || document.querySelector("[data-cg-extra-css]")) {
+    cgExtraCssInjected = true;
+    return;
+  }
+  const s = document.createElement("style");
+  s.dataset.cgExtraCss = "";
+  s.textContent = CG_EXTRA_CSS;
+  document.head.append(s);
+  cgExtraCssInjected = true;
+}
+
+const CG_FILTER_COPY = Object.freeze({
+  unlocked: {
+    vi: "Đã mở khóa ({n})",
+    en: "Unlocked ({n})",
+    zh: "已解锁 ({n})",
+    id: "Terbuka ({n})",
+  },
+  all: {
+    vi: "Tất cả ({m})",
+    en: "All ({m})",
+    zh: "全部 ({m})",
+    id: "Semua ({m})",
+  },
+  empty: {
+    vi: "Chưa mở khóa khoảnh khắc nào. Đọc tiếp chương đầu để thu thập khung tranh đầu tiên!",
+    en: "No unlocked moments yet. Read Chapter 1 to collect your first illustrated moment!",
+    zh: "暂未解锁精彩瞬间。阅读第 1 章即可收集首张插画！",
+    id: "Belum ada momen terbuka. Baca Bab 1 untuk mengoleksi panel ilustrasimu yang pertama!",
+  },
+  viewAll: {
+    vi: "Xem tất cả ({m})",
+    en: "View all ({m})",
+    zh: "查看全部 ({m})",
+    id: "Lihat semua ({m})",
+  },
+});
+
+function cgCopy(key, lang, vars) {
+  const l = ["vi", "en", "zh", "id"].includes(lang) ? lang : "en";
+  let s = CG_FILTER_COPY[key]?.[l] || CG_FILTER_COPY[key]?.en || key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+  return s;
+}
+
+function renderCgArt(rawUrl, alt, cls = "s03-art") {
+  const { base, quad } = parseCgQuad(rawUrl);
+  if (!quad) return art(base, alt, cls);
+  const fig = el("div", null, cls + " cg-quad-wrap");
+  fig.dataset.quad = quad;
+  const img = el("img");
+  img.alt = alt || "";
+  img.decoding = "async";
+  img.src = base;
+  img.onerror = () => {
+    img.remove();
+    fig.dataset.fallback = "true";
+  };
+  fig.append(img);
+  return fig;
+}
+
+export function CgGallery(root, { unlocked, ids, L, cgArt, enableFilter = false, titles = null }) {
+  if (enableFilter) ensureCgExtraCss();
   const cgList = Array.isArray(ids) && ids.length ? ids : CG_IDS;
   return openModal(root, { kind: "cg-gallery", label: L.t("Gallery") }, (d, done) => {
     const title = el("h2"),
@@ -17,6 +104,19 @@ export function CgGallery(root, { unlocked, ids, L, cgArt }) {
       close = button("", () => done(null), "s03-btn ghost close");
     view.hidden = true;
     const have = new Set(unlocked);
+    const unlockedCount = cgList.filter((id) => have.has(id)).length;
+    let unlockedOnly = Boolean(enableFilter && unlockedCount > 0);
+    const filterBar = enableFilter ? el("div", null, "cg-filter-bar") : null;
+    const unlockedPill = enableFilter ? button("", () => { unlockedOnly = true; syncFilter(); }, "cg-filter-pill") : null;
+    const allPill = enableFilter ? button("", () => { unlockedOnly = false; syncFilter(); }, "cg-filter-pill") : null;
+    if (unlockedPill && allPill && filterBar) {
+      unlockedPill.dataset.cgFilter = "unlocked";
+      allPill.dataset.cgFilter = "all";
+      filterBar.append(unlockedPill, allPill);
+    }
+    const emptyNote = enableFilter ? el("div", null, "cg-empty-note") : null;
+    if (emptyNote) emptyNote.hidden = true;
+
     const tiles = cgList.map((id, i) => {
       const li = el("li", null, "cg");
       const open = have.has(id);
@@ -24,13 +124,14 @@ export function CgGallery(root, { unlocked, ids, L, cgArt }) {
       li.dataset.locked = String(!open);
       const b = button("", () => open && show(id), "cg-tile");
       b.disabled = !open;
-      b.append(open ? art(cgArt(id, true), "", "s03-art") : el("span", null, "veil"));
+      b.append(open ? renderCgArt(cgArt(id, true), "", "s03-art") : el("span", null, "veil"));
       const thumbnail = b.querySelector("img");
       if (thumbnail) {
         const missing = thumbnail.onerror;
         thumbnail.onerror = () => {
           thumbnail.onerror = missing;
-          thumbnail.src = cgArt(id);
+          const fullInfo = parseCgQuad(cgArt(id));
+          if (fullInfo.base) thumbnail.src = fullInfo.base;
         };
       }
       b.append(el("span", String(i + 1).padStart(2, "0"), "no"), el("span", null, "state"));
@@ -38,6 +139,22 @@ export function CgGallery(root, { unlocked, ids, L, cgArt }) {
       grid.append(li);
       return { li, b, open };
     });
+
+    function syncFilter() {
+      if (!enableFilter) return;
+      unlockedPill?.setAttribute("aria-pressed", String(unlockedOnly));
+      allPill?.setAttribute("aria-pressed", String(!unlockedOnly));
+      let visibleCount = 0;
+      for (const x of tiles) {
+        const hide = unlockedOnly && !x.open;
+        x.li.hidden = hide;
+        if (!hide) visibleCount++;
+      }
+      if (emptyNote) {
+        emptyNote.hidden = !(unlockedOnly && visibleCount === 0);
+      }
+    }
+
     let active;
     function hide() {
       view.hidden = true;
@@ -50,8 +167,11 @@ export function CgGallery(root, { unlocked, ids, L, cgArt }) {
       grid.inert = true;
       close.inert = true;
       const pan = el("div", null, "zoom-pan");
-      const label = L.has?.(id + ".name") ? L.text(id + ".name") : active.getAttribute("aria-label");
-      const picture = art(cgArt(id), label);
+      const label = L.has?.(id + ".name")
+        ? L.text(id + ".name")
+        : (titles?.[id] || active.getAttribute("aria-label"));
+      const fullRaw = cgArt(id);
+      const picture = renderCgArt(fullRaw, label);
       const zoom = button("+", toggle, "s03-btn ghost magnify");
       zoom.setAttribute("aria-label", L.t("Zoom"));
       zoom.setAttribute("aria-pressed", "false");
@@ -77,7 +197,7 @@ export function CgGallery(root, { unlocked, ids, L, cgArt }) {
           save.hidden = false;
         };
         image.onerror = () => {
-          const small = cgArt(id, true);
+          const small = parseCgQuad(cgArt(id, true)).base;
           image.onerror = () => {
             fallback();
             zoom.hidden = true;
@@ -93,14 +213,33 @@ export function CgGallery(root, { unlocked, ids, L, cgArt }) {
       view.lastChild.setAttribute("aria-label", L.t("Close"));
       view.lastChild.focus();
     }
-    d.append(title, close, count, grid, view);
+    d.append(title, close, count, ...(filterBar ? [filterBar] : []), ...(emptyNote ? [emptyNote] : []), grid, view);
     function paint(Lx) {
       title.textContent = Lx.t("Gallery");
       close.textContent = Lx.t("Close");
-      count.textContent = Lx.t("{n} of {m} unlocked", { n: tiles.filter((x) => x.open).length, m: cgList.length });
+      const openN = tiles.filter((x) => x.open).length;
+      count.textContent = Lx.t("{n} of {m} unlocked", { n: openN, m: cgList.length });
+      if (enableFilter) {
+        const curLang = Lx.lang || "en";
+        if (unlockedPill) unlockedPill.textContent = cgCopy("unlocked", curLang, { n: openN });
+        if (allPill) allPill.textContent = cgCopy("all", curLang, { m: cgList.length });
+        if (emptyNote) {
+          emptyNote.replaceChildren(
+            el("span", cgCopy("empty", curLang)),
+            button(cgCopy("viewAll", curLang, { m: cgList.length }), () => {
+              unlockedOnly = false;
+              syncFilter();
+            }, "s03-btn ghost"),
+          );
+        }
+        syncFilter();
+      }
       for (const x of tiles) {
-        const name = x.li.dataset.cg + ".name";
-        const label = x.open && Lx.has?.(name) ? Lx.text(name) : "";
+        const id = x.li.dataset.cg;
+        const name = id + ".name";
+        const label = x.open
+          ? (Lx.has?.(name) ? Lx.text(name) : (titles?.[id] || ""))
+          : "";
         x.b.lastChild.textContent = x.open ? "" : Lx.t("Locked");
         x.b.setAttribute("aria-label", ["CG " + x.b.querySelector(".no").textContent, label,
           Lx.t(x.open ? "Zoom" : "Locked")].filter(Boolean).join(" · "));

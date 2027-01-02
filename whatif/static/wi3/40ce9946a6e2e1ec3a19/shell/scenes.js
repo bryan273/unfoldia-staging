@@ -4,6 +4,8 @@ import {loadW2Index, getCachedW2Index, isW2StoryId} from "../catalogue/stories/w
 import {applyStoryVisualIdentity, synthesizeW2CoverUrl} from "../episode/w2_art_director.js";
 import {getPass5LibraryCoverUrl, isPass5EnabledForStory} from "../episode/w2_pass5_presentation.js";
 import {s03t} from "../episode/s03_copy.js";
+import {parseTimestamp, getRunHistory} from "./cloud_merge.js";
+import {trackWi3Event} from "./telemetry.js";
 
 function featured(lang) {
   const link = document.createElement("a");
@@ -278,20 +280,47 @@ const CG_HIGHLIGHTS = [
   { cgId: "CG_S03_08", vi: "Bình Minh Quyết Định", en: "Dawn of Reckoning", zh: "决断黎明", id: "Fajar Penentuan" },
 ];
 
-function renderResumeShelf(shelf, snap, w2Idx, vm, lang, h) {
+export function extractW1ResumeRuns(rawW1) {
+  const w1List = Array.isArray(rawW1)
+    ? rawW1
+    : (rawW1 && typeof rawW1 === "object" ? Object.values(rawW1) : []);
+  const active = w1List.filter(
+    r => r && r.status === "active"
+      && typeof r.id === "string" && r.id.trim() !== ""
+      && typeof r.caseId === "string" && r.caseId.trim() !== ""
+  );
+  active.sort((a, b) => {
+    const tsA = parseTimestamp(a.updatedAt) || parseTimestamp(a.createdAt) || 0;
+    const tsB = parseTimestamp(b.updatedAt) || parseTimestamp(b.createdAt) || 0;
+    if (tsB !== tsA) return tsB - tsA;
+    const stepDiff = getRunHistory(b).length - getRunHistory(a).length;
+    if (stepDiff !== 0) return stepDiff;
+    return (Number(b.rev) || 0) - (Number(a.rev) || 0);
+  });
+  return active;
+}
+
+export function buildResumeItems({ snap, w2Idx, vm, lang, h, coversPresent }) {
   const items = [];
   const storyMap = new Map((w2Idx?.stories || []).map(s => [s.storyId, s]));
+  const covers = Array.isArray(coversPresent)
+    ? coversPresent
+    : (typeof window !== "undefined" && Array.isArray(window.WI_W1_COVERS_PRESENT) ? window.WI_W1_COVERS_PRESENT : []);
 
-  // 1. Story 03 active/completed run
+  // 1. Story 03 active/completed run (undated fallback = 1, never Date.now())
   const palace = snap?.s03?.runs?.[S03_ID];
   if (palace && Number.isInteger(palace.chapter) && palace.chapter >= 1) {
     items.push({
+      key: `s03:${S03_ID}`,
+      mode: "w2",
+      storyId: S03_ID,
+      chapter: palace.chapter,
       href: "#/dreamlife/play/" + S03_ID,
       title: pick(META.title, lang),
       meta: h("resumeCh", { n: palace.chapter }),
       badge: "S03 · 45 CH",
       cover: "static/assets/story03/cgs/thumb/CG_S03_01.webp",
-      ts: Date.parse(palace.lastSaved || "") || palace.updatedAt || Date.now(),
+      ts: parseTimestamp(palace.lastSaved) || parseTimestamp(palace.updatedAt) || 1,
     });
   }
 
@@ -300,34 +329,94 @@ function renderResumeShelf(shelf, snap, w2Idx, vm, lang, h) {
     if (!isW2StoryId(sid) || !wr || !Number.isInteger(wr.chapter)) continue;
     const s = storyMap.get(sid);
     items.push({
+      key: `w2:${sid}`,
+      mode: "w2",
+      storyId: sid,
+      chapter: wr.chapter,
       href: "#/dreamlife/play/" + encodeURIComponent(sid),
       title: s ? pickTitle(s.title, lang) : sid.replace(/^w2_/, "").toUpperCase().replaceAll("_", "-"),
       meta: h("resumeCh", { n: wr.chapter }),
       badge: s ? s.code : "W2",
       cover: s ? storyCoverFor(s) : "static/assets/story03/cgs/thumb/CG_S03_01.webp",
-      ts: Date.parse(wr.lastSaved || "") || wr.updatedAt || 0,
+      ts: parseTimestamp(wr.lastSaved) || parseTimestamp(wr.updatedAt) || 0,
     });
   }
 
-  // 3. World 01 active runs (from Alpine vm.store)
-  const w1Runs = Array.isArray(vm?.store?.runs) ? vm.store.runs : [];
-  for (const r of w1Runs.slice(0, 4)) {
-    if (!r || !r.caseId || r.status !== "active") continue;
+  // 3. World 01 active runs (object-map or legacy array, filtered BEFORE sort & slice)
+  const activeW1 = extractW1ResumeRuns(vm?.store?.runs);
+  const caseCounts = new Map();
+  for (const r of activeW1) {
+    caseCounts.set(r.caseId, (caseCounts.get(r.caseId) || 0) + 1);
+  }
+  const caseSeen = new Map();
+
+  for (const r of activeW1) {
+    const customObj = vm?.store?.custom?.[r.caseId];
+    const isPrivateCustom = r.caseId.startsWith("own_") || (!!customObj && customObj.visibility !== "public");
     const cat = vm?.catalogItem?.(r.caseId);
+    const liveCase = !isPrivateCustom ? vm?.caseById?.(r.caseId) : null;
+    const resolvedTitle = isPrivateCustom
+      ? (customObj?.title || h("resumeCustomTitle"))
+      : (cat?.title || liveCase?.title || r.title || r.caseId);
+
+    const hasW1Cover = !isPrivateCustom && covers.includes(r.caseId + ".webp");
+    const cover = hasW1Cover
+      ? "static/assets2d/w1_covers/" + encodeURIComponent(r.caseId) + ".webp"
+      : "static/assets2d/v2/covers/cover_w1_present.webp";
+
+    const steps = getRunHistory(r).length || (Number(r.step) || 0);
+    const dupCount = caseCounts.get(r.caseId) || 1;
+    const slotNum = (caseSeen.get(r.caseId) || 0) + 1;
+    caseSeen.set(r.caseId, slotNum);
+
+    let progressMeta = h("resumeW1");
+    if (r.pathId && steps > 0) {
+      progressMeta = h("resumeW1PathStep", { path: r.pathId, step: steps });
+    } else if (steps > 0) {
+      progressMeta = h("resumeW1Step", { step: steps });
+    } else if (r.pathId) {
+      progressMeta = h("resumeW1PathStep", { path: r.pathId, step: 1 });
+    }
+    if (dupCount > 1) {
+      progressMeta = `#${slotNum} · ${progressMeta}`;
+    }
+
     items.push({
-      href: "#/play/" + encodeURIComponent(r.caseId) + "/" + encodeURIComponent(r.id || ""),
-      title: cat?.title || r.title || r.caseId,
-      meta: h("resumeW1"),
+      key: `w1:${r.caseId}:${r.id}`,
+      mode: "w1",
+      caseId: r.caseId,
+      runId: r.id,
+      isPrivateCustom,
+      href: "#/play/" + encodeURIComponent(r.caseId) + "/" + encodeURIComponent(r.id),
+      title: resolvedTitle,
+      meta: progressMeta,
       badge: "WORLD 01",
-      cover: "static/assets2d/v2/covers/cover_w1_present.webp",
-      ts: Number(r.updatedAt || r.createdAt || 0),
+      cover,
+      ts: parseTimestamp(r.updatedAt) || parseTimestamp(r.createdAt) || 0,
     });
   }
 
   items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return items;
+}
+
+function renderResumeShelf(shelf, snap, w2Idx, vm, lang, h, root, state) {
+  const items = buildResumeItems({ snap, w2Idx, vm, lang, h });
+
+  if (root) {
+    root.dataset.hubState = items.length > 0 ? "returning" : "new";
+  }
+
+  // Preserve focus inside the shelf across async store / cloud sync updates.
+  const activeEl = typeof document !== "undefined" ? document.activeElement : null;
+  const focusedKey = activeEl && shelf.contains(activeEl)
+    ? (activeEl.dataset?.resumeKey || activeEl.getAttribute("href") || "")
+    : "";
+
   if (!items.length) {
     shelf.hidden = true;
-    return;
+    shelf.replaceChildren();
+    return false;
   }
   shelf.hidden = false;
   shelf.replaceChildren();
@@ -337,29 +426,103 @@ function renderResumeShelf(shelf, snap, w2Idx, vm, lang, h) {
   headText.append(el("h2", h("resumeTitle")), el("p", h("resumeSub")));
   const allLink = el("a", h("resumeAll"), "hub-shelf-link");
   allLink.href = "#/dreamlife/collection";
+  allLink.dataset.resumeKey = "__all__";
   head.append(headText, allLink);
 
-  const row = el("div", null, "hub-resume-grid");
-  for (const it of items.slice(0, 6)) {
-    const a = el("a", null, "hub-resume-card");
+  function bindResumeCard(a, it) {
     a.href = it.href;
-    const art = el("div", null, "hub-resume-art");
-    const img = el("img");
-    img.src = it.cover;
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    art.append(img);
-    const body = el("div", null, "hub-resume-body");
-    body.append(
-      el("span", it.badge, "hub-pill-badge"),
-      el("strong", it.title, "hub-resume-title"),
-      el("span", it.meta, "hub-resume-cta"),
-    );
-    a.append(art, body);
-    row.append(a);
+    a.dataset.resumeKey = it.key;
+    a.dataset.resumeMode = it.mode;
+    a.onclick = () => {
+      if (it.mode === "w1" && it.caseId) {
+        try { vm?.ensureCase?.(it.caseId); } catch {}
+      }
+      trackWi3Event("resume_tap", {
+        mode: it.mode,
+        storyId: it.mode === "w2" ? it.storyId : undefined,
+        caseId: it.mode === "w1" ? (it.isPrivateCustom ? "custom_private" : it.caseId) : undefined,
+        chapter: it.chapter,
+        lang,
+        hasResume: true,
+      });
+    };
   }
-  shelf.append(head, row);
+
+  // Primary Resume Hero Card (items[0]) promoted above the fold
+  const primary = items[0];
+  const heroCard = el("a", null, "hub-resume-hero");
+  bindResumeCard(heroCard, primary);
+  const heroArt = el("div", null, "hub-resume-hero-art");
+  const heroImg = el("img");
+  heroImg.src = primary.cover;
+  heroImg.alt = "";
+  heroImg.loading = "eager";
+  heroImg.decoding = "async";
+  heroArt.append(heroImg);
+
+  const heroBody = el("div", null, "hub-resume-hero-body");
+  const heroBadges = el("div", null, "hub-resume-hero-badges");
+  heroBadges.append(
+    el("span", h("resumePrimaryBadge"), "hub-pill-badge is-primary"),
+    el("span", primary.badge, "hub-pill-badge"),
+  );
+  heroBody.append(
+    heroBadges,
+    el("strong", primary.title, "hub-resume-hero-title"),
+    el("span", primary.meta, "hub-resume-hero-meta"),
+    el("span", h("resumeContinueCta"), "hub-resume-hero-cta"),
+  );
+  heroCard.append(heroArt, heroBody);
+
+  const frag = document.createDocumentFragment();
+  frag.append(head, heroCard);
+
+  // Secondary active runs (items[1..5])
+  const secondary = items.slice(1, 6);
+  if (secondary.length) {
+    const row = el("div", null, "hub-resume-grid");
+    for (const it of secondary) {
+      const a = el("a", null, "hub-resume-card");
+      bindResumeCard(a, it);
+      const art = el("div", null, "hub-resume-art");
+      const img = el("img");
+      img.src = it.cover;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      art.append(img);
+      const body = el("div", null, "hub-resume-body");
+      body.append(
+        el("span", it.badge, "hub-pill-badge"),
+        el("strong", it.title, "hub-resume-title"),
+        el("span", it.meta, "hub-resume-cta"),
+      );
+      a.append(art, body);
+      row.append(a);
+    }
+    frag.append(row);
+  }
+
+  shelf.append(frag);
+
+  if (focusedKey) {
+    const restored = [...shelf.querySelectorAll("[data-resume-key], a[href]")].find(
+      n => n.dataset?.resumeKey === focusedKey || n.getAttribute("href") === focusedKey
+    );
+    restored?.focus?.({ preventScroll: true });
+  }
+
+  if (state && !state.resumeTracked) {
+    state.resumeTracked = true;
+    trackWi3Event("resume_shown", {
+      mode: primary.mode,
+      storyId: primary.mode === "w2" ? primary.storyId : undefined,
+      caseId: primary.mode === "w1" ? (primary.isPrivateCustom ? "custom_private" : primary.caseId) : undefined,
+      lang,
+      hasResume: true,
+    });
+  }
+  return true;
 }
 
 function renderVaultShelf(shelf, w2Idx, snap, lang, h) {
@@ -621,11 +784,17 @@ export function landing(host, intent, context, storePromise) {
   find(".chip-w1").textContent = h("w1Title");
   find(".chip-w2").textContent = h("w2Title");
 
-  // Localize the 2 World Cards
+  // Localize the 2 World Cards + Sample Dilemma Hooks
   const cards = [...root.querySelectorAll(".destinations > article")];
   const cardSpecs = [
-    { eyebrow: h("w1Eyebrow"), meta: h("w1Meta"), title: h("w1Title"), desc: h("w1Desc"), cta: h("w1Cta"), side: "w1" },
-    { eyebrow: h("w2Eyebrow"), meta: h("w2Meta"), title: h("w2Title"), desc: h("w2Desc"), cta: h("w2Cta"), side: "w2" },
+    {
+      eyebrow: h("w1Eyebrow"), meta: h("w1Meta"), title: h("w1Title"), desc: h("w1Desc"),
+      cta: h("w1Cta"), dilemmaTag: h("w1DilemmaTag"), dilemmaText: h("w1DilemmaText"), side: "w1",
+    },
+    {
+      eyebrow: h("w2Eyebrow"), meta: h("w2Meta"), title: h("w2Title"), desc: h("w2Desc"),
+      cta: h("w2Cta"), dilemmaTag: h("w2DilemmaTag"), dilemmaText: h("w2DilemmaText"), side: "w2",
+    },
   ];
   cards.forEach((card, i) => {
     const spec = cardSpecs[i];
@@ -634,6 +803,21 @@ export function landing(host, intent, context, storePromise) {
     card.querySelector("h2").textContent = spec.title;
     card.querySelector("p").textContent = spec.desc;
     card.querySelector(".action").textContent = spec.cta;
+    const hookBtn = card.querySelector(".world-dilemma-hook");
+    if (hookBtn) {
+      const tagEl = hookBtn.querySelector(".world-dilemma-tag");
+      const textEl = hookBtn.querySelector(".world-dilemma-text");
+      if (tagEl) tagEl.textContent = spec.dilemmaTag;
+      if (textEl) textEl.textContent = spec.dilemmaText;
+      hookBtn.onclick = () => {
+        const cid = hookBtn.dataset.dilemmaCase;
+        const href = hookBtn.dataset.dilemmaHref || (i === 0 ? "#/scenario/ai_pivot" : "#/dreamlife/story/story03");
+        if (cid) {
+          try { vm?.ensureCase?.(cid); } catch {}
+        }
+        navigate(href);
+      };
+    }
     const tryBtn = card.querySelector("[data-try]");
     tryBtn.textContent = h("try45");
     if (i && !context.canPractice) {
@@ -656,9 +840,17 @@ export function landing(host, intent, context, storePromise) {
 
   let latestSnap = null;
   let latestW2Idx = getCachedW2Index();
+  const telemetryState = { resumeTracked: false };
 
   function syncStagingCounts(idx) {
-    if (!idx?.stagingFiltered) return;
+    if (!idx) return;
+    // Ensure Mode 2 dilemma hook points to w2_w2_020 if present, otherwise flagship story03.
+    const w2Hook = root.querySelector('[data-side="fiction"] .world-dilemma-hook');
+    if (w2Hook && Array.isArray(idx.stories)) {
+      const has020 = idx.stories.some(s => s.storyId === "w2_w2_020");
+      w2Hook.dataset.dilemmaHref = has020 ? "#/dreamlife/story/w2_w2_020" : "#/dreamlife/story/" + S03_ID;
+    }
+    if (!idx.stagingFiltered) return;
     const n = String((idx.stories || []).length);
     const gCount = String((idx.genres || []).length || 1);
     const swap90 = (str) => String(str).replace(/\b90\b/g, n);
@@ -680,7 +872,20 @@ export function landing(host, intent, context, storePromise) {
   } else {
     renderVaultShelf(vaultShelf, { stories: [], genres: [] }, latestSnap, lang, h);
   }
-  renderResumeShelf(resumeShelf, latestSnap, latestW2Idx, vm, lang, h);
+  const hasResumeNow = renderResumeShelf(resumeShelf, latestSnap, latestW2Idx, vm, lang, h, root, telemetryState);
+  trackWi3Event("hub_view", { lang, hasResume: hasResumeNow, source: intent || "both" });
+
+  // Re-render resume shelf live when W1 cloud sync or deferred catalog finishes (focus-safe).
+  window.addEventListener("wi3:w1-synced", () => {
+    if (signal.aborted || !root.isConnected) return;
+    renderResumeShelf(resumeShelf, latestSnap, latestW2Idx, vm, lang, h, root, telemetryState);
+  }, { signal });
+
+  window.addEventListener("wi3:w1-catalog-ready", () => {
+    if (signal.aborted || !root.isConnected) return;
+    renderResumeShelf(resumeShelf, latestSnap, latestW2Idx, vm, lang, h, root, telemetryState);
+    renderTimelinesShelf(tlShelf, vm, lang, h);
+  }, { signal });
 
   // Async non-blocking hydration for 90-story index and IndexedDB store
   loadW2Index().then(idx => {
@@ -688,13 +893,13 @@ export function landing(host, intent, context, storePromise) {
     latestW2Idx = idx;
     syncStagingCounts(idx);
     renderVaultShelf(vaultShelf, idx, latestSnap, lang, h);
-    renderResumeShelf(resumeShelf, latestSnap, idx, vm, lang, h);
+    renderResumeShelf(resumeShelf, latestSnap, idx, vm, lang, h, root, telemetryState);
   }).catch(() => {});
 
   storePromise?.then(store => store?.peek?.() || store?.read?.()).then(snap => {
     if (signal.aborted || !snap || !root.isConnected) return;
     latestSnap = snap;
-    renderResumeShelf(resumeShelf, snap, latestW2Idx, vm, lang, h);
+    renderResumeShelf(resumeShelf, snap, latestW2Idx, vm, lang, h, root, telemetryState);
     renderGalleryShelf(galleryShelf, snap, lang, h);
     if (latestW2Idx) renderVaultShelf(vaultShelf, latestW2Idx, snap, lang, h);
   }).catch(() => {});
@@ -720,7 +925,7 @@ export function landing(host, intent, context, storePromise) {
 
   function tryMount3D() {
     if (mountStarted || signal.aborted || !hub3dEl?.isConnected) return;
-    if (is3DOff(reduced)) return;
+    if (is3DOff(reduced) || window.innerWidth < 760) return;
     if (hub3dEl.clientWidth < 40 || hub3dEl.clientHeight < 40) return;
     mountStarted = true;
     ro?.disconnect();

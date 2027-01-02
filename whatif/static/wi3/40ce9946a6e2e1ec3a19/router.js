@@ -1,5 +1,5 @@
 import {createIdentity} from "./identity.js";
-import {translate} from "./shell/locale.js";
+import {translate, hubCopy} from "./shell/locale.js";
 import {mast, syncMast, account, info} from "./shell/account.js";
 import {landing,sanctuary} from "./shell/scenes.js";
 import {mountPractice} from "./sandbox.js";
@@ -27,7 +27,7 @@ const media=Object.freeze({
     const path=record.path;
     if(!path || !/^[a-z0-9_./-]+$/.test(path) || path.includes("..") || path.startsWith("/"))
       throw Error("Invalid media path");
-    const url=new URL("static/assets2d/v3/2c8151b30ae698451781/"+path,document.baseURI);
+    const url=new URL("static/assets2d/v3/40ce9946a6e2e1ec3a19/"+path,document.baseURI);
     if(url.origin!==location.origin)throw Error("Invalid media origin");
     return {...structuredClone(record),src:url.href};
   }
@@ -60,6 +60,56 @@ function navigate(hash,replace=false) {
   history.replaceState(history.state,"",hash+(query && hash==="#/"?"?"+query:""));
   return current.vm.parse();
 }
+function renderRouteSkeleton(view, t, lang) {
+  const h = hubCopy(lang);
+  const section = document.createElement("section");
+  section.className = "wi3 route-skeleton";
+  section.dataset.skeletonView = view || "library";
+  section.setAttribute("role", "status");
+  section.setAttribute("aria-live", "polite");
+  section.setAttribute("aria-busy", "true");
+
+  const bar = document.createElement("div");
+  bar.className = "sk-brand-bar";
+  const word = document.createElement("strong");
+  word.className = "sk-wordmark";
+  word.textContent = "WHAT IF?";
+  const label = document.createElement("span");
+  label.className = "sk-label";
+  label.textContent = `${t("dl")} · ${h("skeletonLoading")}`;
+  bar.append(word, label);
+
+  const stage = document.createElement("div");
+  stage.className = "sk-body";
+  if (view === "play" || view === "preview") {
+    stage.innerHTML =
+      '<div class="sk-stage-16x9 sk-shimmer"></div>' +
+      '<div class="sk-caption-box">' +
+      '<div class="sk-line sk-line-lg sk-shimmer"></div>' +
+      '<div class="sk-line sk-line-md sk-shimmer"></div>' +
+      '<div class="sk-actions"><span class="sk-pill sk-shimmer"></span><span class="sk-pill sk-shimmer"></span></div>' +
+      '</div>';
+  } else if (view === "story") {
+    stage.innerHTML =
+      '<div class="sk-dossier">' +
+      '<div class="sk-dossier-art sk-shimmer"></div>' +
+      '<div class="sk-dossier-copy">' +
+      '<div class="sk-line sk-line-sm sk-shimmer"></div>' +
+      '<div class="sk-line sk-line-lg sk-shimmer"></div>' +
+      '<div class="sk-line sk-line-md sk-shimmer"></div>' +
+      '<div class="sk-pill sk-shimmer"></div>' +
+      '</div></div>';
+  } else {
+    stage.innerHTML =
+      '<div class="sk-grid">' +
+      '<div class="sk-card sk-shimmer"></div>'.repeat(6) +
+      '</div>';
+  }
+
+  section.append(bar, stage);
+  return section;
+}
+
 function unavailable(ctx, message) {
   host.dataset.phase="unavailable";
   const section=document.createElement("section"), title=document.createElement("h1");
@@ -167,12 +217,11 @@ export function route(vm,r,hash) {
   async function mount() {
     let context=ctx;
     if (!["intro","tm","home"].includes(view) && identity.snapshot().pending) {
-      const status = document.createElement("p");
-      status.className = "wi3 route-loading";
-      status.setAttribute("role","status");
-      status.textContent = t("dl") + " ...";
-      host.replaceChildren(status);
+      host.replaceChildren(renderRouteSkeleton(view, t, vm.lang));
       return;
+    }
+    if (r.name === "dreamlife") {
+      host.replaceChildren(renderRouteSkeleton(view, t, vm.lang));
     }
     if(storePromise && view!=="home" && view!=="intro" && view!=="tm" && r.id!=="preview"){
       const store=await storePromise.catch(()=>null);

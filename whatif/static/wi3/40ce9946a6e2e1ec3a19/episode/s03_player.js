@@ -38,6 +38,20 @@ import { applyStoryVisualIdentity } from "./w2_art_director.js";
 import { createW2PerformanceDirector } from "./w2_character_performance.js";
 import { evaluateW2McCompatibility, resolveW2McAssetId } from "./w2_mc_system.js";
 import { parseW2ComicQuadrant } from "./w2_pass5_presentation.js";
+import {
+  W2_TEXT_SCALES,
+  loadW2TextScale,
+  saveW2TextScale,
+  nextW2TextScale,
+  w2ReaderCopy,
+  computeCharBudget,
+  paginatePassage,
+  findPageForOffset,
+  loadEditorialSidecar,
+  resolveChoiceBrief,
+  preloadW2Panels,
+  openW2TranscriptDrawer,
+} from "./w2_reader.js";
 
 function el(tag, text, cls) {
   const n = document.createElement(tag);
@@ -430,6 +444,69 @@ export async function mountS03(host, route, ctx) {
   // QA surface: read-only access to the live run and snapshot.
   let cine = null,
     w2Perf = null;
+  // W2 Comic Reader state (strictly unused when isW2 === false so story03 is 100% frozen).
+  let w2LastValidCg = null;
+  let w2SubPages = [];
+  let w2SubPageIndex = 0;
+  let w2ActiveCharOffset = 0;
+  let w2FullPassageText = "";
+  let w2CurrentNodeRef = null;
+  let w2AutoActive = false;
+  let w2AutoTimer = null;
+  let w2UiHidden = false;
+  let w2TextScaleKey = isW2 ? loadW2TextScale() : "normal";
+  let w2EditorialSidecar = null;
+  let w2DossierMod = null;
+  const w2DossierReady = isW2
+    ? import("../editorial/dossier.js")
+        .then((mod) => {
+          if (mod && !signal.aborted) w2DossierMod = mod;
+          return mod;
+        })
+        .catch(() => null)
+    : Promise.resolve(null);
+  function resolveW2McPortraitWithFallback(assetId, rawUrl) {
+    if (!isW2 || !rawUrl || !w2DossierMod?.resolveHarmonizedMcAsset) {
+      return { url: rawUrl, fallbackUrl: rawUrl, harmonized: false };
+    }
+    return w2DossierMod.resolveHarmonizedMcAsset(activeStoryId, assetId, rawUrl, w2State?.meta);
+  }
+  function computeW2ChapterProgress(cur) {
+    if (!isW2 || !cur?.chapter || !cur?.node) return null;
+    const visible = [];
+    for (const sc of cur.chapter.scenes || []) {
+      for (const nd of sc.nodes || []) {
+        const flg = nd.conditions?.flag;
+        if (flg === "__W2_SKIP_PURE_STAGE_CUE__" || flg === "__W2_SKIP_DOCX_RECEIPT_SPEC__") continue;
+        visible.push(nd);
+      }
+    }
+    if (!visible.length) return null;
+    const idx = visible.findIndex((n) => n.nodeId === cur.node.nodeId);
+    const beat = idx >= 0 ? idx + 1 : 1;
+    let upcomingChoice = false;
+    if (idx >= 0) {
+      for (let k = idx + 1; k <= Math.min(visible.length - 1, idx + 3); k++) {
+        if (visible[k].choices?.length) {
+          upcomingChoice = true;
+          break;
+        }
+      }
+    }
+    return { beat, total: visible.length, upcomingChoice };
+  }
+  if (isW2) {
+    root.style.setProperty("--w2-font-scale", String(W2_TEXT_SCALES[w2TextScaleKey] || 1));
+    root.dataset.textScale = w2TextScaleKey;
+    root.dataset.uiHidden = "false";
+    root.dataset.w2Auto = "false";
+    loadEditorialSidecar().then((mod) => {
+      if (mod && !signal.aborted) {
+        w2EditorialSidecar = mod;
+        if (root.dataset.state === "decision" && run && graph) paint({ keepModal: true });
+      }
+    });
+  }
   Object.defineProperty(root, "__s03", {
     value: Object.freeze({
       get run() { return run; },
@@ -441,6 +518,18 @@ export async function mountS03(host, route, ctx) {
       get w2Perf() { return w2Perf; },
       get audio() { return audio; },
       get sharedSound() { return sound; },
+      get w2Reader() {
+        if (!isW2) return null;
+        return {
+          subPageIndex: w2SubPageIndex,
+          subPageTotal: w2SubPages.length,
+          activeCharOffset: w2ActiveCharOffset,
+          uiHidden: w2UiHidden,
+          autoActive: w2AutoActive,
+          textScale: w2TextScaleKey,
+          lastValidCg: w2LastValidCg,
+        };
+      },
     }),
   });
 
@@ -472,15 +561,172 @@ export async function mountS03(host, route, ctx) {
   }
   const stateObs = new MutationObserver(() => {
     audio.setVoiceDuck(root.dataset.voice === "talking");
-    audio.setModalPaused(Boolean(root.querySelector("dialog[open]")));
+    const hasOpenDialog = Boolean(root.querySelector("dialog[open]"));
+    audio.setModalPaused(hasOpenDialog);
+    if (isW2 && hasOpenDialog && w2AutoActive) stopW2Auto();
   });
   stateObs.observe(root, { attributes: true, attributeFilter: ["data-voice"], childList: true, subtree: true });
   signal.addEventListener("abort", () => stateObs.disconnect(), { once: true });
   stage.setAttribute("aria-hidden", "true");
-  const syncVisibility = () => { stage.dataset.paused = String(document.hidden); };
+  const syncVisibility = () => {
+    stage.dataset.paused = String(document.hidden);
+    if (isW2 && document.hidden && w2AutoActive) stopW2Auto();
+  };
   document.addEventListener("visibilitychange", syncVisibility, { signal });
   syncVisibility();
   toast.setAttribute("aria-live", "polite");
+
+  // W2 Reader control helpers (strictly gated to isW2).
+  const w2UiRestoreBtn = isW2 ? btn("", (e) => {
+    e.stopPropagation();
+    setW2UiHidden(false);
+  }, "s03-btn ghost w2-ui-restore") : null;
+  if (w2UiRestoreBtn) {
+    w2UiRestoreBtn.setAttribute("aria-label", w2ReaderCopy(lang)("showUi"));
+    w2UiRestoreBtn.append(
+      svgEl(["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z", "M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z"]),
+      el("span", w2ReaderCopy(lang)("showUi")),
+    );
+  }
+  function stopW2Auto() {
+    if (w2AutoTimer) {
+      clearTimeout(w2AutoTimer);
+      w2AutoTimer = null;
+    }
+    w2AutoActive = false;
+    if (isW2) {
+      root.dataset.w2Auto = "false";
+      const autoBtn = reader.querySelector(".w2-auto-btn");
+      if (autoBtn) autoBtn.setAttribute("aria-pressed", "false");
+    }
+  }
+  function scheduleW2Auto() {
+    if (!isW2 || !w2AutoActive || signal.aborted) return;
+    if (w2AutoTimer) clearTimeout(w2AutoTimer);
+    if (document.hidden || root.dataset.state !== "reading" || root.querySelector("dialog[open]") || !run || run.status !== "active") {
+      stopW2Auto();
+      return;
+    }
+    const curText = w2SubPages[w2SubPageIndex]?.text || "";
+    const delayMs = Math.max(1600, Math.min(5400, 1200 + curText.length * 24));
+    w2AutoTimer = setTimeout(() => {
+      w2AutoTimer = null;
+      if (!w2AutoActive || signal.aborted || document.hidden || root.dataset.state !== "reading" || root.querySelector("dialog[open]")) {
+        stopW2Auto();
+        return;
+      }
+      advance();
+    }, delayMs);
+  }
+  function toggleW2Auto() {
+    if (!isW2) return;
+    if (w2AutoActive) {
+      stopW2Auto();
+    } else if (root.dataset.state === "reading" && !document.hidden && !root.querySelector("dialog[open]")) {
+      w2AutoActive = true;
+      root.dataset.w2Auto = "true";
+      const autoBtn = reader.querySelector(".w2-auto-btn");
+      if (autoBtn) autoBtn.setAttribute("aria-pressed", "true");
+      scheduleW2Auto();
+    }
+  }
+  function setW2UiHidden(hidden) {
+    if (!isW2) return;
+    w2UiHidden = Boolean(hidden);
+    root.dataset.uiHidden = String(w2UiHidden);
+    if (w2UiHidden && w2AutoActive) stopW2Auto();
+    const eyeBtn = hud.querySelector(".w2-hud-hide");
+    if (eyeBtn) eyeBtn.setAttribute("aria-pressed", String(w2UiHidden));
+  }
+  function renderW2PageTextInto(textEl, node, pageText) {
+    const cleanText = String(pageText || "").replace(/^\n+/, "");
+    textEl.textContent = cleanText;
+    if (node?.type === "dialogue") {
+      const parts = cleanText.split(/^(\s*[（(][^（）()]{6,}[）)])/u);
+      if (parts.length > 1) {
+        textEl.replaceChildren(...parts.map((part, i) => (
+          i % 2 ? el("span", part.trim(), "s03-direction") : part
+        )));
+      }
+    }
+  }
+  function updateW2SubPageDom() {
+    if (!isW2 || !w2SubPages.length) return;
+    const textEl = reader.querySelector(".s03-text");
+    const pageObj = w2SubPages[w2SubPageIndex] || w2SubPages[0];
+    if (textEl && pageObj) {
+      renderW2PageTextInto(textEl, w2CurrentNodeRef, pageObj.text);
+      const bodyEl = reader.querySelector(".w2-reader-body");
+      if (bodyEl) bodyEl.scrollTop = 0;
+    }
+    const ind = reader.querySelector(".w2-page-indicator");
+    if (ind) {
+      ind.textContent = `${w2SubPageIndex + 1}/${w2SubPages.length}`;
+      ind.dataset.page = String(w2SubPageIndex + 1);
+      ind.dataset.total = String(w2SubPages.length);
+      ind.hidden = w2SubPages.length <= 1;
+    }
+    const prevBtn = reader.querySelector(".w2-prev-btn");
+    if (prevBtn) {
+      const copy = w2ReaderCopy(lang);
+      const lbl = w2SubPageIndex > 0 ? copy("prevPage") : copy("history");
+      prevBtn.title = lbl;
+      prevBtn.setAttribute("aria-label", lbl);
+      const span = prevBtn.querySelector("span");
+      if (span) span.textContent = lbl;
+    }
+    syncReaderScrollCue();
+  }
+  function recomputeW2Pagination() {
+    if (!isW2 || root.dataset.state !== "reading" || !w2FullPassageText) return;
+    const budget = computeCharBudget({
+      viewportWidth: window.innerWidth || 390,
+      viewportHeight: window.innerHeight || 844,
+      fontScale: W2_TEXT_SCALES[w2TextScaleKey] || 1,
+      lang,
+    });
+    w2SubPages = paginatePassage(w2FullPassageText, budget, lang);
+    w2SubPageIndex = findPageForOffset(w2SubPages, w2ActiveCharOffset);
+    updateW2SubPageDom();
+  }
+  function cycleW2TextScale() {
+    if (!isW2) return;
+    w2TextScaleKey = saveW2TextScale(nextW2TextScale(w2TextScaleKey));
+    const scaleVal = W2_TEXT_SCALES[w2TextScaleKey] || 1;
+    root.style.setProperty("--w2-font-scale", String(scaleVal));
+    root.dataset.textScale = w2TextScaleKey;
+    const sizeBtn = hud.querySelector(".w2-hud-textsize");
+    if (sizeBtn) sizeBtn.dataset.scale = w2TextScaleKey;
+    recomputeW2Pagination();
+  }
+  async function openW2History() {
+    if (!isW2 || !graph || !run) return;
+    stopW2Auto();
+    voice.pause();
+    openW2TranscriptDrawer({
+      root,
+      L,
+      graph,
+      run,
+      speakerName,
+      resolveNodeArt: (n) => illustration(n) || (n.stageCgId ? art(n.stageCgId) : null),
+      lang,
+    });
+  }
+  if (isW2) {
+    let w2ResizeRaf = 0;
+    const onW2Resize = () => {
+      if (w2ResizeRaf) cancelAnimationFrame(w2ResizeRaf);
+      w2ResizeRaf = requestAnimationFrame(() => {
+        w2ResizeRaf = 0;
+        recomputeW2Pagination();
+      });
+    };
+    window.addEventListener("resize", onW2Resize, { signal });
+    document.fonts?.ready?.then(() => {
+      if (!signal.aborted) recomputeW2Pagination();
+    }).catch(() => {});
+  }
   let lastHudH = -1,
     lastReaderH = -1;
   function syncStageBounds() {
@@ -519,6 +765,7 @@ export async function mountS03(host, route, ctx) {
 
   function dispose() {
     if (signal.aborted) return;
+    stopW2Auto();
     lifetime.abort();
     stageBounds.disconnect();
     clearTimeout(toastTimer);
@@ -588,7 +835,10 @@ export async function mountS03(host, route, ctx) {
       if (isW2) {
         ensureW2CatalogueCss();
         const savedCh = view?.s03?.runs?.[activeStoryId]?.chapter || 1;
-        w2State = await loadW2StoryBundle(activeStoryId, savedCh, signal, lang);
+        [w2State] = await Promise.all([
+          loadW2StoryBundle(activeStoryId, savedCh, signal, lang),
+          w2DossierReady,
+        ]);
         if (signal.aborted) return;
         graph = w2State.graph;
         manifest = w2State.manifest;
@@ -749,6 +999,11 @@ export async function mountS03(host, route, ctx) {
     preselectedInit = false;
   function selector() {
     const t = L.t;
+    if (isW2) {
+      stopW2Auto();
+      setW2UiHidden(false);
+      w2LastValidCg = null;
+    }
     voice.clear();
     cine?.clear();
     root.dataset.state = "select";
@@ -818,13 +1073,19 @@ export async function mountS03(host, route, ctx) {
         card.dataset.mc = mc.id;
         card.dataset.bio = bio;
         const fig = el("span", null, "portrait");
-        const src = assetUrl(manifest, mc.assetId, mc.src, "thumb");
+        const rawSrc = assetUrl(manifest, mc.assetId, mc.src, "thumb");
+        const harm = isW2 ? resolveW2McPortraitWithFallback(mc.assetId, rawSrc) : { url: rawSrc, fallbackUrl: rawSrc, harmonized: false };
+        const src = harm.url;
         const mono = fallbackCard(label, gender);
         if (src) {
           const img = el("img");
           img.alt = "";
           img.src = src;
           img.onerror = () => {
+            if (harm.harmonized && harm.fallbackUrl && img.src !== harm.fallbackUrl) {
+              img.src = harm.fallbackUrl;
+              return;
+            }
             const full = mcArt(graph, manifest, mc);
             if (full && img.src !== full) { img.src = full; return; }
             img.remove();
@@ -900,11 +1161,22 @@ export async function mountS03(host, route, ctx) {
     }, "s03-btn ghost s03-select-back");
     const dock = el("div", null, "s03-select-dock");
     dock.append(note, begin, backBtn);
+    const dossierCallout = isW2
+      ? w2DossierMod?.renderCanonicalDossierCard?.({
+          storyId: activeStoryId,
+          meta: w2State?.meta,
+          manifest,
+          lang,
+          run,
+          compact: true,
+        })
+      : null;
     if (selectedMc) syncMcCompat(selectedMc);
     box.append(
       langSwitch(lang, chooseLang, t("Language")),
       h,
       lead,
+      ...(dossierCallout ? [dossierCallout] : []),
       groups,
       description,
       ...(compatNote ? [compatNote] : []),
@@ -997,16 +1269,68 @@ export async function mountS03(host, route, ctx) {
     title.id = "s03-chapter";
     title.title = heading.full;
     if (heading.detail) title.dataset.chapterTitle = heading.detail;
+    let w2BeatPill = null;
+    if (isW2) {
+      const prog = computeW2ChapterProgress(cur);
+      if (prog) {
+        w2BeatPill = el("span", `${prog.beat}/${prog.total}`, "w2-beat-progress amount");
+        w2BeatPill.dataset.beat = String(prog.beat);
+        w2BeatPill.dataset.total = String(prog.total);
+        w2BeatPill.dataset.upcomingChoice = String(prog.upcomingChoice);
+        w2BeatPill.title = `${heading.label} · ${prog.beat}/${prog.total}`;
+      }
+    }
     const coins = el("span", null, "s03-coins amount");
     coins.dataset.balance = String(view?.balance ?? 0);
-    coins.append(imperialIcon("coin"), el("span", t("Balance {n}", { n: view?.balance ?? 0 }), "s03-coins-text"));
+    if (isW2) {
+      coins.append(
+        imperialIcon("coin"),
+        el("span", t("Balance {n}", { n: view?.balance ?? 0 }), "s03-coins-text"),
+        el("span", String(view?.balance ?? 0), "s03-coins-short"),
+      );
+    } else {
+      coins.append(imperialIcon("coin"), el("span", t("Balance {n}", { n: view?.balance ?? 0 }), "s03-coins-text"));
+    }
     const tools = el("nav", null, "s03-tools");
     tools.setAttribute("aria-label", t("Menu"));
-    tools.append(
-      muteButton(L, audio, true),
-      toolButton(t("Menu"), openPause, "pause s03-menu-btn", ["M4 7H20", "M4 12H20", "M4 17H20"]),
-    );
-    hud.append(backBtn, title, coins, tools);
+    if (isW2) {
+      const copy = w2ReaderCopy(lang);
+      const sizeBtn = btn("Aa", cycleW2TextScale, "s03-btn ghost w2-hud-btn w2-hud-textsize");
+      sizeBtn.title = copy("textSize");
+      sizeBtn.setAttribute("aria-label", copy("textSize"));
+      sizeBtn.dataset.scale = w2TextScaleKey;
+      const histBtn = toolButton(
+        copy("history"),
+        openW2History,
+        "w2-hud-btn w2-hud-history",
+        ["M12 8v4l3 2", "M3.5 12a8.5 8.5 0 1 0 2.5-6L3 9", "M3 4v5h5"],
+      );
+      const hideBtn = toolButton(
+        copy("hideUi"),
+        () => setW2UiHidden(!w2UiHidden),
+        "w2-hud-btn w2-hud-hide",
+        ["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z", "M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z"],
+      );
+      hideBtn.setAttribute("aria-pressed", String(w2UiHidden));
+      if (w2UiRestoreBtn) {
+        w2UiRestoreBtn.setAttribute("aria-label", copy("showUi"));
+        const rSpan = w2UiRestoreBtn.querySelector("span");
+        if (rSpan) rSpan.textContent = copy("showUi");
+      }
+      tools.append(
+        sizeBtn,
+        histBtn,
+        hideBtn,
+        muteButton(L, audio, true),
+        toolButton(t("Menu"), openPause, "pause s03-menu-btn", ["M4 7H20", "M4 12H20", "M4 17H20"]),
+      );
+    } else {
+      tools.append(
+        muteButton(L, audio, true),
+        toolButton(t("Menu"), openPause, "pause s03-menu-btn", ["M4 7H20", "M4 12H20", "M4 17H20"]),
+      );
+    }
+    hud.append(backBtn, title, ...(w2BeatPill ? [w2BeatPill] : []), coins, tools);
   }
   function actorFor(id) {
     return id === "partner" ? s03Partner(run) : id;
@@ -1243,6 +1567,21 @@ export async function mountS03(host, route, ctx) {
     }
     // Warm the cache for whatever can come next.
     const map = s03Lookup(graph).nodes;
+    if (isW2) {
+      preloadW2Panels(
+        {
+          graph,
+          run,
+          curNode: node,
+          lookupMap: map,
+          resolveNodeArt: (n, sc) =>
+            illustration(n) || (n.stageCgId ? art(n.stageCgId) : null) || art(n.bgId || sc?.defaultBgId),
+          s03Test,
+        },
+        preload,
+      );
+      return;
+    }
     const next = [node.nextNodeId, ...(node.choices || []).flatMap((c) => [c.nextNodeId, ...(c.outcomeNodeIds || [])])];
     const hit = map.get(node.nodeId);
     const after = hit?.scene.nodes[hit.i + 1];
@@ -1359,9 +1698,13 @@ export async function mountS03(host, route, ctx) {
         ? (resolveActiveW2McStem(expression, node.chapter) || `${run.mcId}_${expression}`)
         : (resolveMcExpressionAsset(run.mcId, expression, node.chapter, run.flags.ENDING, node.type) ||
            wardrobe(node, "mc", run.mcId, run.flags.ENDING, expression));
-      const targetSrc = art(mcStem) || spriteFor(node.speakerId);
-      const cachedThumb = (!isW2 && assetUrl(manifest, run.mcId, null, "thumb")) || spriteFor(node.speakerId);
-      const initialSrc = cachedThumb || targetSrc;
+      const targetRaw = art(mcStem) || spriteFor(node.speakerId);
+      const cachedRaw = (!isW2 && assetUrl(manifest, run.mcId, null, "thumb")) || spriteFor(node.speakerId);
+      const harmTarget = isW2 ? resolveW2McPortraitWithFallback(mcStem || run.mcId, targetRaw) : { url: targetRaw, fallbackUrl: targetRaw, harmonized: false };
+      const harmInitial = isW2 ? resolveW2McPortraitWithFallback(run.mcId, cachedRaw || targetRaw) : { url: cachedRaw || targetRaw, fallbackUrl: cachedRaw || targetRaw, harmonized: false };
+      const targetSrc = harmTarget.url;
+      const cachedThumb = cachedRaw;
+      const initialSrc = harmInitial.url;
       if (initialSrc) {
         const ring = el("span", null, "s03-avatar-ring");
         const isPortraitCrop = Boolean(cachedThumb && initialSrc === cachedThumb && !isW2);
@@ -1370,6 +1713,10 @@ export async function mountS03(host, route, ctx) {
         portrait.src = initialSrc;
         portrait.alt = "";
         portrait.onerror = () => {
+          if (harmInitial.harmonized && harmInitial.fallbackUrl && portrait.src !== harmInitial.fallbackUrl) {
+            portrait.src = harmInitial.fallbackUrl;
+            return;
+          }
           const full = cachedThumb || spriteFor(node.speakerId);
           if (full && portrait.src !== full) {
             ring.dataset.crop = (!isW2 && full === cachedThumb) ? "portrait" : "cutout";
@@ -1393,15 +1740,50 @@ export async function mountS03(host, route, ctx) {
         speaker.prepend(ring);
       }
     }
-    const cgIdEffective = node.cgId || (isW2 ? node.stageCgId : null);
-    const cgSource = illustration(node) || (isW2 && node.stageCgId ? art(node.stageCgId) : null);
-    if (playerSpeaking || (isW2 && cgSource && who) || (!cgSource && !cur.choices.length && !cur.gameplay)) reader.append(speaker);
+    const ownCgId = node.cgId || (isW2 ? node.stageCgId : null);
+    const ownCgSource = illustration(node) || (isW2 && node.stageCgId ? art(node.stageCgId) : null);
+    let cgIdEffective = ownCgId;
+    let cgSource = ownCgSource;
+    if (isW2) {
+      if (ownCgSource) {
+        const pId = parseW2ComicQuadrant(ownCgId || "");
+        const pSrc = parseW2ComicQuadrant(ownCgSource);
+        const q = pSrc.quad || pId.quad || null;
+        w2LastValidCg = {
+          id: ownCgId || node.bgId || "panel",
+          src: ownCgSource,
+          quad: q,
+          sheetSrc: q ? pSrc.base : ownCgSource,
+          chapter: run.chapter,
+        };
+      } else if (w2LastValidCg && w2LastValidCg.chapter === run.chapter) {
+        cgIdEffective = w2LastValidCg.id;
+        cgSource = w2LastValidCg.src;
+      }
+    }
+    const isW2ReadingFlow = isW2 && !cur.gameplay && !cur.choices.length && !node.crossroads;
+    const textHost = isW2ReadingFlow ? el("div", null, "w2-reader-body") : reader;
+    if (isW2ReadingFlow) {
+      w2CurrentNodeRef = node;
+      w2FullPassageText = L.text(line);
+      const budget = computeCharBudget({
+        viewportWidth: window.innerWidth || 390,
+        viewportHeight: window.innerHeight || 844,
+        fontScale: W2_TEXT_SCALES[w2TextScaleKey] || 1,
+        lang,
+      });
+      w2SubPages = paginatePassage(w2FullPassageText, budget, lang);
+      w2SubPageIndex = findPageForOffset(w2SubPages, w2ActiveCharOffset);
+      renderW2PageTextInto(text, node, w2SubPages[w2SubPageIndex]?.text ?? w2FullPassageText);
+    }
+    if (playerSpeaking || (isW2 && cgSource && who) || (!cgSource && !cur.choices.length && !cur.gameplay)) textHost.append(speaker);
     // The opening slates are visual, so include the place in the spoken text alternative.
     if (node.stageCue?.captionKey) speaker.setAttribute("aria-label", L.text(node.stageCue.captionKey));
     if (node.stageCue?.look && ["Jade","Teacups","WinterAir","SpringAir","Promise","DistantBell"].includes(node.sfxId))
       speaker.append(el("small", t(node.sfxId), "s03-caption"));
     // Anchor the immediate relationship change to the speaking character. It
     // remains readable through a reload and never covers the reaction shot.
+    let renderedResponseChip = false;
     if (camera(node)?.shot === "reaction" && decision && who) {
       const choice = s03Lookup(graph).nodes.get(decision.nodeId)?.node.choices.find(c => c.id === decision.choiceId);
       const firstResponse = choice?.outcomeNodeIds.find(id => {
@@ -1413,29 +1795,71 @@ export async function mountS03(host, route, ctx) {
         const response = el("output", null, "s03-response");
         for (const [axis, amount] of Object.entries(changes))
           response.append(el("span", t(axis) + " " + (amount > 0 ? "+" : "") + amount));
-        reader.append(response);
+        textHost.append(response);
+        renderedResponseChip = true;
       }
     }
-    reader.append(text);
-    if (cgSource) {
+    // W2 Consequence Visibility: surface stat & bond deltas on the first visible outcome beat
+    // even when W2 chapters omit camera.shot === "reaction".
+    if (isW2 && decision && !renderedResponseChip && !cur.choices.length) {
+      const map = s03Lookup(graph).nodes;
+      const offer = map.get(decision.nodeId)?.node.choices?.find((c) => c.id === decision.choiceId);
+      if (offer) {
+        const firstVisibleOutcome = (offer.outcomeNodeIds || []).find((id) => {
+          const beat = map.get(id)?.node;
+          return beat && s03Test(beat.conditions, run);
+        });
+        const isFirstOutcome =
+          firstVisibleOutcome === node.nodeId ||
+          (!firstVisibleOutcome && offer.nextNodeId === node.nodeId);
+        if (isFirstOutcome) {
+          const chips = [];
+          for (const [k, v] of Object.entries(offer.statDeltas || {})) {
+            if (!v) continue;
+            const lbl = L.statLabel ? L.statLabel(k) : (graph?.statLabels?.[k] || t(k));
+            chips.push(`${lbl} ${v > 0 ? "+" : ""}${v}`);
+          }
+          for (const [npc, axes] of Object.entries(offer.relDeltas || {})) {
+            for (const [axis, v] of Object.entries(axes || {})) {
+              if (!v) continue;
+              chips.push(`${L.name(npc, graph)} · ${t(axis)} ${v > 0 ? "+" : ""}${v}`);
+            }
+          }
+          if (chips.length) {
+            const response = el("output", null, "s03-response w2-consequence-chip");
+            for (const labelText of chips.slice(0, 4)) {
+              response.append(el("span", labelText));
+            }
+            textHost.append(response);
+          }
+        }
+      }
+    }
+    textHost.append(text);
+    if (isW2ReadingFlow) reader.append(textHost);
+    if (cgSource || isW2) {
       // The art occupies the stage; only its caption and control live in the reader.
-      if (node.fullScene || (isW2 && cgIdEffective)) reader.dataset.type = "cg";
+      if (node.fullScene || (isW2 && (cgIdEffective || cgSource))) reader.dataset.type = cur.choices.length ? "choice" : "cg";
       const parsedIdQuad = isW2 ? parseW2ComicQuadrant(cgIdEffective || "") : { base: cgIdEffective || "", quad: null };
-      const parsedSrcQuad = isW2 ? parseW2ComicQuadrant(cgSource) : { base: cgSource, quad: null };
+      const parsedSrcQuad = isW2 && cgSource ? parseW2ComicQuadrant(cgSource) : { base: cgSource || "", quad: null };
       const quad = isW2 ? (parsedSrcQuad.quad || parsedIdQuad.quad) : null;
       const sheetSrc = quad ? parsedSrcQuad.base : cgSource;
       const existingCg = isW2 ? root.querySelector(":scope > .s03-cg") : null;
       const reuseSameSheet = Boolean(
         isW2 &&
         existingCg &&
+        sheetSrc &&
         quad &&
-        existingCg.dataset.cgSheet === sheetSrc,
+        existingCg.dataset.cgSheet === sheetSrc &&
+        existingCg.dataset.fallback !== "true",
       );
       const reuseCg = Boolean(
         existingCg &&
+        sheetSrc &&
         cgIdEffective &&
         !quad &&
-        existingCg.dataset.cg === cgIdEffective,
+        existingCg.dataset.cg === cgIdEffective &&
+        existingCg.dataset.fallback !== "true",
       );
       if (reuseSameSheet) {
         existingCg.dataset.cg = cgIdEffective;
@@ -1451,6 +1875,10 @@ export async function mountS03(host, route, ctx) {
           "",
           () => {
             if (isW2) {
+              if (w2UiHidden) {
+                setW2UiHidden(false);
+                return;
+              }
               if (canAct() && root.dataset.state === "reading") advance();
               return;
             }
@@ -1459,29 +1887,63 @@ export async function mountS03(host, route, ctx) {
           "s03-cg",
         );
         if (node.fullScene) cg.dataset.scene = node.bgId;
-        else cg.dataset.cg = cgIdEffective;
+        else if (cgIdEffective) cg.dataset.cg = cgIdEffective;
         if (quad) {
           cg.dataset.quad = quad;
           cg.dataset.cgSheet = sheetSrc;
         }
         cg.setAttribute("aria-label", isW2 ? t("Continue") : t("Zoom"));
-        const img = el("img");
-        img.onerror = () => {
-          const fallback = node.cgId && memoryArt(parsedIdQuad.base || node.cgId, true);
-          img.onerror = () => { if (cg.isConnected) { cg.remove(); root.dataset.cg = "false"; } };
-          if (fallback && fallback !== sheetSrc) img.src = fallback;
-          else img.onerror();
-        };
-        img.src = sheetSrc;
-        img.alt = L.text(node.textKey);
-        if (quad) {
-          const viewport = el("span", null, "w2-quad-viewport");
-          viewport.append(img);
-          cg.append(viewport);
-        } else {
-          cg.append(img);
+        let img = null;
+        if (sheetSrc) {
+          img = el("img");
+          img.onerror = () => {
+            if (isW2) {
+              if (w2LastValidCg && w2LastValidCg.sheetSrc && w2LastValidCg.sheetSrc !== sheetSrc) {
+                const prevSheet = w2LastValidCg.sheetSrc;
+                img.onerror = () => {
+                  img.remove();
+                  cg.dataset.fallback = "true";
+                };
+                img.src = prevSheet;
+                return;
+              }
+              img.remove();
+              cg.dataset.fallback = "true";
+              return;
+            }
+            const fallback = node.cgId && memoryArt(parsedIdQuad.base || node.cgId, true);
+            img.onerror = () => { if (cg.isConnected) { cg.remove(); root.dataset.cg = "false"; } };
+            if (fallback && fallback !== sheetSrc) img.src = fallback;
+            else img.onerror();
+          };
+          img.src = sheetSrc;
+          img.alt = L.text(node.textKey);
+          if (quad) {
+            const viewport = el("span", null, "w2-quad-viewport");
+            viewport.append(img);
+            cg.append(viewport);
+          } else {
+            cg.append(img);
+          }
+          if (isW2) {
+            const copy = w2ReaderCopy(lang);
+            const zoomBtn = btn("", (e) => {
+              e.stopPropagation();
+              if (w2UiHidden) {
+                setW2UiHidden(false);
+                return;
+              }
+              zoomArt(root, L, () => img.src, cgIdEffective || node.bgId || "panel");
+            }, "s03-btn ghost w2-zoom-btn");
+            zoomBtn.title = copy("zoomPanel");
+            zoomBtn.setAttribute("aria-label", copy("zoomPanel"));
+            zoomBtn.append(svgEl(["M4 9V4h5", "M15 4h5v5", "M20 15v5h-5", "M9 20H4v-5"]));
+            cg.append(zoomBtn);
+          }
+        } else if (isW2) {
+          cg.dataset.fallback = "true";
         }
-        if (node.previewActor && !manifest.assets?.some?.(a => a.id === cgIdEffective && a.src)) {
+        if (!isW2 && node.previewActor && !manifest.assets?.some?.(a => a.id === cgIdEffective && a.src)) {
           cg.classList.add("s03-location");
           const character = spriteFor(actorFor(node.previewActor), node.spriteExpression);
           if (character) {
@@ -1523,6 +1985,80 @@ export async function mountS03(host, route, ctx) {
         pubStats.append(wrap);
       }
       metaRow.append(pubStats);
+      if (isW2) {
+        const copy = w2ReaderCopy(lang);
+        const choiceViews = cur.choices.map((c) => {
+          const rawText = L.text(c.labelKey);
+          const resolved = resolveChoiceBrief({
+            storyId: activeStoryId,
+            choice: c,
+            lang,
+            rawText,
+            nodeId: node.nodeId,
+            L,
+            sidecar: w2EditorialSidecar,
+          });
+          return { choice: c, rawText, brief: resolved.brief };
+        });
+        const anyBrief = choiceViews.some((v) => Boolean(v.brief));
+        if (anyBrief) {
+          list.id = "s03-options";
+          const toggle = btn(copy("fullChoices"), () => {
+            const expand = toggle.getAttribute("aria-expanded") !== "true";
+            toggle.setAttribute("aria-expanded", String(expand));
+            toggle.textContent = copy(expand ? "shortChoices" : "fullChoices");
+            for (const item of list.querySelectorAll(".w2-choice-item")) {
+              const expBtn = item.querySelector(".w2-choice-expand");
+              const fullBox = item.querySelector(".w2-choice-full");
+              if (expBtn && fullBox) {
+                expBtn.setAttribute("aria-expanded", String(expand));
+                expBtn.textContent = copy(expand ? "hideText" : "fullText");
+                fullBox.hidden = !expand;
+              }
+            }
+          }, "s03-btn ghost s03-expand");
+          toggle.setAttribute("aria-controls", list.id);
+          toggle.setAttribute("aria-expanded", "false");
+          metaRow.append(toggle);
+        }
+        reader.append(metaRow);
+        for (const [index, cv] of choiceViews.entries()) {
+          const c = cv.choice;
+          const li = el("li", null, "w2-choice-item");
+          const b = btn("", (e) => choose(c, e), "s03-choice");
+          b.dataset.choiceId = c.id;
+          b.dataset.key = String(index + 1);
+          b.setAttribute("aria-keyshortcuts", b.dataset.key);
+          b.append(el("span", cv.brief || cv.rawText, "label"));
+          if (c.coinCost > 0) {
+            b.dataset.coin = String(c.coinCost);
+            const badge = el("span", null, "coin");
+            badge.append(el("strong", t("{n} coins", { n: c.coinCost })));
+            if (c.unlockCgId) badge.append(el("small", t("Scene art")));
+            b.append(badge);
+          } else {
+            b.dataset.free = "true";
+            b.append(el("span", copy("free"), "w2-free-badge"));
+          }
+          li.append(b);
+          if (cv.brief) {
+            const fullBox = el("p", cv.rawText, "w2-choice-full");
+            fullBox.hidden = true;
+            const expBtn = btn(copy("fullText"), (e) => {
+              e.stopPropagation();
+              const nextOpen = expBtn.getAttribute("aria-expanded") !== "true";
+              expBtn.setAttribute("aria-expanded", String(nextOpen));
+              expBtn.textContent = copy(nextOpen ? "hideText" : "fullText");
+              fullBox.hidden = !nextOpen;
+            }, "s03-btn ghost w2-choice-expand");
+            expBtn.setAttribute("aria-expanded", "false");
+            li.append(expBtn, fullBox);
+          }
+          list.append(li);
+        }
+        reader.append(list);
+        return;
+      }
       const brief = cur.choices.every(c => c.briefKey && L.has(c.briefKey));
       if (brief) {
         list.id = "s03-options";
@@ -1564,6 +2100,43 @@ export async function mountS03(host, route, ctx) {
       if (storySlot().vow?.runId === run.runId)
         reader.append(btn(t("Revisit vow"), confirmVow, "s03-btn primary revisit"));
       reader.append(btn(t("Bonds"), openBonds), btn(t("Exit"), exit, "s03-btn ghost"));
+      return;
+    }
+    if (isW2) {
+      const copy = w2ReaderCopy(lang);
+      const bar = el("div", null, "w2-action-bar");
+      const prevBtn = toolButton(
+        w2SubPageIndex > 0 ? copy("prevPage") : copy("history"),
+        (e) => {
+          e.stopPropagation();
+          if (w2SubPageIndex > 0) {
+            w2SubPageIndex -= 1;
+            w2ActiveCharOffset = w2SubPages[w2SubPageIndex]?.startOffset || 0;
+            sound.sfx("page");
+            updateW2SubPageDom();
+            if (w2AutoActive) scheduleW2Auto();
+          } else {
+            openW2History();
+          }
+        },
+        "w2-prev-btn",
+        "M15 18L9 12L15 6",
+      );
+      const pageInd = el("span", `${w2SubPageIndex + 1}/${w2SubPages.length}`, "w2-page-indicator amount");
+      pageInd.dataset.page = String(w2SubPageIndex + 1);
+      pageInd.dataset.total = String(w2SubPages.length);
+      pageInd.hidden = w2SubPages.length <= 1;
+      const autoBtn = btn(copy("auto"), (e) => {
+        e.stopPropagation();
+        toggleW2Auto();
+      }, "s03-btn ghost w2-auto-btn");
+      autoBtn.setAttribute("aria-pressed", String(w2AutoActive));
+      const contBtn = btn(t("Continue"), (e) => {
+        e.stopPropagation();
+        advance(e);
+      }, "s03-btn primary s03-continue");
+      bar.append(prevBtn, pageInd, autoBtn, contBtn);
+      reader.append(bar);
       return;
     }
     reader.append(btn(t("Continue"), advance, "s03-btn primary s03-continue"));
@@ -1618,22 +2191,28 @@ export async function mountS03(host, route, ctx) {
   function paint({ keepModal = false } = {}) {
     if (signal.aborted) return;
     if (!run || recasting) return selector();
+    if (isW2 && w2LastValidCg && w2LastValidCg.chapter !== run.chapter) {
+      w2LastValidCg = null;
+    }
     const cur = s03Current(graph, run);
-    const nextCgId = run.status === "active" ? (cur.node.cgId || (isW2 ? cur.node.stageCgId : null)) : null;
-    const nextCgSource = run.status === "active"
+    const ownCgId = run.status === "active" ? (cur.node.cgId || (isW2 ? cur.node.stageCgId : null)) : null;
+    const ownCgSource = run.status === "active"
       ? (illustration(cur.node) || (isW2 && cur.node.stageCgId ? art(cur.node.stageCgId) : null))
       : null;
-    const hasCgArt = Boolean(nextCgSource);
+    const nextCgId = ownCgId || (isW2 && run.status === "active" && w2LastValidCg ? w2LastValidCg.id : null);
+    const nextCgSource = ownCgSource || (isW2 && run.status === "active" && w2LastValidCg ? w2LastValidCg.src : null);
+    const hasCgArt = Boolean(nextCgSource || (isW2 && run.status === "active"));
     const nextQuadInfo = isW2 && nextCgSource ? parseW2ComicQuadrant(nextCgSource) : { base: "", quad: null };
     const existingCg = root.querySelector(":scope > .s03-cg");
     const keepSameQuadSheet = Boolean(
       isW2 &&
       existingCg &&
-      hasCgArt &&
+      nextCgSource &&
       nextQuadInfo.quad &&
-      existingCg.dataset.cgSheet === nextQuadInfo.base,
+      existingCg.dataset.cgSheet === nextQuadInfo.base &&
+      existingCg.dataset.fallback !== "true",
     );
-    if (existingCg && !keepSameQuadSheet && !(isW2 && hasCgArt && nextCgId && !nextQuadInfo.quad && existingCg.dataset.cg === nextCgId)) {
+    if (existingCg && !keepSameQuadSheet && !(isW2 && nextCgSource && nextCgId && !nextQuadInfo.quad && existingCg.dataset.cg === nextCgId && existingCg.dataset.fallback !== "true")) {
       existingCg.remove();
     }
     if (!keepModal && modal) {
@@ -1645,15 +2224,25 @@ export async function mountS03(host, route, ctx) {
     root.dataset.nodeId = run.nodeId;
     root.dataset.sceneId = run.sceneId;
     root.dataset.routeLock = run.routeLock || "";
-    if (root.firstChild !== stage) root.replaceChildren(stage, hud, reader, toast);
+    if (root.firstChild !== stage) {
+      root.replaceChildren(stage, hud, reader, toast, ...(w2UiRestoreBtn ? [w2UiRestoreBtn] : []));
+    }
     root.style.setProperty("--s03-hud-height", hud.offsetHeight + "px");
     const fresh = lastNodeId !== run.nodeId;
     root.dataset.cg = String(hasCgArt);
     if (fresh) {
       toast.hidden = true;
+      if (isW2) {
+        w2SubPageIndex = 0;
+        w2ActiveCharOffset = 0;
+      }
     }
     lastNodeId = run.nodeId;
     if (run.status !== "active") {
+      if (isW2) {
+        stopW2Auto();
+        setW2UiHidden(false);
+      }
       voice.clear();
       cine.clear();
       chapterEnd();
@@ -1663,6 +2252,7 @@ export async function mountS03(host, route, ctx) {
       return;
     }
     const nextState = cur.gameplay ? "gameplay" : cur.choices.length ? "decision" : "reading";
+    if (isW2 && nextState !== "reading") stopW2Auto();
     if (isW2 && root.dataset.state !== nextState && typeof window !== "undefined" && window.scrollY > 0) {
       window.scrollTo(0, 0);
     }
@@ -1671,6 +2261,7 @@ export async function mountS03(host, route, ctx) {
     syncStageBounds();
     syncReaderScrollCue();
     stageFor(cur, fresh);
+    if (isW2 && nextState === "reading" && w2AutoActive) scheduleW2Auto();
     if (fresh && !reduced()) {
       const respEl = reader.querySelector(".s03-response");
       if (respEl?.animate) {
@@ -1704,12 +2295,28 @@ export async function mountS03(host, route, ctx) {
       : t("Could not save"), "warn");
   }
   async function advance(e) {
+    if (isW2 && w2UiHidden) {
+      setW2UiHidden(false);
+      return;
+    }
+    if (busy) return;
     lastAdvanceTap = e?.isTrusted && (e.clientX || e.clientY)
       ? { t: performance.now(), x: e.clientX, y: e.clientY }
       : null;
     audio.unlock();
+    if (isW2 && root.dataset.state === "reading" && w2SubPages.length > 1 && w2SubPageIndex < w2SubPages.length - 1) {
+      w2SubPageIndex += 1;
+      w2ActiveCharOffset = w2SubPages[w2SubPageIndex]?.startOffset || 0;
+      sound.sfx("page");
+      updateW2SubPageDom();
+      if (w2AutoActive) scheduleW2Auto();
+      return;
+    }
     const result = await send("advance");
-    if (!result.ok) return failure(result);
+    if (!result.ok) {
+      if (isW2) stopW2Auto();
+      return failure(result);
+    }
     sound.sfx("page");
     paint();
     const d = deltas(result.effects);
@@ -1734,6 +2341,7 @@ export async function mountS03(host, route, ctx) {
     if (d && !reader.querySelector(".s03-response")) say(d);
   }
   function confirmCoin(c) {
+    if (isW2) stopW2Auto();
     const t = L.t;
     const balance = view?.balance ?? 0;
     const d = el("dialog", null, "s03-modal s03-confirm");
@@ -1887,7 +2495,37 @@ export async function mountS03(host, route, ctx) {
   function openGallery() {
     voice.pause();
     const slot = storySlot();
-    const g = CgGallery(root, { unlocked: slot.cgs || run?.cgs || [], ids: graph?.cgIds, L, cgArt: (id, thumb) => memoryArt(id, thumb, true) });
+    let g;
+    if (isW2) {
+      const moments = w2DossierMod?.collectW2GalleryMoments?.({
+        storyId: activeStoryId,
+        meta: w2State?.meta,
+        manifest,
+        graph,
+        storySlot: slot,
+        run,
+      });
+      if (moments && moments.ids.length) {
+        g = CgGallery(root, {
+          unlocked: moments.unlockedIds,
+          ids: moments.ids,
+          titles: moments.titles,
+          enableFilter: true,
+          L,
+          cgArt: (id, thumb) => moments.cgArt(id, thumb) || resolveAsset(id, null, thumb ? "thumb" : "src"),
+        });
+      } else {
+        g = CgGallery(root, {
+          unlocked: slot.cgs || run?.cgs || [],
+          ids: graph?.cgIds,
+          enableFilter: true,
+          L,
+          cgArt: (id, thumb) => resolveAsset(id, null, thumb ? "thumb" : "src"),
+        });
+      }
+    } else {
+      g = CgGallery(root, { unlocked: slot.cgs || run?.cgs || [], ids: graph?.cgIds, L, cgArt: (id, thumb) => memoryArt(id, thumb, true) });
+    }
     const prev = modal;
     if (!prev) modal = g;
     g.result.then(() => {
@@ -2053,9 +2691,46 @@ export async function mountS03(host, route, ctx) {
     }
     if (canAct() && root.dataset.state === "reading") advance();
   }, { signal });
+  if (isW2) {
+    root.addEventListener("click", (e) => {
+      if (!w2UiHidden) return;
+      if (e.target.closest(".w2-ui-restore")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setW2UiHidden(false);
+    }, { capture: true, signal });
+  }
   document.addEventListener("keydown", (e) => {
-    if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || !canAct() ||
+    if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey ||
         e.target.closest?.("input,textarea,select,[contenteditable]")) return;
+    if (isW2 && w2UiHidden && (e.key === "h" || e.key === "H" || e.key === "Escape")) {
+      e.preventDefault();
+      setW2UiHidden(false);
+      return;
+    }
+    if (!canAct()) return;
+    if (isW2 && (e.key === "h" || e.key === "H") && root.dataset.state !== "select") {
+      e.preventDefault();
+      setW2UiHidden(!w2UiHidden);
+      return;
+    }
+    if (isW2 && e.key === "ArrowLeft" && root.dataset.state === "reading") {
+      e.preventDefault();
+      if (w2SubPageIndex > 0) {
+        w2SubPageIndex -= 1;
+        w2ActiveCharOffset = w2SubPages[w2SubPageIndex]?.startOffset || 0;
+        sound.sfx("page");
+        updateW2SubPageDom();
+      } else {
+        openW2History();
+      }
+      return;
+    }
+    if (isW2 && e.key === "ArrowRight" && root.dataset.state === "reading") {
+      e.preventDefault();
+      advance();
+      return;
+    }
     if ((e.key === " " || e.key === "Enter") && root.dataset.state === "reading") {
       if (e.target.closest?.("button,a") && !e.target.closest(".s03-continue")) return;
       e.preventDefault();

@@ -17,6 +17,30 @@ import {
 } from "../../episode/w2_pass5_presentation.js";
 import { assetUrl } from "./story03_loader.js";
 
+// Lazy non-blocking bridge to Lane N editorial modules so isolated catalogue
+// fixtures that omit static/wi3/editorial never fail module evaluation.
+let cleanW2ViFn = (s) => s;
+let resolveHarmonizedMcFn = null;
+let editorialLoadPromise = null;
+function ensureEditorialModules() {
+  if (!editorialLoadPromise) {
+    editorialLoadPromise = Promise.all([
+      import("../../editorial/vi_clean.js")
+        .then((m) => {
+          if (typeof m?.cleanW2VietnameseText === "function") cleanW2ViFn = m.cleanW2VietnameseText;
+        })
+        .catch(() => {}),
+      import("../../editorial/dossier.js")
+        .then((m) => {
+          if (typeof m?.resolveHarmonizedMcAsset === "function") resolveHarmonizedMcFn = m.resolveHarmonizedMcAsset;
+        })
+        .catch(() => {}),
+    ]);
+  }
+  return editorialLoadPromise;
+}
+ensureEditorialModules();
+
 const TRUSTED_W2_CDN_ORIGINS = new Set(["https://assets.unfoldialab.com"]);
 const STAGING_ALL_SESSION_KEY = "wi3_staging_show_all";
 const PENDING_ASSET_STATUSES = new Set(["pending", "planned", "missing", "todo", "failed", "queued"]);
@@ -413,13 +437,19 @@ function sanitizeW2MetaInPlace(meta) {
   if (!meta || meta._sanitizedW2Meta) return meta;
   meta._sanitizedW2Meta = true;
 
-  // 0. Replace leaked literal MC tokens in premise / logline / synopsis / summary metadata
+  // 0. Replace leaked literal MC tokens and apply non-destructive VI hygiene cleaner
+  if (meta.title && typeof meta.title.vi === "string") {
+    meta.title.vi = cleanW2ViFn(meta.title.vi, { storyId: meta.storyId, key: "title.vi" });
+  }
   for (const field of ["premise", "logline", "synopsis", "summary"]) {
     if (typeof meta[field] === "string") {
-      meta[field] = replaceW2McToken(meta[field], false);
+      meta[field] = cleanW2ViFn(replaceW2McToken(meta[field], false), { storyId: meta.storyId, key: field });
     } else if (meta[field] && typeof meta[field] === "object") {
       for (const [langKey, val] of Object.entries(meta[field])) {
-        if (typeof val === "string") meta[field][langKey] = replaceW2McToken(val, false);
+        if (typeof val === "string") {
+          const base = replaceW2McToken(val, false);
+          meta[field][langKey] = langKey === "vi" ? cleanW2ViFn(base, { storyId: meta.storyId, key: `${field}.vi` }) : base;
+        }
       }
     }
   }
@@ -447,18 +477,21 @@ function sanitizeW2MetaInPlace(meta) {
   if (Array.isArray(meta.endingRoutes)) {
     meta.endingRoutes = meta.endingRoutes.map((er) => ({
       ...er,
-      title: String(er.title || "")
-        .replace(/\*+/g, "")
-        .replace(/^ENDING_\d+[A-Z0-9_]*\s*[-:]\s*/i, "")
-        .replace(/\s*\[[^\]]*(?:COIN|MAP_|BG_|CG_)[^\]]*\]/gi, "")
-        .trim(),
-      badge: er.badge ? String(er.badge).replace(/\*+/g, "").trim() : er.badge,
+      title: cleanW2ViFn(
+        String(er.title || "")
+          .replace(/\*+/g, "")
+          .replace(/^ENDING_\d+[A-Z0-9_]*\s*[-:]\s*/i, "")
+          .replace(/\s*\[[^\]]*(?:COIN|MAP_|BG_|CG_)[^\]]*\]/gi, "")
+          .trim(),
+        { storyId: meta.storyId, key: `ending.${er.id}` },
+      ),
+      badge: er.badge ? cleanW2ViFn(String(er.badge).replace(/\*+/g, "").trim(), { storyId: meta.storyId }) : er.badge,
     }));
   }
   if (Array.isArray(meta.chaptersIndex)) {
     meta.chaptersIndex = meta.chaptersIndex.map((ci) => ({
       ...ci,
-      title: cleanW2TitleText(ci?.title || ""),
+      title: cleanW2ViFn(cleanW2TitleText(ci?.title || ""), { storyId: meta.storyId }),
     }));
   }
   if (Array.isArray(meta.mcPresets)) {
@@ -490,8 +523,8 @@ function sanitizeW2MetaInPlace(meta) {
       }
       return {
         ...mc,
-        name: cleanName || mc?.id || "Nhân vật chính",
-        desc: cleanDesc,
+        name: cleanW2ViFn(cleanName || mc?.id || "Nhân vật chính", { storyId: meta.storyId }),
+        desc: cleanW2ViFn(cleanDesc, { storyId: meta.storyId }),
       };
     });
   }
@@ -540,8 +573,9 @@ function sanitizeW2MetaInPlace(meta) {
     cleanedCast.push({
       ...rawNpc,
       id,
-      name: cleanName,
-      role: cleanRole,
+      name: cleanW2ViFn(cleanName, { storyId: meta.storyId }),
+      role: cleanW2ViFn(cleanRole, { storyId: meta.storyId }),
+      ...(typeof rawNpc.bio === "string" ? { bio: cleanW2ViFn(rawNpc.bio, { storyId: meta.storyId }) } : {}),
       gender: inferViGender({ ...rawNpc, id, name: cleanName, role: cleanRole }),
     });
   }
@@ -661,15 +695,18 @@ async function fetchJson(relPath, signal) {
 export async function loadW2Index() {
   if (indexData) return applyStagingFilterToIndex(indexData);
   if (!indexPromise) {
-    indexPromise = fetchJson("w2_index.json")
-      .then((data) => {
+    indexPromise = Promise.all([fetchJson("w2_index.json"), ensureEditorialModules()])
+      .then(([data]) => {
         for (const item of data?.stories || []) {
           for (const field of ["premise", "logline", "synopsis", "summary"]) {
             if (typeof item[field] === "string") {
-              item[field] = replaceW2McToken(item[field], false);
+              item[field] = cleanW2ViFn(replaceW2McToken(item[field], false), { storyId: item.storyId });
             } else if (item[field] && typeof item[field] === "object") {
               for (const [langKey, val] of Object.entries(item[field])) {
-                if (typeof val === "string") item[field][langKey] = replaceW2McToken(val, false);
+                if (typeof val === "string") {
+                  const base = replaceW2McToken(val, false);
+                  item[field][langKey] = langKey === "vi" ? cleanW2ViFn(base, { storyId: item.storyId }) : base;
+                }
               }
             }
           }
@@ -1398,7 +1435,10 @@ function resolveSceneBgOverride(sc, chNum, meta, bgEntries, manifestAssets) {
 
 function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, manifestAssets = null) {
   const chTitleKey = `ch${String(ch.chapter).padStart(2, "0")}.title`;
-  localeMap[chTitleKey] = cleanW2TitleText(ch.title) || `Chương ${ch.chapter}`;
+  localeMap[chTitleKey] = cleanW2ViFn(cleanW2TitleText(ch.title) || `Chương ${ch.chapter}`, {
+    storyId: meta?.storyId,
+    key: chTitleKey,
+  });
   const castList = meta?.cast || [];
   const castIdSet = new Set([...castList.map((c) => c.id), "mc", "player", "MC", "you", "partner"]);
   const statSlugSet = new Set([
@@ -1424,7 +1464,10 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
   const scenes = (ch.scenes || []).map((rawSc, scIdx) => {
     const sc = { ...rawSc, sceneIndex: scIdx };
     const scTitleKey = `${sc.sceneId}.title`;
-    localeMap[scTitleKey] = cleanW2TitleText(sc.title || ch.title || "");
+    localeMap[scTitleKey] = cleanW2ViFn(cleanW2TitleText(sc.title || ch.title || ""), {
+      storyId: meta?.storyId,
+      key: scTitleKey,
+    });
     const overrideBg = resolveSceneBgOverride(sc, ch.chapter, meta, bgEntries, manifestAssets);
     let effectiveDefaultBg = overrideBg || sc.defaultBgId;
 
@@ -1632,7 +1675,9 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       const sanitized = sanitizeW2NodeText(nd.text, castList);
       let stageCue = nd.stageCue || sanitized.stageCue;
       let sfxId = nd.sfxId || sanitized.sfxId;
-      let cleanText = sanitized.text;
+      let cleanText = typeof sanitized.text === "string"
+        ? cleanW2ViFn(sanitized.text, { storyId: meta?.storyId, key: textKey })
+        : sanitized.text;
       if (!nd.speakerId && sanitized.isInnerThought) {
         nd = { ...nd, type: "thought", speakerId: "mc" };
       }
@@ -1669,9 +1714,13 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       const choices = (nd.choices || []).map((rawChoice) => {
         const c = normalizeChoiceEffects(rawChoice, meta, extraStatLabels);
         const labelKey = c.labelKey || `${c.id}.lbl`;
-        const cleanLabel = typeof c.label === "string" ? cleanChoiceDisplayText(c.label, castList) : c.label;
+        const cleanLabel = typeof c.label === "string"
+          ? cleanW2ViFn(cleanChoiceDisplayText(c.label, castList), { storyId: meta?.storyId, key: labelKey })
+          : c.label;
         if (typeof cleanLabel === "string") localeMap[labelKey] = cleanLabel;
-        const cleanBrief = typeof c.brief === "string" ? cleanChoiceDisplayText(c.brief, castList) : c.brief;
+        const cleanBrief = typeof c.brief === "string"
+          ? cleanW2ViFn(cleanChoiceDisplayText(c.brief, castList), { storyId: meta?.storyId, key: c.briefKey || `${c.id}.brf` })
+          : c.brief;
         const hasBrief = typeof cleanBrief === "string" && cleanBrief.length > 0 && cleanBrief !== cleanLabel;
         const briefKey = hasBrief ? (c.briefKey || `${c.id}.brf`) : undefined;
         if (hasBrief) localeMap[briefKey] = cleanBrief;
@@ -2027,16 +2076,19 @@ function normalizeChapterIntoLocale(ch, localeMap, meta, extraStatLabels = {}, m
       const mk = resolvedMarkers[mIdx];
       const mNode = allNodes[mk.idx];
       const sanitizedInline = sanitizeW2NodeText(mk.inlineText || "", castList);
-      if (!sanitizedInline.text) {
+      const cleanedInlineText = typeof sanitizedInline.text === "string"
+        ? cleanW2ViFn(sanitizedInline.text, { storyId: meta?.storyId, key: mNode.textKey })
+        : "";
+      if (!cleanedInlineText) {
         // Pure header node (`Nếu chọn A (...)`, `Nếu chọn A:`, `Xử lý chi tiết Nhánh A...`): mark skippable while preserving stage/CG/SFX cues
         if (sanitizedInline.stageCue && !mNode.stageCue) mNode.stageCue = sanitizedInline.stageCue;
         if (sanitizedInline.sfxId && !mNode.sfxId) mNode.sfxId = sanitizedInline.sfxId;
         localeMap[mNode.textKey] = "";
         mNode._pureStageCue = true;
       } else {
-        localeMap[mNode.textKey] = sanitizedInline.text;
+        localeMap[mNode.textKey] = cleanedInlineText;
         mNode._pureStageCue = false;
-        const promoted = tryPromoteSpeakerPrefixLine(sanitizedInline.text, castList, localeMap, mNode.textKey, mNode);
+        const promoted = tryPromoteSpeakerPrefixLine(cleanedInlineText, castList, localeMap, mNode.textKey, mNode);
         Object.assign(mNode, promoted);
       }
 
@@ -2456,7 +2508,10 @@ export async function ensureW2PackForChapter(state, chapterNum, signal) {
     (p) => chapterNum >= p.fromChapter && chapterNum <= p.toChapter,
   );
   if (!packInfo || state.loadedPacks.has(packInfo.file)) return state.graph;
-  const packData = await fetchJson(`${state.meta.storyId}/${packInfo.file}`, signal);
+  const [packData] = await Promise.all([
+    fetchJson(`${state.meta.storyId}/${packInfo.file}`, signal),
+    ensureEditorialModules(),
+  ]);
   state.loadedPacks.add(packInfo.file);
   for (const ch of packData.chapters || []) {
     // Dynamically register any bgId / cgId not yet in manifest
@@ -2512,6 +2567,10 @@ function applyPass5OverlayData(state, overlay) {
       : versionedUrl;
     const absSrc = new URL(versionedUrl, baseHref).href;
     const absThumb = new URL(versionedThumb, baseHref).href;
+    const harm =
+      typeof resolveHarmonizedMcFn === "function" && assetId.startsWith("MC_F02")
+        ? resolveHarmonizedMcFn(storyId, assetId, absSrc, state.meta)
+        : null;
     const prev = state.manifest.assets[assetId] || { id: assetId, type: rec.type || "bg" };
     state.manifest.assets[assetId] = {
       ...prev,
@@ -2519,6 +2578,7 @@ function applyPass5OverlayData(state, overlay) {
       type: rec.type || prev.type,
       src: absSrc,
       thumb: absThumb,
+      ...(harm?.harmonized ? { harmonizedSrc: harm.url, fallbackSrc: absSrc } : {}),
       pass5Verified: true,
       contentHash: rec.contentHash,
       rightsId: rec.rightsId,
@@ -2586,6 +2646,7 @@ export async function loadW2StoryMeta(storyId, signal, lang = null) {
             return null;
           })
         : Promise.resolve(null),
+      ensureEditorialModules(),
     ]);
     const meta = sanitizeW2MetaInPlace(rawMeta);
     const localeMap = {};

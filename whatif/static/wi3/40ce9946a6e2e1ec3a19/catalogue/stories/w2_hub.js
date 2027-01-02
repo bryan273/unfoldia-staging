@@ -9,6 +9,14 @@ import { CgGallery } from "../../episode/modals/cg_gallery.js";
 import { applyStoryVisualIdentity, synthesizeW2CoverUrl } from "../../episode/w2_art_director.js";
 import { getPass5LibraryCoverUrl, isPass5EnabledForStory } from "../../episode/w2_pass5_presentation.js";
 
+let dossierModPromise = null;
+function loadDossierMod() {
+  if (!dossierModPromise) {
+    dossierModPromise = import("../../editorial/dossier.js").catch(() => null);
+  }
+  return dossierModPromise;
+}
+
 function el(tag, text, cls) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -340,11 +348,12 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
   ensureW2CatalogueCss();
   const lang = activeLang(ctx);
   const signal = ctx.signal;
-  const [, baseL, bundle, view] = await Promise.all([
+  const [, baseL, bundle, view, dossierMod] = await Promise.all([
     s03Css(),
     localize(lang),
     loadW2StoryMeta(storyId, signal, lang),
     readStoreFast(ctx.store),
+    loadDossierMod(),
   ]);
   if (signal?.aborted || !root.isConnected) return;
 
@@ -440,13 +449,35 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
   );
   const gallery = el("button", t("Gallery"), "s03-btn s03-hub-gallery");
   gallery.type = "button";
-  gallery.onclick = () =>
+  gallery.onclick = () => {
+    const moments = dossierMod?.collectW2GalleryMoments?.({
+      storyId,
+      meta,
+      manifest,
+      graph,
+      storySlot,
+      run,
+    });
+    if (moments && moments.ids.length) {
+      CgGallery(page, {
+        unlocked: moments.unlockedIds,
+        ids: moments.ids,
+        titles: moments.titles,
+        enableFilter: true,
+        L,
+        cgArt: (id, thumb) =>
+          moments.cgArt(id, thumb) || resolveW2AssetUrl(manifest, id, null, thumb ? "thumb" : "src"),
+      });
+      return;
+    }
     CgGallery(page, {
       unlocked: storySlot.cgs || run?.cgs || [],
       ids: graph.cgIds,
+      enableFilter: true,
       L,
       cgArt: (id) => resolveW2AssetUrl(manifest, id),
     });
+  };
   actions.append(enter, gallery);
   if (run) {
     const restart = el("button", t("Restart"), "s03-btn ghost restart");
@@ -509,7 +540,22 @@ export async function renderW2Hub(root, storyId, ctx, { back } = {}) {
     img.alt = L.text("MAP_S03_01.name");
     atlas.append(el("summary", img.alt), img);
   }
-  page.append(nav, hero, actions, ...(court ? [court] : []), ...(atlas ? [atlas] : []));
+  const dossierCard = dossierMod?.renderCanonicalDossierCard?.({
+    storyId,
+    meta,
+    manifest,
+    lang,
+    run,
+    compact: false,
+  });
+  page.append(
+    nav,
+    hero,
+    actions,
+    ...(dossierCard ? [dossierCard] : []),
+    ...(court ? [court] : []),
+    ...(atlas ? [atlas] : []),
+  );
 
   root.replaceChildren(page);
   const heading = page.querySelector("h1");
